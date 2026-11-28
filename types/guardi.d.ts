@@ -9,6 +9,35 @@ type GuardiWritingSystem = 'latin' | 'cyrillic' | 'japanese' | 'hangul';
 type GuardiReadingAid = 'none' | 'optional';
 type GuardiAudioPolicy = 'recorded' | 'device_speech' | 'planned' | 'none';
 
+/** Canonical vocabulary evidence states. verified_primary is owner-assigned only. */
+type GuardiVerificationStatus = 'not_checked' | 'cross_checked' | 'verified_primary';
+/** Read-only compatibility alias for older records; new content should use cross_checked. */
+type GuardiLegacyVerificationStatus = 'cross_checked_secondary';
+type GuardiVerificationSourceKind = 'primary' | 'secondary';
+
+interface GuardiVerificationSource {
+    readonly kind: GuardiVerificationSourceKind;
+    readonly name: string;
+    readonly url?: string;
+    readonly reference?: string;
+    /** Required as true for a source to count toward cross_checked. */
+    readonly independent?: boolean;
+    readonly accessedAt?: string;
+}
+
+interface GuardiVocabularyVerification {
+    readonly status: GuardiVerificationStatus | GuardiLegacyVerificationStatus;
+    /** Historical free-text references remain readable; structured evidence is required for cross_checked. */
+    readonly sources?: readonly (string | GuardiVerificationSource)[];
+}
+
+interface GuardiCurriculumVocabulary {
+    readonly id?: string;
+    readonly target?: string;
+    readonly verification?: GuardiVocabularyVerification;
+    readonly [key: string]: unknown;
+}
+
 interface GuardiPiperVoiceConfig {
     readonly engine: 'piper';
     readonly model: string;
@@ -94,6 +123,7 @@ interface GuardiCurriculumManifest {
 
 interface GuardiCurriculumUnit {
     readonly unitNumber?: number;
+    readonly vocab?: readonly GuardiCurriculumVocabulary[];
     readonly [key: string]: unknown;
 }
 

@@ -38,6 +38,20 @@ test('adds language-specific orthography findings as warnings, not structural er
   assert.deepEqual(jaResult.issues, []);
 });
 
+
+test('requires independent source evidence for cross_checked vocabulary without mutating records', () => {
+  const unit = validUnit();
+  unit.vocab[0].verification = {
+    status: 'cross_checked',
+    sources: [{ kind: 'secondary', name: 'One dictionary', url: 'https://example.org/a', independent: true }]
+  };
+  const result = validateCurriculumUnits([unit], { language: 'pt-BR', level: 'A1' });
+  assert.ok(result.issues.some(item =>
+    item.code === 'VERIFICATION_EVIDENCE_INSUFFICIENT' && item.severity === 'error'
+  ));
+  assert.equal(unit.vocab[0].verification.status, 'cross_checked');
+});
+
 test('rejects missing vocabulary fields, malformed lessons and blank prompts', () => {
   const unit = validUnit();
   unit.vocab[0].target = ' ';

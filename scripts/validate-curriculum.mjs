@@ -4,6 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { checkLanguageTarget } from './language-rules/index.mjs';
+import { validateVerificationContract } from './verification-contract.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -131,11 +132,7 @@ export function validateCurriculumUnits(units, context = {}) {
       localIds.add(word.id);
       if (nonEmpty(word.id)) vocabIds.push({ id: word.id, path: vp + '.id' });
       if (word.verification !== undefined) {
-        if (!isRecord(word.verification) || !nonEmpty(word.verification.status)) {
-          issue(issues, 'error', 'VERIFICATION_INVALID', vp + '.verification', 'verification debe contener status como texto no vacío.');
-        } else if (word.verification.sources !== undefined && !Array.isArray(word.verification.sources)) {
-          issue(issues, 'error', 'VERIFICATION_SOURCES_INVALID', vp + '.verification.sources', 'sources debe ser un array.');
-        }
+        issues.push(...validateVerificationContract(word.verification, vp + '.verification'));
       }
     }
     const inspectExercise = (exercise, ep) => {

@@ -61,9 +61,9 @@ Para cada entrada nueva:
 - no crees IDs distintos para la misma forma canónica; no confundas una forma flexionada o un sentido diferente con un lema nuevo sin justificarlo;
 - indica cuándo una expresión es una unidad léxica de varias palabras.
 
-Formato conservador de verificación: verification: { status: 'not_checked', sources: [] }.
+Formato conservador de verificación: `verification: { status: 'not_checked', sources: [] }`.
 
-Solo cambia a cross_checked cuando las dos fuentes secundarias independientes estén registradas. No cambies a verified_primary.
+Solo usa `cross_checked` cuando registres al menos dos fuentes secundarias independientes como objetos `{ kind: 'secondary', name, url o reference, independent: true }`, con referencias distintas. Las referencias libres en texto se conservan por compatibilidad, pero no justifican por sí solas `cross_checked`. `verified_primary` requiere una fuente `kind: 'primary'` y queda reservado exclusivamente al dueño; nunca lo asignes tú. No eleves estados porque pasen los tests o el validador.
 
 Los campos opcionales reading, transliteration, pronunciation, tokens, grammaticalFunctions, forms y annotations solo se añaden si ayudan de verdad al idioma y respetan docs/multilingual-curriculum-data-contract.md. No son obligatorios ni deben rellenarse con datos inventados. La lectura auxiliar o romanización nunca reemplaza target.
 

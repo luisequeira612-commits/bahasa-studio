@@ -1,3 +1,4 @@
+import { validateVerificationContract } from './verification-contract.mjs';
 /**
  * Validate optional, language-neutral curriculum extensions.
  * Structural contract only; it does not judge linguistic correctness.
@@ -40,8 +41,8 @@ function validateVocab(word, path, issues) {
     });
   }
   if (word.verification !== undefined) {
-    if (!isRecord(word.verification) || !nonEmpty(word.verification.status)) add(issues, path + '.verification', 'VERIFICATION_INVALID', 'Debe conservar un objeto con status textual.');
-    else if (word.verification.sources !== undefined && !Array.isArray(word.verification.sources)) add(issues, path + '.verification.sources', 'VERIFICATION_SOURCES_INVALID', 'sources debe ser un array.');
+    issues.push(...validateVerificationContract(word.verification, path + '.verification')
+      .map(({ path: issuePath, code, message }) => ({ path: issuePath, code, message })));
   }
 }
 function validateExercise(exercise, path, issues) {

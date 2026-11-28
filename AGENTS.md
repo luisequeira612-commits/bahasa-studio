@@ -93,8 +93,8 @@ Completar A1, A2, B1 y B2 de cada idioma antes de comenzar el siguiente de la co
 
 ## Git y coordinación entre IAs
 - Nunca trabajar en main. Una rama por cambio y un pull request.
-- No crear ramas ni PRs de implementación sin autorización expresa del dueño. Mantener una sola PR de implementación abierta a la vez, salvo autorización explícita distinta.
-- No fusionar ninguna PR sin autorización manual explícita del dueño, aunque el CI esté verde. Para inglés en-US se mantiene además la aprobación específica de publicación.
+- El dueño autorizó completar las fases restantes de esta hoja de ruta, creando una PR de implementación a la vez. No abrir PR paralelas ni ampliar el alcance sin autorización.
+- El dueño otorgó autorización permanente para fusionar las PR de esta hoja de ruta cuando el último commit tenga CI completamente verde, no haya revisiones/comentarios pendientes, la PR sea mergeable y el diff esté revisado. No pedir autorización individual por PR; cualquier restricción específica posterior del dueño prevalece.
 - Antes de fusionar, exigir CI completamente verde en el último commit y ausencia de revisiones, comentarios o problemas pendientes. Si el CI falla, diagnosticar y corregir en la misma rama.
 - Cada PR incluye: qué cambió, archivos tocados, cómo se probó y riesgos. Cada PR actualiza MEMORY.md. Sin excepción.
 - Al comenzar cada sesión, leer docs/WORK_STATE.md además de MEMORY.md y SKILL.md. Ese documento es la fuente de continuidad de fases, PR activa, dependencias y archivos reservados.

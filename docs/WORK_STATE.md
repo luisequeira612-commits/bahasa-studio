@@ -245,6 +245,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 
 
 ## Limpieza de audio MP3-only — PR #993 (28 nov 2026)
-- PR activa: [#993](https://github.com/luisequeira612-commits/bahasa-studio/pull/993), rama `fix/audio-mp3-only-remove-opus-20261128`. Retira exactamente 2.268 archivos `.opus` de `audio/id/` (10.950.730 bytes) y deja scripts, batch y pruebas en MP3-only.
-- Preservar los 5.032 MP3 (2.392 ID, 2.610 PT-BR y 30 samples), manifiestos, índices, metadata/SHA-256, Service Worker, IndexedDB v1, backup JSON v3, cursos y dependencias. No tocar el currículo italiano que se está trabajando en paralelo.
-- La regresión y TypeScript pasaron en el head anterior; la rama se actualizó sobre el main que ya contiene el scaffold italiano. Esperar CI verde del nuevo head, comprobar que no haya revisiones y fusionar #993. La procedencia/licencia de Piper indonesio permanece como investigación separada, no bloquea el desarrollo curricular.
+- PR #993 se fusionó sobre el main que contiene el scaffold italiano, con merge commit `7c2d1193a83f9c5cf8b00fe63ffe2167d25c58e3`.
+- Retira exactamente 2.268 archivos `.opus` de `audio/id/` (10.950.730 bytes) y deja scripts, batch y pruebas en MP3-only. Regression y JavaScript type checks del head final pasaron.
+- Preserva 5.032 MP3, manifiestos, índices, metadata/SHA-256, Service Worker, IndexedDB v1, backup JSON v3, cursos y dependencias. La procedencia/licencia de Piper indonesio permanece separada.
+
+## 2026-11-28 — Italiano A1 U1–U3 en implementación
+- PR #993 ya no bloquea. Se crea la rama `feat/italian-a1-u1-u3-20261128` desde main `7c2d1193a83f9c5cf8b00fe63ffe2167d25c58e3`.
+- Alcance de este lote: `languages/it/curriculum/a1/index.js`, `languages/it/curriculum/a1/units-01-03.js`, `tests/italian-a1-u1-u3.test.cjs`, `package.json`, `MEMORY.md` y este estado.
+- A1 italiano queda planificado en 24 unidades; U1–U3 implementan cinco lecciones explícitas cada una, 14–22 ejercicios por unidad y cuatro tipos de práctica. 36 entradas léxicas nuevas permanecen `not_checked`.
+- No se toca `language-manager.js`, disponibilidad, README, Service Worker, audio, IndexedDB v1 ni backup JSON v3. Italiano sigue `available:false`.
+- Siguiente acción segura: ejecutar `npm run validate`, la regresión específica y `npm run quality:tests`/typecheck mediante CI; corregir cualquier fallo antes de abrir/fusionar la PR.

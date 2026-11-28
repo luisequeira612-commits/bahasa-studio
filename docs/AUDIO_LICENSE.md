@@ -6,7 +6,7 @@ Revisión: 21 nov 2026.
 
 La voz principal de producción es **Piper Indonesian — id_ID-news_tts-medium**. Edge TTS queda como alternativa/fallback cuando el flujo lo permita. MMS Indonesian queda fuera de la producción: en las pruebas del dueño su pronunciación no resultó satisfactoria, mientras que Piper y Edge sí fueron aceptados para el uso previsto.
 
-La elección de Piper fue explícita del dueño después de escuchar las muestras. La app sigue siendo gratuita y no comercial; no distribuye los pesos del modelo dentro de la PWA. El pipeline genera y distribuye únicamente los archivos de audio MP3/Opus seleccionados.
+La elección de Piper fue explícita del dueño después de escuchar las muestras. La app sigue siendo gratuita y no comercial; no distribuye los pesos del modelo dentro de la PWA. El pipeline genera y distribuye únicamente archivos MP3.
 
 ## Procedencia y límites de licencia
 

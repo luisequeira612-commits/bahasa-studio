@@ -205,9 +205,18 @@ class AudioSamplesPageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             metadata = Path(temporary) / "audio" / "metadata.json"
             MODULE.ensure_single_voice(metadata, "piper", "Piper / id_ID-news_tts-medium")
+            saved = __import__("json").loads(metadata.read_text(encoding="utf-8"))
+            self.assertEqual(saved["formats"], ["mp3"])
             MODULE.ensure_single_voice(metadata, "piper", "Piper / id_ID-news_tts-medium")
             with self.assertRaisesRegex(RuntimeError, "Do not mix voices"):
                 MODULE.ensure_single_voice(metadata, "edge", "Edge TTS / id-ID-ArdiNeural")
+
+    def test_opus_is_not_a_supported_output_codec(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "source.wav"
+            destination = Path(temporary) / "output.opus"
+            with self.assertRaisesRegex(ValueError, "Unsupported output codec: opus"):
+                MODULE.encode_audio(source, destination, "opus")
 
     def test_samples_page_has_useful_empty_state(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -224,7 +233,7 @@ class AudioSamplesPageTests(unittest.TestCase):
             audio_dir.mkdir()
             (audio_dir / "0123456789ab.mp3").write_bytes(b"clip-one")
             metadata = root / "metadata.json"
-            metadata.write_text('{"engine":"piper","voice":"Piper voice","formats":["opus","mp3"]}', encoding="utf-8")
+            metadata.write_text('{"engine":"piper","voice":"Piper voice","formats":["mp3"]}', encoding="utf-8")
             hashes, changed = MODULE.refresh_audio_hashes(metadata, audio_dir)
             self.assertTrue(changed)
             self.assertEqual(hashes["0123456789ab"], hashlib.sha256(b"clip-one").hexdigest())
@@ -245,7 +254,7 @@ class AudioSamplesPageTests(unittest.TestCase):
             audio_dir.mkdir(parents=True)
             (audio_dir / "0123456789ab.mp3").write_bytes(b"existing clip")
             metadata = root / "audio" / "metadata.json"
-            metadata.write_text('{"engine":"piper","voice":"Piper voice","formats":["opus","mp3"]}', encoding="utf-8")
+            metadata.write_text('{"engine":"piper","voice":"Piper voice","formats":["mp3"]}', encoding="utf-8")
             worker = root / "service-worker.js"
             worker.write_text("const CACHE_NAME = 'bahasa-studio-v3.8.98';", encoding="utf-8")
 

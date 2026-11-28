@@ -155,10 +155,10 @@ Reglas:
 
 ## Audio de Guardi: motor y estado de producción — 21 nov 2026
 - Piper es el motor oficial de producción: voz `id_ID-news_tts-medium`. Edge TTS queda como alternativa; MMS se abandona para producción por los problemas de pronunciación observados en las muestras.
-- La biblioteca completa se regeneró y fusionó mediante PR #663 (commit `125b2a751a636f3473cd80cdc8bf2f4e15b84547`): 2.212 IDs, formatos MP3 + Opus, huellas SHA-256 y metadata de Piper. Se conservaron los 68 IDs históricos que seguían en `audio/index.json`; no se incorporaron de nuevo al manifiesto curricular.
+- La biblioteca completa se regeneró y fusionó mediante PR #663 (commit `125b2a751a636f3473cd80cdc8bf2f4e15b84547`): 2.212 IDs, inicialmente con MP3 + Opus, huellas SHA-256 y metadata de Piper. El 28 nov 2026 se retiraron los 2.268 archivos Opus legados; la biblioteca actual conserva MP3. Se mantienen los 68 IDs históricos en `audio/index.json`; no se incorporaron de nuevo al manifiesto curricular.
 - La metadata declara MIT para el repositorio de voces; el MODEL_CARD no especifica la licencia del dataset. No presentar MIT como una garantía general de derechos sobre el dataset o los audios generados, ni afirmar que existe una certificación legal. Conservar atribución y procedencia.
 - Modelos y dependencias TTS solo en `RUNNER_TEMP`/caché de GitHub Actions; nunca guardar pesos en Git, Pages o la app. No añadir dependencias a la aplicación.
-- Mantener IDs SHA-1, MP3 + Opus en `audio/id/`, SHA-256 en `audio/metadata.json`, IndexedDB v1 y backup JSON v3 sin cambios.
+- Mantener IDs SHA-1, solo MP3 en `audio/id/`, SHA-256 en `audio/metadata.json`, IndexedDB v1 y backup JSON v3 sin cambios.
 - Los overrides de pronunciación solo pueden cambiar el texto enviado al sintetizador; nunca alterar el texto curricular/visible, IDs o manifiesto. No fijar una pronunciación dudosa sin revisión explícita.
 
 ## Audio: workflows y verificación — 21 nov 2026

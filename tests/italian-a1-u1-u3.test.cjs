@@ -51,7 +51,7 @@ test('Italian A1 U1-U3 have five explicit lessons and four practice types', () =
 
       const exercised = new Set(lesson.exercises.map(exercise => exercise.vocabId));
       for (const id of lesson.reviewVocabIds || []) {
-        assert.ok(exercised.has(id), unit.id + ' must actively retrieve reviewed vocabulary: ' + id);
+        assert.ok(exercised.has(id), unit.id + ' lesson ' + lesson.title + ' must actively retrieve reviewed vocabulary: ' + id + ' (exercises: ' + [...exercised].join(', ') + ')');
       }
 
       for (const id of lesson.vocabIds || []) introduced.add(id);

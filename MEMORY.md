@@ -1096,3 +1096,8 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - PR #941 se cerró sin fusionar; se incorpora solo su mejora pequeña de fallback neutral en el motor de pronunciación. PR #940 es la fuente funcional principal.
 - PR [#975](https://github.com/luisequeira612-commits/bahasa-studio/pull/975) fusionada por squash en main el 28 nov 2026; merge commit `bdea93dcb2aedb0f569d8bcb885d742c4c27ffc9`. CI final: regresión y navegador success, calidad offline success y TypeScript success (Actions #46132176301/#46132176309). PR #940 cerrada como sustituida; PR #941 cerrada sin fusionar. No se alteran currículo, IndexedDB v1, backup JSON v3 ni dependencias.
 - Fuentes: PR #940, #941 y #975; `main` base `47032363d753f13a7fde2ff1a40a737df8acf793`; 28 nov 2026.
+
+
+## 2026-11-28 — Corrección de puntuación en prompts de traducción B1 inglés
+- Rama `fix/en-b1-translation-prompt-punctuation-20261128`: corrige 64 instrucciones afirmativas `Elige la traducción de «…»?` a punto final en B1 U37–U52 (14 + 20 + 20 + 10); no cambia vocabulario, traducciones, ejercicios ni disponibilidad.
+- Añade regresión que recorre los 52 bloques B1 y sus ejercicios directos/de lección. PR nueva basada en `main` para evitar arrastrar la historia obsoleta de #937; CI pendiente. Fuente: PR #937 y comparación de `main`/rama, 28 nov 2026.

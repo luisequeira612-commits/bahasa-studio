@@ -206,3 +206,9 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Se corrigieron 64 prompts afirmativos de traducción en B1 U37–U52 y se añadió una regresión que inspecciona los 52 bloques y sus ejercicios directos/de lección, incluyendo las variantes `»?` y `».?`.
 - CI del HEAD `ff6987aba95066a8a3eeb397ae77a6c909eb2748`: TypeScript, regresión (108/108 pasos) y calidad offline en success. Un timeout E2E SRS intermitente de la primera ejecución no se reprodujo en la repetición.
 - La antigua PR #937 se cerró como sustituida por #987. Sin cambios de disponibilidad, Service Worker, audio, vocabulario, traducciones, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## Cobertura CI de inglés B1 — 2026-11-28
+- La prueba `tests/en-us-b1-curriculum.test.cjs` añadida en PR #987 no estaba incluida en `quality:tests`; tampoco tenía un paso independiente en `regression.yml`.
+- Se incorpora al comando `quality:tests`, que ya ejecuta el workflow de regresión. Esto hace que la comprobación de los 52 bloques B1 y los prompts de traducción se ejecuten en CI futuro; no cambia el currículo ni el runtime.
+- Validación pendiente en el HEAD de esta PR: regresión completa, TypeScript y calidad offline.

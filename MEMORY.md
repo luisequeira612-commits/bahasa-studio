@@ -1150,3 +1150,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Cada unidad incorpora 12 entradas léxicas `not_checked`, cinco lecciones explícitas, 15 ejercicios de unidad y cuatro tipos de práctica (`mc`, `order`, `translate_es_target`, `fill`). Los repasos de unidades anteriores deben estar disponibles y ejercitarse activamente.
 - Manifiesto A1 planeado con U1–U9 en bloques `01-03`, `04-06` y `07-09`; mantiene `draft:true` e italiano `available:false`.
 - Sin cambios a activación runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI antes de cualquier fusión.
+
+
+## 2026-11-28 — Italiano A1 U10–U12 en implementación
+- Rama `feat/italian-a1-u10-u12-20261128`, creada desde el merge commit de PR #996 `f78d5f44789ffdc6354750449a0b0016d7102a38`.
+- U10 compras y pagos; U11 lugares de la ciudad; U12 transporte y direcciones.
+- Cada unidad tiene 12 entradas léxicas `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad; se conservan cuatro tipos de práctica y recuperación activa de vocabulario previo.
+- Manifiesto A1 se amplía a U1–U12 mediante cuatro bloques; `draft:true` y disponibilidad italiana `false` se conservan.
+- Regresión integrada cubre U1–U12. Sin cambios runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI.

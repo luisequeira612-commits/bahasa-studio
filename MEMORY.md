@@ -1099,5 +1099,8 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 
 
 ## 2026-11-28 — Corrección de puntuación en prompts de traducción B1 inglés
-- Rama `fix/en-b1-translation-prompt-punctuation-20261128`: corrige 64 instrucciones afirmativas `Elige la traducción de «…»?` a punto final en B1 U37–U52 (14 + 20 + 20 + 10); no cambia vocabulario, traducciones, ejercicios ni disponibilidad.
-- Añade regresión que recorre los 52 bloques B1 y sus ejercicios directos/de lección. PR nueva basada en `main` para evitar arrastrar la historia obsoleta de #937; CI pendiente. Fuente: PR #937 y comparación de `main`/rama, 28 nov 2026.
+- PR [#987](https://github.com/luisequeira612-commits/bahasa-studio/pull/987) fusionada por squash; merge commit `96f93ce53500fe113d3ffcb14ad6c6bf482fd502`.
+- Corrige 64 instrucciones afirmativas de traducción en B1 U37–U52 (14 + 20 + 20 + 10). La prueba de regresión recorre las 52 unidades B1 y detecta prompts terminados en `»?` o `».?`; no cambia vocabulario, traducciones ni disponibilidad.
+- CI del HEAD `ff6987aba95066a8a3eeb397ae77a6c909eb2748`: TypeScript success; regresión 108/108 success; calidad offline success. La primera ejecución tuvo un timeout E2E SRS intermitente; la repetición pasó completa.
+- PR [#937](https://github.com/luisequeira612-commits/bahasa-studio/pull/937) cerrada como sustituida. Sin cambios a audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- Fuentes: [PR #987](https://github.com/luisequeira612-commits/bahasa-studio/pull/987), [Regression #46186903225](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46186903225), [Type checks #46186903127](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46186903127), [merge commit](https://github.com/luisequeira612-commits/bahasa-studio/commit/96f93ce53500fe113d3ffcb14ad6c6bf482fd502); 28 nov 2026.

@@ -130,7 +130,7 @@ PR #984 fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. Defi
 
 ### PR7 — guía de incorporación (en implementación, rama `docs/language-onboarding-guide-20261128`)
 
-Crea `docs/AGREGAR_IDIOMA.md` con checklist técnico, curricular, audio, pruebas, accesibilidad, offline, disponibilidad y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
+Actualiza `docs/MULTILINGUAL_LANGUAGE_ONBOARDING.md` como checklist canónico y deja `docs/AGREGAR_IDIOMA.md` como índice hacia esa guía. Cubre catálogo, scaffolding, contenido A1–B2, verificación, audio, pruebas, accesibilidad, offline y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
 
 ### PR8 — revisión IA opcional
 

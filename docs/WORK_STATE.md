@@ -66,33 +66,35 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 **Archivos compartidos de PR2:** `package.json` y `MEMORY.md`; también se actualiza `docs/WORK_STATE.md`. No toca LanguageManager, tipos, currículos existentes, Service Worker, audio publicado, IndexedDB ni backup v3.
 
-### PR3 — validador común: implementación completada, revisión final
+### PR3 — validador común: completada y fusionada
 
-- Responsable: ChatGPT, por reasignación explícita del dueño. Rama: `feat/common-curriculum-validator-20261128`, basada en `main` `fc537c4bb75c364b954a675be41f863fc42c1aa2`. PR [#979](https://github.com/luisequeira612-commits/bahasa-studio/pull/979), todavía draft y sin fusionar.
-- Alcance: `scripts/validate-curriculum.mjs`, `tests/validate-curriculum.test.mjs`, `package.json`, `.github/workflows/regression.yml`, `docs/WORK_STATE.md` y `MEMORY.md`.
-- El validador recorre currículos modernos basados en manifiestos; el indonesio legacy conserva su auditoría separada. Solo se excluyen sus dos rutas conocidas (`./curriculum-a1.js` y `./curriculum-a2.js`); cualquier otra ruta fuera de `languages/` se reporta como insegura.
-- Baseline inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. CI sigue en modo report-only; `npm run validate -- --strict` permite comprobar el modo bloqueante cuando se resuelvan los hallazgos.
-- En el HEAD final `dc9caae1`, typecheck, regresión completa y Offline quality reports terminaron en success. La revisión detectó y corrigió un bypass potencial: antes, cualquier ruta de manifiesto fuera de `languages/` se omitía; ahora solo se omiten las dos rutas legacy explícitas de indonesio y se reportan rutas externas inesperadas. Las pruebas cubren rutas legacy/seguras/inseguras.
-- No modifica currículo authored, disponibilidad, audio, Service Worker, IndexedDB v1 ni backup JSON v3; no añade dependencias.
-- Contratos compartidos afectados: `package.json`, workflow de regresión y registro de pruebas; no modifica LanguageManager ni `types/guardi.d.ts`.
+- PR [#979](https://github.com/luisequeira612-commits/bahasa-studio/pull/979) fusionada por squash el 2026-11-28.
+- Commit de integración en `main`: `814ad5aee0eb1f680cae9fb860763e57ae78d8d1`.
+- HEAD validado: `b92ddf592480beaa617a643f2897f933c141f1dc`; regresión, typecheck y calidad offline terminaron en success. No hubo revisiones ni comentarios pendientes.
+- Añade `scripts/validate-curriculum.mjs`, `npm run validate`, pruebas unitarias y ejecución CI report-only con artefacto JSON.
+- Baseline: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores históricos de referencias PT-BR B1→A2 y 10 advertencias de opciones MC duplicadas PT-BR A1. Se mantienen visibles, sin corregir contenido automáticamente.
+- No modifica disponibilidad, contenido curricular, Service Worker, audio, IndexedDB v1 ni backup JSON v3; no añade dependencias.
 
-### Siguiente acción
+### SW/offline inglés — implementación en curso
 
-1. CI del HEAD `dc9caae1` confirmado: regresión, typecheck y Offline quality reports success; 101 pasos de test completados sin fallos.
-2. Diff revisado; baseline JSON generado; no hay revisiones ni comentarios pendientes.
-3. PR #979 queda lista para revisión y aprobación manual del dueño. No fusionar sin autorización explícita.
-4. Tras la fusión autorizada, la otra IA implementará primero la corrección acotada del Service Worker/offline, con prueba offline real y no regresión de los demás idiomas; PR9 queda después de esa reparación.
+- Hallazgo confirmado en `main`: LanguageManager declara inglés disponible, pero el precache estático del Service Worker contiene manifiestos/bloques PT-BR y omite los cuatro manifiestos y los 47 bloques curriculares ingleses.
+- La instalación limpia puede, por tanto, no disponer del currículo inglés sin conexión hasta que se haya visitado online y los recursos se hayan cacheado.
+- Rama autorizada: `fix/english-curriculum-offline-precache-20261128`.
+- Alcance actual: añadir los 51 recursos ingleses al app-shell precache y una prueba Playwright de instalación limpia que compruebe cada recurso y cargue A1–B2 offline. La prueba E2E PT-BR existente se conserva como no regresión.
+- Archivos de implementación: `service-worker.js` y `tests/pt-br-curriculum.e2e.test.cjs`. La documentación se actualiza en esta misma PR.
+- No modificar LanguageManager, manifiestos/bloques de currículo, inventarios de audio, IndexedDB v1 ni backup JSON v3.
+- Criterio de cierre: todos los 51 recursos existen y aparecen en el cache tras instalación limpia; A1 32/32, A2 40/40, B1 52/52 y B2 60/60 cargan con la red desconectada; prueba PT-BR y suites generales verdes.
 
 ## 5. Hoja de ruta de implementación
 
-Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. La reparación offline se prioriza por el hallazgo de posible fallo en el curso de inglés; no se mezcla con PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 (fusionada) → reparación Service Worker/offline (en curso) → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. La reparación offline se prioriza por el hallazgo de posible fallo en el curso de inglés; no se mezcla con PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
 | PR1 | Completada (fusionada #977) | Fuente única de configuración de idiomas y voces | Ninguna |
 | PR2 | Completada (fusionada #978) | Generador seguro de estructura de nuevo idioma | PR1 |
-| PR3 | Implementación completada; revisión final | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
-| SW/offline | Siguiente, tras fusionar PR3 | Diagnóstico y corrección acotada del Service Worker, primero reproducir el fallo y probar offline/no regresión | PR3 |
+| PR3 | Completada (fusionada #979) | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
+| SW/offline | En implementación | Precarga de manifiestos/bloques de inglés y E2E de instalación limpia offline | PR3 |
 | PR9 | Pendiente, después de SW/offline | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
 | PR4 | Pendiente | Reglas lingüísticas específicas por idioma | PR1 y PR3 |
 | PR5 | Pendiente | Reportes Markdown por idioma | PR3/PR4 |
@@ -189,3 +191,5 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 
 - 2026-11-28: creación de la hoja de ruta central y consolidación del plan PR1–PR9.
 - 2026-11-28: PR1 (#977) y PR2 (#978) fusionadas; PR3 reasignada a ChatGPT en `feat/common-curriculum-validator-20261128` por autorización explícita del dueño. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.
+
+- 2026-11-28: PR3 (#979) fusionada en `814ad5a`; se inicia la PR separada de precarga offline de inglés y prueba E2E de instalación limpia.

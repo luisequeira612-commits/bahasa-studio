@@ -1,7 +1,7 @@
 ## 2026-11-28 — Estado central del plan multiidioma
 - Fuente de verdad para fases PR1–PR9, dependencias, decisiones, archivos reservados y traspaso entre IAs: [docs/WORK_STATE.md](docs/WORK_STATE.md). Leerlo al iniciar cada sesión junto con AGENTS.md y SKILL.md.
 - Orden aprobado: pt-BR → en → it → fr → de → nl → ru → ko → ja. Indonesio es el curso existente, no un idioma nuevo de la cola.
-- PR1 (#977) y PR2 (#978) fusionadas. PR3 (#979) lista para aprobación: HEAD `dc9caae1`, regresión (101 pasos), typecheck y Offline quality reports success; sin revisiones/comentarios pendientes. Baseline report-only: 4 referencias PT-BR B1→A2 y 10 avisos MC PT-BR A1. Tras merge autorizado, priorizar PR separada de Service Worker/offline; PR9 queda después.
+- PR1 (#977), PR2 (#978) y PR3 (#979) fusionadas. PR3 commit `814ad5aee0eb1f680cae9fb860763e57ae78d8d1`; CI del HEAD `b92ddf5` verde. Baseline del validador report-only: 4 referencias PT-BR B1→A2 y 10 avisos MC PT-BR A1. Siguiente fase: PR separada para precargar los 4 manifiestos + 47 bloques ingleses en Service Worker y probar instalación limpia A1–B2 offline; después PR9.
 - PR #948 (revisión editorial en-US B2): al reconstruir sobre `main`, sus 17 archivos curriculares y la prueba editorial ya coincidían con el contenido integrado. Se conserva únicamente la corrección pendiente del test E2E de Aprender y los triggers `push` para `review/**`; validar el nuevo HEAD antes de cerrar o fusionar.
 
 ## 2026-11-27 — Texto de ayuda de lección independiente del idioma

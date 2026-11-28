@@ -138,3 +138,62 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
   await new Promise(resolve=>server.close(resolve));
  }
 });
+
+
+function englishCurriculumAssets(){
+ const levels=['a1','a2','b1','b2'];
+ return levels.flatMap(level=>{
+  const relativeManifest='languages/en/curriculum/'+level+'/index.js';
+  const source=fs.readFileSync(path.join(root,relativeManifest),'utf8');
+  const blocks=Array.from(source.matchAll(/path\s*:\s*'([^']+)'/g),match=>match[1]);
+  return ['./'+relativeManifest,...blocks];
+ });
+}
+
+test('Playwright: instala desde cero y carga todo el currículo inglés A1-B2 sin conexión', {timeout:180000}, async()=>{
+ const expectedAssets=englishCurriculumAssets();
+ assert.equal(expectedAssets.length,51,'los cuatro manifiestos y todos sus bloques deben estar inventariados');
+ const server=await startServer();
+ const address=server.address();
+ const browser=await chromium.launch({headless:true});
+ try{
+  const context=await browser.newContext();
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:'+address.port+'/tests/pt-br-curriculum-harness.html');
+  await page.evaluate(()=>window.pilotHarnessReady);
+  await page.evaluate(async()=>{
+   await navigator.serviceWorker.register('/service-worker.js');
+   await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  const missing=await page.evaluate(async assets=>{
+   const cache=await caches.open('bahasa-studio-v3.8.168');
+   const missing=[];
+   for(const asset of assets){
+    const cached=await cache.match(new URL(asset,location.origin+'/').href);
+    if(!cached) missing.push(asset);
+   }
+   return missing;
+  },expectedAssets);
+  assert.deepEqual(missing,[],'la instalación limpia debe precargar cada manifiesto y bloque inglés');
+  await context.setOffline(true);
+  const loaded=await page.evaluate(async()=>{
+   const levels=['A1','A2','B1','B2'];
+   return Promise.all(levels.map(async level=>{
+    const curriculum=await CurriculumLoader.load('en',level);
+    return {level,totalUnits:curriculum.totalUnits,loadedUnits:curriculum.units.length};
+   }));
+  });
+  assert.deepEqual(loaded,[
+   {level:'A1',totalUnits:32,loadedUnits:32},
+   {level:'A2',totalUnits:40,loadedUnits:40},
+   {level:'B1',totalUnits:52,loadedUnits:52},
+   {level:'B2',totalUnits:60,loadedUnits:60}
+  ]);
+  await context.close();
+ }finally{
+  await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+});

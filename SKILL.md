@@ -9,14 +9,14 @@ description: Flujo de trabajo para modificar la app Bahasa Studio (idiomas estil
 Cualquier tarea sobre el repo: lecciones nuevas, correcciones de vocabulario, cambios de interfaz, scripts de auditoría, tutor, estadísticas, repaso o preparación para más idiomas.
 
 ## Procedimiento
-1. Lee AGENTS.md y MEMORY.md; luego solo los archivos relacionados con la tarea.
-2. Resume brevemente el alcance. Respeta siempre la instrucción específica vigente del dueño: para el curso inglés en-US, crear PRs por bloques de 4–8 unidades y no fusionarlas sin aprobación expresa.
-3. Crea una rama con nombre descriptivo (ej. feat/tutor-conversacional).
+1. Lee AGENTS.md, MEMORY.md, docs/WORK_STATE.md y este SKILL.md; después abre solo los archivos relacionados con la tarea.
+2. Comprueba en WORK_STATE la fase activa, dependencias, PR abierta y archivos reservados. Resume el alcance y respeta las decisiones explícitas más recientes del dueño.
+3. No crees ramas ni PRs sin autorización expresa. Mantén una sola PR de implementación abierta a la vez salvo autorización distinta. Si otra IA tiene archivos reservados, no los edites ni hagas push sobre ellos.
 4. Haz el cambio más pequeño que cumpla el objetivo.
-5. Verifica: que la app cargue, que funcione offline, que IndexedDB y el backup v3 no cambien, y que el CI pase.
-6. Abre el PR con: qué cambió, archivos, cómo se probó, riesgos.
-7. Actualiza MEMORY.md en el mismo PR (obligatorio), editando solo las secciones que cambiaron.
-8. Comprueba el CI del último commit, confirma que no haya revisiones/comentarios ni problemas pendientes y fusiona la PR; informa del resultado.
+5. Verifica: que la app cargue, que funcione offline, que IndexedDB y el backup v3 no cambien, y que el CI pase, según corresponda.
+6. Toda PR debe indicar qué cambió, archivos, pruebas, riesgos y contratos compartidos afectados.
+7. Actualiza MEMORY.md y docs/WORK_STATE.md cuando cambie el estado del trabajo, dentro del mismo PR/cambio documental.
+8. Comprueba CI del último commit y revisiones/comentarios. Nunca fusiones sin autorización manual explícita del dueño, aunque los checks estén verdes.
 
 ## Reglas para lecciones nuevas
 - Vocabulario básico y de alta frecuencia primero; repetirlo en distintos contextos dentro de la unidad.
@@ -42,8 +42,8 @@ Cualquier tarea sobre el repo: lecciones nuevas, correcciones de vocabulario, ca
 ## Reglas de escalabilidad
 - Todo debe seguir siendo estático, offline y gratis: cero backend, cero cuentas, cero costos.
 - No agregar nada que obligue a otra persona a crear cuentas o pagar.
-- La secuencia curricular está aprobada: pt-BR → en → it → fr → de → nl → ru → ja → ko → id.
-- Completar A1, A2, B1 y B2 de un idioma antes de comenzar el siguiente. El siguiente piloto es portugués brasileño A1, después de terminar la fase 3.
+- La secuencia curricular aprobada es: pt-BR → en → it → fr → de → nl → ru → ko → ja. Indonesio (id) es el curso existente, no un idioma nuevo en esa cola. Completar A1–B2 antes de empezar el siguiente.
+- Completar A1, A2, B1 y B2 de un idioma antes de comenzar el siguiente. El siguiente piloto es portugués brasileño A1, después de terminar la fase 3. Consultar docs/WORK_STATE.md para el plan de fases PR1–PR9 y su estado vigente.
 - Los códigos del LanguageManager son catálogo técnico; no habilitar un idioma sin contenido completo y pruebas. Actualmente solo indonesio está disponible.
 - Mantener UI, navegación y explicaciones en español; todo código y datos nuevos deben ser independientes del idioma.
 - Preservar IndexedDB v1 y backup JSON v3 mediante compatibilidad y pruebas; no hacer migraciones destructivas.

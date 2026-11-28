@@ -1,3 +1,8 @@
+## 2026-11-28 — Estado central del plan multiidioma
+- Fuente de verdad para fases PR1–PR9, dependencias, decisiones, archivos reservados y traspaso entre IAs: [docs/WORK_STATE.md](docs/WORK_STATE.md). Leerlo al iniciar cada sesión junto con AGENTS.md y SKILL.md.
+- Orden aprobado: pt-BR → en → it → fr → de → nl → ru → ko → ja. Indonesio es el curso existente, no un idioma nuevo de la cola.
+- PR1 sigue en PR #977, rama `refactor/language-config-single-source-20261128`; no fusionar sin autorización manual expresa. El CI del último commit debe volver a comprobarse después de cualquier cambio documental.
+
 ## 2026-11-27 — Texto de ayuda de lección independiente del idioma
 - Tras la prueba manual del usuario, el audio PT-BR quedó confirmado como funcional. Se detectó que el texto de ayuda bajo «Palabras nuevas» aún decía «en indonesio»; se corrigió a una instrucción neutral para todos los cursos y se añadió una prueba de regresión específica.
 - 2026-11-27 — El primer CI de PR #943 detectó dos aserciones antiguas en `tests/regression.test.cjs` que exigían literalmente la frase «en indonesio». Se actualizaron ambas para exigir la indicación neutral y rechazar el texto antiguo; se mantiene la prueba de traducción segura y la prueba específica de neutralidad. Reejecutar CI antes de integrar.

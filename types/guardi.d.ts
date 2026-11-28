@@ -5,6 +5,18 @@
 type GuardiLanguageCode = 'pt-BR' | 'en' | 'it' | 'fr' | 'de' | 'nl' | 'ru' | 'ja' | 'ko' | 'id';
 type GuardiCefrLevel = 'A1' | 'A2' | 'B1' | 'B2';
 type GuardiVoiceStatus = 'configured' | 'candidate' | 'unverified';
+type GuardiWritingSystem = 'latin' | 'cyrillic' | 'japanese' | 'hangul';
+type GuardiReadingAid = 'none' | 'optional';
+type GuardiAudioPolicy = 'recorded' | 'device_speech' | 'planned' | 'none';
+
+interface GuardiPiperVoiceConfig {
+    readonly engine: 'piper';
+    readonly model: string;
+    readonly repository: string;
+    readonly modelPath: string;
+    readonly revision: string;
+    readonly attribution: string;
+}
 
 interface GuardiValidationResult {
     readonly valid: boolean;
@@ -16,6 +28,11 @@ interface GuardiLanguageConfig {
     readonly locale: string;
     readonly name: string;
     readonly flag: string;
+    readonly writingSystem: GuardiWritingSystem;
+    readonly readingAid: GuardiReadingAid;
+    readonly audioPolicy: GuardiAudioPolicy;
+    readonly piper: Readonly<GuardiPiperVoiceConfig>;
+    /** Backward-compatible alias derived from piper.model. */
     readonly piperVoice: string;
     readonly voiceStatus: GuardiVoiceStatus;
     readonly audioPath: string;

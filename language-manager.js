@@ -5,17 +5,17 @@
     const STORAGE_KEY = 'guardi_active_language';
     /** @type {Readonly<Record<GuardiLanguageCode, GuardiLanguageConfig>>} */
     const LANGUAGES = Object.freeze({
-        'pt-BR': Object.freeze({ code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', flag: '🇧🇷', piperVoice: 'pt_BR-faber-medium', voiceStatus: 'candidate', audioMode: 'speechSynthesis', voiceFallbackLocales: Object.freeze(['pt-PT']), audioPath: './audio/pt-BR/', testPhrase: 'olá', curriculum: Object.freeze({ A1: './languages/pt-BR/curriculum/a1/index.js', A2: './languages/pt-BR/curriculum/a2/index.js', B1: './languages/pt-BR/curriculum/b1/index.js', B2: './languages/pt-BR/curriculum/b2/index.js' }), available: true }),
-        en: Object.freeze({ code: 'en', locale: 'en-US', name: 'Inglés', flag: '🇺🇸', piperVoice: 'en_US-lessac-medium', voiceStatus: 'unverified', audioPath: './audio/en/', curriculum: Object.freeze({ A1: './languages/en/curriculum/a1/index.js', A2: './languages/en/curriculum/a2/index.js', B1: './languages/en/curriculum/b1/index.js', B2: './languages/en/curriculum/b2/index.js' }), available: true }),
-        it: Object.freeze({ code: 'it', locale: 'it-IT', name: 'Italiano', flag: '🇮🇹', piperVoice: 'it_IT-riccardo-x_low', voiceStatus: 'unverified', audioPath: './audio/it/', curriculum: Object.freeze({}), available: false }),
-        fr: Object.freeze({ code: 'fr', locale: 'fr-FR', name: 'Francés', flag: '🇫🇷', piperVoice: 'fr_FR-upmc-medium', voiceStatus: 'candidate', audioPath: './audio/fr/', curriculum: Object.freeze({}), available: false }),
-        de: Object.freeze({ code: 'de', locale: 'de-DE', name: 'Alemán', flag: '🇩🇪', piperVoice: 'de_DE-thorsten', voiceStatus: 'unverified', audioPath: './audio/de/', curriculum: Object.freeze({}), available: false }),
-        nl: Object.freeze({ code: 'nl', locale: 'nl-NL', name: 'Neerlandés', flag: '🇳🇱', piperVoice: 'nl_NL-mls-medium', voiceStatus: 'candidate', audioPath: './audio/nl/', curriculum: Object.freeze({}), available: false }),
-        ru: Object.freeze({ code: 'ru', locale: 'ru-RU', name: 'Ruso', flag: '🇷🇺', piperVoice: 'ru_RU-ruslan-medium', voiceStatus: 'candidate', audioPath: './audio/ru/', curriculum: Object.freeze({}), available: false }),
-        ja: Object.freeze({ code: 'ja', locale: 'ja-JP', name: 'Japonés', flag: '🇯🇵', piperVoice: 'ja_JP', voiceStatus: 'unverified', audioPath: './audio/ja/', curriculum: Object.freeze({}), available: false }),
-        ko: Object.freeze({ code: 'ko', locale: 'ko-KR', name: 'Coreano', flag: '🇰🇷', piperVoice: 'ko_KR-kss-medium', voiceStatus: 'unverified', audioPath: './audio/ko/', curriculum: Object.freeze({}), available: false }),
-        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', piperVoice: 'id_ID-news_tts-medium', voiceStatus: 'configured', audioPath: './audio/id/', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), testPhrase: 'terima kasih', available: true })
-    });
+        'pt-BR': Object.freeze({ code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', flag: '🇧🇷', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'device_speech', piper: Object.freeze({ engine: 'piper', model: 'pt_BR-faber-medium', repository: 'rhasspy/piper-voices', modelPath: 'pt/pt_BR/faber/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Brazilian Portuguese Faber voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioMode: 'speechSynthesis', voiceFallbackLocales: Object.freeze(['pt-PT']), audioPath: './audio/pt-BR/', testPhrase: 'olá', curriculum: Object.freeze({ A1: './languages/pt-BR/curriculum/a1/index.js', A2: './languages/pt-BR/curriculum/a2/index.js', B1: './languages/pt-BR/curriculum/b1/index.js', B2: './languages/pt-BR/curriculum/b2/index.js' }), available: true }),
+        en: Object.freeze({ code: 'en', locale: 'en-US', name: 'Inglés', flag: '🇺🇸', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'en_US-lessac-medium', repository: 'rhasspy/piper-voices', modelPath: 'en/en_US/lessac/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper American English Lessac voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/en/', curriculum: Object.freeze({ A1: './languages/en/curriculum/a1/index.js', A2: './languages/en/curriculum/a2/index.js', B1: './languages/en/curriculum/b1/index.js', B2: './languages/en/curriculum/b2/index.js' }), available: true }),
+        it: Object.freeze({ code: 'it', locale: 'it-IT', name: 'Italiano', flag: '🇮🇹', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'it_IT-riccardo-x_low', repository: 'rhasspy/piper-voices', modelPath: 'it/it_IT/riccardo/x_low', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Italian Riccardo voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/it/', curriculum: Object.freeze({}), available: false }),
+        fr: Object.freeze({ code: 'fr', locale: 'fr-FR', name: 'Francés', flag: '🇫🇷', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'fr_FR-upmc-medium', repository: 'rhasspy/piper-voices', modelPath: 'fr/fr_FR/upmc/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper French UPMC voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioPath: './audio/fr/', curriculum: Object.freeze({}), available: false }),
+        de: Object.freeze({ code: 'de', locale: 'de-DE', name: 'Alemán', flag: '🇩🇪', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'de_DE-thorsten-medium', repository: 'rhasspy/piper-voices', modelPath: 'de/de_DE/thorsten/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper German Thorsten voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/de/', curriculum: Object.freeze({}), available: false }),
+        nl: Object.freeze({ code: 'nl', locale: 'nl-NL', name: 'Neerlandés', flag: '🇳🇱', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'nl_NL-mls-medium', repository: 'rhasspy/piper-voices', modelPath: 'nl/nl_NL/mls/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Dutch MLS voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioPath: './audio/nl/', curriculum: Object.freeze({}), available: false }),
+        ru: Object.freeze({ code: 'ru', locale: 'ru-RU', name: 'Ruso', flag: '🇷🇺', writingSystem: 'cyrillic', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ru_RU-ruslan-medium', repository: 'rhasspy/piper-voices', modelPath: 'ru/ru_RU/ruslan/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Russian Ruslan voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioPath: './audio/ru/', curriculum: Object.freeze({}), available: false }),
+        ja: Object.freeze({ code: 'ja', locale: 'ja-JP', name: 'Japonés', flag: '🇯🇵', writingSystem: 'japanese', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ja_JP-hi_fi_captain-medium', repository: 'rhasspy/piper-voices', modelPath: 'ja/ja_JP/hi_fi_captain/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Japanese Hi-Fi Captain voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ja/', curriculum: Object.freeze({}), available: false }),
+        ko: Object.freeze({ code: 'ko', locale: 'ko-KR', name: 'Coreano', flag: '🇰🇷', writingSystem: 'hangul', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ko_KR-kss-medium', repository: 'rhasspy/piper-voices', modelPath: 'ko/ko_KR/kss/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Korean KSS voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ko/', curriculum: Object.freeze({}), available: false }),
+        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'recorded', piper: Object.freeze({ engine: 'piper', model: 'id_ID-news_tts-medium', repository: 'rhasspy/piper-voices', modelPath: 'id/id_ID/news_tts/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Indonesian news_tts voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'configured', audioPath: './audio/id/', audioMode: 'recorded', testPhrase: 'terima kasih', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), available: true })
+    });;
     /**
      * Validate one language registry entry without requiring every CEFR level to exist.
      * Partial catalog entries are intentional while a course is still being prepared.
@@ -28,11 +28,29 @@
             return Object.freeze({ valid: false, errors: Object.freeze(['config_not_object']) });
         }
         const config = /** @type {Record<string, unknown>} */ (value);
-        const requiredStrings = ['code', 'locale', 'name', 'flag', 'piperVoice', 'audioPath'];
+        const requiredStrings = ['code', 'locale', 'name', 'flag', 'audioPath'];
         for (const field of requiredStrings) {
             if (typeof config[field] !== 'string' || !config[field].trim()) errors.push(field + '_required');
         }
         if (typeof config.code === 'string' && !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(config.code)) errors.push('code_invalid');
+        if (typeof config.piperVoice !== 'string' || !config.piperVoice.trim()) errors.push('piperVoice_required');
+        if (!['latin', 'cyrillic', 'japanese', 'hangul'].includes(String(config.writingSystem))) errors.push('writingSystem_invalid');
+        if (!['none', 'optional'].includes(String(config.readingAid))) errors.push('readingAid_invalid');
+        if (!['recorded', 'device_speech', 'planned', 'none'].includes(String(config.audioPolicy))) errors.push('audioPolicy_invalid');
+        if (!config.piper || typeof config.piper !== 'object' || Array.isArray(config.piper)) {
+            errors.push('piper_required');
+        } else {
+            const piper = /** @type {Record<string, unknown>} */ (config.piper);
+            for (const field of ['model', 'repository', 'modelPath', 'revision', 'attribution']) {
+                if (typeof piper[field] !== 'string' || !piper[field].trim()) errors.push('piper_' + field + '_required');
+            }
+            if (piper.engine !== 'piper') errors.push('piper_engine_invalid');
+            if (typeof piper.modelPath === 'string' && (piper.modelPath.startsWith('/') || piper.modelPath.includes('..'))) {
+                errors.push('piper_modelPath_invalid');
+            }
+        }
+        if (config.audioPolicy === 'recorded' && config.audioMode !== 'recorded') errors.push('audioPolicy_mode_mismatch');
+        if (config.audioPolicy === 'device_speech' && config.audioMode !== 'speechSynthesis') errors.push('audioPolicy_mode_mismatch');
         if (!['configured', 'candidate', 'unverified'].includes(String(config.voiceStatus))) errors.push('voiceStatus_invalid');
         if (typeof config.available !== 'boolean') errors.push('available_required');
         if (typeof config.audioPath === 'string' && !config.audioPath.startsWith('./audio/')) errors.push('audioPath_invalid');

@@ -16,6 +16,7 @@ def text_hash(text: str) -> str:
     return hashlib.sha1(normalize(text).encode("utf-8")).hexdigest()[:12]
 
 def load_config() -> dict:
+    subprocess.run(["node", str(ROOT / "scripts" / "export-audio-voices.mjs"), "--check"], cwd=ROOT, check=True)
     data = json.loads(CONFIG.read_text(encoding="utf-8"))
     if not data:
         raise RuntimeError("audio-voices.json está vacío")

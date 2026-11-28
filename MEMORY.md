@@ -1117,3 +1117,9 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 
 ## 2026-11-28 — CI Phase 5B
 - La prueba `tests/learning-screen-phase-5b.e2e.test.cjs` ya se ejecuta en su paso dedicado de `regression.yml`; se retira de `quality:tests` para evitar duplicar el mismo E2E en un mismo workflow y provocar fallo por estado SRS compartido en la segunda ejecución. La cobertura CI sigue presente una vez.
+
+
+## 2026-11-28 — Inicio de preparación de italiano A1
+- PR #625 cerrada como supersedida, sin merge: sus 44 IDs ya tienen MP3/Opus y hashes en main; no portar la rama Piper antigua. La rama histórica se conserva.
+- Con PR #991 integrada y cero PR abiertas, comienza la cola aprobada de idiomas nuevos por italiano (it). La rama `feat/italian-curriculum-scaffold-20261128` crea únicamente borradores vacíos A1–B2; no añade lecciones, no registra rutas curriculares ni habilita el idioma.
+- Siguiente paso tras validar este scaffold: definir el plan didáctico A1 y autorizar contenido por lotes, con 5–6 lecciones explícitas por unidad, fuentes trazables y estados conservadores.

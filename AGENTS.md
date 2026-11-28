@@ -3,7 +3,8 @@
 ## Antes de hacer cualquier cosa
 1. Lee MEMORY.md (estado actual, decisiones, pendientes).
 2. Lee SKILL.md (cómo se trabaja en este proyecto).
-3. Si lo que te pido contradice esos archivos, avísame antes de actuar.
+3. Lee docs/WORK_STATE.md (fases, PR activa, archivos reservados y traspaso entre IAs).
+4. Si lo que te pido contradice esos archivos, aplica las decisiones explícitas más recientes del dueño; si la contradicción no se resuelve, avisa antes de actuar.
 
 ## Qué es este proyecto
 App web para aprender idiomas, estilo Duolingo, alojada en GitHub Pages. Hoy tiene el curso de indonesio. Es de uso personal; quizá un día la comparta gratis con amigos o una comunidad de nicho, pero no es un producto comercial. El objetivo es que quede lo mejor posible con los recursos disponibles, así que toda propuesta debe ser proporcionada. El dueño trabaja desde el celular.
@@ -40,7 +41,7 @@ No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actua
 - Todo código y estructura de datos nuevos deben ser independientes del idioma: no introducir textos, rutas, nombres de archivo, identificadores ni reglas fijas que solo funcionen para el indonesio.
 - No hacer ahora una refactorización general ni migrar el currículo existente. El alcance es preventivo: evitar nuevas dependencias del indonesio al añadir o modificar código y datos, de modo que incorporar inglés no exija una reestructuración grande.
 - Cuando un PR afecte esta hoja de ruta, la arquitectura multiidioma o la preparación para inglés, debe registrar la hoja de ruta vigente y cualquier impacto o desviación en MEMORY.md y en la descripción del PR.
-- Esta regla no autoriza activar cursos sin contenido completo y pruebas; no existe todavía un orden aprobado para los idiomas nuevos.
+- Esta regla no autoriza activar cursos sin contenido completo y pruebas. El orden curricular de los nueve idiomas nuevos está aprobado y registrado en esta sección y en docs/WORK_STATE.md.
 
 
 ### Núcleo multiidioma — implementación técnica gradual
@@ -89,12 +90,15 @@ No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actua
 - El temario A1 de inglés americano (en-US), 32 unidades, está aprobado. Implementar A1 en PRs de 4–8 unidades; no fusionar ninguna PR de inglés hasta que el dueño lo apruebe expresamente. Mantener en.available:false y el curso como «Próximamente» hasta que apruebe la publicación del nivel.
 - Esta directiva específica prevalece sobre la autorización general de fusión automática que aparece en la sección Git. No modifica la secuencia de idiomas ni autoriza cambios a PT-BR u otros cursos.
 
-## Git
+## Git y coordinación entre IAs
 - Nunca trabajar en main. Una rama por cambio y un pull request.
-- La autorización general para crear y fusionar PRs no prevalece sobre instrucciones específicas del dueño: para inglés en-US, no fusionar sin aprobación expresa. Fusiona únicamente cuando el CI del último commit esté completamente verde y no haya revisiones, comentarios ni problemas pendientes; informa siempre del resultado.
-- Si el CI falla, no fusionar: diagnosticar y corregir en la misma rama.
-- Cada PR incluye: qué cambió, archivos tocados, cómo se probó, riesgos.
-- Cada PR actualiza MEMORY.md. Sin excepción.
+- No crear ramas ni PRs de implementación sin autorización expresa del dueño. Mantener una sola PR de implementación abierta a la vez, salvo autorización explícita distinta.
+- No fusionar ninguna PR sin autorización manual explícita del dueño, aunque el CI esté verde. Para inglés en-US se mantiene además la aprobación específica de publicación.
+- Antes de fusionar, exigir CI completamente verde en el último commit y ausencia de revisiones, comentarios o problemas pendientes. Si el CI falla, diagnosticar y corregir en la misma rama.
+- Cada PR incluye: qué cambió, archivos tocados, cómo se probó y riesgos. Cada PR actualiza MEMORY.md. Sin excepción.
+- Al comenzar cada sesión, leer docs/WORK_STATE.md además de MEMORY.md y SKILL.md. Ese documento es la fuente de continuidad de fases, PR activa, dependencias y archivos reservados.
+- Para trabajo de varias IAs, declarar fase, objetivo, rama/PR y archivos antes de editar. No editar ni hacer push a archivos reservados por otra IA. Mientras haya una PR activa, las otras IAs pueden investigar o revisar en solo lectura; no abrir PR paralelas de implementación sin autorización del dueño.
+- Al terminar una fase o cambiar el estado de una PR, actualizar docs/WORK_STATE.md y MEMORY.md en la misma PR/cambio documental.
 
 ## Contenido en indonesio y verificación (el proyecto NO se detiene)
 Contexto: no hay hablante nativo que valide el contenido, y la API secundaria de KBBI puede fallar o dar resultados dudosos. Eso NO es motivo para detener el proyecto ni bloquear PRs. El contenido sigue avanzando, pero con estados honestos:

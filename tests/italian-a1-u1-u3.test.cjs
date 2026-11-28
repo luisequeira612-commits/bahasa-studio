@@ -65,6 +65,8 @@ test('Italian A1 U1-U3 have five explicit lessons and four practice types', () =
       unit.id + ' must introduce every unit vocabulary item exactly once and in order'
     );
 
+
+    for (const id of introduced) previouslyIntroduced.add(id);
     assert.deepEqual(
       [...new Set(unit.exercises.map(exercise => exercise.type))].sort(),
       ['fill', 'mc', 'order', 'translate_es_target'],

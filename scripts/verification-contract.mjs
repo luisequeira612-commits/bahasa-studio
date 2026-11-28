@@ -1,6 +1,6 @@
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const nonEmpty = value => typeof value === 'string' && value.trim().length > 0;
-const normalizeLocator = value => value.normalize('NFC').trim().replace(/\\/+$/, '').toLocaleLowerCase();
+const normalizeLocator = value => value.normalize('NFC').trim().replace(/\/+$/, '').toLocaleLowerCase();
 
 const CURRENT_STATUSES = new Set(['not_checked', 'cross_checked', 'verified_primary']);
 const LEGACY_STATUS_ALIASES = new Set(['cross_checked_secondary']);

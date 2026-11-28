@@ -13,7 +13,7 @@ function loadItalianA1() {
   );
   const sandbox = { window: {}, globalThis: {} };
   vm.runInNewContext(source, sandbox, { timeout: 5000 });
-  return sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1['01-03'].units;
+  return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1['01-03'].units);
 }
 
 test('Italian A1 U1-U3 have five explicit lessons and four practice types', () => {

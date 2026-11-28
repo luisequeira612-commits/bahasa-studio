@@ -1113,3 +1113,7 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - PR #882 contiene ejemplos PT-BR B2 anteriores al contenido actual; #883/#885 repiten bloques ya integrados. No fusionar estas ramas.
 - PR #739/#637/#598 son snapshots documentales antiguos y no deben integrarse encima de MEMORY actual.
 - PR #938/#939 se reconstruyen desde main en una nueva PR combinada: auditoría estructural en-US y cola editorial humana de 4.922 elementos. No certifica naturalidad/MCER ni cambia estados not_checked; sin servicios externos.
+
+
+## 2026-11-28 — CI Phase 5B
+- La prueba `tests/learning-screen-phase-5b.e2e.test.cjs` ya se ejecuta en su paso dedicado de `regression.yml`; se retira de `quality:tests` para evitar duplicar el mismo E2E en un mismo workflow y provocar fallo por estado SRS compartido en la segunda ejecución. La cobertura CI sigue presente una vez.

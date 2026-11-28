@@ -46,6 +46,6 @@ PR #973 añade el manifiesto B2, registra los cuatro manifiestos en `language-ma
 
 ## Gate de la cadena histórica (cerrado / sustituido)
 
-Los cinco puntos siguientes describían el gate previo a la publicación. Se conservan como registro histórico, no como tareas pendientes: la integración del inglés A1–B2 está en `main`, la aplicación lo declara disponible, y la carga offline de instalación limpia se cubrió en PR #980. La PR #989 incorporó la regresión B1 a la ejecución automática de CI.
+Los requisitos enumerados en la versión anterior describían el gate previo a la publicación. Se conservan aquí como contexto histórico, no como tareas pendientes: la integración del inglés A1–B2 está en `main`, la aplicación lo declara disponible, y la carga offline de instalación limpia se cubrió en PR #980. La PR #989 incorporó la regresión B1 a la ejecución automática de CI.
 
 No reabrir esta cadena ni interpretar «No fusionar ni publicar sin aprobación expresa» como una instrucción vigente: esa nota pertenecía al flujo histórico de PR #973 y quedó superada por las decisiones e integraciones posteriores.

@@ -59,7 +59,7 @@ test('Italian A1 U1-U3 have five explicit lessons and four practice types', () =
 
     assert.deepEqual(
       [...introduced],
-      unit.vocab.map(word => word.id),
+      Array.from(unit.vocab, word => word.id),
       unit.id + ' must introduce every unit vocabulary item exactly once and in order'
     );
 

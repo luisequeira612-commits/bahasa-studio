@@ -1,7 +1,7 @@
 ## 2026-11-28 — PR1: configuración única de idiomas y voces
 - En curso: `LanguageManager` será la fuente de verdad para sistema de escritura, apoyo de lectura, política de audio y metadatos Piper; `tools/audio-voices.json` pasa a ser un manifiesto generado y comprobable. Se conserva el alias `piperVoice` y los contratos runtime existentes.
 - No cambiar disponibilidad de cursos, currículo, IndexedDB v1, backup JSON v3 ni dependencias. Orden curricular vigente acordado con el dueño: pt-BR → en → it → fr → de → nl → ru → ko → ja; Indonesio es el curso existente, no un idioma nuevo de la cola.
-- Rama `refactor/language-config-single-source-20261128` basada en main `5878f002`; CI y PR pendientes.
+- PR #977 abierta desde `refactor/language-config-single-source-20261128`, basada en main `5878f002`. El primer CI detectó una propiedad `audioMode` duplicada y tres pruebas que dependen del formato del catálogo; corregido en el commit `30d7990`. En ese commit, TypeScript, auditoría offline y `quality:local` pasaron; las pruebas de navegador/E2E seguían ejecutándose al actualizar esta memoria. No fusionar hasta que todo el CI esté verde y el dueño lo apruebe.
 
 ## 2026-11-27 — Texto de ayuda de lección independiente del idioma
 - Tras la prueba manual del usuario, el audio PT-BR quedó confirmado como funcional. Se detectó que el texto de ayuda bajo «Palabras nuevas» aún decía «en indonesio»; se corrigió a una instrucción neutral para todos los cursos y se añadió una prueba de regresión específica.

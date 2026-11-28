@@ -24,6 +24,8 @@ jobs:
         run: find . -type f -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Report authored lesson inventory (generated lessons excluded)
         run: npm run curriculum:lesson-inventory
+      - name: Run common curriculum validator (baseline/report-only)
+        run: npm run validate -- --json artifacts/curriculum-validation-baseline.json
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
 

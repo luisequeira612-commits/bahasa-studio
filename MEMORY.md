@@ -1,7 +1,7 @@
 ## 2026-11-28 — Estado central del plan multiidioma
 - Fuente de verdad para fases PR1–PR9, dependencias, decisiones, archivos reservados y traspaso entre IAs: [docs/WORK_STATE.md](docs/WORK_STATE.md). Leerlo al iniciar cada sesión junto con AGENTS.md y SKILL.md.
 - Orden aprobado: pt-BR → en → it → fr → de → nl → ru → ko → ja. Indonesio es el curso existente, no un idioma nuevo de la cola.
-- PR1 (#977) y PR2 (#978) fusionadas en `main` el 28 nov 2026. PR3 (validador común de currículo) está en desarrollo por otra IA, según coordinación del dueño; evitar tocar sus archivos reservados.
+- PR1 (#977) y PR2 (#978) fusionadas en `main` el 28 nov 2026. Por reasignación explícita del dueño, ChatGPT desarrolla PR3 (validador común) en `feat/common-curriculum-validator-20261128`; la otra IA queda disponible para PR9 cuando PR3 estabilice el contrato.
 - PR #948 (revisión editorial en-US B2): al reconstruir sobre `main`, sus 17 archivos curriculares y la prueba editorial ya coincidían con el contenido integrado. Se conserva únicamente la corrección pendiente del test E2E de Aprender y los triggers `push` para `review/**`; validar el nuevo HEAD antes de cerrar o fusionar.
 
 ## 2026-11-27 — Texto de ayuda de lección independiente del idioma

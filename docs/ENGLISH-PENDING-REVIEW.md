@@ -1,6 +1,8 @@
-# English — release readiness
+# English — historical release-readiness record
 
-Estado: **candidato técnicamente validado en PR #973**. Esta rama prepara la publicación, pero no se ha fusionado ni desplegado en `main`.
+> **Documento histórico, sustituido al 2026-11-28.** No usar esta página como estado actual ni como gate de publicación. Inglés A1–B2 ya está integrado y disponible en `main`; la corrección offline de instalación limpia se integró en PR #980 y la prueba de regresión B1 quedó protegida en CI mediante PR #989. La disponibilidad vigente se determina por `language-manager.js`, los manifiestos y el catálogo actual de la aplicación. El estado de publicación no equivale a certificación MCER ni a revisión lingüística nativa completa.
+
+Estado histórico: **candidato técnicamente validado en la antigua cadena de release PR #959/#964/#971/#972/#973**. La cadena y el gate que siguen se conservan como evidencia histórica; no describen ramas pendientes actuales.
 
 ## Alcance curricular
 
@@ -42,10 +44,8 @@ PR #973 añade el manifiesto B2, registra los cuatro manifiestos en `language-ma
 - La muestra editorial acordada (A1 U16, A2 U19, B1 U25 y B2 U29) está cerrada. Se corrigieron los dos desajustes pedagógicos encontrados y se añadieron pruebas. No abrir otra ronda de pulido estilístico.
 - Las repeticiones entre niveles se mantienen como reciclaje; el recuento de objetivos no debe presentarse como número de palabras únicas.
 
-## Gate final
+## Gate de la cadena histórica (cerrado / sustituido)
 
-1. CI verde en toda la cadena #959 → #964 → #971 → #972 → #973.
-2. Manifiestos A1–B2 y loader registrados y cubiertos por pruebas.
-3. README y selector reflejan Inglés A1–B2 como disponible en la rama de release.
-4. Audio ausente de forma explícita y compatible con el modo offline.
-5. PR #973 lista para revisión. **No fusionar ni publicar sin aprobación expresa.**
+Los cinco puntos siguientes describían el gate previo a la publicación. Se conservan como registro histórico, no como tareas pendientes: la integración del inglés A1–B2 está en `main`, la aplicación lo declara disponible, y la carga offline de instalación limpia se cubrió en PR #980. La PR #989 incorporó la regresión B1 a la ejecución automática de CI.
+
+No reabrir esta cadena ni interpretar «No fusionar ni publicar sin aprobación expresa» como una instrucción vigente: esa nota pertenecía al flujo histórico de PR #973 y quedó superada por las decisiones e integraciones posteriores.

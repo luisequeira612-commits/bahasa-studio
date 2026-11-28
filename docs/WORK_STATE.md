@@ -286,3 +286,14 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto se amplía a U1–U12 en cuatro bloques; `draft:true` e italiano `available:false` siguen intactos.
 - Regresión unificada renombrada a `tests/italian-a1-u1-u12.test.cjs` e incluida en `quality:tests`.
 - Sin cambios a `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Validar CI antes de fusionar.
+
+
+## 2026-11-28 — Italiano A1 U13–U15 en implementación
+
+- PR #997 fusionada por squash en `948a2c588484987cbd016cc8db3192e4f4c9c93a`; regresión 112/112, calidad offline 10/10 y TypeScript 8/8. La repetición del gate post-merge también pasó 112/112, confirmando que el timeout E2E SRS inicial fue transitorio.
+- Nueva rama: `feat/italian-a1-u13-u15-20261128`, basada en el merge commit #997.
+- Bloque `languages/it/curriculum/a1/units-13-15.js`: U13 trabajo y jornada; U14 estudios y aprendizaje (potere/dovere/volere); U15 aficiones, deporte y frecuencia.
+- Cada unidad contiene cinco lecciones explícitas, 12 entradas léxicas `not_checked` y 15 ejercicios. Cuatro tipos de práctica y recuperación activa.
+- Manifiesto se amplía a U1–U15 en cinco bloques; `draft:true` e italiano `available:false` siguen intactos.
+- Regresión unificada renombrada a `tests/italian-a1-u1-u15.test.cjs` e incluida en `quality:tests`.
+- Sin cambios a `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Validar CI antes de fusionar.

@@ -76,33 +76,42 @@ lesson('Lección 1: Artículos il, lo y la','Reconoce tres artículos definidos 
 mc(u5[0].id,'¿Qué artículo acompaña fratello?',['il','la','le'],0),
 mc(u5[1].id,'¿Qué artículo aparece en lo studente?',['il','lo','la'],1),
 mc(u5[2].id,'¿Qué artículo acompaña sorella?',['la','lo','i'],0),
+tr(u3[2].id,'Traduce «hermano».','fratello'),
+tr(u3[3].id,'Traduce «hermana».','sorella'),
 fill(u5[0].id,'Completa: ___ fratello è qui.','Il'),
 fill(u3[2].id,'Completa: Il ___ è qui.','fratello')
 ]),
 lesson('Lección 2: El artículo l’','Usa l’ delante de un nombre singular que comienza por vocal.','El artículo definido singular se elide en l’ ante vocal, tanto en masculino como en femenino: l’amico, l’amica.',[u5[3].id],[u4[2].id],[ 
 mc(u5[3].id,'¿Qué forma se escribe delante de amico?',['lo','l’','il'],1),
 fill(u5[3].id,'Completa: ___ amico è qui.','L’'),
-tr(u5[3].id,'Traduce la forma de artículo «el/la» ante vocal.','l’')
+tr(u5[3].id,'Traduce la forma de artículo «el/la» ante vocal.','l’'),
+tr(u4[2].id,'Traduce «italiano».','italiano')
 ]),
 lesson('Lección 3: Artículos plurales','Distingue i, gli y le en grupos nominales plurales.','I es masculino plural regular; gli se usa ante vocal y ciertos grupos consonánticos; le es femenino plural.',u5.slice(4,7).map(x=>x.id),[u3[2].id,u3[3].id],[ 
 mc(u5[4].id,'¿Qué artículo aparece en i fratelli?',['i','gli','le'],0),
 mc(u5[5].id,'¿Qué artículo aparece en gli studenti?',['i','gli','le'],1),
 mc(u5[6].id,'¿Qué artículo acompaña sorelle?',['gli','i','le'],2),
 order(u5[5].id,'Ordena: «Los estudiantes están aquí».',['qui','studenti','Gli','sono'],['Gli','studenti','sono','qui']),
-fill(u5[6].id,'Completa: ___ sorelle sono qui.','Le')
+fill(u5[6].id,'Completa: ___ sorelle sono qui.','Le'),
+tr(u3[2].id,'Traduce «hermano».','fratello'),
+tr(u3[3].id,'Traduce «hermana».','sorella')
 ]),
 lesson('Lección 4: Artículos indefinidos','Elige un, uno, una y un’ según el sustantivo.','Un se usa con muchos masculinos; uno ante s + consonante, z y ciertos grupos; una ante femenino; un’ ante femenino que empieza por vocal.',u5.slice(7,11).map(x=>x.id),[u4[0].id,u4[5].id],[ 
 mc(u5[7].id,'¿Qué forma acompaña paese?',['un','una','un’'],0),
 mc(u5[8].id,'¿Qué forma acompaña studente?',['un','uno','una'],1),
 mc(u5[9].id,'¿Qué forma acompaña lingua?',['uno','un’','una'],2),
 mc(u5[10].id,'¿Qué forma acompaña amica?',['un','un’','uno'],1),
-fill(u5[8].id,'Completa: ___ studente parla.','Uno')
+fill(u5[8].id,'Completa: ___ studente parla.','Uno'),
+tr(u4[0].id,'Traduce «país».','paese'),
+tr(u4[5].id,'Traduce «idioma».','lingua')
 ]),
 lesson('Lección 5: Singular y plural','Relaciona los artículos con el número y recupera sustantivos ya conocidos.','Los artículos concuerdan en género y número con el sustantivo. El plural de studente es studenti.',[u5[11].id],[u5[0].id,u5[2].id,u5[5].id,u4[10].id],[ 
 mc(u5[11].id,'¿Qué significa plurale?',['plural','singular','femenino'],0),
 mc(u5[5].id,'¿Qué artículo plural aparece en gli studenti?',['gli','le','la'],0),
 tr(u5[11].id,'Traduce «plural».','plurale'),
-fill(u4[10].id,'Completa: Lui è ___.','studente')
+fill(u4[10].id,'Completa: Lui è ___.','studente'),
+mc(u5[0].id,'¿Qué artículo aparece en il fratello?',['il','la','gli'],0),
+mc(u5[2].id,'¿Qué artículo aparece en la sorella?',['la','lo','i'],0)
 ])
 ];
 
@@ -125,7 +134,8 @@ const u6Lessons=[
 lesson('Lección 1: La casa','Nombra la casa y el tipo de vivienda.','Casa puede significar casa u hogar; appartamento nombra una vivienda en un edificio.',u6.slice(0,2).map(x=>x.id),[u2[10].id],[ 
 mc(u6[0].id,'¿Qué significa casa?',['casa / hogar','cocina','habitación'],0),
 tr(u6[1].id,'Traduce «apartamento».','appartamento'),
-fill(u6[1].id,'Completa: Abito in un ___.','appartamento')
+fill(u6[1].id,'Completa: Abito in un ___.','appartamento'),
+tr(u2[10].id,'Traduce «vivir / residir».','abitare')
 ]),
 lesson('Lección 2: Habitaciones','Identifica habitaciones de una vivienda.','Stanza es una habitación en sentido general; camera suele referirse al dormitorio. Cucina y bagno nombran espacios concretos.',u6.slice(2,6).map(x=>x.id),[],[
 mc(u6[2].id,'¿Qué significa stanza?',['habitación','puerta','cama'],0),
@@ -139,7 +149,9 @@ mc(u6[6].id,'¿Qué significa tavolo?',['mesa','silla','cama'],0),
 mc(u6[7].id,'¿Qué significa sedia?',['silla','mesa','puerta'],0),
 mc(u6[8].id,'¿Qué significa letto?',['cama','ventana','baño'],0),
 fill(u6[6].id,'Completa: Il ___ è in cucina.','tavolo'),
-fill(u6[7].id,'Completa: La ___ è qui.','sedia')
+fill(u6[7].id,'Completa: La ___ è qui.','sedia'),
+mc(u5[0].id,'¿Qué artículo acompaña un nombre masculino singular como fratello?',['il','la','le'],0),
+mc(u5[2].id,'¿Qué artículo acompaña un nombre femenino singular como sorella?',['la','lo','i'],0)
 ]),
 lesson('Lección 4: Puertas y ventanas','Reconoce elementos y objetos cotidianos de una vivienda.','Porta y finestra son nombres femeninos; chiave también es femenino.',u6.slice(9,12).map(x=>x.id),[],[
 mc(u6[9].id,'¿Qué significa porta?',['puerta','ventana','llave'],0),
@@ -152,7 +164,9 @@ order(u6[6].id,'Ordena: «La mesa está en la cocina».',['cucina','Il','tavolo'
 mc(u6[8].id,'¿Qué mueble se encuentra normalmente en una camera?',['letto','finestra','chiave'],0),
 tr(u6[0].id,'Traduce «casa».','casa'),
 fill(u6[10].id,'Completa: La ___ è grande.','finestra'),
-mc(u6[3].id,'¿Dónde se prepara la comida?',['cucina','bagno','camera'],0)
+mc(u6[3].id,'¿Dónde se prepara la comida?',['cucina','bagno','camera'],0),
+mc(u5[0].id,'¿Qué artículo acompaña fratello?',['il','la','le'],0),
+mc(u5[2].id,'¿Qué artículo acompaña sorella?',['la','lo','i'],0)
 ])
 ];
 

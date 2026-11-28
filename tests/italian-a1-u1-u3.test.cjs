@@ -20,6 +20,8 @@ test('Italian A1 U1-U3 have five explicit lessons and four practice types', () =
   const units = loadItalianA1();
   assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3]);
 
+  const previouslyIntroduced = new Set();
+
   for (const unit of units) {
     assert.equal(unit.lessons.length, 5, unit.id + ' must have five explicit lessons');
     assert.ok(unit.exercises.length >= 14 && unit.exercises.length <= 22,
@@ -40,10 +42,10 @@ test('Italian A1 U1-U3 have five explicit lessons and four practice types', () =
       }
 
       for (const id of lesson.reviewVocabIds || []) {
-        assert.ok(introduced.has(id), unit.id + ' reviews vocabulary before it was introduced: ' + id);
+        assert.ok(previouslyIntroduced.has(id) || introduced.has(id), unit.id + ' reviews vocabulary before it was introduced: ' + id);
       }
 
-      const available = new Set([...introduced, ...(lesson.vocabIds || [])]);
+      const available = new Set([...previouslyIntroduced, ...introduced, ...(lesson.vocabIds || [])]);
       for (const exercise of lesson.exercises) {
         assert.ok(available.has(exercise.vocabId),
           unit.id + ' lesson ' + (index + 1) + ' exercises vocabulary before introduction: ' + exercise.vocabId);

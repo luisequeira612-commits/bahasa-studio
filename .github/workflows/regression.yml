@@ -34,6 +34,16 @@ jobs:
           path: artifacts/curriculum-validation-baseline.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Generate per-language curriculum Markdown reports
+        run: npm run validate:reports
+      - name: Upload per-language curriculum Markdown reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-validation-markdown-reports
+          path: artifacts/curriculum-validation/*.md
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
 

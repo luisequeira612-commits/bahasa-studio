@@ -24,8 +24,62 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return language === 'id' ? AUDIO_CACHE_NAME : AUDIO_CACHE_NAME + '-' + language;
 }
+const ENGLISH_CURRICULUM_ASSETS = [
+    './languages/en/curriculum/a1/index.js',
+    './languages/en/curriculum/a1/units-01-06.js',
+    './languages/en/curriculum/a1/units-07-12.js',
+    './languages/en/curriculum/a1/units-13-18.js',
+    './languages/en/curriculum/a1/units-19-24.js',
+    './languages/en/curriculum/a1/units-25-30.js',
+    './languages/en/curriculum/a1/units-31-32.js',
+    './languages/en/curriculum/a2/index.js',
+    './languages/en/curriculum/a2/units-01-06.js',
+    './languages/en/curriculum/a2/units-07-10.js',
+    './languages/en/curriculum/a2/units-11-14.js',
+    './languages/en/curriculum/a2/units-15-18.js',
+    './languages/en/curriculum/a2/units-19-22.js',
+    './languages/en/curriculum/a2/units-23-26.js',
+    './languages/en/curriculum/a2/units-27-30.js',
+    './languages/en/curriculum/a2/units-31-34.js',
+    './languages/en/curriculum/a2/units-35-38.js',
+    './languages/en/curriculum/a2/units-39-40.js',
+    './languages/en/curriculum/b1/index.js',
+    './languages/en/curriculum/b1/units-01-04.js',
+    './languages/en/curriculum/b1/units-05-08.js',
+    './languages/en/curriculum/b1/units-09-12.js',
+    './languages/en/curriculum/b1/units-13-16.js',
+    './languages/en/curriculum/b1/units-17-20.js',
+    './languages/en/curriculum/b1/units-21-24.js',
+    './languages/en/curriculum/b1/units-25-28.js',
+    './languages/en/curriculum/b1/units-29-32.js',
+    './languages/en/curriculum/b1/units-33-36.js',
+    './languages/en/curriculum/b1/units-37-40.js',
+    './languages/en/curriculum/b1/units-41-44.js',
+    './languages/en/curriculum/b1/units-45-48.js',
+    './languages/en/curriculum/b1/units-49-52.js',
+    './languages/en/curriculum/b2/index.js',
+    './languages/en/curriculum/b2/units-01-04.js',
+    './languages/en/curriculum/b2/units-05-08.js',
+    './languages/en/curriculum/b2/units-09-12.js',
+    './languages/en/curriculum/b2/units-11-14.js',
+    './languages/en/curriculum/b2/units-15-18.js',
+    './languages/en/curriculum/b2/units-19-20.js',
+    './languages/en/curriculum/b2/units-21-24.js',
+    './languages/en/curriculum/b2/units-25-28.js',
+    './languages/en/curriculum/b2/units-29-30.js',
+    './languages/en/curriculum/b2/units-31-34.js',
+    './languages/en/curriculum/b2/units-35-38.js',
+    './languages/en/curriculum/b2/units-39-40.js',
+    './languages/en/curriculum/b2/units-41-44.js',
+    './languages/en/curriculum/b2/units-45-48.js',
+    './languages/en/curriculum/b2/units-49-50.js',
+    './languages/en/curriculum/b2/units-51-54.js',
+    './languages/en/curriculum/b2/units-55-58.js',
+    './languages/en/curriculum/b2/units-59-60.js'
+];
+
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './languages/pt-BR/curriculum/a1/index.js', './languages/pt-BR/curriculum/a1/units-01-06.js', './languages/pt-BR/curriculum/a1/units-07-12.js', './languages/pt-BR/curriculum/a1/units-13-18.js', './languages/pt-BR/curriculum/a1/units-19-21.js', './languages/pt-BR/curriculum/a1/units-22-24.js', './languages/pt-BR/curriculum/a2/index.js', './languages/pt-BR/curriculum/a2/units-01-03.js', './languages/pt-BR/curriculum/a2/units-04-06.js', './languages/pt-BR/curriculum/a2/units-07-09.js', './languages/pt-BR/curriculum/a2/units-10-12.js', './languages/pt-BR/curriculum/a2/units-13-15.js', './languages/pt-BR/curriculum/a2/units-16-18.js', './languages/pt-BR/curriculum/a2/units-19-21.js', './languages/pt-BR/curriculum/a2/units-22-24.js', './languages/pt-BR/curriculum/a2/units-25-27.js', './languages/pt-BR/curriculum/a2/units-28-30.js', './languages/pt-BR/curriculum/b1/index.js', './languages/pt-BR/curriculum/b1/units-01-03.js', './languages/pt-BR/curriculum/b1/units-04-06.js', './languages/pt-BR/curriculum/b1/units-07-09.js', './languages/pt-BR/curriculum/b1/units-10-12.js', './languages/pt-BR/curriculum/b1/units-13-15.js', './languages/pt-BR/curriculum/b1/units-16-18.js', './languages/pt-BR/curriculum/b1/units-19-21.js', './languages/pt-BR/curriculum/b1/units-22-24.js', './languages/pt-BR/curriculum/b1/units-25-27.js', './languages/pt-BR/curriculum/b1/units-28-30.js', './languages/pt-BR/curriculum/b1/units-31-33.js',
-    './languages/pt-BR/curriculum/b1/units-34-36.js', './languages/pt-BR/curriculum/b2/index.js', './languages/pt-BR/curriculum/b2/units-01-03.js', './languages/pt-BR/curriculum/b2/units-04-06.js', './languages/pt-BR/curriculum/b2/units-07-09.js', './languages/pt-BR/curriculum/b2/units-10-12.js', './languages/pt-BR/curriculum/b2/units-13-15.js', './languages/pt-BR/curriculum/b2/units-16-18.js', './languages/pt-BR/curriculum/b2/units-19-21.js', './languages/pt-BR/curriculum/b2/units-22-24.js', './languages/pt-BR/curriculum/b2/units-25-27.js', './languages/pt-BR/curriculum/b2/units-28-30.js', './languages/pt-BR/curriculum/b2/units-31-33.js', './languages/pt-BR/curriculum/b2/units-34-36.js', './languages/pt-BR/curriculum/b2/units-37-40.js', './styles.css', './audio-engine.js', './audio/index.json', './audio/manifest.json', './audio/metadata.json', './audio/manifest-multilingual.json', ...LANGUAGE_AUDIO_INVENTORY_ASSETS, './offline-audio-manager.js', './pronunciation-engine.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+    './languages/pt-BR/curriculum/b1/units-34-36.js', './languages/pt-BR/curriculum/b2/index.js', './languages/pt-BR/curriculum/b2/units-01-03.js', './languages/pt-BR/curriculum/b2/units-04-06.js', './languages/pt-BR/curriculum/b2/units-07-09.js', './languages/pt-BR/curriculum/b2/units-10-12.js', './languages/pt-BR/curriculum/b2/units-13-15.js', './languages/pt-BR/curriculum/b2/units-16-18.js', './languages/pt-BR/curriculum/b2/units-19-21.js', './languages/pt-BR/curriculum/b2/units-22-24.js', './languages/pt-BR/curriculum/b2/units-25-27.js', './languages/pt-BR/curriculum/b2/units-28-30.js', './languages/pt-BR/curriculum/b2/units-31-33.js', './languages/pt-BR/curriculum/b2/units-34-36.js', './languages/pt-BR/curriculum/b2/units-37-40.js', ...ENGLISH_CURRICULUM_ASSETS, './styles.css', './audio-engine.js', './audio/index.json', './audio/manifest.json', './audio/metadata.json', './audio/manifest-multilingual.json', ...LANGUAGE_AUDIO_INVENTORY_ASSETS, './offline-audio-manager.js', './pronunciation-engine.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
 
 const inFlightAudioFetches = new Map();
 

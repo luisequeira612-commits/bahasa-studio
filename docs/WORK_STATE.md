@@ -265,3 +265,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - El manifiesto A1 registra U1–U6 en dos bloques (`01-03`, `04-06`) y mantiene `draft:true`. Italiano sigue `available:false`.
 - Se añade `tests/italian-a1-u1-u6.test.cjs` a `quality:tests` para verificar U1–U6 en conjunto, IDs globalmente únicos, cinco lecciones, progresión, repaso activo, 14–22 ejercicios y cuatro tipos.
 - Sin cambios previstos a `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Validar regresión, TypeScript y calidad offline antes de fusionar.
+
+
+## 2026-11-28 — Italiano A1 U7–U9 en implementación
+
+- Rama activa: `feat/italian-a1-u7-u9-20261128`, creada desde el merge commit de PR #995 `995d45280347377096a4b5d30e464fe852b7bbea`.
+- Nuevo bloque `languages/it/curriculum/a1/units-07-09.js`: U7 hora y fechas; U8 comida y bebidas; U9 cafetería, precios y peticiones corteses.
+- Cada unidad contiene cinco lecciones explícitas, 12 entradas léxicas `not_checked` y 15 ejercicios de unidad. Incluye los cuatro tipos de práctica y repasos previos con recuperación activa.
+- Manifiesto A1 ampliado a U1–U9 mediante tres bloques; `draft:true` y `available:false` se conservan.
+- Regresión integrada renombrada a `tests/italian-a1-u1-u9.test.cjs` e incluida en `quality:tests`.
+- Sin cambios a `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Ejecutar regresión, TypeScript y calidad offline en CI antes de fusionar.

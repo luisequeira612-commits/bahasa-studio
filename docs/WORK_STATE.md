@@ -219,3 +219,17 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - La prueba `tests/en-us-b1-curriculum.test.cjs` añadida en #987 no estaba en `quality:tests`. #989 la incorpora; en el HEAD `b3931323b76b67234f8234169a4b647e24e617ac` pasaron Regression tests #46189470206, JavaScript type checks #46189470216 y Offline quality reports.
 - `docs/ENGLISH-PENDING-REVIEW.md` contenía un gate obsoleto que afirmaba que el inglés no estaba integrado/desplegado. Se archiva como registro histórico y se aclara que Inglés A1–B2 ya está disponible en `main`, con offline cubierto por #980 y la regresión B1 por #989.
 - Sin cambios a currículo, runtime, disponibilidad, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias en #989; la PR documental solo aclara el estado histórico.
+
+
+## 2026-11-28 — Reconciliación de PR antiguas y recuperación de revisión inglesa
+
+- PR #989 y #990 están fusionadas. Inglés A1–B2 está integrado y disponible; PR #980 cubre instalación limpia offline y #989 incluye la regresión de puntuación B1 en CI.
+- PR #893/#894/#895/#899 son ramas antiguas apiladas de autoría A1. El contenido U13–U32 existe en `main`, pero los archivos de rama no son idénticos a los actuales; no fusionar ni copiar encima. La versión actual de `main` es la fuente de verdad. Cierre como supersedidas tras revisar sus diferencias.
+- PR #882 contiene versiones antiguas de ejemplos PT-BR B2 U28–U30, sustituidas por el contenido más completo de `main`; PR #883 y #885 contienen unidades de diversidad ya idénticas a `main` y documentación/tests antiguos. Cierre como supersedidas; no fusionar.
+- PR #739/#637/#598 son instantáneas documentales antiguas de `MEMORY.md` sobre selector/audio. No fusionar porque sus snapshots divergen del estado actual; cerrar tras registrar su supersesión.
+- PR #938/#939 se reemplazan por una rama limpia basada en `main`: auditoría estructural específica de inglés + cola editorial humana A1/A2/B1. Auditoría no certifica naturalidad ni MCER; cola con 4.922 elementos queda pending/not_reviewed/unassessed y no modifica verificación. Sin proveedor externo.
+
+
+## 2026-11-28 — Evitar doble ejecución del E2E Phase 5B
+
+- CI: se retiró `tests/learning-screen-phase-5b.e2e.test.cjs` de `quality:tests` porque ya se ejecuta como paso dedicado en `regression.yml`. La duplicación provocaba que el mismo E2E pasara en la suite general y fallara en la segunda ejecución por estado SRS compartido; se conserva una única ejecución dedicada, sin perder cobertura.

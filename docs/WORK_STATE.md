@@ -75,27 +75,24 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 - Baseline: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores históricos de referencias PT-BR B1→A2 y 10 advertencias de opciones MC duplicadas PT-BR A1. Se mantienen visibles, sin corregir contenido automáticamente.
 - No modifica disponibilidad, contenido curricular, Service Worker, audio, IndexedDB v1 ni backup JSON v3; no añade dependencias.
 
-### SW/offline inglés — implementación en curso
+### SW/offline inglés — completada y fusionada (PR #980)
 
-- Hallazgo confirmado en `main`: LanguageManager declara inglés disponible, pero el precache estático del Service Worker contiene manifiestos/bloques PT-BR y omite los cuatro manifiestos y los 47 bloques curriculares ingleses.
-- La instalación limpia puede, por tanto, no disponer del currículo inglés sin conexión hasta que se haya visitado online y los recursos se hayan cacheado.
-- Rama autorizada: `fix/english-curriculum-offline-precache-20261128`.
-- Alcance actual: añadir los 51 recursos ingleses al app-shell precache y una prueba Playwright de instalación limpia que compruebe cada recurso y cargue A1–B2 offline. La prueba E2E PT-BR existente se conserva como no regresión.
-- Archivos de implementación: `service-worker.js` y `tests/pt-br-curriculum.e2e.test.cjs`. La documentación se actualiza en esta misma PR.
-- No modificar LanguageManager, manifiestos/bloques de currículo, inventarios de audio, IndexedDB v1 ni backup JSON v3.
-- Criterio de cierre: todos los 51 recursos existen y aparecen en el cache tras instalación limpia; A1 32/32, A2 40/40, B1 52/52 y B2 60/60 cargan con la red desconectada; prueba PT-BR y suites generales verdes.
+- PR [#980](https://github.com/luisequeira612-commits/bahasa-studio/pull/980) fusionada por squash el 2026-11-28; merge commit `86c5bda9de4180fbd0947ce0c1f4ec55268e78ad`.
+- Añade al precache del Service Worker los 4 manifiestos ingleses A1–B2 y sus 47 bloques curriculares (51 recursos). Conserva el recorrido offline PT-BR.
+- E2E de instalación limpia verificada: los 51 recursos quedan cacheados y se cargan sin red A1 32/32, A2 40/40, B1 52/52 y B2 60/60. Regresión #46177762616 success (106 pasos tras rerun), calidad offline success (10 pasos) y TypeScript #46177762674 success.
+- No modifica contenido curricular, disponibilidad, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 5. Hoja de ruta de implementación
 
-Orden vigente: **PR1 → PR2 → PR3 (fusionada) → reparación Service Worker/offline (en curso) → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. La reparación offline se prioriza por el hallazgo de posible fallo en el curso de inglés; no se mezcla con PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (fusionada #980) → PR9 (en curso) → PR4 → PR5 → PR6 → PR7 → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
 | PR1 | Completada (fusionada #977) | Fuente única de configuración de idiomas y voces | Ninguna |
 | PR2 | Completada (fusionada #978) | Generador seguro de estructura de nuevo idioma | PR1 |
 | PR3 | Completada (fusionada #979) | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
-| SW/offline | En implementación | Precarga de manifiestos/bloques de inglés y E2E de instalación limpia offline | PR3 |
-| PR9 | Pendiente, después de SW/offline | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
+| SW/offline | Completada (fusionada #980) | Precarga de manifiestos/bloques de inglés y E2E de instalación limpia offline | PR3 |
+| PR9 | En implementación | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
 | PR4 | Pendiente | Reglas lingüísticas específicas por idioma | PR1 y PR3 |
 | PR5 | Pendiente | Reportes Markdown por idioma | PR3/PR4 |
 | PR6 | Pendiente | Estados de verificación compatibles con datos históricos | PR3; revisión de esquema |
@@ -192,4 +189,4 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - 2026-11-28: creación de la hoja de ruta central y consolidación del plan PR1–PR9.
 - 2026-11-28: PR1 (#977) y PR2 (#978) fusionadas; PR3 reasignada a ChatGPT en `feat/common-curriculum-validator-20261128` por autorización explícita del dueño. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.
 
-- 2026-11-28: PR3 (#979) fusionada en `814ad5a`; se inicia la PR separada de precarga offline de inglés y prueba E2E de instalación limpia.
+- 2026-11-28: PR3 (#979) fusionada en `814ad5a`; PR offline inglés (#980) fusionada en `86c5bda`; inicia PR9 para estandarizar la generación curricular.

@@ -205,8 +205,6 @@ def encode_audio(source: Path, destination: Path, codec_name: str):
         codec = ["-c:a", "libmp3lame", "-b:a", "32k"]
     elif codec_name == "sample-mp3":
         codec = ["-c:a", "libmp3lame", "-b:a", "48k"]
-    elif codec_name == "opus":
-        codec = ["-c:a", "libopus", "-b:a", "24k", "-vbr", "on", "-f", "ogg"]
     else:
         raise ValueError(f"Unsupported output codec: {codec_name}")
     command = [
@@ -218,7 +216,7 @@ def encode_audio(source: Path, destination: Path, codec_name: str):
 
 def ensure_single_voice(metadata_file: Path, engine: str, voice: str, allow_piper_replacement: bool = False):
     metadata_file.parent.mkdir(parents=True, exist_ok=True)
-    expected = {"engine": engine, "voice": voice, "formats": ["opus", "mp3"]}
+    expected = {"engine": engine, "voice": voice, "formats": ["mp3"]}
     if engine == "mms":
         expected.update({
             "model": MMS_MODEL_ID,
@@ -489,9 +487,8 @@ def main():
                 print(f"[{position}/{len(jobs)}] cached {entry['id']} {pronunciation_variant or ''}")
                 continue
         else:
-            opus_destination = output_dir / f"{entry['id']}.opus"
             mp3_destination = output_dir / f"{entry['id']}.mp3"
-            if opus_destination.exists() and mp3_destination.exists() and not args.force:
+            if mp3_destination.exists() and not args.force:
                 available_ids.add(entry["id"])
                 print(f"[{position}/{len(entries)}] cached {entry['id']}")
                 continue
@@ -505,7 +502,6 @@ def main():
             if args.mode == "samples":
                 encode_audio(raw, destination, "sample-mp3")
             else:
-                encode_audio(raw, opus_destination, "opus")
                 encode_audio(raw, mp3_destination, "mp3")
         if args.mode == "full":
             available_ids.add(entry["id"])
@@ -528,8 +524,8 @@ def main():
         _, hashes_changed = refresh_audio_hashes(ROOT / "audio" / "metadata.json", output_dir)
         if hashes_changed:
             bump_service_worker_cache_version(ROOT / "service-worker.js")
-        total_bytes = sum(path.stat().st_size for pattern in ("*.opus", "*.mp3") for path in output_dir.glob(pattern))
-        print(f"Level {args.level}: {len(available_ids)} indexed clips; Opus + MP3 fallback size {total_bytes} bytes")
+        total_bytes = sum(path.stat().st_size for path in output_dir.glob("*.mp3"))
+        print(f"Level {args.level}: {len(available_ids)} indexed clips; MP3 library size {total_bytes} bytes")
 
 
 if __name__ == "__main__":

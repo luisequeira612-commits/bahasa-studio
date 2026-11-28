@@ -145,7 +145,6 @@ def main() -> None:
                 mp3 = args.audio_dir / f"{entry['id']}.mp3"
                 mp3.parent.mkdir(parents=True, exist_ok=True)
                 if args.mode == "production":
-                    gen.encode_audio(raw, args.audio_dir / f"{entry['id']}.opus", "opus")
                     gen.encode_audio(raw, mp3, "mp3")
                 else:
                     gen.encode_audio(raw, mp3, "sample-mp3")

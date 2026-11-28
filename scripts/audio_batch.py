@@ -37,9 +37,8 @@ def main() -> None:
         used = {k: v for k, v in overrides.items() if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", entry["text"], re.I)}
         override_hash = digest(json.dumps(used, sort_keys=True, ensure_ascii=False))
         mp3 = ROOT / "audio" / "id" / f"{entry['id']}.mp3"
-        opus = ROOT / "audio" / "id" / f"{entry['id']}.opus"
         old = state.get(entry["id"], {})
-        if old.get("text_sha256") != text_hash or old.get("override_sha256") != override_hash or not mp3.exists() or not opus.exists():
+        if old.get("text_sha256") != text_hash or old.get("override_sha256") != override_hash or not mp3.exists():
             pending.append((entry, text_hash, override_hash))
     batch = pending[:args.batch_size]
     if not batch:
@@ -66,7 +65,6 @@ def main() -> None:
         report_status = {row["ID"]: row.get("status", "revisar") for row in csv.DictReader(f)}
     for entry, text_hash, override_hash in batch:
         audio = ROOT / "audio" / "id" / f"{entry['id']}.mp3"
-        opus = ROOT / "audio" / "id" / f"{entry['id']}.opus"
         import re
         used = {k: v for k, v in overrides.items() if re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", entry["text"], re.I)}
         override_hash = digest(json.dumps(used, sort_keys=True, ensure_ascii=False))
@@ -74,7 +72,6 @@ def main() -> None:
             "text_sha256": text_hash,
             "override_sha256": override_hash,
             "mp3_sha256": digest_file(audio) if audio.exists() else None,
-            "opus_sha256": digest_file(opus) if opus.exists() else None,
             "status": report_status.get(entry["id"], "revisar"),
             "updated_at": now
         }

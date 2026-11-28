@@ -1,6 +1,6 @@
 # Biblioteca de audio de Guardi
 
-Última revisión del código y los artefactos: 14 nov 2026. Rama base inspeccionada: `main` en `2731fb50fa5f6d33e8d3252d548e82c4a2182864` (PR #593).
+Última revisión del código y los artefactos: 28 nov 2026. La revisión actual se basa en `main` (`62225700228d733fedf84888219c0147c8c6901b`).
 
 ## Reproducción actual
 
@@ -25,7 +25,7 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 
 ## Formatos
 
-La biblioteca contiene MP3 y Opus para los mismos IDs. El reproductor principal verificado usa MP3. No borrar ni dejar de generar Opus hasta completar una búsqueda exhaustiva de consumidores y una decisión separada; la presencia de archivos Opus no demuestra que se utilicen en reproducción.
+La biblioteca publicada utiliza exclusivamente MP3. La búsqueda del árbol Git y del código confirmó que los 2.268 archivos `.opus` existentes estaban únicamente en `audio/id/` y no tenían consumidores de reproducción; solo quedaban dependencias en scripts antiguos de generación y revisión. Esta PR elimina esos 2.268 archivos (10.950.730 bytes; 10,44 MiB) y adapta esos scripts para producir, comprobar y registrar únicamente MP3. Los manifiestos y metadata ya declaraban `formats: ["mp3"]`.
 
 ## Caché y uso offline: límites conocidos
 
@@ -49,7 +49,7 @@ La biblioteca contiene MP3 y Opus para los mismos IDs. El reproductor principal 
 - La ficha histórica del checkpoint `id_ID-news_tts-medium` identifica `s-sakti/data_indsp_news_tts` con CC BY-NC-SA 4.0 y declara fine-tuning desde `en_US-lessac-medium`. La ficha actual de `rhasspy/piper-voices` muestra `See URL` para el dataset y mantiene el origen Lessac; la propia guía Piper dice que las fichas `See URL` aún no han sido revisadas.
 - La guía oficial de Piper indica que `en_US-lessac-medium` procede del corpus Lessac Blizzard 2013, cuya licencia limita el uso a investigación/exploración de tecnologías de voz y excluye el uso comercial de la síntesis resultante. Piper declara que no tiene permiso de Lessac Technologies/CSTR ni representa que existan derechos downstream. Esto no determina por sí solo si un uso personal/no comercial de los audios generados está permitido: la condición de obra derivada y el alcance de la licencia sobre outputs siguen sin resolverse.
 - La app incluye MP3 generados, no los pesos `.onnx`. Eso evita redistribuir directamente el modelo, pero no resuelve la situación jurídica de los audios generados. Si se fusiona la biblioteca B2, esos MP3 quedarían servidos públicamente por GitHub Pages.
-- La PR [#625](https://github.com/luisequeira612-commits/bahasa-studio/pull/625) sigue como borrador. Su rama `audio/library-B2` pertenece al repositorio público: el estado «draft» no oculta la rama ni sus archivos. No afirmar que esos clips aún no son accesibles desde GitHub.
+- La PR [#625](https://github.com/luisequeira612-commits/bahasa-studio/pull/625) se cerró como supersedida el 28 nov 2026, sin fusionarse. Su rama `audio/library-B2` sigue perteneciendo al repositorio público: cerrar la PR no oculta la rama ni sus archivos.
 - Decisión conservadora: mantener B2 U6–U7 ocultas y no fusionar ni publicar esa biblioteca hasta obtener permiso/documentación suficiente o adoptar una voz alternativa con cadena compatible. No es asesoría legal ni una conclusión de infracción.
 
 ### Alternativa investigada: Pocket TTS Indonesian (no adoptada)
@@ -112,7 +112,7 @@ Auditoría del código real del 14 nov 2026: 96 textos estáticos distintos tras
 
 El tutor no intenta pregenerar las respuestas libres escritas por el usuario: siguen usando el fallback TTS del dispositivo cuando no hay clip. La reproducción dinámica no puede tener cobertura estática completa.
 
-Tras integrar la PR de cobertura, la generación de los 68 clips pendientes se ejecutará con el workflow manual en engine=mms, mode=full, level=all, limit=0 y confirm_full=true, únicamente después de aprobar las muestras. El modo all recorre el manifiesto ampliado y el generador omite cada ID que ya tenga MP3 y Opus, por lo que solo sintetiza los clips que faltan. Los tests del workflow comparan manifiesto, índice y archivos físicos con la cobertura ampliada. El tamaño final esperado es 2.152 IDs únicos si el contenido no cambia antes de la generación.
+Tras integrar la PR de cobertura, la generación de los 68 clips pendientes se ejecutará con el workflow manual en engine=mms, mode=full, level=all, limit=0 y confirm_full=true, únicamente después de aprobar las muestras. El modo all recorre el manifiesto ampliado y el generador omite cada ID que ya tenga MP3, por lo que solo sintetiza los clips que faltan. Los tests del workflow comparan manifiesto, índice y archivos físicos con la cobertura ampliada. El tamaño final esperado es 2.152 IDs únicos si el contenido no cambia antes de la generación.
 
 Esta ampliación no precarga toda la biblioteca en el teléfono ni modifica la estrategia de caché offline: cada clip sigue descargándose al reproducirse por primera vez.
 
@@ -125,7 +125,7 @@ El gestor consulta `audio/manifest.json` y `audio/metadata.json`, deduplica los 
 
 El progreso se basa en los audios ya guardados, permite cancelar y reanudar (los clips completos permanecen), y ofrece reintento de los fallidos. Si el navegador informa menos de 1 MB disponible o la escritura alcanza la cuota, la operación se detiene sin borrar los clips que ya se guardaron. La estimación de almacenamiento del navegador no predice el tamaño exacto restante de la biblioteca.
 
-La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. Tampoco descarga Opus: el reproductor actual utiliza MP3. No se alteran el texto curricular, `audio-engine.js`, SHA-1 de texto, rutas, normalización, IndexedDB v1 ni backup JSON v3.
+La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. La biblioteca tampoco incluye Opus: el reproductor y la descarga offline utilizan MP3. No se alteran el texto curricular, `audio-engine.js`, SHA-1 de texto, rutas, normalización, IndexedDB v1 ni backup JSON v3.
 
 
 ## Migración a MMS-TTS — 17 nov 2026
@@ -134,7 +134,7 @@ La generación futura de audio de Guardi usa **MMS-TTS** de Meta AI (`facebook/m
 
 **Atribución:** MMS-TTS, de Vineel Pratap et al. / Meta AI, bajo [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). Guardi es un proyecto no comercial. Esta licencia prohíbe el uso comercial; no debe describirse como permiso para comercializar la aplicación o sus audios. La atribución no sustituye el cumplimiento de las condiciones de la licencia.
 
-La migración conserva el SHA-1 existente que determina cada ID, los mismos nombres de archivo MP3/Opus en `audio/id/` y el SHA-256 de cada MP3 en `audio/metadata.json`. No modifica IndexedDB v1 ni el backup JSON v3. La caché persistente pasa de `guardi-audio-v1` a `guardi-audio-v2`; al activar el nuevo Service Worker se elimina la caché v1 para impedir que los clips Piper antiguos se reutilicen.
+La migración conserva el SHA-1 existente que determina cada ID, los mismos nombres de archivo MP3 en `audio/id/` y el SHA-256 de cada MP3 en `audio/metadata.json`. No modifica IndexedDB v1 ni el backup JSON v3. La caché persistente pasa de `guardi-audio-v1` a `guardi-audio-v2`; al activar el nuevo Service Worker se elimina la caché v1 para impedir que los clips Piper antiguos se reutilicen.
 
 ### Overrides fonéticos y muestras
 

@@ -242,3 +242,9 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Rama activa: `feat/italian-curriculum-scaffold-20261128`, basada en `main` `62225700228d733fedf84888219c0147c8c6901b`. Se crean los ocho archivos vacíos A1–B2 mediante el mismo contrato del generador `new-lang`; cada manifiesto declara `draft:true`, cero unidades y cero unidades publicadas.
 - No se modifican `language-manager.js`, disponibilidad, README, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Italiano permanece `available:false` y sin rutas curriculares.
 - Esta PR es solo scaffold técnico. Próximo trabajo curricular: diseñar A1 italiano desde español, determinar la cantidad/alcance de unidades con fuentes, y producir lotes pequeños con 5–6 lecciones explícitas reales por unidad. No afirmar revisión nativa ni certificación MCER.
+
+
+## Limpieza de audio MP3-only — PR #993 (28 nov 2026)
+- PR activa: [#993](https://github.com/luisequeira612-commits/bahasa-studio/pull/993), rama `fix/audio-mp3-only-remove-opus-20261128`. Retira exactamente 2.268 archivos `.opus` de `audio/id/` (10.950.730 bytes) y deja scripts, batch y pruebas en MP3-only.
+- Preservar los 5.032 MP3 (2.392 ID, 2.610 PT-BR y 30 samples), manifiestos, índices, metadata/SHA-256, Service Worker, IndexedDB v1, backup JSON v3, cursos y dependencias. No tocar el currículo italiano que se está trabajando en paralelo.
+- La regresión y TypeScript pasaron en el head anterior; la rama se actualizó sobre el main que ya contiene el scaffold italiano. Esperar CI verde del nuevo head, comprobar que no haya revisiones y fusionar #993. La procedencia/licencia de Piper indonesio permanece como investigación separada, no bloquea el desarrollo curricular.

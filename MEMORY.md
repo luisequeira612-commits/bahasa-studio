@@ -1123,3 +1123,8 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - PR #625 cerrada como supersedida, sin merge: sus 44 IDs ya tienen MP3/Opus y hashes en main; no portar la rama Piper antigua. La rama histórica se conserva.
 - Con PR #991 integrada y cero PR abiertas, comienza la cola aprobada de idiomas nuevos por italiano (it). La rama `feat/italian-curriculum-scaffold-20261128` crea únicamente borradores vacíos A1–B2; no añade lecciones, no registra rutas curriculares ni habilita el idioma.
 - Siguiente paso tras validar este scaffold: definir el plan didáctico A1 y autorizar contenido por lotes, con 5–6 lecciones explícitas por unidad, fuentes trazables y estados conservadores.
+
+
+## 2026-11-28 — Audio MP3-only (PR #993)
+- PR #993 retira 2.268 archivos Opus legados (10.950.730 bytes) y ajusta los scripts de audio a MP3-only. Conserva íntegros los 5.032 MP3 (incluidos 2.392 ID y 2.610 PT-BR), manifiestos, índices, hashes, Service Worker, IndexedDB v1 y backup JSON v3. La regresión y TypeScript pasaron en el head inicial; se rebasó sobre el nuevo main que contiene el scaffold italiano. Revalidar CI del head actualizado antes de fusionar.
+- La trazabilidad/licencia de la voz indonesia sigue pendiente y separada; el curso y sus MP3 se conservan.

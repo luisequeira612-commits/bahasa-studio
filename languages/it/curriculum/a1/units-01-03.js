@@ -140,7 +140,7 @@ order(u3[9].id,'Ordena: «Mis hermanos están aquí».',['qui','I','miei','frate
 tr(u3[2].id,'Traduce «hermano».','fratello'),
 tr(u3[3].id,'Traduce «hermana».','sorella')
 ]),
-lesson('Lección 5: Presentación de la familia','Describe a dos familiares con posesivos y recupera el perfil personal de U2.','Combina nombres de parentesco, posesivos y frases de identificación/residencia.',[],[u3[11].id,u3[4].id],[
+lesson('Lección 5: Presentación de la familia','Describe a dos familiares con posesivos y recupera el perfil personal de U2.','Combina nombres de parentesco, posesivos y frases de identificación/residencia.',[u3[11].id],[u3[4].id],[
 mc(u3[11].id,'¿Qué significa genitori?',['padres','hijos','hermanos'],0),
 fill(u3[11].id,'Completa: I miei ___ sono a casa.','genitori'),
 tr(u3[4].id,'Traduce «familia».','famiglia')

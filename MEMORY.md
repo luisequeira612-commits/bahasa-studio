@@ -1,4 +1,8 @@
-## 2026-11-27 — Texto de ayuda de lección independiente del idioma
+## 2026-11-28 — PR1: configuración única de idiomas y voces
+- En curso: `LanguageManager` será la fuente de verdad para sistema de escritura, apoyo de lectura, política de audio y metadatos Piper; `tools/audio-voices.json` pasa a ser un manifiesto generado y comprobable. Se conserva el alias `piperVoice` y los contratos runtime existentes.
+- No cambiar disponibilidad de cursos, currículo, IndexedDB v1, backup JSON v3 ni dependencias. Orden curricular vigente acordado con el dueño: pt-BR → en → it → fr → de → nl → ru → ko → ja; Indonesio es el curso existente, no un idioma nuevo de la cola.
+- Rama `refactor/language-config-single-source-20261128` basada en main `5878f002`; CI y PR pendientes.
+\n## 2026-11-27 — Texto de ayuda de lección independiente del idioma
 - Tras la prueba manual del usuario, el audio PT-BR quedó confirmado como funcional. Se detectó que el texto de ayuda bajo «Palabras nuevas» aún decía «en indonesio»; se corrigió a una instrucción neutral para todos los cursos y se añadió una prueba de regresión específica.
 - 2026-11-27 — El primer CI de PR #943 detectó dos aserciones antiguas en `tests/regression.test.cjs` que exigían literalmente la frase «en indonesio». Se actualizaron ambas para exigir la indicación neutral y rechazar el texto antiguo; se mantiene la prueba de traducción segura y la prueba específica de neutralidad. Reejecutar CI antes de integrar.
 - Pendiente: CI del PR y despliegue de Pages; el usuario confirmó audio PT-BR, por lo que después de publicar se puede retomar inglés B2.

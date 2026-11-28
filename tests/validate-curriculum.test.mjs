@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateManifest, validateCurriculumUnits, validateVocabReferences } from '../scripts/validate-curriculum.mjs';
+import { validateManifest, validateCurriculumUnits, validateVocabReferences, resolveCurriculumManifestPath } from '../scripts/validate-curriculum.mjs';
 
 const validUnit = () => ({
   id: 'a1_u1',
@@ -81,4 +81,21 @@ test('validates manifest coverage, duplicate units and unsafe block paths', () =
   assert.ok(result.some(item => item.code === 'BLOCK_PATH_UNSAFE'));
   assert.ok(result.some(item => item.code === 'BLOCK_UNIT_OVERLAP'));
   assert.ok(result.some(item => item.code === 'PUBLISHED_UNIT_UNCOVERED'));
+});
+
+test('skips only the two known Indonesian legacy manifests and rejects unsafe paths', () => {
+  assert.deepEqual(
+    resolveCurriculumManifestPath('./curriculum-a1.js', 'id'),
+    { legacy: true, file: null }
+  );
+  assert.deepEqual(
+    resolveCurriculumManifestPath('./curriculum-a2.js', 'id'),
+    { legacy: true, file: null }
+  );
+  const unsafe = resolveCurriculumManifestPath('../outside/index.js', 'pt-BR');
+  assert.equal(unsafe.legacy, false);
+  assert.equal(unsafe.file, null);
+  const safe = resolveCurriculumManifestPath('./languages/pt-BR/curriculum/a1/index.js', 'pt-BR');
+  assert.equal(safe.legacy, false);
+  assert.ok(safe.file.endsWith('/languages/pt-BR/curriculum/a1/index.js'));
 });

@@ -6,6 +6,10 @@ test('English-specific audit reads the published A1, A2 and B1 manifests', async
   const report = await buildEnglishQualityReport();
   assert.equal(report.language, 'en-US');
   assert.equal(report.linguistic_certification, false);
+  assert.equal(report.summary.units, 124);
+  assert.equal(report.summary.lessons, 620);
+  assert.equal(report.summary.vocabulary_entries, 2442);
+  assert.equal(report.summary.exercises, 2480);
   assert.deepEqual(report.levels.map(level => [level.level, level.unit_count]), [['A1',32],['A2',40],['B1',52]]);
   const b1 = report.levels.find(level => level.level === 'B1');
   assert.equal(b1.vocabulary_entries, 1012);

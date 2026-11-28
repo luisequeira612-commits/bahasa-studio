@@ -1142,3 +1142,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - 36 entradas nuevas `not_checked`, cinco lecciones por unidad, 15 ejercicios por unidad y cuatro tipos de práctica. Repasos previos deben estar disponibles y ejercitarse en la lección que los declara.
 - El manifiesto A1 amplía el registro a U1–U6, manteniendo `draft:true` e italiano `available:false`. Test integrado U1–U6 añadido a `quality:tests`.
 - No activar idioma ni alterar runtime, SW, audio, IndexedDB v1 o backup JSON v3. Sin afirmar revisión nativa ni certificación CILS/MCER.
+
+
+## 2026-11-28 — Italiano A1 U7–U9 en implementación
+- Rama `feat/italian-a1-u7-u9-20261128`, creada desde el merge commit de PR #995 `995d45280347377096a4b5d30e464fe852b7bbea`.
+- U7 hora y fechas; U8 comida y bebidas; U9 cafetería, precios y peticiones corteses.
+- Cada unidad incorpora 12 entradas léxicas `not_checked`, cinco lecciones explícitas, 15 ejercicios de unidad y cuatro tipos de práctica (`mc`, `order`, `translate_es_target`, `fill`). Los repasos de unidades anteriores deben estar disponibles y ejercitarse activamente.
+- Manifiesto A1 planeado con U1–U9 en bloques `01-03`, `04-06` y `07-09`; mantiene `draft:true` e italiano `available:false`.
+- Sin cambios a activación runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI antes de cualquier fusión.

@@ -68,3 +68,14 @@ test('normalizes canonically equivalent Unicode answers without stripping diacri
   }] }] };
   assert.deepEqual(validateOptionalCurriculumFields(distinct), []);
 });
+
+
+test('validates verification claims while preserving not_checked legacy entries', () => {
+  const curriculum = { units: [{ vocab: [
+    { verification: { status: 'not_checked', sources: [] } },
+    { verification: { status: 'cross_checked', sources: [{ kind: 'secondary', name: 'One source', url: 'https://example.org', independent: true }] } }
+  ], lessons: [], exercises: [] }] };
+  const issues = validateOptionalCurriculumFields(curriculum);
+  assert.ok(!issues.some(issue => issue.code === 'VERIFICATION_INVALID'));
+  assert.ok(issues.some(issue => issue.code === 'VERIFICATION_EVIDENCE_INSUFFICIENT'));
+});

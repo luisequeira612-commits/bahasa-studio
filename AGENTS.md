@@ -29,7 +29,8 @@ La selección y el orden ya están aprobados. La secuencia obligatoria es:
 7. Ruso (`ru`)
 8. Coreano (`ko`)
 9. Japonés (`ja`)
-10. Indonesio (`id`)
+
+Indonesio (`id`) es el curso existente y no forma parte de esta secuencia de idiomas nuevos.
 
 No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actual. La UI, navegación y explicaciones permanecen en español. La secuencia aprobada autoriza preparar y desarrollar los cursos de forma secuencial; no significa que estén disponibles hoy. Durante la fase 3, solo indonesio permanece seleccionable. El siguiente piloto curricular será portugués brasileño A1, una vez terminada y probada la integración de fase 3. No activar un curso sin contenido real completo para el nivel y pruebas correspondientes.
 

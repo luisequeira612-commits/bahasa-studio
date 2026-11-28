@@ -199,3 +199,9 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - 2026-11-28: PR1 (#977) y PR2 (#978) fusionadas; PR3 reasignada a ChatGPT en `feat/common-curriculum-validator-20261128` por autorización explícita del dueño. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.
 
 - 2026-11-28: PR3 (#979) fusionada en `814ad5a`; PR offline inglés (#980) fusionada en `86c5bda`; inicia PR9 para estandarizar la generación curricular.
+
+
+## Corrección puntual inglés B1 — 2026-11-28
+- Trabajo activo en rama `fix/en-b1-translation-prompt-punctuation-20261128`, creada desde `main` `44fd488c6478e7dea4369ff6e7ba6f09bccc1f19`.
+- Alcance acotado: corregir 64 prompts afirmativos de traducción en B1 U37–U52 y añadir una prueba de regresión que inspecciona los 52 bloques y ejercicios. No editar disponibilidad, Service Worker, audio, vocabulario, traducciones, IndexedDB v1 ni backup JSON v3.
+- Se rescata únicamente la corrección de #937; no se fusiona su rama antigua porque acumula contenido/historia divergente y una prueba de disponibilidad obsoleta. CI y revisión del PR nuevo pendientes.

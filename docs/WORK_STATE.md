@@ -211,4 +211,11 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 ## Cobertura CI de inglés B1 — 2026-11-28
 - La prueba `tests/en-us-b1-curriculum.test.cjs` añadida en PR #987 no estaba incluida en `quality:tests`; tampoco tenía un paso independiente en `regression.yml`.
 - Se incorpora al comando `quality:tests`, que ya ejecuta el workflow de regresión. Esto hace que la comprobación de los 52 bloques B1 y los prompts de traducción se ejecuten en CI futuro; no cambia el currículo ni el runtime.
-- Validación pendiente en el HEAD de esta PR: regresión completa, TypeScript y calidad offline.
+- Validación completada en el HEAD `b3931323b76b67234f8234169a4b647e24e617ac`: Regression tests #46189470206, JavaScript type checks #46189470216 y Offline quality reports success; después PR #989 se fusionó por squash (`1e87fea2a7fdbd6bce3d5ca1ac62296ffaa1c16f`).
+
+
+## 2026-11-28 — CI de regresión inglesa y archivo del gate histórico
+- PR [#989](https://github.com/luisequeira612-commits/bahasa-studio/pull/989) fusionada por squash; merge commit `1e87fea2a7fdbd6bce3d5ca1ac62296ffaa1c16f`.
+- La prueba `tests/en-us-b1-curriculum.test.cjs` añadida en #987 no estaba en `quality:tests`. #989 la incorpora; en el HEAD `b3931323b76b67234f8234169a4b647e24e617ac` pasaron Regression tests #46189470206, JavaScript type checks #46189470216 y Offline quality reports.
+- `docs/ENGLISH-PENDING-REVIEW.md` contenía un gate obsoleto que afirmaba que el inglés no estaba integrado/desplegado. Se archiva como registro histórico y se aclara que Inglés A1–B2 ya está disponible en `main`, con offline cubierto por #980 y la regresión B1 por #989.
+- Sin cambios a currículo, runtime, disponibilidad, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias en #989; la PR documental solo aclara el estado histórico.

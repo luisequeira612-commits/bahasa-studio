@@ -72,7 +72,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 - Rama: `feat/common-curriculum-validator-20261128`, basada en `main` `fc537c4bb75c364b954a675be41f863fc42c1aa2`.
 - Alcance: `scripts/validate-curriculum.mjs`, `tests/validate-curriculum.test.mjs`, `package.json`, `.github/workflows/regression.yml`, `docs/WORK_STATE.md` y `MEMORY.md`.
 - El validador recorre currículos modernos basados en manifiestos; los archivos legacy de indonesio siguen bajo su auditoría separada y no se convierten en gate universal.
-- La primera integración en CI es report-only para obtener baseline; `npm run validate -- --strict` permite activar el fallo bloqueante después de revisar los hallazgos históricos.
+- Baseline CI inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. El paso CI es report-only; `npm run validate -- --strict` permite activar el fallo bloqueante después de revisar/corregir esos hallazgos.
 - No modifica currículo, disponibilidad, audio, IndexedDB v1 ni backup JSON v3; no añade dependencias.
 
 ### Siguiente acción

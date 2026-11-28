@@ -26,6 +26,14 @@ jobs:
         run: npm run curriculum:lesson-inventory
       - name: Run common curriculum validator (baseline/report-only)
         run: npm run validate -- --json artifacts/curriculum-validation-baseline.json
+      - name: Upload common curriculum validation baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: common-curriculum-validation-baseline
+          path: artifacts/curriculum-validation-baseline.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
 

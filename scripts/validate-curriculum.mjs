@@ -241,6 +241,24 @@ function insideLanguages(relativePath) {
   return resolved.startsWith(base) ? resolved : null;
 }
 
+export function validateVocabReferences(vocabEntries, references, language = 'unknown') {
+  const issues = [];
+  const known = new Set();
+  for (const entry of vocabEntries || []) {
+    if (known.has(entry.id)) {
+      issue(issues, 'warning', 'VOCAB_ID_REUSED', entry.path, 'El ID ya aparece en otro bloque/nivel del mismo idioma: ' + entry.id);
+    }
+    known.add(entry.id);
+  }
+  for (const reference of references || []) {
+    if (!known.has(reference.id)) {
+      issue(issues, 'error', 'VOCAB_REFERENCE_UNRESOLVED', reference.path,
+        'No existe una entrada de vocabulario con ID ' + reference.id + ' en ' + language + '.');
+    }
+  }
+  return issues;
+}
+
 export function validateRepository(root = ROOT) {
   const issues = [];
   const sandbox = { window: {}, Object, Array, Map, Set, Number, String, Error, Promise, RegExp };
@@ -309,20 +327,15 @@ export function validateRepository(root = ROOT) {
       levelReports.push({ language, level, units: allUnits.length, published: Array.isArray(manifest.publishedUnits) ? manifest.publishedUnits.length : 0 });
     }
   }
-  const knownByLanguage = new Map();
+  const byLanguage = new Map();
   for (const item of languageData) {
-    if (!knownByLanguage.has(item.language)) knownByLanguage.set(item.language, new Set());
-    const known = knownByLanguage.get(item.language);
-    for (const vocab of item.vocabIds) {
-      if (known.has(vocab.id)) issue(issues, 'warning', 'VOCAB_ID_REUSED', vocab.path, 'El ID ya aparece en otro bloque/nivel del mismo idioma: ' + vocab.id);
-      known.add(vocab.id);
-    }
+    if (!byLanguage.has(item.language)) byLanguage.set(item.language, { vocabIds: [], references: [] });
+    const group = byLanguage.get(item.language);
+    group.vocabIds.push(...item.vocabIds);
+    group.references.push(...item.references);
   }
-  for (const item of languageData) {
-    const known = knownByLanguage.get(item.language) || new Set();
-    for (const ref of item.references) {
-      if (!known.has(ref.id)) issue(issues, 'error', 'VOCAB_REFERENCE_UNRESOLVED', ref.path, 'No existe una entrada de vocabulario con ID ' + ref.id + ' en ' + item.language + '.');
-    }
+  for (const [language, group] of byLanguage) {
+    issues.push(...validateVocabReferences(group.vocabIds, group.references, language));
   }
   const summary = {
     languages: new Set(levelReports.map(item => item.language)).size,

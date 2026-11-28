@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateManifest, validateCurriculumUnits } from '../scripts/validate-curriculum.mjs';
+import { validateManifest, validateCurriculumUnits, validateVocabReferences } from '../scripts/validate-curriculum.mjs';
 
 const validUnit = () => ({
   id: 'a1_u1',
@@ -50,11 +50,18 @@ test('rejects order answers containing tokens that are not available', () => {
   assert.ok(result.issues.some(item => item.code === 'ORDER_TOKEN_NOT_AVAILABLE'));
 });
 
-test('rejects unresolved vocabulary references after caller supplies the vocabulary inventory', () => {
-  const unit = validUnit();
-  unit.lessons[0].vocabIds = ['missing'];
-  const result = validateCurriculumUnits([unit]);
-  assert.deepEqual(result.references.map(item => item.id), ['missing', 'v1', 'v1']);
+test('reports unresolved vocabulary references against the full language inventory', () => {
+  const result = validateVocabReferences(
+    [{ id: 'v1', path: 'A1.units[0].vocab[0].id' }],
+    [
+      { id: 'missing', path: 'B1.units[0].lessons[0].reviewVocabIds[0]' },
+      { id: 'v1', path: 'A1.units[0].lessons[0].vocabIds[0]' }
+    ],
+    'pt-BR'
+  );
+  assert.equal(result.length, 1);
+  assert.equal(result[0].code, 'VOCAB_REFERENCE_UNRESOLVED');
+  assert.equal(result[0].path, 'B1.units[0].lessons[0].reviewVocabIds[0]');
 });
 
 test('validates manifest coverage, duplicate units and unsafe block paths', () => {

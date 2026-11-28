@@ -124,7 +124,15 @@ Añadir `scripts/language-rules/{pt-BR,en-US,ru,ko,ja}.mjs` como módulos separa
 
 Genera un índice y reportes Markdown por idioma inspeccionado, con cobertura por nivel, conteos y errores accionables; separa fallos bloqueantes de advertencias informativas. GitHub Actions publica el artefacto `curriculum-validation-markdown-reports`. No presenta el reporte como revisión nativa. PR #983 fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`.
 
-undefined
+### PR6 — estados de verificación (completada, PR #984)
+
+PR #984 fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. Define estados `not_checked`, `cross_checked` y `verified_primary`, evidencia estructurada, compatibilidad con referencias/estados históricos y advertencias para alias legado. `cross_checked` requiere dos fuentes secundarias independientes; IA no asigna `verified_primary`. Sin migraciones ni cambios a IndexedDB v1 o backup JSON v3.
+
+### PR7 — guía de incorporación (en implementación, rama `docs/language-onboarding-guide-20261128`)
+
+Crea `docs/AGREGAR_IDIOMA.md` con checklist técnico, curricular, audio, pruebas, accesibilidad, offline, disponibilidad y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
+
+
 
 ### PR8 — revisión IA opcional
 

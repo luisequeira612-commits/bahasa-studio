@@ -33,7 +33,7 @@ test('builds one report per language and keeps errors separate from warnings', (
   assert.match(portuguese, /VOCAB_REFERENCE_UNRESOLVED/);
   assert.match(portuguese, /PT_BR_POSSIBLE_MISSING_DIACRITIC/);
   assert.doesNotMatch(portuguese, /GLOBAL_FAILURE/);
-  assert.match(portuguese, /no equivale a revisión nativa/);
+  assert.match(portuguese, /No equivale a revisión nativa/);
 });
 
 test('index summarizes the repository and links each language report', () => {

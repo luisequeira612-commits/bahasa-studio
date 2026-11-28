@@ -84,7 +84,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 ## 5. Hoja de ruta de implementación
 
-Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (#982 fusionada) → PR5 (#983 fusionada) → PR6 (#984 fusionada) → PR7 (en curso) → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (#982 fusionada) → PR5 (#983 fusionada) → PR6 (#984 fusionada) → PR7 (#985 fusionada) → PR8 (opcional diferida)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
@@ -97,8 +97,8 @@ Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#98
 
 | PR5 | Completada (fusionada #983) | Reportes Markdown por idioma y artefactos CI | PR3/PR4 |
 | PR6 | Completada (fusionada #984) | Estados de verificación compatibles y evidencia tipada | PR3; revisión de esquema |
-| PR7 | En implementación | Guía de incorporación, disponibilidad runtime y checklist | Fases anteriores |
-| PR8 | Pendiente/opcional | Revisión manual opcional con Gemini Flash desde GitHub Actions | Esquema/validador estables |
+| PR7 | Completada (fusionada #985) | Guía de incorporación y disponibilidad runtime documentada | Fases anteriores |
+| PR8 | Diferida/opcional | Revisión manual con Gemini Flash; fuera del núcleo, requiere secret y uso explícito | No necesaria para publicar cursos |
 
 ### PR1 — configuración única
 
@@ -128,13 +128,13 @@ Genera un índice y reportes Markdown por idioma inspeccionado, con cobertura po
 
 PR #984 fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. Define estados `not_checked`, `cross_checked` y `verified_primary`, evidencia estructurada, compatibilidad con referencias/estados históricos y advertencias para alias legado. `cross_checked` requiere dos fuentes secundarias independientes; IA no asigna `verified_primary`. Sin migraciones ni cambios a IndexedDB v1 o backup JSON v3.
 
-### PR7 — guía de incorporación (en implementación, rama `docs/language-onboarding-guide-20261128`)
+### PR7 — guía de incorporación (completada, PR #985)
 
-Actualiza `docs/MULTILINGUAL_LANGUAGE_ONBOARDING.md` como checklist canónico y deja `docs/AGREGAR_IDIOMA.md` como índice hacia esa guía. Cubre catálogo, scaffolding, contenido A1–B2, verificación, audio, pruebas, accesibilidad, offline y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
+PR #985 fusionada por squash en `0a8baf1f5d342df6a272da3862e0e6074982de0d`. Actualiza `docs/MULTILINGUAL_LANGUAGE_ONBOARDING.md` como checklist canónico y deja `docs/AGREGAR_IDIOMA.md` como índice. Cubre catálogo, scaffolding, contenido A1–B2, verificación, audio, pruebas, accesibilidad, offline y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
 
-### PR8 — revisión IA opcional
+### PR8 — revisión IA opcional (diferida, no bloqueante)
 
-Workflow manual (`workflow_dispatch`) y secreto `GEMINI_API_KEY` solo en GitHub Secrets. Lotes pequeños, reintentos limitados, salida en reportes. La IA no edita archivos, no hace commits, no asigna `verified_primary` y no es requisito de CI ni runtime. Mantenerlo opcional y gratuito dentro de los límites disponibles.
+No implementada. La propuesta original es un workflow manual (`workflow_dispatch`) con secreto `GEMINI_API_KEY`, lotes pequeños, reintentos limitados y salida en reportes. La IA no editaría archivos, no haría commits ni asignaría `verified_primary`; tampoco sería requisito de CI/runtime. Se difiere porque requiere un secreto y enviar contenido curricular a un proveedor externo; no es necesaria para publicar ni usar los cursos. No configurar claves ni activar llamadas externas por defecto. Retomar solo si se desea esa revisión opcional y se acepta el tratamiento de datos del proveedor.
 
 ## 6. Contratos técnicos que deben preservarse
 
@@ -186,6 +186,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - informe al dueño; la autorización permanente vigente permite fusionar cuando CI esté verde y no haya revisiones/comentarios pendientes.
 
 ## 9. Registro de cambios de este documento
+
+- 2026-11-28: PR7 (#985) fusionada por squash en `0a8baf1f5d342df6a272da3862e0e6074982de0d`; checklist de incorporación actualizado y AGENTS/SKILL sincronizados con disponibilidad real. PR8 se mantiene diferida y opcional porque requiere secreto y proveedor externo.
 
 - 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.
 

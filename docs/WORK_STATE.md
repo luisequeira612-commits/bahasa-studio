@@ -66,31 +66,34 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 **Archivos compartidos de PR2:** `package.json` y `MEMORY.md`; también se actualiza `docs/WORK_STATE.md`. No toca LanguageManager, tipos, currículos existentes, Service Worker, audio publicado, IndexedDB ni backup v3.
 
-### PR3 — validador común: en implementación
+### PR3 — validador común: implementación completada, revisión final
 
-- Responsable reasignado por el dueño a ChatGPT el 2026-11-28; la reserva anterior de otra IA queda liberada.
-- Rama: `feat/common-curriculum-validator-20261128`, basada en `main` `fc537c4bb75c364b954a675be41f863fc42c1aa2`.
+- Responsable: ChatGPT, por reasignación explícita del dueño. Rama: `feat/common-curriculum-validator-20261128`, basada en `main` `fc537c4bb75c364b954a675be41f863fc42c1aa2`. PR [#979](https://github.com/luisequeira612-commits/bahasa-studio/pull/979), todavía draft y sin fusionar.
 - Alcance: `scripts/validate-curriculum.mjs`, `tests/validate-curriculum.test.mjs`, `package.json`, `.github/workflows/regression.yml`, `docs/WORK_STATE.md` y `MEMORY.md`.
-- El validador recorre currículos modernos basados en manifiestos; los archivos legacy de indonesio siguen bajo su auditoría separada y no se convierten en gate universal.
-- Baseline CI inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. El paso CI es report-only; `npm run validate -- --strict` permite activar el fallo bloqueante después de revisar/corregir esos hallazgos.
-- No modifica currículo, disponibilidad, audio, IndexedDB v1 ni backup JSON v3; no añade dependencias.
+- El validador recorre currículos modernos basados en manifiestos; el indonesio legacy conserva su auditoría separada. Solo se excluyen sus dos rutas conocidas (`./curriculum-a1.js` y `./curriculum-a2.js`); cualquier otra ruta fuera de `languages/` se reporta como insegura.
+- Baseline inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. CI sigue en modo report-only; `npm run validate -- --strict` permite comprobar el modo bloqueante cuando se resuelvan los hallazgos.
+- En el HEAD anterior `91d6c46a`, regresión completa y typecheck terminaron en success. La revisión detectó y corrigió un bypass potencial: antes, cualquier ruta de manifiesto fuera de `languages/` se omitía; ahora solo se omiten las dos rutas legacy explícitas de indonesio y se reportan rutas externas inesperadas. Se añadieron pruebas para ese contrato. CI del HEAD actualizado pendiente.
+- No modifica currículo authored, disponibilidad, audio, Service Worker, IndexedDB v1 ni backup JSON v3; no añade dependencias.
+- Contratos compartidos afectados: `package.json`, workflow de regresión y registro de pruebas; no modifica LanguageManager ni `types/guardi.d.ts`.
 
 ### Siguiente acción
 
-1. Revisar el baseline de `npm run validate` y corregir falsos positivos o errores de implementación.
-2. Ejecutar `quality:tests`, regresión, typecheck y verificación offline en el último commit.
-3. Abrir/actualizar la PR3 y esperar autorización manual antes de fusionar.
+1. Confirmar regresión y typecheck en el último HEAD de #979.
+2. Revisar diff, artefacto baseline y ausencia de revisiones/comentarios pendientes.
+3. Dejar #979 lista para aprobación manual; no fusionar sin autorización explícita del dueño.
+4. Tras la fusión autorizada, la otra IA implementará primero la corrección acotada del Service Worker/offline, con prueba offline real y no regresión de los demás idiomas; PR9 queda después de esa reparación.
 
 ## 5. Hoja de ruta de implementación
 
-Orden de ejecución acordado: **PR1 → PR2 → PR3 → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. La reparación offline se prioriza por el hallazgo de posible fallo en el curso de inglés; no se mezcla con PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
 | PR1 | Completada (fusionada #977) | Fuente única de configuración de idiomas y voces | Ninguna |
 | PR2 | Completada (fusionada #978) | Generador seguro de estructura de nuevo idioma | PR1 |
-| PR3 | En implementación | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
-| PR9 | Pendiente | Prompt estándar para generar contenido | PR3 |
+| PR3 | Implementación completada; revisión final | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
+| SW/offline | Siguiente, tras fusionar PR3 | Diagnóstico y corrección acotada del Service Worker, primero reproducir el fallo y probar offline/no regresión | PR3 |
+| PR9 | Pendiente, después de SW/offline | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
 | PR4 | Pendiente | Reglas lingüísticas específicas por idioma | PR1 y PR3 |
 | PR5 | Pendiente | Reportes Markdown por idioma | PR3/PR4 |
 | PR6 | Pendiente | Estados de verificación compatibles con datos históricos | PR3; revisión de esquema |

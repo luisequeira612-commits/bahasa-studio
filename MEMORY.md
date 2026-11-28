@@ -1105,3 +1105,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - CI del HEAD `ff6987aba95066a8a3eeb397ae77a6c909eb2748`: TypeScript success; regresión 108/108 success; calidad offline success. La primera ejecución tuvo un timeout E2E SRS intermitente; la repetición pasó completa.
 - PR [#937](https://github.com/luisequeira612-commits/bahasa-studio/pull/937) cerrada como sustituida. Sin cambios a audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 - Fuentes: [PR #987](https://github.com/luisequeira612-commits/bahasa-studio/pull/987), [Regression #46186903225](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46186903225), [Type checks #46186903127](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46186903127), [merge commit](https://github.com/luisequeira612-commits/bahasa-studio/commit/96f93ce53500fe113d3ffcb14ad6c6bf482fd502); 28 nov 2026.
+
+
+## 2026-11-28 — Reconciliación de PR históricas
+- PR #989/#990 completadas; inglés A1–B2 integrado y disponible. #980 cubre instalación limpia offline; #989 incorpora prueba B1 a CI.
+- PR #893/#894/#895/#899 contienen versiones históricas de autoría A1 que ya están sustituidas por el contenido de main. No fusionar ni copiar sus bloques divergentes.
+- PR #882 contiene ejemplos PT-BR B2 anteriores al contenido actual; #883/#885 repiten bloques ya integrados. No fusionar estas ramas.
+- PR #739/#637/#598 son snapshots documentales antiguos y no deben integrarse encima de MEMORY actual.
+- PR #938/#939 se reconstruyen desde main en una nueva PR combinada: auditoría estructural en-US y cola editorial humana de 4.922 elementos. No certifica naturalidad/MCER ni cambia estados not_checked; sin servicios externos.

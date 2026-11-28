@@ -1134,3 +1134,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - A1 queda con 24 unidades previstas; U1–U3 implementan cinco lecciones explícitas cada una, 14–22 ejercicios por unidad y cuatro tipos de práctica (`mc`, `order`, `translate_es_target`, `fill`). Italiano sigue `available:false` y sin activación runtime.
 - Vocabulario: 36 entradas nuevas, todas `not_checked`; no se asigna `verified_primary`. Se mantienen ejemplos y explicaciones en español.
 - Se añade regresión específica para U1–U3 a `quality:tests`. El plan A1 completo sigue siendo 24 unidades × 5 lecciones = 120 lecciones.
+
+
+## 2026-11-28 — Italiano A1 U4–U6 en implementación
+- Rama `feat/italian-a1-u4-u6-20261128`, basada en el merge commit de PR #994 `7fa3ff3bd5b73a12d05beabf1565d1a7db947138`.
+- U4 países/nacionalidades/idiomas/profesiones; U5 artículos definidos e indefinidos, género y número; U6 casa, habitaciones y objetos cotidianos.
+- 36 entradas nuevas `not_checked`, cinco lecciones por unidad, 15 ejercicios por unidad y cuatro tipos de práctica. Repasos previos deben estar disponibles y ejercitarse en la lección que los declara.
+- El manifiesto A1 amplía el registro a U1–U6, manteniendo `draft:true` e italiano `available:false`. Test integrado U1–U6 añadido a `quality:tests`.
+- No activar idioma ni alterar runtime, SW, audio, IndexedDB v1 o backup JSON v3. Sin afirmar revisión nativa ni certificación CILS/MCER.

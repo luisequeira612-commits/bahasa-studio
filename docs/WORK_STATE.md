@@ -202,6 +202,7 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 
 
 ## Corrección puntual inglés B1 — 2026-11-28
-- Trabajo activo en rama `fix/en-b1-translation-prompt-punctuation-20261128`, creada desde `main` `44fd488c6478e7dea4369ff6e7ba6f09bccc1f19`.
-- Alcance acotado: corregir 64 prompts afirmativos de traducción en B1 U37–U52 y añadir una prueba de regresión que inspecciona los 52 bloques y ejercicios. No editar disponibilidad, Service Worker, audio, vocabulario, traducciones, IndexedDB v1 ni backup JSON v3.
-- Se rescata únicamente la corrección de #937; no se fusiona su rama antigua porque acumula contenido/historia divergente y una prueba de disponibilidad obsoleta. CI y revisión del PR nuevo pendientes.
+- PR [#987](https://github.com/luisequeira612-commits/bahasa-studio/pull/987) fusionada por squash en `main`; merge commit `96f93ce53500fe113d3ffcb14ad6c6bf482fd502`.
+- Se corrigieron 64 prompts afirmativos de traducción en B1 U37–U52 y se añadió una regresión que inspecciona los 52 bloques y sus ejercicios directos/de lección, incluyendo las variantes `»?` y `»?` con punto previo.
+- CI del HEAD `ff6987aba95066a8a3eeb397ae77a6c909eb2748`: TypeScript, regresión (108/108 pasos) y calidad offline en success. Un timeout E2E SRS intermitente de la primera ejecución no se reprodujo en la repetición.
+- La antigua PR #937 se cerró como sustituida por #987. Sin cambios de disponibilidad, Service Worker, audio, vocabulario, traducciones, IndexedDB v1, backup JSON v3 ni dependencias.

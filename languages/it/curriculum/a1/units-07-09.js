@@ -126,7 +126,8 @@ lesson('Lección 1: En el bar','Reconoce el lugar y consulta la carta.','Bar se 
 mc(u9[0].id,'¿Qué significa bar en este contexto?',['cafetería','cocina','habitación'],0),
 tr(u9[1].id,'Traduce «menú / carta».','menu'),
 mc(u9[2].id,'¿Qué significa ordinare en un bar?',['pedir','pagar','cocinar'],0),
-fill(u9[1].id,'Completa: Il ___ è sul tavolo.','menu')
+fill(u9[1].id,'Completa: Il ___ è sul tavolo.','menu'),
+mc('it_a1_u8_v05','¿Qué significa caffè?',['café','té','leche'],0)
 ]),
 lesson('Lección 2: Pedir con cortesía','Formula una petición sencilla con vorrei.','Vorrei es una forma cortés equivalente a «quisiera». Puede ir seguida del producto solicitado.',u9.slice(3,6).map(x=>x.id),['it_a1_u1_v08'],[
 fill(u9[3].id,'Completa: ___ un tè, per favore.','Vorrei'),
@@ -147,7 +148,9 @@ mc(u9[9].id,'¿Qué significa zucchero?',['azúcar','sal','leche'],0),
 tr(u9[10].id,'Traduce «sin».','senza'),
 tr(u9[11].id,'Traduce «agua con gas».','acqua frizzante'),
 fill(u9[10].id,'Completa: Un caffè ___ zucchero.','senza'),
-mc(u9[11].id,'¿Qué bebida es acqua frizzante?',['agua con gas','agua sin gas','leche'],0)
+mc(u9[11].id,'¿Qué bebida es acqua frizzante?',['agua con gas','agua sin gas','leche'],0),
+mc('it_a1_u8_v03','¿Qué significa acqua?',['agua','leche','café'],0),
+mc('it_a1_u8_v05','¿Qué significa caffè?',['café','té','leche'],0)
 ]),
 lesson('Lección 5: Una visita al bar','Integra una petición, una pregunta de precio y la cuenta.','Combina vorrei, per favore, quanto costa y il conto; recupera alimentos y bebidas ya aprendidos.',[],[u9[0].id,u9[3].id,u9[4].id,u9[5].id,u9[10].id,'it_a1_u8_v05','it_a1_u8_v02','it_a1_u1_v08'],[
 mc(u9[0].id,'¿Dónde puedes pedir un caffè?',['bar','bagno','camera'],0),

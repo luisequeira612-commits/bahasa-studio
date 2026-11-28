@@ -70,12 +70,12 @@ mc(u1[9].id,'¿Qué significa tu?',['yo','tú','nosotros'],1),
 fill(u1[10].id,'Completa: Io ___ Luis.','sono'),
 fill(u1[11].id,'Completa: Tu ___ Ana.','sei')
 ]),
-lesson('Lección 4: Miniintercambio','Comprende un intercambio corto con saludo, identidad y despedida.','Combina ciao, io sono, tu sei y arrivederci para formar un intercambio sencillo.',[],[...u1.map(x=>x.id),u1[0].id,u1[5].id],[
+lesson('Lección 4: Miniintercambio','Comprende un intercambio corto con saludo, identidad y despedida.','Combina ciao, io sono, tu sei y arrivederci para formar un intercambio sencillo.',[],[u1[8].id,u1[9].id,u1[4].id],[
 order(u1[8].id,'Ordena: «Yo soy Luis».',['Luis','sono','Io'],['Io','sono','Luis']),
 order(u1[9].id,'Ordena: «Tú eres Ana».',['Ana','sei','Tu'],['Tu','sei','Ana']),
 mc(u1[4].id,'Después de una presentación formal, ¿qué despedida encaja mejor?',['arrivederci','buonanotte','grazie'],0)
 ]),
-lesson('Lección 5: Repaso y producción','Produce una presentación mínima usando saludo, nombre y despedida.','Una presentación inicial puede combinar saludo + io sono + despedida; se prioriza la claridad sobre la variedad.',[],[...u1.map(x=>x.id),u1[8].id,u1[9].id,u1[10].id,u1[11].id],[
+lesson('Lección 5: Repaso y producción','Produce una presentación mínima usando saludo, nombre y despedida.','Una presentación inicial puede combinar saludo + io sono + despedida; se prioriza la claridad sobre la variedad.',[],[u1[0].id,u1[6].id,u1[10].id],[
 tr(u1[0].id,'Traduce «hola».','ciao'),
 tr(u1[6].id,'Traduce «de nada».','prego'),
 fill(u1[10].id,'Completa: Io ___ Ana.','sono')
@@ -104,7 +104,7 @@ fill(u2[10].id,'Completa: ___ a Managua.','Abito'),
 fill(u2[11].id,'Completa: Abito ___ Managua.','a'),
 order(u2[10].id,'Ordena: «Vivo en Managua».',['Managua','Abito','a'],['Abito','a','Managua'])
 ]),
-lesson('Lección 5: Perfil personal','Integra nombre, origen y residencia en un diálogo breve.','Combina Mi chiamo..., Sono di... y Abito a... para dar tres datos personales básicos.',[],[...u2.map(x=>x.id),u1[0].id,u1[4].id],[
+lesson('Lección 5: Perfil personal','Integra nombre, origen y residencia en un diálogo breve.','Combina Mi chiamo..., Sono di... y Abito a... para dar tres datos personales básicos.',[],[u2[0].id,u2[7].id,u2[11].id],[
 mc(u2[0].id,'¿Qué verbo significa «llamarse»?',['chiamarsi','abitare','essere'],0),
 mc(u2[7].id,'¿Qué expresión significa «soy de Managua»?',['Abito a Managua.','Sono di Managua.','Mi chiamo Managua.'],1),
 tr(u2[11].id,'Traduce «en / a» en «Abito a Managua».','a')
@@ -129,12 +129,14 @@ mc(u3[8].id,'¿Cuál completa «___ sorella»?',['mio','miei','mia'],2),
 fill(u3[7].id,'Completa: ___ fratello.','mio'),
 fill(u3[8].id,'Completa: ___ sorella.','mia')
 ]),
-lesson('Lección 4: Posesivos plurales','Reconoce miei y mie y los relaciona con plurales masculinos y femeninos.','Miei acompaña a plurales masculinos; mie a plurales femeninos en estos ejemplos.',[u3[9].id,u3[10].id,u3[2].id,u3[3].id],[],[
+lesson('Lección 4: Posesivos plurales','Reconoce miei y mie y los relaciona con plurales masculinos y femeninos.','Miei acompaña a plurales masculinos; mie a plurales femeninos en estos ejemplos.',[u3[9].id,u3[10].id],[u3[2].id,u3[3].id],[
 mc(u3[9].id,'¿Cuál corresponde a «mis hermanos»?',['miei','mie','mia'],0),
 mc(u3[10].id,'¿Cuál corresponde a «mis hermanas»?',['mio','mie','miei'],1),
-order(u3[9].id,'Ordena: «Mis hermanos están aquí».',['qui','I','miei','fratelli','sono'],['I','miei','fratelli','sono','qui'])
+order(u3[9].id,'Ordena: «Mis hermanos están aquí».',['qui','I','miei','fratelli','sono'],['I','miei','fratelli','sono','qui']),
+tr(u3[2].id,'Traduce «hermano».','fratello'),
+tr(u3[3].id,'Traduce «hermana».','sorella')
 ]),
-lesson('Lección 5: Presentación de la familia','Describe a dos familiares con posesivos y recupera el perfil personal de U2.','Combina nombres de parentesco, posesivos y frases de identificación/residencia.',[],[...u3.map(x=>x.id),u2[1].id,u2[7].id,u2[10].id],[
+lesson('Lección 5: Presentación de la familia','Describe a dos familiares con posesivos y recupera el perfil personal de U2.','Combina nombres de parentesco, posesivos y frases de identificación/residencia.',[],[u3[11].id,u3[4].id],[
 mc(u3[11].id,'¿Qué significa genitori?',['padres','hijos','hermanos'],0),
 fill(u3[11].id,'Completa: I miei ___ sono a casa.','genitori'),
 tr(u3[4].id,'Traduce «familia».','famiglia')

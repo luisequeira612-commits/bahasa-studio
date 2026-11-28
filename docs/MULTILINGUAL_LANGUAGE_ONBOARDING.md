@@ -1,118 +1,168 @@
 # Checklist de incorporación de idiomas — Guardi
 
 **Estado:** guía operativa para futuras incorporaciones. No habilita idiomas ni publica currículo por sí misma.  
-**Actualizado:** 26 de noviembre de 2026.
+**Actualizado:** 28 de noviembre de 2026.
 
 ## Propósito y reglas
 
-Esta guía convierte los contratos multiidioma existentes en una secuencia de trabajo repetible. El catálogo técnico no equivale a disponibilidad para estudiar.
+Esta guía convierte los contratos multiidioma existentes en una secuencia repetible para preparar, validar y publicar cursos sin comprometer los cursos existentes ni los datos del usuario.
 
-- Mantener la interfaz, navegación y explicaciones en español.
-- Todo código y dato nuevo debe ser independiente del idioma; no añadir ramas especiales para un idioma salvo adaptadores legacy documentados.
-- La secuencia curricular aprobada es: **pt-BR → en → it → fr → de → nl → ru → ja → ko → id**.
-- Completar A1, A2, B1 y B2 del idioma actual antes de comenzar el siguiente. La preparación técnica de varios idiomas no significa que estén publicados.
-- No seleccionar ni habilitar un curso o nivel sin contenido real completo, pruebas y recursos disponibles.
-- No asumir que el locale, la voz candidata o una ruta registrada prueban que el audio funciona o que el contenido es lingüísticamente correcto.
-- Preservar IndexedDB v1, backup JSON v3, compatibilidad legacy, funcionamiento offline y coste cero. No introducir cuentas, backend, APIs pagadas ni dependencias nuevas sin autorización.
-- Los tests estructurales y E2E validan software y datos; no certifican naturalidad, pronunciación nativa ni equivalencia MCER.
+- Mantener la interfaz, navegación e instrucciones en español.
+- Todo código y dato nuevo debe ser independiente del idioma; conservar solo adaptadores legacy documentados.
+- Secuencia aprobada: **pt-BR → en → it → fr → de → nl → ru → ko → ja**. Indonesio (id) es el curso histórico existente, no forma parte de esa cola.
+- Completar A1, A2, B1 y B2 del idioma actual antes de comenzar el siguiente.
+- El catálogo técnico no equivale a disponibilidad. No activar cursos incompletos ni alterar disponibilidad como efecto secundario de una fase de infraestructura.
+- Preservar IndexedDB v1, backup JSON v3, compatibilidad legacy, funcionamiento offline y coste cero. Sin cuentas, backend, APIs pagadas ni dependencias nuevas sin aprobación.
+- Las pruebas estructurales y E2E validan software y datos; no certifican naturalidad, pronunciación nativa ni equivalencia MCER.
 
-## Estado del catálogo a 2026-11-26
+## Fuente de verdad y estado observado
 
-| Código | Idioma | Rutas curriculares registradas | Disponible |
-|---|---|---|---|
-| `pt-BR` | Portugués brasileño | A1, A2, B1 | No |
-| `en` | Inglés | Ninguna | No |
-| `it` | Italiano | Ninguna | No |
-| `fr` | Francés | Ninguna | No |
-| `de` | Alemán | Ninguna | No |
-| `nl` | Neerlandés | Ninguna | No |
-| `ru` | Ruso | Ninguna | No |
-| `ja` | Japonés | Ninguna | No |
-| `ko` | Coreano | Ninguna | No |
-| `id` | Indonesio | A1 y A2 legacy | Sí |
+- `language-manager.js` es la fuente runtime de códigos, rutas, políticas de audio y disponibilidad.
+- Solo `available: true` permite seleccionar un curso. El README debe reflejar el estado real del catálogo.
+- Una ruta, locale o voz candidata no demuestra que el audio exista ni que esté validado.
 
-El catálogo contiene diez códigos técnicos. Solo indonesio está habilitado actualmente. PT-BR es el siguiente piloto curricular aprobado; su registro y sus archivos parciales no autorizan a seleccionarlo todavía. La voz Piper indicada en el catálogo puede ser candidata o no verificada: revisar modelo, licencia, versión, tamaño y runtime antes de incorporarla.
+**Estado observado en main el 28-11-2026** (contrastar siempre antes de cada cambio):
 
-## Procedimiento para incorporar un idioma
+| Código | Curso | Estado runtime |
+|---|---|---|
+| pt-BR | Portugués brasileño | Disponible A1–B2 |
+| en | Inglés estadounidense (en-US) | Disponible A1–B2; sin audio |
+| id | Indonesio | Disponible; A1–A2 legacy |
+| it, fr, de, nl, ru, ko, ja | Idiomas restantes | En preparación; no seleccionables |
 
-### 1. Confirmar el alcance
+La cola de idiomas nuevos no incluye indonesio. PT-BR e indonesio tienen audio sintético pregenerado; inglés está publicado sin audio.
 
-- [ ] Confirmar que corresponde al idioma actual de la secuencia aprobada.
-- [ ] Definir el nivel que se va a construir y sus objetivos; no usar estimaciones de unidades como cuotas curriculares ni como equivalencia oficial MCER.
-- [ ] Revisar solapamientos con los niveles anteriores y el vocabulario ya existente.
-- [ ] Mantener el nivel y el curso no disponibles mientras el contenido esté incompleto.
+La instrucción histórica del 26 nov que mantenía `en.available: false` fue supersedida por la publicación posterior. En `main`, `en.available: true`; README indica A1–B2 disponible y sin audio. No revertirlo a «Próximamente» ni deshabilitarlo como efecto secundario de otra fase. Cualquier cambio futuro de disponibilidad debe ser un cambio de publicación explícito, con pruebas y README sincronizado.
 
-### 2. Catálogo y metadatos
+## 1. Antes de crear una rama
 
-- [ ] Reutilizar el código BCP-47 acordado y ya registrado en `LanguageManager`; no crear un segundo registro de idiomas.
-- [ ] Confirmar locale, nombre español, bandera, estado de voz, ruta de audio y rutas curriculares.
-- [ ] Mantener `available: false` durante la preparación.
-- [ ] Verificar que `validateLanguageConfig` y `validateLanguageCatalog` pasen.
-- [ ] Confirmar que un idioma con niveles parciales se acepta en el catálogo sin fingir que los niveles faltantes existen.
+1. Lee `AGENTS.md`, `SKILL.md`, `MEMORY.md` y `docs/WORK_STATE.md`.
+2. Comprueba el catálogo, `available`, las rutas curriculares y el README en `main`.
+3. Revisa PRs abiertas y archivos reservados; no edites archivos de otra IA ni hagas push a su rama.
+4. Confirma que el código del idioma pertenece a la secuencia aprobada y que no duplica una ruta existente.
+5. Crea una rama basada en el último `main`; nunca trabajes directamente en `main`.
 
-### 3. Datos curriculares y manifiestos
+## 2. Crear el esqueleto
 
-- [ ] Seguir `docs/multilingual-curriculum-data-contract.md` y `docs/multilingual-curriculum-adapter-contract.md`.
-- [ ] Usar la estructura por idioma/nivel/unidad y publicar `GUARDI_CURRICULUM_MANIFESTS[codigo][nivel]` y los bloques declarados.
-- [ ] Comprobar que cada manifiesto tenga título, totalUnits positivo, unidades publicadas únicas y bloques con IDs/rutas válidos.
-- [ ] Confirmar que no haya solapamientos entre bloques y que cada unidad publicada esté cubierta.
-- [ ] Mantener compatibilidad con los datos legacy indonesios; no migrar masivamente los currículos existentes.
-- [ ] No inferir tokens, lectura, transliteración, IPA o pronunciación automáticamente. Añadir campos opcionales solo cuando estén authored y justificados.
-- [ ] Asegurar 5–6 lecciones didácticas explícitas por unidad; no contar tandas de ejercicios ni repasos automáticos como lecciones.
+Usa el generador seguro:
 
-### 4. Límites del cargador que deben comprobarse
+```sh
+npm run new-lang -- it
+```
 
-- [ ] Antes de cargar unidades, revisar el límite de rango vigente en `CurriculumLoader.loadUnits`.
-- [ ] **Bloqueo conocido:** el código actual acepta unidades 1–40. Cualquier nivel con más de 40 unidades requiere una corrección separada y probada del límite antes de poder cargar sus unidades superiores. No sortearlo desde el manifiesto ni mezclarlo silenciosamente con una tarea curricular.
-- [ ] Confirmar que la carga de un nivel completo exige que todas sus unidades estén publicadas.
-- [ ] No declarar un nivel completo si solo hay rutas, manifiestos o unidades parciales.
+Sustituye it por un código ya registrado en el catálogo cerrado. El generador crea manifiestos de borrador y bloques vacíos A1–B2. No sobrescribe carpetas existentes, no añade contenido, no publica unidades y no cambia `available`.
 
-### 5. Pruebas del idioma y de la aplicación
+Revisa cada archivo generado. Los manifiestos deben declarar unidades, unidades publicadas y bloques que realmente existen; las rutas deben permanecer dentro de `languages/<codigo>/`.
 
-- [ ] Añadir pruebas estructurales del manifiesto y del bloque real del nivel.
-- [ ] Añadir pruebas de integración de carga con el código real del idioma.
-- [ ] Probar el adaptador de vocabulario y ejercicios, incluidos Unicode, escrituras no latinas cuando aplique y respuestas authored.
-- [ ] Probar que el idioma no disponible no se pueda seleccionar.
-- [ ] Probar el aislamiento de progreso/SRS por idioma y la compatibilidad de IDs históricos indonesios.
-- [ ] Probar importación/exportación backup JSON v3 y persistencia IndexedDB v1 sin migración destructiva.
-- [ ] Probar interfaz móvil, locale del contenido objetivo, audio/fallback y comportamiento offline.
-- [ ] Ejecutar typecheck, pruebas de contratos, regresión completa y GitHub Pages. No fusionar con checks pendientes o fallidos.
+## 3. Crear contenido curricular
 
-### 6. Audio y licencias
+- Trabaja por idioma y nivel, en lotes pequeños y revisables.
+- Cada unidad A1–B2 debe tener **5–6 lecciones didácticas explícitas y distintas**. Cada lección necesita objetivo y práctica propios. Los bloques automáticos, tandas de ejercicios y repasos genéricos no cuentan.
+- No inventes lecciones, vocabulario, ejemplos, fuentes, frecuencias ni etiquetas MCER para completar cifras.
+- Comprueba IDs canónicos y solapamientos con todos los niveles anteriores del mismo idioma.
+- Mantén el contrato runtime existente: ejercicios compatibles con el motor y referencias de vocabulario resolubles.
+- Escribe ejemplos originales y traducciones fieles; conserva la escritura y los diacríticos del idioma.
+- No presentes una revisión estructural o de IA como revisión nativa, certificación MCER o validación de naturalidad.
 
-- [ ] Verificar licencia y procedencia del modelo de voz/dataset.
-- [ ] Verificar versión, disponibilidad real, tamaño y formato de los clips.
-- [ ] Generar/validar muestras y probar reproducción en el navegador y fallback del dispositivo.
-- [ ] No marcar una voz como `configured` hasta que la integración real esté comprobada.
-- [ ] Mantener audio opcional: el curso no debe depender de un servicio remoto pagado.
+Usa `docs/PROMPT_GENERAR_CONTENIDO.md` como plantilla y `docs/multilingual-curriculum-data-contract.md` como contrato de datos.
 
-### 7. Publicación
+## 4. Registrar verificación con honestidad
 
-- [ ] Revisar el PR, el estado de CI del commit exacto y que no haya comentarios/revisiones pendientes.
-- [ ] Actualizar `MEMORY.md` y el registro de fases en Notion.
-- [ ] Habilitar solo el alcance completo que haya pasado las pruebas; no activar cursos futuros por anticipado.
-- [ ] Verificar nuevamente los workflows de `main` después de fusionar.
-- [ ] Informar claramente qué se probó y qué sigue sin validar lingüísticamente.
+- `not_checked`: estado conservador por defecto; fuentes vacías u omitidas siguen siendo válidas.
+- `cross_checked`: requiere al menos dos fuentes secundarias independientes, identificadas con nombre y URL/referencia, `kind: 'secondary'` e `independent: true`.
+- `verified_primary`: reservado al dueño tras revisar una fuente primaria oficial. La IA nunca lo asigna.
 
-## Contratos y pruebas de referencia
+Ejemplo estructural de evidencia secundaria (los nombres son ilustrativos, no fuentes reales):
 
-- `language-manager.js`: catálogo, disponibilidad y validadores.
-- `curriculum-loader.js`: resolución de rutas, manifiestos, bloques y adaptadores.
-- `progress-namespace.js`: aislamiento de progreso/SRS por idioma.
-- `docs/multilingual-curriculum-data-contract.md`.
-- `docs/multilingual-curriculum-adapter-contract.md`.
-- `tests/language-config-validation.test.cjs`.
-- `tests/curriculum-manifest-validation.test.cjs`.
-- `tests/progress-namespace.test.cjs`.
-- `npm run typecheck`.
-- `npm run test:multilingual-contracts`.
+```js
+verification: {
+  status: 'cross_checked',
+  sources: [
+    { kind: 'secondary', name: 'Diccionario A', url: 'https://example.org/a', independent: true },
+    { kind: 'secondary', name: 'Gramática B', reference: 'Autor, título, edición y página', independent: true }
+  ]
+}
+```
 
-## Fases de arquitectura completadas
+Dos URLs distintas no demuestran por sí solas independencia real: esa evaluación requiere criterio editorial. Las referencias históricas en texto se conservan, pero no bastan para justificar `cross_checked`. No migres trackers o currículos históricos en masa.
 
-- **F0 — Auditoría y diseño:** inventario de catálogo, cargador, persistencia, contratos y límites existentes.
-- **F1 — Tipos y checkJs base:** `LanguageManager` y `CurriculumLoader`, PR #854.
-- **F2 — Contratos de catálogo/manifiestos:** validadores y fixture hipotético, PR #855.
-- **F3 — Expansión selectiva checkJs:** `ProgressNamespace`, PR #856.
-- **F4 — Checklist y cierre:** esta guía. La implementación multiidioma base queda documentada; no implica que los cursos nuevos estén creados o habilitados.
+## 5. Validación lingüística y reportes
 
-**Pendiente técnico separado:** ampliar el rango 1–40 del cargador de unidades, con pruebas para niveles que superen 40. No se resuelve dentro de esta guía.
+Las reglas de `scripts/language-rules/` son heurísticas acotadas. Sus hallazgos son advertencias para revisión humana, no certificaciones ni reescrituras automáticas.
+
+```sh
+npm run validate
+npm run validate:reports
+```
+
+Revisa errores estructurales, advertencias, rutas, duplicados y cobertura por nivel. No ocultes hallazgos históricos ni conviertas advertencias en aprobaciones. Un informe con cero errores estructurales no certifica gramática ni naturalidad.
+
+## 6. Audio y experiencia offline
+
+El audio es opcional y no debe bloquear la creación de contenido si no existe una solución aprobada. Si se incorpora:
+
+- comprueba licencia, procedencia, modelo, atribución, idioma/variante, calidad y tamaño;
+- usa recursos pregenerados y empaquetados para uso offline;
+- mantén sincronizados manifiestos, metadatos y hashes;
+- no presupongas que el TTS del dispositivo tiene una voz instalada;
+- no añadas servicios de pago, backend ni dependencias sin aprobación.
+
+Para cada curso que se marque disponible, verifica que una instalación limpia pueda cargar sin red todos los manifiestos y bloques publicados. Incluye los recursos en el precache del Service Worker y añade una prueba E2E offline. Visitar una unidad online no demuestra que todo el curso esté precargado.
+
+## 7. Pruebas antes de publicar
+
+Según el alcance, ejecuta como mínimo:
+
+```sh
+npm run validate
+npm run validate:reports
+npm run quality:tests
+npm run quality:audit
+npm run typecheck
+```
+
+Además:
+- prueba manifiestos, bloques, referencias de vocabulario y cobertura de todas las unidades;
+- comprueba 5–6 lecciones explícitas por unidad;
+- prueba selección, progreso, SRS, importación y exportación cuando puedan verse afectados;
+- prueba instalación limpia y carga offline de todos los recursos publicados;
+- confirma que IndexedDB siga en v1 y el backup siga siendo JSON v3;
+- revisa accesibilidad y diseño móvil;
+- comprueba CI en el último commit, no en uno anterior.
+
+No se debe asumir un límite fijo de unidades en el cargador: revisar el contrato y las pruebas vigentes de `CurriculumLoader.loadUnits` para el tamaño real del nivel. No sortear manifiestos incompletos ni declarar un nivel completo si faltan unidades publicadas.
+
+## 8. Gate de disponibilidad y publicación
+
+No marques un curso como disponible hasta que:
+- A1, A2, B1 y B2 tengan contenido real completo y manifiestos/bloques coherentes;
+- todas las unidades cumplan 5–6 lecciones explícitas;
+- el validador no tenga errores bloqueantes sin resolver;
+- las advertencias estén revisadas o documentadas;
+- las pruebas curriculares, runtime y offline pasen;
+- audio y limitaciones estén descritos con exactitud;
+- el README refleje idioma, niveles y limitaciones reales.
+
+Cuando se cumpla todo, actualiza `available` y el README en el mismo PR de publicación. No actives cursos incompletos ni cambies disponibilidad como efecto secundario de infraestructura.
+
+## 9. Integridad, PR y entrega
+
+- No modificar IndexedDB v1, stores, claves históricas ni backup JSON v3; no hacer migraciones destructivas.
+- No añadir backend, cuentas, costes ni dependencias no aprobadas.
+- Mantén una sola PR de implementación abierta a la vez, salvo autorización explícita distinta del dueño.
+- La PR debe explicar objetivo, archivos, pruebas, riesgos, impacto offline/datos y limitaciones lingüísticas; actualiza `MEMORY.md` y `docs/WORK_STATE.md`.
+- El dueño autorizó fusionar las PR de esta hoja de ruta cuando CI esté completamente verde en el último commit, no haya revisiones/comentarios pendientes y el diff haya sido revisado; no pedir aprobación individual por PR. Respeta cualquier excepción específica posterior del dueño, incluida una aprobación separada para publicar un curso.
+- Después de fusionar, verifica el estado de GitHub y actualiza el registro de continuidad.
+
+## Referencias del repositorio
+
+- `language-manager.js`
+- `curriculum-loader.js`
+- `scripts/new-lang.mjs`
+- `scripts/validate-curriculum.mjs`
+- `scripts/verification-contract.mjs`
+- `scripts/build-curriculum-validation-reports.mjs`
+- `docs/WORK_STATE.md`
+- `docs/PROMPT_GENERAR_CONTENIDO.md`
+- `docs/multilingual-curriculum-data-contract.md`
+- `docs/multilingual-curriculum-adapter-contract.md`

@@ -7,7 +7,7 @@
 4. Si lo que te pido contradice esos archivos, aplica las decisiones explícitas más recientes del dueño; si la contradicción no se resuelve, avisa antes de actuar.
 
 ## Qué es este proyecto
-App web para aprender idiomas, estilo Duolingo, alojada en GitHub Pages. Hoy tiene el curso de indonesio. Es de uso personal; quizá un día la comparta gratis con amigos o una comunidad de nicho, pero no es un producto comercial. El objetivo es que quede lo mejor posible con los recursos disponibles, así que toda propuesta debe ser proporcionada. El dueño trabaja desde el celular.
+App web para aprender idiomas, estilo Duolingo, alojada en GitHub Pages. Actualmente publica tres cursos: portugués brasileño, inglés estadounidense e indonesio. La disponibilidad exacta se consulta en `language-manager.js` y se resume en `README.md`. Es de uso personal; quizá un día la comparta gratis con amigos o una comunidad de nicho, pero no es un producto comercial. El objetivo es que quede lo mejor posible con los recursos disponibles, así que toda propuesta debe ser proporcionada. El dueño trabaja desde el celular.
 
 ## Reglas fijas (no se rompen)
 - Gratuita, local, sin cuentas, sin backend, sin costos para el dueño ni para quien la use.
@@ -32,7 +32,7 @@ La selección y el orden ya están aprobados. La secuencia obligatoria es:
 
 Indonesio (`id`) es el curso existente y no forma parte de esta secuencia de idiomas nuevos.
 
-No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actual. La UI, navegación y explicaciones permanecen en español. La secuencia aprobada autoriza preparar y desarrollar los cursos de forma secuencial; no significa que estén disponibles hoy. Durante la fase 3, solo indonesio permanece seleccionable. El siguiente piloto curricular será portugués brasileño A1, una vez terminada y probada la integración de fase 3. No activar un curso sin contenido real completo para el nivel y pruebas correspondientes.
+Completar A1, A2, B1 y B2 de cada idioma antes de comenzar el siguiente de la cola. La UI, navegación y explicaciones permanecen en español. La secuencia aprobada autoriza preparar los cursos, pero no los habilita automáticamente. En `main` al 28 nov 2026, `pt-BR`, `en` e `id` están disponibles; los otros siete códigos siguen en preparación. Comprueba siempre `LanguageManager.available` y el README antes de describir disponibilidad. No activar un curso sin contenido real completo y pruebas correspondientes.
 
 - Los códigos registrados en LanguageManager son un catálogo técnico; solo los cursos marcados como disponibles y con currículo completo pueden seleccionarse.
 - Verificar licencias, versión, disponibilidad, tamaño y runtime antes de incorporar cualquier recurso de voz o dataset.
@@ -46,12 +46,12 @@ No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actua
 
 
 ### Núcleo multiidioma — implementación técnica gradual
-- `language-manager.js` mantiene el registro cerrado de diez códigos, locale, bandera, voz candidata y ruta de audio. Solo `id` está marcado como curso disponible hasta que exista un currículo completo y probado; no activar cursos vacíos. La raíz HTML y la UI permanecen en español (`lang=es`); cada componente de contenido/voz de estudio aplicará el locale del idioma objetivo a su propio elemento, nunca al documento completo.
+- `language-manager.js` mantiene el registro cerrado de diez códigos, locale, bandera, política/voz y rutas de audio. En `main` al 28 nov 2026, `pt-BR`, `en` e `id` tienen `available: true`; los demás tienen `available: false`. Esta lista es una fotografía del runtime, no una constante para copiar: comprueba el archivo y sincroniza README al cambiarla. No activar cursos vacíos. La raíz HTML y la UI permanecen en español (`lang=es`); cada componente de contenido/voz de estudio aplica el locale del idioma objetivo a su propio elemento, nunca al documento completo.
 - `curriculum-loader.js` resuelve únicamente rutas declaradas para cursos disponibles. Los currículos nuevos deben publicar `GUARDI_CURRICULA[codigo][nivel]`; el cargador conserva adaptadores para los globals legacy de A1/A2 indonesio.
 - `progress-namespace.js` centraliza las claves por idioma. El SRS y el store progress usan `codigo::id` para cursos nuevos; el indonesio conserva sus IDs históricos sin prefijo. Solo las claves de progreso de settings se namespacen; preferencias del dispositivo y `activeLanguage` siguen globales.
 - `study-history.js` conserva `bahasaStudioStudyHistoryV1` para indonesio y usa `guardi_study_history_<codigo>` para otros idiomas. `adaptive-learning.js` sigue siendo lógica pura y selecciona el perfil de habilidad del idioma activo; no debe crear persistencia propia.
 - IndexedDB continúa en v1 y los stores existentes. La importación v3 reemplaza solo los registros SRS del idioma de la copia mediante cursor en una única transacción; no borra los demás idiomas. Los backups antiguos sin `language` siguen siendo indonesios.
-- La carga de audio por idioma y el selector UI son fases posteriores. No declarar cambio de curso en runtime hasta integrar el cargador con CourseData, el audio y la interfaz, y disponer de contenido real.
+- El selector multiidioma y la carga curricular están integrados. La disponibilidad y la política de audio se configuran por idioma; tener una voz candidata no significa que existan clips offline. No declarar un curso disponible hasta completar contenido, pruebas de runtime y comprobación offline.
 
 ## Pensar en crecer (sin sobrediseñar)
 - La selección y el orden están aprobados según la lista de diez idiomas de la sección de arquitectura. Completar A1–B2 de cada idioma antes de comenzar el siguiente; el próximo piloto es pt-BR A1 tras finalizar fase 3. No activar cursos incompletos. Todo código y estructura nuevos deben ser independientes del idioma.
@@ -87,14 +87,14 @@ No comenzar el idioma siguiente hasta completar A1, A2, B1 y B2 del idioma actua
 - No rellenar unidades con contenido artificial ni inventar vocabulario, ejemplos o explicaciones para alcanzar el número. Reestructurar y distribuir material existente cuando sea pedagógicamente válido; el contenido nuevo de B2 sigue la autorización autónoma del dueño: fuente identificable, comprobación de duplicados, glosa contextual y límites explícitos; no se afirma validación nativa.
 - Esta decisión prevalece sobre contratos de pruebas antiguos que aceptaban 2–3 lecciones, y sobre frases anteriores que declaraban los niveles completos sin verificar este criterio.
 
-## Directiva vigente de inglés en-US (decisión del dueño: 26 nov 2026)
-- El temario A1 de inglés americano (en-US), 32 unidades, está aprobado. Implementar A1 en PRs de 4–8 unidades; no fusionar ninguna PR de inglés hasta que el dueño lo apruebe expresamente. Mantener en.available:false y el curso como «Próximamente» hasta que apruebe la publicación del nivel.
-- Esta directiva específica prevalece sobre la autorización general de fusión automática que aparece en la sección Git. No modifica la secuencia de idiomas ni autoriza cambios a PT-BR u otros cursos.
+## Estado de publicación de inglés en-US (actualizado: 28 nov 2026)
+- La instrucción del 26 nov de mantener `en.available: false` fue histórica y quedó supersedida por la publicación posterior. En `main`, `en.available: true`; README indica A1–B2 disponible y sin audio. No revertirlo a «Próximamente» ni deshabilitarlo como efecto secundario de otra fase.
+- Cualquier cambio futuro de disponibilidad debe ser un cambio de publicación explícito, con pruebas y README sincronizado.
 
 ## Git y coordinación entre IAs
 - Nunca trabajar en main. Una rama por cambio y un pull request.
-- No crear ramas ni PRs de implementación sin autorización expresa del dueño. Mantener una sola PR de implementación abierta a la vez, salvo autorización explícita distinta.
-- No fusionar ninguna PR sin autorización manual explícita del dueño, aunque el CI esté verde. Para inglés en-US se mantiene además la aprobación específica de publicación.
+- El dueño autorizó completar las fases restantes de esta hoja de ruta, creando una PR de implementación a la vez. No abrir PR paralelas ni ampliar el alcance sin autorización.
+- El dueño otorgó autorización permanente para fusionar las PR de esta hoja de ruta cuando el último commit tenga CI completamente verde, no haya revisiones/comentarios pendientes, la PR sea mergeable y el diff esté revisado. No pedir autorización individual por PR; cualquier restricción específica posterior del dueño prevalece.
 - Antes de fusionar, exigir CI completamente verde en el último commit y ausencia de revisiones, comentarios o problemas pendientes. Si el CI falla, diagnosticar y corregir en la misma rama.
 - Cada PR incluye: qué cambió, archivos tocados, cómo se probó y riesgos. Cada PR actualiza MEMORY.md. Sin excepción.
 - Al comenzar cada sesión, leer docs/WORK_STATE.md además de MEMORY.md y SKILL.md. Ese documento es la fuente de continuidad de fases, PR activa, dependencias y archivos reservados.

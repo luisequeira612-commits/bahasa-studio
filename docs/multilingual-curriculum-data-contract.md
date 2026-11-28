@@ -20,7 +20,36 @@
 | `grammaticalFunctions` | string[] | Funciones/etiquetas gramaticales breves. |
 | `forms` | `{ value: string, label: string }[]` | Formas flexionadas o variantes etiquetadas. |
 | `annotations` | `{ type: string, text: string }[]` | Notas tipadas de uso, escritura o registro. |
-| `verification` | objeto opcional | Conserva estado y fuentes; `not_checked` no se eleva por pasar CI. |
+| `verification` | objeto opcional | Estado tipado y referencias de evidencia; conserva compatibilidad con `not_checked` y fuentes históricas. |
+
+### Estados de verificación del vocabulario
+
+Los estados canónicos son:
+
+- `not_checked`: estado conservador por defecto. Puede conservar `sources: []` o no incluir `sources`.
+- `cross_checked`: requiere al menos dos fuentes secundarias independientes, registradas como objetos con `kind: 'secondary'`, `name`, `url` o `reference`, y `independent: true`. Deben identificar recursos distintos; la herramienta no puede determinar por sí sola si dos sitios son realmente independientes.
+- `verified_primary`: reservado exclusivamente al dueño. Debe registrar al menos una fuente `kind: 'primary'` identificable. El validador comprueba la presencia de evidencia, no quién asignó el estado ni si la fuente es correcta.
+
+Ejemplo de evidencia estructurada:
+
+```js
+verification: {
+  status: 'cross_checked',
+  sources: [
+    { kind: 'secondary', name: 'Diccionario A', url: 'https://example.org/a', independent: true },
+    { kind: 'secondary', name: 'Gramática B', reference: 'Autor, título, edición y página', independent: true }
+  ]
+}
+```
+
+Compatibilidad:
+- Los registros históricos `not_checked` con `sources: []` siguen siendo válidos.
+- Las referencias históricas en texto dentro de `sources` se conservan y se leen, pero no bastan para justificar `cross_checked`.
+- `cross_checked_secondary` se reconoce como alias legado y genera una advertencia; el contenido nuevo debe usar `cross_checked`.
+- Los estados desconocidos se conservan con advertencia, no se convierten automáticamente ni bloquean la carga histórica.
+- Los estados de columnas de trackers CSV (por ejemplo, `cross_checked_secondary` o `doubtful`) pertenecen a esos trackers y no se migran en esta fase.
+
+El validador nunca cambia estados ni fuentes. CI, completitud de campos o revisión de IA no elevan un término a `cross_checked` o `verified_primary`.
 
 ## Extensiones opcionales de ejercicios
 - `acceptedAnswers: string[]` admite varias respuestas authored para ejercicios textuales. Si falta, se conserva el comportamiento de `answer`.

@@ -233,3 +233,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 ## 2026-11-28 — Evitar doble ejecución del E2E Phase 5B
 
 - CI: se retiró `tests/learning-screen-phase-5b.e2e.test.cjs` de `quality:tests` porque ya se ejecuta como paso dedicado en `regression.yml`. La duplicación provocaba que el mismo E2E pasara en la suite general y fallara en la segunda ejecución por estado SRS compartido; se conserva una única ejecución dedicada, sin perder cobertura.
+
+
+## 2026-11-28 — Inicio de preparación de italiano (it)
+
+- PR #625 quedó cerrada como supersedida y no fusionada. Auditoría registrada: los 44 IDs de la rama ya están cubiertos por MP3/Opus en `main`, con índices/manifiestos/hashes actuales; la rama antigua usa una arquitectura de caché incompatible y se conserva solo como referencia.
+- PR #991 está integrada; no quedan PR abiertas en GitHub al iniciar esta fase. La secuencia aprobada sitúa italiano después de portugués brasileño e inglés.
+- Rama activa: `feat/italian-curriculum-scaffold-20261128`, basada en `main` `62225700228d733fedf84888219c0147c8c6901b`. Se crean los ocho archivos vacíos A1–B2 mediante el mismo contrato del generador `new-lang`; cada manifiesto declara `draft:true`, cero unidades y cero unidades publicadas.
+- No se modifican `language-manager.js`, disponibilidad, README, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Italiano permanece `available:false` y sin rutas curriculares.
+- Esta PR es solo scaffold técnico. Próximo trabajo curricular: diseñar A1 italiano desde español, determinar la cantidad/alcance de unidades con fuentes, y producir lotes pequeños con 5–6 lecciones explícitas reales por unidad. No afirmar revisión nativa ni certificación MCER.

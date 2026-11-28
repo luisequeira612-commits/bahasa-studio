@@ -1126,5 +1126,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 
 
 ## 2026-11-28 — Audio MP3-only (PR #993)
-- PR #993 retira 2.268 archivos Opus legados (10.950.730 bytes) y ajusta los scripts de audio a MP3-only. Conserva íntegros los 5.032 MP3 (incluidos 2.392 ID y 2.610 PT-BR), manifiestos, índices, hashes, Service Worker, IndexedDB v1 y backup JSON v3. La regresión y TypeScript pasaron en el head inicial; se rebasó sobre el nuevo main que contiene el scaffold italiano. Revalidar CI del head actualizado antes de fusionar.
-- La trazabilidad/licencia de la voz indonesia sigue pendiente y separada; el curso y sus MP3 se conservan.
+- PR #993 se fusionó después de rebase sobre main, con merge commit `7c2d1193a83f9c5cf8b00fe63ffe2167d25c58e3`. Retira 2.268 Opus legados (10.950.730 bytes) y deja los scripts de audio en MP3-only; Regression y JavaScript type checks del head final pasaron.
+- Se preservan 5.032 MP3, manifiestos, índices, hashes, Service Worker, IndexedDB v1 y backup JSON v3. La procedencia/licencia de Piper indonesio sigue como investigación separada.
+
+## 2026-11-28 — Italiano A1 U1–U3 en implementación
+- Tras integrar #993, se crea la rama `feat/italian-a1-u1-u3-20261128` desde main `7c2d1193a83f9c5cf8b00fe63ffe2167d25c58e3`.
+- A1 queda con 24 unidades previstas; U1–U3 implementan cinco lecciones explícitas cada una, 14–22 ejercicios por unidad y cuatro tipos de práctica (`mc`, `order`, `translate_es_target`, `fill`). Italiano sigue `available:false` y sin activación runtime.
+- Vocabulario: 36 entradas nuevas, todas `not_checked`; no se asigna `verified_primary`. Se mantienen ejemplos y explicaciones en español.
+- Se añade regresión específica para U1–U3 a `quality:tests`. El plan A1 completo sigue siendo 24 unidades × 5 lecciones = 120 lecciones.

@@ -84,7 +84,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 ## 5. Hoja de ruta de implementación
 
-Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (#982 fusionada) → PR5 (en curso) → PR6 → PR7 → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (#982 fusionada) → PR5 (#983 fusionada) → PR6 (en curso) → PR7 → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
@@ -95,8 +95,8 @@ Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#98
 | PR9 | Completada (fusionada #981) | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
 | PR4 | Completada (fusionada #982) | Reglas lingüísticas aisladas para pt-BR, en-US, ru, ko y ja | PR1 y PR3 |
 
-| PR5 | En implementación | Reportes Markdown por idioma | PR3/PR4 |
-| PR6 | Pendiente | Estados de verificación compatibles con datos históricos | PR3; revisión de esquema |
+| PR5 | Completada (fusionada #983) | Reportes Markdown por idioma y artefactos CI | PR3/PR4 |
+| PR6 | En implementación | Estados de verificación compatibles con datos históricos y evidencia tipada | PR3; revisión de esquema |
 | PR7 | Pendiente | Guía de incorporación de idiomas y checklist | Fases anteriores |
 | PR8 | Pendiente/opcional | Revisión manual opcional con Gemini Flash desde GitHub Actions | Esquema/validador estables |
 
@@ -120,11 +120,11 @@ Crear `docs/PROMPT_GENERAR_CONTENIDO.md` después de estabilizar el esquema y el
 
 Añadir `scripts/language-rules/{pt-BR,en-US,ru,ko,ja}.mjs` como módulos separados, sin mezclar reglas de un idioma en el núcleo. La integración con el validador genera advertencias de revisión manual, nunca errores automáticos ni reescrituras. Se comprueban patrones muy acotados: diacríticos portugueses frecuentes y NFC; erratas inglesas frecuentes; presencia de escritura cirílica, hangul o kana/kanji cuando la forma parece romanizada. Las escrituras mixtas válidas, katakana y préstamos se aceptan. No usar romanización como sustituto del texto original ni tratar estas reglas como revisión nativa.
 
-### PR5 — reportes Markdown (en implementación, rama `feat/curriculum-markdown-reports-20261128`)
+### PR5 — reportes Markdown (completada, PR #983)
 
-Generar reportes Markdown legibles por idioma desde scripts dedicados, con resultados, conteos y errores accionables. Separar fallos bloqueantes de advertencias informativas. No presentar el reporte como revisión nativa.
+Genera un índice y reportes Markdown por idioma inspeccionado, con cobertura por nivel, conteos y errores accionables; separa fallos bloqueantes de advertencias informativas. GitHub Actions publica el artefacto `curriculum-validation-markdown-reports`. No presenta el reporte como revisión nativa. PR #983 fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`.
 
-### PR6 — estados de verificación
+### PR6 — estados de verificación (en implementación, rama `feat/verification-state-contract-20261128`)
 
 Formalizar estados compatibles con datos históricos en los tipos/contratos y los reportes. IA no asigna `verified_primary`. `cross_checked` exige al menos dos fuentes secundarias independientes y registrar cuáles; si requiere cambiar IndexedDB/backup, no hacerlo: mantener `not_checked` y registrar evidencia fuera de la app. No migrar datos históricos en masa.
 
@@ -186,6 +186,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - informe al dueño y autorización explícita antes de fusionar.
 
 ## 9. Registro de cambios de este documento
+
+- 2026-11-28: PR5 (#983) fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`; reportes Markdown por idioma y artefacto CI. PR6 formaliza estados/evidencia sin migrar currículos ni cambiar IndexedDB v1 o backup JSON v3.
 
 - 2026-11-28: PR4 (#982) fusionada por squash en `07b5b375bedaf651677b34195024419341f2cab2`; reglas lingüísticas aisladas y advertencias no bloqueantes. PR5 inicia reportes Markdown por idioma y artefactos CI.
 

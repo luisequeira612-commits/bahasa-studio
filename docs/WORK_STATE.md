@@ -132,8 +132,6 @@ PR #984 fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. Defi
 
 Crea `docs/AGREGAR_IDIOMA.md` con checklist técnico, curricular, audio, pruebas, accesibilidad, offline, disponibilidad y publicación. Corrige AGENTS/SKILL para reflejar el runtime real: pt-BR, en e id disponibles; elimina directivas históricas ya supersedidas y documenta la autorización permanente de fusión.
 
-
-
 ### PR8 — revisión IA opcional
 
 Workflow manual (`workflow_dispatch`) y secreto `GEMINI_API_KEY` solo en GitHub Secrets. Lotes pequeños, reintentos limitados, salida en reportes. La IA no edita archivos, no hace commits, no asigna `verified_primary` y no es requisito de CI ni runtime. Mantenerlo opcional y gratuito dentro de los límites disponibles.
@@ -189,7 +187,7 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 
 ## 9. Registro de cambios de este documento
 
-- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.\n\n- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.
+- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.
 
 - 2026-11-28: PR5 (#983) fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`; reportes Markdown por idioma y artefacto CI. PR6 formaliza estados/evidencia sin migrar currículos ni cambiar IndexedDB v1 o backup JSON v3.
 

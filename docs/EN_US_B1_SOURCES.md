@@ -203,7 +203,7 @@
 - Acumulado U1–U52: 52 unidades, 260 lecciones, 1.040 ejercicios y 1.012 entradas nuevas. Repasos/evaluaciones sin vocabulario nuevo: U10, U20, U30, U40, U50 y U52.
 - U50 y U52 reutilizan IDs existentes y no crean vocabulario. U52 comprueba estructuras acumuladas en contextos personales, laborales y sociales.
 - Deduplicación estática: 44/44 targets nuevos únicos; la CI compara el inventario completo contra A1/A2 y B1 previo. Entradas nuevas `not_checked`; sin cotejo individual CEFR-J, revisión nativa ni certificación MCER.
-- La autoría de U1–U52 queda completa en ramas apiladas; todavía requiere integración secuencial, CI final, auditoría de calidad y verificación de disponibilidad/publicación. Inglés permanece `available:false` hasta superar esos gates. Sin cambios a IndexedDB v1, backup JSON v3, dependencias, audio, red ni otros idiomas.
+- Estado histórico al 2026-11-27: la autoría de U1–U52 estaba completa en ramas apiladas y aún esperaba integración. Esta nota quedó sustituida el 2026-11-28: Inglés A1–B2 está integrado y disponible en `main`; la instalación limpia offline está cubierta por PR #980, la regresión B1 por #989 y la auditoría/cola específica en-US se reconstruyen en PR #991. No usar el estado `available:false` de esta sección como estado actual.
 
 
 ## Auditoría estructural y cola editorial en-US — 28 nov 2026

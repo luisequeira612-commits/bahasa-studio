@@ -84,7 +84,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 ## 5. Hoja de ruta de implementación
 
-Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (en curso) → PR5 → PR6 → PR7 → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#980) → PR9 (#981 fusionada) → PR4 (#982 fusionada) → PR5 (en curso) → PR6 → PR7 → PR8 (opcional)**. La reparación offline se priorizó por el defecto confirmado en inglés y quedó separada de PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
@@ -93,9 +93,9 @@ Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#98
 | PR3 | Completada (fusionada #979) | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
 | SW/offline | Completada (fusionada #980) | Precarga de manifiestos/bloques de inglés y E2E de instalación limpia offline | PR3 |
 | PR9 | Completada (fusionada #981) | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
-| PR4 | En implementación | Reglas lingüísticas aisladas para pt-BR, en-US, ru, ko y ja | PR1 y PR3 |
+| PR4 | Completada (fusionada #982) | Reglas lingüísticas aisladas para pt-BR, en-US, ru, ko y ja | PR1 y PR3 |
 
-| PR5 | Pendiente | Reportes Markdown por idioma | PR3/PR4 |
+| PR5 | En implementación | Reportes Markdown por idioma | PR3/PR4 |
 | PR6 | Pendiente | Estados de verificación compatibles con datos históricos | PR3; revisión de esquema |
 | PR7 | Pendiente | Guía de incorporación de idiomas y checklist | Fases anteriores |
 | PR8 | Pendiente/opcional | Revisión manual opcional con Gemini Flash desde GitHub Actions | Esquema/validador estables |
@@ -116,11 +116,11 @@ Crear `scripts/validate-curriculum.mjs` y `npm run validate`, con tests y CI. Va
 
 Crear `docs/PROMPT_GENERAR_CONTENIDO.md` después de estabilizar el esquema y el validador. Debe especificar formato, campos, fuentes, niveles, límites de contenido, estados de verificación y validaciones; no debe prometer validación lingüística que los scripts no hacen.
 
-### PR4 — reglas lingüísticas (en implementación)
+### PR4 — reglas lingüísticas (completada, PR #982)
 
 Añadir `scripts/language-rules/{pt-BR,en-US,ru,ko,ja}.mjs` como módulos separados, sin mezclar reglas de un idioma en el núcleo. La integración con el validador genera advertencias de revisión manual, nunca errores automáticos ni reescrituras. Se comprueban patrones muy acotados: diacríticos portugueses frecuentes y NFC; erratas inglesas frecuentes; presencia de escritura cirílica, hangul o kana/kanji cuando la forma parece romanizada. Las escrituras mixtas válidas, katakana y préstamos se aceptan. No usar romanización como sustituto del texto original ni tratar estas reglas como revisión nativa.
 
-### PR5 — reportes Markdown
+### PR5 — reportes Markdown (en implementación, rama `feat/curriculum-markdown-reports-20261128`)
 
 Generar reportes Markdown legibles por idioma desde scripts dedicados, con resultados, conteos y errores accionables. Separar fallos bloqueantes de advertencias informativas. No presentar el reporte como revisión nativa.
 
@@ -186,6 +186,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - informe al dueño y autorización explícita antes de fusionar.
 
 ## 9. Registro de cambios de este documento
+
+- 2026-11-28: PR4 (#982) fusionada por squash en `07b5b375bedaf651677b34195024419341f2cab2`; reglas lingüísticas aisladas y advertencias no bloqueantes. PR5 inicia reportes Markdown por idioma y artefactos CI.
 
 - 2026-11-28: creación de la hoja de ruta central y consolidación del plan PR1–PR9.
 - 2026-11-28: PR1 (#977) y PR2 (#978) fusionadas; PR3 reasignada a ChatGPT en `feat/common-curriculum-validator-20261128` por autorización explícita del dueño. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.

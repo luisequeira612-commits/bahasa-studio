@@ -145,7 +145,7 @@ function englishCurriculumAssets(){
  return levels.flatMap(level=>{
   const relativeManifest='languages/en/curriculum/'+level+'/index.js';
   const source=fs.readFileSync(path.join(root,relativeManifest),'utf8');
-  const blocks=Array.from(source.matchAll(/path\s*:\s*'([^']+)'/g'/g),match=>match[1]);
+  const blocks=Array.from(source.matchAll(/path\s*:\s*'([^']+)'/g),match=>match[1]);
   return ['./'+relativeManifest,...blocks];
  });
 }

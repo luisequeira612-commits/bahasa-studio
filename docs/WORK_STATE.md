@@ -30,7 +30,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 - No trabajar directamente en `main`.
 - No fusionar una PR sin autorización manual explícita del dueño, aunque CI esté verde.
-- No crear nuevas ramas o PRs de implementación sin autorización expresa. PR #977 (PR1) ya está fusionada; PR2 está autorizada en `feat/new-language-scaffold-20261128`.
+- No crear nuevas ramas o PRs de implementación sin autorización expresa. PR #977 (PR1) y PR #978 (PR2) están fusionadas; PR3 está autorizada y se desarrolla en `feat/common-curriculum-validator-20261128`.
 - Mantener una sola PR de implementación abierta a la vez, salvo que el dueño cambie explícitamente esa regla.
 - Cada PR debe ser pequeña, tener una rama propia basada en `main` actualizado, explicar cambios/archivos/pruebas/riesgos y actualizar `MEMORY.md`.
 - Antes de tocar una PR, revisar sus archivos compartidos, CI del último commit, revisiones y comentarios.
@@ -52,38 +52,48 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 - Resultado: LanguageManager es la fuente runtime de metadatos de idioma/voz; `tools/audio-voices.json` se deriva mediante exportador y se comprueba antes de generar audio. Tipos y pruebas de configuración sincronizados.
 - PR1 no cambió currículo, disponibilidad, IndexedDB v1 ni backup JSON v3.
 
-### PR2 — generador seguro de estructura: en implementación
+### PR2 — generador seguro de estructura: completada (PR #978)
 
-- Autorización expresa del dueño recibida el 2026-11-28.
-- Rama: `feat/new-language-scaffold-20261128`.
-- Base: commit de `main` `6e6c9bd3ea9ddc4a125cecd6b38341c841ff8535`.
+- PR [#978](https://github.com/luisequeira612-commits/bahasa-studio/pull/978) fusionada el 2026-11-28 por squash.
+- Commit de integración: `404ef014651fa5a771fc9a09eadf56e52a7cd15f`.
 - Objetivo: implementar `npm run new-lang -- ru`, con scaffolding vacío para A1–B2.
 - Alcance: `scripts/new-lang.mjs`, `tests/new-lang.test.cjs`, `package.json`, `docs/WORK_STATE.md` y `MEMORY.md`.
 - El generador acepta únicamente códigos ya registrados en LanguageManager que sigan no disponibles y sin rutas curriculares. Crea cuatro carpetas de nivel, cada una con un `index.js` de manifiesto marcado como borrador y un bloque vacío `units-01.js`.
 - El manifiesto de borrador declara cero unidades y ninguna unidad publicada; por tanto, no cumple todavía el contrato de publicación y no se puede cargar como curso completo. No se agregan rutas al LanguageManager ni se activa ningún idioma.
 - Debe abortar sin sobrescribir si la carpeta del idioma ya existe. La creación se prepara en un directorio temporal y se renombra al destino solo después de escribir todos los archivos.
 - Pruebas específicas: creación de ocho archivos, estructura A1–B2, ausencia de unidades publicadas, rechazo de códigos no registrados, rechazo de cursos disponibles y protección de directorios existentes.
-- **No afirmar que PR2 está probada hasta que CI ejecute el test nuevo y la suite relevante en el último commit.**
+- CI posterior a la fusión: `test` y `Offline quality reports` completados con éxito.
 
 **Archivos compartidos de PR2:** `package.json` y `MEMORY.md`; también se actualiza `docs/WORK_STATE.md`. No toca LanguageManager, tipos, currículos existentes, Service Worker, audio publicado, IndexedDB ni backup v3.
 
+### PR3 — validador común: implementación completada, revisión final
+
+- Responsable: ChatGPT, por reasignación explícita del dueño. Rama: `feat/common-curriculum-validator-20261128`, basada en `main` `fc537c4bb75c364b954a675be41f863fc42c1aa2`. PR [#979](https://github.com/luisequeira612-commits/bahasa-studio/pull/979), todavía draft y sin fusionar.
+- Alcance: `scripts/validate-curriculum.mjs`, `tests/validate-curriculum.test.mjs`, `package.json`, `.github/workflows/regression.yml`, `docs/WORK_STATE.md` y `MEMORY.md`.
+- El validador recorre currículos modernos basados en manifiestos; el indonesio legacy conserva su auditoría separada. Solo se excluyen sus dos rutas conocidas (`./curriculum-a1.js` y `./curriculum-a2.js`); cualquier otra ruta fuera de `languages/` se reporta como insegura.
+- Baseline inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. CI sigue en modo report-only; `npm run validate -- --strict` permite comprobar el modo bloqueante cuando se resuelvan los hallazgos.
+- En el HEAD final `dc9caae1`, typecheck, regresión completa y Offline quality reports terminaron en success. La revisión detectó y corrigió un bypass potencial: antes, cualquier ruta de manifiesto fuera de `languages/` se omitía; ahora solo se omiten las dos rutas legacy explícitas de indonesio y se reportan rutas externas inesperadas. Las pruebas cubren rutas legacy/seguras/inseguras.
+- No modifica currículo authored, disponibilidad, audio, Service Worker, IndexedDB v1 ni backup JSON v3; no añade dependencias.
+- Contratos compartidos afectados: `package.json`, workflow de regresión y registro de pruebas; no modifica LanguageManager ni `types/guardi.d.ts`.
+
 ### Siguiente acción
 
-1. Completar y revisar el diff de PR2.
-2. Ejecutar las pruebas específicas y las suites existentes mediante CI.
-3. Verificar que el scaffolding de ruso permanece desconectado del runtime y que el curso continúa desactivado.
-4. Abrir una PR pequeña; informar al dueño y esperar su autorización manual antes de fusionar.
+1. CI del HEAD `dc9caae1` confirmado: regresión, typecheck y Offline quality reports success; 101 pasos de test completados sin fallos.
+2. Diff revisado; baseline JSON generado; no hay revisiones ni comentarios pendientes.
+3. PR #979 queda lista para revisión y aprobación manual del dueño. No fusionar sin autorización explícita.
+4. Tras la fusión autorizada, la otra IA implementará primero la corrección acotada del Service Worker/offline, con prueba offline real y no regresión de los demás idiomas; PR9 queda después de esa reparación.
 
 ## 5. Hoja de ruta de implementación
 
-Orden de ejecución acordado: **PR1 → PR2 → PR3 → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
+Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline → PR9 → PR4 → PR5 → PR6 → PR7 → PR8**. La reparación offline se prioriza por el hallazgo de posible fallo en el curso de inglés; no se mezcla con PR3. Los números conservan la identificación del plan original; PR9 se ejecuta antes de PR4 porque depende del esquema/validador común ya estabilizado.
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
 | PR1 | Completada (fusionada #977) | Fuente única de configuración de idiomas y voces | Ninguna |
-| PR2 | En implementación | Generador seguro de estructura de nuevo idioma | PR1 |
-| PR3 | Pendiente | Validador común de currículo y comando `npm run validate` | PR1; coordinar con PR2 |
-| PR9 | Pendiente | Prompt estándar para generar contenido | PR3 |
+| PR2 | Completada (fusionada #978) | Generador seguro de estructura de nuevo idioma | PR1 |
+| PR3 | Implementación completada; revisión final | Validador común de currículo y comando `npm run validate` | PR1/PR2 |
+| SW/offline | Siguiente, tras fusionar PR3 | Diagnóstico y corrección acotada del Service Worker, primero reproducir el fallo y probar offline/no regresión | PR3 |
+| PR9 | Pendiente, después de SW/offline | Prompt estándar para generar contenido | PR3 + esquema/validador estabilizados |
 | PR4 | Pendiente | Reglas lingüísticas específicas por idioma | PR1 y PR3 |
 | PR5 | Pendiente | Reportes Markdown por idioma | PR3/PR4 |
 | PR6 | Pendiente | Estados de verificación compatibles con datos históricos | PR3; revisión de esquema |
@@ -178,4 +188,4 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 ## 9. Registro de cambios de este documento
 
 - 2026-11-28: creación de la hoja de ruta central y consolidación del plan PR1–PR9.
-- 2026-11-28: PR1 (#977) fusionada en `6e6c9bd3`; PR2 autorizada, rama `feat/new-language-scaffold-20261128`, con alcance y archivos reservados documentados en la sección 4. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.
+- 2026-11-28: PR1 (#977) y PR2 (#978) fusionadas; PR3 reasignada a ChatGPT en `feat/common-curriculum-validator-20261128` por autorización explícita del dueño. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.

@@ -233,12 +233,21 @@ function evaluateFile(file, sandbox) {
   const source = fs.readFileSync(file, 'utf8');
   vm.runInNewContext(source, sandbox, { filename: path.relative(ROOT, file), timeout: 5000 });
 }
-function insideLanguages(relativePath) {
+function insideLanguages(relativePath, root = ROOT) {
   if (typeof relativePath !== 'string' || !relativePath.startsWith('./languages/') ||
       relativePath.includes('..') || relativePath.includes('\\')) return null;
-  const resolved = path.resolve(ROOT, relativePath.slice(2));
-  const base = path.resolve(ROOT, 'languages') + path.sep;
+  const resolved = path.resolve(root, relativePath.slice(2));
+  const base = path.resolve(root, 'languages') + path.sep;
   return resolved.startsWith(base) ? resolved : null;
+}
+
+export function resolveCurriculumManifestPath(relativePath, language, root = ROOT) {
+  // Only the two known Indonesian legacy manifests live outside languages/.
+  if (language === 'id' &&
+      (relativePath === './curriculum-a1.js' || relativePath === './curriculum-a2.js')) {
+    return { legacy: true, file: null };
+  }
+  return { legacy: false, file: insideLanguages(relativePath, root) };
 }
 
 export function validateVocabReferences(vocabEntries, references, language = 'unknown') {
@@ -278,8 +287,14 @@ export function validateRepository(root = ROOT) {
   for (const config of manager.list()) {
     const language = config.code;
     for (const [level, manifestPath] of Object.entries(config.curriculum || {})) {
-      const manifestFile = insideLanguages(manifestPath);
-      if (!manifestFile) continue; // Indonesian legacy files are audited separately.
+      const resolvedManifest = resolveCurriculumManifestPath(manifestPath, language, root);
+      if (resolvedManifest.legacy) continue; // Indonesian legacy files are audited separately.
+      const manifestFile = resolvedManifest.file;
+      if (!manifestFile) {
+        issue(issues, 'error', 'MANIFEST_PATH_UNSAFE', language + '/' + level,
+          'La ruta del manifiesto debe permanecer dentro de languages/: ' + String(manifestPath));
+        continue;
+      }
       const manifestAt = language + '/' + level + '/manifest';
       if (!fs.existsSync(manifestFile)) {
         issue(issues, 'error', 'MANIFEST_FILE_MISSING', manifestAt, 'No existe el archivo de manifiesto: ' + manifestPath);

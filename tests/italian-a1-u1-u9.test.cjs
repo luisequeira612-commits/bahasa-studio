@@ -13,12 +13,13 @@ function loadBlock(filename, blockId) {
   return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1[blockId].units);
 }
 
-test('Italian A1 U1-U6 have five explicit lessons, ordered vocabulary and four practice types', () => {
+test('Italian A1 U1-U9 have five explicit lessons, ordered vocabulary and four practice types', () => {
   const units = [
     ...loadBlock('units-01-03.js', '01-03'),
-    ...loadBlock('units-04-06.js', '04-06')
+    ...loadBlock('units-04-06.js', '04-06'),
+    ...loadBlock('units-07-09.js', '07-09')
   ];
-  assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
   const previouslyIntroduced = new Set();
   const globalVocabIds = new Set();
@@ -32,7 +33,7 @@ test('Italian A1 U1-U6 have five explicit lessons, ordered vocabulary and four p
     assert.equal(vocabIds.size, unit.vocab.length, unit.id + ' must not duplicate vocabulary IDs');
 
     for (const word of unit.vocab) {
-      assert.ok(!globalVocabIds.has(word.id), 'vocabulary ID must be unique across U1-U6: ' + word.id);
+      assert.ok(!globalVocabIds.has(word.id), 'vocabulary ID must be unique across U1-U9: ' + word.id);
       globalVocabIds.add(word.id);
       assert.equal(word.verification.status, 'not_checked', word.id + ' must remain unverified');
     }

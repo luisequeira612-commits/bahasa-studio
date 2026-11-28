@@ -91,7 +91,8 @@ tr(u2[3].id,'Traduce «nombre».','nome')
 lesson('Lección 2: Presentarse','Usa piacere y come ti chiami en un primer encuentro.','Piacere es una fórmula breve de cortesía al conocerse; puede aparecer como respuesta a una presentación.',u2.slice(4,6).map(x=>x.id),[u1[0].id],[
 mc(u2[4].id,'¿Qué expresa piacere en un primer encuentro?',['encantado / placer','adiós','por favor'],0),
 mc(u2[5].id,'¿Qué significa di dove?',['de dónde','cómo','nombre'],0),
-order(u2[2].id,'Ordena: «¿Cómo te llamas?».',['chiami','ti','Come'],['Come','ti','chiami'])
+order(u2[2].id,'Ordena: «¿Cómo te llamas?».',['chiami','ti','Come'],['Come','ti','chiami']),
+mc(u1[0].id,'¿Qué saludo informal sirve para saludar o despedirse?',['ciao','buongiorno','arrivederci'],0)
 ]),
 lesson('Lección 3: De dónde eres','Pregunta y responde el origen con essere y sono di.','Di dove sei? pregunta el origen; Sono di + lugar expresa «soy de...».',u2.slice(6,10).map(x=>x.id),[],[
 fill(u2[7].id,'Completa: ___ di Managua.','Sono'),
@@ -102,7 +103,8 @@ mc(u2[6].id,'Completa: Di dove ___?',['sei','sono','è'],0)
 lesson('Lección 4: Dónde vives','Expresa dónde vives con abitare y a.','Abito a + ciudad expresa «vivo en...». A se usa aquí delante de nombres de ciudades.',u2.slice(10,12).map(x=>x.id),[u2[7].id],[
 fill(u2[10].id,'Completa: ___ a Managua.','Abito'),
 fill(u2[11].id,'Completa: Abito ___ Managua.','a'),
-order(u2[10].id,'Ordena: «Vivo en Managua».',['Managua','Abito','a'],['Abito','a','Managua'])
+order(u2[10].id,'Ordena: «Vivo en Managua».',['Managua','Abito','a'],['Abito','a','Managua']),
+mc(u2[7].id,'¿Qué expresión significa «soy de»?',['sono di','abito a','mi chiamo'],0)
 ]),
 lesson('Lección 5: Perfil personal','Integra nombre, origen y residencia en un diálogo breve.','Combina Mi chiamo..., Sono di... y Abito a... para dar tres datos personales básicos.',[],[u2[0].id,u2[7].id,u2[11].id],[
 mc(u2[0].id,'¿Qué verbo significa «llamarse»?',['chiamarsi','abitare','essere'],0),
@@ -127,7 +129,9 @@ lesson('Lección 3: Posesivos singulares','Relaciona mio y mia con sustantivos m
 mc(u3[7].id,'¿Cuál completa «___ fratello»?',['mio','mia','mie'],0),
 mc(u3[8].id,'¿Cuál completa «___ sorella»?',['mio','miei','mia'],2),
 fill(u3[7].id,'Completa: ___ fratello.','mio'),
-fill(u3[8].id,'Completa: ___ sorella.','mia')
+fill(u3[8].id,'Completa: ___ sorella.','mia'),
+tr(u3[2].id,'Traduce «hermano».','fratello'),
+tr(u3[3].id,'Traduce «hermana».','sorella')
 ]),
 lesson('Lección 4: Posesivos plurales','Reconoce miei y mie y los relaciona con plurales masculinos y femeninos.','Miei acompaña a plurales masculinos; mie a plurales femeninos en estos ejemplos.',[u3[9].id,u3[10].id],[u3[2].id,u3[3].id],[
 mc(u3[9].id,'¿Cuál corresponde a «mis hermanos»?',['miei','mie','mia'],0),

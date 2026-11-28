@@ -171,7 +171,7 @@ test('Playwright: instala desde cero y carga todo el currículo inglés A1-B2 si
    const cache=await caches.open('bahasa-studio-v3.8.168');
    const missing=[];
    for(const asset of assets){
-    const cached=await cache.match(new URL(asset,location.href).href);
+    const cached=await cache.match(new URL(asset,location.origin+'/').href);
     if(!cached) missing.push(asset);
    }
    return missing;

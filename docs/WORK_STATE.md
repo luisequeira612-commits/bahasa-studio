@@ -255,3 +255,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - A1 italiano queda planificado en 24 unidades; U1–U3 implementan cinco lecciones explícitas cada una, 14–22 ejercicios por unidad y cuatro tipos de práctica. 36 entradas léxicas nuevas permanecen `not_checked`.
 - No se toca `language-manager.js`, disponibilidad, README, Service Worker, audio, IndexedDB v1 ni backup JSON v3. Italiano sigue `available:false`.
 - Siguiente acción segura: ejecutar `npm run validate`, la regresión específica y `npm run quality:tests`/typecheck mediante CI; corregir cualquier fallo antes de abrir/fusionar la PR.
+
+
+## 2026-11-28 — Italiano A1 U4–U6 en implementación
+
+- Rama activa: `feat/italian-a1-u4-u6-20261128`, creada desde el merge commit de PR #994 `7fa3ff3bd5b73a12d05beabf1565d1a7db947138`.
+- Añade el bloque `languages/it/curriculum/a1/units-04-06.js`: U4 países, nacionalidades, idiomas y profesiones; U5 artículos definidos/indefinidos y género/número; U6 vivienda, habitaciones y objetos cotidianos.
+- Cada unidad se diseña con cinco lecciones explícitas, 12 entradas léxicas y 15 ejercicios de unidad; se conservan cuatro tipos (`mc`, `order`, `translate_es_target`, `fill`). Vocabulario `not_checked`; las lecciones recuperan vocabulario previo solo cuando lo ejercitan activamente.
+- El manifiesto A1 registra U1–U6 en dos bloques (`01-03`, `04-06`) y mantiene `draft:true`. Italiano sigue `available:false`.
+- Se añade `tests/italian-a1-u1-u6.test.cjs` a `quality:tests` para verificar U1–U6 en conjunto, IDs globalmente únicos, cinco lecciones, progresión, repaso activo, 14–22 ejercicios y cuatro tipos.
+- Sin cambios previstos a `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Validar regresión, TypeScript y calidad offline antes de fusionar.

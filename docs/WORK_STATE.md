@@ -95,11 +95,11 @@ Centralizar código, locale, nombre, escritura, lectura/romanización, voz, moda
 
 ### PR2 — `npm run new-lang -- ru`
 
-Crear estructura vacía y segura para un idioma: carpetas A1–B2, manifests e índice/bloque inicial según la arquitectura existente. Debe abortar si la carpeta ya existe; no sobrescribir, activar el idioma, inventar lecciones ni fabricar audio. Sin nuevas dependencias. Tests para el caso de creación y colisión. Depende de PR1.
+Crear `scripts/new-lang.mjs` y plantillas para una estructura vacía y segura: carpetas A1–B2, manifests e índice/bloque inicial según la arquitectura existente. Añadir el comando `npm run new-lang -- ru` y tests para creación y colisión. Debe abortar si la carpeta ya existe; no sobrescribir, activar el idioma, inventar lecciones ni fabricar audio. Sin nuevas dependencias. Depende de PR1.
 
 ### PR3 — validador común
 
-Crear `scripts/validate-curriculum.mjs` y `npm run validate`. Validar únicamente contratos inequívocos: estructura, campos requeridos, referencias, opciones y respuestas, duplicados, rutas, whitespace, etc. Ejecutar baseline antes de hacerlo gate bloqueante. No convertir la auditoría legacy de indonesio en universal ni corregir datos automáticamente. Coordinar con el generador de PR2.
+Crear `scripts/validate-curriculum.mjs` y `npm run validate`, con tests y CI. Validar únicamente contratos inequívocos: estructura, campos requeridos, referencias, opciones y respuestas, duplicados, rutas, whitespace, etc. Ejecutar baseline antes de hacerlo gate bloqueante. No convertir la auditoría legacy de indonesio en universal ni corregir datos automáticamente. Coordinar con el generador de PR2.
 
 ### PR9 — prompt estándar
 
@@ -107,15 +107,15 @@ Crear `docs/PROMPT_GENERAR_CONTENIDO.md` después de estabilizar el esquema y el
 
 ### PR4 — reglas lingüísticas
 
-Añadir módulos separados, inicialmente para `pt-BR`, `en-US`, `ru`, `ko` y `ja`, sin mezclar reglas de un idioma en el núcleo. Ejemplos: acentos/cedilla en portugués; errores formales comunes en inglés; cirílico en ruso; Hangul en coreano; kana/kanji/lecturas en japonés. Aceptar usos válidos mixtos de escritura japonesa y préstamos en katakana. No usar romanización como sustituto del texto original.
+Añadir `scripts/language-rules/{pt-BR,en-US,ru,ko,ja}.mjs` como módulos separados, sin mezclar reglas de un idioma en el núcleo. Ejemplos: acentos/cedilla en portugués; errores formales comunes en inglés; cirílico en ruso; Hangul en coreano; kana/kanji/lecturas en japonés. Aceptar usos válidos mixtos de escritura japonesa y préstamos en katakana. No usar romanización como sustituto del texto original.
 
 ### PR5 — reportes Markdown
 
-Generar un reporte legible por idioma con resultados, conteos y errores accionables. Separar fallos bloqueantes de advertencias informativas. No presentar el reporte como revisión nativa.
+Generar reportes Markdown legibles por idioma desde scripts dedicados, con resultados, conteos y errores accionables. Separar fallos bloqueantes de advertencias informativas. No presentar el reporte como revisión nativa.
 
 ### PR6 — estados de verificación
 
-Formalizar estados compatibles con datos históricos. IA no asigna `verified_primary`. `cross_checked` exige al menos dos fuentes secundarias independientes y registrar cuáles; si requiere cambiar IndexedDB/backup, no hacerlo: mantener `not_checked` y registrar evidencia fuera de la app. No migrar datos históricos en masa.
+Formalizar estados compatibles con datos históricos en los tipos/contratos y los reportes. IA no asigna `verified_primary`. `cross_checked` exige al menos dos fuentes secundarias independientes y registrar cuáles; si requiere cambiar IndexedDB/backup, no hacerlo: mantener `not_checked` y registrar evidencia fuera de la app. No migrar datos históricos en masa.
 
 ### PR7 — guía de incorporación
 

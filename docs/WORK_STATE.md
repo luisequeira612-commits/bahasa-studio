@@ -30,7 +30,7 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 - No trabajar directamente en `main`.
 - No fusionar una PR sin autorización manual explícita del dueño, aunque CI esté verde.
-- No crear nuevas ramas o PRs de implementación sin autorización expresa. La PR #977 es el trabajo ya autorizado y abierto.
+- No crear nuevas ramas o PRs de implementación sin autorización expresa. PR #977 (PR1) ya está fusionada; PR2 está autorizada en `feat/new-language-scaffold-20261128`.
 - Mantener una sola PR de implementación abierta a la vez, salvo que el dueño cambie explícitamente esa regla.
 - Cada PR debe ser pequeña, tener una rama propia basada en `main` actualizado, explicar cambios/archivos/pruebas/riesgos y actualizar `MEMORY.md`.
 - Antes de tocar una PR, revisar sus archivos compartidos, CI del último commit, revisiones y comentarios.
@@ -44,34 +44,35 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 
 ## 4. Estado actual y punto de reanudación
 
-### PR1 — configuración única de idiomas y voces
+### PR1 — configuración única de idiomas y voces: completada
 
-- PR: [#977 — refactor: centralize language and voice configuration](https://github.com/luisequeira612-commits/bahasa-studio/pull/977)
-- Rama: `refactor/language-config-single-source-20261128`
-- Base original: `5878f002aa23ab977645ee30a64bb0b92ef88d82`
-- Último commit conocido al actualizar este documento: `46a948bcf602a76895fc986ebca2189a7ba12f6c`
-- Estado: abierta, no fusionada.
-- En ese commit, GitHub reportó **test, Offline quality reports y typecheck: success**; PR sin revisiones ni hilos pendientes y mergeable. Los cambios documentales de esta actualización volverán a disparar CI: comprobar siempre el head más reciente antes de concluir.
-- No fusionar. Esperar el CI del último commit y pedir autorización manual al dueño.
+- PR [#977](https://github.com/luisequeira612-commits/bahasa-studio/pull/977) se fusionó el 2026-11-28.
+- Commit de integración en `main`: `6e6c9bd3ea9ddc4a125cecd6b38341c841ff8535`.
+- CI del último commit antes de fusionar: `test`, `Offline quality reports` y `typecheck`, todos en `success`; sin revisiones ni comentarios pendientes.
+- Resultado: LanguageManager es la fuente runtime de metadatos de idioma/voz; `tools/audio-voices.json` se deriva mediante exportador y se comprueba antes de generar audio. Tipos y pruebas de configuración sincronizados.
+- PR1 no cambió currículo, disponibilidad, IndexedDB v1 ni backup JSON v3.
 
-**Alcance implementado en PR1:**
-- `language-manager.js` centraliza metadatos de sistema de escritura, apoyo de lectura, política de audio y configuración Piper para los códigos registrados.
-- Conserva el alias runtime `piperVoice` y las propiedades/contratos previos necesarios.
-- `tools/audio-voices.json` pasa a ser un manifiesto derivado de LanguageManager mediante `scripts/export-audio-voices.mjs`.
-- `tools/generar_audio.py` comprueba la sincronización del manifiesto antes de generar audio.
-- Tipos y pruebas añadidos; scripts `audio:voices:export` y `audio:voices:check`.
-- `AGENTS.md` y `MEMORY.md` registran las decisiones del proyecto.
+### PR2 — generador seguro de estructura: en implementación
 
-**Archivos compartidos que PR1 toca:** `language-manager.js`, `types/guardi.d.ts`, `package.json`, `tools/audio-voices.json`, `tools/generar_audio.py`, `scripts/export-audio-voices.mjs`, tests, `AGENTS.md` y `MEMORY.md`. Cualquier otra IA debe evitar cambios simultáneos en estos archivos hasta cerrar PR1.
+- Autorización expresa del dueño recibida el 2026-11-28.
+- Rama: `feat/new-language-scaffold-20261128`.
+- Base: commit de `main` `6e6c9bd3ea9ddc4a125cecd6b38341c841ff8535`.
+- Objetivo: implementar `npm run new-lang -- ru`, con scaffolding vacío para A1–B2.
+- Alcance: `scripts/new-lang.mjs`, `tests/new-lang.test.cjs`, `package.json`, `docs/WORK_STATE.md` y `MEMORY.md`.
+- El generador acepta únicamente códigos ya registrados en LanguageManager que sigan no disponibles y sin rutas curriculares. Crea cuatro carpetas de nivel, cada una con un `index.js` de manifiesto marcado como borrador y un bloque vacío `units-01.js`.
+- El manifiesto de borrador declara cero unidades y ninguna unidad publicada; por tanto, no cumple todavía el contrato de publicación y no se puede cargar como curso completo. No se agregan rutas al LanguageManager ni se activa ningún idioma.
+- Debe abortar sin sobrescribir si la carpeta del idioma ya existe. La creación se prepara en un directorio temporal y se renombra al destino solo después de escribir todos los archivos.
+- Pruebas específicas: creación de ocho archivos, estructura A1–B2, ausencia de unidades publicadas, rechazo de códigos no registrados, rechazo de cursos disponibles y protección de directorios existentes.
+- **No afirmar que PR2 está probada hasta que CI ejecute el test nuevo y la suite relevante en el último commit.**
 
-**Incidencias ya corregidas en la rama:** una propiedad `audioMode` duplicada que rompía TypeScript y tres pruebas que dependían del formato exacto del catálogo. La corrección se hizo manteniendo compatibilidad. No asumir que una ejecución previa de CI valida un commit posterior.
+**Archivos compartidos de PR2:** `package.json` y `MEMORY.md`; también se actualiza `docs/WORK_STATE.md`. No toca LanguageManager, tipos, currículos existentes, Service Worker, audio publicado, IndexedDB ni backup v3.
 
 ### Siguiente acción
 
-1. Leer los cuatro documentos de continuidad.
-2. Consultar PR #977 y comprobar los checks del head actual.
-3. Si todo está verde y no hay comentarios/revisiones pendientes, informar al dueño y esperar su autorización explícita de merge.
-4. Solo después de cerrar PR1, preparar PR2. No saltar fases ni abrir otra PR de implementación en paralelo sin autorización.
+1. Completar y revisar el diff de PR2.
+2. Ejecutar las pruebas específicas y las suites existentes mediante CI.
+3. Verificar que el scaffolding de ruso permanece desconectado del runtime y que el curso continúa desactivado.
+4. Abrir una PR pequeña; informar al dueño y esperar su autorización manual antes de fusionar.
 
 ## 5. Hoja de ruta de implementación
 
@@ -79,8 +80,8 @@ Orden de ejecución acordado: **PR1 → PR2 → PR3 → PR9 → PR4 → PR5 → 
 
 | Fase | Estado | Entregable principal | Dependencia |
 |---|---|---|---|
-| PR1 | En revisión | Fuente única de configuración de idiomas y voces | Ninguna |
-| PR2 | Pendiente | Generador seguro de estructura de nuevo idioma | PR1 |
+| PR1 | Completada (fusionada #977) | Fuente única de configuración de idiomas y voces | Ninguna |
+| PR2 | En implementación | Generador seguro de estructura de nuevo idioma | PR1 |
 | PR3 | Pendiente | Validador común de currículo y comando `npm run validate` | PR1; coordinar con PR2 |
 | PR9 | Pendiente | Prompt estándar para generar contenido | PR3 |
 | PR4 | Pendiente | Reglas lingüísticas específicas por idioma | PR1 y PR3 |
@@ -142,7 +143,7 @@ Para evitar conflictos y pérdida de contexto:
 
 1. **Primero leer** `AGENTS.md`, `SKILL.md`, `MEMORY.md` y este `docs/WORK_STATE.md`. No pedir al dueño que repita decisiones ya registradas.
 2. Antes de trabajar, publicar en la conversación/registro de coordinación: fase, objetivo, archivos que se tocarían, rama/PR y tipo de trabajo (lectura, propuesta o implementación).
-3. Mientras PR1 esté abierta, el área de escritura reservada es la lista de archivos compartidos de PR1 indicada arriba. Otra IA puede hacer revisión de solo lectura, investigar fuentes, preparar un diseño o proponer tests, pero no editar esos mismos archivos ni hacer push a la rama de PR1.
+3. Mientras PR2 esté abierta, los archivos de su alcance declarados en la sección 4 quedan reservados para esta rama. Otra IA puede hacer revisión de solo lectura o investigar, pero no editar esos archivos ni hacer push a la rama de PR2.
 4. No crear ramas/PR adicionales ni fusionar cambios paralelos sin autorización del dueño. La regla actual es una PR de implementación abierta a la vez.
 5. Si el dueño autoriza una tarea paralela documental, mantenerla en archivos no compartidos y declarar explícitamente el alcance; actualizar este estado al terminar.
 6. Antes de cada commit, revisar `git status`, rama, base, diff y archivos afectados. No sobrescribir cambios de otra IA ni asumir que un archivo está libre porque no aparece en tu contexto.
@@ -176,4 +177,5 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 
 ## 9. Registro de cambios de este documento
 
-- 2026-11-28: creación de la hoja de ruta central; consolidación del plan PR1–PR9, estado de PR #977, reglas de coordinación entre IAs y criterios de cierre. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.
+- 2026-11-28: creación de la hoja de ruta central y consolidación del plan PR1–PR9.
+- 2026-11-28: PR1 (#977) fusionada en `6e6c9bd3`; PR2 autorizada, rama `feat/new-language-scaffold-20261128`, con alcance y archivos reservados documentados en la sección 4. Actualizar esta sección al cambiar fases, responsables, archivos reservados o decisiones del dueño.

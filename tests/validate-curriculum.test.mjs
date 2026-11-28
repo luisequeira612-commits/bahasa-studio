@@ -23,6 +23,21 @@ test('accepts a structurally valid multilingual unit and returns its vocabulary 
   assert.deepEqual(result.references.map(item => item.id), ['v1', 'v1', 'v1']);
 });
 
+test('adds language-specific orthography findings as warnings, not structural errors', () => {
+  const portuguese = validUnit();
+  portuguese.vocab[0].target = 'voce';
+  const ptResult = validateCurriculumUnits([portuguese], { language: 'pt-BR', level: 'A1' });
+  assert.ok(ptResult.issues.some(item =>
+    item.code === 'PT_BR_POSSIBLE_MISSING_DIACRITIC' && item.severity === 'warning'
+  ));
+  assert.ok(!ptResult.issues.some(item => item.severity === 'error'));
+
+  const japanese = validUnit();
+  japanese.vocab[0].target = 'ひらがな';
+  const jaResult = validateCurriculumUnits([japanese], { language: 'ja', level: 'A1' });
+  assert.deepEqual(jaResult.issues, []);
+});
+
 test('rejects missing vocabulary fields, malformed lessons and blank prompts', () => {
   const unit = validUnit();
   unit.vocab[0].target = ' ';

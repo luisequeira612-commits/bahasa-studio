@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { checkLanguageTarget } from './language-rules/index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -120,6 +121,11 @@ export function validateCurriculumUnits(units, context = {}) {
       }
       requireText(word, 'id', vp, issues);
       requireText(word, 'target', vp, issues);
+      if (nonEmpty(word.target)) {
+        for (const finding of checkLanguageTarget(language, word.target)) {
+          issue(issues, 'warning', finding.code, vp + '.target', finding.message);
+        }
+      }
       requireText(word, 'esp', vp, issues);
       if (localIds.has(word.id)) issue(issues, 'error', 'VOCAB_ID_DUPLICATE_IN_UNIT', vp + '.id', 'El ID de vocabulario se repite en la unidad.');
       localIds.add(word.id);

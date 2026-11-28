@@ -1,7 +1,7 @@
 ## 2026-11-28 — Estado central del plan multiidioma
 - Fuente de verdad para fases PR1–PR9, dependencias, decisiones, archivos reservados y traspaso entre IAs: [docs/WORK_STATE.md](docs/WORK_STATE.md). Leerlo al iniciar cada sesión junto con AGENTS.md y SKILL.md.
 - Orden aprobado: pt-BR → en → it → fr → de → nl → ru → ko → ja. Indonesio es el curso existente, no un idioma nuevo de la cola.
-- PR1 #977, PR2 #978 y PR3 #979 completadas. PR3 merge `814ad5a`; baseline del validador report-only: 4 referencias PT-BR B1→A2 y 10 avisos MC PT-BR A1. PR offline inglés #980 fusionada 2026-11-28 (merge `86c5bda9`): 4 manifiestos + 47 bloques en precache; E2E instalación limpia A1–B2 offline, PT-BR, regresión, typecheck y calidad offline en verde. Siguiente: PR9, prompt estándar de generación curricular.
+- PR1 #977, PR2 #978 y PR3 #979 completadas. PR3 merge `814ad5a`; baseline del validador report-only: 4 referencias PT-BR B1→A2 y 10 avisos MC PT-BR A1. PR offline inglés #980 fusionada (merge `86c5bda9`). PR9 #981 fusionada por squash el 2026-11-28 (merge `4838f500`), con regresión 106 pasos, typecheck y calidad offline en verde. PR4 en desarrollo en `feat/language-specific-rules-20261128`: reglas aisladas para pt-BR, en-US, ru, ko y ja; hallazgos lingüísticos son advertencias, nunca bloqueos automáticos.
 - PR #948 (revisión editorial en-US B2): al reconstruir sobre `main`, sus 17 archivos curriculares y la prueba editorial ya coincidían con el contenido integrado. Se conserva únicamente la corrección pendiente del test E2E de Aprender y los triggers `push` para `review/**`; validar el nuevo HEAD antes de cerrar o fusionar.
 
 ## 2026-11-27 — Texto de ayuda de lección independiente del idioma

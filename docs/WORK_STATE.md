@@ -72,15 +72,15 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 - Alcance: `scripts/validate-curriculum.mjs`, `tests/validate-curriculum.test.mjs`, `package.json`, `.github/workflows/regression.yml`, `docs/WORK_STATE.md` y `MEMORY.md`.
 - El validador recorre currículos modernos basados en manifiestos; el indonesio legacy conserva su auditoría separada. Solo se excluyen sus dos rutas conocidas (`./curriculum-a1.js` y `./curriculum-a2.js`); cualquier otra ruta fuera de `languages/` se reporta como insegura.
 - Baseline inicial: 2 idiomas, 8 niveles, 314 unidades y 4.950 entradas; 4 errores de referencias de repaso PT-BR B1→A2 y 10 avisos de opciones MC duplicadas en PT-BR A1. CI sigue en modo report-only; `npm run validate -- --strict` permite comprobar el modo bloqueante cuando se resuelvan los hallazgos.
-- En el HEAD anterior `91d6c46a`, regresión completa y typecheck terminaron en success. La revisión detectó y corrigió un bypass potencial: antes, cualquier ruta de manifiesto fuera de `languages/` se omitía; ahora solo se omiten las dos rutas legacy explícitas de indonesio y se reportan rutas externas inesperadas. Se añadieron pruebas para ese contrato. CI del HEAD actualizado pendiente.
+- En el HEAD final `dc9caae1`, typecheck, regresión completa y Offline quality reports terminaron en success. La revisión detectó y corrigió un bypass potencial: antes, cualquier ruta de manifiesto fuera de `languages/` se omitía; ahora solo se omiten las dos rutas legacy explícitas de indonesio y se reportan rutas externas inesperadas. Las pruebas cubren rutas legacy/seguras/inseguras.
 - No modifica currículo authored, disponibilidad, audio, Service Worker, IndexedDB v1 ni backup JSON v3; no añade dependencias.
 - Contratos compartidos afectados: `package.json`, workflow de regresión y registro de pruebas; no modifica LanguageManager ni `types/guardi.d.ts`.
 
 ### Siguiente acción
 
-1. Confirmar regresión y typecheck en el último HEAD de #979.
-2. Revisar diff, artefacto baseline y ausencia de revisiones/comentarios pendientes.
-3. Dejar #979 lista para aprobación manual; no fusionar sin autorización explícita del dueño.
+1. CI del HEAD `dc9caae1` confirmado: regresión, typecheck y Offline quality reports success; 101 pasos de test completados sin fallos.
+2. Diff revisado; baseline JSON generado; no hay revisiones ni comentarios pendientes.
+3. PR #979 queda lista para revisión y aprobación manual del dueño. No fusionar sin autorización explícita.
 4. Tras la fusión autorizada, la otra IA implementará primero la corrección acotada del Service Worker/offline, con prueba offline real y no regresión de los demás idiomas; PR9 queda después de esa reparación.
 
 ## 5. Hoja de ruta de implementación

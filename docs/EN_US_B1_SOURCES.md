@@ -204,3 +204,11 @@
 - U50 y U52 reutilizan IDs existentes y no crean vocabulario. U52 comprueba estructuras acumuladas en contextos personales, laborales y sociales.
 - Deduplicación estática: 44/44 targets nuevos únicos; la CI compara el inventario completo contra A1/A2 y B1 previo. Entradas nuevas `not_checked`; sin cotejo individual CEFR-J, revisión nativa ni certificación MCER.
 - La autoría de U1–U52 queda completa en ramas apiladas; todavía requiere integración secuencial, CI final, auditoría de calidad y verificación de disponibilidad/publicación. Inglés permanece `available:false` hasta superar esos gates. Sin cambios a IndexedDB v1, backup JSON v3, dependencias, audio, red ni otros idiomas.
+
+
+## Auditoría estructural y cola editorial en-US — 28 nov 2026
+
+- La auditoría inglesa específica y la cola de revisión humana se reconstruyen desde `main` en PR nueva, ya que las PR históricas #938/#939 estaban apiladas sobre una rama de puntuación cerrada (#937).
+- `quality:en-audit` carga los manifiestos reales A1/A2/B1 y valida cobertura, IDs, estructura de lecciones, ejercicios y referencias; no certifica gramática, naturalidad ni MCER.
+- `quality:en-queue` produce CSV + resumen JSON para 4.922 elementos (2.442 entradas léxicas y 2.480 ejercicios) como pendientes de revisión humana. No cambia `not_checked`, no marca revisiones como hechas y no usa proveedor externo.
+- Los datos de publicación y disponibilidad se determinan por el runtime/manifiestos actuales; los antiguos textos que decían `available:false` se conservan solo como historia.

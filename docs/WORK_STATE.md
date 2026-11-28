@@ -29,8 +29,8 @@ Indonesio (`id`) es el curso histórico existente; no forma parte de la cola de 
 ## 3. Reglas invariables
 
 - No trabajar directamente en `main`.
-- No fusionar una PR sin autorización manual explícita del dueño, aunque CI esté verde.
-- No crear nuevas ramas o PRs de implementación sin autorización expresa. PR #977 (PR1) y PR #978 (PR2) están fusionadas; PR3 está autorizada y se desarrolla en `feat/common-curriculum-validator-20261128`.
+- El dueño autorizó fusionar las PR de esta hoja de ruta cuando el último commit tenga CI verde, no haya revisiones/comentarios pendientes y el diff esté revisado; no pedir autorización individual por PR.
+- El dueño autorizó completar las fases restantes, una PR de implementación a la vez. No abrir PR paralelas ni ampliar el alcance sin autorización.
 - Mantener una sola PR de implementación abierta a la vez, salvo que el dueño cambie explícitamente esa regla.
 - Cada PR debe ser pequeña, tener una rama propia basada en `main` actualizado, explicar cambios/archivos/pruebas/riesgos y actualizar `MEMORY.md`.
 - Antes de tocar una PR, revisar sus archivos compartidos, CI del último commit, revisiones y comentarios.
@@ -96,8 +96,8 @@ Orden vigente: **PR1 → PR2 → PR3 → reparación Service Worker/offline (#98
 | PR4 | Completada (fusionada #982) | Reglas lingüísticas aisladas para pt-BR, en-US, ru, ko y ja | PR1 y PR3 |
 
 | PR5 | Completada (fusionada #983) | Reportes Markdown por idioma y artefactos CI | PR3/PR4 |
-| PR6 | En implementación | Estados de verificación compatibles con datos históricos y evidencia tipada | PR3; revisión de esquema |
-| PR7 | Pendiente | Guía de incorporación de idiomas y checklist | Fases anteriores |
+| PR6 | Completada (fusionada #984) | Estados de verificación compatibles y evidencia tipada | PR3; revisión de esquema |
+| PR7 | En implementación | Guía de incorporación, disponibilidad runtime y checklist | Fases anteriores |
 | PR8 | Pendiente/opcional | Revisión manual opcional con Gemini Flash desde GitHub Actions | Esquema/validador estables |
 
 ### PR1 — configuración única
@@ -124,13 +124,7 @@ Añadir `scripts/language-rules/{pt-BR,en-US,ru,ko,ja}.mjs` como módulos separa
 
 Genera un índice y reportes Markdown por idioma inspeccionado, con cobertura por nivel, conteos y errores accionables; separa fallos bloqueantes de advertencias informativas. GitHub Actions publica el artefacto `curriculum-validation-markdown-reports`. No presenta el reporte como revisión nativa. PR #983 fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`.
 
-### PR6 — estados de verificación (en implementación, rama `feat/verification-state-contract-20261128`)
-
-Formalizar estados compatibles con datos históricos en los tipos/contratos y los reportes. IA no asigna `verified_primary`. `cross_checked` exige al menos dos fuentes secundarias independientes y registrar cuáles; si requiere cambiar IndexedDB/backup, no hacerlo: mantener `not_checked` y registrar evidencia fuera de la app. No migrar datos históricos en masa.
-
-### PR7 — guía de incorporación
-
-Crear/actualizar `docs/AGREGAR_IDIOMA.md` con checklist técnico, curricular, audio, pruebas, accesibilidad, offline, disponibilidad y publicación. Actualizar AGENTS/MEMORY cuando cambie el proceso.
+undefined
 
 ### PR8 — revisión IA opcional
 
@@ -185,7 +179,9 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - documentación y MEMORY actualizadas;
 - informe al dueño; la autorización permanente vigente permite fusionar cuando CI esté verde y no haya revisiones/comentarios pendientes.
 
-## 9. Registro de cambios de este documento\n\n- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.
+## 9. Registro de cambios de este documento
+
+- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.\n\n- 2026-11-28: PR6 (#984) fusionada por squash en `9b8d2897779756137a3fbffc9bc46e99faffa170`. PR7 inicia guía de incorporación y sincronización de AGENTS/SKILL con la disponibilidad real (pt-BR, en, id); queda registrada la autorización permanente para fusionar PRs de la hoja de ruta con CI verde y sin revisiones/comentarios pendientes.
 
 - 2026-11-28: PR5 (#983) fusionada por squash en `747876a78c049c9acb3c17ad4fe50b756fd410c7`; reportes Markdown por idioma y artefacto CI. PR6 formaliza estados/evidencia sin migrar currículos ni cambiar IndexedDB v1 o backup JSON v3.
 

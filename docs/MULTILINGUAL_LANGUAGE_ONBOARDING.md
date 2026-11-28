@@ -32,7 +32,7 @@ Esta guía convierte los contratos multiidioma existentes en una secuencia repet
 
 La cola de idiomas nuevos no incluye indonesio. PT-BR e indonesio tienen audio sintético pregenerado; inglés está publicado sin audio.
 
-**Nota de consistencia sobre inglés:** el estado runtime de `language-manager.js` y el README indican `en.available: true`, y el usuario confirmó que el selector muestra inglés. Una directiva anterior en `AGENTS.md` todavía indica mantenerlo en `available: false` hasta aprobar su publicación. Esta guía registra el estado observado, pero no resuelve esa contradicción ni autoriza cambiar la disponibilidad. No modificar el estado de inglés desde una tarea de documentación; reconciliar la directiva con el dueño en un cambio separado.
+La instrucción histórica del 26 nov que mantenía `en.available: false` fue supersedida por la publicación posterior. En `main`, `en.available: true`; README indica A1–B2 disponible y sin audio. No revertirlo a «Próximamente» ni deshabilitarlo como efecto secundario de otra fase. Cualquier cambio futuro de disponibilidad debe ser un cambio de publicación explícito, con pruebas y README sincronizado.
 
 ## 1. Antes de crear una rama
 
@@ -151,7 +151,7 @@ Cuando se cumpla todo, actualiza `available` y el README en el mismo PR de publi
 - No añadir backend, cuentas, costes ni dependencias no aprobadas.
 - Mantén una sola PR de implementación abierta a la vez, salvo autorización explícita distinta del dueño.
 - La PR debe explicar objetivo, archivos, pruebas, riesgos, impacto offline/datos y limitaciones lingüísticas; actualiza `MEMORY.md` y `docs/WORK_STATE.md`.
-- El dueño autorizó fusionar automáticamente las PR de esta hoja de ruta cuando CI esté completamente verde en el último commit, no haya revisiones/comentarios pendientes y el diff haya sido revisado. Respeta cualquier excepción específica posterior del dueño, incluida una aprobación separada para publicar un curso.
+- El dueño autorizó fusionar las PR de esta hoja de ruta cuando CI esté completamente verde en el último commit, no haya revisiones/comentarios pendientes y el diff haya sido revisado; no pedir aprobación individual por PR. Respeta cualquier excepción específica posterior del dueño, incluida una aprobación separada para publicar un curso.
 - Después de fusionar, verifica el estado de GitHub y actualiza el registro de continuidad.
 
 ## Referencias del repositorio

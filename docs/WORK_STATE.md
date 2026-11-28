@@ -228,3 +228,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - PR #882 contiene versiones antiguas de ejemplos PT-BR B2 U28–U30, sustituidas por el contenido más completo de `main`; PR #883 y #885 contienen unidades de diversidad ya idénticas a `main` y documentación/tests antiguos. Cierre como supersedidas; no fusionar.
 - PR #739/#637/#598 son instantáneas documentales antiguas de `MEMORY.md` sobre selector/audio. No fusionar porque sus snapshots divergen del estado actual; cerrar tras registrar su supersesión.
 - PR #938/#939 se reemplazan por una rama limpia basada en `main`: auditoría estructural específica de inglés + cola editorial humana A1/A2/B1. Auditoría no certifica naturalidad ni MCER; cola con 4.922 elementos queda pending/not_reviewed/unassessed y no modifica verificación. Sin proveedor externo.
+
+
+## 2026-11-28 — Evitar doble ejecución del E2E Phase 5B
+
+- CI: se retiró `tests/learning-screen-phase-5b.e2e.test.cjs` de `quality:tests` porque ya se ejecuta como paso dedicado en `regression.yml`. La duplicación provocaba que el mismo E2E pasara en la suite general y fallara en la segunda ejecución por estado SRS compartido; se conserva una única ejecución dedicada, sin perder cobertura.

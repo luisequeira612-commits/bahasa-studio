@@ -35,7 +35,7 @@ lesson('Lección 4: Reuniones y herramientas','Nombra una reunión y herramienta
 tr(u13[8].id,'Traduce «reunión».','riunione'),mc(u13[9].id,'¿Qué significa computer?',['computadora','reunión','horario'],0),fill(u13[8].id,'Completa: La ___ è alle dieci.','riunione'),tr(u13[1].id,'Traduce «oficina».','ufficio')
 ]),
 lesson('Lección 5: Una jornada de trabajo','Describe mensajes y una jornada laboral.','Email se usa como sustantivo femenino; giornata nombra el transcurso del día. Recupera vocabulario del trabajo y las horas.',u13.slice(10,12).map(x=>x.id),[u13[0].id,u13[2].id,u13[3].id,u13[8].id,'it_a1_u4_v09'],[
-tr(u13[10].id,'Traduce «correo electrónico».','email'),mc(u13[11].id,'¿Qué significa giornata?',['jornada','semana','reunión'],0),fill(u13[10].id,'Completa: Mando un’___.','email'),tr(u13[3].id,'Traduce «horario».','orario'),mc(u13[8].id,'¿Qué significa riunione?',['reunión','pausa','oficina'],0),tr('it_a1_u4_v09','Traduce «profesión».','professione')
+tr(u13[10].id,'Traduce «correo electrónico».','email'),mc(u13[11].id,'¿Qué significa giornata?',['jornada','semana','reunión'],0),fill(u13[10].id,'Completa: Mando un’___.','email'),tr(u13[3].id,'Traduce «horario».','orario'),mc(u13[8].id,'¿Qué significa riunione?',['reunión','pausa','oficina'],0),tr('it_a1_u4_v09','Traduce «profesión».','professione'),tr(u13[0].id,'Traduce «trabajar».','lavorare'),tr(u13[3].id,'Traduce «horario».','orario')
 ])
 ];
 const unit13={unitNumber:13,id:'it_a1_u13',title:'Unidad 13: El trabajo y la jornada',desc:'Habla del lugar de trabajo, horarios, reuniones y tareas sencillas.',grammar:'Usa lavorare, iniziare y finire para describir una jornada; combina los verbos con expresiones de hora.',trap:{title:'Collega puede ser masculino o femenino',detail:'El artículo y los adjetivos muestran el género: il collega gentile / la collega gentile.'},vocab:u13,lessons:u13Lessons,exercises:[
@@ -67,10 +67,10 @@ lesson('Lección 3: Libros y cuadernos','Habla de materiales para estudiar.','Li
 tr(u14[6].id,'Traduce «libro».','libro'),mc(u14[7].id,'¿Qué significa quaderno?',['cuaderno','libro','examen'],0),fill(u14[7].id,'Completa: Scrivo sul ___.','quaderno'),tr(u14[3].id,'Traduce «lección».','lezione')
 ]),
 lesson('Lección 4: Aprender y poder','Expresa qué quieres aprender y qué puedes hacer.','Imparare significa aprender. Potere es un modal que se combina con un infinitivo: posso parlare, puoi studiare.',u14.slice(8,10).map(x=>x.id),[u14[0].id,u14[2].id],[
-tr(u14[8].id,'Traduce «aprender».','imparare'),mc(u14[9].id,'¿Qué significa potere?',['poder','deber','querer'],0),fill(u14[9].id,'Completa: ___ parlare italiano. (Puedo)','Posso'),tr(u14[2].id,'Traduce «curso».','corso')
+tr(u14[8].id,'Traduce «aprender».','imparare'),mc(u14[9].id,'¿Qué significa potere?',['poder','deber','querer'],0),fill(u14[9].id,'Completa: ___ parlare italiano. (Puedo)','Posso'),tr(u14[2].id,'Traduce «curso».','corso'),tr(u14[0].id,'Traduce «estudiar».','studiare')
 ]),
 lesson('Lección 5: Lo que debo y quiero hacer','Expresa obligaciones y deseos con dos verbos modales.','Dovere y volere se combinan con un infinitivo: devo studiare, voglio imparare. El verbo siguiente permanece en infinitivo.',u14.slice(10,12).map(x=>x.id),[u14[0].id,u14[8].id,u14[9].id,u14[5].id,'it_a1_u13_v04'],[
-tr(u14[10].id,'Traduce «deber / tener que».','dovere'),mc(u14[11].id,'¿Qué significa volere?',['querer','poder','deber'],0),fill(u14[10].id,'Completa: ___ studiare oggi. (Tengo que)','Devo'),tr(u14[8].id,'Traduce «aprender».','imparare'),mc(u14[9].id,'¿Qué significa posso?',['puedo','quiero','debo'],0),tr('it_a1_u13_v04','Traduce «horario».','orario')
+tr(u14[10].id,'Traduce «deber / tener que».','dovere'),mc(u14[11].id,'¿Qué significa volere?',['querer','poder','deber'],0),fill(u14[10].id,'Completa: ___ studiare oggi. (Tengo que)','Devo'),tr(u14[8].id,'Traduce «aprender».','imparare'),mc(u14[9].id,'¿Qué significa posso?',['puedo','quiero','debo'],0),tr('it_a1_u13_v04','Traduce «horario».','orario'),tr(u14[0].id,'Traduce «estudiar».','studiare'),tr(u14[7].id,'Traduce «cuaderno».','quaderno'),tr(u14[4].id,'Traduce «tarea».','compito')
 ])
 ];
 const unit14={unitNumber:14,id:'it_a1_u14',title:'Unidad 14: Estudios y aprendizaje',desc:'Habla de clases, tareas, materiales y lo que puedes o debes hacer.',grammar:'Usa studiare e imparare; combina potere, dovere y volere con otro verbo en infinitivo.',trap:{title:'Los verbos modales llevan otro infinitivo',detail:'Después de potere, dovere y volere se usa el infinitivo: posso studiare, devo leggere, voglio imparare.'},vocab:u14,lessons:u14Lessons,exercises:[
@@ -93,7 +93,7 @@ v('it_a1_u15_v12','mai','nunca','Non guardo mai la televisione.','Nunca veo la t
 ];
 const u15Lessons=[
 lesson('Lección 1: El tiempo libre','Habla de actividades fuera del trabajo o los estudios.','Tempo libero es una expresión fija. Leggere significa leer y ascoltare escuchar.',u15.slice(0,3).map(x=>x.id),['it_a1_u14_v09'],[
-mc(u15[0].id,'¿Qué significa tempo libero?',['tiempo libre','tiempo de trabajo','fin de semana'],0),tr(u15[1].id,'Traduce «leer».','leggere'),fill(u15[2].id,'Completa: ___ la musica. (Escucho)','Ascolto'),tr('it_a1_u14_v09','Traduce «aprender».','imparare')
+mc(u15[0].id,'¿Qué significa tempo libero?',['tiempo libre','tiempo de trabajo','fin de semana'],0),tr(u15[1].id,'Traduce «leer».','leggere'),fill(u15[2].id,'Completa: ___ la musica. (Escucho)','Ascolto'),tr('it_a1_u14_v09','Traduce «aprender».','imparare'),tr(u15[2].id,'Traduce «escuchar».','ascoltare')
 ]),
 lesson('Lección 2: Música y deporte','Nombra música y actividades deportivas.','Musica es femenino; sport se usa como sustantivo masculino. Nuotare significa nadar.',u15.slice(3,6).map(x=>x.id),[u15[1].id],[
 tr(u15[3].id,'Traduce «música».','musica'),mc(u15[4].id,'¿Qué significa sport?',['deporte','música','película'],0),fill(u15[5].id,'Completa: Mi piace ___. (nadar)','nuotare'),tr(u15[1].id,'Traduce «leer».','leggere')

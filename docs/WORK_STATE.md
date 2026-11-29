@@ -513,3 +513,11 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente paso: ejecutar validación final, abrir PR y esperar regresión, TypeScript y calidad offline en verde antes de fusionar.
 - CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).
+
+
+## 2026-11-29 — Francés A2 U4–U6 integrado
+- PR #1023 fusionada por squash en `59e7f6fd649251ffe63baf8771e4bb2e13c047f0`. Manifiesto A2 declara 40 unidades y registra U1–U6.
+- U4 compras de alimentos/cantidades; U5 ropa/estilos/comparaciones; U6 síntomas/necesidades en consulta. Francés A2 suma 6 unidades, 30 lecciones, 72 entradas léxicas y 90 ejercicios.
+- CI previo al merge: Regression #46233451988 success, TypeScript #46233451997 success y Offline quality reports success. CI post-merge en main pendiente.
+- Todo vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; sin revisión nativa ni certificación DELF/MCER.
+- Siguiente bloque previsto: U7–U9 (transporte/conexiones, alojamiento/reservas, problemas cotidianos/ayuda), manteniendo guardrails curriculares.

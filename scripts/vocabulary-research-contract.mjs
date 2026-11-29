@@ -5,7 +5,7 @@ const CLAIMS = new Set([
   "grammar", "regional_variant", "pronunciation", "spelling"
 ]);
 const LICENSE_STATUSES = new Set(["open", "permission_required", "unknown", "not_applicable"]);
-const ISO_DATE = /^\\d{4}-\\d{2}-\\d{2}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function add(issues, severity, code, path, message) {
   issues.push({ severity, code, path, message });

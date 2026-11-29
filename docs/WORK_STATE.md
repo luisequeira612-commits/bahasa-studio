@@ -550,3 +550,14 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente paso: revisión final, abrir PR y exigir regresión, TypeScript y calidad offline en verde antes de fusionar.
 - CI post-merge de #1024 verificado en main: Regression #46234167129 success, TypeScript #46234167169 success y Pages #46234166826 success (build/deploy).
+
+
+## 2026-11-29 — Estado actual: Francés A2 U1–U33 integrado
+- Última PR: [#1032](https://github.com/luisequeira612-commits/bahasa-studio/pull/1032), fusionada por squash. HEAD de `main`: `6191162f99648a531556148ab20734131b4760bc`.
+- U31 clima/fenómenos meteorológicos; U32 teatro/artes escénicas; U33 fiestas/tradiciones/celebraciones. Total integrado en A2: 33/40 unidades, 165 lecciones explícitas, 396 entradas léxicas y 495 ejercicios de unidad, siguiendo 12 vocablos, cinco lecciones y 15 ejercicios por unidad.
+- CI post-merge del HEAD actual: Regression #46243658106 success (112/112 pasos; Offline quality reports 10/10), TypeScript #46243658105 success y Pages #46243657806 success.
+- Guardrails: manifiesto `draft:true`; francés `available:false`; vocabulario `not_checked`; no declarar revisión nativa ni certificación DELF/MCER. No tocar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- No hay PRs abiertas al último chequeo. PR #625 está cerrada sin merge porque sus 44 pares MP3/Opus ya existían en main como versiones distintas y la rama usaba una arquitectura antigua; no portar esos archivos ni su Service Worker.
+- Siguiente paso: auditar la secuencia francesa A2 U1–U33 y definir el contenido de U34–U36 sin solapamientos. Mantener una sola PR de implementación abierta a la vez y exigir regresión, TypeScript y calidad offline verdes antes de fusionar; comprobar también Pages post-merge.
+
+Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 nov 2026.

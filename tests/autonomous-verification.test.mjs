@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { validateVocabularyResearchEvidence } from "../scripts/vocabulary-research-contract.mjs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -284,4 +285,50 @@ test("requires explicit previous and known vocabulary inventories even when empt
   });
   assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.previousVocabIds"));
   assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.knownVocabIds"));
+});
+
+
+test("new vocabulary research evidence records source scope, access date and license", () => {
+  const source = {
+    kind: "secondary",
+    name: "Open learner dictionary",
+    url: "https://example.org/entry",
+    independent: true,
+    accessedAt: "2026-11-29",
+    supports: ["form", "meaning", "usage"],
+    license: { status: "open", name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" }
+  };
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [source, { ...source, name: "Independent corpus", url: "https://corpus.example.net/entry" }]
+  });
+  assert.deepEqual(issues, []);
+});
+
+test("cross_checked new research evidence rejects missing access dates, scope and license", () => {
+  const source = { kind: "secondary", name: "Dictionary", url: "https://example.org/entry", independent: true };
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [source, { ...source, name: "Second source", url: "https://example.net/entry" }]
+  });
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_ACCESS_DATE_REQUIRED" && item.severity === "error"));
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_SCOPE_REQUIRED" && item.severity === "error"));
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_LICENSE_REQUIRED" && item.severity === "error"));
+});
+
+test("not_checked vocabulary remains authorable but is visibly pending external research", () => {
+  const issues = validateVocabularyResearchEvidence({ status: "not_checked", sources: [] });
+  assert.ok(issues.some(item => item.code === "VOCAB_RESEARCH_PENDING" && item.severity === "warning"));
+});
+
+test("source metadata rejects unsafe URL schemes and invalid license URLs", () => {
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [
+      { kind: "secondary", name: "A", url: "javascript:alert(1)", independent: true, accessedAt: "2026-11-29", supports: ["meaning"], license: { status: "open", name: "CC0", url: "javascript:alert(1)" } },
+      { kind: "secondary", name: "B", url: "https://example.net", independent: true, accessedAt: "2026-11-29", supports: ["meaning"], license: { status: "unknown" } }
+    ]
+  });
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_URL_INVALID"));
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_LICENSE_URL_INVALID"));
 });

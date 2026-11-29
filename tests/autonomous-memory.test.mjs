@@ -17,18 +17,19 @@ const languageManager = `
     });
 })(globalThis);
 `;
-const agents = `
-## Reglas fijas
-- Gratuita, local, sin cuentas, sin backend, sin costos para el dueño.
-- Debe funcionar offline.
-- Sin agentes de IA externos dentro de la app por ahora.
-
-La secuencia obligatoria es:
-1. Portugués brasileño (`pt-BR`)
-2. Inglés (`en`)
-3. Italiano (`it`)
-4. Francés (`fr`)
-`;
+const tick = String.fromCharCode(96);
+const agents = [
+  "## Reglas fijas",
+  "- Gratuita, local, sin cuentas, sin backend, sin costos para el dueño.",
+  "- Debe funcionar offline.",
+  "- Sin agentes de IA externos dentro de la app por ahora.",
+  "",
+  "La secuencia obligatoria es:",
+  "1. Portugués brasileño (" + tick + "pt-BR" + tick + ")",
+  "2. Inglés (" + tick + "en" + tick + ")",
+  "3. Italiano (" + tick + "it" + tick + ")",
+  "4. Francés (" + tick + "fr" + tick + ")"
+].join("\\n");
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), "bs-ads-memory-"));

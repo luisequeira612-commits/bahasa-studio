@@ -4,7 +4,8 @@ import {
   getReadyAgentTasks,
   startAgentTask,
   recordAgentOutcome,
-  recordTaskVerification
+  recordTaskVerification,
+  approveVerifiedTask
 } from "./orchestration/agent-orchestrator.mjs";
 
 const MAX_CYCLES = 3;
@@ -32,6 +33,7 @@ export function createAutonomousLoop({
   policy,
   verificationEngine,
   requestDraft,
+  humanApprovalAuthorizer,
   maxCycles = MAX_CYCLES
 } = {}) {
   if (!policy || policy.executionMode !== "planning_only") {
@@ -62,7 +64,7 @@ export function createAutonomousLoop({
     throw new RangeError("maxCycles must be between 1 and " + MAX_CYCLES);
   }
 
-  const run = createAgentRun({ plan, policy, runId: "loop-" + Date.now() });
+  const run = createAgentRun({ plan, policy, runId: "loop-" + Date.now(), ...(humanApprovalAuthorizer === undefined ? {} : { humanApprovalAuthorizer }) });
   let cycles = 0;
   let paused = false;
   let busy = false;
@@ -163,6 +165,13 @@ export function createAutonomousLoop({
     }
   }
 
+  function approve(taskId, approval) {
+    if (busy) throw new Error("Cannot approve while an autonomous loop cycle is in progress");
+    approveVerifiedTask(run, taskId, approval);
+    status = run.tasks.every((task) => task.status === "completed") ? "completed" : "ready";
+    return getSnapshot();
+  }
+
   function pause() {
     paused = true;
     return getSnapshot();
@@ -177,5 +186,5 @@ export function createAutonomousLoop({
     return getSnapshot();
   }
 
-  return Object.freeze({ advance, pause, resume, getSnapshot });
+  return Object.freeze({ advance, approve, pause, resume, getSnapshot });
 }

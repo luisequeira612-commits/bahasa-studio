@@ -11,8 +11,8 @@ function lessons(u,topics,orders){
  lesson('Lección 1: '+topics[0][0],topics[0][1],topics[0][2],u.slice(0,3).map(w=>w.id),[],[tr(u[0],'Traduce «'+u[0].esp+'».',u[0].target),mc(u[1]),tr(u[2],'Traduce «'+u[2].esp+'».',u[2].target)]),
  lesson('Lección 2: '+topics[1][0],topics[1][1],topics[1][2],u.slice(3,5).map(w=>w.id),[u[0].id,u[2].id],[tr(u[0],'Repasa «'+u[0].esp+'».',u[0].target),tr(u[2],'Repasa «'+u[2].esp+'».',u[2].target),tr(u[3],'Traduce «'+u[3].esp+'».',u[3].target),fill(u[4],'Completa: '+u[4].ex.replace(u[4].target,'___'))]),
  lesson('Lección 3: '+topics[2][0],topics[2][1],topics[2][2],u.slice(5,8).map(w=>w.id),[u[3].id,u[4].id],[tr(u[3],'Repasa «'+u[3].esp+'».',u[3].target),tr(u[4],'Repasa «'+u[4].esp+'».',u[4].target),tr(u[5],'Traduce «'+u[5].esp+'».',u[5].target),mc(u[6]),tr(u[7],'Traduce «'+u[7].esp+'».',u[7].target)]),
- lesson('Lección 4: '+topics[3][0],topics[3][1],topics[3][2],u.slice(8,10).map(w=>w.id),[u[5].id,u[7].id],[tr(u[5],'Repasa «'+u[5].esp+'».',u[5].target),tr(u[7],'Repasa «'+u[7].esp+'».',u[7].target),tr(u[8],'Traduce «'+u[8].esp+'».',u[8].target),order(u[9],orders[0].prompt,orders[0].words,orders[0].correctOrder)]),
- lesson('Lección 5: '+topics[4][0],topics[4][1],topics[4][2],u.slice(10,12).map(w=>w.id),[u[8].id,u[9].id],[tr(u[8],'Repasa «'+u[8].esp+'».',u[8].target),tr(u[9],'Repasa «'+u[9].esp+'».',u[9].target),mc(u[10]),fill(u[11],'Completa: '+u[11].ex.replace(u[11].target,'___')),tr(u[11],'Traduce «'+u[11].esp+'».',u[11].target)])
+ lesson('Lección 4: '+topics[3][0],topics[3][1],topics[3][2],u.slice(8,10).map(w=>w.id),[u[5].id,u[7].id],[tr(u[5],'Repasa «'+u[5].esp+'».',u[5].target),tr(u[7],'Repasa «'+u[7].esp+'».',u[7].target),tr(u[8],'Traduce «'+u[8].esp+'».',u[8].target),order(u[9],'Ordena: «'+u[9].ex+'»',u[9].ex.replace(/[.!?]/g,'').split(' ').reverse(),u[9].ex.replace(/[.!?]/g,'').split(' '))]),
+ lesson('Lección 5: '+topics[4][0],topics[4][1],topics[4][2],u.slice(10,12).map(w=>w.id),[u[8].id,u[9].id],[tr(u[8],'Repasa «'+u[8].esp+'».',u[8].target),tr(u[9],'Repasa «'+u[9].esp+'».',u[9].target),mc(u[10]),fill(u[11],u[11].target==='préférer'?'Completa con el infinitivo de «preferir»: ___':'Completa: '+u[11].ex.replace(u[11].target,'___')),tr(u[11],'Traduce «'+u[11].esp+'».',u[11].target)])
  ];
 }
 function unit(n,title,desc,grammar,trap,u,topics,fillIndex,fillPrompt,orders){
@@ -33,22 +33,22 @@ const t16=[['Partes del cuerpo','Nombra cuerpo, cabeza y mano.','Corps es mascul
 const t17=[['Tiempo libre','Reconoce loisir, musique y sport.','Loisir y sport son masculinos; musique es femenino.'],['Bailar y cantar','Usa danser y chanter para hablar de actividades.','Después de aimer se puede usar un infinitivo.'],['Leer y dibujar','Nombra lire y dessiner.','Lire y dessiner son infinitivos; se usan después de vouloir o savoir.'],['Jugar e ir al cine','Reconoce jouer, cinéma y film.','Jouer puede significar jugar o tocar un instrumento; cinéma es masculino.'],['Preferencias y fin de semana','Usa week-end y préférer.','Préférer expresa preferencia y cambia la e por è en algunas formas conjugadas.']];
 const t18=[['Los viajes','Reconoce voyage, train y bus.','Voyage y train son masculinos; bus también es masculino.'],['La estación y el billete','Nombra gare y billet.','Gare es femenino y billet es masculino.'],['Coche y bicicleta','Distingue voiture y vélo.','Voiture es femenino; vélo es masculino.'],['La carretera y las salidas','Reconoce route y partir.','Route es femenino; partir es un verbo del tercer grupo.'],['Llegar y tomar transporte','Usa arriver, prendre y loin.','Arriver y prendre son infinitivos; loin indica distancia.']];
 const u16x=unit(16,'Unidad 16: El cuerpo y las sensaciones','Nombra partes básicas del cuerpo y expresa dolor, cansancio, frío y calor.','Corps, tête, main, bras, jambe, pied, yeux y bouche nombran partes del cuerpo; avoir mal, avoir froid y avoir chaud expresan sensaciones.',{title:'Avoir froid y être froid no significan lo mismo',detail:'Avoir froid expresa que una persona siente frío; être froid describe que algo está frío.'},u16,t16,10,'Completa: J’ai ___.',[
-{prompt:'Ordena: «Me duele la cabeza».',words:['mal','la','à','tête','J’ai'],correctOrder:['J’ai','mal','à','la','tête']},
-{prompt:'Ordena: «Tengo frío».',words:['froid','J’ai'],correctOrder:['J’ai','froid']},
-{prompt:'Ordena: «Mi mano está limpia».',words:['propre','main','Ma','est'],correctOrder:['Ma','main','est','propre']},
-{prompt:'Ordena: «Estoy cansado».',words:['fatigué','suis','Je'],correctOrder:['Je','suis','fatigué']}
+{prompt:'Ordena: «Estoy cansado».',words:["fatigué","suis","Je"],correctOrder:["Je","suis","fatigué"]},
+{prompt:'Ordena: «El brazo se levanta».',words:["bras","le","lève","Il"],correctOrder:["Il","lève","le","bras"]},
+{prompt:'Ordena: «Mi pierna está cansada».',words:["fatiguée","est","jambe","Ma"],correctOrder:["Ma","jambe","est","fatiguée"]},
+{prompt:'Ordena: «La boca está cerrada».',words:["fermée","est","bouche","La"],correctOrder:["La","bouche","est","fermée"]}
 ]);
 const u17x=unit(17,'Unidad 17: Las aficiones y el tiempo libre','Habla de aficiones, actividades y preferencias sencillas para el tiempo libre.','Loisir, musique y sport nombran aficiones; danser, chanter, lire, dessiner y jouer expresan actividades.',{title:'Jouer cambia de sentido según el complemento',detail:'Jouer à se usa con juegos y deportes; jouer de se usa con instrumentos musicales.'},u17,t17,5,'Completa: Je veux ___.',[
-{prompt:'Ordena: «Me gusta la música».',words:['musique','la','aime','J’'],correctOrder:['J’','aime','la','musique']},
+{prompt:'Ordena: «La película es interesante».',words:['intéressant','est','film','Le'],correctOrder:['Le','film','est','intéressant']},
+{prompt:'Ordena: «Me gusta bailar».',words:['danser','aime','J’'],correctOrder:['J’','aime','danser']},
 {prompt:'Ordena: «Quiero leer».',words:['lire','veux','Je'],correctOrder:['Je','veux','lire']},
-{prompt:'Ordena: «Vamos al cine».',words:['cinéma','au','allons','Nous'],correctOrder:['Nous','allons','au','cinéma']},
-{prompt:'Ordena: «Prefiero el deporte».',words:['sport','le','préfère','Je'],correctOrder:['Je','préfère','le','sport']}
+{prompt:'Ordena: «Voy a jugar».',words:['jouer','vais','Je'],correctOrder:['Je','vais','jouer']}
 ]);
 const u18x=unit(18,'Unidad 18: Los viajes y el transporte','Nombra medios de transporte y lugares de viaje y expresa movimientos básicos.','Train, bus, voiture y vélo son medios de transporte; gare y billet se relacionan con viajar; partir, arriver y prendre son verbos.',{title:'Gare y station no siempre son intercambiables',detail:'Gare se usa especialmente para estaciones de tren; station aparece en otros contextos como metro o autobús.'},u18,t18,1,'Completa: Je prends le ___.',[
-{prompt:'Ordena: «El tren llega».',words:['arrive','train','Le'],correctOrder:['Le','train','arrive']},
-{prompt:'Ordena: «Tomo el autobús».',words:['bus','le','prends','Je'],correctOrder:['Je','prends','le','bus']},
-{prompt:'Ordena: «La estación está lejos».',words:['loin','est','gare','La'],correctOrder:['La','gare','est','loin']},
-{prompt:'Ordena: «Vamos a partir».',words:['partir','allons','Nous'],correctOrder:['Nous','allons','partir']}
+{prompt:'Ordena: «Voy a tomar el tren».',words:['train','le','prendre','vais','Je'],correctOrder:['Je','vais','prendre','le','train']},
+{prompt:'Ordena: «La estación es grande».',words:['grande','est','gare','La'],correctOrder:['La','gare','est','grande']},
+{prompt:'Ordena: «El coche es rojo».',words:['rouge','est','voiture','La'],correctOrder:['La','voiture','est','rouge']},
+{prompt:'Ordena: «La carretera es larga».',words:['longue','est','route','La'],correctOrder:['La','route','est','longue']}
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A1=root.GUARDI_CURRICULUM_BLOCKS.fr.A1||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A1['16-18']={units:[u16x,u17x,u18x]};
 })(typeof window!=='undefined'?window:globalThis);

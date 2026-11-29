@@ -82,7 +82,8 @@ lesson('Lección 5: Ordenar la rutina','Cuenta una secuencia sencilla usando pri
 mc(u1[10].id,'¿Qué significa prima en una secuencia?',['primero / antes','después','a menudo'],0),
 tr(u1[11].id,'Traduce «después».','dopo'),
 order(u1[10].id,'Ordena: «Primero desayuno y después salgo».',['poi','Prima','faccio','colazione','esco'],['Prima','faccio','colazione','poi','esco']),
-mc(u1[8].id,'¿Qué expresión significa «salgo de casa»?',['esco di casa','torno a casa','mi preparo'],0)
+mc(u1[8].id,'¿Qué expresión significa «salgo de casa»?',['esco di casa','torno a casa','mi preparo'],0),
+mc(u1[6].id,'¿Qué significa fare colazione?',['desayunar','ducharse','volver a casa'],0)
 ])
 ],
 exercises:[

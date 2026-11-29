@@ -48,5 +48,14 @@
     "curriculum_publication",
     "dependency_addition",
     "provider_configuration"
-  ]
+  ],
+  "orchestration": {
+    "maxConcurrentAgents": 1,
+    "maxRetriesPerTask": 2,
+    "maxProviderRequestsPerRun": 8,
+    "maxProviderRequestsPerMinute": 10,
+    "maxProviderRequestsPerDay": 40,
+    "budgetLedger": "artifacts/autonomous/provider-budget.json",
+    "toolAccess": "none"
+  }
 }

@@ -1,0 +1,205 @@
+const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
+const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
+
+function requireText(value, label, max = 2000) {
+  if (typeof value !== "string" || !value.trim() || value.length > max) {
+    throw new TypeError(label + " must be a non-empty string of at most " + max + " characters");
+  }
+  return value.trim();
+}
+
+function roleFor(task) {
+  const kind = String(task.kind ?? "").toLowerCase();
+  if (/audit|research|investigat|analysis|read/.test(kind)) return "researcher";
+  if (/test|verif|validat|review|quality/.test(kind)) return "verifier";
+  if (/implement|code|fix|write|build/.test(kind)) return "implementer";
+  return "coordinator";
+}
+
+function validateGraph(tasks) {
+  if (!Array.isArray(tasks) || tasks.length < 1 || tasks.length > 12) {
+    throw new RangeError("A run must contain between 1 and 12 tasks");
+  }
+  const byId = new Map();
+  for (const task of tasks) {
+    if (!task || typeof task.id !== "string" || !task.id.trim() || byId.has(task.id)) {
+      throw new TypeError("Every task must have a unique non-empty id");
+    }
+    if (!VALID_RISKS.has(task.risk ?? "medium")) throw new TypeError("Invalid task risk: " + task.id);
+    if (!Array.isArray(task.acceptanceCriteria) || task.acceptanceCriteria.length < 1) {
+      throw new TypeError("Task needs acceptance criteria: " + task.id);
+    }
+    byId.set(task.id, task);
+  }
+  for (const task of tasks) {
+    for (const dependency of task.dependsOn ?? []) {
+      if (!byId.has(dependency)) throw new Error("Unknown dependency " + dependency + " in " + task.id);
+      if (dependency === task.id) throw new Error("Task cannot depend on itself: " + task.id);
+    }
+  }
+
+  const visiting = new Set();
+  const visited = new Set();
+  function visit(id) {
+    if (visiting.has(id)) throw new Error("Dependency cycle detected at " + id);
+    if (visited.has(id)) return;
+    visiting.add(id);
+    for (const dependency of byId.get(id).dependsOn ?? []) visit(dependency);
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const task of tasks) visit(task.id);
+  return byId;
+}
+
+function orchestrationLimits(policy) {
+  const limits = policy?.orchestration ?? {};
+  const maxRetries = limits.maxRetriesPerTask ?? 2;
+  const maxConcurrent = limits.maxConcurrentAgents ?? 1;
+  if (!Number.isInteger(maxRetries) || maxRetries < 0 || maxRetries > 2) {
+    throw new RangeError("maxRetriesPerTask must be between 0 and 2");
+  }
+  if (!Number.isInteger(maxConcurrent) || maxConcurrent !== 1) {
+    throw new RangeError("This phase supports exactly one active agent at a time");
+  }
+  return { maxRetries, maxConcurrent };
+}
+
+export const AGENT_CAPABILITIES = Object.freeze({
+  coordinator: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false }),
+  researcher: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false }),
+  implementer: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false }),
+  verifier: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false })
+});
+
+export function createAgentRun({ plan, policy, runId, createdAt = new Date().toISOString() }) {
+  requireText(runId, "runId", 100);
+  if (!plan || plan.system !== "BS-ADS" || !Array.isArray(plan.tasks)) {
+    throw new TypeError("A valid BS-ADS plan is required");
+  }
+  if (plan.executionMode !== "planning_only") {
+    throw new Error("Orchestration currently accepts planning_only plans; provider dispatch is a separate opt-in");
+  }
+  if (Number.isNaN(Date.parse(createdAt))) throw new TypeError("createdAt must be a valid date");
+  const { maxRetries, maxConcurrent } = orchestrationLimits(policy);
+  const byId = validateGraph(plan.tasks);
+  const tasks = plan.tasks.map((task, index) => {
+    const role = roleFor(task);
+    if (!VALID_ROLES.has(role)) throw new Error("Unsupported agent role");
+    return {
+      id: task.id,
+      title: requireText(task.title, "task.title", 180),
+      kind: task.kind ?? "implementation",
+      risk: task.risk ?? "medium",
+      dependsOn: [...(task.dependsOn ?? [])],
+      acceptanceCriteria: [...task.acceptanceCriteria],
+      role,
+      capabilities: { ...AGENT_CAPABILITIES[role] },
+      status: "queued",
+      attempts: 0,
+      maxAttempts: maxRetries + 1,
+      order: index,
+      result: null,
+      verification: null
+    };
+  });
+  for (const task of tasks) {
+    for (const dependency of task.dependsOn) {
+      if (!byId.has(dependency)) throw new Error("Unknown dependency " + dependency);
+    }
+  }
+  return {
+    schemaVersion: 1,
+    system: "BS-ADS",
+    runId,
+    createdAt,
+    status: "ready",
+    mode: "proposal_only",
+    objective: requireText(plan.objective, "plan.objective"),
+    limits: { maxConcurrentAgents: maxConcurrent, maxRetriesPerTask: maxRetries },
+    tasks
+  };
+}
+
+export function getReadyAgentTasks(run, limit = 1) {
+  if (!run || !Array.isArray(run.tasks)) throw new TypeError("A valid agent run is required");
+  if (!Number.isInteger(limit) || limit < 1 || limit > 12) throw new RangeError("limit must be between 1 and 12");
+  const active = run.tasks.filter((task) => task.status === "running").length;
+  const capacity = Math.max(0, run.limits.maxConcurrentAgents - active);
+  if (!capacity || run.status === "blocked" || run.status === "completed") return [];
+  return run.tasks
+    .filter((task) => task.status === "queued" &&
+      task.dependsOn.every((id) => run.tasks.find((candidate) => candidate.id === id)?.status === "completed"))
+    .sort((a, b) => a.order - b.order)
+    .slice(0, Math.min(limit, capacity))
+    .map((task) => ({ id: task.id, role: task.role, title: task.title, capabilities: { ...task.capabilities } }));
+}
+
+export function startAgentTask(run, taskId) {
+  const task = run?.tasks?.find((item) => item.id === taskId);
+  if (!task) throw new Error("Unknown task: " + taskId);
+  if (task.status !== "queued") throw new Error("Task is not queued: " + taskId);
+  if (getReadyAgentTasks(run, 12).every((item) => item.id !== taskId)) {
+    throw new Error("Task dependencies are incomplete or agent capacity is exhausted");
+  }
+  if (task.attempts >= task.maxAttempts) throw new Error("Task retry limit exhausted");
+  task.attempts += 1;
+  task.status = "running";
+  run.status = "running";
+  return task;
+}
+
+export function recordAgentOutcome(run, taskId, outcome) {
+  const task = run?.tasks?.find((item) => item.id === taskId);
+  if (!task || task.status !== "running") throw new Error("Task is not running: " + taskId);
+  if (!outcome || !["draft", "retryable_failure", "blocked"].includes(outcome.status)) {
+    throw new TypeError("Outcome status must be draft, retryable_failure or blocked");
+  }
+  const summary = requireText(outcome.summary, "outcome.summary", 4000);
+  const evidence = Array.isArray(outcome.evidence) ? outcome.evidence.map((item) =>
+    requireText(item, "evidence", 1000)) : [];
+  if (outcome.status === "draft") {
+    task.status = "awaiting_verification";
+    task.result = { summary, evidence, trust: "unverified_agent_output" };
+  } else if (outcome.status === "retryable_failure" && task.attempts < task.maxAttempts) {
+    task.status = "queued";
+    task.result = { summary, evidence, trust: "unverified_agent_output", retryScheduled: true };
+  } else {
+    task.status = "blocked";
+    task.result = { summary, evidence, trust: "unverified_agent_output", retryScheduled: false };
+  }
+  run.status = run.tasks.some((item) => item.status === "blocked") ? "blocked" : "running";
+  return task;
+}
+
+export function recordTaskVerification(run, taskId, verification) {
+  const task = run?.tasks?.find((item) => item.id === taskId);
+  if (!task || task.status !== "awaiting_verification") {
+    throw new Error("Task is not awaiting verification: " + taskId);
+  }
+  if (!verification || !["passed", "failed"].includes(verification.status) ||
+      verification.authority !== "deterministic" || !Array.isArray(verification.checks)) {
+    throw new TypeError("Verification must come from deterministic checks");
+  }
+  const checks = new Map(verification.checks.map((item) => [item.criterion, item]));
+  const allPassed = task.acceptanceCriteria.every((criterion) => {
+    const check = checks.get(criterion);
+    return check?.status === "passed" && typeof check.evidence === "string" && check.evidence.trim();
+  });
+  task.verification = {
+    authority: "deterministic",
+    status: allPassed && verification.status === "passed" ? "passed" : "failed",
+    checks: verification.checks
+  };
+  if (task.verification.status === "passed") {
+    task.status = "completed";
+  } else if (task.attempts < task.maxAttempts) {
+    task.status = "queued";
+  } else {
+    task.status = "blocked";
+  }
+  if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";
+  else if (run.tasks.some((item) => item.status === "blocked")) run.status = "blocked";
+  else run.status = "running";
+  return task;
+}

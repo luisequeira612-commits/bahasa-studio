@@ -69,3 +69,23 @@ El router elige modelos gratuitos de forma dinámica; la calidad y disponibilida
 
 ## Límites
 Esta fase genera planes, prompts, snapshots y ofrece un adaptador opcional; no ejecuta tareas, no escribe en GitHub ni cambia el runtime educativo. La futura orquestación debe añadir presupuesto persistente compartido, aislamiento de herramientas y revisión de diffs antes de cualquier ejecución. Ver [arquitectura](../docs/AUTONOMOUS_SYSTEM.md).
+
+
+## Orquestación de agentes (fase 4)
+- Los roles se asignan según el tipo de tarea; todos tienen capacidades solo de lectura y propuesta.
+- Las dependencias deben formar un DAG válido. La ejecución se serializa (un agente activo).
+- Las respuestas de agentes son datos no confiables y quedan pendientes de verificación. Ningún agente puede declarar una tarea completada.
+- La verificación debe ser determinista y aportar evidencia para cada criterio de aceptación antes de desbloquear tareas dependientes.
+- Máximo dos reintentos por tarea, controlados por el orquestador; no se reintenta automáticamente un HTTP 429.
+- El ledger local reserva antes de futuras llamadas y limita el consumo a 10/minuto, 40/día UTC y 8 por ejecución. El ledger no puede conocer llamadas hechas fuera de este programa, por lo que no garantiza el saldo total de la cuenta.
+- La política sigue en `planning_only`; no hay llamadas de red, claves, herramientas, ejecución ni escrituras.
+
+
+### Crear una ejecución de agentes en modo propuesta
+Después de generar un plan, crea una ejecución local sin llamar a modelos ni modificar archivos del producto:
+
+```bash
+node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
+```
+
+Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--output` (siempre dentro de `artifacts/autonomous/`). La ejecución enumera roles, dependencias y tareas listas; no invoca agentes ni proveedores.

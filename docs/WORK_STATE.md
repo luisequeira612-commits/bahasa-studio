@@ -521,3 +521,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - CI previo al merge: Regression #46233451988 success, TypeScript #46233451997 success y Offline quality reports success. CI post-merge en main pendiente.
 - Todo vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; sin revisión nativa ni certificación DELF/MCER.
 - Siguiente bloque previsto: U7–U9 (transporte/conexiones, alojamiento/reservas, problemas cotidianos/ayuda), manteniendo guardrails curriculares.
+
+
+## 2026-11-29 — Francés A2: bloque U7–U9 en preparación
+- Rama `feat/french-a2-u07-u09-20261129-main`, basada en main tras #1023.
+- U7 transporte público/conexiones; U8 alojamiento/reservas; U9 problemas cotidianos/ayuda.
+- Añadidos `languages/fr/curriculum/a2/units-07-09.js` y `tests/french-a2-u7-u9.test.cjs`; test registrado en `quality:tests`. Manifiesto A2 ampliado a U1–U9 de 40 unidades.
+- Auditoría estructural preliminar: 36 vocablos nuevos sin duplicados exactos frente a los ocho bloques A1, A2 U1–U6 ni entre sí; cinco lecciones, 12 vocablos y 15 ejercicios por unidad; cuatro tipos; ocho repasos activos por unidad; fill/order correctos.
+- Vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; no afirmar revisión nativa ni certificación DELF/MCER.
+- No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente paso: revisión final, abrir PR y esperar regresión, TypeScript y calidad offline en verde antes de fusionar.

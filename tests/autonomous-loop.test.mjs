@@ -243,3 +243,80 @@ test("cannot approve without a trusted host authorization capability", async () 
     approved: true, rationale: "I approve"
   }), /no trusted host authorization capability/);
 });
+
+
+function projectMemoryFixture() {
+  return {
+    schemaVersion: 1,
+    system: "BS-ADS",
+    kind: "project_memory_snapshot",
+    capturedAt: "2026-11-29T12:00:00.000Z",
+    mode: "read_only",
+    repository: { name: "bahasa-studio", branch: "main", commitSha: "a".repeat(40) },
+    integrity: {
+      status: "partial", sourceHashesRecorded: true, sourceCount: 1,
+      expectedSourceCount: 8, missingSources: ["SKILL.md"],
+      githubSnapshotStatus: "not_provided"
+    },
+    sources: [
+      { path: "AGENTS.md", sha256: "b".repeat(64), bytes: 100, status: "read" },
+      { path: "SKILL.md", sha256: null, bytes: null, status: "missing" }
+    ],
+    facts: {
+      languageCatalog: { codes: ["pt-BR", "en", "it", "fr"], available: ["pt-BR", "en"], unavailable: ["it", "fr"] },
+      approvedLanguageQueue: { codes: ["pt-BR", "en", "it", "fr"] },
+      projectConstraints: { zeroCost: true, offline: true, noExternalAiInsideApp: true }
+    },
+    github: { status: "not_provided", provenance: null, snapshot: null },
+    conflicts: []
+  };
+}
+
+test("provides an immutable read-only Project Memory snapshot to proposal and verification context", async () => {
+  const memory = projectMemoryFixture();
+  let callbackMemory;
+  let verificationMemory;
+  const wrappedEngine = {
+    async verifyTask(input) {
+      verificationMemory = input.context.projectMemory;
+      return engine().verifyTask(input);
+    }
+  };
+  const loop = createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: wrappedEngine,
+    projectMemory: memory,
+    requestDraft: async (task) => {
+      callbackMemory = task.projectMemory;
+      assert.equal(Object.isFrozen(task.projectMemory), true);
+      assert.equal(Object.isFrozen(task.projectMemory.facts.languageCatalog.available), true);
+      assert.deepEqual(task.projectMemory.facts.languageCatalog.unavailable, ["it", "fr"]);
+      return { status: "draft", summary: "Proposal informed by project snapshot", evidence: [] };
+    }
+  });
+  const result = await loop.advance();
+  assert.equal(result.status, "completed");
+  assert.deepEqual(callbackMemory, memory);
+  assert.deepEqual(verificationMemory, memory);
+  assert.notEqual(callbackMemory, memory);
+  assert.equal(memory.facts.languageCatalog.available.length, 2);
+});
+
+test("rejects malformed Project Memory before invoking the proposal callback", () => {
+  let called = false;
+  assert.throws(() => createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: engine(),
+    projectMemory: { schemaVersion: 1, mode: "read_only" },
+    requestDraft: async () => { called = true; return {}; }
+  }), /valid read-only BS-ADS Project Memory snapshot/);
+  assert.equal(called, false);
+});
+
+test("rejects Project Memory with invalid source hashes", () => {
+  const memory = projectMemoryFixture();
+  memory.sources[0].sha256 = "not-a-sha";
+  assert.throws(() => createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: engine(),
+    projectMemory: memory,
+    requestDraft: async () => ({ status: "draft", summary: "Proposal", evidence: [] })
+  }), /invalid source evidence/);
+});

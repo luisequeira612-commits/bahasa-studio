@@ -315,3 +315,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - U22 servicios y gestiones; U23 mensajes y comunicación; U24 comunicación cotidiana integrada y cierre didáctico A1. Cada unidad incluye 12 entradas `not_checked`, cinco lecciones explícitas y 15 ejercicios.
 - Manifiesto A1 se amplía a 24 unidades publicadas en ocho bloques; italiano conserva `available:false` y `draft:true`. Se añade regresión específica U22–U24 a `quality:tests`.
 - No cambiar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. La revisión lingüística humana y la verificación de vocabulario siguen pendientes; no afirmar certificación CILS/MCER.
+
+
+## 2026-11-28 — Italiano A2 U1–U3 en implementación
+- PR de implementación única en curso desde main: feat/italian-a2-u1-u3-20261128.
+- Alcance: languages/it/curriculum/a2/units-01-03.js, manifiesto A2, tests/italian-a2-u1-u3.test.cjs, package.json, MEMORY.md y este archivo.
+- U1 rutinas/frecuencia; U2 tareas domésticas/espacios; U3 barrio/servicios. Cada unidad contiene cinco lecciones, 12 vocablos not_checked y 15 ejercicios en cuatro tipos de práctica. Se comprueba la secuencia de introducción y repaso.
+- Manifiesto A2: 24 unidades previstas, U1–U3 en el bloque 01-03, draft:true; italiano permanece available:false.
+- Próximo paso: crear PR, ejecutar regresión específica, quality:tests, TypeScript y reportes de calidad offline; corregir fallos antes de fusionar.
+- No tocar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni añadir dependencias.

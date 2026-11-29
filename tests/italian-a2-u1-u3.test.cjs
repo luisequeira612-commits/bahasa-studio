@@ -1,0 +1,71 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+function loadItalianA2() {
+  const source = fs.readFileSync(
+    path.join(__dirname, '..', 'languages', 'it', 'curriculum', 'a2', 'units-01-03.js'),
+    'utf8'
+  );
+  const sandbox = { window: {}, globalThis: {} };
+  vm.runInNewContext(source, sandbox, { timeout: 5000 });
+  return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A2['01-03'].units);
+}
+
+test('Italian A2 U1-U3 have five explicit lessons and 15 unit exercises', () => {
+  const units = loadItalianA2();
+  assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3]);
+  const previouslyIntroduced = new Set();
+
+  for (const unit of units) {
+    assert.equal(unit.lessons.length, 5, unit.id + ' must have five explicit lessons');
+    assert.equal(unit.vocab.length, 12, unit.id + ' must have 12 vocabulary entries');
+    assert.equal(unit.exercises.length, 15, unit.id + ' must have 15 unit exercises');
+    assert.ok(unit.vocab.every(word => word.verification.status === 'not_checked'),
+      unit.id + ' vocabulary must remain honestly unverified');
+    const vocabIds = new Set(unit.vocab.map(word => word.id));
+    assert.equal(vocabIds.size, unit.vocab.length, unit.id + ' must not duplicate vocabulary IDs');
+    const introduced = new Set();
+
+    for (const [index, currentLesson] of unit.lessons.entries()) {
+      assert.ok(currentLesson.title && currentLesson.objective && currentLesson.grammar);
+      assert.ok(currentLesson.exercises.length >= 3,
+        unit.id + ' lesson ' + (index + 1) + ' needs active practice');
+      for (const id of currentLesson.vocabIds || []) {
+        assert.ok(vocabIds.has(id), unit.id + ' introduces unknown vocabulary ' + id);
+        assert.ok(!introduced.has(id), unit.id + ' introduces vocabulary more than once: ' + id);
+      }
+      for (const id of currentLesson.reviewVocabIds || []) {
+        assert.ok(previouslyIntroduced.has(id) || introduced.has(id),
+          unit.id + ' reviews vocabulary before introduction: ' + id);
+      }
+      const available = new Set([...previouslyIntroduced, ...introduced, ...(currentLesson.vocabIds || [])]);
+      for (const exercise of currentLesson.exercises) {
+        assert.ok(available.has(exercise.vocabId),
+          unit.id + ' lesson ' + (index + 1) + ' exercises vocabulary before introduction: ' + exercise.vocabId);
+      }
+      const exercised = new Set(currentLesson.exercises.map(exercise => exercise.vocabId));
+      for (const id of currentLesson.reviewVocabIds || []) {
+        assert.ok(exercised.has(id),
+          unit.id + ' lesson ' + currentLesson.title + ' must actively retrieve reviewed vocabulary: ' + id);
+      }
+      for (const id of currentLesson.vocabIds || []) introduced.add(id);
+    }
+
+    assert.deepEqual([...introduced], Array.from(unit.vocab, word => word.id),
+      unit.id + ' must introduce every vocabulary item exactly once and in order');
+    for (const id of introduced) previouslyIntroduced.add(id);
+    assert.deepEqual(
+      [...new Set(unit.exercises.map(exercise => exercise.type))].sort(),
+      ['fill', 'mc', 'order', 'translate_es_target'],
+      unit.id + ' must use four distinct practice types'
+    );
+    for (const exercise of unit.exercises) {
+      assert.ok(vocabIds.has(exercise.vocabId) || previouslyIntroduced.has(exercise.vocabId),
+        unit.id + ' unit exercise references unknown vocabulary: ' + exercise.vocabId);
+    }
+  }
+});

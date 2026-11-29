@@ -1172,3 +1172,10 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Rama `feat/italian-a1-u16-u18-20261128`, creada desde `main` después de fusionar PR #998 (`3e6a240a04e99a4b2d72dad0357f4d088d3c118e`). U16 clima/estaciones; U17 ropa; U18 salud y primera introducción al passato prossimo con `avere`.
 - Cada unidad contiene 12 vocablos `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad; cuatro tipos de práctica y recuperación activa. Italiano permanece `available:false` y `draft:true`.
 - Regresión integrada ampliada a U1–U18 y añadida a `quality:tests`. PR [#999](https://github.com/luisequeira612-commits/bahasa-studio/pull/999) abierta; la corrección U18 está en el head `7eaddfb99b2aa293ba6e3503e873d61d3b052c46`. TypeScript pasó; regresión y calidad offline siguen en ejecución. Sin cambios runtime, audio, SW, IndexedDB v1, backup JSON v3 ni dependencias.
+
+## 2026-11-28 — Italiano A1 U19–U21 en implementación
+- PR #999 fusionada por squash en main: `3a4617bc68a4b545941734905a9eb63a0de67bbf`. Regression E2E, TypeScript y Offline quality reports completados en success; sin reviews ni hilos pendientes.
+- Rama activa `feat/italian-a1-u19-u21-20261128`, basada en el merge commit #999.
+- U19 viajes y alojamiento; U20 indicaciones e imperativo informal; U21 invitaciones, disponibilidad y citas.
+- Cada unidad contiene 12 entradas léxicas `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad. Manifiesto A1 ampliado a siete bloques; regresión integrada U1–U21.
+- Italiano conserva `available:false` y `draft:true`; no se cambia runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI.

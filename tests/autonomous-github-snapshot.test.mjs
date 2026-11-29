@@ -44,6 +44,19 @@ test("builds a read-only GitHub snapshot from repository, default branch, PRs an
   }
 });
 
+test("rejects a GitHub branch head that differs from the workflow checkout", async () => {
+  const fetchImpl = async (url) => {
+    if (url.endsWith("/repos/owner/repo")) return response({ default_branch: "main" });
+    if (url.endsWith("/commits/main")) return response({ sha: "a".repeat(40) });
+    if (url.includes("/pulls?")) return response([]);
+    if (url.includes("/check-runs?")) return response({ check_runs: [] });
+    throw new Error("Unexpected URL " + url);
+  };
+  await assert.rejects(() => buildGitHubSnapshot({
+    repository: "owner/repo", token: "x", expectedHeadSha: "b".repeat(40), fetchImpl
+  }), /advanced after this workflow checkout/);
+});
+
 test("follows GitHub pagination for pull requests and checks", async () => {
   const calls = [];
   const fetchImpl = async (url) => {

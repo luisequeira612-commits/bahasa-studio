@@ -50,7 +50,7 @@ test("provider is opt-in and the default policy makes no network request", async
       apiKey, messages, policy, approvedForExternalProcessing: true,
       fetchImpl: async () => { called = true; }
     }),
-    /not the selected provider/
+    /Provider-assisted mode/
   );
   assert.equal(called, false);
 });

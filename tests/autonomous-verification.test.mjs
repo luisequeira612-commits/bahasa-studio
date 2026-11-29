@@ -508,6 +508,7 @@ test("linguistic research packet respects resource filters and rejects invalid l
   const packet = buildLinguisticSourceResearchPacket({
     registry, language: "ru", resourceTypes: ["dictionary"]
   });
-  assert.ok(packet.sourcePlan.sources.length > 0);\n  assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "dictionary"));
+  assert.ok(packet.sourcePlan.sources.length > 0);
+  assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "dictionary"));
   assert.throws(() => buildLinguisticSourceResearchPacket({ registry, language: "../ru" }), /language code/);
 });

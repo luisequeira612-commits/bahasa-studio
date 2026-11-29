@@ -1,3 +1,4 @@
+import { buildLinguisticSourceResearchPacket } from "../scripts/linguistic-source-research-packet.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -482,4 +483,32 @@ test("linguistic candidate rejects unsafe URLs, impossible dates and unsupported
   assert.throws(() => createLinguisticCandidate({ ...base, sourceUrl: "javascript:alert(1)" }), /safe source URL/);
   assert.throws(() => createLinguisticCandidate({ ...base, accessedAt: "2026-02-31" }), /real access date/);
   assert.throws(() => createLinguisticCandidate({ ...base, supports: ["made_up"] }), /recognized evidence categories/);
+});
+
+
+test("linguistic research packet gives shared search guidance without authorizing network or ingestion", () => {
+  const registry = JSON.parse(readFileSync(new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"));
+  const packet = buildLinguisticSourceResearchPacket({ registry, language: "ja" });
+  assert.equal(packet.kind, "linguistic_source_research_packet");
+  assert.equal(packet.languageLabel, "Japanese");
+  assert.ok(packet.sourcePlan.sources.some(source => source.sourceId === "tatoeba-sentences-general"));
+  assert.ok(packet.suggestedSearchQueries.some(query => query.includes("Japanese")));
+  assert.ok(packet.requiredEvidence.some(item => item.includes("independent")));
+  assert.deepEqual(packet.safety, {
+    networkRequests: 0,
+    ingestionAuthorized: false,
+    publicationAllowed: false,
+    sourceTextCopyAllowed: false,
+    verification: "not_checked"
+  });
+});
+
+test("linguistic research packet respects resource filters and rejects invalid languages", () => {
+  const registry = JSON.parse(readFileSync(new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"));
+  const packet = buildLinguisticSourceResearchPacket({
+    registry, language: "ru", resourceTypes: ["dictionary"]
+  });
+  assert.ok(packet.sourcePlan.sources.length > 0);
+  assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "dictionary"));
+  assert.throws(() => buildLinguisticSourceResearchPacket({ registry, language: "../ru" }), /language code/);
 });

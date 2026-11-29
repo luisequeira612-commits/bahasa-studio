@@ -1,5 +1,12 @@
 # WORK_STATE — plan técnico multiidioma
 
+## 2026-11-29 — BS-ADS: consulta lingüística y paquete común de investigación
+- PR #1066 fusionada por squash en `44c7ac654546721d89bf274fe133e7583046ea60`; CI de la cabeza corregida `c8887aff64326c49387946862caa79d0a2f3be41`: Regression tests y Offline quality reports success; TypeScript type checks success. La primera repetición había validado un merge-ref anterior y falló dos pruebas de fecha; se corrigió la regex ISO y se confirmó el nuevo run sobre la cabeza actual.
+- #1066 añadió `autonomous/sources/source-query-contract.mjs`: plan local de fuentes por idioma/tipo y candidatos con procedencia, siempre `not_checked`, sin red, ingestión ni publicación.
+- Siguiente entrega en rama `bs-ads/research-packet-cli-20261129`: CLI común `npm run sources:plan -- --language ja` que genera un paquete de investigación para cualquier cuenta/agente, con fuentes del registro, consultas sugeridas, evidencias requeridas y límites explícitos. No navega ni descarga; cada agente debe consultar páginas reales y registrar la URL exacta y fecha verdadera. Incluye filtros por tipo de recurso y códigos de idioma pt-BR/en/it/fr/de/nl/ru/ko/ja/zh/zh-CN/zh-TW.
+- La rama añade script, tests, package script y documentación; validación CI y PR pendientes. No tocar French B1, runtime, cursos, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Mantener una sola PR de implementación abierta a la vez.
+
+
 ## 2026-11-29 — Francés A2 completo; Francés B1 U1–U18 integrado y U19–U21 en preparación
 - PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
 - Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.

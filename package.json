@@ -33,6 +33,7 @@
     "new-lang": "node scripts/new-lang.mjs",
     "validate": "node scripts/validate-curriculum.mjs",
     "validate:reports": "node scripts/build-curriculum-validation-reports.mjs",
-    "autonomous:orchestrate": "node scripts/autonomous-orchestrate.mjs"
+    "autonomous:orchestrate": "node scripts/autonomous-orchestrate.mjs",
+    "sources:plan": "node scripts/linguistic-source-research-packet.mjs"
   }
 }

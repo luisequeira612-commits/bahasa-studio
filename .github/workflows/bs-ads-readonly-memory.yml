@@ -59,7 +59,7 @@ jobs:
         env:
           BS_ADS_OBJECTIVE: ${{ inputs.objective }}
         run: |
-          node -e 'const fs=require("node:fs"); const memory=JSON.parse(fs.readFileSync("artifacts/autonomous/project-memory.json","utf8")); const request={objective:process.env.BS_ADS_OBJECTIVE,context:{projectMemory:memory,projectMemoryTrust:"untrusted_reference_data"}}; fs.writeFileSync("artifacts/autonomous/request.json",JSON.stringify(request,null,2)+"\\n");'
+          node -e 'const fs=require("node:fs"); const memory=JSON.parse(fs.readFileSync("artifacts/autonomous/project-memory.json","utf8")); const request={objective:process.env.BS_ADS_OBJECTIVE,context:{projectMemory:memory,projectMemoryTrust:"untrusted_reference_data"}}; fs.writeFileSync("artifacts/autonomous/request.json",JSON.stringify(request,null,2)+"\n");'
 
       - name: Build planning packet
         run: node scripts/autonomous-plan.mjs --input artifacts/autonomous/request.json

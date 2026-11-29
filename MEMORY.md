@@ -1264,5 +1264,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U22 opiniones y explicaciones; U23 experiencias y posibilidades; U24 proyecto integrado y repaso A2.
 - Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practican subordinadas objetivas con che + indicativo, hipótesis reales sencillas con se, relativas con che y una tarea final integrada.
 - El manifiesto A2 amplía el borrador a U1–U24 en ocho bloques; mantiene `draft:true` e italiano `available:false`.
-- Se añade `tests/italian-a2-u22-u24.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U21, recuperación activa, contexto en ejercicios fill y orden mezclado.
+- Se añade `tests/italian-a2-u22-u24.test.cjs` a `quality:tests`; CI final del HEAD `649389348624fbc81b4001d6f7643707865ad3b0` verde. PR #1009 fusionada el 29 nov 2026 como `adcbfc6f4fb61991f2925fb648f300593432f801`.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
+
+## 2026-11-29 — Italiano A2 completo en main
+- PR #1009 integró el último bloque U22–U24. `languages/it/curriculum/a2/index.js` enumera 24 unidades en ocho bloques de tres; el manifiesto conserva `draft:true` y el idioma italiano permanece `available:false`.
+- Inventario interno completo: 24 unidades, 5 lecciones explícitas por unidad (120), 12 entradas léxicas por unidad (288) y 15 ejercicios de unidad por unidad (360). Las 288 entradas siguen `verification.status:'not_checked'`; no hay afirmación de revisión humana ni certificación CILS/MCER.
+- La ejecución final de `quality:tests` en #1009 incluyó y aprobó las ocho pruebas específicas U1–U3, U4–U6, U7–U9, U10–U12, U13–U15, U16–U18, U19–U21 y U22–U24. Cada prueba verifica secuencia de introducción, no duplicación frente a unidades anteriores, recuperación activa, huecos con contexto y ejercicios de orden mezclados.
+- CI final: Regression #46219646824 success (job 141212000828, 112 pasos, sin fallos); TypeScript #46219646832 success; Offline quality reports job 141212002015 success. Hubo un timeout transitorio en una prueba SRS E2E de Phase 5B; se reejecutó el job y terminó verde. No estaba relacionado con el currículo italiano.
+- Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Siguiente fase recomendada: revisión lingüística humana de entradas y ejercicios antes de considerar activar italiano.

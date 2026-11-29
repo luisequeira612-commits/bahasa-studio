@@ -97,3 +97,5 @@ Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--o
 - Los resultados incompletos, excepciones, ausencia de evidencia o validador no configurado fallan de forma cerrada.
 - Riesgo low puede completarse tras pasar las verificaciones; medium/high/critical requiere aprobación humana explícita con justificación.
 - Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.
+
+- El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.

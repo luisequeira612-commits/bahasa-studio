@@ -972,7 +972,21 @@ test('Aprender review card starts the existing SRS session when due reviews exis
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.evaluate(() => {
+      // switchView starts updateSrsView without awaiting it. Observe that first
+      // refresh so it cannot race with the deterministic recommendation below.
+      window.__srsViewRefreshCount = 0;
+      const originalUpdateSrsView = App.updateSrsView.bind(App);
+      App.updateSrsView = async (...args) => {
+        try {
+          return await originalUpdateSrsView(...args);
+        } finally {
+          window.__srsViewRefreshCount += 1;
+        }
+      };
+    });
     await page.locator('.nav-btn[data-nav-group="learn"]').click();
+    await page.waitForFunction(() => window.__srsViewRefreshCount >= 1);
     await page.evaluate(() => {
       window.__startedReviewSession = false;
       window.__openedReviewView = false;

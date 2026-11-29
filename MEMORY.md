@@ -1305,3 +1305,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - PR #1017 añadió U13 escuela/aprendizaje, U14 comidas/alimentos y U15 casa/habitaciones. El manifiesto sigue `draft:true`; francés continúa `available:false`. No hay revisión lingüística nativa ni certificación DELF/MCER.
 - Siguiente lote en rama `feat/french-a1-u16-u18-20261129-main`, basada directamente en el merge commit de #1017: U16 cuerpo/sensaciones, U17 aficiones/tiempo libre y U18 viajes/transporte. Cada unidad añade 12 vocablos `not_checked`, cinco lecciones y 15 ejercicios con cuatro tipos; prueba específica y registro en `quality:tests`.
 - Mantener el alcance curricular: no tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. No activar francés ni declarar contenido revisado.
+
+
+## 2026-11-29 — Francés A1 U16–U18 integrado; U19–U21 en preparación
+- PR [#1018](https://github.com/luisequeira612-commits/bahasa-studio/pull/1018) fusionada por squash en `main`; merge commit `f2488f9a7892b57ff8ae4cb3131d3cb138f6bf79`. HEAD validado `9754b35838bf63cad3e7dd92d965c9df3d8c5f93`.
+- CI final del HEAD: regresión #46229939162 success (incluye pruebas locales, Chromium y reportes offline); TypeScript #46229939143 success. Sin reviews ni hilos pendientes.
+- Francés A1 integrado U1–U18: 18 unidades, 90 lecciones explícitas, 216 entradas léxicas `not_checked` y 270 ejercicios de unidad. Todas las unidades siguen el patrón de cinco lecciones, 12 vocablos y 15 ejercicios.
+- PR #1018 agregó U16 cuerpo/sensaciones, U17 aficiones/tiempo libre y U18 viajes/transporte. El manifiesto continúa `draft:true`; francés sigue `available:false`. No se afirma revisión nativa ni certificación DELF/MCER.
+- Siguiente bloque preparado en `feat/french-a1-u19-u21-20261129-main`, basado en el merge commit de #1018: U19 rutina diaria, U20 tiempo y estaciones, U21 ciudad y direcciones. Cada unidad contiene 12 vocablos, cinco lecciones y 15 ejercicios de cuatro tipos, con repaso activo secuencial; prueba estructural registrada en `quality:tests`.
+- Mantener vocabulario `verification.status:'not_checked'`, manifiesto `draft:true` y francés `available:false`. Alcance curricular: no tocar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

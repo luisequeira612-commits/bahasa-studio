@@ -451,3 +451,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Rama actual del siguiente lote: `feat/french-a1-u16-u18-20261129-main`, basada en el merge commit #1017. U16 cuerpo/sensaciones, U17 aficiones/tiempo libre, U18 viajes/transporte. Añade archivo de bloque, manifiesto U1–U18, prueba estructural y registro en `quality:tests`.
 - Antes de PR: revisar prompts fill, sintaxis y coherencia de ejercicios; luego regresión, TypeScript e informes offline. No fusionar sin checks verdes.
 - Restricciones: solo currículo francés A1, no runtime/audio/SW/DB/backup/dependencias; vocabulario sigue `not_checked`, `draft:true`, `available:false`.
+
+
+## 2026-11-29 — Francés A1 U16–U18 fusionado; siguiente lote U19–U21
+- PR #1018 fusionada por squash en `main`; merge commit `f2488f9a7892b57ff8ae4cb3131d3cb138f6bf79`; HEAD validado `9754b35838bf63cad3e7dd92d965c9df3d8c5f93`.
+- CI final: regresión #46229939162 success; TypeScript #46229939143 success; Offline quality reports success dentro de la regresión. Sin reviews ni hilos pendientes.
+- Estado francés A1 integrado: U1–U18; 90 lecciones, 216 entradas `not_checked`, 270 ejercicios. `draft:true`; `available:false`.
+- Nueva rama `feat/french-a1-u19-u21-20261129-main`, creada desde el merge commit #1018. U19 rutina diaria; U20 tiempo y estaciones; U21 ciudad y direcciones. Incluye bloque curricular, manifiesto U1–U21, prueba estructural y registro `quality:tests`.
+- Revisar que cada ejercicio corresponda al vocabulario objetivo y que los repasos sean posteriores a la introducción; después abrir PR y exigir regresión, TypeScript y calidad offline en verde antes de fusionar.
+- Guardrails: no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias; no activar francés ni marcar contenido revisado.

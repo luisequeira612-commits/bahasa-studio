@@ -512,3 +512,4 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; sin revisión nativa ni certificación DELF/MCER.
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente paso: ejecutar validación final, abrir PR y esperar regresión, TypeScript y calidad offline en verde antes de fusionar.
+- CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).

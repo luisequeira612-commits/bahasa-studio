@@ -50,7 +50,7 @@ Salida predeterminada: `artifacts/autonomous/project-memory.json`. El snapshot c
 3. Pulsa **Run workflow**, escribe el objetivo y ejecuta el flujo.
 4. Descarga el artefacto `bs-ads-readonly-planning-packet`; contiene el snapshot de GitHub, Project Memory y el plan JSON.
 
-El workflow usa únicamente `GITHUB_TOKEN` con permisos `contents: read`, `pull-requests: read` y `checks: read`. Solo hace solicitudes GET y genera artefactos; no crea ramas, PRs, commits ni cambios en el repositorio. No requiere PC, API key ni proveedor de IA. Es una forma de actualizar contexto y producir un paquete de planificación, no una ejecución autónoma de cambios.
+El workflow solo se ejecuta desde `main`. Usa únicamente `GITHUB_TOKEN` con permisos `contents: read`, `pull-requests: read` y `checks: read`; el checkout no persiste credenciales. Solo hace solicitudes GET y genera artefactos; no crea ramas, PRs, commits ni cambios en el repositorio. El snapshot se incorpora al contexto de cada prompt, etiquetado como dato no confiable. No requiere PC, API key ni proveedor de IA. Es una forma de actualizar contexto y producir un paquete de planificación, no una ejecución autónoma de cambios.
 
 
 Opcionalmente puede incluirse un JSON exportado de GitHub:

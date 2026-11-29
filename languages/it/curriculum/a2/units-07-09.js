@@ -11,7 +11,8 @@ const reviewAnswers={
 'it_a2_u6_v01':'la prenotazione','it_a2_u6_v04':'la tessera sanitaria',
 'it_a2_u6_v10':'la richiesta','it_a2_u6_v11':'disponibile',
 'it_a2_u3_v09':'vicino a','it_a2_u3_v10':'lontano da',
-'it_a2_u4_v09':'il totale','it_a2_u7_v04':'il ritardo'
+'it_a2_u4_v09':'il totale','it_a2_u7_v03':'il tabellone','it_a2_u7_v04':'il ritardo',
+'it_a2_u8_v05':'la tassa di soggiorno','it_a2_u8_v06':'il documento d’identità'
 };
 function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
  const vocab=words.map((w,i)=>v('it_a2_u'+number+'_v'+String(i+1).padStart(2,'0'),...w));

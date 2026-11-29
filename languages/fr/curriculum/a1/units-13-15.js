@@ -92,7 +92,7 @@ const l14=buildLessons(u14,[
 ['Pan y agua','Nombra pain y eau en expresiones cotidianas.','Pain es masculino; eau es femenino y suele llevar elisión en de l’eau.'],
 ['Leche y fruta','Reconoce lait y pomme al hablar de alimentos.','Lait es masculino y pomme es femenino; se usan artículos partitivos en contextos de comida.'],
 ['Queso, comer y beber','Usa fromage, manger, boire y faim en frases básicas.','Manger y boire son infinitivos; avoir faim expresa tener hambre.']
-],{prompt:'Ordena: «Bebo agua».',words:['eau','l’','bois','Je'],correctOrder:['Je','bois','de','l’eau']});
+],{prompt:'Ordena: «Bebo agua».',words:['eau','l’','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’,'eau']});
 const l15=buildLessons(u15,[
 ['La casa y el apartamento','Distingue maison y appartement al hablar de vivienda.','Maison es femenino y appartement es masculino.'],
 ['Las habitaciones','Nombra chambre y cuisine en la vivienda.','Chambre y cuisine son sustantivos femeninos.'],

@@ -1,6 +1,6 @@
-## 2026-11-29 — BS-ADS fase 1 integrada; fase 2 en PR
-- PR #1035 fusionada por squash en main: `d249688d5d32b8f4fb0d8760f580c88ff3c7e49c`; checks previos de test, typecheck y calidad offline en success.
-- Fase 2 en `feat/autonomous-project-memory-20261129`: snapshot de solo lectura con hashes SHA-256, disponibilidad tomada de LanguageManager, cola tomada de AGENTS y GitHub snapshot opcional marcado como no verificado. Sin red ni cambios al runtime.
+## 2026-11-29 — BS-ADS fases 1 y 2 integradas; fase 3 en PR
+- PR #1035 (Planner + Prompt Factory) fusionada en `d249688d`; PR #1036 (Project Memory) fusionada en `0e0210d6`. Ambas conservaron la separación total del runtime educativo.
+- Fase 3: investigación de proveedores; OpenRouter Free es el candidato inicial. PR #1037 añade un adaptador opt-in, limitado a `openrouter/free`, `data_collection: deny` y ZDR; permanece desactivado, sin clave ni llamadas reales. Sin compra de créditos, OpenRouter documenta 20 solicitudes/minuto y 50/día.
 
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en nueva PR
 - PR #1011 se fusionó por squash en `main` (`9deb2686b21e64c444cb6381a3ed71499dc86f94`). U1–U3: 5 lecciones explícitas por unidad, 12 entradas léxicas por unidad, práctica activa de repaso y tests registrados en `quality:tests`.

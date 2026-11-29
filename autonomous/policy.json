@@ -7,7 +7,16 @@
     "required": false,
     "default": "none",
     "allowPaid": false,
-    "allowUnverifiedFreeEndpoints": false
+    "allowUnverifiedFreeEndpoints": false,
+    "openrouterFree": {
+      "enabled": false,
+      "model": "openrouter/free",
+      "dataCollection": "deny",
+      "requireZeroDataRetention": true,
+      "maxOutputTokens": 1024,
+      "maxMessages": 12,
+      "maxPromptCharacters": 12000
+    }
   },
   "limits": {
     "maxTasksPerPlan": 12,
@@ -27,7 +36,8 @@
     "modifyBackupFormat": false,
     "readSecrets": false,
     "networkAccess": false,
-    "executeGeneratedCommands": false
+    "executeGeneratedCommands": false,
+    "sendExternalPrompts": false
   },
   "approvalRequiredFor": [
     "workspace_write",

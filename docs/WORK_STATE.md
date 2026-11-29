@@ -580,6 +580,9 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 
 
 ## 2026-11-29 — Bahasa Studio Autonomous Development System (BS-ADS)
-- Objetivo aprobado: nivel 3, presupuesto cero, uso desde Android y separación total de la aplicación publicada.
-- Fase 1 en PR `feat/autonomous-system-core-20261129`: planificador determinista, política de permisos y fábrica de prompts. Esta entrega es `planning_only`: no conecta modelos, no ejecuta comandos, no escribe en GitHub ni modifica runtime/currículo/SW/IndexedDB/backup v3.
-- Mantener una sola PR de implementación abierta. Exigir Regression, TypeScript y Offline quality reports verdes; nunca merge automático. Próximo paso tras integrar: memoria verificable del proyecto y adaptador de proveedor IA opcional, gratuito y desactivable.
+
+- Fase 1 Planner + Prompt Factory: integrada en #1035 (`d249688d`).
+- Fase 2 Project Memory: integrada en #1036 (`0e0210d6`), snapshot local de solo lectura y hashes SHA-256.
+- Fase 3 Provider Adapters: investigación de proveedores y primera implementación opt-in en PR #1037. OpenRouter Free Router limita a modelos gratuitos; sin créditos comprados, 20 RPM y 50 RPD. El adaptador exige `data_collection=deny`, `zdr=true`, clave válida, permiso de red, permiso de transmisión externa y aprobación explícita por llamada. No reintenta ni usa herramientas.
+- El adaptador permanece inactivo en la configuración de repositorio; no se hizo ninguna llamada real ni se guardó ninguna clave. CI pendiente.
+- Siguiente: fase 4, orquestación de agentes con presupuesto compartido de solicitudes, límites por ciclo y aislamiento de herramientas. No habilitar escrituras ni cambios al producto educativo.

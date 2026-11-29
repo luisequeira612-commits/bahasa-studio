@@ -19,8 +19,8 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 | Fase | Componente | Responsabilidad | Estado |
 |---|---|---|---|
 | 1 | Planner + Prompt Factory | Planes y prompts sin proveedor IA | Integrada en main |
-| 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | En PR |
-| 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Pendiente |
+| 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
+| 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | PR #1037: OpenRouter Free, desactivado |
 | 4 | Agent orchestration | Roles, dependencias y reintentos acotados | Pendiente |
 | 5 | Verification engine | Validadores existentes y criterios de aceptación | Pendiente |
 | 6 | GitHub controller | Rama/PR con permisos mínimos y aprobación | Pendiente |
@@ -62,3 +62,15 @@ node scripts/autonomous-plan.mjs --objective "Auditar el siguiente bloque"
 node scripts/autonomous-memory.mjs --branch main --commit-sha "<sha-de-main>"
 ```
 Ver `autonomous/README.md`.
+
+
+## Fase 3 — proveedor opcional OpenRouter Free (PR #1037)
+- La investigación eligió OpenRouter Free Models Router (openrouter/free) como primera opción por su cuota gratuita sin compra de créditos: 20 solicitudes/minuto y 50/día.
+- El router elige dinámicamente entre modelos gratuitos disponibles; el identificador real se devuelve en la respuesta y debe terminar en :free.
+- El adaptador envía provider.data_collection = "deny" y provider.zdr = true. Si no existe un endpoint que cumpla ambas políticas, la solicitud debe fallar.
+- No usa herramientas, ejecución de código, streaming, fallback a modelos pagos ni reintentos automáticos.
+- La clave se recibe en memoria por parámetro; nunca se lee de archivos del repo, se imprime o se persiste.
+- El adaptador exige selección explícita del proveedor, permisos networkAccess y sendExternalPrompts, y approvedForExternalProcessing = true por llamada.
+- Estado predeterminado: proveedor none, adaptador desactivado, red y transmisión externa deshabilitadas. No se ha configurado una cuenta/clave ni ejecutado una llamada real.
+- La cuota diaria se documenta; la futura orquestación debe aplicar un presupuesto compartido persistente antes de permitir múltiples agentes. El adaptador no intenta reintentar ante HTTP 429.
+- No se incorpora al bundle educativo ni cambia su política offline, currículo, audio, Service Worker, IndexedDB v1 o backup JSON v3.

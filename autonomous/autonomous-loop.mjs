@@ -36,13 +36,20 @@ export function createAutonomousLoop({
   if (!policy || policy.executionMode !== "planning_only") {
     throw new Error("Autonomous loop requires planning_only policy");
   }
-  if (policy.permissions?.writeWorkspace !== false ||
-      policy.permissions?.createBranch !== false ||
-      policy.permissions?.createPullRequest !== false ||
-      policy.permissions?.mergePullRequest !== false ||
-      policy.permissions?.networkAccess !== false ||
-      policy.permissions?.executeGeneratedCommands !== false) {
-    throw new Error("Autonomous loop requires all execution and GitHub write permissions disabled");
+  const disabledPermissions = [
+    "writeWorkspace", "createBranch", "createPullRequest", "mergePullRequest",
+    "modifyApplicationRuntime", "modifyCurriculum", "modifyServiceWorker",
+    "modifyIndexedDb", "modifyBackupFormat", "readSecrets", "networkAccess",
+    "executeGeneratedCommands", "sendExternalPrompts"
+  ];
+  if (policy.permissions?.readRepository !== true ||
+      disabledPermissions.some((permission) => policy.permissions?.[permission] !== false) ||
+      policy.provider?.required !== false ||
+      policy.provider?.default !== "none" ||
+      policy.provider?.allowPaid !== false ||
+      policy.provider?.allowUnverifiedFreeEndpoints !== false ||
+      policy.provider?.openrouterFree?.enabled !== false) {
+    throw new Error("Autonomous loop requires repository-read-only permissions and all providers disabled");
   }
   if (!verificationEngine || typeof verificationEngine.verifyTask !== "function") {
     throw new TypeError("A trusted deterministic verification engine is required");

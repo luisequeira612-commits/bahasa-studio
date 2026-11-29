@@ -27,6 +27,8 @@ async function fetchJson(url, token, fetchImpl) {
 async function fetchAll(url, token, fetchImpl, field) {
   const values = [];
   let next = url;
+  const initialUrl = new URL(url);
+  const allowedPathPrefix = initialUrl.pathname.split("/").slice(0, 4).join("/") + "/";
   let pages = 0;
   while (next) {
     pages += 1;
@@ -35,7 +37,15 @@ async function fetchAll(url, token, fetchImpl, field) {
     if (!Array.isArray(result.data[field])) throw new TypeError("GitHub response is missing " + field);
     values.push(...result.data[field]);
     const match = result.link?.match(/<([^>]+)>;\s*rel="next"/);
-    next = match?.[1] ?? null;
+    if (match?.[1]) {
+      const nextUrl = new URL(match[1]);
+      if (nextUrl.origin !== initialUrl.origin || !nextUrl.pathname.startsWith(allowedPathPrefix)) {
+        throw new Error("GitHub pagination link escaped the repository API scope");
+      }
+      next = nextUrl.toString();
+    } else {
+      next = null;
+    }
   }
   return values;
 }
@@ -52,7 +62,9 @@ export async function buildGitHubSnapshot({
     throw new TypeError("GITHUB_REPOSITORY must use owner/repository format");
   }
   if (typeof fetchImpl !== "function") throw new TypeError("A fetch implementation is required");
-  const base = apiBaseUrl.replace(/\/$/, "");
+  const parsedApiBase = new URL(apiBaseUrl);
+  if (parsedApiBase.protocol !== "https:") throw new TypeError("GitHub API base URL must use HTTPS");
+  const base = parsedApiBase.toString().replace(/\/$/, "");
   const repoUrl = base + "/repos/" + repository;
   const repoResult = await fetchJson(repoUrl, token, fetchImpl);
   const defaultBranch = requireValue(repoResult.data.default_branch, "default branch");

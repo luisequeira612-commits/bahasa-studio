@@ -132,7 +132,8 @@ lesson('Lección 4: Habitaciones y superficies','Identifica espacios de la casa 
 mc(u2[8].id,'¿Qué significa il soggiorno?',['la sala','el balcón','el suelo'],0),
 tr(u2[9].id,'Traduce «la cocina».','la cucina'),
 tr(u2[10].id,'Traduce «el balcón».','il balcone'),
-fill(u2[11].id,'Completa: Il pavimento ___ cucina è pulito.','della')
+fill(u2[11].id,'Completa: Il pavimento ___ cucina è pulito.','della'),
+mc(u2[0].id,'¿Qué significa riordinare?',['ordenar / poner en orden','limpiar','planchar'],0)
 ]),
 lesson('Lección 5: Dónde se hacen las tareas','Relaciona tareas y espacios con preposiciones articuladas.','Nel combina in + il; sul combina su + il; della combina di + la. Observa la contracción junto al artículo.',[],[u2[7].id,u2[9].id],[ 
 fill(u2[7].id,'Completa: Passo l’aspirapolvere ___ soggiorno.','nel'),

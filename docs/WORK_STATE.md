@@ -489,4 +489,4 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - El bloque final comprobó ausencia de duplicados exactos de vocabulario frente a U1–U21, secuencia de introducción y repaso activo, prompts fill con hueco y ejercicios order asociados a sus términos.
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Próximo paso: diseñar el plan A2 de francés (alcance, número de unidades, objetivos gramaticales y léxicos, progresión y revisión) antes de crear código. Mantener `available:false`.
-- CI post-merge del commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`: Regression #46231815845 y Pages #46231815650 en curso al último chequeo; TypeScript #46231815872 success. No declarar despliegue final hasta comprobar ambos.
+- CI post-merge del commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`: Regression #46231815845 success, TypeScript #46231815872 success y Pages #46231815650 success (build y deploy). PR #1020 integrada y despliegue verificado.

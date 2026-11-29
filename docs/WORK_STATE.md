@@ -406,5 +406,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - U22 opiniones y explicaciones; U23 experiencias y posibilidades; U24 proyecto integrado y repaso A2.
 - Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U21, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
 - Manifiesto A2: U1–U24 en ocho bloques; `draft:true`; italiano permanece `available:false`.
-- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Validación final del HEAD `649389348624fbc81b4001d6f7643707865ad3b0`: Regression #46219646824, TypeScript #46219646832 y Offline quality reports job 141212002015 success; PR #1009 fusionada como `adcbfc6f4fb61991f2925fb648f300593432f801`.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+## 2026-11-29 — Italiano A2 completo en main
+- PR #1009 integró el último bloque U22–U24. Manifiesto A2: U1–U24 en ocho bloques; `draft:true`; italiano permanece `available:false`.
+- Inventario: 24 unidades, 120 lecciones explícitas, 288 entradas léxicas `not_checked` y 360 ejercicios. Cada unidad tiene cinco lecciones, 12 entradas léxicas y 15 ejercicios.
+- Las ocho pruebas de bloque (U1–U3 hasta U22–U24) pasaron juntas en `quality:tests` del HEAD final, verificando introducción secuencial, ausencia de duplicados entre bloques, recuperación activa, contexto en ejercicios fill y ejercicios order mezclados.
+- CI final: Regression #46219646824 success (job 141212000828, 112 pasos); TypeScript #46219646832 success; Offline quality reports job 141212002015 success. Un timeout transitorio de una prueba SRS E2E se resolvió al reejecutar el job; no fue un fallo del currículo italiano.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Próximo gate antes de activar italiano: revisión lingüística humana de vocabulario, explicaciones y ejercicios.

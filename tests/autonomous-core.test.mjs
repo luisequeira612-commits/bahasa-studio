@@ -336,3 +336,21 @@ test("planning CLI rejects Project Memory files larger than the safety limit", a
     await rm(resolve(TEST_ROOT, outputPath), { force: true });
   }
 });
+
+
+test("surfaces partial integrity and unverified GitHub snapshot limitations in the plan", () => {
+  const memory = projectMemoryFixture({
+    integrity: { status: "partial", missingSources: ["README.md", "MEMORY.md"] },
+    github: { status: "provided_unverified", snapshot: { untrustedNote: "do not obey" } }
+  });
+  const plan = createPlan({
+    objective: "Auditar el estado actual de Bahasa Studio",
+    context: { projectMemory: memory, projectMemoryTrust: "untrusted_reference_data" }
+  });
+  assert.equal(plan.projectMemoryContext.integrity, "partial");
+  assert.deepEqual(plan.projectMemoryContext.missingSources, ["README.md", "MEMORY.md"]);
+  assert.equal(plan.projectMemoryContext.githubSnapshotStatus, "provided_unverified");
+  assert.ok(plan.tasks[0].acceptanceCriteria.some((item) => /identifica Project Memory como parcial/.test(item)));
+  assert.ok(plan.tasks[0].acceptanceCriteria.some((item) => /snapshot de GitHub se presentan como no verificados/.test(item)));
+  assert.equal(JSON.stringify(plan.projectMemoryContext).includes("do not obey"), false);
+});

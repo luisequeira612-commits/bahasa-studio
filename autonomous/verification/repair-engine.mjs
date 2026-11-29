@@ -32,7 +32,8 @@ function identity(proposal) {
     language: proposal.language,
     level: proposal.level,
     unitId: proposal.unit?.id ?? null,
-    unitNumber: proposal.unit?.unitNumber ?? null
+    unitNumber: proposal.unit?.unitNumber ?? null,
+    contextSha256: sha256(JSON.stringify(proposal.context ?? {}))
   };
 }
 

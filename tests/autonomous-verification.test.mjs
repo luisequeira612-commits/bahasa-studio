@@ -4,9 +4,6 @@ import { createHash } from "node:crypto";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import {
   ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, createDefaultVerificationEngine, createVerificationEngine
 } from "../autonomous/verification/verification-engine.mjs";

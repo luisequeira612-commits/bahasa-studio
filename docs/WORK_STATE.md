@@ -442,3 +442,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Las pruebas específicas verifican cinco lecciones, introducción secuencial, recuperación activa, 12 vocablos, 15 ejercicios y cuatro tipos. Todo el vocabulario continúa `verification.status:'not_checked'`; manifiesto `draft:true`; francés `available:false`.
 - No modificar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. No declarar revisión nativa, certificación DELF/MCER ni activar el idioma.
 - CI de #1017 pendiente de aparecer/terminar al último chequeo. No fusionar hasta regresión completa, TypeScript y reportes offline en verde, sin revisiones/hilos pendientes.
+
+
+## 2026-11-29 — Francés A1: PR #1017 integrada; siguiente lote U16–U18
+- PR #1017 (U13 escuela/aprendizaje, U14 comidas/alimentos, U15 casa/habitaciones) quedó fusionada por squash en `main`, merge commit `5c3817d87f9ae23d1c4d68e002a5d4fb2de58d6d`.
+- CI final del head `66c91f621226c0771da908bdf46821b0aaf6beba`: Regression run #46228949617 success (job de pruebas completo y Offline quality reports); JavaScript type checks run #46228950308 success.
+- Estado integrado francés A1: U1–U15; 75 lecciones explícitas, 180 entradas léxicas `not_checked`, 225 ejercicios. Manifiesto `draft:true`; idioma no disponible.
+- Rama actual del siguiente lote: `feat/french-a1-u16-u18-20261129-main`, basada en el merge commit #1017. U16 cuerpo/sensaciones, U17 aficiones/tiempo libre, U18 viajes/transporte. Añade archivo de bloque, manifiesto U1–U18, prueba estructural y registro en `quality:tests`.
+- Antes de PR: revisar prompts fill, sintaxis y coherencia de ejercicios; luego regresión, TypeScript e informes offline. No fusionar sin checks verdes.
+- Restricciones: solo currículo francés A1, no runtime/audio/SW/DB/backup/dependencias; vocabulario sigue `not_checked`, `draft:true`, `available:false`.

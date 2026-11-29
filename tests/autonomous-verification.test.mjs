@@ -253,3 +253,16 @@ test("proposal validation CLI reads repository-local JSON and returns a structur
   await assert.rejects(() => validateProposalFile("../outside.json", root), /dentro del repositorio/);
   await assert.rejects(() => validateProposalFile("/tmp/outside.json", root), /ruta relativa/);
 });
+
+
+test("requires explicit previous and known vocabulary inventories even when empty", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const report = validateUnitContract({
+    kind: "curriculum_unit",
+    language: "it",
+    level: "A1",
+    unit: authoringUnit()
+  });
+  assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.previousVocabIds"));
+  assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.knownVocabIds"));
+});

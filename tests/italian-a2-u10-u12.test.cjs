@@ -62,6 +62,11 @@ test('Italian A2 U10-U12 introduce new vocabulary in sequence and retrieve prior
         assert.ok(available.has(exercise.vocabId),
           unit.id + ' lesson ' + (index + 1) + ' exercises vocabulary before introduction: ' + exercise.vocabId);
       }
+      for (const exercise of currentLesson.exercises.filter(item => item.type === 'fill')) {
+        assert.ok(exercise.prompt.includes('___'), unit.id + ' fill exercise must contain a blank');
+        assert.ok(exercise.prompt.replace('___', '').trim().length > 0,
+          unit.id + ' fill exercise must retain sentence context');
+      }
       const exercised = new Set(currentLesson.exercises.map(exercise => exercise.vocabId));
       for (const id of currentLesson.reviewVocabIds || []) {
         assert.ok(exercised.has(id),

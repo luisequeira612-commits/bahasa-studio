@@ -97,3 +97,8 @@ Ninguna IA debe cambiar `available`, fusionar PR o publicar por el mero hecho de
 ## Límites actuales de BS-ADS
 
 BS-ADS sigue en `planning_only`. El contrato y el Repair Engine son funciones locales deterministas, no un agente con permiso para escribir en cursos. Los agentes no tienen capacidades de escritura, ejecución, red ni merge. Cualquier implementación GitHub continúa requiriendo una rama/PR y aprobación humana.
+
+
+## Reintentos con evidencia dentro de BS-ADS
+
+Cuando una tarea de autoría devuelve una propuesta, el orquestador conserva una copia JSON limitada (máximo 250 KB) marcada como salida no verificada. Si el validador falla, el siguiente intento recibe `previousResult` y `previousVerification`: propuesta exacta, errores estructurados, evidencia y contador de intentos. El Prompt Factory presenta estos datos como referencia no confiable e indica reparar solo los errores demostrados. No se reemplaza el presupuesto máximo de dos reintentos ni se concede permiso de escritura.

@@ -35,15 +35,15 @@ v('fr_a2_u25_v07','une source','una fuente','Il faut vérifier la source de cett
 v('fr_a2_u25_v08','une rumeur','un rumor','Cette rumeur n’est pas confirmée.','Este rumor no está confirmado.'),
 v('fr_a2_u25_v09','une information','una información','Cette information vient d’un site officiel.','Esta información viene de un sitio oficial.'),
 v('fr_a2_u25_v10','un sujet','un tema','Le sujet du reportage est la santé.','El tema del reportaje es la salud.'),
-v('fr_a2_u25_v11','vérifier','comprobar','Je vais vérifier la date de publication.','Voy a comprobar la fecha de publicación.'),
+v('fr_a2_u25_v11','consulter','consultar','Je vais consulter le site du journal.','Voy a consultar el sitio del periódico.'),
 v('fr_a2_u25_v12','publier','publicar','Le journal publie un nouvel article.','El periódico publica un nuevo artículo.')
 ];
-const unit25=makeUnit(25,'Noticias, prensa e información','Comprende noticias sencillas, identifica fuentes y distingue una información confirmada de un rumor.','Un titre resume le sujet d’un article. Vérifier y publier son verbes en -er. Il faut + infinitif exprime une nécessité générale. Une source permet d’identifier l’origine d’une information.','Un journal es el periódico; un journaliste es la persona que informa. Une rumeur no equivale a una información confirmada. Vérifier significa comprobar, no publicar.',u25,[
+const unit25=makeUnit(25,'Noticias, prensa e información','Comprende noticias sencillas, identifica fuentes y distingue una información confirmada de un rumor.','Un titre resume le sujet d’un article. Consulter y publier son verbes en -er. Il faut + infinitif exprime une nécessité générale. Une source permet d’identifier l’origine d’une information.','Un journal es el periódico; un journaliste es la persona que informa. Une rumeur no equivale a una información confirmada. Consulter significa consultar un medio o una fuente; publier significa hacer pública una información.',u25,[
 {title:'Lección 1: La prensa y las noticias',objective:'Identifica un periódico y una noticia de actualidad.',grammar:'Un journal es una publicación; une actualité nombra un hecho reciente o un asunto de actualidad.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Titulares y reportajes',objective:'Reconoce el tema principal de un artículo o reportaje.',grammar:'Un titre resume un contenido; un reportage presenta información sobre un tema.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Quién informa',objective:'Identifica a la persona que informa y el origen de los datos.',grammar:'Un journaliste prepara o presenta información; une source indica de dónde procede.',fresh:[5,6],review:[1,4]},
 {title:'Lección 4: Rumores e información',objective:'Distingue un rumor de una información comprobable.',grammar:'Une rumeur no está necesariamente confirmada; une information puede proceder de una fuente identificable.',fresh:[7,8],review:[3,6]},
-{title:'Lección 5: Comprobar y publicar',objective:'Habla de comprobar datos y publicar una noticia.',grammar:'Vérifier y publier son infinitivos; il faut + infinitivo expresa una necesidad.',fresh:[9,10,11],review:[5,8]}
+{title:'Lección 5: Consultar y publicar',objective:'Habla de comprobar datos y publicar una noticia.',grammar:'Consulter y publier son infinitivos; il faut + infinitivo expresa una necesidad.',fresh:[9,10,11],review:[5,8]}
 ]);
 const u26=[
 v('fr_a2_u26_v01','un malentendu','un malentendido','Il y a eu un malentendu entre nous.','Hubo un malentendido entre nosotros.'),

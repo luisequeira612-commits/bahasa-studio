@@ -21,10 +21,12 @@ function parseArgs(args) {
   return result;
 }
 
-function repoPath(path, label) {
+function repoPath(path, label, allowedRoot = ROOT) {
   const absolute = resolve(ROOT, path);
-  const rel = relative(ROOT, absolute);
-  if (!rel || rel === ".." || rel.startsWith(".." + sep)) throw new Error(label + " must be inside the repository");
+  const rel = relative(allowedRoot, absolute);
+  if (!rel || rel === ".." || rel.startsWith(".." + sep)) {
+    throw new Error(label + " must be inside " + relative(ROOT, allowedRoot));
+  }
   return absolute;
 }
 
@@ -37,7 +39,11 @@ async function main() {
   const plan = createPlan(input, { maxTasks: policy.limits.maxTasksPerPlan });
   plan.context = input.context && typeof input.context === "object" ? input.context : {};
   plan.tasks = plan.tasks.map((task) => ({ ...task, prompt: buildTaskPrompt({ plan, task, policy }) }));
-  const outputPath = repoPath(args.output ?? "artifacts/autonomous/plan.json", "Output");
+  const outputPath = repoPath(
+    args.output ?? "artifacts/autonomous/plan.json",
+    "Output",
+    resolve(ROOT, "artifacts/autonomous")
+  );
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(plan, null, 2) + "\n", "utf8");
   process.stdout.write(JSON.stringify({

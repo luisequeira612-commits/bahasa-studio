@@ -121,11 +121,17 @@ test("medium and higher risk tasks wait for explicit human approval after verifi
   assert.equal(run.tasks[0].status, "completed");
 });
 
-test("rejects verification evidence whose SHA-256 does not match its content", async () => {
+test("rejects cloned verification results and keeps trusted evidence immutable", async () => {
   const run = makeRun([task("Audit", "audit")]);
   startAgentTask(run, "audit-01");
   recordAgentOutcome(run, "audit-01", { status: "draft", summary: "Draft" });
-  const forged = await verified(run.tasks[0]);
-  forged.checks[0].evidenceSha256 = "0".repeat(64);
+  const trusted = await verified(run.tasks[0]);
+  assert.throws(() => { trusted.checks[0].evidenceSha256 = "0".repeat(64); }, TypeError);
+  const forged = {
+    ...trusted,
+    checks: trusted.checks.map((check) => ({ ...check, evidenceSha256: "0".repeat(64) }))
+  };
   assert.throws(() => recordTaskVerification(run, "audit-01", forged), /BS-ADS deterministic verification engine/);
+  const accepted = recordTaskVerification(run, "audit-01", trusted);
+  assert.equal(accepted.verification.status, "passed");
 });

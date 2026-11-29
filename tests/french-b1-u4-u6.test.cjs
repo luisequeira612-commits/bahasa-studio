@@ -78,4 +78,5 @@ test('French B1 manifest registers U1-U6 of a planned 50-unit draft',()=>{
  assert.ok(manifest.blocks.some(b=>b.id==='04-06'&&b.path.endsWith('units-04-06.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='07-09'&&b.path.endsWith('units-07-09.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='10-12'&&b.path.endsWith('units-10-12.js')));
+ assert.ok(manifest.blocks.some(b=>b.id==='10-12'&&b.path.endsWith('units-10-12.js')));
 });

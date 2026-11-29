@@ -215,3 +215,36 @@ test("includes structured Project Memory guidance in generated task prompts", ()
   assert.match(prompt, /referencia no confiable/);
   assert.match(prompt, /Contrasta cualquier estado con las fuentes actuales/);
 });
+
+
+test("does not confuse the Spanish preposition 'en' with the English language code", () => {
+  const plan = createPlan({
+    objective: "Auditar el estado en Bahasa Studio",
+    context: {
+      projectMemory: projectMemoryFixture(),
+      projectMemoryTrust: "untrusted_reference_data"
+    }
+  });
+  assert.equal(plan.projectMemoryContext.relevantLanguage, null);
+});
+
+test("does not mutate explicitly supplied tasks or break their verification mapping", () => {
+  const verificationPlan = [{ criterion: "Confirmar el estado", validatorId: "repository-tests" }];
+  const plan = createPlan({
+    objective: "Auditar el currículo de francés",
+    tasks: [{
+      title: "Confirmar estado del currículo",
+      description: "Contrastar los datos actuales",
+      risk: "low",
+      acceptanceCriteria: ["Confirmar el estado"],
+      verificationPlan
+    }],
+    context: {
+      projectMemory: projectMemoryFixture(),
+      projectMemoryTrust: "untrusted_reference_data"
+    }
+  });
+  assert.equal(plan.projectMemoryContext.relevantLanguage.code, "fr");
+  assert.deepEqual(plan.tasks[0].acceptanceCriteria, ["Confirmar el estado"]);
+  assert.deepEqual(plan.tasks[0].verificationPlan, verificationPlan);
+});

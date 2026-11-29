@@ -1,3 +1,4 @@
+import { buildLinguisticSourceResearchPacket } from "../scripts/linguistic-source-research-packet.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

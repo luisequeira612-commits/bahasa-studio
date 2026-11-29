@@ -1,4 +1,5 @@
 import { validateRepository } from "../../scripts/validate-curriculum.mjs";
+import { createUnitContractValidator } from "./unit-contract-validator.mjs";
 
 export function createRepositoryValidators({ root } = {}) {
   return Object.freeze({
@@ -15,6 +16,7 @@ export function createRepositoryValidators({ root } = {}) {
         passed: Number.isInteger(summary.errors) && summary.errors === 0,
         evidence
       };
-    }
+    },
+    "unit-contract": createUnitContractValidator()
   });
 }

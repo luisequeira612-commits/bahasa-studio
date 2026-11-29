@@ -49,6 +49,16 @@ Cada unidad nueva se intercambia como JSON normalizado:
 - Los ejercicios y respuestas deben respetar los tipos y formas que usa el runtime existente. No inventar nuevos tipos de ejercicio.
 - Mantener los campos y convenciones del idioma, incluyendo escritura, acentos, transliteración cuando corresponda y ejemplos naturales.
 
+## Investigación y procedencia del vocabulario
+
+El vocabulario nuevo debe investigarse en fuentes externas identificables (diccionarios, gramáticas, corpus, recursos institucionales y repositorios lingüísticos abiertos). El historial del currículo solo indica qué se ha enseñado; no sustituye la investigación lingüística.
+
+Cada fuente estructurada debe registrar `kind`, `name`, `url` o referencia bibliográfica, `accessedAt` (YYYY-MM-DD), `supports` (qué afirmación respalda) y `license` (`open`, `permission_required`, `unknown` o `not_applicable`; si es abierta, identificar la licencia). `supports` admite `form`, `meaning`, `usage`, `register`, `frequency`, `grammar`, `regional_variant`, `pronunciation` y `spelling`.
+
+`not_checked` significa pendiente de investigación, no aprobado. `cross_checked` requiere dos fuentes secundarias independientes y metadatos completos para cada una. `verified_primary` sigue reservado al dueño. El validador comprueba la forma de los metadatos y las URLs, pero no visita las páginas ni demuestra independencia, exactitud lingüística o permiso legal. Nunca copiar entradas de diccionarios ni ejemplos protegidos: registrar hechos lingüísticos y redactar ejemplos originales.
+
+Separar siempre (1) el banco de vocabulario investigado externamente y (2) el inventario curricular de lo que ya se enseñó. No inferir que una palabra es correcta solo porque aparezca en un curso previo.
+
 ## Validación
 
 Usar el mismo validador compartido de BS-ADS; no crear validadores paralelos:

@@ -8,6 +8,7 @@ const order=(vocabId,prompt,words,correctOrder)=>({vocabId,type:'order',prompt,w
 const mask=(sentence,target)=>{const forms=[target,target.replace(/^(?:l['’]|il |lo |la |i |gli |le |un |uno |una )/i,'')];for(const form of forms){if(!form)continue;const i=sentence.toLocaleLowerCase('it').indexOf(form.toLocaleLowerCase('it'));if(i>=0)return sentence.slice(0,i)+'___'+sentence.slice(i+form.length);}return '___';};
 const reviewAnswers={
 'it_a2_u7_v03':'il tabellone','it_a2_u8_v10':'la cancellazione',
+'it_a2_u19_v01':'l’avviso','it_a2_u19_v02':'il cartello',
 'it_a2_u16_v02':'la scadenza','it_a2_u16_v11':'la consegna',
 'it_a2_u18_v06':'l’imprevisto','it_a2_u18_v08':'avvisare',
 'it_a2_u9_v04':'il rimborso','it_a2_u18_v01':'purtroppo'
@@ -75,7 +76,7 @@ const u20=makeUnit(20,'Unidad 20: Normas y trámites','Comprende los pasos bási
 const u21=makeUnit(21,'Unidad 21: Mensajes y llamadas','Deja mensajes, devuelve llamadas y comprende información sencilla de una conversación telefónica o un correo.','Se practican pronombres de objeto directo e indirecto en mensajes: ti richiamo, Le lascio un messaggio, ti inoltro il file. Se reconoce el registro formal Lei en llamadas.',{title:'Ti richiamo y Le lascio un messaggio','detail:'Richiamare qualcuno lleva objeto directo: ti richiamo. Lasciare un messaggio a qualcuno lleva objeto indirecto: Le lascio un messaggio.'},[
 ['il messaggio vocale','el mensaje de voz','Ho ascoltato il messaggio vocale.','Escuché el mensaje de voz.'],
 ['la segreteria telefonica','el contestador automático','Lascia un messaggio sulla segreteria telefonica.','Deja un mensaje en el contestador automático.'],
-['richiamare','devolver la llamada / volver a llamar','Ti richiamo dopo la riunione.','Te vuelvo a llamar después de la reunión.'],
+['richiamare','devolver la llamada / volver a llamar','Richiamare il cliente dopo la riunione è una buona idea.','Te vuelvo a llamar después de la reunión.'],
 ['lasciare un messaggio','dejar un mensaje','Le lascio un messaggio in segreteria.','Le dejo un mensaje en el contestador.'],
 ['il numero interno','la extensión telefónica','Qual è il numero interno dell’ufficio?','¿Cuál es la extensión de la oficina?'],
 ['la linea occupata','la línea ocupada','La linea è occupata in questo momento.','La línea está ocupada en este momento.'],

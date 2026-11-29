@@ -1,5 +1,15 @@
 # WORK_STATE — plan técnico multiidioma
 
+## 2026-11-29 — Francés A2 completo; Francés B1 U1–U3 en preparación
+- PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
+- Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.
+- Rama activa `feat/french-b1-u01-u03-20261129`: B1 U1 experiencias y cambios de vida; U2 argumentación matizada; U3 procesos y funcionamiento. 36 términos, 15 lecciones y 48 ejercicios con MC, traducción, ordenación y producción guiada.
+- Manifiesto B1 planificado para 50 unidades; solo U1–U3 registradas como borrador. Pruebas de secuencia, 5 lecciones, 12 términos, 16 ejercicios y duplicados A1/A2 registradas en `quality:tests`; CI pendiente.
+- Mantener francés deshabilitado y los términos `not_checked`; no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente: validar y fusionar el bloque B1 U1–U3; después continuar U4–U6 sin repetir A1/A2.
+
+Fuentes: PR #1044/#1046 y Actions #46288836153/#46288836051/#46289602550/#46289602545; rama actual; 29 nov 2026.
+
 ## 2026-11-29 — BS-ADS fase 5 en PR; fases 1–4 integradas
 
 - PR #1035 Planner + Prompt Factory: integrada (d249688d).

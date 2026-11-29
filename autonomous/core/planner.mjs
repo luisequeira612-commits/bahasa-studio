@@ -283,8 +283,7 @@ function projectMemoryContext(input, objective) {
   }).filter(Boolean);
   const githubStatus = ["not_provided", "provided_unverified"].includes(memory.github?.status)
     ? memory.github.status : "unknown";
-  const relevant = LANGUAGE_ALIASES.find((item) =>
-    item.pattern.test(objective) && (codes.includes(item.code) || approvedQueue.includes(item.code)));
+  const relevant = LANGUAGE_ALIASES.find((item) => item.pattern.test(objective));
   const relevantLanguage = relevant ? {
     code: relevant.code,
     listedInCatalog: codes.includes(relevant.code),

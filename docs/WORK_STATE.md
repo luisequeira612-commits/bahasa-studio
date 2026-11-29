@@ -343,3 +343,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto A2: U1–U9 distribuidas en tres bloques; `draft:true`; italiano permanece `available:false`.
 - Pendiente: revisar el diff, ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes; la autorización permanente del dueño permite fusionar cuando se cumplan esos gates.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Italiano A2 U10–U12 en implementación
+- Rama activa: `feat/italian-a2-u10-u12-20261129`, basada en el merge commit de #1004 `b50151fe0fbeb742e9f58c28e2fdcf6f9a4d0550`.
+- Alcance: `languages/it/curriculum/a2/units-10-12.js`, manifiesto A2, `tests/italian-a2-u10-u12.test.cjs`, `package.json`, `MEMORY.md` y este documento.
+- U10 comer fuera y elegir un menú; U11 actividades culturales recientes; U12 excursiones y visitas culturales.
+- Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se usan MC, traducción, completar y ordenar; se verifican introducción secuencial, ausencia de duplicados frente a A2 U1–U9 y recuperación activa.
+- Manifiesto A2: U1–U12 en cuatro bloques; `draft:true`; italiano permanece `available:false`.
+- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

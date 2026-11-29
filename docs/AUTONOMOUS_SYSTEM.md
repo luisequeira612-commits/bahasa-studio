@@ -98,7 +98,9 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - Cada tarea debe mapear exactamente cada criterio de aceptación a un validador permitido. No se acepta un criterio sin plan ni un validador no registrado.
 - El resultado incluye estado por criterio, identificador de validador, evidencia textual limitada y hash SHA-256. Excepciones, evidencia vacía o validadores ausentes fallan de forma cerrada.
 - La orquestación solo acepta el objeto exacto emitido por el motor en el mismo proceso (atestación privada en memoria), además de validar esquema, tarea, riesgo y hashes. Los resultados se congelan profundamente; un objeto clonado, reconstruido o modificado no certifica. SHA-256 comprueba integridad del contenido, no identidad del emisor.
-- Riesgo low puede completarse después de pasar todos los criterios. Medium, high y critical requieren aprobación humana explícita posterior, con justificación; el agente no puede aprobarse a sí mismo.
+- Riesgo low puede completarse después de pasar todos los criterios. Medium, high y critical requieren aprobación humana explícita posterior, con justificación.
+- La orquestación rechaza planes sin una correspondencia completa y única entre criterios y validadores antes de crear la ejecución; el planificador puede producir borradores, pero no son ejecutables hasta completar ese mapa.
+- La aprobación de riesgo medio/alto/crítico exige una capacidad `humanApprovalAuthorizer` inyectada por el controlador de confianza al crear la ejecución. El campo `actor: "human"` ya no concede autoridad. La capacidad debe consultar una confirmación humana real, no aceptar datos de agentes, y no debe exponerse a ellos. Sin capacidad o ante rechazo, la aprobación falla de forma cerrada.
 - Los validadores son código local de confianza inyectado por el integrador; el motor no crea procesos, no accede a red y no ejecuta código recibido de agentes. Los nombres de allowlist no implican que todos los validadores estén configurados en cada ejecución.
 - No concede permisos de escritura, ejecución, red ni GitHub. No activa OpenRouter ni modifica el runtime educativo.
 

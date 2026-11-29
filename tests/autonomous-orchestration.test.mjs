@@ -24,8 +24,8 @@ const verificationEngine = createVerificationEngine({
 async function verified(task) {
   return verificationEngine.verifyTask({ task });
 }
-function makeRun(tasks) {
-  return createAgentRun({ plan: plan(tasks), policy, runId: "test-run" });
+function makeRun(tasks, options = {}) {
+  return createAgentRun({ plan: plan(tasks), policy, runId: "test-run", ...options });
 }
 
 test("assigns specialist roles but grants no write, execution, network or merge capabilities", () => {
@@ -53,6 +53,14 @@ test("rejects dependency cycles and invalid plans", () => {
     plan: { system: "BS-ADS", objective: "x", executionMode: "provider_assisted", tasks: [] },
     policy, runId: "bad"
   }), /planning_only/);
+  const incomplete = createPlan({
+    objective: "Plan incompleto",
+    tasks: [{
+      title: "Tarea sin verificador", description: "Solo propuesta",
+      acceptanceCriteria: ["Informe verificable"], risk: "low"
+    }]
+  });
+  assert.throws(() => createAgentRun({ plan: incomplete, policy, runId: "incomplete" }), /exactly one verification plan entry/);
 });
 
 test("only schedules tasks whose dependencies have completed", async () => {
@@ -104,18 +112,24 @@ test("requires evidence for every acceptance criterion before completing a task"
   assert.equal(item.status, "queued");
 });
 
-test("medium and higher risk tasks wait for explicit human approval after verification", async () => {
-  const run = makeRun([task("Implementar cambio", "implementation", [], "medium")]);
+test("medium and higher risk tasks wait for trusted host authorization after verification", async () => {
+  let humanConfirmed = false;
+  const run = makeRun([task("Implementar cambio", "implementation", [], "medium")], {
+    humanApprovalAuthorizer: (request) => humanConfirmed &&
+      request.taskId === "implementar-cambio-01" && request.runId === "test-run" &&
+      request.risk === "medium" && request.verificationStatus === "passed"
+  });
   startAgentTask(run, "implementar-cambio-01");
   recordAgentOutcome(run, "implementar-cambio-01", { status: "draft", summary: "Propuesta lista" });
   const waiting = recordTaskVerification(run, "implementar-cambio-01", await verified(run.tasks[0]));
   assert.equal(waiting.status, "awaiting_human_approval");
   assert.equal(run.status, "running");
   assert.throws(() => approveVerifiedTask(run, "implementar-cambio-01", {
-    actor: "agent", approved: true, rationale: "El agente lo considera seguro"
-  }), /Explicit human approval/);
+    actor: "human", approved: true, rationale: "El agente intenta declarar una aprobación."
+  }), /Trusted host did not authorize/);
+  humanConfirmed = true;
   approveVerifiedTask(run, "implementar-cambio-01", {
-    actor: "human", approved: true, rationale: "Revisé la evidencia y el diff."
+    approved: true, rationale: "Revisé la evidencia y el diff."
   });
   assert.equal(run.status, "completed");
   assert.equal(run.tasks[0].status, "completed");

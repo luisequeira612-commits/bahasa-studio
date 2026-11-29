@@ -288,6 +288,27 @@ test("requires explicit previous and known vocabulary inventories even when empt
 });
 
 
+test("cross_checked requires at least two independent secondary sources", () => {
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [{
+      kind: "secondary",
+      name: "Single dictionary",
+      independent: true,
+      url: "https://example.org/entry",
+      accessedAt: "2026-11-29",
+      supports: ["meaning"],
+      license: { status: "open", name: "CC0" }
+    }]
+  });
+  assert.ok(issues.some(item =>
+    item.code === "VOCAB_CROSS_CHECK_SOURCES_INSUFFICIENT" && item.severity === "error"
+  ));
+
+  const noSources = validateVocabularyResearchEvidence({ status: "cross_checked", sources: [] });
+  assert.ok(noSources.some(item => item.code === "VOCAB_CROSS_CHECK_SOURCES_INSUFFICIENT"));
+});
+
 test("new vocabulary research evidence records source scope, access date and license", () => {
   const source = {
     kind: "secondary",

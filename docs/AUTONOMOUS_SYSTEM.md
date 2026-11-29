@@ -109,8 +109,9 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 
 ## Fase 7 — Autonomous Loop (PR de implementación; revisión pendiente)
 - `autonomous/autonomous-loop.mjs` conecta el planificador/orquestador existente con el motor de verificación determinista mediante un callback de propuestas suministrado por un host de confianza.
-- El callback recibe únicamente una descripción inmutable de la tarea y capacidades declaradas de solo lectura. No recibe herramientas, secretos, credenciales, comandos ni cliente GitHub.
-- El módulo no invoca proveedores, no hace solicitudes de red y no ejecuta código generado. El contador de solicitudes de proveedor permanece en cero.
+- El callback recibe únicamente una descripción inmutable de la tarea y capacidades declaradas de solo lectura como argumentos. El módulo no le entrega herramientas, secretos, credenciales, comandos ni cliente GitHub.
+- Límite de confianza: el callback es código externo inyectado por el host; este módulo no puede inspeccionar ni garantizar que su implementación no use red, proveedores, secretos o herramientas obtenidos por otros medios. El host debe mantenerlo local, sin credenciales ni efectos secundarios, o auditarlo antes de conectarlo.
+- El módulo no invoca proveedores, no inicia solicitudes de red ni ejecuta código generado por sí mismo. El contador interno de solicitudes de proveedor permanece en cero; no representa actividad que el callback externo pudiera realizar.
 - Cada avance procesa como máximo una tarea; el límite duro es de tres ciclos por ejecución. Reintentos permanecen sujetos al límite de la orquestación.
 - Los resultados pasan por el Verification Engine auténtico. Los riesgos medium/high/critical quedan esperando aprobación humana; este módulo no proporciona ni simula una autoridad humana.
 - Si falla la verificación, la tarea no se completa. Errores inesperados bloquean el ciclo. Se admiten pausa y reanudación solo para estados recuperables.

@@ -1342,3 +1342,13 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - El manifiesto conserva `draft:true`; francés sigue `available:false`. La finalización es estructural y curricular interna, no una autorización para activar el idioma.
 - Sin cambios a runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente etapa: definir el alcance y la secuencia de francés A2 antes de crear sus bloques. No asumir el número de unidades sin revisar los objetivos y la progresión; mantener el idioma deshabilitado.
+
+
+## 2026-11-29 — Francés A2 U1–U3 en preparación
+- Rama `feat/french-a2-u01-u03-20261129-main`, basada en main tras PR #1020.
+- Se inicia A2 con manifiesto de 40 unidades, bloque inicial U1–U3 y disponibilidad desactivada. La hoja de ruta de 40 unidades y cuatro bloques está en el espacio Notion del proyecto.
+- U1 rutinas y frecuencia ampliadas; U2 tareas domésticas y convivencia; U3 servicios del barrio y citas. Cada unidad tiene 12 entradas nuevas, cinco lecciones explícitas y 15 ejercicios en cuatro modalidades.
+- Prueba `tests/french-a2-u1-u3.test.cjs` comprueba secuencia de introducción/repaso activo, estructura 12/5/15, cuatro tipos, prompts fill, tokens order, manifiesto draft y ausencia de duplicados exactos contra los ocho bloques A1.
+- Auditoría previa al PR: 36 vocablos sin duplicados exactos frente a las 288 entradas A1; 15 lecciones, 45 ejercicios; ocho repasos activos por unidad; sin referencias prematuras; ejercicios fill/order válidos.
+- Todos los vocablos `verification.status:'not_checked'`; manifiesto `draft:true`; francés continúa `available:false`. Sin afirmar revisión nativa ni certificación DELF/MCER.
+- No modificar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

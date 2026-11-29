@@ -187,3 +187,23 @@ test("blocks malformed callback outcomes without attempting verification", async
   assert.equal(result.run.tasks[0].status, "blocked");
   assert.equal(verificationCalls, 0);
 });
+
+
+test("does not certify a proposal when a validator omits the proposal digest", async () => {
+  const unboundEngine = createVerificationEngine({
+    validators: {
+      "curriculum-structure": async () => ({
+        passed: true,
+        evidence: "Repository is valid, but this result is not bound to the proposal"
+      })
+    }
+  });
+  const loop = createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: unboundEngine,
+    requestDraft: async () => ({ status: "draft", summary: "Unbound proposal", evidence: [] })
+  });
+  const result = await loop.advance();
+  assert.equal(result.run.tasks[0].verification.status, "failed");
+  assert.equal(result.run.tasks[0].status, "queued");
+  assert.equal(result.status, "ready");
+});

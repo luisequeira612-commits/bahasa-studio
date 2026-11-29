@@ -63,14 +63,14 @@ test('French A2 U16-U18 introduce no exact target duplicates against A1 or A2 U1
  assert.deepEqual(fresh.filter(w=>existing.includes(w)),[]);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('French A2 manifest registers U1-U33 while remaining a draft',()=>{
+test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.A2;
  assert.equal(manifest.totalUnits,40);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:33},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:36},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='16-18'&&b.path.endsWith('units-16-18.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='19-21'&&b.path.endsWith('units-19-21.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='22-24'&&b.path.endsWith('units-22-24.js')));

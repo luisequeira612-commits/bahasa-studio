@@ -75,13 +75,13 @@ test('French A2 U31-U33 use natural examples and avoid the repeated generic cele
  assert.ok(!celebrations.some(w=>w.target==='une fête traditionnelle'));
 });
 
-test('French A2 manifest registers U1-U33 while remaining a draft',()=>{
+test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.A2;
  assert.equal(manifest.totalUnits,40);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:33},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:36},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='31-33'&&b.path.endsWith('units-31-33.js')));
 });

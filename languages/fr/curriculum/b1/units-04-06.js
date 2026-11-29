@@ -36,7 +36,7 @@ v('fr_b1_u4_v07','un titre trompeur','un titular engañoso','Ce titre trompeur n
 v('fr_b1_u4_v08','recouper des témoignages','contrastar testimonios','Les journalistes doivent recouper des témoignages avant de publier.','Los periodistas deben contrastar testimonios antes de publicar.'),
 v('fr_b1_u4_v09','vérifier une affirmation','verificar una afirmación','Il faut vérifier une affirmation avec plusieurs documents.','Hay que verificar una afirmación con varios documentos.'),
 v('fr_b1_u4_v10','mettre en évidence','poner de manifiesto','Ce graphique met en évidence une différence importante.','Este gráfico pone de manifiesto una diferencia importante.'),
-v('fr_b1_u4_v11','un contexte manquant','un contexto ausente','Sans le contexte manquant, le chiffre semble alarmant.','Sin el contexto ausente, la cifra parece alarmante.'),
+v('fr_b1_u4_v11','un manque de contexte','un contexto ausente','Sans le contexte manquant, le chiffre semble alarmant.','Sin la falta de contexto, la cifra parece alarmante.'),
 v('fr_b1_u4_v12','une couverture médiatique','una cobertura mediática','La couverture médiatique de l’événement a été très large.','La cobertura mediática del acontecimiento fue muy amplia.')
 ];
 const unit4=makeUnit(4,'Medios de comunicación y pensamiento crítico','Evalúa la fiabilidad de una noticia, identifica sesgos y explica por qué conviene contrastar fuentes antes de compartir información.','Para valorar una noticia, distingue el contenido de su presentación. Las construcciones pasivas y las relativas permiten describir cómo se presenta una información; il faut + infinitivo expresa una medida necesaria.','Une fausse information puede circular sin intención deliberada; la désinformation implica una difusión engañosa o manipuladora. Un titre trompeur no representa fielmente el contenido.',u4,[
@@ -44,12 +44,12 @@ const unit4=makeUnit(4,'Medios de comunicación y pensamiento crítico','Evalúa
 {title:'Lección 2: Verificar la información',objective:'Explica por qué una noticia necesita comprobación.',grammar:'Une vérification des faits contrasta datos; une fausse information presenta un dato incorrecto como verdadero.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Desinformación y titulares',objective:'Reconoce una estrategia de desinformación y un titular engañoso.',grammar:'La désinformation puede influir en la opinión pública; un titre trompeur exagera o distorsiona el contenido.',fresh:[5,6],review:[1,4]},
 {title:'Lección 4: Contrastar testimonios',objective:'Describe cómo se comprueba una afirmación con distintas fuentes.',grammar:'Recouper des témoignages significa comparar relatos; vérifier une affirmation exige consultar documentos o pruebas.',fresh:[7,8],review:[3,6]},
-{title:'Lección 5: Contexto y cobertura',objective:'Explica cómo el contexto cambia la interpretación de una noticia.',grammar:'Mettre en évidence destaca un dato; un contexte manquant puede llevar a una interpretación equivocada.',fresh:[9,10,11],review:[5,8]}
+{title:'Lección 5: Contexto y cobertura',objective:'Explica cómo el contexto cambia la interpretación de una noticia.',grammar:'Mettre en évidence destaca un dato; un manque de contexte puede llevar a una interpretación equivocada.',fresh:[9,10,11],review:[5,8]}
 ],[
 [2,'Explica por qué un periodista consulta más de una fuente.','Incluye «une source indépendante» y una razón.','Elle consulte une source indépendante avant de partager l’article.'],
 [5,'Describe cómo la desinformación puede influir en una discusión pública.','Usa «la désinformation» en una frase completa.','La désinformation peut modifier l’opinion publique et influencer le débat.'],
 [8,'Escribe dos frases sobre cómo verificar una afirmación.','Incluye «vérifier une affirmation» y menciona documentos.','Il faut vérifier une affirmation avec plusieurs documents avant de la publier.'],
-[10,'Explica por qué falta contexto en una noticia.','Usa «un contexte manquant» y describe el efecto.','Sans le contexte manquant, le chiffre semble alarmant et peut être mal interprété.']
+[10,'Explica por qué falta contexto en una noticia.','Usa «un manque de contexte» y describe el efecto.','Sans le contexte manquant, le chiffre semble alarmant et peut être mal interprété.']
 ]);
 const u5=[
 v('fr_b1_u5_v01','une hypothèse de recherche','una hipótesis de investigación','L’équipe formule une hypothèse de recherche avant l’étude.','El equipo formula una hipótesis de investigación antes del estudio.'),

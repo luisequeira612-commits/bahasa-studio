@@ -87,21 +87,21 @@ const l10=makeLessons(u10,[
 ['Hijos e hijas','Distingue fils, fille y enfant en frases cotidianas.','Fils significa hijo; fille puede significar hija o niña; enfant es un término general.'],
 ['Amistades','Usa ami para hablar de una amistad.','Ami significa amigo; su forma femenina es amie.'],
 ['Parejas y familia','Reconoce mari y femme en contextos familiares.','Mari significa esposo; femme puede significar mujer o esposa según el contexto.']
-],{prompt:'Ordena: «Mi madre está aquí».',words:['ici','est','mère','Ma'],correctOrder:['Ma','mère','est','ici']});
+],{prompt:'Ordena: «Mi amigo llega mañana».',words:['demain','arrive','ami','Mon'],correctOrder:['Mon','ami','arrive','demain']});
 const l11=makeLessons(u11,[
 ['La cabeza y las manos','Reconoce tête, main y bras para nombrar partes del cuerpo.','Tête es femenino, main es femenino y bras es masculino; se usan con artículos.'],
 ['Piernas y pies','Distingue jambe y pied en descripciones sencillas.','Jambe es femenino y pied es masculino; las frases pueden localizar molestias.'],
 ['Los ojos y la boca','Nombra yeux, bouche y nez.','Yeux es el plural irregular de œil; bouche y nez nombran otras partes de la cara.'],
 ['La espalda y el malestar','Reconoce dos para hablar de la espalda y malade para describir cómo se siente alguien.','Dos es masculino; malade puede concordar en género y número con la persona.'],
 ['Cansancio y dolor','Usa fatigué y douleur en expresiones muy básicas.','Fatigué es la forma masculina singular; douleur es un sustantivo femenino.']
-],{prompt:'Ordena: «Me duele la cabeza».',words:['tête','la','à','mal','J’ai'],correctOrder:['J’ai','mal','à','la','tête']});
+],{prompt:'Ordena: «Estoy enfermo».',words:['malade','suis','Je'],correctOrder:['Je','suis','malade']});
 const l12=makeLessons(u12,[
 ['Música y deporte','Reconoce musique y sport al hablar de actividades favoritas.','Musique es femenino y sport es masculino; aimer permite expresar gustos.'],
 ['Películas y baile','Nombra film y danse en actividades de ocio.','Film es masculino y danse es femenino; regarder y aimer aparecen en frases sencillas.'],
 ['Jugar y escuchar','Usa jouer y écouter para hablar de actividades.','Jouer puede ir seguido de à para deportes y écouter se usa directamente con lo que se escucha.'],
 ['Ver y cantar','Reconoce regarder y chanter en el tiempo libre.','Regarder y chanter son infinitivos regulares en -er.'],
 ['Otras actividades','Nombra dessiner, nager, courir y guitare en actividades y música.','Dessiner y nager son infinitivos en -er; courir es irregular; jouer de la guitare expresa tocar guitarra.']
-],{prompt:'Ordena: «Escucho música».',words:['musique','la','de','écoute','J’'],correctOrder:['J’','écoute','de','la','musique']});
+],{prompt:'Ordena: «Sé nadar».',words:['nager','sais','Je'],correctOrder:['Je','sais','nager']});
 const makeUnit=(n,id,title,desc,grammar,trap,words,lessons,fillIndex,fillPrompt,fillAnswer,orders)=>({
 unitNumber:n,id,title,desc,grammar,trap,vocab:words,lessons,
 exercises:[
@@ -121,22 +121,22 @@ order(words[3].id,orders[1].prompt,orders[1].words,orders[1].correctOrder),
 order(words[5].id,orders[2].prompt,orders[2].words,orders[2].correctOrder),
 order(words[7].id,orders[3].prompt,orders[3].words,orders[3].correctOrder)
 ]});
-const unit10=makeUnit(10,'fr_a1_u10','Unidad 10: La familia y las personas','Nombra a familiares, hijos, amistades y personas cercanas.','Famille, mère, père, sœur, frère y parents nombran relaciones familiares; ami, mari y femme describen otras relaciones personales.',{title:'Fille y femme tienen significados distintos',detail:'Fille puede significar hija o niña; femme puede significar mujer o esposa según el contexto.'},u10,l10,4,'Completa: C’est ma ___.','mère',[
-{prompt:'Ordena: «Mi amigo llega mañana».',words:['demain','arrive','ami','Mon'],correctOrder:['Mon','ami','arrive','demain']},
-{prompt:'Ordena: «Mi padre trabaja».',words:['travaille','père','Mon'],correctOrder:['Mon','père','travaille']},
+const unit10=makeUnit(10,'fr_a1_u10','Unidad 10: La familia y las personas','Nombra a familiares, hijos, amistades y personas cercanas.','Famille, mère, père, sœur, frère y parents nombran relaciones familiares; ami, mari y femme describen otras relaciones personales.',{title:'Fille y femme tienen significados distintos',detail:'Fille puede significar hija o niña; femme puede significar mujer o esposa según el contexto.'},u10,l10,1,'Completa: C’est ma ___.','mère',[
+{prompt:'Ordena: «Su esposo es amable».',words:['gentil','est','mari','Son'],correctOrder:['Son','mari','est','gentil']},
 {prompt:'Ordena: «Mi hermana vive aquí».',words:['ici','habite','sœur','Ma'],correctOrder:['Ma','sœur','habite','ici']},
-{prompt:'Ordena: «Mi familia vive aquí».',words:['ici','habite','famille','Ma'],correctOrder:['Ma','famille','habite','ici']}
+{prompt:'Ordena: «Mis padres están en casa».',words:['maison','la','à','sont','parents','Mes'],correctOrder:['Mes','parents','sont','à','la','maison']},
+{prompt:'Ordena: «A mi hija le gusta la música».',words:['musique','la','aime','fille','Ma'],correctOrder:['Ma','fille','aime','la','musique']}
 ]);
 const unit11=makeUnit(11,'fr_a1_u11','Unidad 11: El cuerpo y cómo nos sentimos','Nombra partes del cuerpo y expresa sensaciones sencillas de malestar y cansancio.','Tête, main, bras, jambe, pied, yeux, bouche, nez y dos nombran partes del cuerpo; malade, fatigué y douleur expresan estados o sensaciones.',{title:'Malade y fatigué no funcionan igual',detail:'Malade es una forma que no cambia entre masculino y femenino singular; fatigué sí cambia: fatiguée en femenino.'},u11,l11,0,'Completa: J’ai mal à la ___.','tête',[
-{prompt:'Ordena: «Me duele la espalda».',words:['dos','au','mal','J’ai'],correctOrder:['J’ai','mal','au','dos']},
-{prompt:'Ordena: «Estoy enfermo».',words:['malade','suis','Je'],correctOrder:['Je','suis','malade']},
+{prompt:'Ordena: «Estoy cansado».',words:['fatigué','suis','Je'],correctOrder:['Je','suis','fatigué']},
+{prompt:'Ordena: «Mi pierna está cansada».',words:['fatiguée','est','jambe','Ma'],correctOrder:['Ma','jambe','est','fatiguée']},
 {prompt:'Ordena: «Tengo los ojos azules».',words:['bleus','yeux','les','ai','J’'],correctOrder:['J’','ai','les','yeux','bleus']},
-{prompt:'Ordena: «Mi mano está fría».',words:['froide','est','main','Ma'],correctOrder:['Ma','main','est','froide']}
+{prompt:'Ordena: «Mi nariz está roja».',words:['rouge','est','nez','Mon'],correctOrder:['Mon','nez','est','rouge']}
 ]);
 const unit12=makeUnit(12,'fr_a1_u12','Unidad 12: Aficiones y tiempo libre','Habla de música, deporte, películas y actividades de ocio.','Aimer expresa gustos; jouer, écouter, regarder, chanter, dessiner, nager y courir describen actividades; jouer de la guitare expresa tocar un instrumento.',{title:'Jouer cambia según la actividad',detail:'Jouer à se usa con muchos deportes o juegos; jouer de se usa con instrumentos musicales.'},u12,l12,2,'Completa: Je regarde un ___.','film',[
-{prompt:'Ordena: «Me gusta el deporte».',words:['sport','le','aime','J’'],correctOrder:['J’','aime','le','sport']},
-{prompt:'Ordena: «Toco la guitarra».',words:['guitare','la','de','joue','Je'],correctOrder:['Je','joue','de','la','guitare']},
-{prompt:'Ordena: «Sé nadar».',words:['nager','sais','Je'],correctOrder:['Je','sais','nager']},
+{prompt:'Ordena: «Me gusta correr».',words:['courir','aime','J’'],correctOrder:['J’','aime','courir']},
+{prompt:'Ordena: «El baile es divertido».',words:['amusante','est','danse','La'],correctOrder:['La','danse','est','amusante']},
+{prompt:'Ordena: «Me gusta escuchar música».',words:['musique','la','écouter','aime','J’'],correctOrder:['J’','aime','écouter','la','musique']},
 {prompt:'Ordena: «Me gusta cantar».',words:['chanter','aime','J’'],correctOrder:['J’','aime','chanter']}
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

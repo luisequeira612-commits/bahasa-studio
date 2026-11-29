@@ -11,7 +11,9 @@ const reviewAnswers={
 'it_a2_u18_v01':'purtroppo','it_a2_u19_v02':'il cartello',
 'it_a2_u20_v09':'la ricevuta','it_a2_u21_v01':'il messaggio vocale',
 'it_a2_u12_v08':'la durata','it_a2_u15_v12':'alla fine',
-'it_a2_u13_v01':'da bambino','it_a2_u7_v04':'il ritardo'
+'it_a2_u13_v01':'da bambino','it_a2_u7_v04':'il ritardo',
+'it_a2_u19_v01':'l’avviso','it_a2_u21_v01':'il messaggio vocale',
+'it_a2_u22_v01':'secondo me','it_a2_u22_v03':'il vantaggio','it_a2_u22_v05':'il motivo'
 };
 function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
  const vocab=words.map((w,i)=>v('it_a2_u'+number+'_v'+String(i+1).padStart(2,'0'),...w));

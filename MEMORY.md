@@ -1297,3 +1297,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Francés A1 U1–U12: 12 unidades, 60 lecciones, 144 entradas `not_checked`, 180 ejercicios. Cinco lecciones explícitas por unidad; 12 vocablos y 15 ejercicios.
 - PR [#1017](https://github.com/luisequeira612-commits/bahasa-studio/pull/1017), rama `feat/french-a1-u13-u15-20261129`: U13 escuela/aprendizaje, U14 comidas/alimentos y U15 casa/habitaciones. Añade 36 entradas, 15 lecciones, 45 ejercicios, test de contrato y bloque de manifiesto; CI pendiente.
 - Mantener `draft:true`, francés `available:false` y verificación lingüística `not_checked`. No afirmar revisión nativa ni certificación MCER/DELF. Sin cambios de runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 o dependencias.
+
+
+## 2026-11-29 — Francés A1 U13–U15 integrado; U16–U18 en preparación
+- PR #1017 se fusionó por squash en `main` (`5c3817d87f9ae23d1c4d68e002a5d4fb2de58d6d`). La regresión completa, TypeScript y los informes de calidad offline terminaron en `success`.
+- Francés A1 integrado: U1–U15 en cinco bloques, 15 unidades, 75 lecciones explícitas, 180 entradas léxicas `not_checked` y 225 ejercicios de unidad. Todas las unidades mantienen cinco lecciones, 12 vocablos y 15 ejercicios.
+- PR #1017 añadió U13 escuela/aprendizaje, U14 comidas/alimentos y U15 casa/habitaciones. El manifiesto sigue `draft:true`; francés continúa `available:false`. No hay revisión lingüística nativa ni certificación DELF/MCER.
+- Siguiente lote en rama `feat/french-a1-u16-u18-20261129-main`, basada directamente en el merge commit de #1017: U16 cuerpo/sensaciones, U17 aficiones/tiempo libre y U18 viajes/transporte. Cada unidad añade 12 vocablos `not_checked`, cinco lecciones y 15 ejercicios con cuatro tipos; prueba específica y registro en `quality:tests`.
+- Mantener el alcance curricular: no tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. No activar francés ni declarar contenido revisado.

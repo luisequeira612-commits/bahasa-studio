@@ -531,3 +531,11 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; no afirmar revisión nativa ni certificación DELF/MCER.
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente paso: revisión final, abrir PR y esperar regresión, TypeScript y calidad offline en verde antes de fusionar.
+
+
+## 2026-11-29 — Francés A2 U7–U9 integrado
+- PR #1024 fusionada por squash en `ccf60cea70304e2cb81f2e92bf2f60e7e711b7bb`. Manifiesto A2 declara 40 unidades y registra U1–U9.
+- U7 transporte público/conexiones; U8 alojamiento/reservas; U9 problemas cotidianos/ayuda. Francés A2 suma 9 unidades, 45 lecciones, 108 entradas léxicas y 135 ejercicios.
+- CI previo al merge: Regression #46233905787 success, TypeScript success y Offline quality reports success. CI post-merge en main pendiente.
+- Vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; sin revisión nativa ni certificación DELF/MCER.
+- Siguiente bloque previsto: U10–U12 (menús y opciones, compras de comida y cantidades, salud y necesidades cotidianas) conforme a la hoja de ruta A2.

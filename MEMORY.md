@@ -1396,3 +1396,15 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Test `tests/french-a2-u10-u12.test.cjs` registrado en `quality:tests`; expectativa de manifiesto U1–U3 ampliada hasta U12.
 - Vocabulario `verification.status:'not_checked'`; sin revisión nativa ni certificación DELF/MCER. No tocar runtime, idiomas activos, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - CI post-merge de #1024 verificado en main: Regression #46234167129 success, TypeScript #46234167169 success y Pages #46234166826 success (build/deploy).
+
+
+## 2026-11-29 — Francés A2 U31–U33 integrado; CI post-merge verificado
+- PR [#1032](https://github.com/luisequeira612-commits/bahasa-studio/pull/1032) fusionada por squash. Merge commit y HEAD de `main`: `6191162f99648a531556148ab20734131b4760bc`.
+- U31 clima y fenómenos meteorológicos; U32 teatro y artes escénicas; U33 fiestas, tradiciones y celebraciones. Se integraron 36 vocablos, 15 lecciones (cinco por unidad) y 45 ejercicios de unidad (15 por unidad).
+- La revisión sustituyó tres coincidencias exactas; la prueba compara U31–U33 con A1 y A2 U1–U30 (648 entradas previas), y valida 12 términos por unidad, cinco lecciones, 15 ejercicios, introducción/repaso secuencial, recuperación activa, cuatro tipos de ejercicio y ordenación sin revelar la respuesta.
+- CI post-merge del SHA final: Regression #46243658106 success (112/112 pasos; Offline quality reports 10/10), JavaScript type checks #46243658105 success y Pages build/deployment #46243657806 success.
+- Manifiesto francés A2 registra U1–U33 de 40 y conserva `draft:true`; francés sigue `available:false`; vocabulario `verification.status:'not_checked'`. No hay revisión lingüística humana ni certificación DELF/MCER.
+- Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente paso: revisar la progresión A2 U1–U33 y definir U34–U36 sin duplicar temas ni vocabulario; mantener francés deshabilitado.
+
+Fuentes: PR #1032; Actions #46243658106, #46243658105 y #46243657806; 29 nov 2026.

@@ -1,5 +1,10 @@
+import { createHash } from "node:crypto";
+import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, isTrustedVerificationResult } from "../verification/verification-engine.mjs";
+
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
+// Trusted composition-root callbacks are capabilities; task/agent data cannot create them.
+const RUN_APPROVAL_AUTHORITIES = new WeakMap();
 
 function requireText(value, label, max = 2000) {
   if (typeof value !== "string" || !value.trim() || value.length > max) {
@@ -28,6 +33,18 @@ function validateGraph(tasks) {
     if (!VALID_RISKS.has(task.risk ?? "medium")) throw new TypeError("Invalid task risk: " + task.id);
     if (!Array.isArray(task.acceptanceCriteria) || task.acceptanceCriteria.length < 1) {
       throw new TypeError("Task needs acceptance criteria: " + task.id);
+    }
+    if (!Array.isArray(task.verificationPlan) ||
+        task.verificationPlan.length !== task.acceptanceCriteria.length) {
+      throw new TypeError("Task needs exactly one verification plan entry per acceptance criterion: " + task.id);
+    }
+    const mappedCriteria = new Set();
+    for (const entry of task.verificationPlan) {
+      if (!entry || !task.acceptanceCriteria.includes(entry.criterion) ||
+          mappedCriteria.has(entry.criterion) || !ALLOWED_VALIDATOR_IDS.includes(entry.validatorId)) {
+        throw new TypeError("Task has an invalid or duplicate verification plan entry: " + task.id);
+      }
+      mappedCriteria.add(entry.criterion);
     }
     byId.set(task.id, task);
   }
@@ -72,7 +89,7 @@ export const AGENT_CAPABILITIES = Object.freeze({
   verifier: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false })
 });
 
-export function createAgentRun({ plan, policy, runId, createdAt = new Date().toISOString() }) {
+export function createAgentRun({ plan, policy, runId, createdAt = new Date().toISOString(), humanApprovalAuthorizer } = {}) {
   requireText(runId, "runId", 100);
   if (!plan || plan.system !== "BS-ADS" || !Array.isArray(plan.tasks)) {
     throw new TypeError("A valid BS-ADS plan is required");
@@ -93,6 +110,7 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
       risk: task.risk ?? "medium",
       dependsOn: [...(task.dependsOn ?? [])],
       acceptanceCriteria: [...task.acceptanceCriteria],
+      verificationPlan: Array.isArray(task.verificationPlan) ? task.verificationPlan.map((item) => ({ ...item })) : [],
       role,
       capabilities: { ...AGENT_CAPABILITIES[role] },
       status: "queued",
@@ -108,7 +126,7 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
       if (!byId.has(dependency)) throw new Error("Unknown dependency " + dependency);
     }
   }
-  return {
+  const run = {
     schemaVersion: 1,
     system: "BS-ADS",
     runId,
@@ -119,6 +137,13 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
     limits: { maxConcurrentAgents: maxConcurrent, maxRetriesPerTask: maxRetries },
     tasks
   };
+  if (humanApprovalAuthorizer !== undefined) {
+    if (typeof humanApprovalAuthorizer !== "function") {
+      throw new TypeError("humanApprovalAuthorizer must be supplied by the trusted application host");
+    }
+    RUN_APPROVAL_AUTHORITIES.set(run, humanApprovalAuthorizer);
+  }
+  return run;
 }
 
 export function getReadyAgentTasks(run, limit = 1) {
@@ -177,29 +202,79 @@ export function recordTaskVerification(run, taskId, verification) {
   if (!task || task.status !== "awaiting_verification") {
     throw new Error("Task is not awaiting verification: " + taskId);
   }
-  if (!verification || !["passed", "failed"].includes(verification.status) ||
-      verification.authority !== "deterministic" || !Array.isArray(verification.checks)) {
-    throw new TypeError("Verification must come from deterministic checks");
+  if (!isTrustedVerificationResult(verification) || verification.engine !== VERIFICATION_ENGINE_ID ||
+      verification.schemaVersion !== 1 || verification.authority !== "deterministic" ||
+      verification.taskId !== task.id || verification.risk !== task.risk ||
+      Number.isNaN(Date.parse(verification.generatedAt)) ||
+      !["passed", "failed"].includes(verification.status) || !Array.isArray(verification.checks) ||
+      verification.checks.length !== task.acceptanceCriteria.length) {
+    throw new TypeError("Verification must be produced by the BS-ADS deterministic verification engine");
   }
   const checks = new Map(verification.checks.map((item) => [item.criterion, item]));
+  const allowedValidators = new Set(ALLOWED_VALIDATOR_IDS);
   const allPassed = task.acceptanceCriteria.every((criterion) => {
     const check = checks.get(criterion);
-    return check?.status === "passed" && typeof check.evidence === "string" && check.evidence.trim();
+    const actualHash = typeof check?.evidence === "string"
+      ? createHash("sha256").update(check.evidence, "utf8").digest("hex") : "";
+    return check?.status === "passed" &&
+      allowedValidators.has(check.validatorId) &&
+      typeof check.evidence === "string" && check.evidence.trim() &&
+      check.evidenceSha256 === actualHash;
   });
+  const passed = allPassed && verification.status === "passed";
   task.verification = {
+    schemaVersion: 1,
+    engine: VERIFICATION_ENGINE_ID,
     authority: "deterministic",
-    status: allPassed && verification.status === "passed" ? "passed" : "failed",
+    status: passed ? "passed" : "failed",
+    generatedAt: verification.generatedAt,
     checks: verification.checks
   };
-  if (task.verification.status === "passed") {
-    task.status = "completed";
-  } else if (task.attempts < task.maxAttempts) {
-    task.status = "queued";
+  if (!passed) {
+    task.status = task.attempts < task.maxAttempts ? "queued" : "blocked";
+  } else if (task.risk !== "low") {
+    task.status = "awaiting_human_approval";
   } else {
-    task.status = "blocked";
+    task.status = "completed";
   }
   if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";
   else if (run.tasks.some((item) => item.status === "blocked")) run.status = "blocked";
+  else run.status = "running";
+  return task;
+}
+
+export function approveVerifiedTask(run, taskId, approval) {
+  const task = run?.tasks?.find((item) => item.id === taskId);
+  if (!task || task.status !== "awaiting_human_approval" || task.verification?.status !== "passed") {
+    throw new Error("Task is not awaiting human approval: " + taskId);
+  }
+  const authorize = RUN_APPROVAL_AUTHORITIES.get(run);
+  if (typeof authorize !== "function") {
+    throw new Error("Human approval is unavailable: no trusted host authorization capability was attached to this run");
+  }
+  if (!approval || approval.approved !== true ||
+      typeof approval.rationale !== "string" || !approval.rationale.trim()) {
+    throw new TypeError("Explicit human approval with a rationale is required");
+  }
+  const rationale = approval.rationale.trim().slice(0, 1000);
+  const authorization = Object.freeze({
+    taskId: task.id,
+    runId: run.runId,
+    risk: task.risk,
+    verificationStatus: task.verification.status,
+    rationale
+  });
+  if (authorize(authorization) !== true) {
+    throw new Error("Trusted host did not authorize human approval");
+  }
+  task.humanApproval = {
+    actor: "human",
+    approved: true,
+    rationale,
+    approvedAt: new Date().toISOString()
+  };
+  task.status = "completed";
+  if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";
   else run.status = "running";
   return task;
 }

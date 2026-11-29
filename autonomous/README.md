@@ -89,3 +89,15 @@ node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
 ```
 
 Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--output` (siempre dentro de `artifacts/autonomous/`). La ejecución enumera roles, dependencias y tareas listas; no invoca agentes ni proveedores.
+
+
+## Verification Engine (fase 5)
+- autonomous/verification/verification-engine.mjs valida cada criterio mediante un validador local allowlisted y registra evidencia con SHA-256.
+- El registro de validadores es cerrado; el agente no puede registrar validadores ni presentar su propia salida como evidencia.
+- Los resultados incompletos, excepciones, ausencia de evidencia o validador no configurado fallan de forma cerrada. La orquestación exige además la atestación privada del objeto original emitido por el motor en el mismo proceso; clonar o reconstruir el JSON no conserva confianza.
+- Riesgo low puede completarse tras pasar las verificaciones; medium/high/critical requiere aprobación humana explícita con justificación.
+- La orquestación rechaza antes de iniciar cualquier tarea los planes sin un mapeo completo y único de criterio a validador.
+- La aprobación no se autentica mediante `actor: "human"`: cada ejecución que admita aprobación debe recibir `humanApprovalAuthorizer` desde el controlador de confianza de la aplicación. La función solo aprueba si ese callback confirma la acción; sin capacidad o con rechazo, falla de forma cerrada. El callback debe estar conectado a una interacción humana real y nunca exponerse a los agentes.
+- Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.
+
+- El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.

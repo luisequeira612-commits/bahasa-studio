@@ -21,8 +21,8 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 | 1 | Planner + Prompt Factory | Planes y prompts sin proveedor IA | Integrada en main |
 | 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
 | 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Integrada en #1037; desactivada por defecto |
-| 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | PR de implementación en curso |
-| 5 | Verification engine | Validadores existentes y criterios de aceptación | Pendiente |
+| 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | Integrada en #1038 |
+| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | PR de implementación en curso |
 | 6 | GitHub controller | Rama/PR con permisos mínimos y aprobación | Pendiente |
 | 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | Pendiente |
 
@@ -91,3 +91,17 @@ Ver `autonomous/README.md`.
 node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
 ```
 Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una ejecución de planificación proposal-only; no realiza llamadas de red ni modifica el repositorio educativo.
+
+
+## Fase 5 — Verification Engine (PR de implementación)
+- autonomous/verification/verification-engine.mjs ejecuta únicamente validadores locales registrados en una allowlist cerrada: curriculum-structure, unit-contract, repository-tests, typecheck y offline-quality.
+- Cada tarea debe mapear exactamente cada criterio de aceptación a un validador permitido. No se acepta un criterio sin plan ni un validador no registrado.
+- El resultado incluye estado por criterio, identificador de validador, evidencia textual limitada y hash SHA-256. Excepciones, evidencia vacía o validadores ausentes fallan de forma cerrada.
+- La orquestación solo acepta el objeto exacto emitido por el motor en el mismo proceso (atestación privada en memoria), además de validar esquema, tarea, riesgo y hashes. Los resultados se congelan profundamente; un objeto clonado, reconstruido o modificado no certifica. SHA-256 comprueba integridad del contenido, no identidad del emisor.
+- Riesgo low puede completarse después de pasar todos los criterios. Medium, high y critical requieren aprobación humana explícita posterior, con justificación.
+- La orquestación rechaza planes sin una correspondencia completa y única entre criterios y validadores antes de crear la ejecución; el planificador puede producir borradores, pero no son ejecutables hasta completar ese mapa.
+- La aprobación de riesgo medio/alto/crítico exige una capacidad `humanApprovalAuthorizer` inyectada por el controlador de confianza al crear la ejecución. El campo `actor: "human"` ya no concede autoridad. La capacidad debe consultar una confirmación humana real, no aceptar datos de agentes, y no debe exponerse a ellos. Sin capacidad o ante rechazo, la aprobación falla de forma cerrada.
+- Los validadores son código local de confianza inyectado por el integrador; el motor no crea procesos, no accede a red y no ejecuta código recibido de agentes. Los nombres de allowlist no implican que todos los validadores estén configurados en cada ejecución.
+- No concede permisos de escritura, ejecución, red ni GitHub. No activa OpenRouter ni modifica el runtime educativo.
+
+- El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.

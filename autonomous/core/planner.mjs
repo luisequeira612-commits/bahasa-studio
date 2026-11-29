@@ -47,13 +47,25 @@ export function createPlan(input, options = {}) {
     const acceptanceCriteria = Array.isArray(task.acceptanceCriteria)
       ? task.acceptanceCriteria.map((item) => cleanText(item, "acceptance criterion", 300)) : [];
     if (!acceptanceCriteria.length) throw new TypeError("Task " + id + " needs acceptanceCriteria");
+    const verificationPlan = Array.isArray(task.verificationPlan)
+      ? task.verificationPlan.map((item) => {
+        if (!item || typeof item !== "object" || Array.isArray(item)) throw new TypeError("verificationPlan entries must be objects");
+        return {
+          criterion: cleanText(item.criterion, "verification criterion", 300),
+          validatorId: cleanText(item.validatorId, "validatorId", 80)
+        };
+      }) : [];
+    if (verificationPlan.length && verificationPlan.length !== acceptanceCriteria.length) {
+      throw new Error("verificationPlan must map every acceptance criterion exactly once");
+    }
     return {
       id, title, description,
       kind: typeof task.kind === "string" ? task.kind : "implementation",
       risk, status: "planned",
       dependsOn: Array.isArray(task.dependsOn) ? task.dependsOn.map(String) : [],
       acceptanceCriteria,
-      requiresHumanApproval: risk === "high" || risk === "critical"
+      verificationPlan,
+      requiresHumanApproval: risk !== "low"
     };
   });
   const taskIds = new Set(tasks.map((task) => task.id));

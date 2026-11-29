@@ -40,6 +40,7 @@ Cada unidad nueva se intercambia como JSON normalizado:
 
 - `previousVocabIds`: vocabulario introducido antes de esta unidad.
 - `knownVocabIds`: inventario completo conocido para resolver referencias legítimas.
+- Ambos arrays deben prepararse desde el repositorio por el host/colaborador; la IA autora no debe inventarlos, reducirlos ni modificarlos durante una reparación. El Repair Engine fija su hash y rechaza cambios de contexto entre intentos.
 - Los IDs nuevos deben ser únicos respecto de unidades anteriores.
 - `reviewVocabIds` solo puede incluir vocabulario introducido previamente.
 - Las referencias a vocabulario deben resolverse en el inventario.

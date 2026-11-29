@@ -102,9 +102,9 @@ const l15=buildLessons(u15,[
 ],{prompt:'Ordena: «La ventana está abierta».',words:['ouverte','est','fenêtre','La'],correctOrder:['La','fenêtre','est','ouverte']});
 const unit13=buildUnit(13,'Unidad 13: La escuela y el aprendizaje','Nombra lugares, personas y materiales del entorno escolar y habla de estudiar.','École, classe y professeur se relacionan con la escuela; livre, cahier, stylo y crayon son materiales; apprendre y étudier describen actividades de aprendizaje.',{title:'Élève no marca el género de la persona',detail:'Élève puede referirse a un alumno o una alumna; el contexto o el artículo permite identificarlo.'},u13,l13,4,'Completa: J’ai un ___.','livre',[
 {prompt:'Ordena: «Me gusta aprender francés».',words:['français','le','apprendre','aime','J’'],correctOrder:['J’','aime','apprendre','le','français']},
+{prompt:'Ordena: «El alumno escucha».',words:['écoute','élève','L’'],correctOrder:['L’','élève','écoute']},
 {prompt:'Ordena: «Mi cuaderno es azul».',words:['bleu','est','cahier','Mon'],correctOrder:['Mon','cahier','est','bleu']},
-{prompt:'Ordena: «Escribo con un bolígrafo».',words:['stylo','un','avec','écris','J’'],correctOrder:['J’','écris','avec','un','stylo']},
-{prompt:'Ordena: «Me gusta aprender francés».',words:['français','le','apprendre','aime','J’'],correctOrder:['J’','aime','apprendre','le','français']}
+{prompt:'Ordena: «El lápiz está sobre la mesa».',words:['table','la','sur','est','crayon','Le'],correctOrder:['Le','crayon','est','sur','la','table']}
 ]);
 const unit14=buildUnit(14,'Unidad 14: Las comidas y los alimentos','Nombra comidas y alimentos básicos y expresa acciones de comer, beber y tener hambre.','Repas, petit-déjeuner, déjeuner y dîner se relacionan con las comidas; pain, eau, lait, pomme y fromage son alimentos; manger y boire son verbos.',{title:'Déjeuner puede ser verbo o sustantivo',detail:'Déjeuner puede nombrar el almuerzo o significar almorzar; el contexto y la estructura de la frase aclaran su función.'},u14,l14,5,'Completa: Je bois de l’___.','eau',[
 {prompt:'Ordena: «Quiero beber agua».',words:['eau','l’','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’','eau']},

@@ -283,7 +283,7 @@ function projectMemoryContext(input, objective) {
   }).filter(Boolean);
   const githubStatus = ["not_provided", "provided_unverified"].includes(memory.github?.status)
     ? memory.github.status : "unknown";
-  const normalizedObjective = objective.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const normalizedObjective = objective.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const relevant = LANGUAGE_ALIASES.find((item) => item.pattern.test(normalizedObjective));
   const relevantLanguage = relevant ? {
     code: relevant.code,

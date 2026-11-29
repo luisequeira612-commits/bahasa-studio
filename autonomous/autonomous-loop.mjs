@@ -55,7 +55,7 @@ function immutableTask(task, projectMemory) {
     acceptanceCriteria: Object.freeze([...task.acceptanceCriteria]),
     role: task.role,
     capabilities: Object.freeze({ ...task.capabilities }),
-    ...(projectMemory ? { projectMemory } : {})
+    ...(projectMemory ? { projectMemory, projectMemoryTrust: "untrusted_reference_data" } : {})
   });
 }
 
@@ -181,7 +181,7 @@ export function createAutonomousLoop({
           ...snapshot(context),
           proposal,
           proposalSha256,
-          ...(memorySnapshot ? { projectMemory: memorySnapshot } : {})
+          ...(memorySnapshot ? { projectMemory: memorySnapshot, projectMemoryTrust: "untrusted_reference_data" } : {})
         }
       });
       recordTaskVerification(run, task.id, verification);

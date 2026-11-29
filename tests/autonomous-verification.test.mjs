@@ -181,3 +181,58 @@ test("default Verification Engine registers unit-contract and binds it to the pr
   });
   assert.equal(mismatch.status, "failed");
 });
+
+
+test("repair engine creates targeted issue requests and accepts a corrected unit on revalidation", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const broken = authoringProposal({ unit: authoringUnit(4) });
+  const before = JSON.stringify(broken);
+  const session = createRepairSession({ proposal: broken });
+  const initial = session.getSnapshot();
+  assert.equal(initial.status, "needs_repair");
+  assert.equal(initial.attempts, 0);
+  const request = session.createRepairRequest();
+  assert.equal(request.kind, "curriculum_repair_request");
+  assert.ok(request.issues.some((item) => item.code === "LESSON_COUNT_OUT_OF_RANGE"));
+  assert.equal(JSON.stringify(broken), before);
+
+  const corrected = JSON.parse(JSON.stringify(request.currentProposal));
+  corrected.unit.lessons.push({
+    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5", exercises: []
+  });
+  const result = session.submitRepair({ proposal: corrected });
+  assert.equal(result.status, "valid");
+  assert.equal(result.attempts, 1);
+  assert.equal(result.report.summary.errors, 0);
+  assert.equal(JSON.stringify(broken), before);
+});
+
+test("repair engine stops after two unsuccessful attempts and refuses identity changes", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const session = createRepairSession({ proposal: authoringProposal({ unit: authoringUnit(4) }) });
+  const request = session.createRepairRequest();
+  const changedIdentity = JSON.parse(JSON.stringify(request.currentProposal));
+  changedIdentity.language = "fr";
+  assert.throws(() => session.submitRepair({ proposal: changedIdentity }), /preserve language/);
+  assert.equal(session.getSnapshot().attempts, 0);
+
+  const stillBroken = JSON.parse(JSON.stringify(request.currentProposal));
+  const first = session.submitRepair({ proposal: stillBroken });
+  assert.equal(first.status, "needs_repair");
+  const secondRequest = session.createRepairRequest();
+  const second = session.submitRepair({ proposal: secondRequest.currentProposal });
+  assert.equal(second.status, "blocked");
+  assert.equal(second.attempts, 2);
+  assert.throws(() => session.createRepairRequest(), /No repair attempt/);
+  assert.throws(() => session.submitRepair({ proposal: stillBroken }), /not accepting/);
+});
+
+test("repair engine enforces immutable bounded JSON proposals and configurable zero attempts", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const proposal = authoringProposal({ unit: authoringUnit(4) });
+  const zero = createRepairSession({ proposal, maxAttempts: 0 });
+  assert.equal(zero.getSnapshot().status, "blocked");
+  assert.throws(() => zero.createRepairRequest(), /No repair attempt/);
+  assert.throws(() => createRepairSession({ proposal, maxAttempts: 3 }), /between 0 and 2/);
+  assert.throws(() => createRepairSession({ proposal: { ...proposal, payload: "x".repeat(250001) } }), /250000/);
+});

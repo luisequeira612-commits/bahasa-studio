@@ -3,9 +3,11 @@
 root.GUARDI_CURRICULUM_MANIFESTS=root.GUARDI_CURRICULUM_MANIFESTS||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it']=root.GUARDI_CURRICULUM_MANIFESTS['it']||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it'].A2=Object.freeze({
-id:'A2',language:'it',title:'A2 — Borrador',totalUnits:0,
-publishedUnits:Object.freeze([]),
-blocks:Object.freeze([{id:'draft',path:'./languages/it/curriculum/a2/units-01.js',units:Object.freeze([])}]),
+id:'A2',language:'it',title:'A2 — Borrador',totalUnits:24,
+publishedUnits:Object.freeze([1,2,3]),
+blocks:Object.freeze([
+{id:'01-03',path:'./languages/it/curriculum/a2/units-01-03.js',units:Object.freeze([1,2,3])}
+]),
 draft:true
 });
 })(typeof window!=='undefined'?window:globalThis);

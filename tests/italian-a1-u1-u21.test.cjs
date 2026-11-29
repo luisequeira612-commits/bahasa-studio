@@ -36,7 +36,7 @@ test('Italian A1 U1-U21 have five explicit lessons, ordered vocabulary and four 
    for(const id of lesson.reviewVocabIds||[])assert.ok(exercised.has(id),unit.id+' inactive review '+id);
    for(const id of lesson.vocabIds||[])introduced.add(id);
   }
-  assert.deepEqual([...introduced],unit.vocab.map(x=>x.id),unit.id+' vocabulary order');
+  assert.deepEqual([...introduced],Array.from(unit.vocab,word=>word.id),unit.id+' vocabulary order');
   for(const id of introduced)previous.add(id);
   assert.deepEqual([...new Set(unit.exercises.map(x=>x.type))].sort(),['fill','mc','order','translate_es_target']);
  }

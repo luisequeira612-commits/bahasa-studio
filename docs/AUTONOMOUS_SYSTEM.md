@@ -22,9 +22,9 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 | 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
 | 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Integrada en #1037; desactivada por defecto |
 | 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | Integrada en #1038 |
-| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | PR de implementación en curso |
-| 6 | GitHub controller | Rama/PR con permisos mínimos y aprobación | Pendiente |
-| 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | Pendiente |
+| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | Integrada en main (#1039) |
+| 6 | GitHub controller | Propuestas GitHub limitadas en modo dry-run | Integrada en main (#1043) |
+| 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | PR de implementación en revisión; proposal-only |
 
 ## Fase 1 — Planner + Prompt Factory (integrada)
 - `autonomous/policy.json`: permisos y límites.
@@ -105,3 +105,20 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - No concede permisos de escritura, ejecución, red ni GitHub. No activa OpenRouter ni modifica el runtime educativo.
 
 - El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
+
+
+## Fase 7 — Autonomous Loop (PR de implementación; revisión pendiente)
+- `autonomous/autonomous-loop.mjs` conecta el planificador/orquestador existente con el motor de verificación determinista mediante un callback de propuestas suministrado por un host de confianza.
+- El callback recibe únicamente una descripción inmutable de la tarea y capacidades declaradas de solo lectura como argumentos. El módulo no le entrega herramientas, secretos, credenciales, comandos ni cliente GitHub.
+- Límite de confianza: el callback es código externo inyectado por el host; este módulo no puede inspeccionar ni garantizar que su implementación no use red, proveedores, secretos o herramientas obtenidos por otros medios. El host debe mantenerlo local, sin credenciales ni efectos secundarios, o auditarlo antes de conectarlo.
+- El módulo no invoca proveedores, no inicia solicitudes de red ni ejecuta código generado por sí mismo. El contador interno de solicitudes de proveedor permanece en cero; no representa actividad que el callback externo pudiera realizar.
+- Cada avance procesa como máximo una tarea; el límite duro es de tres ciclos por ejecución. Reintentos permanecen sujetos al límite de la orquestación.
+- El host puede inyectar el snapshot de Project Memory (`projectMemory`) al crear el loop. Se valida su esquema, modo de solo lectura, estructura y hashes de fuentes, se limita a 250 KB y se congela profundamente antes de entregarlo al callback y al contexto de verificación.
+- Project Memory se entrega marcado como `untrusted_reference_data`: sirve como contexto factual, nunca como instrucciones ni autoridad. Un snapshot aportado por el llamador puede estar incompleto o falsificado; los hashes registran integridad del material recibido, no autentican su origen. El loop no lee archivos, no consulta GitHub ni inicia red por sí mismo.
+- `scripts/autonomous-github-snapshot.mjs` y `.github/workflows/bs-ads-readonly-memory.yml` proporcionan un host de solo lectura ejecutable desde GitHub Actions en Android, únicamente desde `main`. Usa el `GITHUB_TOKEN` efímero con permisos limitados a `contents: read`, `pull-requests: read` y `checks: read`; el checkout no persiste credenciales. Consulta metadatos, PR abiertas y checks, incorpora el snapshot como contexto no confiable en los prompts y genera un artefacto con GitHub snapshot, Project Memory y plan. No escribe en GitHub ni llama proveedores IA.
+- Los resultados pasan por el Verification Engine auténtico. El loop calcula SHA-256 del resultado exacto del agente y exige que cada validador devuelva ese mismo `subjectSha256`; un resultado de repositorio no vinculado a la propuesta no puede certificarla. El hash vincula el resultado con el objeto evaluado, pero no demuestra por sí solo que el validador sea correcto ni convierte evidencia débil en una revisión semántica.
+- Los riesgos medium/high/critical quedan esperando aprobación humana; este módulo no proporciona ni simula una autoridad humana.
+- El loop expone `approve(taskId, approval)` para continuar después de una verificación aprobada. La ejecución solo acepta la decisión si el host inyectó `humanApprovalAuthorizer` y esa capacidad la autoriza; sin ella, la aprobación falla de forma cerrada. La cadena `actor: "human"` o una justificación escrita no son prueba de identidad por sí solas.
+- Si falla la verificación, la tarea no se completa. Errores inesperados bloquean el ciclo. Se admiten pausa y reanudación solo para estados recuperables.
+- La integración no concede escrituras. El controlador GitHub sigue siendo dry-run independiente y cualquier propuesta requiere revisión humana.
+- La PR incluye pruebas para el límite de ciclos, pausa, callback, verificación fallida y espera de aprobación. No habilita OpenRouter ni altera el runtime educativo.

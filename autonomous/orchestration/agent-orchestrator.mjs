@@ -212,6 +212,12 @@ export function recordTaskVerification(run, taskId, verification) {
   }
   const checks = new Map(verification.checks.map((item) => [item.criterion, item]));
   const allowedValidators = new Set(ALLOWED_VALIDATOR_IDS);
+  const expectedSubjectSha256 = verification.subjectSha256 === undefined
+    ? null
+    : createHash("sha256").update(JSON.stringify(task.result), "utf8").digest("hex");
+  if (expectedSubjectSha256 !== null && verification.subjectSha256 !== expectedSubjectSha256) {
+    throw new TypeError("Verification subject does not match the exact recorded agent proposal");
+  }
   const allPassed = task.acceptanceCriteria.every((criterion) => {
     const check = checks.get(criterion);
     const actualHash = typeof check?.evidence === "string"
@@ -219,7 +225,8 @@ export function recordTaskVerification(run, taskId, verification) {
     return check?.status === "passed" &&
       allowedValidators.has(check.validatorId) &&
       typeof check.evidence === "string" && check.evidence.trim() &&
-      check.evidenceSha256 === actualHash;
+      check.evidenceSha256 === actualHash &&
+      (expectedSubjectSha256 === null || check.subjectSha256 === expectedSubjectSha256);
   });
   const passed = allPassed && verification.status === "passed";
   task.verification = {

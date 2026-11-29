@@ -81,16 +81,25 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
           });
           continue;
         }
+        const validatorContext = safeSnapshot(context);
+        const expectedSubjectSha256 = typeof validatorContext.proposalSha256 === "string"
+          ? validatorContext.proposalSha256 : null;
+        if (expectedSubjectSha256 !== null && !/^[a-f0-9]{64}$/i.test(expectedSubjectSha256)) {
+          throw new TypeError("context.proposalSha256 must be a SHA-256 digest");
+        }
         let result;
         try {
           result = await validator(Object.freeze({
             task: safeSnapshot(task),
-            context: safeSnapshot(context)
+            context: validatorContext
           }));
         } catch (error) {
           result = { passed: false, evidence: "Validator error: " + String(error?.message ?? "unknown error") };
         }
-        const passed = result?.passed === true && typeof result.evidence === "string" && result.evidence.trim().length > 0;
+        const subjectBound = expectedSubjectSha256 === null ||
+          result?.subjectSha256 === expectedSubjectSha256;
+        const passed = result?.passed === true && subjectBound &&
+          typeof result.evidence === "string" && result.evidence.trim().length > 0;
         const evidence = typeof result?.evidence === "string" && result.evidence.trim()
           ? result.evidence.trim().slice(0, 4000)
           : "Validator returned no usable evidence";
@@ -99,7 +108,10 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
           validatorId: item.validatorId,
           status: passed ? "passed" : "failed",
           evidence,
-          evidenceSha256: sha256(evidence)
+          evidenceSha256: sha256(evidence),
+          ...(expectedSubjectSha256 === null ? {} : {
+            subjectSha256: typeof result?.subjectSha256 === "string" ? result.subjectSha256 : null
+          })
         });
       }
 
@@ -113,6 +125,7 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
         status: allPassed ? "passed" : "failed",
         generatedAt: clock().toISOString(),
         taskId: requireText(task.id, "task.id", 120),
+        ...(typeof context.proposalSha256 === "string" ? { subjectSha256: context.proposalSha256 } : {}),
         risk,
         checks,
         summary: { total: checks.length, passed: checks.filter((check) => check.status === "passed").length, failed: checks.filter((check) => check.status !== "passed").length },

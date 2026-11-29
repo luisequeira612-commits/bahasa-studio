@@ -176,15 +176,17 @@ function sha256(value) {
  */
 export function createUnitContractValidator() {
   return async ({ context } = {}) => {
-    const proposal = context?.proposal;
-    if (!proposal || typeof proposal !== "object" || Array.isArray(proposal)) {
+    const subject = context?.proposal;
+    const proposal = subject?.proposal;
+    if (!subject || typeof subject !== "object" || Array.isArray(subject) ||
+        !proposal || typeof proposal !== "object" || Array.isArray(proposal)) {
       const evidence = JSON.stringify({
         schemaVersion: 1, status: "failed",
         reason: "The verification context does not contain a curriculum proposal."
       });
       return { passed: false, evidence };
     }
-    const subjectSha256 = sha256(JSON.stringify(proposal));
+    const subjectSha256 = sha256(JSON.stringify(subject));
     if (typeof context.proposalSha256 !== "string" ||
         !/^[a-f0-9]{64}$/i.test(context.proposalSha256) ||
         context.proposalSha256 !== subjectSha256) {

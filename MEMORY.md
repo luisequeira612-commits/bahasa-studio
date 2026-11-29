@@ -1362,3 +1362,4 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Auditoría estructural preliminar: 36 vocablos nuevos sin duplicados exactos frente a los ocho bloques A1, U1–U3 ni entre sí; 15 lecciones, 45 ejercicios; repasos secuenciales y activos; prompts fill y ordenación de tokens válidos.
 - Test `tests/french-a2-u4-u6.test.cjs` registrado en `quality:tests`; también se amplía el test U1–U3 para esperar manifiesto U1–U6.
 - Todo vocabulario `verification.status:'not_checked'`; no afirmar revisión nativa ni certificación DELF/MCER. Sin cambios de runtime, idiomas activos, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).

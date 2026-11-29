@@ -95,3 +95,84 @@ test("default registry executes the existing curriculum validator read-only and 
   assert.match(result.checks[0].evidence, /LANGUAGE_MANAGER_LOAD_FAILED/);
   assert.equal(result.checks[0].validatorId, "curriculum-structure");
 });
+
+function authoringUnit(lessonCount = 5) {
+  return {
+    id: "a1_u1", unitNumber: 1,
+    vocab: [{ id: "v1", target: "olá", esp: "hola" }],
+    lessons: Array.from({ length: lessonCount }, (_, index) => ({
+      title: "Lección " + (index + 1),
+      objective: "Objetivo " + (index + 1),
+      grammar: "Explicación " + (index + 1),
+      exercises: [{ type: "mc", prompt: "¿Qué significa olá?", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }]
+    })),
+    exercises: [{ type: "order", prompt: "Ordena", words: ["Eu", "sou"], correctOrder: ["Eu", "sou"], vocabId: "v1" }]
+  };
+}
+
+function authoringProposal(overrides = {}) {
+  return {
+    kind: "curriculum_unit", language: "pt-BR", level: "A1",
+    unit: authoringUnit(),
+    context: { previousVocabIds: [], knownVocabIds: [] },
+    ...overrides
+  };
+}
+
+test("unit-contract accepts five or six lessons and rejects out-of-range lesson counts", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  for (const count of [5, 6]) {
+    assert.equal(validateUnitContract(authoringProposal({ unit: authoringUnit(count) })).status, "valid");
+  }
+  for (const count of [0, 4, 7]) {
+    const report = validateUnitContract(authoringProposal({ unit: authoringUnit(count) }));
+    assert.ok(report.issues.some((item) => item.code === "LESSON_COUNT_OUT_OF_RANGE"));
+  }
+});
+
+test("unit-contract checks vocabulary chronology, duplicate IDs and unresolved references", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].reviewVocabIds = ["old-word"];
+  candidate.lessons[0].vocabIds = ["v1"];
+  const missingPrior = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.ok(missingPrior.issues.some((item) => item.code === "REVIEW_VOCAB_NOT_PREVIOUS"));
+
+  const acceptedPrior = validateUnitContract(authoringProposal({
+    unit: candidate,
+    context: { previousVocabIds: ["old-word"], knownVocabIds: ["old-word"] }
+  }));
+  assert.ok(!acceptedPrior.issues.some((item) => item.code === "VOCAB_REFERENCE_UNRESOLVED"));
+
+  const collision = validateUnitContract(authoringProposal({
+    context: { previousVocabIds: ["v1"], knownVocabIds: ["v1"] }
+  }));
+  assert.ok(collision.issues.some((item) => item.code === "VOCAB_ID_COLLISION"));
+});
+
+test("default Verification Engine registers unit-contract and binds it to the proposal hash", async () => {
+  const candidate = authoringProposal();
+  const proposalSha256 = createHash("sha256").update(JSON.stringify(candidate), "utf8").digest("hex");
+  const criterion = "La unidad cumple el contrato de autoría";
+  const engine = createDefaultVerificationEngine();
+  const result = await engine.verifyTask({
+    task: {
+      id: "author-unit-01", risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    },
+    context: { proposal: candidate, proposalSha256 }
+  });
+  assert.equal(result.status, "passed");
+  assert.equal(result.checks[0].subjectSha256, proposalSha256);
+
+  const mismatch = await engine.verifyTask({
+    task: {
+      id: "author-unit-02", risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    },
+    context: { proposal: candidate, proposalSha256: "0".repeat(64) }
+  });
+  assert.equal(mismatch.status, "failed");
+});

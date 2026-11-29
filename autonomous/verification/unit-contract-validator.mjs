@@ -116,7 +116,7 @@ export function validateUnitContract(proposal) {
 
   for (const [index, word] of (Array.isArray(unit.vocab) ? unit.vocab : []).entries()) {
     const at = "unit.vocab[" + index + "].verification";
-    if (!isRecord(word) || word.verification === undefined) {
+    if (!isRecord(word) || !isRecord(word.verification)) {
       addIssue(issues, "warning", "VOCAB_RESEARCH_PENDING", at,
         "La entrada no tiene evidencia de investigación externa; debe investigarse antes de aprobar el vocabulario.");
     } else {

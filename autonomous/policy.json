@@ -1,0 +1,42 @@
+{
+  "system": "BS-ADS",
+  "version": 1,
+  "autonomyLevel": 3,
+  "executionMode": "planning_only",
+  "provider": {
+    "required": false,
+    "default": "none",
+    "allowPaid": false,
+    "allowUnverifiedFreeEndpoints": false
+  },
+  "limits": {
+    "maxTasksPerPlan": 12,
+    "maxPromptCharacters": 24000,
+    "maxRetriesPerTask": 2
+  },
+  "permissions": {
+    "readRepository": true,
+    "writeWorkspace": false,
+    "createBranch": false,
+    "createPullRequest": false,
+    "mergePullRequest": false,
+    "modifyApplicationRuntime": false,
+    "modifyCurriculum": false,
+    "modifyServiceWorker": false,
+    "modifyIndexedDb": false,
+    "modifyBackupFormat": false,
+    "readSecrets": false,
+    "networkAccess": false,
+    "executeGeneratedCommands": false
+  },
+  "approvalRequiredFor": [
+    "workspace_write",
+    "git_write",
+    "pull_request_create",
+    "pull_request_merge",
+    "runtime_change",
+    "curriculum_publication",
+    "dependency_addition",
+    "provider_configuration"
+  ]
+}

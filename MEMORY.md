@@ -1418,3 +1418,8 @@ Fuentes: PR #1032; Actions #46243658106, #46243658105 y #46243657806; 29 nov 202
 - Tras integrar, continuar con la revisión y definición de Francés A2 U34–U36.
 
 Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
+
+
+## 2026-11-29 — BS-ADS fase 1 en PR
+- Iniciada infraestructura de desarrollo autónomo separada de la app: política segura, planificador determinista y fábrica de prompts; sin proveedor IA ni ejecución de comandos.
+- PR en curso: `feat/autonomous-system-core-20261129`. Sin cambios de runtime, currículo, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.

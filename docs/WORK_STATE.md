@@ -569,3 +569,9 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - Test específico añadido para los tres ajustes. Diff de contenido limitado a U31–U33 y el test; sin cambios de runtime, SW, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - CI de PR pendiente. No fusionar hasta Regression, Offline quality reports y TypeScript en success y sin revisiones/hilos bloqueantes.
 - Después: revisar secuencia A2 U1–U33 y definir U34–U36 sin solapamientos; francés sigue `available:false`, manifiesto `draft:true`, vocabulario `not_checked`.
+
+
+## 2026-11-29 — Bahasa Studio Autonomous Development System (BS-ADS)
+- Objetivo aprobado: nivel 3, presupuesto cero, uso desde Android y separación total de la aplicación publicada.
+- Fase 1 en PR `feat/autonomous-system-core-20261129`: planificador determinista, política de permisos y fábrica de prompts. Esta entrega es `planning_only`: no conecta modelos, no ejecuta comandos, no escribe en GitHub ni modifica runtime/currículo/SW/IndexedDB/backup v3.
+- Mantener una sola PR de implementación abierta. Exigir Regression, TypeScript y Offline quality reports verdes; nunca merge automático. Próximo paso tras integrar: memoria verificable del proyecto y adaptador de proveedor IA opcional, gratuito y desactivable.

@@ -1,6 +1,6 @@
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
-const ISO_DATE = /^\\d{4}-\\d{2}-\\d{2}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SUPPORTS = new Set([
   "form", "meaning", "usage", "register", "frequency", "grammar",
   "regional_variant", "pronunciation", "spelling"

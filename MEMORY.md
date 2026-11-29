@@ -1197,3 +1197,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - El manifiesto A2 amplía el borrador a U1–U6 en los bloques `01-03` y `04-06`; `draft:true` e italiano `available:false` no cambian.
 - Se añade `tests/italian-a2-u4-u6.test.cjs` a `quality:tests`. CI pendiente.
 - Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Italiano A2 U7–U9 en implementación
+- Rama `feat/italian-a2-u7-u9-20261129`, creada desde el merge commit de PR #1003 `92e0b52d6d86ea34482c98940f072dc7d83b7da4`.
+- U7 transporte público y conexiones; U8 servicios y condiciones de alojamiento; U9 problemas, reclamaciones y solicitudes de ayuda.
+- Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios; las cuatro modalidades de práctica se conservan. Se introducen pronombres directos e indirectos en contextos funcionales A2 y se exige recuperación activa de vocabulario anterior.
+- El manifiesto A2 amplía el borrador a U1–U9 en bloques `01-03`, `04-06` y `07-09`; `draft:true` e italiano `available:false` se mantienen.
+- Se añade `tests/italian-a2-u7-u9.test.cjs` a `quality:tests`; CI todavía pendiente. No se afirma revisión lingüística humana ni certificación CILS/MCER.
+- Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.

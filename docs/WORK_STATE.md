@@ -333,3 +333,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - El manifiesto A2 amplía el borrador a U1–U6 en los bloques `01-03` y `04-06`; `draft:true` e italiano `available:false` no cambian.
 - Se añade `tests/italian-a2-u4-u6.test.cjs` a `quality:tests`. CI pendiente.
 - Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Italiano A2 U7–U9 en implementación
+- Rama activa: `feat/italian-a2-u7-u9-20261129`, basada en el merge commit de #1003 `92e0b52d6d86ea34482c98940f072dc7d83b7da4`.
+- Alcance: `languages/it/curriculum/a2/units-07-09.js`, `languages/it/curriculum/a2/index.js`, `tests/italian-a2-u7-u9.test.cjs`, `package.json`, `MEMORY.md` y este documento.
+- U7 transporte público y conexiones; U8 servicios y condiciones de alojamiento; U9 problemas, reclamaciones y solicitudes de ayuda.
+- Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practican MC, traducción, completar y ordenar; se verifican introducción secuencial, ausencia de duplicados en A2 previo y recuperación activa.
+- Manifiesto A2: U1–U9 distribuidas en tres bloques; `draft:true`; italiano permanece `available:false`.
+- Pendiente: revisar el diff, ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes; la autorización permanente del dueño permite fusionar cuando se cumplan esos gates.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

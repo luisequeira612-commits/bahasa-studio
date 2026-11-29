@@ -1,0 +1,204 @@
+import { createHash } from "node:crypto";
+import { validateCurriculumUnits } from "../../scripts/validate-curriculum.mjs";
+
+const LEVELS = new Set(["A1", "A2", "B1", "B2"]);
+const LANGUAGE_CODE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$/;
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function addIssue(issues, severity, code, path, message) {
+  issues.push({ severity, code, path, message });
+}
+
+function validIdList(value, label, issues) {
+  if (!Array.isArray(value)) {
+    addIssue(issues, "error", "AUTHORING_CONTEXT_INVALID", "context." + label,
+      label + " debe ser un array de IDs de vocabulario.");
+    return [];
+  }
+  const result = [];
+  const seen = new Set();
+  value.forEach((id, index) => {
+    if (typeof id !== "string" || !id.trim()) {
+      addIssue(issues, "error", "AUTHORING_CONTEXT_INVALID",
+        "context." + label + "[" + index + "]", "Cada ID debe ser texto no vacío.");
+      return;
+    }
+    if (seen.has(id)) {
+      addIssue(issues, "error", "AUTHORING_CONTEXT_DUPLICATE",
+        "context." + label + "[" + index + "]", "El ID está duplicado en el contexto.");
+      return;
+    }
+    seen.add(id);
+    result.push(id);
+  });
+  return result;
+}
+
+/**
+ * Validates one normalized draft unit without changing the input or applying
+ * publication-manifest requirements. The proposal shape is shared by all
+ * ChatGPT/GitHub contributors:
+ * { kind: "curriculum_unit", language, level, unit, context? }
+ */
+export function validateUnitContract(proposal) {
+  const issues = [];
+  const isProposal = isRecord(proposal);
+  if (!isProposal) {
+    addIssue(issues, "error", "PROPOSAL_INVALID", "proposal",
+      "La propuesta debe ser un objeto.");
+  }
+
+  const language = isProposal ? proposal.language : undefined;
+  const level = isProposal ? proposal.level : undefined;
+  const unit = isProposal ? proposal.unit : undefined;
+  const context = isProposal && proposal.context !== undefined ? proposal.context : {};
+
+  if (isProposal && proposal.kind !== "curriculum_unit") {
+    addIssue(issues, "error", "PROPOSAL_KIND_INVALID", "kind",
+      'kind debe ser "curriculum_unit".');
+  }
+  if (typeof language !== "string" || !LANGUAGE_CODE.test(language)) {
+    addIssue(issues, "error", "LANGUAGE_CODE_INVALID", "language",
+      "language debe ser un código de idioma válido.");
+  }
+  if (!LEVELS.has(level)) {
+    addIssue(issues, "error", "CEFR_LEVEL_INVALID", "level",
+      "level debe ser A1, A2, B1 o B2.");
+  }
+  if (!isRecord(unit)) {
+    addIssue(issues, "error", "UNIT_INVALID", "unit",
+      "unit debe ser un objeto normalizado.");
+  }
+  if (!isRecord(context)) {
+    addIssue(issues, "error", "AUTHORING_CONTEXT_INVALID", "context",
+      "context debe ser un objeto.");
+  }
+
+  if (!isRecord(unit) || !isRecord(context) ||
+      typeof language !== "string" || !LANGUAGE_CODE.test(language) ||
+      !LEVELS.has(level)) {
+    return createReport(language, level, unit, issues);
+  }
+
+  const previousVocabIds = context.previousVocabIds === undefined
+    ? []
+    : validIdList(context.previousVocabIds, "previousVocabIds", issues);
+  const knownVocabIds = context.knownVocabIds === undefined
+    ? []
+    : validIdList(context.knownVocabIds, "knownVocabIds", issues);
+  const previous = new Set(previousVocabIds);
+  const current = new Set(
+    Array.isArray(unit.vocab)
+      ? unit.vocab.filter((item) => isRecord(item) && typeof item.id === "string").map((item) => item.id)
+      : []
+  );
+
+  for (const id of current) {
+    if (previous.has(id)) {
+      addIssue(issues, "error", "VOCAB_ID_COLLISION", "unit.vocab",
+        "El ID de vocabulario ya existe en una unidad anterior: " + id);
+    }
+  }
+
+  const base = validateCurriculumUnits([unit], {
+    language,
+    level,
+    path: language + "/" + level + "/unit-" + String(unit.unitNumber ?? "unknown")
+  });
+  issues.push(...base.issues);
+
+  const lessonCount = Array.isArray(unit.lessons) ? unit.lessons.length : 0;
+  if (lessonCount < 5 || lessonCount > 6) {
+    addIssue(issues, "error", "LESSON_COUNT_OUT_OF_RANGE", "unit.lessons",
+      "Cada unidad nueva debe contener entre 5 y 6 lecciones explícitas; se encontraron " + lessonCount + ".");
+  }
+
+  const lessonTitles = new Set();
+  for (const [index, lesson] of (Array.isArray(unit.lessons) ? unit.lessons : []).entries()) {
+    if (!isRecord(lesson) || typeof lesson.title !== "string" || !lesson.title.trim()) continue;
+    const title = lesson.title.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+    if (lessonTitles.has(title)) {
+      addIssue(issues, "warning", "LESSON_TITLE_DUPLICATE", "unit.lessons[" + index + "].title",
+        "El título de la lección se repite; comprueba que no sean lecciones redundantes.");
+    }
+    lessonTitles.add(title);
+
+    for (const [referenceIndex, id] of (Array.isArray(lesson.reviewVocabIds) ? lesson.reviewVocabIds : []).entries()) {
+      if (typeof id === "string" && id.trim() && !previous.has(id)) {
+        addIssue(issues, "error", "REVIEW_VOCAB_NOT_PREVIOUS",
+          "unit.lessons[" + index + "].reviewVocabIds[" + referenceIndex + "]",
+          "El vocabulario de repaso debe haberse introducido en una unidad anterior: " + id);
+      }
+    }
+  }
+
+  const available = new Set([...previous, ...knownVocabIds, ...current]);
+  for (const reference of base.references) {
+    if (!available.has(reference.id)) {
+      addIssue(issues, "error", "VOCAB_REFERENCE_UNRESOLVED",
+        reference.path, "No existe una entrada conocida para el ID de vocabulario: " + reference.id);
+    }
+  }
+
+  return createReport(language, level, unit, issues);
+}
+
+function createReport(language, level, unit, issues) {
+  const errors = issues.filter((item) => item.severity === "error").length;
+  const warnings = issues.filter((item) => item.severity === "warning").length;
+  const unitNumber = Number.isInteger(unit?.unitNumber) ? unit.unitNumber : null;
+  return {
+    schemaVersion: 1,
+    mode: "authoring",
+    subject: {
+      language: typeof language === "string" ? language : null,
+      level: typeof level === "string" ? level : null,
+      unitNumber
+    },
+    status: errors === 0 ? "valid" : "needs_repair",
+    issues,
+    summary: { errors, warnings, total: issues.length },
+    repairAttempts: 0
+  };
+}
+
+function sha256(value) {
+  return createHash("sha256").update(value, "utf8").digest("hex");
+}
+
+/**
+ * Adapter used by the default BS-ADS Verification Engine.
+ * AutonomousLoop hashes JSON.stringify(proposal); this adapter independently
+ * recomputes that digest before returning subject-bound verification evidence.
+ */
+export function createUnitContractValidator() {
+  return async ({ context } = {}) => {
+    const proposal = context?.proposal;
+    if (!proposal || typeof proposal !== "object" || Array.isArray(proposal)) {
+      const evidence = JSON.stringify({
+        schemaVersion: 1, status: "failed",
+        reason: "The verification context does not contain a curriculum proposal."
+      });
+      return { passed: false, evidence };
+    }
+    const subjectSha256 = sha256(JSON.stringify(proposal));
+    if (typeof context.proposalSha256 !== "string" ||
+        !/^[a-f0-9]{64}$/i.test(context.proposalSha256) ||
+        context.proposalSha256 !== subjectSha256) {
+      const evidence = JSON.stringify({
+        schemaVersion: 1, status: "failed",
+        reason: "The proposal hash does not match the exact curriculum proposal."
+      });
+      return { passed: false, evidence, subjectSha256 };
+    }
+    const report = validateUnitContract(proposal);
+    return {
+      passed: report.summary.errors === 0,
+      evidence: JSON.stringify(report),
+      subjectSha256
+    };
+  };
+}

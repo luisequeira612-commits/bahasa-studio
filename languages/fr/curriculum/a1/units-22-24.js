@@ -70,7 +70,7 @@ const u23x=buildUnit(23,'Unidad 23: Las celebraciones y las invitaciones','Organ
 {prompt:'Ordena: «El invitado llega al mediodía».',sentence:'L’invité arrive à midi.'},
 {prompt:'Ordena: «Voy a invitar a mis amigos».',sentence:'Je vais inviter mes amis.'},
 {prompt:'Ordena: «El pastel está delicioso».',sentence:'Le gâteau est délicieux.'},
-{prompt:'Ordena: «Deseo un feliz cumpleaños».',sentence:'Je souhaite un bon anniversaire.'}
+{prompt:'Ordena: «Deseo un feliz cumpleaños».',sentence:'Je veux souhaiter un bon anniversaire.'}
 ]);
 const u24=[
 v('fr_a1_u24_v01','semaine','semana','La semaine commence lundi.'),
@@ -95,7 +95,7 @@ const t24=[
 ];
 const u24x=buildUnit(24,'Unidad 24: La semana y los próximos planes','Organiza una semana sencilla, pregunta la fecha y habla de planes próximos.','Los días de la semana se escriben en minúscula; prochain concuerda con el sustantivo y bientôt indica que algo ocurrirá pronto.',{title:'Los días de la semana van en minúscula',detail:'En francés los días se escriben con minúscula: lundi, mardi, mercredi. Para un día próximo se puede decir lundi prochain.'},u24,t24,'Completa: Nous allons partir ___.',[
 {prompt:'Ordena: «El próximo lunes».',sentence:'À lundi prochain.'},
-{prompt:'Ordena: «El martes, trabajo».',sentence:'Mardi, je travaille.'},
+{prompt:'Ordena: «El martes, trabajo».',sentence:'Mercredi, nous étudions.'},
 {prompt:'Ordena: «El viernes, salimos».',sentence:'Vendredi, nous sortons.'},
 {prompt:'Ordena: «El domingo, descanso».',sentence:'Dimanche, je me repose.'}
 ]);

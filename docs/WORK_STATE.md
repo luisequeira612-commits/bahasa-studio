@@ -297,3 +297,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto se amplía a U1–U15 en cinco bloques; `draft:true` e italiano `available:false` siguen intactos.
 - Regresión unificada renombrada a `tests/italian-a1-u1-u15.test.cjs` e incluida en `quality:tests`.
 - Sin cambios a `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Validar CI antes de fusionar.
+
+
+## 2026-11-28 — Italiano A1 U16–U18 en implementación
+
+- PR #998 se fusionó por squash en `main`: `3e6a240a04e99a4b2d72dad0357f4d088d3c118e`; regresión, TypeScript y calidad offline pasaron en el head `9f0845f984b5f600aad76d1260471384e04496fc`; sin reviews ni hilos pendientes.
+- Rama activa: `feat/italian-a1-u16-u18-20261128`, creada desde `main` después de #998.
+- Nuevo bloque `languages/it/curriculum/a1/units-16-18.js`: U16 tiempo atmosférico y estaciones; U17 prendas y verbos indossare/mettere; U18 síntomas, atención básica e introducción acotada al passato prossimo con avere.
+- Cada unidad incluye 12 entradas `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad; cuatro tipos de práctica y recuperación activa. Manifiesto A1 ampliado a U1–U18 en seis bloques, `draft:true` y `available:false` preservados.
+- Regresión unificada renombrada a `tests/italian-a1-u1-u18.test.cjs` e incluida en `quality:tests`.
+- Pendiente CI de esta rama antes de abrir PR. Sin cambios a `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

@@ -1,3 +1,5 @@
+import { validateVerificationContract } from "./verification-contract.mjs";
+
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
 const CLAIMS = new Set([
@@ -27,7 +29,7 @@ function validHttpUrl(value) {
  * that sources are independent, accurate, licensed, or linguistically sound.
  */
 export function validateVocabularyResearchEvidence(verification, basePath = "verification") {
-  const issues = [];
+  const issues = validateVerificationContract(verification, basePath);
   if (!isRecord(verification)) return issues;
 
   const status = verification.status;

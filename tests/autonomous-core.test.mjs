@@ -248,3 +248,22 @@ test("does not mutate explicitly supplied tasks or break their verification mapp
   assert.deepEqual(plan.tasks[0].acceptanceCriteria, ["Confirmar el estado"]);
   assert.deepEqual(plan.tasks[0].verificationPlan, verificationPlan);
 });
+
+
+test("flags an objective language absent from both the catalog and approved queue", () => {
+  const memory = projectMemoryFixture({
+    facts: {
+      languageCatalog: { codes: ["pt-BR"], available: ["pt-BR"], unavailable: [] },
+      approvedLanguageQueue: { codes: ["pt-BR"] },
+      projectConstraints: { zeroCost: true, offline: true, noExternalAiInsideApp: true }
+    }
+  });
+  const plan = createPlan({
+    objective: "Auditar el currículo de francés",
+    context: { projectMemory: memory, projectMemoryTrust: "untrusted_reference_data" }
+  });
+  assert.equal(plan.projectMemoryContext.relevantLanguage.code, "fr");
+  assert.equal(plan.projectMemoryContext.relevantLanguage.listedInCatalog, false);
+  assert.equal(plan.projectMemoryContext.relevantLanguage.inApprovedQueue, false);
+  assert.ok(plan.tasks[0].acceptanceCriteria.some((item) => /sin aprobación explícita/.test(item)));
+});

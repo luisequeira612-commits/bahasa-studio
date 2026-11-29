@@ -1,14 +1,15 @@
-## 2026-11-29 — Francés A2 completo; Francés B1 U1–U9 integrado
+## 2026-11-29 — Francés A2 completo; Francés B1 U1–U12 en preparación
 - PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
 - Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.
 - PR [#1047](https://github.com/luisequeira612-commits/bahasa-studio/pull/1047) fusionada por squash; merge commit `222e6809ded85d7908d232e7db5197c5d17d83ef`. B1 U1 experiencias y cambios de vida; U2 argumentación matizada; U3 procesos y funcionamiento. 36 términos, 15 lecciones y 48 ejercicios con MC, traducción, ordenación y producción guiada.
 - PR [#1049](https://github.com/luisequeira612-commits/bahasa-studio/pull/1049) fusionada por squash; merge commit `fb2123c7f34f778469652bfe902b0b8463bd2015`. U4 medios y pensamiento crítico; U5 ciencia e investigación; U6 clima y políticas públicas. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U3.
 - PR [#1051](https://github.com/luisequeira612-commits/bahasa-studio/pull/1051) fusionada por squash; merge commit `7fbb6a8ead4964fa50c3ea887f053bc8326ce732`. U7 urbanismo y movilidad; U8 economía cotidiana y poder adquisitivo; U9 arquitectura y conservación del patrimonio. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U6.
-- Manifiesto B1 planificado para 50 unidades; U1–U9 registradas como borrador. Tests cubren cinco lecciones, 12 términos, 16 ejercicios, cuatro tipos, escritura guiada y duplicados exactos frente a A1/A2/B1 previo. CI pre-merge: Regression #46292484614 success (112/112; Offline quality reports 10/10), TypeScript #46292484656 success; sin reviews ni hilos pendientes. No se detectaron ejecuciones post-merge; Pages no verificado.
+- Bloque B1 U10–U12 en rama `feat/french-b1-u10-u12-20261129`: U10 instituciones y participación ciudadana; U11 migración, integración y diversidad cultural; U12 emprendimiento e innovación. Añade 36 términos, 15 lecciones y 48 ejercicios; auditoría de duplicados A1/A2/B1 U1–U9 registrada.
+- Manifiesto B1 planificado para 50 unidades; U1–U12 registradas como borrador. Tests cubren cinco lecciones, 12 términos, 16 ejercicios, cuatro tipos, escritura guiada y duplicados exactos frente a A1/A2/B1 previo. PR de U10–U12 en validación; CI pendiente.
 - Mantener francés deshabilitado y los términos `not_checked`; no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
-- Siguiente: continuar Francés B1 U10–U12, evitando solapamientos temáticos y léxicos frente a A1/A2/U1–U9.
+- Siguiente: validar y fusionar U10–U12; después continuar Francés B1 U13–U15 sin solapamientos temáticos ni léxicos.
 
-Fuentes: PR #1044/#1046/#1047/#1048/#1049/#1050/#1051 y Actions #46288836153/#46288836051/#46289602550/#46289602545/#46290450732/#46290450871/#46291488662/#46291488739/#46292484614/#46292484656; rama actual; 29 nov 2026.
+Fuentes: PR #1044/#1046/#1047/#1048/#1049/#1050/#1051/#1052 y Actions #46288836153/#46288836051/#46289602550/#46289602545/#46290450732/#46290450871/#46291488662/#46291488739/#46292484614/#46292484656; rama actual; 29 nov 2026.
 
 ## 2026-11-29 — BS-ADS fases 1–4 integradas; fase 5 en PR
 - PR #1035–#1038 integradas; último merge #1038: becbc7f. OpenRouter Free sigue opt-in y desactivado por defecto. Fase 4 añade orquestación proposal-only y ledger local (10/min, 40/día, 8/ejecución). Fase 5 añade verificación determinista con evidencia SHA-256 y aprobación humana obligatoria para riesgos medium/high/critical; sin activación de proveedor ni cambios al runtime educativo.

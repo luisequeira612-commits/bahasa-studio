@@ -19,10 +19,16 @@ export async function validateProposalFile(inputPath, root = process.cwd()) {
     throw new TypeError("--input debe ser una ruta relativa dentro del repositorio");
   }
   const absoluteRoot = await realpath(resolve(root));
-  const absoluteInput = await realpath(resolve(absoluteRoot, inputPath));
-  const pathFromRoot = relative(absoluteRoot, absoluteInput);
-  if (!pathFromRoot || pathFromRoot === ".." ||
-      pathFromRoot.startsWith(".." + sep) || isAbsolute(pathFromRoot)) {
+  const unresolvedInput = resolve(absoluteRoot, inputPath);
+  const lexicalPath = relative(absoluteRoot, unresolvedInput);
+  if (!lexicalPath || lexicalPath === ".." ||
+      lexicalPath.startsWith(".." + sep) || isAbsolute(lexicalPath)) {
+    throw new Error("La ruta de propuesta debe permanecer dentro del repositorio");
+  }
+  const absoluteInput = await realpath(unresolvedInput);
+  const resolvedPath = relative(absoluteRoot, absoluteInput);
+  if (!resolvedPath || resolvedPath === ".." ||
+      resolvedPath.startsWith(".." + sep) || isAbsolute(resolvedPath)) {
     throw new Error("La ruta de propuesta debe permanecer dentro del repositorio");
   }
   const source = await readFile(absoluteInput, "utf8");

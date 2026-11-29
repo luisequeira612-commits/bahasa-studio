@@ -26,9 +26,9 @@ function buildSequentialTasks(definitions) {
 }
 
 function defaultTasksForObjective(objective) {
-  const audit = /\b(auditar|auditor[ií]a|revisar|diagnosticar|detectar|estado actual|problemas)\b/i.test(objective);
-  const improve = /\b(mejorar|optimizar|refactorizar|fortalecer|ampliar)\b/i.test(objective);
   const curriculum = /\b(curr[ií]culo|idioma|lecci[oó]n|unidad|curso|nivel)\b/i.test(objective);
+  const audit = !curriculum && /\b(auditar|auditor[ií]a|revisar|diagnosticar|detectar|estado actual|problemas)\b/i.test(objective);
+  const improve = !curriculum && /\b(mejorar|optimizar|refactorizar|fortalecer|ampliar)\b/i.test(objective);
 
   if (audit) {
     return buildSequentialTasks([

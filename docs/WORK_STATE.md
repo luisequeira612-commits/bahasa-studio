@@ -396,5 +396,15 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - U19 avisos e instrucciones; U20 normas y trámites; U21 mensajes y llamadas.
 - Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U18, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
 - Manifiesto A2: U1–U21 en siete bloques; `draft:true`; italiano permanece `available:false`.
+- Validación final del HEAD `3c0839af2d1754b5939453c3a1111bbe367d01d5`: Regression #46219163832, TypeScript #46219163860 y Offline quality reports job 141209835295 success; PR #1008 fusionada como `575f872c6b3ac60e0a724b67405538f855699341`.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Italiano A2 U22–U24 en implementación
+- Rama activa: `feat/italian-a2-u22-u24-20261129`, basada en el merge commit de #1008 `575f872c6b3ac60e0a724b67405538f855699341`.
+- Alcance: `languages/it/curriculum/a2/units-22-24.js`, manifiesto A2, `tests/italian-a2-u22-u24.test.cjs`, `package.json`, `MEMORY.md` y este documento.
+- U22 opiniones y explicaciones; U23 experiencias y posibilidades; U24 proyecto integrado y repaso A2.
+- Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U21, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
+- Manifiesto A2: U1–U24 en ocho bloques; `draft:true`; italiano permanece `available:false`.
 - Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

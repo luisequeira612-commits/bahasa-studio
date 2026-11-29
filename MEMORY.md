@@ -1332,3 +1332,13 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Auditoría estructural previa: 3 unidades completas; 12 vocablos, 5 lecciones y 15 ejercicios por unidad; sin repasos prematuros ni ejercicios sin introducción; sin duplicados exactos contra U1–U21; las 12 actividades `order` se alinean con su vocabulario objetivo; todos los prompts `fill` contienen hueco.
 - Manifiesto preparado para U1–U24; mantener `draft:true`, francés `available:false`, vocabulario `not_checked`. No afirmar revisión nativa ni certificación DELF/MCER.
 - Alcance curricular y documentación: no tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Francés A1 U1–U24 completo estructuralmente
+- PR [#1020](https://github.com/luisequeira612-commits/bahasa-studio/pull/1020) fusionada por squash en `main`; merge commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`, verificado como HEAD de `main`.
+- CI pre-merge del HEAD `95f0be598a4596d2803e4cfd50556a2983b5d9b1`: Regression #46231598775 success (incluye pruebas locales, fase 5B, E2E real y assessment); TypeScript #46231598808 success; Offline quality reports job 141248391679 success. Sin reviews, hilos ni comentarios pendientes.
+- Francés A1 queda integrado U1–U24: 24 unidades, 120 lecciones explícitas, 288 entradas léxicas y 360 ejercicios de unidad. Cada unidad mantiene cinco lecciones, 12 vocablos y 15 ejercicios en cuatro modalidades.
+- U22 salud y consultas; U23 celebraciones e invitaciones; U24 semana y próximos planes. Las nuevas 36 entradas siguen `verification.status:'not_checked'`. No hay revisión lingüística nativa ni certificación DELF/MCER.
+- El manifiesto conserva `draft:true`; francés sigue `available:false`. La finalización es estructural y curricular interna, no una autorización para activar el idioma.
+- Sin cambios a runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente etapa: definir el alcance y la secuencia de francés A2 antes de crear sus bloques. No asumir el número de unidades sin revisar los objetivos y la progresión; mantener el idioma deshabilitado.

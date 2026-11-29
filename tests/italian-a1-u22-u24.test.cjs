@@ -30,7 +30,7 @@ test('Italian A1 U22-U24 contain five explicit lessons and 12 new unverified voc
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar);
    assert.ok(lesson.exercises.length>=3,unit.id+' lesson '+(i+1));
    for(const id of lesson.vocabIds)assert.ok(unit.vocab.some(x=>x.id===id),id);
-   for(const id of lesson.reviewVocabIds||[]){assert.match(id,/^it_a1_u(?:[1-9]|1[0-9]|2[01])_v\d{2}$/,'review must come from an earlier unit');assert.ok(!id.startsWith(unit.id+'_v'),'review cannot reuse current-unit vocabulary: '+id);}
+   for(const id of lesson.reviewVocabIds||[]){const match=id.match(/^it_a1_u(\d+)_v\d{2}$/);assert.ok(match,'review ID must use the Italian A1 vocabulary format: '+id);assert.ok(Number(match[1])<unit.unitNumber,'review must come from an earlier unit: '+id);assert.ok(!id.startsWith(unit.id+'_v'),'review cannot reuse current-unit vocabulary: '+id);}
    const available=new Set([...introduced,...lesson.vocabIds,...(lesson.reviewVocabIds||[])]);
    for(const exercise of lesson.exercises)assert.ok(available.has(exercise.vocabId),unit.id+' premature exercise '+exercise.vocabId);
    for(const id of lesson.vocabIds)introduced.add(id);

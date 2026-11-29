@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
-  ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, createVerificationEngine
+  ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, createDefaultVerificationEngine, createVerificationEngine
 } from "../autonomous/verification/verification-engine.mjs";
 
 const criterionA = "El resultado tiene evidencia local";
@@ -75,4 +78,20 @@ test("exports a closed allowlist of deterministic validator identifiers", () => 
   assert.deepEqual([...ALLOWED_VALIDATOR_IDS], [
     "curriculum-structure", "unit-contract", "repository-tests", "typecheck", "offline-quality"
   ]);
+});
+
+test("default registry executes the existing curriculum validator read-only and fails closed", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-verification-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const engine = createDefaultVerificationEngine({ root });
+  const result = await engine.verifyTask({
+    task: {
+      id: "curriculum-audit-01", risk: "low",
+      acceptanceCriteria: ["El validador curricular no detecta errores"],
+      verificationPlan: [{ criterion: "El validador curricular no detecta errores", validatorId: "curriculum-structure" }]
+    }
+  });
+  assert.equal(result.status, "failed");
+  assert.match(result.checks[0].evidence, /LANGUAGE_MANAGER_LOAD_FAILED/);
+  assert.equal(result.checks[0].validatorId, "curriculum-structure");
 });

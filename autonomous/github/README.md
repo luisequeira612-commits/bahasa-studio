@@ -9,9 +9,9 @@ or merge pull requests.
 - Accepts a proposal against `main` and requires the supplied base SHA to match
   the caller's observed `main` SHA.
 - Limits a plan to 12 unique file paths.
-- Restricts proposal paths to `autonomous/` and `tests/`.
+- Restricts proposal paths to `autonomous/github/` and `tests/`.
 - Rejects application, curriculum, audio, Service Worker, package/dependency,
-  IndexedDB, and backup-related paths.
+  IndexedDB, backup-related, policy, orchestration, and verification paths.
 - Hashes proposed text and the normalized manifest with SHA-256.
 - Returns `ready_for_human_review` or `stale_base`.
 - Always reports `writesPerformed: false`.

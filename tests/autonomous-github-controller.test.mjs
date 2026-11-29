@@ -47,6 +47,25 @@ test("controller rejects protected application and curriculum paths", () => {
   }
 });
 
+test("controller only allows GitHub-controller and test proposal directories", () => {
+  for (const path of [
+    "autonomous/policy.json",
+    "autonomous/orchestration/runner.mjs",
+    "autonomous/verification/engine.mjs",
+    "autonomous/README.md",
+    "autonomous/github/../../policy.json"
+  ]) {
+    assert.throws(() => controller.dryRun({
+      baseRef: "main", baseSha: SHA, observedMainSha: SHA,
+      changes: [{ path, action: "add", content: "x" }]
+    }), undefined, path);
+  }
+  assert.equal(controller.dryRun({
+    baseRef: "main", baseSha: SHA, observedMainSha: SHA,
+    changes: [{ path: "autonomous/github/controller.test.mjs", action: "add", content: "x" }]
+  }).status, "ready_for_human_review");
+});
+
 test("controller rejects non-main bases, invalid actions, duplicate paths and oversized plans", () => {
   assert.throws(() => controller.dryRun({
     baseRef: "develop", baseSha: SHA, observedMainSha: SHA,

@@ -24,7 +24,7 @@ function safePath(value) {
   const path = requireText(value, "change.path", 240);
   if (path.startsWith("/") || path.includes("\\") ||
       path.split("/").some((part) => !part || part === "." || part === "..") ||
-      !/^(autonomous|tests)\/[a-zA-Z0-9._/-]+$/.test(path) ||
+      !/^(?:autonomous\/github|tests)\/[a-zA-Z0-9._/-]+$/.test(path) ||
       PROTECTED_PATHS.some((pattern) => pattern.test(path))) {
     throw new Error("Path is outside the GitHub controller's safe proposal scope: " + path);
   }

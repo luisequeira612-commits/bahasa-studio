@@ -37,6 +37,17 @@ node scripts/autonomous-plan.mjs --input autonomous/request.json
 
 Salida predeterminada: `artifacts/autonomous/plan.json`.
 
+## Descomposición determinista de objetivos
+
+Cuando la entrada no incluye una lista explícita de tareas, el Planner genera una descomposición local según el tipo de objetivo:
+
+- Auditoría/diagnóstico: alcance y evidencia, arquitectura y seguridad, currículo/catálogo, pruebas/CI, priorización y recomendación.
+- Mejora/optimización: línea base, brechas, alternativas y plan de implementación/verificación.
+- Currículo/idiomas: estado curricular, progresión, calidad y propuesta verificable.
+- Otros objetivos: alcance, investigación, descomposición y validación.
+
+La selección se basa en reglas y plantillas locales; no usa IA, red ni proveedores. Cada tarea tiene criterios de aceptación y dependencias explícitas. Las propuestas que puedan conducir a cambios requieren aprobación humana; el modo permanece en `planning_only`. Si se suministra `tasks` explícitamente, el Planner conserva esas tareas en lugar de sustituirlas.
+
 ## Generar memoria del proyecto
 ```bash
 node scripts/autonomous-memory.mjs --branch main --commit-sha "<sha-de-main>"

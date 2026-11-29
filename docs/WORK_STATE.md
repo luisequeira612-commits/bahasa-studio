@@ -460,3 +460,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Nueva rama `feat/french-a1-u19-u21-20261129-main`, creada desde el merge commit #1018. U19 rutina diaria; U20 tiempo y estaciones; U21 ciudad y direcciones. Incluye bloque curricular, manifiesto U1–U21, prueba estructural y registro `quality:tests`.
 - Revisar que cada ejercicio corresponda al vocabulario objetivo y que los repasos sean posteriores a la introducción; después abrir PR y exigir regresión, TypeScript y calidad offline en verde antes de fusionar.
 - Guardrails: no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias; no activar francés ni marcar contenido revisado.
+
+
+## 2026-11-29 — Francés A1 U19–U21 fusionado; bloque final U22–U24
+- PR #1019 fusionada por squash en `main`; merge commit `4d0b2b824c414ec0771cbc4e1ad2370c8d97bcc7`, verificado como HEAD.
+- CI pre-merge del HEAD `a30091a902ad24c09b954f49fdc86b0c74179b44`: Regression #46230906916 success; TypeScript #46230906920 success; Offline quality reports job 141246245911 success. La fase 5B, E2E real y pruebas de assessment terminaron success. PR sin reviews, hilos ni comentarios pendientes.
+- Se estabilizó `tests/learning-screen-phase-5b.e2e.test.cjs`: el test ahora espera la finalización del primer `App.updateSrsView` iniciado por la navegación antes de inyectar la recomendación SRS. La regresión original fallaba por una carrera de sincronización, no por el currículo. No se cambió runtime ni motor SRS.
+- Francés A1 U1–U21 integrado: 21 unidades, 105 lecciones, 252 vocablos `not_checked`, 315 ejercicios. U19 rutina diaria; U20 tiempo y estaciones; U21 ciudad y direcciones. Cinco lecciones, 12 vocablos y 15 ejercicios por unidad.
+- Manifiesto `draft:true`; francés `available:false`. Sin revisión nativa/certificación DELF/MCER. No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Próximo trabajo: crear U22–U24 en rama nueva desde `main`; completar 24/24 unidades sin activar francés. Verificar correspondencia pedagógica, secuencia de repaso, CI completo y despliegue post-merge antes de declarar el cierre.
+- CI post-merge para `4d0b2b824c414ec0771cbc4e1ad2370c8d97bcc7`: Regression #46231130446 estaba en cola; TypeScript #46231130473 y Pages #46231130035 en curso al último chequeo.

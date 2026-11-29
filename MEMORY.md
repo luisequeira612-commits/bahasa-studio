@@ -1363,3 +1363,10 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Test `tests/french-a2-u4-u6.test.cjs` registrado en `quality:tests`; también se amplía el test U1–U3 para esperar manifiesto U1–U6.
 - Todo vocabulario `verification.status:'not_checked'`; no afirmar revisión nativa ni certificación DELF/MCER. Sin cambios de runtime, idiomas activos, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).
+
+
+## 2026-11-29 — Francés A2 U4–U6 integrado
+- PR #1023 fusionada por squash en `59e7f6fd649251ffe63baf8771e4bb2e13c047f0`; bloque U4–U6 y manifiesto A2 U1–U6 ya están en main.
+- U4 compras de alimentos/cantidades; U5 ropa/estilos/comparaciones; U6 síntomas/necesidades en consulta. El A2 suma ahora seis unidades, 30 lecciones, 72 vocablos y 90 ejercicios de unidad.
+- CI de la PR #1023: Regression #46233451988 success, TypeScript #46233451997 success y Offline quality reports success. CI post-merge de main aún pendiente.
+- Todo francés A2 sigue `draft:true`, `available:false`, vocabulario `not_checked`; sin revisión nativa ni certificación DELF/MCER.

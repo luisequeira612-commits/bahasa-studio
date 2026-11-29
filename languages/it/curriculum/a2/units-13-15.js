@@ -54,7 +54,7 @@ const u13=makeUnit(13,'Unidad 13: Recuerdos de la infancia','Cuenta cómo eran t
 ['Lección 5: Visitas y vacaciones','Describe visitas familiares y costumbres durante las vacaciones.','Andare a trovare y passare le vacanze se conjugan en imperfetto para hábitos pasados; avere l’abitudine di introduce una costumbre.',[9,10,11],['it_a2_u5_v10']]
 ]);
 const u14=makeUnit(14,'Unidad 14: Cómo eran las personas','Describe el aspecto físico y el carácter de familiares y personas conocidas en el pasado.','Se amplía el imperfetto de essere y avere para descripciones: era alto, aveva i capelli ricci. Se practica la concordancia de adjetivos y la expresión assomigliare a.',{title:'Era y aveva describen el pasado','detail:'El imperfetto de essere es ero, eri, era…; el de avere es avevo, avevi, aveva… Se usan para describir características y estados en el pasado.'},[
-['l’aspetto fisico','el aspecto físico','Da giovane aveva un aspetto fisico sportivo.','De joven tenía un aspecto físico atlético.'],
+['l’aspetto fisico','el aspecto físico','Il suo aspetto fisico era molto diverso.','De joven tenía un aspecto físico atlético.'],
 ['i capelli ricci','el pelo rizado','Aveva i capelli ricci e scuri.','Tenía el pelo rizado y oscuro.'],
 ['i capelli lisci','el pelo liso','Da bambina portava i capelli lisci.','De niña llevaba el pelo liso.'],
 ['gli occhi castani','los ojos castaños','Mia nonna aveva gli occhi castani.','Mi abuela tenía los ojos castaños.'],
@@ -82,7 +82,7 @@ const u15=makeUnit(15,'Unidad 15: Una historia en el pasado','Narra una anécdot
 ['per caso','por casualidad','Ho trovato le chiavi per caso.','Encontré las llaves por casualidad.'],
 ['succedere','suceder / ocurrir','Che cosa è successo ieri?','¿Qué ocurrió ayer?'],
 ['accorgersi di','darse cuenta de','Mi sono accorto dell’errore.','Me di cuenta del error.'],
-['dimenticare','olvidar','Avevo dimenticato l’indirizzo.','Había olvidado la dirección.'],
+['dimenticare','olvidar','Ho dimenticato l’indirizzo.','Había olvidado la dirección.'],
 ['ricordarsi di','acordarse de','Mi sono ricordato dell’appuntamento.','Me acordé de la cita.'],
 ['rimanere','quedarse / permanecer','Siamo rimasti a casa per la pioggia.','Nos quedamos en casa por la lluvia.'],
 ['alla fine','al final','Alla fine siamo tornati a casa.','Al final volvimos a casa.']
@@ -90,7 +90,7 @@ const u15=makeUnit(15,'Unidad 15: Una historia en el pasado','Narra una anécdot
 ['Lección 1: Dos acciones al mismo tiempo','Describe una acción en curso cuando ocurre otra.','Mentre introduce el contexto en imperfetto; el evento puntual suele ir en passato prossimo.',[0,1],['it_a2_u1_v04']],
 ['Lección 2: Un hecho inesperado','Ordena los momentos en que ocurre algo inesperado.','All’improvviso y a un certo punto sitúan un evento; è iniziato y abbiamo sentito son passato prossimo.',[2,3],['it_a2_u7_v04']],
 ['Lección 3: Suerte y casualidad','Explica si algo ocurrió por suerte o por casualidad.','Per fortuna y per caso son expresiones adverbiales con significados distintos.',[4,5],['it_a2_u9_v04']],
-['Lección 4: Darse cuenta y olvidar','Cuenta qué notaste y qué habías olvidado.','Accorgersi di es pronominal; dimenticare es transitivo. Se contrastan mi sono accorto y avevo dimenticato.',[6,7,8],['it_a2_u11_v01']],
+['Lección 4: Darse cuenta y olvidar','Cuenta qué notaste y qué olvidaste.','Accorgersi di es pronominal; dimenticare es transitivo. Se contrastan mi sono accorto y ho dimenticato.',[6,7,8],['it_a2_u11_v01']],
 ['Lección 5: Recordar y terminar una historia','Explica qué recordaste, dónde te quedaste y cómo terminó la historia.','Ricordarsi di es pronominal; rimanere forma siamo rimasti; alla fine introduce el desenlace.',[9,10,11],['it_a2_u12_v08']]
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

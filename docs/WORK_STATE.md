@@ -1,6 +1,6 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — Francés A2 completo; Francés B1 U1–U15 integrado
+## 2026-11-29 — Francés A2 completo; Francés B1 U1–U15 integrado y U16–U18 en preparación
 - PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
 - Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.
 - PR [#1047](https://github.com/luisequeira612-commits/bahasa-studio/pull/1047) fusionada por squash; merge commit `222e6809ded85d7908d232e7db5197c5d17d83ef`. B1 U1 experiencias y cambios de vida; U2 argumentación matizada; U3 procesos y funcionamiento. 36 términos, 15 lecciones y 48 ejercicios con MC, traducción, ordenación y producción guiada.
@@ -8,11 +8,12 @@
 - PR [#1051](https://github.com/luisequeira612-commits/bahasa-studio/pull/1051) fusionada por squash; merge commit `7fbb6a8ead4964fa50c3ea887f053bc8326ce732`. U7 urbanismo y movilidad; U8 economía cotidiana y poder adquisitivo; U9 arquitectura y conservación del patrimonio. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U6.
 - PR [#1053](https://github.com/luisequeira612-commits/bahasa-studio/pull/1053) fusionada por squash; merge commit `7f6d71f14a096612413ce446ce2f8578a3b7092f`. U10 instituciones y participación ciudadana; U11 migración, integración y diversidad cultural; U12 emprendimiento e innovación. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U9.
 - PR [#1055](https://github.com/luisequeira612-commits/bahasa-studio/pull/1055) fusionada por squash; merge commit `1486d1715af69c7240640b82402fd503c3ddd92d`. U13 formación continua; U14 salud pública y prevención; U15 estrés, emociones y relaciones equilibradas. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U12.
-- Manifiesto B1 planificado para 50 unidades; U1–U15 registradas como borrador. Tests cubren cinco lecciones, 12 términos, 16 ejercicios, cuatro tipos, escritura guiada y duplicados exactos frente a A1/A2/B1 previo. CI pre-merge: Regression #46294465322 success (112/112; Offline quality reports 10/10), TypeScript #46294465286 success; sin reviews ni hilos pendientes. No se detectaron ejecuciones post-merge; Pages no verificado.
+- Bloque U16–U18 en rama `feat/french-b1-u16-u18-20261129`: U16 justicia y procedimientos legales; U17 industria y cadenas de suministro; U18 agricultura y seguridad alimentaria. Añade 36 términos, 15 lecciones y 48 ejercicios; test de duplicados exactos compara A1/A2 y B1 U1–U15.
+- Manifiesto B1 planificado para 50 unidades; U1–U18 registradas como borrador. El nuevo bloque U16–U18 añade 36 términos `not_checked`, 15 lecciones y 48 ejercicios; pruebas cubren secuencia, recuperación activa, cuatro tipos, escritura guiada y duplicados exactos contra A1/A2/B1 U1–U15. PR/CI del bloque U16–U18 pendientes.
 - Mantener francés deshabilitado y los términos `not_checked`; no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
-- Siguiente: continuar Francés B1 U16–U18, evitando solapamientos temáticos y léxicos frente a A1/A2/U1–U15.
+- Siguiente: validar y fusionar Francés B1 U16–U18; después diseñar U19–U21 sin solapamientos frente a A1/A2/U1–U18.
 
-Fuentes: PR #1044/#1046/#1047/#1048/#1049/#1050/#1051/#1052/#1053/#1054/#1055 y Actions #46288836153/#46288836051/#46289602550/#46289602545/#46290450732/#46290450871/#46291488662/#46291488739/#46292484614/#46292484656/#46293470363/#46293470366/#46294465322/#46294465286; rama actual; 29 nov 2026.
+Fuentes: PR #1044/#1046/#1047/#1048/#1049/#1050/#1051/#1052/#1053/#1054/#1055/#1056 y Actions #46288836153/#46288836051/#46289602550/#46289602545/#46290450732/#46290450871/#46291488662/#46291488739/#46292484614/#46292484656/#46293470363/#46293470366/#46294465322/#46294465286; rama actual; 29 nov 2026.
 
 ## 2026-11-29 — BS-ADS fase 5 en PR; fases 1–4 integradas
 

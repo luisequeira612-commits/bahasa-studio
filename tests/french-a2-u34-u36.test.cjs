@@ -52,13 +52,13 @@ test('French A2 U34-U36 keep distinct vocabulary and editorial guardrails',()=>{
  assert.ok(units[1].vocab.some(w=>w.target==='hors ligne'));
  assert.ok(units[2].vocab.some(w=>w.target==='respectueux de l’environnement'));
 });
-test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
+test('French A2 manifest registers U1-U40 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.A2;
  assert.equal(manifest.totalUnits,40);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:36},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:40},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='34-36'&&b.path.endsWith('units-34-36.js')));
 });

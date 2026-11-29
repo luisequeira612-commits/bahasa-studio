@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlan } from "../autonomous/core/planner.mjs";
+import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 import {
   createAgentRun, getReadyAgentTasks, startAgentTask,
   recordAgentOutcome, recordTaskVerification, AGENT_CAPABILITIES
@@ -10,8 +11,18 @@ const policy = { orchestration: { maxRetriesPerTask: 2, maxConcurrentAgents: 1 }
 function plan(tasks) {
   return createPlan({ objective: "Probar orquestación segura", tasks });
 }
-function task(title, kind, dependsOn = []) {
-  return { title, description: "Realizar la tarea " + title, kind, dependsOn, risk: "low", acceptanceCriteria: ["Informe verificable"] };
+function task(title, kind, dependsOn = [], risk = "low") {
+  return {
+    title, description: "Realizar la tarea " + title, kind, dependsOn, risk,
+    acceptanceCriteria: ["Informe verificable"],
+    verificationPlan: [{ criterion: "Informe verificable", validatorId: "repository-tests" }]
+  };
+}
+const verificationEngine = createVerificationEngine({
+  validators: { "repository-tests": async () => ({ passed: true, evidence: "node --test: deterministic fixture passed" }) }
+});
+async function verified(task) {
+  return verificationEngine.verifyTask({ task });
 }
 function makeRun(tasks) {
   return createAgentRun({ plan: plan(tasks), policy, runId: "test-run" });
@@ -44,20 +55,17 @@ test("rejects dependency cycles and invalid plans", () => {
   }), /planning_only/);
 });
 
-test("only schedules tasks whose dependencies have completed", () => {
+test("only schedules tasks whose dependencies have completed", async () => {
   const run = makeRun([task("Research", "research"), task("Build", "implementation", ["research-01"])]);
   assert.deepEqual(getReadyAgentTasks(run).map((item) => item.id), ["research-01"]);
   startAgentTask(run, "research-01");
   recordAgentOutcome(run, "research-01", { status: "draft", summary: "Evidence gathered" });
   assert.deepEqual(getReadyAgentTasks(run), []);
-  recordTaskVerification(run, "research-01", {
-    authority: "deterministic", status: "passed",
-    checks: [{ criterion: "Informe verificable", status: "passed", evidence: "Test evidence ref A" }]
-  });
+  recordTaskVerification(run, "research-01", await verified(run.tasks[0]));
   assert.deepEqual(getReadyAgentTasks(run).map((item) => item.id), ["build-02"]);
 });
 
-test("agent output is always unverified until deterministic verification passes", () => {
+test("agent output is always unverified until deterministic verification passes", async () => {
   const run = makeRun([task("Audit", "audit")]);
   startAgentTask(run, "audit-01");
   const item = recordAgentOutcome(run, "audit-01", {
@@ -66,12 +74,9 @@ test("agent output is always unverified until deterministic verification passes"
   assert.equal(item.status, "awaiting_verification");
   assert.equal(item.result.trust, "unverified_agent_output");
   assert.throws(() => recordTaskVerification(run, "audit-01", {
-    authority: "agent", status: "passed", checks: []
-  }), /deterministic/);
-  recordTaskVerification(run, "audit-01", {
-    authority: "deterministic", status: "passed",
-    checks: [{ criterion: "Informe verificable", status: "passed", evidence: "Automated test output" }]
-  });
+    authority: "deterministic", status: "passed", checks: []
+  }), /verification engine/);
+  recordTaskVerification(run, "audit-01", await verified(item));
   assert.equal(run.status, "completed");
 });
 
@@ -89,13 +94,12 @@ test("bounds retries and blocks a task after its retry budget is consumed", () =
   assert.throws(() => startAgentTask(run, "audit-01"), /not queued/);
 });
 
-test("requires evidence for every acceptance criterion before completing a task", () => {
+test("requires evidence for every acceptance criterion before completing a task", async () => {
   const run = makeRun([task("Audit", "audit")]);
   startAgentTask(run, "audit-01");
   recordAgentOutcome(run, "audit-01", { status: "draft", summary: "Draft" });
-  const item = recordTaskVerification(run, "audit-01", {
-    authority: "deterministic", status: "passed", checks: []
-  });
+  const failedEngine = createVerificationEngine({ validators: { "repository-tests": async () => ({ passed: false, evidence: "No passing test evidence" }) } });
+  const item = recordTaskVerification(run, "audit-01", await failedEngine.verifyTask({ task: run.tasks[0] }));
   assert.equal(item.verification.status, "failed");
   assert.equal(item.status, "queued");
 });

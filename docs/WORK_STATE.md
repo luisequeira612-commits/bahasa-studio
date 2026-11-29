@@ -308,9 +308,10 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Regresión unificada renombrada a `tests/italian-a1-u1-u18.test.cjs` e incluida en `quality:tests`.
 - PR [#999](https://github.com/luisequeira612-commits/bahasa-studio/pull/999) abierta. Tras corregir el orden de vocabulario de U18, el head `7eaddfb99b2aa293ba6e3503e873d61d3b052c46` tiene TypeScript success; regresión está en instalación de Chromium y calidad offline en cierre de job. No fusionar hasta que todos los gates del último head estén verdes. Sin cambios a `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 
-## 2026-11-28 — Italiano A1 U19–U21 en implementación
-- PR #999 fusionada por squash en main: `3a4617bc68a4b545941734905a9eb63a0de67bbf`. Regression E2E, TypeScript y Offline quality reports completados en success; sin reviews ni hilos pendientes.
-- Rama activa `feat/italian-a1-u19-u21-20261128`, basada en el merge commit #999.
-- U19 viajes y alojamiento; U20 indicaciones e imperativo informal; U21 invitaciones, disponibilidad y citas.
-- Cada unidad contiene 12 entradas léxicas `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad. Manifiesto A1 ampliado a siete bloques; regresión integrada U1–U21.
-- Italiano conserva `available:false` y `draft:true`; no se cambia runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI.
+## 2026-11-28 — Italiano A1 U19–U21 fusionadas; U22–U24 en implementación
+- PR #1000 (U19–U21) fusionada por squash en `main`: `6d2ec8b1ad440087fdc528a1488a7d57a1920eea`. Regression E2E (112/112 steps), TypeScript y reportes de calidad offline completados en success; sin reviews ni hilos pendientes.
+- U19 viajes y alojamiento; U20 indicaciones e imperativo informal; U21 invitaciones, disponibilidad y citas. Cada unidad contiene 12 entradas léxicas `not_checked`, cinco lecciones explícitas y 15 ejercicios de unidad.
+- Nueva rama `feat/italian-a1-u22-u24-20261128`, creada desde el merge commit anterior.
+- U22 servicios y gestiones; U23 mensajes y comunicación; U24 comunicación cotidiana integrada y cierre didáctico A1. Cada unidad incluye 12 entradas `not_checked`, cinco lecciones explícitas y 15 ejercicios.
+- Manifiesto A1 se amplía a 24 unidades publicadas en ocho bloques; italiano conserva `available:false` y `draft:true`. Se añade regresión específica U22–U24 a `quality:tests`.
+- No cambiar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. La revisión lingüística humana y la verificación de vocabulario siguen pendientes; no afirmar certificación CILS/MCER.

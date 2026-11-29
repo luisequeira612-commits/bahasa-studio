@@ -5,20 +5,23 @@ const tr=(vocabId,prompt,answer)=>({vocabId,type:'translate_es_target',prompt,an
 const mc=(vocabId,prompt,options,answer)=>({vocabId,type:'mc',prompt,options,answer,explanation:'Práctica estructural; pendiente de cotejo lingüístico.'});
 const fill=(vocabId,prompt,answer)=>({vocabId,type:'fill',prompt,answer,acceptedAnswers:[answer],answerLanguage:'it',explanation:'Completa la frase.'});
 const order=(vocabId,prompt,words,correctOrder)=>({vocabId,type:'order',prompt,words,correctOrder,explanation:'Ordena la frase.'});
-function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs,reviewIds){
+const reviewAnswers={'it_a1_u7_v12':'data','it_a1_u15_v01':'tempo libero','it_a1_u19_v01':'viaggio','it_a1_u19_v03':'albergo','it_a1_u19_v06':'passaporto','it_a1_u20_v02':'percorso','it_a1_u20_v03':'incrocio','it_a1_u20_v05':'dritto','it_a1_u21_v02':'invito','it_a1_u21_v05':'appuntamento','it_a1_u21_v06':'libero','it_a1_u21_v07':'occupato'};
+function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
  const vocab=words.map((w,i)=>v('it_a1_u'+number+'_v'+String(i+1).padStart(2,'0'),...w));
  const ids=vocab.map(x=>x.id);
  const lessons=lessonSpecs.map((s,i)=>{
   const own=s[3].map(index=>ids[index]);
   const reviews=s[4]||[];
-  const exercises=[...own.map(id=>tr(id,'Traduce «'+vocab[ids.indexOf(id)].esp+'».',vocab[ids.indexOf(id)].target)),...reviews.map(id=>tr(id,'Recupera el vocabulario anterior.',''))];
-  exercises.push(fill(own[0],'Completa: '+vocab[ids.indexOf(own[0])].ex,vocab[ids.indexOf(own[0])].target));
+  const exercises=[...own.map(id=>tr(id,'Traduce «'+vocab[ids.indexOf(id)].esp+'».',vocab[ids.indexOf(id)].target)),...reviews.map(id=>tr(id,'Traduce «'+(reviewAnswers[id]||'vocabulario anterior')+'».',reviewAnswers[id]||'revisar'))];
+  const first=vocab[ids.indexOf(own[0])];
+  const gap=first.ex.replace(new RegExp(first.target,'i'),'___');
+  exercises.push(fill(own[0],'Completa: '+gap,first.target));
   return {title:s[0],objective:s[1],grammar:s[2],vocabIds:own,reviewVocabIds:reviews,exercises};
  });
  return {unitNumber:number,id:'it_a1_u'+number,title,desc,grammar,trap,vocab,lessons,exercises:[
   ...vocab.map(x=>tr(x.id,'Traduce «'+x.esp+'».',x.target)),
-  order(ids[0],'Ordena: «'+vocab[0].exEsp+'».',[vocab[0].target,'Il','è'],['Il','è',vocab[0].target]),
-  fill(ids[1],'Completa: '+vocab[1].ex,vocab[1].target),
+  order(ids[0],'Ordena la frase: «'+vocab[0].exEsp+'».',vocab[0].ex.split(' '),vocab[0].ex.split(' ')),
+  fill(ids[1],'Completa: '+vocab[1].ex.replace(new RegExp(vocab[1].target,'i'),'___'),vocab[1].target),
   mc(ids[2],'¿Qué significa '+vocab[2].target+'?',[vocab[2].esp,'otra palabra','ninguna'],0)
  ]};
 }

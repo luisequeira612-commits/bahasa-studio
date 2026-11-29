@@ -1,13 +1,14 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — BS-ADS fases 1 y 2 integradas; fase 3 en PR
+## 2026-11-29 — BS-ADS fases 1–3 integradas; fase 4 en PR
 
-- PR #1035 (Planner + Prompt Factory) integrada por squash en main: d249688d5d32b8f4fb0d8760f580c88ff3c7e49c.
-- PR #1036 (Project Memory) integrada por squash en main: 0e0210d6e4c248314df13f7addf927bb944333f5; test, typecheck y Offline quality reports en success.
-- Fase 3: investigación de cuotas, coste y privacidad. OpenRouter Free es el primer candidato; 20 solicitudes/minuto y 50/día sin comprar créditos, con selección dinámica de modelos gratuitos.
-- PR actual: adaptador opt-in de OpenRouter Free, con ZDR obligatorio, exclusión de proveedores que recopilan datos, modelo openrouter/free, sin reintentos y con aprobación explícita por llamada.
-- El adaptador permanece desactivado: executionMode=planning_only, provider.default=none, enabled=false, networkAccess=false, sendExternalPrompts=false, allowPaid=false. No hay clave ni solicitud real a la API.
-- No cambia runtime educativo, currículo, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Próximo paso tras integrar: orquestación de agentes con presupuesto de solicitudes y herramientas aisladas.
+- PR #1035 Planner + Prompt Factory: integrada en main (`d249688d`).
+- PR #1036 Project Memory: integrada en main (`0e0210d6`).
+- PR #1037 OpenRouter Free Adapter: integrada en main (`19617ff507296316420c6b6c9e91776bae04f398`); typecheck, Regression y Offline quality reports en success.
+- Fase 4 en rama `feat/autonomous-agent-orchestration-20261129`: roles deterministas, dependencias DAG, una tarea activa, salida de agente no confiable hasta verificación determinista y reintentos limitados.
+- Ledger local de cuota con bloqueo atómico y límites conservadores: 10/minuto, 40/día UTC y 8 por ejecución; no supera el máximo gratuito documentado del proveedor. Reserva antes de una futura llamada; no hay llamadas de red en esta fase.
+- El adaptador sigue apagado: executionMode=planning_only, provider.default=none, enabled=false, networkAccess=false, sendExternalPrompts=false. No hay clave ni transmisión externa.
+- Sin herramientas, ejecución de comandos, escrituras en archivos, operaciones GitHub ni cambios al runtime/currículo/audio/SW/IndexedDB/backup v3. Sin dependencias nuevas.
 
 
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación
@@ -585,6 +586,7 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 
 - Fase 1 Planner + Prompt Factory: integrada en #1035 (`d249688d`).
 - Fase 2 Project Memory: integrada en #1036 (`0e0210d6`), snapshot local de solo lectura y hashes SHA-256.
-- Fase 3 Provider Adapters: investigación de proveedores y primera implementación opt-in en PR #1037. OpenRouter Free Router limita a modelos gratuitos; sin créditos comprados, 20 RPM y 50 RPD. El adaptador exige `data_collection=deny`, `zdr=true`, clave válida, permiso de red, permiso de transmisión externa y aprobación explícita por llamada. No reintenta ni usa herramientas.
-- El adaptador permanece inactivo en la configuración de repositorio; no se hizo ninguna llamada real ni se guardó ninguna clave. CI pendiente.
-- Siguiente: fase 4, orquestación de agentes con presupuesto compartido de solicitudes, límites por ciclo y aislamiento de herramientas. No habilitar escrituras ni cambios al producto educativo.
+- Fase 3 Provider Adapters: integrada en #1037 (`19617ff507296316420c6b6c9e91776bae04f398`). OpenRouter Free opt-in, desactivado por defecto; exige data_collection=deny y ZDR.
+- Fase 4 Agent Orchestration: implementación en PR pendiente. Roles y dependencias deterministas, serialización de agentes, resultados no confiables hasta verificación determinista, reintentos limitados y ledger de cuota local 10 RPM/40 RPD/8 por ejecución.
+- El proveedor sigue desactivado y no se realizan llamadas de red. Los agentes no tienen herramientas, acceso de escritura, ejecución de comandos ni permisos GitHub.
+- Próximo: fase 5 Verification Engine. Mantener separada la app educativa y las protecciones de runtime, currículo, audio, Service Worker, IndexedDB v1 y backup JSON v3.

@@ -20,8 +20,8 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 |---|---|---|---|
 | 1 | Planner + Prompt Factory | Planes y prompts sin proveedor IA | Integrada en main |
 | 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
-| 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | PR #1037: OpenRouter Free, desactivado |
-| 4 | Agent orchestration | Roles, dependencias y reintentos acotados | Pendiente |
+| 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Integrada en #1037; desactivada por defecto |
+| 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | PR de implementación en curso |
 | 5 | Verification engine | Validadores existentes y criterios de aceptación | Pendiente |
 | 6 | GitHub controller | Rama/PR con permisos mínimos y aprobación | Pendiente |
 | 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | Pendiente |
@@ -74,3 +74,13 @@ Ver `autonomous/README.md`.
 - Estado predeterminado: proveedor none, adaptador desactivado, red y transmisión externa deshabilitadas. No se ha configurado una cuenta/clave ni ejecutado una llamada real.
 - La cuota diaria se documenta; la futura orquestación debe aplicar un presupuesto compartido persistente antes de permitir múltiples agentes. El adaptador no intenta reintentar ante HTTP 429.
 - No se incorpora al bundle educativo ni cambia su política offline, currículo, audio, Service Worker, IndexedDB v1 o backup JSON v3.
+
+
+## Fase 4 — Agent Orchestration (PR de implementación)
+- \`autonomous/orchestration/agent-orchestrator.mjs\` asigna roles deterministas (coordinator, researcher, implementer, verifier), valida dependencias y detecta ciclos.
+- Solo una tarea/agente puede estar activa. Los agentes son proposal-only: no tienen herramientas, red, escritura, ejecución de comandos ni acciones GitHub.
+- Una salida de IA queda en \`awaiting_verification\` y se etiqueta como no verificada. Solo criterios con evidencia de validadores deterministas pueden completar una tarea y desbloquear dependencias.
+- Los reintentos son explícitos, limitados a dos por tarea y nunca automáticos ante HTTP 429.
+- \`autonomous/orchestration/request-budget.mjs\` reserva cuota en un ledger local antes de futuras llamadas. Límites del proyecto: 10 solicitudes/minuto, 40/día UTC y 8 por ejecución; el máximo está deliberadamente por debajo de la cuota publicada del proveedor.
+- El ledger usa bloqueo exclusivo y escritura atómica. Si encuentra un bloqueo existente o datos corruptos, falla de forma cerrada; no borra el ledger para recuperar cuota.
+- Esta fase no conecta el adaptador ni activa provider_assisted; no hay clave, llamada de red ni transmisión externa. La política de main continúa en planning_only.

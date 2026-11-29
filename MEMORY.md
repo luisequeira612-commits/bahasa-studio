@@ -1,6 +1,5 @@
-## 2026-11-29 — BS-ADS fases 1 y 2 integradas; fase 3 en PR
-- PR #1035 (Planner + Prompt Factory) fusionada en `d249688d`; PR #1036 (Project Memory) fusionada en `0e0210d6`. Ambas conservaron la separación total del runtime educativo.
-- Fase 3: investigación de proveedores; OpenRouter Free es el candidato inicial. PR #1037 añade un adaptador opt-in, limitado a `openrouter/free`, `data_collection: deny` y ZDR; permanece desactivado, sin clave ni llamadas reales. Sin compra de créditos, OpenRouter documenta 20 solicitudes/minuto y 50/día.
+## 2026-11-29 — BS-ADS fases 1–3 integradas; fase 4 en PR
+- PR #1035–#1037 integradas; último merge #1037: `19617ff`. OpenRouter Free sigue opt-in y desactivado por defecto. Fase 4 añade orquestación secuencial proposal-only y ledger local: 10 solicitudes/minuto, 40/día, 8/ejecución; no concede herramientas ni escrituras.
 
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en nueva PR
 - PR #1011 se fusionó por squash en `main` (`9deb2686b21e64c444cb6381a3ed71499dc86f94`). U1–U3: 5 lecciones explícitas por unidad, 12 entradas léxicas por unidad, práctica activa de repaso y tests registrados en `quality:tests`.

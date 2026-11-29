@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createPlan } from "../autonomous/core/planner.mjs";
+import {
+  createAgentRun, getReadyAgentTasks, startAgentTask,
+  recordAgentOutcome, recordTaskVerification, AGENT_CAPABILITIES
+} from "../autonomous/orchestration/agent-orchestrator.mjs";
+
+const policy = { orchestration: { maxRetriesPerTask: 2, maxConcurrentAgents: 1 } };
+function plan(tasks) {
+  return createPlan({ objective: "Probar orquestación segura", tasks });
+}
+function task(title, kind, dependsOn = []) {
+  return { title, description: "Realizar la tarea " + title, kind, dependsOn, risk: "low", acceptanceCriteria: ["Informe verificable"] };
+}
+function makeRun(tasks) {
+  return createAgentRun({ plan: plan(tasks), policy, runId: "test-run" });
+}
+
+test("assigns specialist roles but grants no write, execution, network or merge capabilities", () => {
+  const run = makeRun([
+    task("Investigar fuentes", "research"),
+    task("Implementar propuesta", "implementation"),
+    task("Verificar evidencia", "verification")
+  ]);
+  assert.deepEqual(run.tasks.map((item) => item.role), ["researcher", "implementer", "verifier"]);
+  for (const role of Object.keys(AGENT_CAPABILITIES)) {
+    assert.equal(AGENT_CAPABILITIES[role].canWrite, false);
+    assert.equal(AGENT_CAPABILITIES[role].canExecute, false);
+    assert.equal(AGENT_CAPABILITIES[role].canUseNetwork, false);
+    assert.equal(AGENT_CAPABILITIES[role].canMerge, false);
+  }
+});
+
+test("rejects dependency cycles and invalid plans", () => {
+  const cyclic = plan([
+    { ...task("First", "research", ["second-02"]) },
+    { ...task("Second", "research", ["first-01"]) }
+  ]);
+  assert.throws(() => createAgentRun({ plan: cyclic, policy, runId: "cycle" }), /cycle/i);
+  assert.throws(() => createAgentRun({
+    plan: { system: "BS-ADS", objective: "x", executionMode: "provider_assisted", tasks: [] },
+    policy, runId: "bad"
+  }), /planning_only/);
+});
+
+test("only schedules tasks whose dependencies have completed", () => {
+  const run = makeRun([task("Research", "research"), task("Build", "implementation", ["research-01"])]);
+  assert.deepEqual(getReadyAgentTasks(run).map((item) => item.id), ["research-01"]);
+  startAgentTask(run, "research-01");
+  recordAgentOutcome(run, "research-01", { status: "draft", summary: "Evidence gathered" });
+  assert.deepEqual(getReadyAgentTasks(run), []);
+  recordTaskVerification(run, "research-01", {
+    authority: "deterministic", status: "passed",
+    checks: [{ criterion: "Informe verificable", status: "passed", evidence: "Test evidence ref A" }]
+  });
+  assert.deepEqual(getReadyAgentTasks(run).map((item) => item.id), ["build-02"]);
+});
+
+test("agent output is always unverified until deterministic verification passes", () => {
+  const run = makeRun([task("Audit", "audit")]);
+  startAgentTask(run, "audit-01");
+  const item = recordAgentOutcome(run, "audit-01", {
+    status: "draft", summary: "The agent claims success", evidence: ["agent output"]
+  });
+  assert.equal(item.status, "awaiting_verification");
+  assert.equal(item.result.trust, "unverified_agent_output");
+  assert.throws(() => recordTaskVerification(run, "audit-01", {
+    authority: "agent", status: "passed", checks: []
+  }), /deterministic/);
+  recordTaskVerification(run, "audit-01", {
+    authority: "deterministic", status: "passed",
+    checks: [{ criterion: "Informe verificable", status: "passed", evidence: "Automated test output" }]
+  });
+  assert.equal(run.status, "completed");
+});
+
+test("bounds retries and blocks a task after its retry budget is consumed", () => {
+  const run = makeRun([task("Audit", "audit")]);
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    startAgentTask(run, "audit-01");
+    const item = recordAgentOutcome(run, "audit-01", {
+      status: "retryable_failure", summary: "Transient provider failure"
+    });
+    if (attempt < 3) assert.equal(item.status, "queued");
+    else assert.equal(item.status, "blocked");
+  }
+  assert.equal(run.tasks[0].attempts, 3);
+  assert.throws(() => startAgentTask(run, "audit-01"), /not queued/);
+});
+
+test("requires evidence for every acceptance criterion before completing a task", () => {
+  const run = makeRun([task("Audit", "audit")]);
+  startAgentTask(run, "audit-01");
+  recordAgentOutcome(run, "audit-01", { status: "draft", summary: "Draft" });
+  const item = recordTaskVerification(run, "audit-01", {
+    authority: "deterministic", status: "passed", checks: []
+  });
+  assert.equal(item.verification.status, "failed");
+  assert.equal(item.status, "queued");
+});

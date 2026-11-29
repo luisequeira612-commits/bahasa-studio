@@ -1229,3 +1229,8 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - El manifiesto A2 amplía el borrador a U1–U15 en cinco bloques; mantiene `draft:true` e italiano `available:false`.
 - Se añade `tests/italian-a2-u13-u15.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, no duplicación frente a A2 U1–U12, recuperación activa, contexto en ejercicios fill y orden realmente mezclado.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
+
+
+### Corrección detectada por CI
+- La primera ejecución de #1006 detectó comillas mal colocadas en la propiedad `detail` de los tres objetos `trap` (U13–U15), provocando error de sintaxis y fallo de la prueba específica al cargar el bloque.
+- Se corrigieron las tres propiedades en commit `4984e792aec35ad811689ec0f8ab5b4245aab27d`. CI del nuevo HEAD pendiente; no fusionar hasta validación completa.

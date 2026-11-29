@@ -36,19 +36,19 @@ v('fr_a2_u22_v08','avoir tort','estar equivocado','Il a tort cette fois.','Él e
 v('fr_a2_u22_v09','penser que','pensar que','Je pense que cette solution est simple.','Pienso que esta solución es sencilla.'),
 v('fr_a2_u22_v10','trouver que','considerar que','Je trouve que ce quartier est agréable.','Considero que este barrio es agradable.'),
 v('fr_a2_u22_v11','pourtant','sin embargo','Il est cher, pourtant il est populaire.','Es caro, sin embargo es popular.'),
-v('fr_a2_u22_v12','préférer','preferir','Je préfère prendre le train.','Prefiero tomar el tren.')
+v('fr_a2_u22_v12','être pour','estar a favor de','Je suis pour cette proposition.','Estoy a favor de esta propuesta.')
 ];
 const unit22=makeUnit(22,'Opiniones, acuerdos y puntos de vista','Expresa una opinión sencilla, explica preferencias y muestra acuerdo o desacuerdo de forma respetuosa.','À mon avis y selon moi introducen una opinión. Penser que y trouver que van seguidos normalmente del indicativo. Être d’accord se construye con avec o sur; avoir raison y avoir tort expresan si alguien está acertado o equivocado. Pourtant introduce un contraste.','No confundas être d’accord (estar de acuerdo) con avoir raison (tener razón); pourtant introduce contraste y no significa porque.',u22,[
 {title:'Lección 1: Dar una opinión',objective:'Introduce una opinión personal sobre un tema cotidiano.',grammar:'À mon avis y selon moi se colocan al comienzo o dentro de la frase para indicar el punto de vista.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Comprender otros puntos de vista',objective:'Explica que comprendes la opinión de otra persona.',grammar:'Un point de vue nombra la perspectiva de alguien; donner son opinion expresa compartir lo que se piensa.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Estar de acuerdo o no',objective:'Expresa acuerdo y desacuerdo con una idea.',grammar:'Être d’accord se construye con avec o sur; la negación se coloca alrededor del verbo conjugado.',fresh:[5,6],review:[1,4]},
 {title:'Lección 4: Tener razón o equivocarse',objective:'Indica si una persona está acertada o equivocada.',grammar:'Avoir raison y avoir tort se forman con avoir y un sustantivo fijo.',fresh:[7,8],review:[3,6]},
-{title:'Lección 5: Explicar y contrastar preferencias',objective:'Explica lo que piensas y compara dos ideas.',grammar:'Penser que y trouver que introducen una opinión; pourtant presenta un contraste y préférer expresa una elección.',fresh:[9,10,11],review:[5,8]}
+{title:'Lección 5: Explicar y contrastar preferencias',objective:'Explica lo que piensas y compara dos ideas.',grammar:'Penser que y trouver que introducen una opinión; pourtant presenta un contraste; être pour expresa apoyo a una propuesta.',fresh:[9,10,11],review:[5,8]}
 ]);
 const u23=[
 v('fr_a2_u23_v01','un conseil','un consejo','Merci pour ton conseil.','Gracias por tu consejo.'),
 v('fr_a2_u23_v02','conseiller','aconsejar','Je te conseille de te reposer.','Te aconsejo descansar.'),
-v('fr_a2_u23_v03','recommander','recomendar','Le médecin recommande de marcher chaque jour.','El médico recomienda caminar cada día.'),
+v('fr_a2_u23_v03','prudent','prudente','Il est prudent de garder une copie.','Es prudente guardar una copia.'),
 v('fr_a2_u23_v04','suggérer','sugerir','Je peux suggérer une autre méthode.','Puedo sugerir otro método.'),
 v('fr_a2_u23_v05','proposer','proponer','Elle propose de commencer plus tôt.','Ella propone empezar más temprano.'),
 v('fr_a2_u23_v06','il vaut mieux','es mejor','Il vaut mieux vérifier les horaires.','Es mejor comprobar los horarios.'),
@@ -59,8 +59,8 @@ v('fr_a2_u23_v10','une solution','una solución','Nous cherchons une solution si
 v('fr_a2_u23_v11','un avantage','una ventaja','Le principal avantage est le prix.','La principal ventaja es el precio.'),
 v('fr_a2_u23_v12','un inconvénient','una desventaja','Le bruit est un inconvénient.','El ruido es una desventaja.')
 ];
-const unit23=makeUnit(23,'Consejos, sugerencias y soluciones','Da consejos sencillos, propone alternativas y explica ventajas e inconvenientes de una opción.','Conseiller, recommander, suggérer y proposer pueden construirse con un sustantivo o con de + infinitivo. Il vaut mieux + infinitivo ofrece una recomendación general. Essayer de y éviter de también van seguidos de infinitivo.','No confundas conseiller (aconsejar) con un conseil (un consejo); después de essayer y éviter se usa de + infinitivo.',u23,[
-{title:'Lección 1: Pedir y recibir consejos',objective:'Pide o agradece un consejo para una situación cotidiana.',grammar:'Un conseil es el sustantivo; conseiller es el verbo que introduce una recomendación.',fresh:[0,1,2],review:[]},
+const unit23=makeUnit(23,'Consejos, sugerencias y soluciones','Da consejos sencillos, propone alternativas y explica ventajas e inconvenientes de una opción.','Conseiller, suggérer y proposer pueden construirse con un sustantivo o con de + infinitivo. Il est prudent de + infinitivo expresa una recomendación cuidadosa. Il vaut mieux + infinitivo ofrece una recomendación general. Essayer de y éviter de también van seguidos de infinitivo.','No confundas conseiller (aconsejar) con un conseil (un consejo); después de essayer y éviter se usa de + infinitivo.',u23,[
+{title:'Lección 1: Pedir y recibir consejos',objective:'Pide o agradece un consejo para una situación cotidiana.',grammar:'Un conseil es el sustantivo; conseiller es el verbo y prudent describe una opción cuidadosa.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Sugerir alternativas',objective:'Propone otra idea o una manera distinta de hacer algo.',grammar:'Suggérer y proposer pueden ir seguidos de un sustantivo o de de + infinitivo.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Recomendar una opción',objective:'Explica qué opción sería mejor en una situación sencilla.',grammar:'Il vaut mieux + infinitivo expresa una recomendación general; à ta place introduce un consejo personal.',fresh:[5,6],review:[1,4]},
 {title:'Lección 4: Intentar y evitar',objective:'Habla de acciones que conviene intentar o evitar.',grammar:'Essayer de y éviter de se construyen con infinitivo.',fresh:[7,8],review:[3,6]},

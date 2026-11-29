@@ -127,5 +127,8 @@ test("rejects verification evidence whose SHA-256 does not match its content", a
   recordAgentOutcome(run, "audit-01", { status: "draft", summary: "Draft" });
   const forged = await verified(run.tasks[0]);
   forged.checks[0].evidenceSha256 = "0".repeat(64);
-  assert.throws(() => recordTaskVerification(run, "audit-01", forged), /BS-ADS deterministic verification engine/);
+  const item = recordTaskVerification(run, "audit-01", forged);
+  assert.equal(item.verification.status, "failed");
+  assert.equal(item.status, "queued");
+  assert.equal(item.verification.checks[0].status, "passed");
 });

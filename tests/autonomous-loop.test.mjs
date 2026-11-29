@@ -207,3 +207,39 @@ test("does not certify a proposal when a validator omits the proposal digest", a
   assert.equal(result.run.tasks[0].status, "queued");
   assert.equal(result.status, "ready");
 });
+
+
+test("continues only after trusted host authorization approves a verified task", async () => {
+  const authorizationCalls = [];
+  const loop = createAutonomousLoop({
+    plan: makePlan("medium", 2), policy, verificationEngine: engine(),
+    humanApprovalAuthorizer: (authorization) => {
+      authorizationCalls.push(authorization);
+      return authorization.taskId === "task-1" &&
+        authorization.risk === "medium" &&
+        authorization.verificationStatus === "passed";
+    },
+    requestDraft: async () => ({ status: "draft", summary: "Reviewable proposal", evidence: [] })
+  });
+  const waiting = await loop.advance();
+  assert.equal(waiting.status, "awaiting_human_approval");
+  assert.throws(() => loop.approve("task-1", { approved: true, rationale: "Looks good" }), /Trusted host did not authorize/);
+  assert.equal(authorizationCalls.length, 1);
+  const approved = loop.approve("task-1", { approved: true, rationale: "Human reviewed the verified proposal" });
+  assert.equal(approved.status, "ready");
+  assert.equal(approved.run.tasks[0].status, "completed");
+  const next = await loop.advance();
+  assert.equal(next.status, "awaiting_human_approval");
+  assert.equal(next.run.tasks[1].status, "awaiting_human_approval");
+});
+
+test("cannot approve without a trusted host authorization capability", async () => {
+  const loop = createAutonomousLoop({
+    plan: makePlan("high"), policy, verificationEngine: engine(),
+    requestDraft: async () => ({ status: "draft", summary: "Proposal", evidence: [] })
+  });
+  await loop.advance();
+  assert.throws(() => loop.approve("task-1", {
+    approved: true, rationale: "I approve"
+  }), /no trusted host authorization capability/);
+});

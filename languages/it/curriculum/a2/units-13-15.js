@@ -35,7 +35,7 @@ function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
 }
 const u13=makeUnit(13,'Unidad 13: Recuerdos de la infancia','Cuenta cómo eran tus rutinas y actividades cuando eras niño o niña y describe lugares y costumbres de aquella época.','Se introduce el imperfetto para hábitos y situaciones habituales del pasado: da bambino giocavo, andavo a scuola. Se usan marcadores temporales como da piccolo, quando ero piccolo y durante le vacanze.',{title:'Da bambino y da piccola','detail:'La expresión da bambino / da bambina cambia según quién habla. Para hábitos pasados se usa el imperfetto: da piccolo giocavo spesso.'},[
 ['da bambino','de niño','Da bambino giocavo nel cortile.','De niño jugaba en el patio.'],
-['il giocattolo','el juguete','Avevo molti giocattoli di legno.','Tenía muchos juguetes de madera.'],
+['il giocattolo','el juguete','Il giocattolo era di legno.','Tenía muchos juguetes de madera.'],
 ['il cortile','el patio interior','Dopo scuola correvamo nel cortile.','Después de la escuela corríamos en el patio.'],
 ['la bicicletta','la bicicleta','Andavo a scuola in bicicletta.','Iba a la escuela en bicicleta.'],
 ['nascondino','el escondite','Giocavamo a nascondino con gli amici.','Jugábamos al escondite con los amigos.'],
@@ -43,9 +43,9 @@ const u13=makeUnit(13,'Unidad 13: Recuerdos de la infancia','Cuenta cómo eran t
 ['il doposcuola','la actividad extraescolar / cuidado después de clase','Dopo le lezioni restavo al doposcuola.','Después de las clases me quedaba en la actividad extraescolar.'],
 ['la merenda','la merienda','Dopo il gioco facevamo merenda.','Después de jugar merendábamos.'],
 ['il cartone animato','los dibujos animados','Guardavo un cartone animato ogni pomeriggio.','Veía dibujos animados cada tarde.'],
-['andare a trovare','ir a visitar','La domenica andavamo a trovare i nonni.','Los domingos íbamos a visitar a los abuelos.'],
-['passare le vacanze','pasar las vacaciones','Passavo le vacanze in montagna.','Pasaba las vacaciones en la montaña.'],
-['avere l’abitudine di','tener la costumbre de','Avevo l’abitudine di leggere prima di dormire.','Tenía la costumbre de leer antes de dormir.']
+['andare a trovare','ir a visitar','Andare a trovare i nonni era una tradizione della domenica.','Los domingos íbamos a visitar a los abuelos.'],
+['passare le vacanze','pasar las vacaciones','Passare le vacanze in montagna era una tradizione.','Pasaba las vacaciones en la montaña.'],
+['avere l’abitudine di','tener la costumbre de','Avere l’abitudine di leggere prima di dormire è utile.','Tenía la costumbre de leer antes de dormir.']
 ],[
 ['Lección 1: Cuando era pequeño','Habla de la infancia y de los juguetes que tenías.','Da bambino introduce un marco temporal pasado; avere en imperfetto: avevo.',[0,1],['it_a2_u1_v04']],
 ['Lección 2: Juegos y lugares','Describe dónde jugabas y a qué jugabas.','Il cortile es un lugar; giocare a + juego: giocare a nascondino. El imperfetto expresa costumbres.',[2,3,4],['it_a2_u1_v01']],
@@ -58,7 +58,7 @@ const u14=makeUnit(14,'Unidad 14: Cómo eran las personas','Describe el aspecto 
 ['i capelli ricci','el pelo rizado','Aveva i capelli ricci e scuri.','Tenía el pelo rizado y oscuro.'],
 ['i capelli lisci','el pelo liso','Da bambina portava i capelli lisci.','De niña llevaba el pelo liso.'],
 ['gli occhi castani','los ojos castaños','Mia nonna aveva gli occhi castani.','Mi abuela tenía los ojos castaños.'],
-['assomigliare a','parecerse a','Assomigliavo molto a mio padre.','Me parecía mucho a mi padre.'],
+['assomigliare a','parecerse a','Da piccolo volevo assomigliare a mio padre.','Me parecía mucho a mi padre.'],
 ['di statura media','de estatura media','Mio zio era di statura media.','Mi tío era de estatura media.'],
 ['robusto','corpulento / robusto','Da giovane era robusto.','De joven era corpulento.'],
 ['magro','delgado','Mio fratello era magro da bambino.','Mi hermano era delgado de niño.'],
@@ -80,11 +80,11 @@ const u15=makeUnit(15,'Unidad 15: Una historia en el pasado','Narra una anécdot
 ['nel frattempo','mientras tanto','Nel frattempo aspettavo alla fermata.','Mientras tanto esperaba en la parada.'],
 ['per fortuna','por suerte','Per fortuna nessuno si è fatto male.','Por suerte nadie se hizo daño.'],
 ['per caso','por casualidad','Ho trovato le chiavi per caso.','Encontré las llaves por casualidad.'],
-['succedere','suceder / ocurrir','Che cosa è successo ieri?','¿Qué ocurrió ayer?'],
-['accorgersi di','darse cuenta de','Mi sono accorto dell’errore.','Me di cuenta del error.'],
-['dimenticare','olvidar','Ho dimenticato l’indirizzo.','Había olvidado la dirección.'],
-['ricordarsi di','acordarse de','Mi sono ricordato dell’appuntamento.','Me acordé de la cita.'],
-['rimanere','quedarse / permanecer','Siamo rimasti a casa per la pioggia.','Nos quedamos en casa por la lluvia.'],
+['succedere','suceder / ocurrir','Può succedere anche oggi.','¿Qué ocurrió ayer?'],
+['accorgersi di','darse cuenta de','Accorgersi di un errore può essere difficile.','Me di cuenta del error.'],
+['dimenticare','olvidar','Non voglio dimenticare l’indirizzo.','Había olvidado la dirección.'],
+['ricordarsi di','acordarse de','Ricordarsi di un appuntamento è importante.','Me acordé de la cita.'],
+['rimanere','quedarse / permanecer','Rimanere a casa per la pioggia è stata una scelta.','Nos quedamos en casa por la lluvia.'],
 ['alla fine','al final','Alla fine siamo tornati a casa.','Al final volvimos a casa.']
 ],[
 ['Lección 1: Dos acciones al mismo tiempo','Describe una acción en curso cuando ocurre otra.','Mentre introduce el contexto en imperfetto; el evento puntual suele ir en passato prossimo.',[0,1],['it_a2_u1_v04']],

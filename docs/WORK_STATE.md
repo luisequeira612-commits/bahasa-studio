@@ -1,7 +1,15 @@
 # WORK_STATE — plan técnico multiidioma
 
+## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación
+
+- PR [#1011](https://github.com/luisequeira612-commits/bahasa-studio/pull/1011) se fusionó por squash en `main`: `9deb2686b21e64c444cb6381a3ed71499dc86f94`. U1–U3 contienen cinco lecciones explícitas por unidad; la recuperación activa de `salut` en U1 L4 quedó corregida antes de integrar.
+- La ejecución completa de regresión #5691 y typecheck #1811 del commit final `b0d12ecb` terminó en `success`. Una ejecución duplicada tuvo un fallo aislado en la prueba SRS de `Aprender`; se reintentó ese job, sin atribuir el fallo al currículo francés.
+- U4–U6 se trasladaron a una rama limpia basada en el merge de #1011 para evitar arrastrar una versión anterior de U1–U3. El lote añade 36 entradas léxicas, 15 lecciones explícitas en total y 45 ejercicios de unidad, con guardrails de progresión y repaso activo.
+- Estado de U4–U6: `not_checked`, `draft:true`, sin disponibilidad ni certificación; CI pendiente en PR nueva. No modifica runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
 > **Fuente de continuidad para ChatGPT y otras IAs.** Leer este archivo junto con `AGENTS.md`, `SKILL.md` y el encabezado vigente de `MEMORY.md` al comenzar cada sesión.  
-> Última actualización: 2026-11-28.  
+> Última actualización: 2026-11-29.  
 > Repositorio: [bahasa-studio](https://github.com/luisequeira612-commits/bahasa-studio).
 
 ## 1. Objetivo

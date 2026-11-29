@@ -80,4 +80,5 @@ test('French B1 manifest registers U1-U9 of a planned 50-unit draft',()=>{
  assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4,5,6,7,8,9,10,11,12]);
  assert.ok(manifest.blocks.some(b=>b.id==='07-09'&&b.path.endsWith('units-07-09.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='10-12'&&b.path.endsWith('units-10-12.js')));
+ assert.ok(manifest.blocks.some(b=>b.id==='10-12'&&b.path.endsWith('units-10-12.js')));
 });

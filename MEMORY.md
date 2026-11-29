@@ -1,3 +1,9 @@
+## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en nueva PR
+- PR #1011 se fusionó por squash en `main` (`9deb2686b21e64c444cb6381a3ed71499dc86f94`). U1–U3: 5 lecciones explícitas por unidad, 12 entradas léxicas por unidad, práctica activa de repaso y tests registrados en `quality:tests`.
+- La corrección final de U1 L4 incorpora recuperación activa de `salut`; el commit de PR validado fue `b0d12ecb`. Una ejecución completa de regresión y los chequeos de tipos terminaron en `success`.
+- U4–U6: comida/restaurante, rutina/horarios y vivienda/habitaciones; 5 lecciones por unidad, 12 entradas léxicas por unidad, 15 ejercicios de unidad y cuatro tipos (`mc`, `translate_es_target`, `fill`, `order`). Las entradas permanecen `not_checked`, `draft:true`; francés sigue sin activarse ni publicarse.
+- La rama nueva parte del merge commit de #1011 y contiene solo U4–U6, su prueba y el registro del test. Sin cambios a runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
 ## 2026-11-28 — Estado central del plan multiidioma
 - Fuente de verdad para fases PR1–PR9, dependencias, decisiones, archivos reservados y traspaso entre IAs: [docs/WORK_STATE.md](docs/WORK_STATE.md). Leerlo al iniciar cada sesión junto con AGENTS.md y SKILL.md.
 - PR #987 quedó fusionada. La prueba `tests/en-us-b1-curriculum.test.cjs` no estaba invocada por CI; PR #989 la incorporó a `quality:tests`, con regresión, TypeScript y calidad offline en success, y quedó fusionada (`1e87fea2a7fdbd6bce3d5ca1ac62296ffaa1c16f`).

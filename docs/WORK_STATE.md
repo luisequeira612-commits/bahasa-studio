@@ -479,3 +479,14 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Validación local estructural del bloque: sin duplicados exactos de vocabulario frente a U1–U21, sin repaso prematuro, repasos activos, prompts fill con hueco y ejercicios order asociados a sus términos. Los ejercicios de orden mezclan tokens y conservan todos los tokens de la frase.
 - Guardrails: francés sigue `available:false`; manifiesto `draft:true`; vocabulario `not_checked`; no afirmar revisión nativa/DELF/MCER. No modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente paso: revisión final del diff, abrir PR y exigir regresión completa, TypeScript y calidad offline en verde antes de fusionar. Tras integrar, francés A1 quedará estructuralmente completo U1–U24 (120 lecciones, 288 entradas y 360 ejercicios), aún en borrador.
+
+
+## 2026-11-29 — Francés A1 U1–U24 integrado; siguiente fase: planificar A2
+- PR #1020 fusionada por squash en `main`; merge commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`, verificado como HEAD.
+- CI pre-merge del HEAD `95f0be598a4596d2803e4cfd50556a2983b5d9b1`: Regression #46231598775 success; TypeScript #46231598808 success; Offline quality reports job 141248391679 success. Fase 5B, E2E real y assessment pasaron.
+- Francés A1 completo estructuralmente: U1–U24, 120 lecciones, 288 entradas `not_checked` y 360 ejercicios. Cinco lecciones, 12 vocablos y 15 ejercicios por unidad.
+- U22 salud/consultas; U23 celebraciones/invitaciones; U24 semana/próximos planes. Manifiesto `draft:true`; francés `available:false`. No declarar revisión nativa ni certificación DELF/MCER.
+- El bloque final comprobó ausencia de duplicados exactos de vocabulario frente a U1–U21, secuencia de introducción y repaso activo, prompts fill con hueco y ejercicios order asociados a sus términos.
+- No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Próximo paso: diseñar el plan A2 de francés (alcance, número de unidades, objetivos gramaticales y léxicos, progresión y revisión) antes de crear código. Mantener `available:false`.
+- CI post-merge del commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`: Regression #46231815845 y Pages #46231815650 en curso al último chequeo; TypeScript #46231815872 success. No declarar despliegue final hasta comprobar ambos.

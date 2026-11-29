@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { validateVocabularyResearchEvidence } from "../scripts/vocabulary-research-contract.mjs";
+import { validateLinguisticSourceRegistry } from "../scripts/linguistic-source-registry.mjs";
+import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -378,4 +380,59 @@ test("research evidence preserves the legacy verification contract", () => {
   });
   assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_ACCESS_DATE_REQUIRED"));
   assert.ok(!issues.some(item => item.code === "VERIFICATION_EVIDENCE_INSUFFICIENT"));
+});
+
+
+test("linguistic source registry seed is structurally valid and keeps all imports disabled", () => {
+  const registry = JSON.parse(readFileSync(new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateLinguisticSourceRegistry(registry), []);
+  assert.ok(registry.sources.length >= 5);
+  assert.equal(registry.sources.every(source => source.ingestionAllowed === false), true);
+  assert.equal(registry.sources.some(source => source.approvalStatus === "approved_for_ingestion"), false);
+});
+
+test("linguistic source registry rejects duplicate IDs, unsafe URLs and invalid dates", () => {
+  const base = {
+    schemaVersion: 1,
+    sources: [{
+      sourceId: "test-source", provider: "Test", dataset: "Test dataset",
+      resourceType: "dictionary", homepageUrl: "https://example.org",
+      resourceUrl: "https://example.org/data", languages: ["pt-BR"],
+      variants: ["Brazilian Portuguese"], accessMethod: "manual",
+      license: { status: "unknown" }, redistribution: "unknown",
+      termsReviewedAt: null, reviewedBy: null,
+      approvalStatus: "pending_review", ingestionAllowed: false
+    }]
+  };
+  const duplicate = structuredClone(base);
+  duplicate.sources.push(structuredClone(duplicate.sources[0]));
+  assert.ok(validateLinguisticSourceRegistry(duplicate).some(issue => issue.code === "SOURCE_ID_DUPLICATE"));
+
+  const unsafe = structuredClone(base);
+  unsafe.sources[0].resourceUrl = "javascript:alert(1)";
+  unsafe.sources[0].termsReviewedAt = "2026-02-31";
+  const issues = validateLinguisticSourceRegistry(unsafe);
+  assert.ok(issues.some(issue => issue.code === "SOURCE_URL_INVALID"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_TERMS_REVIEW_DATE_INVALID"));
+});
+
+test("linguistic source registry fails closed when ingestion is enabled without full approval", () => {
+  const registry = {
+    schemaVersion: 1,
+    sources: [{
+      sourceId: "unapproved", provider: "Test", dataset: "Test dataset",
+      resourceType: "corpus", homepageUrl: "https://example.org",
+      resourceUrl: "https://example.org/data", languages: ["en"],
+      variants: ["en-US"], accessMethod: "official-download",
+      license: { status: "unknown" }, redistribution: "unknown",
+      approvalStatus: "pending_review", ingestionAllowed: true
+    }]
+  };
+  const issues = validateLinguisticSourceRegistry(registry);
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_APPROVAL_MISMATCH"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_LICENSE_UNVERIFIED"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_REDISTRIBUTION_NOT_ALLOWED"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_REVIEW_INCOMPLETE"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_VERSION_MISSING"));
+  assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_ATTRIBUTION_MISSING"));
 });

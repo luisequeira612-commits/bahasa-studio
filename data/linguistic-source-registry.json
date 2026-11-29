@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29",
+  "policy": {
+    "defaultApprovalStatus": "pending_review",
+    "ingestionRequires": "approved_for_ingestion",
+    "networkAccessEnabled": false,
+    "notes": [
+      "A provider is not a dataset: every downloadable corpus, export, language, version and license must be reviewed separately.",
+      "No record in this initial registry authorizes automated download, extraction, redistribution or publication.",
+      "Unknown or mixed licensing keeps a resource blocked from ingestion."
+    ]
+  },
+  "sources": [
+    {
+      "sourceId": "wiktionary-dumps",
+      "provider": "Wikimedia Foundation",
+      "dataset": "Wiktionary database dumps",
+      "resourceType": "dictionary",
+      "homepageUrl": "https://en.wiktionary.org/wiki/Wiktionary:Database_dumps",
+      "resourceUrl": "https://dumps.wikimedia.org/backup-index.html",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["language-specific entries; review per language and entry"],
+      "accessMethod": "official-dump",
+      "license": {
+        "status": "unknown",
+        "name": null,
+        "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+        "notes": "Underlying Wiktionary contributions have licensing terms, but third-party material and page-level attribution must be checked for the exact dump and extracted item."
+      },
+      "redistribution": "unknown",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "research_only",
+      "ingestionAllowed": false,
+      "notes": "Use as a research lead only until the exact dump snapshot, license obligations, attribution and ShareAlike implications are reviewed."
+    },
+    {
+      "sourceId": "tatoeba-sentences-general",
+      "provider": "Tatoeba",
+      "dataset": "Sentence export excluding separately identified CC0 subset",
+      "resourceType": "parallel-sentences",
+      "homepageUrl": "https://tatoeba.org/en/downloads",
+      "resourceUrl": "https://tatoeba.org/en/downloads",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["sentence-level contributor and license metadata"],
+      "accessMethod": "official-download",
+      "license": {
+        "status": "open",
+        "name": "CC BY 2.0 FR (general sentence export; verify the exact export)",
+        "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "notes": "Attribution and per-sentence provenance must be retained. Confirm the current export composition before processing."
+      },
+      "redistribution": "restricted",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "pending_review",
+      "ingestionAllowed": false,
+      "notes": "Do not treat the general export as uniformly CC0. Verify contributor attribution, exact export version and license before any reuse."
+    },
+    {
+      "sourceId": "tatoeba-sentences-cc0",
+      "provider": "Tatoeba",
+      "dataset": "Explicit CC0 sentence subset",
+      "resourceType": "parallel-sentences",
+      "homepageUrl": "https://tatoeba.org/en/downloads",
+      "resourceUrl": "https://tatoeba.org/en/downloads",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["CC0 subset only; verify item membership"],
+      "accessMethod": "official-download",
+      "license": {
+        "status": "open",
+        "name": "CC0 1.0 Universal (only for items explicitly included in the CC0 subset)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "notes": "The CC0 designation must be confirmed for every selected item and exact export."
+      },
+      "redistribution": "unknown",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "pending_review",
+      "ingestionAllowed": false,
+      "notes": "Candidate for future evaluation; do not assume all Tatoeba sentences or associated audio are CC0."
+    },
+    {
+      "sourceId": "tatoeba-audio",
+      "provider": "Tatoeba",
+      "dataset": "Audio contributions",
+      "resourceType": "audio",
+      "homepageUrl": "https://tatoeba.org/en/downloads",
+      "resourceUrl": "https://tatoeba.org/en/downloads",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["per-contributor license"],
+      "accessMethod": "official-download",
+      "license": {
+        "status": "unknown",
+        "name": null,
+        "url": "https://tatoeba.org/en/downloads",
+        "notes": "Audio licensing is contributor-specific and must be checked per recording."
+      },
+      "redistribution": "unknown",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "blocked",
+      "ingestionAllowed": false,
+      "notes": "Audio is explicitly separated from sentence licensing; no audio import is authorized."
+    },
+    {
+      "sourceId": "opus-corpus-catalog",
+      "provider": "OPUS",
+      "dataset": "Catalog only; a specific corpus and version must be selected",
+      "resourceType": "parallel-corpus",
+      "homepageUrl": "https://opus.nlpl.eu/",
+      "resourceUrl": "https://opus.nlpl.eu/",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["dataset-specific"],
+      "accessMethod": "catalog-review-required",
+      "license": {
+        "status": "unknown",
+        "name": null,
+        "url": "https://opus.nlpl.eu/",
+        "notes": "OPUS aggregates corpora with different licenses; no catalog-wide license is assumed."
+      },
+      "redistribution": "unknown",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "blocked",
+      "ingestionAllowed": false,
+      "notes": "This catalog entry is not an ingestible dataset. Create a separate record for each named corpus, version and license."
+    },
+    {
+      "sourceId": "leipzig-corpora-catalog",
+      "provider": "Leipzig Corpora Collection",
+      "dataset": "Catalog only; a specific corpus, language, size and version must be selected",
+      "resourceType": "frequency-corpus",
+      "homepageUrl": "https://wortschatz.uni-leipzig.de/en",
+      "resourceUrl": "https://wortschatz.uni-leipzig.de/en/download",
+      "version": null,
+      "languages": ["mul"],
+      "variants": ["language- and corpus-specific"],
+      "accessMethod": "catalog-review-required",
+      "license": {
+        "status": "unknown",
+        "name": null,
+        "url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "notes": "Usage terms and licenses differ by corpus/data package; review the exact download and intended use."
+      },
+      "redistribution": "unknown",
+      "attribution": null,
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "blocked",
+      "ingestionAllowed": false,
+      "notes": "Do not infer that every Leipzig dataset has the same license or redistribution rights."
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 **Estado:** política inicial para investigación y futuras importaciones. No autoriza copiar ni redistribuir automáticamente ningún conjunto de datos.
 
+## Registro compartido por los agentes
+
+El catálogo estructurado vive en `data/linguistic-source-registry.json`; su contrato y estados están documentados en `docs/LINGUISTIC_SOURCE_REGISTRY.md`. Todas las cuentas ChatGPT y agentes deben consultarlo antes de usar recursos. Los perfiles de proveedor en esta política no son aprobaciones de datasets ni permisos de ingestión.
+
 ## Principio de diseño
 
 BS-ADS mantiene dos almacenes separados:

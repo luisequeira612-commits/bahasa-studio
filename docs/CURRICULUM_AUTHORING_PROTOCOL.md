@@ -59,6 +59,10 @@ Cada fuente estructurada debe registrar `kind`, `name`, `url` o referencia bibli
 
 Separar siempre (1) el banco de vocabulario investigado externamente y (2) el inventario curricular de lo que ya se enseñó. No inferir que una palabra es correcta solo porque aparezca en un curso previo.
 
+## Registro compartido de fuentes
+
+Antes de investigar o proponer vocabulario nuevo, consultar `data/linguistic-source-registry.json` y seguir `docs/LINGUISTIC_SOURCE_REGISTRY.md`. Todas las cuentas/agentes deben usar el mismo registro. Un proveedor no equivale a un dataset aprobado; si falta el recurso exacto, proponerlo como `pending_review` con `ingestionAllowed: false`. No habilitar ingestión ni declarar una licencia aprobada sin revisión humana.
+
 ## Validación
 
 Usar el mismo validador compartido de BS-ADS; no crear validadores paralelos:

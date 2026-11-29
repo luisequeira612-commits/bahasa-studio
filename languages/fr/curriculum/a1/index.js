@@ -1,0 +1,13 @@
+(function(root){
+'use strict';
+root.GUARDI_CURRICULUM_MANIFESTS=root.GUARDI_CURRICULUM_MANIFESTS||{};
+root.GUARDI_CURRICULUM_MANIFESTS['fr']=root.GUARDI_CURRICULUM_MANIFESTS['fr']||{};
+root.GUARDI_CURRICULUM_MANIFESTS['fr'].A1=Object.freeze({
+id:'A1',language:'fr',title:'A1 — Principiante',totalUnits:24,
+publishedUnits:Object.freeze([1,2,3]),
+blocks:Object.freeze([
+{id:'01-03',path:'./languages/fr/curriculum/a1/units-01-03.js',units:Object.freeze([1,2,3])}
+]),
+draft:true
+});
+})(typeof window!=='undefined'?window:globalThis);

@@ -1273,3 +1273,14 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - La ejecución final de `quality:tests` en #1009 incluyó y aprobó las ocho pruebas específicas U1–U3, U4–U6, U7–U9, U10–U12, U13–U15, U16–U18, U19–U21 y U22–U24. Cada prueba verifica secuencia de introducción, no duplicación frente a unidades anteriores, recuperación activa, huecos con contexto y ejercicios de orden mezclados.
 - CI final: Regression #46219646824 success (job 141212000828, 112 pasos, sin fallos); TypeScript #46219646832 success; Offline quality reports job 141212002015 success. Hubo un timeout transitorio en una prueba SRS E2E de Phase 5B; se reejecutó el job y terminó verde. No estaba relacionado con el currículo italiano.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Siguiente fase recomendada: revisión lingüística humana de entradas y ejercicios antes de considerar activar italiano.
+
+
+## 2026-11-29 — Inicio de francés A1 U1–U3
+- Tras completar italiano A1 U1–U24 y A2 U1–U24 en main, se inicia el siguiente idioma de la cola aprobada: francés (`fr`).
+- Rama activa: `feat/french-a1-u1-u3-20261129`, basada en main después de PR #1010 (`fdfde7a46f584a861b5e927eceb159f64478dd67`).
+- Alcance del primer lote: `languages/fr/curriculum/a1/index.js`, `languages/fr/curriculum/a1/units-01-03.js`, `tests/french-a1-u1-u3.test.cjs` y registro de la prueba en `package.json`.
+- A1 se planifica en 24 unidades; U1–U3 contienen cinco lecciones explícitas cada una, 12 entradas léxicas nuevas por unidad y 15 ejercicios de unidad. Los ejercicios usan MC, traducción, completar y ordenar; los repasos se recuperan activamente.
+- Las entradas francesas permanecen `not_checked`; no se afirma revisión nativa, certificación MCER/DELF ni calidad lingüística humana.
+- El manifiesto mantiene `draft:true` y solo publica estructuralmente U1–U3 dentro del bloque `01-03`; francés continúa `available:false`.
+- No se modifican `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
+- Siguiente acción: ejecutar CI completo sobre la PR, corregir cualquier fallo de secuencia/estructura y fusionar solo con CI verde y sin revisiones/comentarios pendientes.

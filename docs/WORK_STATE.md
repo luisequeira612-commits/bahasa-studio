@@ -415,3 +415,13 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Las ocho pruebas de bloque (U1–U3 hasta U22–U24) pasaron juntas en `quality:tests` del HEAD final, verificando introducción secuencial, ausencia de duplicados entre bloques, recuperación activa, contexto en ejercicios fill y ejercicios order mezclados.
 - CI final: Regression #46219646824 success (job 141212000828, 112 pasos); TypeScript #46219646832 success; Offline quality reports job 141212002015 success. Un timeout transitorio de una prueba SRS E2E se resolvió al reejecutar el job; no fue un fallo del currículo italiano.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. Próximo gate antes de activar italiano: revisión lingüística humana de vocabulario, explicaciones y ejercicios.
+
+
+## 2026-11-29 — Francés A1 U1–U3 en implementación
+- Italiano A1 U1–U24 y A2 U1–U24 ya están integrados en `main`; #1010 cerró la documentación del bloque italiano.
+- Se inicia el siguiente idioma aprobado: francés (`fr`). Rama activa: `feat/french-a1-u1-u3-20261129`, basada en main después de #1010 (`fdfde7a46f584a861b5e927eceb159f64478dd67`).
+- Alcance: `languages/fr/curriculum/a1/index.js`, `languages/fr/curriculum/a1/units-01-03.js`, `tests/french-a1-u1-u3.test.cjs`, `package.json` y las actualizaciones de estado correspondientes.
+- A1 francés queda planificado en 24 unidades. U1–U3 tienen cinco lecciones explícitas, 12 entradas léxicas nuevas y 15 ejercicios por unidad, con MC, traducción, completar y ordenar. Los repasos se exigen como recuperación activa.
+- El manifiesto A1 registra U1–U3 en el bloque `01-03` y conserva `draft:true`; francés sigue `available:false`. Las entradas nuevas permanecen `not_checked`.
+- No tocar `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Próximo paso: abrir PR de este único lote, ejecutar regresión, `quality:tests`, TypeScript y reportes offline; corregir cualquier fallo antes de fusionar. No avanzar a U4–U6 hasta cerrar este lote.

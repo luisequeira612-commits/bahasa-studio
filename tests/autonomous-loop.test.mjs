@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { createAutonomousLoop } from "../autonomous/autonomous-loop.mjs";
-import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
+import { createVerificationEngine, createDefaultVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 
 const policy = {
   executionMode: "planning_only",
@@ -322,4 +322,49 @@ test("rejects Project Memory with invalid source hashes", () => {
     projectMemory: memory,
     requestDraft: async () => ({ status: "draft", summary: "Proposal", evidence: [] })
   }), /invalid source evidence/);
+});
+
+
+test("validates a structured curriculum proposal through the real Autonomous Loop and default registry", async () => {
+  const criterion = "La unidad cumple el contrato de autoría";
+  const candidate = {
+    kind: "curriculum_unit", language: "it", level: "A1",
+    unit: {
+      id: "a1_u1", unitNumber: 1,
+      vocab: [{ id: "ciao", target: "ciao", esp: "hola" }],
+      lessons: Array.from({ length: 5 }, (_, index) => ({
+        title: "Lezione " + (index + 1),
+        objective: "Saludar",
+        grammar: "Uso básico",
+        exercises: [{ type: "mc", prompt: "¿Qué significa ciao?", options: ["hola", "adiós"], answer: 0, vocabId: "ciao" }]
+      })),
+      exercises: [{ type: "order", prompt: "Ordena", words: ["Io", "sono"], correctOrder: ["Io", "sono"], vocabId: "ciao" }]
+    },
+    context: { previousVocabIds: [], knownVocabIds: [] }
+  };
+  const plan = createPlan({
+    objective: "Validar una unidad propuesta",
+    tasks: [{
+      title: "Validar unidad italiana A1",
+      description: "Validar una propuesta de unidad sin publicarla",
+      kind: "verification",
+      risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    }]
+  });
+  const loop = createAutonomousLoop({
+    plan, policy, verificationEngine: createDefaultVerificationEngine(),
+    requestDraft: async () => ({
+      status: "draft",
+      summary: "Unidad propuesta para validación",
+      evidence: ["propuesta normalizada"],
+      proposal: candidate
+    })
+  });
+  const result = await loop.advance();
+  assert.equal(result.status, "completed");
+  assert.equal(result.run.tasks[0].verification.status, "passed");
+  assert.equal(result.run.tasks[0].result.proposal.language, "it");
+  assert.equal(result.writesPerformed, false);
 });

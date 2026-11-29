@@ -4,7 +4,7 @@ import { createPlan } from "../autonomous/core/planner.mjs";
 import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 import {
   createAgentRun, getReadyAgentTasks, startAgentTask,
-  recordAgentOutcome, recordTaskVerification, AGENT_CAPABILITIES
+  recordAgentOutcome, recordTaskVerification, approveVerifiedTask, AGENT_CAPABILITIES
 } from "../autonomous/orchestration/agent-orchestrator.mjs";
 
 const policy = { orchestration: { maxRetriesPerTask: 2, maxConcurrentAgents: 1 } };
@@ -102,4 +102,21 @@ test("requires evidence for every acceptance criterion before completing a task"
   const item = recordTaskVerification(run, "audit-01", await failedEngine.verifyTask({ task: run.tasks[0] }));
   assert.equal(item.verification.status, "failed");
   assert.equal(item.status, "queued");
+});
+
+test("medium and higher risk tasks wait for explicit human approval after verification", async () => {
+  const run = makeRun([task("Implementar cambio", "implementation", [], "medium")]);
+  startAgentTask(run, "implementar-cambio-01");
+  recordAgentOutcome(run, "implementar-cambio-01", { status: "draft", summary: "Propuesta lista" });
+  const waiting = recordTaskVerification(run, "implementar-cambio-01", await verified(run.tasks[0]));
+  assert.equal(waiting.status, "awaiting_human_approval");
+  assert.equal(run.status, "running");
+  assert.throws(() => approveVerifiedTask(run, "implementar-cambio-01", {
+    actor: "agent", approved: true, rationale: "El agente lo considera seguro"
+  }), /Explicit human approval/);
+  approveVerifiedTask(run, "implementar-cambio-01", {
+    actor: "human", approved: true, rationale: "Revisé la evidencia y el diff."
+  });
+  assert.equal(run.status, "completed");
+  assert.equal(run.tasks[0].status, "completed");
 });

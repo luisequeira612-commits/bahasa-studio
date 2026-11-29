@@ -69,4 +69,18 @@ test("rejects missing credentials, malformed repository and failed API responses
     repository: "owner/repo", token: "x",
     fetchImpl: async () => ({ ok: false, status: 403 })
   }), /HTTP 403/);
+  await assert.rejects(() => buildGitHubSnapshot({
+    repository: "owner/repo", token: "x", apiBaseUrl: "http://api.github.com",
+    fetchImpl: async () => response({ default_branch: "main" })
+  }), /HTTPS/);
+  await assert.rejects(() => buildGitHubSnapshot({
+    repository: "owner/repo", token: "x",
+    fetchImpl: async (url) => {
+      if (url.endsWith("/repos/owner/repo")) return response({ default_branch: "main" });
+      if (url.endsWith("/commits/main")) return response({ sha: "a".repeat(40) });
+      if (url.includes("/pulls?")) return response([], '<https://attacker.example/steal>; rel="next"');
+      if (url.includes("/check-runs?")) return response({ check_runs: [] });
+      throw new Error("Unexpected URL " + url);
+    }
+  }), /escaped the repository API scope/);
 });

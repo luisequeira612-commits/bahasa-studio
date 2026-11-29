@@ -1,16 +1,16 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — BS-ADS fases 1–3 integradas; fase 4 en PR
+## 2026-11-29 — BS-ADS fase 5 en PR; fases 1–4 integradas
 
-- PR #1035 Planner + Prompt Factory: integrada en main (`d249688d`).
-- PR #1036 Project Memory: integrada en main (`0e0210d6`).
-- PR #1037 OpenRouter Free Adapter: integrada en main (`19617ff507296316420c6b6c9e91776bae04f398`); typecheck, Regression y Offline quality reports en success.
-- Fase 4 en rama `feat/autonomous-agent-orchestration-20261129`: roles deterministas, dependencias DAG, una tarea activa, salida de agente no confiable hasta verificación determinista y reintentos limitados.
-- Ledger local de cuota con bloqueo atómico y límites conservadores: 10/minuto, 40/día UTC y 8 por ejecución; no supera el máximo gratuito documentado del proveedor. Reserva antes de una futura llamada; no hay llamadas de red en esta fase.
-- El adaptador sigue apagado: executionMode=planning_only, provider.default=none, enabled=false, networkAccess=false, sendExternalPrompts=false. No hay clave ni transmisión externa.
-- Sin herramientas, ejecución de comandos, escrituras en archivos, operaciones GitHub ni cambios al runtime/currículo/audio/SW/IndexedDB/backup v3. Sin dependencias nuevas.
-
-
+- PR #1035 Planner + Prompt Factory: integrada (d249688d).
+- PR #1036 Project Memory: integrada (0e0210d6).
+- PR #1037 OpenRouter Free Adapter: integrada (19617ff); permanece desactivada por defecto, sin clave ni llamadas.
+- PR #1038 Agent Orchestration: integrada por squash (becbc7f087285fdfd9aaf1712a1bda130f7d4716); CI de último commit: Regression, Typecheck y Offline quality reports en success.
+- Fase 5 en rama feat/autonomous-verification-engine-20261129: motor determinista con registro cerrado de validadores locales, evidencia con SHA-256 y verificación de cada criterio de aceptación.
+- Riesgo: las tareas medium/high/critical quedan en awaiting_human_approval aunque pasen los validadores; solo una aprobación humana explícita puede completarlas. Riesgo low puede completarse tras verificación determinista.
+- La salida del agente nunca se usa como evidencia de verificación. Si falta un validador, evidencia o criterio, el resultado falla de forma cerrada.
+- Sin proveedor activo, red, claves, dependencias nuevas ni ejecución de agentes. No se modifica runtime educativo, currículo, disponibilidad, audio, Service Worker, IndexedDB v1 ni backup JSON v3.
+- PR de implementación única; no hay otras PR abiertas al inicio de fase 5.
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación
 
 - PR [#1011](https://github.com/luisequeira612-commits/bahasa-studio/pull/1011) se fusionó por squash en `main`: `9deb2686b21e64c444cb6381a3ed71499dc86f94`. U1–U3 contienen cinco lecciones explícitas por unidad; la recuperación activa de `salut` en U1 L4 quedó corregida antes de integrar.

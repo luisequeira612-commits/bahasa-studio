@@ -4,11 +4,12 @@ root.GUARDI_CURRICULUM_MANIFESTS=root.GUARDI_CURRICULUM_MANIFESTS||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it']=root.GUARDI_CURRICULUM_MANIFESTS['it']||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it'].A2=Object.freeze({
 id:'A2',language:'it',title:'A2 — Borrador',totalUnits:24,
-publishedUnits:Object.freeze([1,2,3,4,5,6,7,8,9]),
+publishedUnits:Object.freeze([1,2,3,4,5,6,7,8,9,10,11,12]),
 blocks:Object.freeze([
 {id:'01-03',path:'./languages/it/curriculum/a2/units-01-03.js',units:Object.freeze([1,2,3])},
 {id:'04-06',path:'./languages/it/curriculum/a2/units-04-06.js',units:Object.freeze([4,5,6])},
-{id:'07-09',path:'./languages/it/curriculum/a2/units-07-09.js',units:Object.freeze([7,8,9])}
+{id:'07-09',path:'./languages/it/curriculum/a2/units-07-09.js',units:Object.freeze([7,8,9])},
+{id:'10-12',path:'./languages/it/curriculum/a2/units-10-12.js',units:Object.freeze([10,11,12])}
 ]),
 draft:true
 });

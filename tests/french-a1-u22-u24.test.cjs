@@ -33,13 +33,13 @@ test('French A1 U22-U24 contain five lessons, twelve words and fifteen unit exer
    for(const id of lesson.reviewVocabIds) assert.ok(exercised.has(id),unit.id+' review must be active: '+id);
    for(const id of lesson.vocabIds){assert.ok(!introduced.has(id));introduced.add(id);}
   }
-  assert.deepEqual([...introduced],unit.vocab.map(w=>w.id));
+  assert.deepEqual([...introduced],[...unit.vocab].map(w=>w.id));
   assert.deepEqual([...new Set(unit.exercises.map(e=>e.type))].sort(),['fill','mc','order','translate_es_target']);
   for(const exercise of unit.exercises) assert.ok(vocabIds.has(exercise.vocabId));
   for(const exercise of unit.exercises.filter(e=>e.type==='order')){
    assert.ok(exercise.words.length>1);
-   assert.notDeepEqual(exercise.words,exercise.correctOrder);
-   assert.deepEqual(exercise.words.slice().sort(),exercise.correctOrder.slice().sort());
+   assert.notDeepEqual([...exercise.words],[...exercise.correctOrder]);
+   assert.deepEqual([...exercise.words].sort(),[...exercise.correctOrder].sort());
   }
  }
 });

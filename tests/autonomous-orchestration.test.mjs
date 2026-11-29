@@ -104,10 +104,12 @@ test("requires evidence for every acceptance criterion before completing a task"
   assert.equal(item.status, "queued");
 });
 
-test("medium and higher risk tasks wait for explicit human approval after verification", async () => {
+test("medium and higher risk tasks wait for trusted host authorization after verification", async () => {
+  let humanConfirmed = false;
   const run = makeRun([task("Implementar cambio", "implementation", [], "medium")], {
-    humanApprovalAuthorizer: (request) => request.taskId === "implementar-cambio-01" &&
-      request.runId === "test-run" && request.risk === "medium" && request.verificationStatus === "passed"
+    humanApprovalAuthorizer: (request) => humanConfirmed &&
+      request.taskId === "implementar-cambio-01" && request.runId === "test-run" &&
+      request.risk === "medium" && request.verificationStatus === "passed"
   });
   startAgentTask(run, "implementar-cambio-01");
   recordAgentOutcome(run, "implementar-cambio-01", { status: "draft", summary: "Propuesta lista" });
@@ -115,10 +117,11 @@ test("medium and higher risk tasks wait for explicit human approval after verifi
   assert.equal(waiting.status, "awaiting_human_approval");
   assert.equal(run.status, "running");
   assert.throws(() => approveVerifiedTask(run, "implementar-cambio-01", {
-    actor: "agent", approved: true, rationale: "El agente lo considera seguro"
-  }), /Explicit human approval/);
+    actor: "human", approved: true, rationale: "El agente intenta declarar una aprobación."
+  }), /Trusted host did not authorize/);
+  humanConfirmed = true;
   approveVerifiedTask(run, "implementar-cambio-01", {
-    actor: "human", approved: true, rationale: "Revisé la evidencia y el diff."
+    approved: true, rationale: "Revisé la evidencia y el diff."
   });
   assert.equal(run.status, "completed");
   assert.equal(run.tasks[0].status, "completed");

@@ -34,7 +34,7 @@ async function fetchAll(url, token, fetchImpl, field) {
     const result = await fetchJson(next, token, fetchImpl);
     if (!Array.isArray(result.data[field])) throw new TypeError("GitHub response is missing " + field);
     values.push(...result.data[field]);
-    const match = result.link?.match(/<([^>]+)>;\\s*rel="next"/);
+    const match = result.link?.match(/<([^>]+)>;\s*rel="next"/);
     next = match?.[1] ?? null;
   }
   return values;
@@ -48,11 +48,11 @@ export async function buildGitHubSnapshot({
 } = {}) {
   repository = requireValue(repository, "GITHUB_REPOSITORY");
   token = requireValue(token, "GITHUB_TOKEN");
-  if (!/^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$/.test(repository)) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
     throw new TypeError("GITHUB_REPOSITORY must use owner/repository format");
   }
   if (typeof fetchImpl !== "function") throw new TypeError("A fetch implementation is required");
-  const base = apiBaseUrl.replace(/\\/$/, "");
+  const base = apiBaseUrl.replace(/\/$/, "");
   const repoUrl = base + "/repos/" + repository;
   const repoResult = await fetchJson(repoUrl, token, fetchImpl);
   const defaultBranch = requireValue(repoResult.data.default_branch, "default branch");
@@ -100,7 +100,7 @@ async function main() {
     apiBaseUrl: process.env.GITHUB_API_URL ?? "https://api.github.com"
   });
   await mkdir(resolve(ROOT, "artifacts/autonomous"), { recursive: true });
-  await writeFile(OUTPUT, JSON.stringify(snapshot, null, 2) + "\\n", "utf8");
+  await writeFile(OUTPUT, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
   process.stdout.write(JSON.stringify({
     repository: snapshot.repository,
     defaultBranch: snapshot.defaultBranch,
@@ -109,12 +109,12 @@ async function main() {
     checks: snapshot.checks.length,
     output: "artifacts/autonomous/github-snapshot.json",
     access: "read_only"
-  }) + "\\n");
+  }) + "\n");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   main().catch((error) => {
-    process.stderr.write(error.message + "\\n");
+    process.stderr.write(error.message + "\n");
     process.exitCode = 1;
   });
 }

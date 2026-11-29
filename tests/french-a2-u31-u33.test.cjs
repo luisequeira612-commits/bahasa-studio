@@ -82,6 +82,6 @@ test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.A2;
  assert.equal(manifest.totalUnits,40);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:33},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:36},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='31-33'&&b.path.endsWith('units-31-33.js')));
 });

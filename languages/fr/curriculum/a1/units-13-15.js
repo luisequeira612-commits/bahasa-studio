@@ -92,7 +92,7 @@ const l14=buildLessons(u14,[
 ['Pan y agua','Nombra pain y eau en expresiones cotidianas.','Pain es masculino; eau es femenino y suele llevar elisión en de l’eau.'],
 ['Leche y fruta','Reconoce lait y pomme al hablar de alimentos.','Lait es masculino y pomme es femenino; se usan artículos partitivos en contextos de comida.'],
 ['Queso, comer y beber','Usa fromage, manger, boire y faim en frases básicas.','Manger y boire son infinitivos; avoir faim expresa tener hambre.']
-],{prompt:'Ordena: «Bebo agua».',words:['eau','l’','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’,'eau']});
+],{prompt:'Ordena: «Bebo agua».',words:['eau','l’','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’','eau']});
 const l15=buildLessons(u15,[
 ['La casa y el apartamento','Distingue maison y appartement al hablar de vivienda.','Maison es femenino y appartement es masculino.'],
 ['Las habitaciones','Nombra chambre y cuisine en la vivienda.','Chambre y cuisine son sustantivos femeninos.'],
@@ -107,9 +107,9 @@ const unit13=buildUnit(13,'Unidad 13: La escuela y el aprendizaje','Nombra lugar
 {prompt:'Ordena: «Me gusta aprender francés».',words:['français','le','apprendre','aime','J’'],correctOrder:['J’','aime','apprendre','le','français']}
 ]);
 const unit14=buildUnit(14,'Unidad 14: Las comidas y los alimentos','Nombra comidas y alimentos básicos y expresa acciones de comer, beber y tener hambre.','Repas, petit-déjeuner, déjeuner y dîner se relacionan con las comidas; pain, eau, lait, pomme y fromage son alimentos; manger y boire son verbos.',{title:'Déjeuner puede ser verbo o sustantivo',detail:'Déjeuner puede nombrar el almuerzo o significar almorzar; el contexto y la estructura de la frase aclaran su función.'},u14,l14,5,'Completa: Je bois de l’___.','eau',[
-{prompt:'Ordena: «Quiero beber agua».',words:['eau','l’,'de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’,'eau']},
+{prompt:'Ordena: «Quiero beber agua».',words:['eau','l’','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’','eau']},
 {prompt:'Ordena: «Vamos a cenar».',words:['dîner','allons','Nous'],correctOrder:['Nous','allons','dîner']},
-{prompt:'Ordena: «Bebo agua».',words:['eau','l’,'de','bois','Je'],correctOrder:['Je','bois','de','l’,'eau']},
+{prompt:'Ordena: «Bebo agua».',words:['eau','l’','de','bois','Je'],correctOrder:['Je','bois','de','l’','eau']},
 {prompt:'Ordena: «Como una manzana».',words:['pomme','une','mange','Je'],correctOrder:['Je','mange','une','pomme']}
 ]);
 const unit15=buildUnit(15,'Unidad 15: La casa y las habitaciones','Nombra espacios y objetos de la vivienda y describe acciones sencillas en casa.','Maison y appartement nombran viviendas; chambre, cuisine, salle de bains y salon nombran espacios; ouvrir y fermer describen acciones.',{title:'Maison y chambre no son intercambiables',detail:'Maison nombra la vivienda completa; chambre nombra una habitación o dormitorio.'},u15,l15,3,'Completa: La ___ est propre.','cuisine',[

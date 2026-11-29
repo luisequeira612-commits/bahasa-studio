@@ -84,3 +84,22 @@ test('Italian A1 U1-U18 have five explicit lessons, ordered vocabulary and four 
     );
   }
 });
+
+
+test('Italian A1 U16-U18 keep new vocabulary unique and introduce health terms before retrieval', () => {
+  const units = loadBlock('units-16-18.js', '16-18');
+  const targets = units.flatMap(unit => unit.vocab.map(word => word.target.toLocaleLowerCase('it')));
+  assert.equal(new Set(targets).size, targets.length, 'U16-U18 must not repeat new vocabulary targets');
+
+  const health = units.find(unit => unit.unitNumber === 18);
+  assert.ok(health.lessons[3].vocabIds.includes('it_a1_u18_v11'),
+    'U18 lesson 4 must introduce stare male before lesson 5 retrieves it');
+  assert.ok(health.lessons[4].vocabIds.includes('it_a1_u18_v12'),
+    'U18 lesson 5 must introduce prendere before its passato prossimo practice');
+  assert.ok(health.lessons[4].exercises.some(exercise =>
+    exercise.vocabId === 'it_a1_u18_v12' && exercise.type === 'fill' && exercise.answer === 'preso'),
+    'U18 lesson 5 must practise ho preso after introducing prendere');
+  assert.ok(health.exercises.some(exercise =>
+    exercise.vocabId === 'it_a1_u18_v08' && exercise.answer === 'visita'),
+    'U18 unit review must match the visit vocabulary introduced in lesson 3');
+});

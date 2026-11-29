@@ -14,7 +14,7 @@ tr(u[0].id,'Repasa «'+u[0].esp+'».',u[0].target),tr(u[2].id,'Repasa «'+u[2].e
 lesson('Lección 3: '+topics[2][0],topics[2][1],topics[2][2],[u[5].id,u[6].id,u[7].id],[u[3].id,u[4].id],[
 tr(u[3].id,'Repasa «'+u[3].esp+'».',u[3].target),tr(u[4].id,'Repasa «'+u[4].esp+'».',u[4].target),tr(u[5].id,'Traduce «'+u[5].esp+'».',u[5].target),mc(u[6].id,'¿Qué significa '+u[6].target+'?',[u[6].esp,'casa','agua'],0),tr(u[7].id,'Traduce «'+u[7].esp+'».',u[7].target)]),
 lesson('Lección 4: '+topics[3][0],topics[3][1],topics[3][2],[u[8].id,u[9].id],[u[5].id,u[7].id],[
-tr(u[5].id,'Repasa «'+u[5].esp+'».',u[5].target),tr(u[7].id,'Repasa «'+u[7].esp+'».',u[7].target),tr(u[8].id,'Traduce «'+u[8].esp+'».',u[8].target),order(u[9].id,orders[0].prompt,orders[0].words,orders[0].correctOrder)]),
+tr(u[5].id,'Repasa «'+u[5].esp+'».',u[5].target),tr(u[7].id,'Repasa «'+u[7].esp+'».',u[7].target),tr(u[8].id,'Traduce «'+u[8].esp+'».',u[8].target),order(u[9].id,orders.prompt,orders.words,orders.correctOrder)]),
 lesson('Lección 5: '+topics[4][0],topics[4][1],topics[4][2],[u[10].id,u[11].id],[u[8].id,u[9].id],[
 tr(u[8].id,'Repasa «'+u[8].esp+'».',u[8].target),tr(u[9].id,'Repasa «'+u[9].esp+'».',u[9].target),mc(u[10].id,'¿Qué significa '+u[10].target+'?',[u[10].esp,'mañana','noche'],0),fill(u[11].id,'Completa la frase: '+u[11].ex.replace(u[11].target,'___'),u[11].target),tr(u[11].id,'Traduce «'+u[11].esp+'».',u[11].target)])
 ];

@@ -1386,3 +1386,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U7 transporte público/conexiones; U8 alojamiento/reservas; U9 problemas cotidianos/ayuda. Francés A2 suma 9 unidades, 45 lecciones, 108 vocablos y 135 ejercicios de unidad.
 - CI de PR #1024: Regression #46233905787 success, TypeScript success y Offline quality reports success. CI post-merge de main aún pendiente.
 - Todo francés A2 sigue `draft:true`, `available:false`, vocabulario `not_checked`; sin revisión nativa ni certificación DELF/MCER.
+
+
+## 2026-11-29 — Francés A2 U10–U12 en preparación
+- Rama `feat/french-a2-u10-u12-20261129-main`, basada en main después de #1024.
+- U10 menús y opciones al comer fuera; U11 actividades del fin de semana con passé composé + avoir; U12 viajes y visitas culturales con verbos frecuentes en passé composé + être.
+- Cada unidad: 12 términos, cinco lecciones y 15 ejercicios; manifiesto A2 se amplía a U1–U12 de 40, `draft:true`, francés `available:false`.
+- Auditoría estructural preliminar: 36 vocablos sin duplicados exactos frente a A1, A2 U1–U9 ni entre sí; 15 lecciones, 45 ejercicios; ocho repasos activos por unidad; cuatro tipos, referencias, fill y order válidos.
+- Test `tests/french-a2-u10-u12.test.cjs` registrado en `quality:tests`; expectativa de manifiesto U1–U3 ampliada hasta U12.
+- Vocabulario `verification.status:'not_checked'`; sin revisión nativa ni certificación DELF/MCER. No tocar runtime, idiomas activos, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

@@ -231,7 +231,7 @@ function defaultTasksForObjective(objective) {
 
 const LANGUAGE_ALIASES = Object.freeze([
   { code: "pt-BR", pattern: /portugu[eê]s|portuguese|pt-br/i },
-  { code: "en", pattern: /ingl[eê]s|english|\ben\b/i },
+  { code: "en", pattern: /ingl[eê]s|english|en-us/i },
   { code: "it", pattern: /italiano|italian[o]?|italian/i },
   { code: "fr", pattern: /franc[eê]s|french/i },
   { code: "de", pattern: /alem[aã]o|german|deutsch/i },
@@ -312,8 +312,8 @@ function projectMemoryContext(input, objective) {
   };
 }
 
-function applyMemoryGuidance(tasks, memoryContext) {
-  if (!memoryContext?.relevantLanguage || !tasks.length) return;
+function applyMemoryGuidance(tasks, memoryContext, hasExplicitTasks) {
+  if (hasExplicitTasks || !memoryContext?.relevantLanguage || !tasks.length) return;
   const language = memoryContext.relevantLanguage;
   const state = language.markedAvailable ? "marcado como disponible"
     : language.markedUnavailable ? "marcado como no disponible"
@@ -386,7 +386,7 @@ export function createPlan(input, options = {}) {
     if (!taskIds.has(dependency)) throw new Error("Unknown dependency " + dependency + " in " + task.id);
     if (dependency === task.id) throw new Error("Task cannot depend on itself: " + task.id);
   }
-  applyMemoryGuidance(tasks, memoryContext);
+  applyMemoryGuidance(tasks, memoryContext, supplied.length > 0);
   return {
     schemaVersion: 1, system: "BS-ADS",
     createdAt: options.createdAt ?? new Date().toISOString(),

@@ -133,10 +133,11 @@ tr(u2[9].id,'Traduce «la cocina».','la cucina'),
 tr(u2[10].id,'Traduce «el balcón».','il balcone'),
 fill(u2[11].id,'Completa: Il pavimento ___ cucina è pulito.','della')
 ]),
-lesson('Lección 5: Dónde se hacen las tareas','Relaciona tareas y espacios con preposiciones articuladas.','Nel combina in + il; sul combina su + il; della combina di + la. Observa la contracción junto al artículo.',[],[u2[7].id,u2[8].id,u2[9].id],[ 
+lesson('Lección 5: Dónde se hacen las tareas','Relaciona tareas y espacios con preposiciones articuladas.','Nel combina in + il; sul combina su + il; della combina di + la. Observa la contracción junto al artículo.',[],[u2[7].id,u2[9].id],[ 
 fill(u2[7].id,'Completa: Passo l’aspirapolvere ___ soggiorno.','nel'),
 fill(u2[4].id,'Completa: Stendo i panni ___ balcone.','sul'),
 order(u2[11].id,'Ordena: «El suelo de la cocina está limpio».',['pulito','Il','della','cucina','pavimento','è'],['Il','pavimento','della','cucina','è','pulito']),
+mc(u2[8].id,'¿Qué significa il soggiorno?',['la sala','el balcón','el suelo'],0),
 mc(u2[9].id,'¿Qué significa la cucina?',['la cocina','la sala','el suelo'],0)
 ])
 ],
@@ -188,10 +189,12 @@ tr(u3[9].id,'Traduce «lejos de».','lontano da'),
 fill(u3[8].id,'Completa: Abito ___ biblioteca.','vicino alla'),
 mc(u2[10].id,'¿Qué significa il balcone?',['el balcón','la cocina','la plaza'],0)
 ]),
-lesson('Lección 5: Servicios y avisos','Comprende avisos sencillos con si impersonale.','Si può expresa una posibilidad general («se puede»); si compra indica una acción habitual sin mencionar quién la realiza. Se prioriza reconocer estas formas en avisos.',[u3[10].id,u3[11].id],[u3[1].id,u3[2].id],[ 
+lesson('Lección 5: Servicios y avisos','Comprende avisos sencillos con si impersonale.','Si può expresa una posibilidad general («se puede»); si compra indica una acción habitual sin mencionar quién la realiza. Se prioriza reconocer estas formas en avisos.',[u3[10].id,u3[11].id],[],[ 
 tr(u3[10].id,'Traduce «se puede».','si può'),
 tr(u3[11].id,'Traduce «se compra».','si compra'),
 mc(u3[10].id,'En «Qui si può pagare», ¿qué expresa si può?',['una posibilidad general','una persona concreta','una acción pasada'],0),
+mc(u3[1].id,'¿Qué significa la farmacia?',['la farmacia','la biblioteca','el ayuntamiento'],0),
+mc(u3[2].id,'¿Qué significa l’ufficio postale?',['la oficina de correos','la plaza','el banco'],0),
 order(u3[10].id,'Ordena: «Aquí se puede pagar con tarjeta».',['con','pagare','Qui','si','può','la carta'],['Qui','si','può','pagare','con','la carta'])
 ])
 ],

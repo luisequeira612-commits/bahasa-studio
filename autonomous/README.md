@@ -44,6 +44,15 @@ node scripts/autonomous-memory.mjs --branch main --commit-sha "<sha-de-main>"
 
 Salida predeterminada: `artifacts/autonomous/project-memory.json`. El snapshot calcula SHA-256 de los documentos fuente, extrae disponibilidad desde `LanguageManager` y recupera el orden aprobado desde `AGENTS.md`. Las fuentes ausentes y las contradicciones se reportan; no se inventan estados.
 
+### Generar memoria y plan desde Android (GitHub Actions)
+1. Abre el repositorio en GitHub desde el navegador del teléfono.
+2. Entra en **Actions** y selecciona **BS-ADS read-only project snapshot**.
+3. Pulsa **Run workflow**, escribe el objetivo y ejecuta el flujo.
+4. Descarga el artefacto `bs-ads-readonly-planning-packet`; contiene el snapshot de GitHub, Project Memory y el plan JSON.
+
+El workflow usa únicamente `GITHUB_TOKEN` con permisos `contents: read`, `pull-requests: read` y `checks: read`. Solo hace solicitudes GET y genera artefactos; no crea ramas, PRs, commits ni cambios en el repositorio. No requiere PC, API key ni proveedor de IA. Es una forma de actualizar contexto y producir un paquete de planificación, no una ejecución autónoma de cambios.
+
+
 Opcionalmente puede incluirse un JSON exportado de GitHub:
 
 ```bash

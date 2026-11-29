@@ -124,3 +124,65 @@ test("supports pause and resume without advancing a task", () => {
   assert.equal(loop.getSnapshot().cycles, 0);
   assert.equal(loop.resume().status, "ready");
 });
+
+
+test("rejects overlapping advance calls while a proposal callback is active", async () => {
+  let release;
+  let entered;
+  const started = new Promise((resolve) => { entered = resolve; });
+  const gate = new Promise((resolve) => { release = resolve; });
+  const loop = createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: engine(),
+    requestDraft: async () => {
+      entered();
+      await gate;
+      return { status: "draft", summary: "Serialized proposal", evidence: [] };
+    }
+  });
+  const first = loop.advance();
+  await started;
+  await assert.rejects(loop.advance(), /already in progress/);
+  release();
+  assert.equal((await first).status, "completed");
+});
+
+test("retries callback failures only within the task and cycle limits", async () => {
+  let calls = 0;
+  const loop = createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: engine(),
+    requestDraft: async () => {
+      calls += 1;
+      if (calls < 3) throw new Error("temporary callback failure");
+      return { status: "draft", summary: "Recovered proposal", evidence: [] };
+    }
+  });
+  const first = await loop.advance();
+  assert.equal(first.run.tasks[0].status, "queued");
+  assert.equal(first.run.tasks[0].attempts, 1);
+  const second = await loop.advance();
+  assert.equal(second.run.tasks[0].status, "queued");
+  assert.equal(second.run.tasks[0].attempts, 2);
+  const third = await loop.advance();
+  assert.equal(third.status, "completed");
+  assert.equal(third.run.tasks[0].attempts, 3);
+  assert.equal(calls, 3);
+  assert.equal(third.cycles, 3);
+});
+
+test("blocks malformed callback outcomes without attempting verification", async () => {
+  let verificationCalls = 0;
+  const wrappedEngine = {
+    async verifyTask() {
+      verificationCalls += 1;
+      return engine().verifyTask(...arguments);
+    }
+  };
+  const loop = createAutonomousLoop({
+    plan: makePlan(), policy, verificationEngine: wrappedEngine,
+    requestDraft: async () => ({ status: "passed", summary: "Not a valid proposal" })
+  });
+  const result = await loop.advance();
+  assert.equal(result.status, "blocked");
+  assert.equal(result.run.tasks[0].status, "blocked");
+  assert.equal(verificationCalls, 0);
+});

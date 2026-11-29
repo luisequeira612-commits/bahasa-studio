@@ -1353,3 +1353,13 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Todos los vocablos `verification.status:'not_checked'`; manifiesto `draft:true`; francés continúa `available:false`. Sin afirmar revisión nativa ni certificación DELF/MCER.
 - No modificar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - CI de la PR #1022: Regression #46232839648 success, TypeScript #46232839651 success y Offline quality reports success. CI post-merge en main aún en cola al actualizar esta nota.
+
+
+## 2026-11-29 — Francés A2 U4–U6 en preparación
+- Rama `feat/french-a2-u04-u06-20261129-main`, basada en main después de integrar #1022 y actualizar MEMORY/WORK_STATE.
+- U4 compras de alimentos y cantidades; U5 ropa, estilos y comparaciones; U6 síntomas y necesidades en una consulta.
+- Cada unidad: 12 términos, cinco lecciones, 15 ejercicios y cuatro modalidades. Manifiesto A2 se amplía a U1–U6 de 40; `draft:true` y francés `available:false`.
+- Auditoría estructural preliminar: 36 vocablos nuevos sin duplicados exactos frente a los ocho bloques A1, U1–U3 ni entre sí; 15 lecciones, 45 ejercicios; repasos secuenciales y activos; prompts fill y ordenación de tokens válidos.
+- Test `tests/french-a2-u4-u6.test.cjs` registrado en `quality:tests`; también se amplía el test U1–U3 para esperar manifiesto U1–U6.
+- Todo vocabulario `verification.status:'not_checked'`; no afirmar revisión nativa ni certificación DELF/MCER. Sin cambios de runtime, idiomas activos, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).

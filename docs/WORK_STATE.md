@@ -502,3 +502,14 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - PR #1022 integrada por squash en `a7bc0799cba4eb76f296657ea4ac7b5af3b40667`. CI previo al merge: regresión #46232839648, TypeScript #46232839651 y calidad offline en verde. CI post-merge aún pendiente.
 - Próximo paso: continuar con U4–U6 sobre main actualizado, ampliando el manifiesto de francés A2 sin habilitar el idioma.
+
+
+## 2026-11-29 — Francés A2: bloque U4–U6 en preparación
+- Rama `feat/french-a2-u04-u06-20261129-main`, basada en main tras integrar PR #1022.
+- U4 compras de alimentos/cantidades; U5 ropa/estilos/comparaciones; U6 síntomas/necesidades en consulta.
+- Añadidos `languages/fr/curriculum/a2/units-04-06.js` y `tests/french-a2-u4-u6.test.cjs`; test registrado en `quality:tests`. Manifiesto francés A2 ampliado de U1–U3 a U1–U6 (40 unidades planificadas).
+- Auditoría estructural preliminar: 36 vocablos nuevos sin duplicados exactos frente a los ocho bloques A1, A2 U1–U3 ni entre sí; cinco lecciones, 12 vocablos y 15 ejercicios por unidad; cuatro tipos, repaso activo y secuencial, fill/order correctos.
+- Vocabulario `not_checked`, manifiesto `draft:true`, francés `available:false`; sin revisión nativa ni certificación DELF/MCER.
+- No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente paso: ejecutar validación final, abrir PR y esperar regresión, TypeScript y calidad offline en verde antes de fusionar.
+- CI post-merge de #1022 verificado en main: Regression #46233089314 success, TypeScript #46233089340 success y Pages #46233089235 success (build/deploy).

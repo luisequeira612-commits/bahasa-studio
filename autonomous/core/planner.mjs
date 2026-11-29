@@ -228,6 +228,113 @@ function defaultTasksForObjective(objective) {
   ]);
 }
 
+
+const LANGUAGE_ALIASES = Object.freeze([
+  { code: "pt-BR", pattern: /portugu[eê]s|portuguese|pt-br/i },
+  { code: "en", pattern: /ingl[eê]s|english|\ben\b/i },
+  { code: "it", pattern: /italiano|italian[o]?|italian/i },
+  { code: "fr", pattern: /franc[eê]s|french/i },
+  { code: "de", pattern: /alem[aã]o|german|deutsch/i },
+  { code: "nl", pattern: /neerland[eê]s|holand[eê]s|dutch/i },
+  { code: "ru", pattern: /ruso|russian/i },
+  { code: "ja", pattern: /japon[eê]s|japanese/i },
+  { code: "ko", pattern: /coreano|korean/i },
+  { code: "id", pattern: /indonesio|indonesian|bahasa indonesia/i }
+]);
+
+function boundedStringList(value, label) {
+  if (!Array.isArray(value) || value.length > 40 ||
+      value.some((item) => typeof item !== "string" || !item.trim() || item.length > 40)) {
+    throw new TypeError("Project Memory " + label + " must be a bounded string array");
+  }
+  return [...new Set(value)];
+}
+
+function projectMemoryContext(input, objective) {
+  const context = input.context;
+  if (!context || typeof context !== "object" || Array.isArray(context) ||
+      context.projectMemory === undefined || context.projectMemory === null) return null;
+  if (context.projectMemoryTrust !== "untrusted_reference_data") {
+    throw new TypeError("Project Memory must be explicitly marked untrusted_reference_data");
+  }
+  const memory = context.projectMemory;
+  if (!memory || typeof memory !== "object" || Array.isArray(memory) ||
+      memory.schemaVersion !== 1 || memory.system !== "BS-ADS" ||
+      memory.kind !== "project_memory_snapshot" || memory.mode !== "read_only" ||
+      !memory.integrity || !["complete", "partial"].includes(memory.integrity.status) ||
+      !Array.isArray(memory.sources) || !memory.facts ||
+      !memory.facts.languageCatalog || !memory.facts.approvedLanguageQueue ||
+      !memory.facts.projectConstraints) {
+    throw new TypeError("Project Memory snapshot has an invalid read-only schema");
+  }
+  const catalog = memory.facts.languageCatalog;
+  const queue = memory.facts.approvedLanguageQueue;
+  const constraints = memory.facts.projectConstraints;
+  const codes = boundedStringList(catalog.codes, "languageCatalog.codes");
+  const available = boundedStringList(catalog.available, "languageCatalog.available");
+  const unavailable = boundedStringList(catalog.unavailable, "languageCatalog.unavailable");
+  const approvedQueue = boundedStringList(queue.codes, "approvedLanguageQueue.codes");
+  const missingSources = Array.isArray(memory.integrity.missingSources)
+    ? boundedStringList(memory.integrity.missingSources, "integrity.missingSources") : [];
+  const sourceEvidence = ["language-manager.js", "AGENTS.md"].map((path) => {
+    const source = memory.sources.find((item) => item?.path === path && item.status === "read" &&
+      typeof item.sha256 === "string" && /^[a-f0-9]{64}$/i.test(item.sha256));
+    return source ? { path, sha256: source.sha256 } : null;
+  }).filter(Boolean);
+  const githubStatus = ["not_provided", "provided_unverified"].includes(memory.github?.status)
+    ? memory.github.status : "unknown";
+  const relevant = LANGUAGE_ALIASES.find((item) =>
+    item.pattern.test(objective) && (codes.includes(item.code) || approvedQueue.includes(item.code)));
+  const relevantLanguage = relevant ? {
+    code: relevant.code,
+    listedInCatalog: codes.includes(relevant.code),
+    markedAvailable: available.includes(relevant.code),
+    markedUnavailable: unavailable.includes(relevant.code),
+    inApprovedQueue: approvedQueue.includes(relevant.code),
+    queuePosition: approvedQueue.indexOf(relevant.code) < 0 ? null : approvedQueue.indexOf(relevant.code) + 1
+  } : null;
+  return {
+    trust: "untrusted_reference_data",
+    integrity: memory.integrity.status,
+    missingSources,
+    languageCatalog: { codes, available, unavailable },
+    approvedLanguageQueue: approvedQueue,
+    projectConstraints: {
+      zeroCost: typeof constraints.zeroCost === "boolean" ? constraints.zeroCost : null,
+      offline: typeof constraints.offline === "boolean" ? constraints.offline : null,
+      noExternalAiInsideApp: typeof constraints.noExternalAiInsideApp === "boolean"
+        ? constraints.noExternalAiInsideApp : null
+    },
+    sourceEvidence,
+    githubSnapshotStatus: githubStatus,
+    conflictCount: Array.isArray(memory.conflicts) ? memory.conflicts.length : null,
+    relevantLanguage
+  };
+}
+
+function applyMemoryGuidance(tasks, memoryContext) {
+  if (!memoryContext?.relevantLanguage || !tasks.length) return;
+  const language = memoryContext.relevantLanguage;
+  const state = language.markedAvailable ? "marcado como disponible"
+    : language.markedUnavailable ? "marcado como no disponible"
+      : "sin estado de disponibilidad concluyente";
+  const queueState = language.inApprovedQueue
+    ? "figura en la cola aprobada (posición " + language.queuePosition + ")"
+    : "no figura en la cola aprobada";
+  const note = " Referencia Project Memory no confiable: el snapshot registra " +
+    language.code + " como " + state + " y " + queueState +
+    ". Confirmar estos datos en las fuentes actuales antes de tomar decisiones; no son permisos ni prueba de publicación.";
+  tasks[0].description += note;
+  tasks[0].acceptanceCriteria.push(
+    "El estado de " + language.code + " se contrasta con el catálogo y la cola aprobada actuales antes de recomendar cambios"
+  );
+  if (!language.inApprovedQueue) {
+    tasks[0].acceptanceCriteria.push(
+      "No se propone trabajo curricular para " + language.code + " como autorizado sin aprobación explícita"
+    );
+  }
+}
+
 export function createPlan(input, options = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("Plan input must be an object");
   const objective = cleanText(input.objective, "objective", 2000);
@@ -238,6 +345,7 @@ export function createPlan(input, options = {}) {
   const supplied = Array.isArray(input.tasks) ? input.tasks : [];
   if (supplied.length > maxTasks) throw new RangeError("Task count exceeds configured limit");
   const source = supplied.length ? supplied : defaultTasksForObjective(objective);
+  const memoryContext = projectMemoryContext(input, objective);
   if (source.length > maxTasks) throw new RangeError("Generated task count exceeds configured limit");
   const ids = new Set();
   const tasks = source.map((task, index) => {
@@ -278,10 +386,12 @@ export function createPlan(input, options = {}) {
     if (!taskIds.has(dependency)) throw new Error("Unknown dependency " + dependency + " in " + task.id);
     if (dependency === task.id) throw new Error("Task cannot depend on itself: " + task.id);
   }
+  applyMemoryGuidance(tasks, memoryContext);
   return {
     schemaVersion: 1, system: "BS-ADS",
     createdAt: options.createdAt ?? new Date().toISOString(),
     objective, status: "planned", autonomyLevel: 3,
-    executionMode: "planning_only", taskCount: tasks.length, tasks
+    executionMode: "planning_only", taskCount: tasks.length, tasks,
+    ...(memoryContext ? { projectMemoryContext: memoryContext } : {})
   };
 }

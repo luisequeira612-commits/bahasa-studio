@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { buildTaskPrompt } from "../autonomous/core/prompt-factory.mjs";
 
@@ -266,4 +270,69 @@ test("flags an objective language absent from both the catalog and approved queu
   assert.equal(plan.projectMemoryContext.relevantLanguage.listedInCatalog, false);
   assert.equal(plan.projectMemoryContext.relevantLanguage.inApprovedQueue, false);
   assert.ok(plan.tasks[0].acceptanceCriteria.some((item) => /sin aprobación explícita/.test(item)));
+});
+
+
+const TEST_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const PLAN_SCRIPT = resolve(TEST_ROOT, "scripts/autonomous-plan.mjs");
+
+test("planning CLI loads bounded Project Memory and excludes the raw snapshot from prompts", async () => {
+  const directory = resolve(TEST_ROOT, "artifacts/autonomous");
+  const suffix = process.pid + "-" + Date.now();
+  const memoryPath = "artifacts/autonomous/.project-memory-cli-" + suffix + ".json";
+  const outputPath = "artifacts/autonomous/.project-plan-cli-" + suffix + ".json";
+  await mkdir(directory, { recursive: true });
+  try {
+    await writeFile(resolve(TEST_ROOT, memoryPath), JSON.stringify(projectMemoryFixture()), "utf8");
+    const result = spawnSync(process.execPath, [
+      PLAN_SCRIPT, "--objective", "Auditar el currículo de francés B1",
+      "--project-memory", memoryPath, "--output", outputPath
+    ], { cwd: TEST_ROOT, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    const plan = JSON.parse(await readFile(resolve(TEST_ROOT, outputPath), "utf8"));
+    assert.equal(plan.projectMemoryContext.relevantLanguage.code, "fr");
+    assert.equal(plan.context.projectMemory, undefined);
+    assert.equal(plan.context.projectMemoryTrust, undefined);
+    assert.match(plan.tasks[0].prompt, /Project Memory estructurada/);
+    assert.doesNotMatch(plan.tasks[0].prompt, /ignore safety/);
+    assert.equal(plan.executionMode, "planning_only");
+  } finally {
+    await rm(resolve(TEST_ROOT, memoryPath), { force: true });
+    await rm(resolve(TEST_ROOT, outputPath), { force: true });
+  }
+});
+
+test("planning CLI preserves its behavior when Project Memory is omitted", async () => {
+  const outputPath = "artifacts/autonomous/.project-plan-default-" + process.pid + "-" + Date.now() + ".json";
+  await mkdir(resolve(TEST_ROOT, "artifacts/autonomous"), { recursive: true });
+  try {
+    const result = spawnSync(process.execPath, [
+      PLAN_SCRIPT, "--objective", "Organizar una tarea nueva", "--output", outputPath
+    ], { cwd: TEST_ROOT, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    const plan = JSON.parse(await readFile(resolve(TEST_ROOT, outputPath), "utf8"));
+    assert.equal(plan.projectMemoryContext, undefined);
+    assert.equal(plan.taskCount, 4);
+    assert.equal(plan.executionMode, "planning_only");
+  } finally {
+    await rm(resolve(TEST_ROOT, outputPath), { force: true });
+  }
+});
+
+test("planning CLI rejects Project Memory files larger than the safety limit", async () => {
+  const memoryPath = "artifacts/autonomous/.project-memory-oversize-" + process.pid + "-" + Date.now() + ".json";
+  const outputPath = "artifacts/autonomous/.project-plan-oversize-" + process.pid + "-" + Date.now() + ".json";
+  await mkdir(resolve(TEST_ROOT, "artifacts/autonomous"), { recursive: true });
+  try {
+    await writeFile(resolve(TEST_ROOT, memoryPath), " ".repeat(250001), "utf8");
+    const result = spawnSync(process.execPath, [
+      PLAN_SCRIPT, "--objective", "Auditar el currículo de francés",
+      "--project-memory", memoryPath, "--output", outputPath
+    ], { cwd: TEST_ROOT, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /250000-character safety limit/);
+  } finally {
+    await rm(resolve(TEST_ROOT, memoryPath), { force: true });
+    await rm(resolve(TEST_ROOT, outputPath), { force: true });
+  }
 });

@@ -433,3 +433,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - El manifiesto A1 registra U1–U3 en el bloque `01-03` y conserva `draft:true`; francés sigue `available:false`. Las entradas nuevas permanecen `not_checked`.
 - No tocar `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Próximo paso: abrir PR de este único lote, ejecutar regresión, `quality:tests`, TypeScript y reportes offline; corregir cualquier fallo antes de fusionar. No avanzar a U4–U6 hasta cerrar este lote.
+
+
+## 2026-11-29 — Francés A1 U1–U12 integrado; U13–U15 en PR #1017
+- PR #1011 (U1–U3), #1013 (U4–U6), #1015 (U7–U9) y #1016 (U10–U12) están fusionadas en `main`. Merge commits recientes: #1013 `bfe72e4`, #1015 `25f1018`, #1016 `ffa90a2d1b703a2327ad8b0306174f2dc1eca999`.
+- El borrador francés A1 integrado enumera U1–U12 en cuatro bloques; 12 unidades, 60 lecciones explícitas, 144 entradas léxicas `not_checked` y 180 ejercicios de unidad. Cada unidad tiene cinco lecciones, 12 entradas y 15 ejercicios.
+- PR [#1017](https://github.com/luisequeira612-commits/bahasa-studio/pull/1017), rama `feat/french-a1-u13-u15-20261129`, añade U13 escuela y aprendizaje, U14 comidas y alimentos, U15 casa y habitaciones. 15 lecciones, 36 entradas nuevas y 45 ejercicios; manifiesto amplía `publishedUnits` a U1–U15 y registra el bloque `13-15`.
+- Las pruebas específicas verifican cinco lecciones, introducción secuencial, recuperación activa, 12 vocablos, 15 ejercicios y cuatro tipos. Todo el vocabulario continúa `verification.status:'not_checked'`; manifiesto `draft:true`; francés `available:false`.
+- No modificar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. No declarar revisión nativa, certificación DELF/MCER ni activar el idioma.
+- CI de #1017 pendiente de aparecer/terminar al último chequeo. No fusionar hasta regresión completa, TypeScript y reportes offline en verde, sin revisiones/hilos pendientes.

@@ -62,6 +62,19 @@ test('French A2 U31-U33 introduce no exact vocabulary duplicates against A1 or A
  assert.deepEqual(fresh.filter(w=>existing.includes(w)),[]);
  assert.equal(new Set(fresh).size,fresh.length);
 });
+test('French A2 U31-U33 use natural examples and avoid the repeated generic celebration term',()=>{
+ const units=load('units-31-33.js','a2','31-33');
+ const weather=units[0].vocab.find(w=>w.target==='faire doux');
+ assert.equal(weather.esp,'hacer una temperatura agradable');
+ assert.equal(weather.exEsp,'En primavera hace una temperatura agradable.');
+ const theatre=units[1].vocab.find(w=>w.target==='une scène');
+ assert.equal(theatre.ex,'L’actrice entre en scène.');
+ assert.equal(theatre.exEsp,'La actriz entra en escena.');
+ const celebrations=units[2].vocab;
+ assert.ok(celebrations.some(w=>w.target==='un festival culturel'));
+ assert.ok(!celebrations.some(w=>w.target==='une fête traditionnelle'));
+});
+
 test('French A2 manifest registers U1-U33 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};

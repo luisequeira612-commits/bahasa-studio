@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   createAgentRun,
   getReadyAgentTasks,
@@ -135,9 +136,17 @@ export function createAutonomousLoop({
         return getSnapshot();
       }
 
+      const proposal = snapshot(task.result);
+      const proposalSha256 = createHash("sha256")
+        .update(JSON.stringify(proposal), "utf8")
+        .digest("hex");
       const verification = await verificationEngine.verifyTask({
         task,
-        context: { ...snapshot(context), proposal: snapshot(task.result) }
+        context: {
+          ...snapshot(context),
+          proposal,
+          proposalSha256
+        }
       });
       recordTaskVerification(run, task.id, verification);
       if (task.status === "awaiting_human_approval") status = "awaiting_human_approval";

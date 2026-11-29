@@ -85,7 +85,7 @@ const l13=buildLessons(u13,[
 ['Material escolar','Nombra cahier, stylo y crayon.','Cahier, stylo y crayon son sustantivos masculinos; se usan con artículos.'],
 ['En el aula','Reconoce table y chaise en el mobiliario.','Table es femenino y chaise también; los artículos ayudan a identificar el género.'],
 ['Aprender y estudiar','Distingue apprendre y étudier al hablar del aprendizaje.','Apprendre significa aprender; étudier significa estudiar.']
-],{prompt:'Ordena: «El alumno escucha».',words:['écoute','élève','L’'],correctOrder:['L’','élève','écoute']});
+],{prompt:'Ordena: «La silla está aquí».',words:['ici','est','chaise','La'],correctOrder:['La','chaise','est','ici']});
 const l14=buildLessons(u14,[
 ['Las comidas','Reconoce repas y petit-déjeuner para hablar de las comidas.','Repas es masculino; petit-déjeuner nombra la primera comida del día.'],
 ['Almuerzo y cena','Distingue déjeuner y dîner en el día.','Déjeuner se refiere al almuerzo; dîner puede ser sustantivo o verbo según la frase.'],
@@ -101,22 +101,22 @@ const l15=buildLessons(u15,[
 ['La cama y las acciones en casa','Usa lit, ouvrir, habiter y fermer en frases sencillas.','Ouvrir y fermer son infinitivos; habiter expresa el lugar donde se vive.']
 ],{prompt:'Ordena: «La ventana está abierta».',words:['ouverte','est','fenêtre','La'],correctOrder:['La','fenêtre','est','ouverte']});
 const unit13=buildUnit(13,'Unidad 13: La escuela y el aprendizaje','Nombra lugares, personas y materiales del entorno escolar y habla de estudiar.','École, classe y professeur se relacionan con la escuela; livre, cahier, stylo y crayon son materiales; apprendre y étudier describen actividades de aprendizaje.',{title:'Élève no marca el género de la persona',detail:'Élève puede referirse a un alumno o una alumna; el contexto o el artículo permite identificarlo.'},u13,l13,1,'Completa: J’ai un ___.','livre',[
-{prompt:'Ordena: «Voy a la escuela».',words:['école','l’','à','vais','Je'],correctOrder:['Je','vais','à','l’école']},
+{prompt:'Ordena: «Me gusta aprender francés».',words:['français','le','apprendre','aime','J’'],correctOrder:['J’','aime','apprendre','le','français']},
 {prompt:'Ordena: «Mi cuaderno es azul».',words:['bleu','est','cahier','Mon'],correctOrder:['Mon','cahier','est','bleu']},
 {prompt:'Ordena: «Escribo con un bolígrafo».',words:['stylo','un','avec','écris','J’'],correctOrder:['J’','écris','avec','un','stylo']},
 {prompt:'Ordena: «Me gusta aprender francés».',words:['français','le','apprendre','aime','J’'],correctOrder:['J’','aime','apprendre','le','français']}
 ]);
 const unit14=buildUnit(14,'Unidad 14: Las comidas y los alimentos','Nombra comidas y alimentos básicos y expresa acciones de comer, beber y tener hambre.','Repas, petit-déjeuner, déjeuner y dîner se relacionan con las comidas; pain, eau, lait, pomme y fromage son alimentos; manger y boire son verbos.',{title:'Déjeuner puede ser verbo o sustantivo',detail:'Déjeuner puede nombrar el almuerzo o significar almorzar; el contexto y la estructura de la frase aclaran su función.'},u14,l14,0,'Completa: Je bois de l’___.','eau',[
-{prompt:'Ordena: «Como pan».',words:['pain','du','mange','Je'],correctOrder:['Je','mange','du','pain']},
-{prompt:'Ordena: «Quiero beber agua».',words:['eau','de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’eau']},
-{prompt:'Ordena: «Tengo hambre».',words:['faim','ai','J’'],correctOrder:['J’','ai','faim']},
-{prompt:'Ordena: «Me gusta el queso».',words:['fromage','le','aime','J’'],correctOrder:['J’','aime','le','fromage']}
+{prompt:'Ordena: «Quiero beber agua».',words:['eau','l’,'de','boire','veux','Je'],correctOrder:['Je','veux','boire','de','l’,'eau']},
+{prompt:'Ordena: «Vamos a cenar».',words:['dîner','allons','Nous'],correctOrder:['Nous','allons','dîner']},
+{prompt:'Ordena: «Bebo agua».',words:['eau','l’,'de','bois','Je'],correctOrder:['Je','bois','de','l’,'eau']},
+{prompt:'Ordena: «Como una manzana».',words:['pomme','une','mange','Je'],correctOrder:['Je','mange','une','pomme']}
 ]);
 const unit15=buildUnit(15,'Unidad 15: La casa y las habitaciones','Nombra espacios y objetos de la vivienda y describe acciones sencillas en casa.','Maison y appartement nombran viviendas; chambre, cuisine, salle de bains y salon nombran espacios; ouvrir y fermer describen acciones.',{title:'Maison y chambre no son intercambiables',detail:'Maison nombra la vivienda completa; chambre nombra una habitación o dormitorio.'},u15,l15,2,'Completa: La ___ est propre.','cuisine',[
-{prompt:'Ordena: «Mi casa es pequeña».',words:['petite','est','maison','Ma'],correctOrder:['Ma','maison','est','petite']},
-{prompt:'Ordena: «La puerta está abierta».',words:['ouverte','est','porte','La'],correctOrder:['La','porte','est','ouverte']},
 {prompt:'Ordena: «Vivo en una casa».',words:['maison','une','dans','habite','J’'],correctOrder:['J’','habite','dans','une','maison']},
-{prompt:'Ordena: «Voy a cerrar la puerta».',words:['porte','la','fermer','vais','Je'],correctOrder:['Je','vais','fermer','la','porte']}
+{prompt:'Ordena: «La cocina está limpia».',words:['propre','est','cuisine','La'],correctOrder:['La','cuisine','est','propre']},
+{prompt:'Ordena: «La sala es grande».',words:['grand','est','salon','Le'],correctOrder:['Le','salon','est','grand']},
+{prompt:'Ordena: «La ventana está abierta».',words:['ouverte','est','fenêtre','La'],correctOrder:['La','fenêtre','est','ouverte']}
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};

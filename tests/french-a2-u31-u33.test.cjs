@@ -75,7 +75,7 @@ test('French A2 U31-U33 use natural examples and avoid the repeated generic cele
  assert.ok(!celebrations.some(w=>w.target==='une fête traditionnelle'));
 });
 
-test('French A2 manifest registers U1-U33 while remaining a draft',()=>{
+test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});

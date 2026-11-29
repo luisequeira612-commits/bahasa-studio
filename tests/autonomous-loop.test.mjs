@@ -41,9 +41,10 @@ function makePlan(risk = "low", count = 1) {
 function engine(passed = true) {
   return createVerificationEngine({
     validators: {
-      "curriculum-structure": async () => ({
+      "curriculum-structure": async ({ context }) => ({
         passed,
-        evidence: passed ? "Deterministic test evidence" : "Validation failed"
+        evidence: passed ? "Deterministic test evidence bound to proposal" : "Validation failed",
+        ...(context.proposalSha256 ? { subjectSha256: context.proposalSha256 } : {})
       })
     },
     clock: () => new Date("2026-11-29T12:00:00.000Z")

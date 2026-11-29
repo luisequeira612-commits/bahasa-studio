@@ -83,12 +83,8 @@ export function validateUnitContract(proposal) {
     return createReport(language, level, unit, issues);
   }
 
-  const previousVocabIds = context.previousVocabIds === undefined
-    ? []
-    : validIdList(context.previousVocabIds, "previousVocabIds", issues);
-  const knownVocabIds = context.knownVocabIds === undefined
-    ? []
-    : validIdList(context.knownVocabIds, "knownVocabIds", issues);
+  const previousVocabIds = validIdList(context.previousVocabIds, "previousVocabIds", issues);
+  const knownVocabIds = validIdList(context.knownVocabIds, "knownVocabIds", issues);
   const previous = new Set(previousVocabIds);
   const current = new Set(
     Array.isArray(unit.vocab)

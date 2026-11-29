@@ -56,6 +56,19 @@ El validador nunca cambia estados ni fuentes. CI, completitud de campos o revisi
 - No se asume que `acceptedAnswers` aplique a ejercicios MC cuyo `answer` sea un índice numérico.
 - Normalización semántica, tolerancia por semejanza, equivalencia de escrituras y transliteración automática siguen fuera de alcance.
 
+## Procedencia externa para vocabulario nuevo
+
+Para las propuestas nuevas, `scripts/vocabulary-research-contract.mjs` valida metadatos declarados por cada fuente estructurada:
+
+- `accessedAt`: fecha real de consulta `YYYY-MM-DD`.
+- `supports`: uno o más de `form`, `meaning`, `usage`, `register`, `frequency`, `grammar`, `regional_variant`, `pronunciation`, `spelling`.
+- `license.status`: `open`, `permission_required`, `unknown` o `not_applicable`.
+- `license.name` y/o `license.url` identifican la licencia cuando se declara `open`.
+
+Las fuentes con estado `cross_checked` o `verified_primary` deben incluir esos metadatos completos. `not_checked` sigue siendo compatible y produce una advertencia de investigación pendiente. Las referencias históricas y currículos existentes no se migran ni se bloquean.
+
+Este contrato no descarga ni rastrea páginas, no certifica independencia entre fuentes, no comprueba el contenido de la licencia y no concede derechos de reutilización. La revisión editorial sigue siendo obligatoria.
+
 ## Validación
 `scripts/validate-optional-curriculum-fields.mjs` exporta `validateOptionalCurriculumFields(curriculum)`. Acepta currículos legacy, valida extensiones solo cuando están presentes, informa rutas/códigos estables y no muta los datos. La cobertura se integra en `quality:tests` sin dependencias nuevas.
 

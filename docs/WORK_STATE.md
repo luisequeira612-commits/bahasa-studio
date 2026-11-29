@@ -490,3 +490,14 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Próximo paso: diseñar el plan A2 de francés (alcance, número de unidades, objetivos gramaticales y léxicos, progresión y revisión) antes de crear código. Mantener `available:false`.
 - CI post-merge del commit `7fdc9b2b9f523ab69c22686276ef34bee4f41ac8`: Regression #46231815845 success, TypeScript #46231815872 success y Pages #46231815650 success (build y deploy). PR #1020 integrada y despliegue verificado.
+
+
+## 2026-11-29 — Francés A2: primer bloque U1–U3 preparado
+- Rama `feat/french-a2-u01-u03-20261129-main` desde main tras #1020.
+- Creados `languages/fr/curriculum/a2/index.js`, `units-01-03.js` y `tests/french-a2-u1-u3.test.cjs`; test registrado en `quality:tests`.
+- Manifiesto A2 declara 40 unidades, bloque U1–U3 presente y `draft:true`; no se activa el idioma ni se modifica el manifiesto A1.
+- U1 rutinas/frecuencia ampliadas; U2 tareas domésticas/convivencia; U3 servicios del barrio/citas. 12 vocablos, cinco lecciones y 15 ejercicios por unidad.
+- Auditoría estructural: 36 vocablos sin duplicados exactos frente a los ocho bloques A1; 15 lecciones, 45 ejercicios, cuatro tipos por unidad; repasos activos y secuenciales; prompts fill con hueco y ordenación de tokens correcta.
+- Léxico `not_checked`, francés `available:false`; sin afirmaciones de revisión nativa ni certificación DELF/MCER.
+- No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Próximo paso: revisar diff, abrir PR y exigir regresión, TypeScript y calidad offline en verde antes de fusionar.

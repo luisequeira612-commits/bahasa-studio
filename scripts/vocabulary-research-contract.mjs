@@ -28,8 +28,10 @@ function validHttpUrl(value) {
  * This checks declared evidence metadata; it does not fetch URLs or certify
  * that sources are independent, accurate, licensed, or linguistically sound.
  */
-export function validateVocabularyResearchEvidence(verification, basePath = "verification") {
-  const issues = validateVerificationContract(verification, basePath);
+export function validateVocabularyResearchEvidence(verification, basePath = "verification", options = {}) {
+  const issues = options.includeVerificationContract === false
+    ? []
+    : validateVerificationContract(verification, basePath);
   if (!isRecord(verification)) return issues;
 
   const status = verification.status;

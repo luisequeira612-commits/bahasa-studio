@@ -1180,3 +1180,11 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U22 servicios y gestiones; U23 mensajes y comunicación; U24 comunicación cotidiana integrada y cierre didáctico A1. Cada unidad incluye 12 entradas `not_checked`, cinco lecciones explícitas y 15 ejercicios.
 - Manifiesto A1 se amplía a 24 unidades publicadas en ocho bloques; italiano conserva `available:false` y `draft:true`. Se añade regresión específica U22–U24 a `quality:tests`.
 - No cambiar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias. La revisión lingüística humana y la verificación de vocabulario siguen pendientes; no afirmar certificación CILS/MCER.
+
+
+## 2026-11-28 — Italiano A2 U1–U3 en implementación
+- Propuesta curricular italiana A2 documentada en Notion (página Guardi - Arquitectura Multi-idioma): 24 unidades, ocho bloques de tres y cinco lecciones por unidad. Es una decisión interna propuesta, no una especificación oficial CILS/MCER.
+- Rama feat/italian-a2-u1-u3-20261128 desde main. Primer bloque: U1 rutinas/frecuencia; U2 tareas domésticas y espacios; U3 barrio/servicios locales.
+- Cada unidad tiene 12 entradas léxicas not_checked, cinco lecciones explícitas y 15 ejercicios; integra MC, traducción, completar y ordenar. Los repasos solo pueden usar elementos introducidos previamente.
+- Manifiesto A2 ampliado a 24 unidades previstas; solo U1–U3 están publicadas en el borrador (draft:true). Italiano sigue available:false.
+- Se agregó tests/italian-a2-u1-u3.test.cjs a quality:tests; CI pendiente. Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

@@ -1188,3 +1188,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Cada unidad tiene 12 entradas léxicas not_checked, cinco lecciones explícitas y 15 ejercicios; integra MC, traducción, completar y ordenar. Los repasos solo pueden usar elementos introducidos previamente.
 - Manifiesto A2 ampliado a 24 unidades previstas; solo U1–U3 están publicadas en el borrador (draft:true). Italiano sigue available:false.
 - Se agregó tests/italian-a2-u1-u3.test.cjs a quality:tests; CI pendiente. Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## 2026-11-29 — Italiano A2 U4–U6 en implementación
+- Rama `feat/italian-a2-u4-u6-20261129`, creada desde `main` después de fusionar PR #1002.
+- U4 compras y cantidades; U5 ropa y preferencias; U6 salud y citas.
+- Cada unidad incorpora 12 entradas léxicas `not_checked`, cinco lecciones explícitas y 15 ejercicios; las cuatro modalidades de práctica se mantienen. Los repasos de U1–U3 deben ser previos y recuperarse activamente.
+- El manifiesto A2 amplía el borrador a U1–U6 en los bloques `01-03` y `04-06`; `draft:true` e italiano `available:false` no cambian.
+- Se añade `tests/italian-a2-u4-u6.test.cjs` a `quality:tests`. CI pendiente.
+- Sin cambios a runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

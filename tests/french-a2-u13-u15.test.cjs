@@ -33,7 +33,7 @@ test('French A2 U13-U15 have five lessons, twelve new words and fifteen unit exe
    for(const id of l.reviewVocabIds)assert.ok(exercised.has(id),u.id+' does not actively retrieve '+id);
    for(const id of l.vocabIds){assert.ok(!introduced.has(id));introduced.add(id);}
   }
-  assert.deepEqual([...introduced],u.vocab.map(w=>w.id));
+  assert.deepEqual([...introduced],[...u.vocab].map(w=>w.id));
   assert.deepEqual([...new Set(u.exercises.map(e=>e.type))].sort(),['fill','mc','order','translate_es_target']);
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId));
   for(const e of u.exercises.filter(e=>e.type==='fill'))assert.ok(e.prompt.includes('___'));

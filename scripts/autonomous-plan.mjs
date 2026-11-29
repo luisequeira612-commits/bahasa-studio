@@ -36,10 +36,13 @@ async function main() {
   const input = args.input
     ? JSON.parse(await readFile(repoPath(args.input, "Input"), "utf8"))
     : { objective: args.objective };
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("Plan input must be an object");
+  }
   if (args["project-memory"]) {
     const memoryPath = repoPath(args["project-memory"], "Project Memory");
     const memoryText = await readFile(memoryPath, "utf8");
-    if (Buffer.byteLength(memoryText, "utf8") > 250000) {
+    if (memoryText.length > 250000) {
       throw new RangeError("Project Memory exceeds the 250000-character safety limit");
     }
     if (!input.context || typeof input.context !== "object" || Array.isArray(input.context)) {

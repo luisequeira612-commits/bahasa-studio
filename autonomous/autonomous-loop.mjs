@@ -1,0 +1,165 @@
+import {
+  createAgentRun,
+  getReadyAgentTasks,
+  startAgentTask,
+  recordAgentOutcome,
+  recordTaskVerification
+} from "./orchestration/agent-orchestrator.mjs";
+
+const MAX_CYCLES = 3;
+const LOOP_ID = "bs-ads-autonomous-loop";
+
+function snapshot(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function immutableTask(task) {
+  return Object.freeze({
+    id: task.id,
+    title: task.title,
+    kind: task.kind,
+    risk: task.risk,
+    dependsOn: Object.freeze([...task.dependsOn]),
+    acceptanceCriteria: Object.freeze([...task.acceptanceCriteria]),
+    role: task.role,
+    capabilities: Object.freeze({ ...task.capabilities })
+  });
+}
+
+export function createAutonomousLoop({
+  plan,
+  policy,
+  verificationEngine,
+  requestDraft,
+  maxCycles = MAX_CYCLES
+} = {}) {
+  if (!policy || policy.executionMode !== "planning_only") {
+    throw new Error("Autonomous loop requires planning_only policy");
+  }
+  if (policy.permissions?.writeWorkspace !== false ||
+      policy.permissions?.createBranch !== false ||
+      policy.permissions?.createPullRequest !== false ||
+      policy.permissions?.mergePullRequest !== false ||
+      policy.permissions?.networkAccess !== false ||
+      policy.permissions?.executeGeneratedCommands !== false) {
+    throw new Error("Autonomous loop requires all execution and GitHub write permissions disabled");
+  }
+  if (!verificationEngine || typeof verificationEngine.verifyTask !== "function") {
+    throw new TypeError("A trusted deterministic verification engine is required");
+  }
+  if (typeof requestDraft !== "function") {
+    throw new TypeError("A host-supplied proposal callback is required; no provider is activated by this module");
+  }
+  if (!Number.isInteger(maxCycles) || maxCycles < 1 || maxCycles > MAX_CYCLES) {
+    throw new RangeError("maxCycles must be between 1 and " + MAX_CYCLES);
+  }
+
+  const run = createAgentRun({ plan, policy, runId: "loop-" + Date.now() });
+  let cycles = 0;
+  let paused = false;
+  let busy = false;
+  let status = "ready";
+
+  function getSnapshot() {
+    return Object.freeze({
+      system: "BS-ADS",
+      loop: LOOP_ID,
+      mode: "proposal_only",
+      status: paused ? "paused" : status,
+      cycles,
+      maxCycles,
+      run: snapshot(run),
+      readyTasks: getReadyAgentTasks(run, 1).map((task) => task.id),
+      providerRequests: 0,
+      writesPerformed: false
+    });
+  }
+
+  async function advance({ context = {} } = {}) {
+    if (busy) throw new Error("An autonomous loop cycle is already in progress");
+    if (paused) return getSnapshot();
+    if (status === "blocked" || status === "completed" ||
+        status === "awaiting_human_approval" || status === "cycle_limit_reached") {
+      return getSnapshot();
+    }
+    if (cycles >= maxCycles) {
+      status = "cycle_limit_reached";
+      return getSnapshot();
+    }
+
+    const [candidate] = getReadyAgentTasks(run, 1);
+    if (!candidate) {
+      if (run.status === "completed") status = "completed";
+      else if (run.tasks.some((task) => task.status === "awaiting_human_approval")) status = "awaiting_human_approval";
+      else if (run.status === "blocked") status = "blocked";
+      else status = "waiting";
+      return getSnapshot();
+    }
+
+    busy = true;
+    cycles += 1;
+    try {
+      const task = startAgentTask(run, candidate.id);
+      let draft;
+      try {
+        draft = await requestDraft(immutableTask(task));
+      } catch (error) {
+        recordAgentOutcome(run, task.id, {
+          status: "retryable_failure",
+          summary: "Proposal callback failed: " + String(error?.message ?? "unknown error"),
+          evidence: []
+        });
+        status = run.status === "blocked" ? "blocked" : "ready";
+        return getSnapshot();
+      }
+
+      if (!draft || !["draft", "retryable_failure", "blocked"].includes(draft.status)) {
+        recordAgentOutcome(run, task.id, {
+          status: "blocked",
+          summary: "Proposal callback returned an invalid outcome",
+          evidence: []
+        });
+        status = "blocked";
+        return getSnapshot();
+      }
+      recordAgentOutcome(run, task.id, draft);
+      if (draft.status !== "draft") {
+        status = run.status === "blocked" ? "blocked" : "ready";
+        return getSnapshot();
+      }
+
+      const verification = await verificationEngine.verifyTask({
+        task,
+        context: { ...snapshot(context), proposal: snapshot(task.result) }
+      });
+      recordTaskVerification(run, task.id, verification);
+      if (task.status === "awaiting_human_approval") status = "awaiting_human_approval";
+      else if (run.status === "completed") status = "completed";
+      else if (run.status === "blocked") status = "blocked";
+      else status = "ready";
+      return getSnapshot();
+    } catch (error) {
+      status = "blocked";
+      run.status = "blocked";
+      throw error;
+    } finally {
+      busy = false;
+    }
+  }
+
+  function pause() {
+    paused = true;
+    return getSnapshot();
+  }
+
+  function resume() {
+    if (status === "blocked" || status === "completed" ||
+        status === "awaiting_human_approval" || status === "cycle_limit_reached") {
+      throw new Error("This loop state cannot be resumed without a new reviewed run");
+    }
+    paused = false;
+    return getSnapshot();
+  }
+
+  return Object.freeze({ advance, pause, resume, getSnapshot });
+}

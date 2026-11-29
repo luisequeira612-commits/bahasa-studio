@@ -22,9 +22,9 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 | 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
 | 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Integrada en #1037; desactivada por defecto |
 | 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | Integrada en #1038 |
-| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | PR de implementación en curso |
-| 6 | GitHub controller | Rama/PR con permisos mínimos y aprobación | Pendiente |
-| 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | Pendiente |
+| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | Integrada en main (#1039) |
+| 6 | GitHub controller | Propuestas GitHub limitadas en modo dry-run | Integrada en main (#1043) |
+| 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | PR de implementación en revisión; proposal-only |
 
 ## Fase 1 — Planner + Prompt Factory (integrada)
 - `autonomous/policy.json`: permisos y límites.
@@ -105,3 +105,14 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - No concede permisos de escritura, ejecución, red ni GitHub. No activa OpenRouter ni modifica el runtime educativo.
 
 - El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
+
+
+## Fase 7 — Autonomous Loop (PR de implementación; revisión pendiente)
+- `autonomous/autonomous-loop.mjs` conecta el planificador/orquestador existente con el motor de verificación determinista mediante un callback de propuestas suministrado por un host de confianza.
+- El callback recibe únicamente una descripción inmutable de la tarea y capacidades declaradas de solo lectura. No recibe herramientas, secretos, credenciales, comandos ni cliente GitHub.
+- El módulo no invoca proveedores, no hace solicitudes de red y no ejecuta código generado. El contador de solicitudes de proveedor permanece en cero.
+- Cada avance procesa como máximo una tarea; el límite duro es de tres ciclos por ejecución. Reintentos permanecen sujetos al límite de la orquestación.
+- Los resultados pasan por el Verification Engine auténtico. Los riesgos medium/high/critical quedan esperando aprobación humana; este módulo no proporciona ni simula una autoridad humana.
+- Si falla la verificación, la tarea no se completa. Errores inesperados bloquean el ciclo. Se admiten pausa y reanudación solo para estados recuperables.
+- La integración no concede escrituras. El controlador GitHub sigue siendo dry-run independiente y cualquier propuesta requiere revisión humana.
+- La PR incluye pruebas para el límite de ciclos, pausa, callback, verificación fallida y espera de aprobación. No habilita OpenRouter ni altera el runtime educativo.

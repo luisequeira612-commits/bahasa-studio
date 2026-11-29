@@ -34,8 +34,13 @@ async function fetchAll(url, token, fetchImpl, field) {
     pages += 1;
     if (pages > 10) throw new RangeError("GitHub pagination exceeded 10 pages");
     const result = await fetchJson(next, token, fetchImpl);
-    if (!Array.isArray(result.data[field])) throw new TypeError("GitHub response is missing " + field);
-    values.push(...result.data[field]);
+    const pageValues = field === null ? result.data : result.data?.[field];
+    if (!Array.isArray(pageValues)) {
+      throw new TypeError(field === null
+        ? "GitHub response must be an array"
+        : "GitHub response is missing " + field);
+    }
+    values.push(...pageValues);
     const match = result.link?.match(/<([^>]+)>;\s*rel="next"/);
     if (match?.[1]) {
       const nextUrl = new URL(match[1]);
@@ -84,7 +89,7 @@ export async function buildGitHubSnapshot({
   }
 
   const [pullRequests, checks] = await Promise.all([
-    fetchAll(repoUrl + "/pulls?state=open&per_page=100", token, fetchImpl, "pullRequests"),
+    fetchAll(repoUrl + "/pulls?state=open&per_page=100", token, fetchImpl, null),
     fetchAll(repoUrl + "/commits/" + headSha + "/check-runs?per_page=100", token, fetchImpl, "check_runs")
   ]);
 

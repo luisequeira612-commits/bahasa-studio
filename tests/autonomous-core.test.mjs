@@ -71,3 +71,23 @@ test("rejects foreign tasks and prompts above the configured budget", () => {
     plan, task: plan.tasks[0], policy: { limits: { maxPromptCharacters: 100 } }
   }), /character limit/);
 });
+
+test("preserves an explicit verification plan and rejects incomplete mappings", () => {
+  const verificationPlan = [{ criterion: "Informe con evidencia", validatorId: "repository-tests" }];
+  const plan = createPlan({
+    objective: "Verificar tarefa",
+    tasks: [{
+      title: "Auditar o estado", description: "Ler documentos",
+      acceptanceCriteria: ["Informe con evidencia"], verificationPlan, risk: "low"
+    }]
+  });
+  assert.deepEqual(plan.tasks[0].verificationPlan, verificationPlan);
+  assert.throws(() => createPlan({
+    objective: "Verificar tarefa",
+    tasks: [{
+      title: "Auditar o estado", description: "Ler documentos",
+      acceptanceCriteria: ["A", "B"],
+      verificationPlan: [{ criterion: "A", validatorId: "repository-tests" }]
+    }]
+  }), /every acceptance criterion/);
+});

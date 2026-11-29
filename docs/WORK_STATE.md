@@ -1,5 +1,13 @@
 # WORK_STATE — plan técnico multiidioma
 
+## 2026-11-29 — BS-ADS: fase 1 integrada; fase 2 en PR
+
+- PR #1035 integrada por squash en main: `d249688d5d32b8f4fb0d8760f580c88ff3c7e49c`. Los checks de PR test, TypeScript y Offline quality reports estaban en success.
+- Fase 2 Project Memory en rama `feat/autonomous-project-memory-20261129`: snapshot local de solo lectura, hashes SHA-256, extracción de disponibilidad desde LanguageManager, cola aprobada desde AGENTS, faltantes/conflictos y GitHub snapshot opcional no verificado criptográficamente.
+- No hay acceso de red desde los scripts, ni cambios al runtime educativo, currículo, audio, Service Worker, IndexedDB v1, backup JSON v3 o dependencias.
+- Próximo paso: ejecutar tests de memoria en CI; luego fase 3 solo tras revisar opciones gratuitas, términos, privacidad, cuotas y funcionamiento sin proveedor.
+
+
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación
 
 - PR [#1011](https://github.com/luisequeira612-commits/bahasa-studio/pull/1011) se fusionó por squash en `main`: `9deb2686b21e64c444cb6381a3ed71499dc86f94`. U1–U3 contienen cinco lecciones explícitas por unidad; la recuperación activa de `salut` en U1 L4 quedó corregida antes de integrar.

@@ -366,10 +366,25 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - U13 recuerdos de infancia; U14 descripciones físicas y de carácter en pasado; U15 narración de anécdotas y contraste imperfetto/passato prossimo.
 - Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U12, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
 - Manifiesto A2: U1–U15 en cinco bloques; `draft:true`; italiano permanece `available:false`.
-- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Validación final del HEAD `f5bf4f256ccc2601a0934ac33e979fcb021d426f`: Regression #46218062163, TypeScript #46218062140 y Offline quality reports job 141206519311 success; PR #1006 fusionada como `57fc6480fb2f70e7584883a7a5ae198b1a08b70b`.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 
 
 ### Corrección detectada por CI
 - La primera ejecución de #1006 falló en la comprobación de sintaxis: los tres objetos `trap` tenían una comilla incorrecta antes de la propiedad `detail`. La prueba específica también falló al intentar cargar el archivo.
-- Se corrigieron U13, U14 y U15 en commit `4984e792aec35ad811689ec0f8ab5b4245aab27d`; ejecutar CI completo sobre el nuevo HEAD antes de fusionar.
+- Se corrigieron U13, U14 y U15 en commit `4984e792aec35ad811689ec0f8ab5b4245aab27d`; el HEAD final `f5bf4f256ccc2601a0934ac33e979fcb021d426f` pasó CI completo (112 pasos, sin fallos) y quedó integrado mediante PR #1006.
+
+
+## 2026-11-29 — Italiano A2 U16–U18 en implementación
+- Rama activa: `feat/italian-a2-u16-u18-20261129`, basada en el merge commit de #1006 `57fc6480fb2f70e7584883a7a5ae198b1a08b70b`.
+- Alcance: `languages/it/curriculum/a2/units-16-18.js`, manifiesto A2, `tests/italian-a2-u16-u18.test.cjs`, `package.json`, `MEMORY.md` y este documento.
+- U16 proyectos y responsabilidades; U17 ocio, actividades y grupos; U18 invitaciones, disculpas y cambios de planes.
+- Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U15, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
+- Manifiesto A2: U1–U18 en seis bloques; `draft:true`; italiano permanece `available:false`.
+- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+### Corrección detectada por CI
+- La primera ejecución de #1007 falló en la comprobación de sintaxis: los tres objetos `trap` tenían una comilla incorrecta antes de la propiedad `detail`. La prueba específica también falló al cargar el archivo.
+- Se corrigieron U16, U17 y U18 en commit `dc1a55723a8bd184a17db2f4bcde49282da547f7`; ejecutar CI completo sobre el nuevo HEAD antes de fusionar.

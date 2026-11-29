@@ -48,3 +48,17 @@ Las categorías permitidas son `form`, `meaning`, `usage`, `register`, `frequenc
 ## Siguiente etapa
 
 Diseñar adaptadores de lectura reales por fuente, con allowlist de hosts y rutas, cuotas, timeout, tamaño máximo, caché con caducidad, registro de consultas y pruebas de fixtures. Esa etapa necesitará autorización independiente para activar red y deberá seguir deshabilitada por defecto.
+
+
+## Generar un paquete de investigación desde el repositorio
+
+Desde la raíz, cualquier cuenta/colaborador puede ejecutar:
+
+```bash
+npm run sources:plan -- --language ja
+npm run sources:plan -- --language ru --resource-types dictionary,frequency-corpus
+```
+
+El comando genera `artifacts/autonomous/sources/<idioma>-research-packet.json`. El paquete combina las fuentes compatibles del registro con búsquedas sugeridas y una lista común de evidencias que debe recoger el agente. El resultado es orientación de investigación: no visita páginas, no consulta APIs, no descarga datasets y no valida automáticamente la exactitud o independencia de las fuentes.
+
+Se puede usar `pt-BR`, `en`, `it`, `fr`, `de`, `nl`, `ru`, `ko`, `ja`, `zh`, `zh-CN` o `zh-TW`. La cobertura real debe confirmarse en cada recurso; `mul` no significa que todos los idiomas o variantes estén cubiertos.

@@ -47,13 +47,13 @@ test('French A2 U19-U21 have five sequential lessons, twelve new words and fifte
 test('French A2 U19-U21 introduce no exact vocabulary duplicates against A1 or A2 U1-U18',()=>{
  const a1Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
  const a1=a1Files.flatMap(file=>{
-  const first=Number(file.match(/units-(\\d+)/)[1]);
+  const first=Number(file.match(/units-(\d+)/)[1]);
   const block=String(first).padStart(2,'0')+'-'+String(first+2).padStart(2,'0');
   return load(file,'a1',block).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase()));
  });
  const priorFiles=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js'];
  const prior=priorFiles.flatMap(file=>{
-  const first=Number(file.match(/units-(\\d+)/)[1]);
+  const first=Number(file.match(/units-(\d+)/)[1]);
   const block=String(first).padStart(2,'0')+'-'+String(first+2).padStart(2,'0');
   return load(file,'a2',block).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase()));
  });

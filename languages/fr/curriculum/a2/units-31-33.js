@@ -54,7 +54,7 @@ v('fr_a2_u32_v05','une actrice','una actriz','L’actrice interprète le personn
 v('fr_a2_u32_v06','un rôle','un papel','Il joue le rôle d’un médecin.','Él interpreta el papel de un médico.'),
 v('fr_a2_u32_v07','une représentation','una función / representación','La représentation dure deux heures.','La función dura dos horas.'),
 v('fr_a2_u32_v08','un spectateur','un espectador','Chaque spectateur reçoit un programme.','Cada espectador recibe un programa.'),
-v('fr_a2_u32_v09','un public','un público','Le public applaudit à la fin.','El público aplaude al final.'),
+v('fr_a2_u32_v09','une salle','una sala','La salle accueille les spectateurs avant le spectacle.','La sala recibe a los espectadores antes del espectáculo.'),
 v('fr_a2_u32_v10','applaudir','aplaudir','Les spectateurs applaudissent les artistes.','Los espectadores aplauden a los artistas.'),
 v('fr_a2_u32_v11','interpréter','interpretar','Elle interprète une chanson traditionnelle.','Ella interpreta una canción tradicional.'),
 v('fr_a2_u32_v12','avoir lieu','tener lugar / celebrarse','La représentation a lieu dans le centre culturel.','La función tiene lugar en el centro cultural.')
@@ -63,7 +63,7 @@ const unit32=makeUnit(32,'Teatro, espectáculos y artes escénicas','Habla de ob
 {title:'Lección 1: Obras y espectáculos',objective:'Distingue una obra teatral de un espectáculo en general.',grammar:'Une pièce de théâtre nombra una obra escrita o representada; un spectacle puede ser teatral o musical.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Actores y actrices',objective:'Identifica a quienes interpretan una obra.',grammar:'Acteur y actrice designan a los intérpretes; scène puede referirse al escenario.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Personajes y papeles',objective:'Explica qué papel interpreta una persona.',grammar:'Jouer le rôle de + nombre describe el personaje interpretado.',fresh:[5,6],review:[1,3]},
-{title:'Lección 4: Público y aplausos',objective:'Describe a los espectadores y sus reacciones.',grammar:'Un spectateur asiste a una función; le public designa al conjunto de espectadores; applaudir expresa aprobación.',fresh:[7,8,9],review:[4,6]},
+{title:'Lección 4: Espectadores y aplausos',objective:'Describe a los espectadores y el espacio de una función.',grammar:'Un spectateur asiste a una función; une salle es el espacio donde se presenta; applaudir expresa aprobación.',fresh:[7,8,9],review:[4,6]}, 
 {title:'Lección 5: Interpretar y asistir',objective:'Habla de una interpretación y de dónde tiene lugar una función.',grammar:'Interpréter puede referirse a una canción o un papel; avoir lieu indica dónde o cuándo sucede un evento.',fresh:[10,11],review:[5,8,9]}
 ]);
 const u33=[
@@ -75,17 +75,17 @@ v('fr_a2_u33_v05','un costume','un traje / disfraz','Les danseurs portent un cos
 v('fr_a2_u33_v06','une cérémonie','una ceremonia','La cérémonie commence à midi.','La ceremonia empieza al mediodía.'),
 v('fr_a2_u33_v07','un feu d’artifice','un espectáculo de fuegos artificiales','Le feu d’artifice illumine le ciel.','El espectáculo de fuegos artificiales ilumina el cielo.'),
 v('fr_a2_u33_v08','décorer','decorar','Nous allons décorer la place avec des fleurs.','Vamos a decorar la plaza con flores.'),
-v('fr_a2_u33_v09','célébrer','celebrar','Les habitants célèbrent cette journée ensemble.','Los habitantes celebran este día juntos.'),
+v('fr_a2_u33_v09','commémorer','conmemorar','Les habitants commémorent cette date importante.','Los habitantes conmemoran esta fecha importante.'),
 v('fr_a2_u33_v10','offrir','regalar / ofrecer','Ils vont offrir des fleurs aux artistes.','Van a regalar flores a los artistas.'),
-v('fr_a2_u33_v11','souhaiter','desear / felicitar','Je voudrais souhaiter une bonne fête à ma voisine.','Quisiera desearle una feliz fiesta a mi vecina.'),
+v('fr_a2_u33_v11','adresser ses vœux à','expresar sus buenos deseos a','Je voudrais adresser mes vœux à ma voisine.','Quisiera expresar mis buenos deseos a mi vecina.'),
 v('fr_a2_u33_v12','une occasion','una ocasión','C’est une occasion de retrouver la famille.','Es una ocasión para reunirse con la familia.')
 ];
 const unit33=makeUnit(33,'Fiestas, tradiciones y celebraciones','Describe costumbres, fiestas tradicionales, ceremonias y actividades culturales compartidas.','Une tradition y une coutume describen prácticas transmitidas o habituales. Célébrer + événement expresa participar en una celebración. Offrir quelque chose à quelqu’un indica a quién se da un regalo.','Une fête traditionnelle es una celebración cultural; un défilé es un recorrido organizado; un feu d’artifice es un espectáculo pirotécnico.',u33,[
 {title:'Lección 1: Tradiciones y costumbres',objective:'Describe una práctica cultural habitual.',grammar:'Une tradition se transmite entre generaciones; une coutume es una práctica habitual de un grupo.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Desfiles y trajes',objective:'Habla de un desfile y de la ropa tradicional.',grammar:'Un défilé recorre un espacio; un costume puede ser un traje tradicional o de representación.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Ceremonias y fuegos artificiales',objective:'Reconoce actividades que forman parte de una celebración.',grammar:'Une cérémonie es un acto organizado; un feu d’artifice es un espectáculo de luces en el cielo.',fresh:[5,6],review:[1,3]},
-{title:'Lección 4: Preparar y celebrar',objective:'Explica cómo se prepara un espacio y se celebra una fecha.',grammar:'Décorer + lugar indica adornar; célébrer + evento expresa festejarlo.',fresh:[7,8],review:[4,6]},
-{title:'Lección 5: Regalos y ocasiones especiales',objective:'Ofrece un regalo y expresa buenos deseos.',grammar:'Offrir quelque chose à quelqu’un indica destinatario; souhaiter + deseo expresa buenos deseos.',fresh:[9,10,11],review:[5,8]}
+{title:'Lección 4: Preparar y conmemorar',objective:'Explica cómo se prepara un espacio y se recuerda una fecha importante.',grammar:'Décorer + lugar indica adornar; commémorer + fecha recuerda un acontecimiento importante.',fresh:[7,8],review:[4,6]}, 
+{title:'Lección 5: Regalos y buenos deseos',objective:'Ofrece un regalo y expresa buenos deseos.',grammar:'Offrir quelque chose à quelqu’un indica destinatario; adresser ses vœux à + persona expresa buenos deseos.',fresh:[9,10,11],review:[5,8]}
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};

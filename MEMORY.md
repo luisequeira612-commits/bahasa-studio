@@ -1213,13 +1213,13 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U10 comer fuera y elegir un menú; U11 actividades culturales recientes; U12 excursiones y visitas culturales.
 - Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios; se practican MC, traducción, completar y ordenar. La secuencia introduce passato prossimo y recuperación activa de vocabulario anterior.
 - El manifiesto A2 amplía el borrador a U1–U12 en cuatro bloques; mantiene `draft:true` e italiano `available:false`.
-- Se añade `tests/italian-a2-u10-u12.test.cjs` a `quality:tests`; CI pendiente. No se afirma revisión lingüística humana ni certificación CILS/MCER.
+- Se añade `tests/italian-a2-u10-u12.test.cjs` a `quality:tests`; CI final del HEAD `3e64903467704b4642b4488d5d14877828a2ec69` verde. PR #1005 fusionada el 29 nov 2026 como `2968ba57147ddc16cf03fad119a694444fde3af1`. No se afirma revisión lingüística humana ni certificación CILS/MCER.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
 
 
 ### Corrección detectada por CI
 - El primer `quality:tests` falló únicamente en la prueba nueva de U11: las lecciones 2 y 3 presentaban los vocablos 5 y 4 en orden invertido. Se reordenaron los bloques para introducir los 12 vocablos de U11 en secuencia, sin alterar las entradas léxicas.
-- Corrección en commit `8294b3b51968a56a49f7c5d62134f7d354b43fa7`; CI del nuevo HEAD pendiente. No fusionar hasta suite completa verde.
+- Corrección inicial en commit `8294b3b51968a56a49f7c5d62134f7d354b43fa7`; después se verificó el HEAD final `3e64903467704b4642b4488d5d14877828a2ec69` con Regression #46217388414, TypeScript #46217388456 y Offline quality reports en success. PR #1005 quedó fusionada.
 
 
 ## 2026-11-29 — Italiano A2 U13–U15 en implementación

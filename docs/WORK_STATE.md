@@ -383,3 +383,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto A2: U1–U18 en seis bloques; `draft:true`; italiano permanece `available:false`.
 - Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+### Corrección detectada por CI
+- La primera ejecución de #1007 falló en la comprobación de sintaxis: los tres objetos `trap` tenían una comilla incorrecta antes de la propiedad `detail`. La prueba específica también falló al cargar el archivo.
+- Se corrigieron U16, U17 y U18 en commit `dc1a55723a8bd184a17db2f4bcde49282da547f7`; ejecutar CI completo sobre el nuevo HEAD antes de fusionar.

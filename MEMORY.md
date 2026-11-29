@@ -1255,5 +1255,14 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U19 avisos e instrucciones; U20 normas y trámites; U21 mensajes y llamadas.
 - Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practican si impersonale de reconocimiento, prima di + infinitivo, imperativos, pronombres directos/indirectos y registro formal telefónico.
 - El manifiesto A2 amplía el borrador a U1–U21 en siete bloques; mantiene `draft:true` e italiano `available:false`.
-- Se añade `tests/italian-a2-u19-u21.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U18, recuperación activa, contexto en ejercicios fill y orden mezclado.
+- Se añade `tests/italian-a2-u19-u21.test.cjs` a `quality:tests`; CI final del HEAD `3c0839af2d1754b5939453c3a1111bbe367d01d5` verde. PR #1008 fusionada el 29 nov 2026 como `575f872c6b3ac60e0a724b67405538f855699341`. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U18, recuperación activa, contexto en ejercicios fill y orden mezclado.
+- Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
+
+
+## 2026-11-29 — Italiano A2 U22–U24 en implementación
+- Rama `feat/italian-a2-u22-u24-20261129`, creada desde el merge commit de PR #1008 `575f872c6b3ac60e0a724b67405538f855699341`.
+- U22 opiniones y explicaciones; U23 experiencias y posibilidades; U24 proyecto integrado y repaso A2.
+- Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practican subordinadas objetivas con che + indicativo, hipótesis reales sencillas con se, relativas con che y una tarea final integrada.
+- El manifiesto A2 amplía el borrador a U1–U24 en ocho bloques; mantiene `draft:true` e italiano `available:false`.
+- Se añade `tests/italian-a2-u22-u24.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U21, recuperación activa, contexto en ejercicios fill y orden mezclado.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.

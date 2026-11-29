@@ -53,6 +53,14 @@ test("rejects dependency cycles and invalid plans", () => {
     plan: { system: "BS-ADS", objective: "x", executionMode: "provider_assisted", tasks: [] },
     policy, runId: "bad"
   }), /planning_only/);
+  const incomplete = createPlan({
+    objective: "Plan incompleto",
+    tasks: [{
+      title: "Tarea sin verificador", description: "Solo propuesta",
+      acceptanceCriteria: ["Informe verificable"], risk: "low"
+    }]
+  });
+  assert.throws(() => createAgentRun({ plan: incomplete, policy, runId: "incomplete" }), /exactly one verification plan entry/);
 });
 
 test("only schedules tasks whose dependencies have completed", async () => {

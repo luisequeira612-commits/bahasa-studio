@@ -351,10 +351,25 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - U10 comer fuera y elegir un menú; U11 actividades culturales recientes; U12 excursiones y visitas culturales.
 - Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se usan MC, traducción, completar y ordenar; se verifican introducción secuencial, ausencia de duplicados frente a A2 U1–U9 y recuperación activa.
 - Manifiesto A2: U1–U12 en cuatro bloques; `draft:true`; italiano permanece `available:false`.
-- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Validación final del HEAD `3e64903467704b4642b4488d5d14877828a2ec69`: Regression #46217388414, TypeScript #46217388456 y Offline quality reports job 141204464043 success; PR #1005 fusionada como `2968ba57147ddc16cf03fad119a694444fde3af1`.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 
 
 ### Corrección detectada por CI
 - El primer `quality:tests` señaló que U11 introducía el vocabulario v05 antes de v04. Se corrigió la secuencia de las lecciones 2–3 (ahora U11 L2 introduce v03–v04 y L3 v05–v06), manteniendo objetivos y recuperación previa.
-- Commit correctivo: `8294b3b51968a56a49f7c5d62134f7d354b43fa7`. La suite debe repetirse sobre el nuevo HEAD; no fusionar mientras haya fallos.
+- Commit correctivo inicial: `8294b3b51968a56a49f7c5d62134f7d354b43fa7`. El HEAD final `3e64903467704b4642b4488d5d14877828a2ec69` pasó la suite completa (112 pasos, sin fallos) y quedó integrado en main mediante PR #1005.
+
+
+## 2026-11-29 — Italiano A2 U13–U15 en implementación
+- Rama activa: `feat/italian-a2-u13-u15-20261129`, basada en el merge commit de #1005 `2968ba57147ddc16cf03fad119a694444fde3af1`.
+- Alcance: `languages/it/curriculum/a2/units-13-15.js`, manifiesto A2, `tests/italian-a2-u13-u15.test.cjs`, `package.json`, `MEMORY.md` y este documento.
+- U13 recuerdos de infancia; U14 descripciones físicas y de carácter en pasado; U15 narración de anécdotas y contraste imperfetto/passato prossimo.
+- Cada unidad contiene 12 entradas léxicas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se comprueban introducción secuencial, ausencia de duplicados frente a A2 U1–U12, recuperación activa, ejercicios fill con contexto y tokens de orden mezclados.
+- Manifiesto A2: U1–U15 en cinco bloques; `draft:true`; italiano permanece `available:false`.
+- Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
+- Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+### Corrección detectada por CI
+- La primera ejecución de #1006 falló en la comprobación de sintaxis: los tres objetos `trap` tenían una comilla incorrecta antes de la propiedad `detail`. La prueba específica también falló al intentar cargar el archivo.
+- Se corrigieron U13, U14 y U15 en commit `4984e792aec35ad811689ec0f8ab5b4245aab27d`; ejecutar CI completo sobre el nuevo HEAD antes de fusionar.

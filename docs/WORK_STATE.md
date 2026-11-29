@@ -1,11 +1,13 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — BS-ADS: fase 1 integrada; fase 2 en PR
+## 2026-11-29 — BS-ADS fases 1 y 2 integradas; fase 3 en PR
 
-- PR #1035 integrada por squash en main: `d249688d5d32b8f4fb0d8760f580c88ff3c7e49c`. Los checks de PR test, TypeScript y Offline quality reports estaban en success.
-- Fase 2 Project Memory en rama `feat/autonomous-project-memory-20261129`: snapshot local de solo lectura, hashes SHA-256, extracción de disponibilidad desde LanguageManager, cola aprobada desde AGENTS, faltantes/conflictos y GitHub snapshot opcional no verificado criptográficamente.
-- No hay acceso de red desde los scripts, ni cambios al runtime educativo, currículo, audio, Service Worker, IndexedDB v1, backup JSON v3 o dependencias.
-- Próximo paso: ejecutar tests de memoria en CI; luego fase 3 solo tras revisar opciones gratuitas, términos, privacidad, cuotas y funcionamiento sin proveedor.
+- PR #1035 (Planner + Prompt Factory) integrada por squash en main: d249688d5d32b8f4fb0d8760f580c88ff3c7e49c.
+- PR #1036 (Project Memory) integrada por squash en main: 0e0210d6e4c248314df13f7addf927bb944333f5; test, typecheck y Offline quality reports en success.
+- Fase 3: investigación de cuotas, coste y privacidad. OpenRouter Free es el primer candidato; 20 solicitudes/minuto y 50/día sin comprar créditos, con selección dinámica de modelos gratuitos.
+- PR actual: adaptador opt-in de OpenRouter Free, con ZDR obligatorio, exclusión de proveedores que recopilan datos, modelo openrouter/free, sin reintentos y con aprobación explícita por llamada.
+- El adaptador permanece desactivado: executionMode=planning_only, provider.default=none, enabled=false, networkAccess=false, sendExternalPrompts=false, allowPaid=false. No hay clave ni solicitud real a la API.
+- No cambia runtime educativo, currículo, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Próximo paso tras integrar: orquestación de agentes con presupuesto de solicitudes y herramientas aisladas.
 
 
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación
@@ -580,6 +582,9 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 
 
 ## 2026-11-29 — Bahasa Studio Autonomous Development System (BS-ADS)
-- Objetivo aprobado: nivel 3, presupuesto cero, uso desde Android y separación total de la aplicación publicada.
-- Fase 1 en PR `feat/autonomous-system-core-20261129`: planificador determinista, política de permisos y fábrica de prompts. Esta entrega es `planning_only`: no conecta modelos, no ejecuta comandos, no escribe en GitHub ni modifica runtime/currículo/SW/IndexedDB/backup v3.
-- Mantener una sola PR de implementación abierta. Exigir Regression, TypeScript y Offline quality reports verdes; nunca merge automático. Próximo paso tras integrar: memoria verificable del proyecto y adaptador de proveedor IA opcional, gratuito y desactivable.
+
+- Fase 1 Planner + Prompt Factory: integrada en #1035 (`d249688d`).
+- Fase 2 Project Memory: integrada en #1036 (`0e0210d6`), snapshot local de solo lectura y hashes SHA-256.
+- Fase 3 Provider Adapters: investigación de proveedores y primera implementación opt-in en PR #1037. OpenRouter Free Router limita a modelos gratuitos; sin créditos comprados, 20 RPM y 50 RPD. El adaptador exige `data_collection=deny`, `zdr=true`, clave válida, permiso de red, permiso de transmisión externa y aprobación explícita por llamada. No reintenta ni usa herramientas.
+- El adaptador permanece inactivo en la configuración de repositorio; no se hizo ninguna llamada real ni se guardó ninguna clave. CI pendiente.
+- Siguiente: fase 4, orquestación de agentes con presupuesto compartido de solicitudes, límites por ciclo y aislamiento de herramientas. No habilitar escrituras ni cambios al producto educativo.

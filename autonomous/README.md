@@ -5,7 +5,8 @@ Herramienta de desarrollo independiente de la aplicación educativa. Objetivo: c
 ## Estado
 - Fase 1 (Planner + Prompt Factory): integrada en `main`.
 - Fase 2 (Project Memory): snapshot local de solo lectura en esta entrega.
-- Sin proveedor IA, red, ejecución de comandos generados, escritura GitHub desde los scripts ni dependencias nuevas.
+- Adaptador OpenRouter Free disponible en modo opt-in, pero desactivado por defecto; sin red ni transmisión externa hasta aprobación explícita.
+- Sin ejecución de comandos generados, escritura GitHub desde los scripts ni dependencias nuevas.
 - No modifica el runtime publicado, currículo, Service Worker, IndexedDB v1 ni backup JSON v3.
 
 ## Generar un plan
@@ -53,5 +54,18 @@ El formato aceptado requiere `schemaVersion: 1`, `repository`, `defaultBranch`, 
 
 Las rutas de entrada deben estar dentro del repositorio y las salidas dentro de `artifacts/autonomous/`. La memoria es un artefacto de auditoría, no una fuente de verdad por encima de los archivos vigentes.
 
+## Proveedor IA opcional (fase 3)
+
+Se añade un adaptador inicial para OpenRouter Free Models Router. No se activa ni realiza llamadas por defecto.
+
+- Modelo solicitado fijo: openrouter/free; el modelo realmente elegido debe terminar en :free.
+- Cuota documentada sin comprar créditos: 20 solicitudes/minuto y 50 solicitudes/día.
+- Exige data_collection = "deny" y zdr = true; si no hay proveedor compatible, debe fallar.
+- Requiere configurar expresamente executionMode = "provider_assisted", provider.default = "openrouter-free", provider.openrouterFree.enabled = true, permissions.networkAccess = true, permissions.sendExternalPrompts = true y aprobar cada envío con approvedForExternalProcessing = true.
+- La clave se pasa en memoria a la función; nunca se guarda en el repositorio. El adaptador no hace reintentos, no invoca herramientas y no ejecuta código.
+- En la configuración actual permanece desactivado: proveedor none, sin clave, sin red y sin transmisión externa.
+
+El router elige modelos gratuitos de forma dinámica; la calidad y disponibilidad pueden variar. Las respuestas de IA nunca certifican contenido ni sustituyen las pruebas deterministas.
+
 ## Límites
-Esta fase genera planes, prompts y snapshots; no ejecuta tareas ni realiza operaciones GitHub. No conectar un modelo ni un ejecutor hasta implementar permisos mínimos, aislamiento, revisión de diffs y límites de coste. Ver [arquitectura](../docs/AUTONOMOUS_SYSTEM.md).
+Esta fase genera planes, prompts, snapshots y ofrece un adaptador opcional; no ejecuta tareas, no escribe en GitHub ni cambia el runtime educativo. La futura orquestación debe añadir presupuesto persistente compartido, aislamiento de herramientas y revisión de diffs antes de cualquier ejecución. Ver [arquitectura](../docs/AUTONOMOUS_SYSTEM.md).

@@ -15,7 +15,37 @@ function snapshot(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function immutableTask(task) {
+
+function deepFreeze(value) {
+  if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+  for (const child of Object.values(value)) deepFreeze(child);
+  return Object.freeze(value);
+}
+
+function validateProjectMemory(memory) {
+  if (memory === null || memory === undefined) return null;
+  if (!memory || typeof memory !== "object" || Array.isArray(memory) ||
+      memory.schemaVersion !== 1 || memory.system !== "BS-ADS" ||
+      memory.kind !== "project_memory_snapshot" || memory.mode !== "read_only" ||
+      !memory.integrity || !["complete", "partial"].includes(memory.integrity.status) ||
+      !Array.isArray(memory.sources) || !memory.facts?.languageCatalog ||
+      !memory.facts?.approvedLanguageQueue || !memory.facts?.projectConstraints) {
+    throw new TypeError("projectMemory must be a valid read-only BS-ADS Project Memory snapshot");
+  }
+  const serialized = JSON.stringify(memory);
+  if (serialized.length > 250000) throw new RangeError("projectMemory exceeds 250000 characters");
+  for (const source of memory.sources) {
+    if (!source || typeof source.path !== "string" ||
+        !["read", "missing"].includes(source.status) ||
+        (source.status === "read" && !/^[a-f0-9]{64}$/i.test(source.sha256)) ||
+        (source.status === "missing" && source.sha256 !== null)) {
+      throw new TypeError("projectMemory contains invalid source evidence");
+    }
+  }
+  return deepFreeze(snapshot(memory));
+}
+
+function immutableTask(task, projectMemory) {
   return Object.freeze({
     id: task.id,
     title: task.title,
@@ -24,7 +54,8 @@ function immutableTask(task) {
     dependsOn: Object.freeze([...task.dependsOn]),
     acceptanceCriteria: Object.freeze([...task.acceptanceCriteria]),
     role: task.role,
-    capabilities: Object.freeze({ ...task.capabilities })
+    capabilities: Object.freeze({ ...task.capabilities }),
+    ...(projectMemory ? { projectMemory } : {})
   });
 }
 
@@ -34,6 +65,7 @@ export function createAutonomousLoop({
   verificationEngine,
   requestDraft,
   humanApprovalAuthorizer,
+  projectMemory = null,
   maxCycles = MAX_CYCLES
 } = {}) {
   if (!policy || policy.executionMode !== "planning_only") {
@@ -64,6 +96,7 @@ export function createAutonomousLoop({
     throw new RangeError("maxCycles must be between 1 and " + MAX_CYCLES);
   }
 
+  const memorySnapshot = validateProjectMemory(projectMemory);
   const run = createAgentRun({ plan, policy, runId: "loop-" + Date.now(), ...(humanApprovalAuthorizer === undefined ? {} : { humanApprovalAuthorizer }) });
   let cycles = 0;
   let paused = false;
@@ -112,7 +145,7 @@ export function createAutonomousLoop({
       const task = startAgentTask(run, candidate.id);
       let draft;
       try {
-        draft = await requestDraft(immutableTask(task));
+        draft = await requestDraft(immutableTask(task, memorySnapshot));
       } catch (error) {
         recordAgentOutcome(run, task.id, {
           status: "retryable_failure",
@@ -147,7 +180,8 @@ export function createAutonomousLoop({
         context: {
           ...snapshot(context),
           proposal,
-          proposalSha256
+          proposalSha256,
+          ...(memorySnapshot ? { projectMemory: memorySnapshot } : {})
         }
       });
       recordTaskVerification(run, task.id, verification);

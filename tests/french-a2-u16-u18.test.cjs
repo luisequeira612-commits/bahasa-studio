@@ -63,7 +63,7 @@ test('French A2 U16-U18 introduce no exact target duplicates against A1 or A2 U1
  assert.deepEqual(fresh.filter(w=>existing.includes(w)),[]);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('French A2 manifest registers U1-U33 while remaining a draft',()=>{
+test('French A2 manifest registers U1-U36 while remaining a draft',()=>{
  const source=fs.readFileSync(path.join(root,'a2','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});

@@ -3,7 +3,7 @@ const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
 const LICENSE_STATUSES = new Set(["open", "permission_required", "unknown", "not_applicable"]);
 const REDISTRIBUTION = new Set(["allowed", "restricted", "prohibited", "unknown"]);
 const APPROVAL = new Set(["pending_review", "research_only", "approved_for_ingestion", "blocked"]);
-const ISO_DATE = /^\\d{4}-\\d{2}-\\d{2}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isRealIsoDate(value) {
   if (typeof value !== "string" || !ISO_DATE.test(value)) return false;

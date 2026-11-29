@@ -149,3 +149,31 @@ test("rejects cloned verification results and keeps trusted evidence immutable",
   const accepted = recordTaskVerification(run, "audit-01", trusted);
   assert.equal(accepted.verification.status, "passed");
 });
+
+
+test("preserves a bounded JSON curriculum proposal inside the unverified task result", () => {
+  const run = makeRun([task("Draft unit", "implementation")]);
+  startAgentTask(run, "draft-unit-01");
+  const proposal = { kind: "curriculum_unit", language: "it", level: "A1", unit: { unitNumber: 1 } };
+  const item = recordAgentOutcome(run, "draft-unit-01", {
+    status: "draft", summary: "Draft created", proposal
+  });
+  proposal.language = "fr";
+  assert.equal(item.result.proposal.language, "it");
+  assert.equal(item.result.trust, "unverified_agent_output");
+});
+
+test("rejects non-object, non-serializable or oversized curriculum proposal payloads", () => {
+  for (const proposal of [null, "not-an-object", () => {}]) {
+    const run = makeRun([task("Draft unit", "implementation")]);
+    startAgentTask(run, "draft-unit-01");
+    assert.throws(() => recordAgentOutcome(run, "draft-unit-01", {
+      status: "draft", summary: "Draft created", proposal
+    }), /proposal/);
+  }
+  const run = makeRun([task("Draft unit", "implementation")]);
+  startAgentTask(run, "draft-unit-01");
+  assert.throws(() => recordAgentOutcome(run, "draft-unit-01", {
+    status: "draft", summary: "Draft created", proposal: { content: "x".repeat(250001) }
+  }), /250000/);
+});

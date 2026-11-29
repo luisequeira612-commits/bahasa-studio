@@ -1,4 +1,5 @@
-import { VERIFICATION_ENGINE_ID } from "../verification/verification-engine.mjs";
+import { createHash } from "node:crypto";
+import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID } from "../verification/verification-engine.mjs";
 
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
@@ -182,16 +183,22 @@ export function recordTaskVerification(run, taskId, verification) {
   }
   if (!verification || verification.engine !== VERIFICATION_ENGINE_ID ||
       verification.schemaVersion !== 1 || verification.authority !== "deterministic" ||
-      !["passed", "failed"].includes(verification.status) || !Array.isArray(verification.checks)) {
+      verification.taskId !== task.id || verification.risk !== task.risk ||
+      Number.isNaN(Date.parse(verification.generatedAt)) ||
+      !["passed", "failed"].includes(verification.status) || !Array.isArray(verification.checks) ||
+      verification.checks.length !== task.acceptanceCriteria.length) {
     throw new TypeError("Verification must be produced by the BS-ADS deterministic verification engine");
   }
   const checks = new Map(verification.checks.map((item) => [item.criterion, item]));
+  const allowedValidators = new Set(ALLOWED_VALIDATOR_IDS);
   const allPassed = task.acceptanceCriteria.every((criterion) => {
     const check = checks.get(criterion);
+    const actualHash = typeof check?.evidence === "string"
+      ? createHash("sha256").update(check.evidence, "utf8").digest("hex") : "";
     return check?.status === "passed" &&
-      typeof check.validatorId === "string" &&
+      allowedValidators.has(check.validatorId) &&
       typeof check.evidence === "string" && check.evidence.trim() &&
-      /^[a-f0-9]{64}$/.test(check.evidenceSha256 ?? "");
+      check.evidenceSha256 === actualHash;
   });
   const passed = allPassed && verification.status === "passed";
   task.verification = {

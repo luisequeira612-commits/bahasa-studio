@@ -215,7 +215,7 @@ test("continues only after trusted host authorization approves a verified task",
     plan: makePlan("medium", 2), policy, verificationEngine: engine(),
     humanApprovalAuthorizer: (authorization) => {
       authorizationCalls.push(authorization);
-      return authorization.taskId === "task-1" &&
+      return authorization.taskId === "audit-task-1-01" &&
         authorization.risk === "medium" &&
         authorization.verificationStatus === "passed";
     },
@@ -223,9 +223,9 @@ test("continues only after trusted host authorization approves a verified task",
   });
   const waiting = await loop.advance();
   assert.equal(waiting.status, "awaiting_human_approval");
-  assert.throws(() => loop.approve("task-1", { approved: true, rationale: "Looks good" }), /Trusted host did not authorize/);
+  assert.throws(() => loop.approve("audit-task-1-01", { approved: true, rationale: "Looks good" }), /Trusted host did not authorize/);
   assert.equal(authorizationCalls.length, 1);
-  const approved = loop.approve("task-1", { approved: true, rationale: "Human reviewed the verified proposal" });
+  const approved = loop.approve("audit-task-1-01", { approved: true, rationale: "Human reviewed the verified proposal" });
   assert.equal(approved.status, "ready");
   assert.equal(approved.run.tasks[0].status, "completed");
   const next = await loop.advance();
@@ -239,7 +239,7 @@ test("cannot approve without a trusted host authorization capability", async () 
     requestDraft: async () => ({ status: "draft", summary: "Proposal", evidence: [] })
   });
   await loop.advance();
-  assert.throws(() => loop.approve("task-1", {
+  assert.throws(() => loop.approve("audit-task-1-01", {
     approved: true, rationale: "I approve"
   }), /no trusted host authorization capability/);
 });

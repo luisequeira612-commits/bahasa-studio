@@ -9,7 +9,7 @@ function cleanText(value, label, maxLength = 4000) {
 }
 
 function slugify(value) {
-  return value.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+  return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "task";
 }
 
@@ -26,9 +26,9 @@ function buildSequentialTasks(definitions) {
 }
 
 function defaultTasksForObjective(objective) {
-  const audit = /\\b(auditar|auditor[ií]a|revisar|diagnosticar|detectar|estado actual|problemas)\\b/i.test(objective);
-  const improve = /\\b(mejorar|optimizar|refactorizar|fortalecer|ampliar)\\b/i.test(objective);
-  const curriculum = /\\b(curr[ií]culo|idioma|lecci[oó]n|unidad|curso|nivel)\\b/i.test(objective);
+  const audit = /\b(auditar|auditor[ií]a|revisar|diagnosticar|detectar|estado actual|problemas)\b/i.test(objective);
+  const improve = /\b(mejorar|optimizar|refactorizar|fortalecer|ampliar)\b/i.test(objective);
+  const curriculum = /\b(curr[ií]culo|idioma|lecci[oó]n|unidad|curso|nivel)\b/i.test(objective);
 
   if (audit) {
     return buildSequentialTasks([

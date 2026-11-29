@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { validateCurriculumUnits } from "../../scripts/validate-curriculum.mjs";
+import { validateVocabularyResearchEvidence } from "../../scripts/vocabulary-research-contract.mjs";
 
 const LEVELS = new Set(["A1", "A2", "B1", "B2"]);
 const LANGUAGE_CODE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$/;
@@ -112,6 +113,16 @@ export function validateUnitContract(proposal) {
     path: language + "/" + level + "/unit-" + String(unit.unitNumber ?? "unknown")
   });
   issues.push(...base.issues);
+
+  for (const [index, word] of (Array.isArray(unit.vocab) ? unit.vocab : []).entries()) {
+    const at = "unit.vocab[" + index + "].verification";
+    if (!isRecord(word) || word.verification === undefined) {
+      addIssue(issues, "warning", "VOCAB_RESEARCH_PENDING", at,
+        "La entrada no tiene evidencia de investigación externa; debe investigarse antes de aprobar el vocabulario.");
+    } else {
+      issues.push(...validateVocabularyResearchEvidence(word.verification, at));
+    }
+  }
 
   const lessonCount = Array.isArray(unit.lessons) ? unit.lessons.length : 0;
   if (lessonCount < 5 || lessonCount > 6) {

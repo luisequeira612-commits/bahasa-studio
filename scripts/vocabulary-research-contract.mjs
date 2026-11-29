@@ -53,7 +53,7 @@ export function validateVocabularyResearchEvidence(verification, basePath = "ver
       add(issues, strict ? "error" : "warning", "VOCAB_SOURCE_URL_INVALID", at + ".url",
         "La URL de la fuente debe usar HTTP o HTTPS y ser válida.");
     }
-    if (!ISO_DATE.test(source.accessedAt || "") || Number.isNaN(Date.parse(source.accessedAt))) {
+    if (!isRealIsoDate(source.accessedAt)) {
       add(issues, strict ? "error" : "warning", "VOCAB_SOURCE_ACCESS_DATE_REQUIRED", at + ".accessedAt",
         "Registra la fecha real de consulta en formato YYYY-MM-DD.");
     }

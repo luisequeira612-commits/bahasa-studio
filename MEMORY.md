@@ -1290,3 +1290,10 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - El manifiesto mantiene `draft:true` y solo publica estructuralmente U1–U3 dentro del bloque `01-03`; francés continúa `available:false`.
 - No se modifican `language-manager.js`, disponibilidad runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
 - Siguiente acción: ejecutar CI completo sobre la PR, corregir cualquier fallo de secuencia/estructura y fusionar solo con CI verde y sin revisiones/comentarios pendientes.
+
+
+## 2026-11-29 — Francés A1 U1–U12 integrado; U13–U15 en curso
+- #1011 U1–U3, #1013 U4–U6, #1015 U7–U9 y #1016 U10–U12 fusionadas en `main`. Merge commit #1016: `ffa90a2d1b703a2327ad8b0306174f2dc1eca999`; CI regresión, TypeScript y calidad offline success.
+- Francés A1 U1–U12: 12 unidades, 60 lecciones, 144 entradas `not_checked`, 180 ejercicios. Cinco lecciones explícitas por unidad; 12 vocablos y 15 ejercicios.
+- PR [#1017](https://github.com/luisequeira612-commits/bahasa-studio/pull/1017), rama `feat/french-a1-u13-u15-20261129`: U13 escuela/aprendizaje, U14 comidas/alimentos y U15 casa/habitaciones. Añade 36 entradas, 15 lecciones, 45 ejercicios, test de contrato y bloque de manifiesto; CI pendiente.
+- Mantener `draft:true`, francés `available:false` y verificación lingüística `not_checked`. No afirmar revisión nativa ni certificación MCER/DELF. Sin cambios de runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 o dependencias.

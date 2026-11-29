@@ -3,6 +3,8 @@ import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, isTrustedVerificationRes
 
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
+// Trusted composition-root callbacks are capabilities; task/agent data cannot create them.
+const RUN_APPROVAL_AUTHORITIES = new WeakMap();
 
 function requireText(value, label, max = 2000) {
   if (typeof value !== "string" || !value.trim() || value.length > max) {
@@ -75,7 +77,7 @@ export const AGENT_CAPABILITIES = Object.freeze({
   verifier: Object.freeze({ canRead: true, canWrite: false, canExecute: false, canUseNetwork: false, canMerge: false })
 });
 
-export function createAgentRun({ plan, policy, runId, createdAt = new Date().toISOString() }) {
+export function createAgentRun({ plan, policy, runId, createdAt = new Date().toISOString(), humanApprovalAuthorizer } = {}) {
   requireText(runId, "runId", 100);
   if (!plan || plan.system !== "BS-ADS" || !Array.isArray(plan.tasks)) {
     throw new TypeError("A valid BS-ADS plan is required");
@@ -112,7 +114,7 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
       if (!byId.has(dependency)) throw new Error("Unknown dependency " + dependency);
     }
   }
-  return {
+  const run = {
     schemaVersion: 1,
     system: "BS-ADS",
     runId,
@@ -123,6 +125,13 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
     limits: { maxConcurrentAgents: maxConcurrent, maxRetriesPerTask: maxRetries },
     tasks
   };
+  if (humanApprovalAuthorizer !== undefined) {
+    if (typeof humanApprovalAuthorizer !== "function") {
+      throw new TypeError("humanApprovalAuthorizer must be supplied by the trusted application host");
+    }
+    RUN_APPROVAL_AUTHORITIES.set(run, humanApprovalAuthorizer);
+  }
+  return run;
 }
 
 export function getReadyAgentTasks(run, limit = 1) {
@@ -227,15 +236,30 @@ export function approveVerifiedTask(run, taskId, approval) {
   if (!task || task.status !== "awaiting_human_approval" || task.verification?.status !== "passed") {
     throw new Error("Task is not awaiting human approval: " + taskId);
   }
-  if (!approval || approval.actor !== "human" || approval.approved !== true ||
+  const authorize = RUN_APPROVAL_AUTHORITIES.get(run);
+  if (typeof authorize !== "function") {
+    throw new Error("Human approval is unavailable: no trusted host authorization capability was attached to this run");
+  }
+  if (!approval || approval.approved !== true ||
       typeof approval.rationale !== "string" || !approval.rationale.trim()) {
     throw new TypeError("Explicit human approval with a rationale is required");
+  }
+  const rationale = approval.rationale.trim().slice(0, 1000);
+  const authorization = Object.freeze({
+    taskId: task.id,
+    runId: run.runId,
+    risk: task.risk,
+    verificationStatus: task.verification.status,
+    rationale
+  });
+  if (authorize(authorization) !== true) {
+    throw new Error("Trusted host did not authorize human approval");
   }
   task.humanApproval = {
     actor: "human",
     approved: true,
-    rationale: approval.rationale.trim().slice(0, 1000),
-    approvedAt: approval.approvedAt ?? new Date().toISOString()
+    rationale,
+    approvedAt: new Date().toISOString()
   };
   task.status = "completed";
   if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";

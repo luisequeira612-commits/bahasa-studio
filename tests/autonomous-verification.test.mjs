@@ -151,7 +151,12 @@ test("unit-contract checks vocabulary chronology, duplicate IDs and unresolved r
 });
 
 test("default Verification Engine registers unit-contract and binds it to the proposal hash", async () => {
-  const candidate = authoringProposal();
+  const candidate = {
+    summary: "Propuesta estructurada",
+    evidence: ["unidad normalizada"],
+    trust: "unverified_agent_output",
+    proposal: authoringProposal()
+  };
   const proposalSha256 = createHash("sha256").update(JSON.stringify(candidate), "utf8").digest("hex");
   const criterion = "La unidad cumple el contrato de autoría";
   const engine = createDefaultVerificationEngine();

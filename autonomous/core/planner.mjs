@@ -230,16 +230,16 @@ function defaultTasksForObjective(objective) {
 
 
 const LANGUAGE_ALIASES = Object.freeze([
-  { code: "pt-BR", pattern: /portugu[eê]s|portuguese|pt-br/i },
-  { code: "en", pattern: /ingl[eê]s|english|en-us/i },
-  { code: "it", pattern: /italiano|italian[o]?|italian/i },
-  { code: "fr", pattern: /franc[eê]s|french/i },
-  { code: "de", pattern: /alem[aã]o|german|deutsch/i },
-  { code: "nl", pattern: /neerland[eê]s|holand[eê]s|dutch/i },
-  { code: "ru", pattern: /ruso|russian/i },
-  { code: "ja", pattern: /japon[eê]s|japanese/i },
-  { code: "ko", pattern: /coreano|korean/i },
-  { code: "id", pattern: /indonesio|indonesian|bahasa indonesia/i }
+  { code: "pt-BR", pattern: /portugues|portuguese|pt-br/ },
+  { code: "en", pattern: /ingles|english|en-us/ },
+  { code: "it", pattern: /italiano|italian/ },
+  { code: "fr", pattern: /frances|french/ },
+  { code: "de", pattern: /aleman|german|deutsch/ },
+  { code: "nl", pattern: /neerlandes|holandes|dutch/ },
+  { code: "ru", pattern: /ruso|russian/ },
+  { code: "ja", pattern: /japones|japanese/ },
+  { code: "ko", pattern: /coreano|korean/ },
+  { code: "id", pattern: /indonesio|indonesian|bahasa indonesia/ }
 ]);
 
 function boundedStringList(value, label) {
@@ -283,7 +283,8 @@ function projectMemoryContext(input, objective) {
   }).filter(Boolean);
   const githubStatus = ["not_provided", "provided_unverified"].includes(memory.github?.status)
     ? memory.github.status : "unknown";
-  const relevant = LANGUAGE_ALIASES.find((item) => item.pattern.test(objective));
+  const normalizedObjective = objective.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const relevant = LANGUAGE_ALIASES.find((item) => item.pattern.test(normalizedObjective));
   const relevantLanguage = relevant ? {
     code: relevant.code,
     listedInCatalog: codes.includes(relevant.code),

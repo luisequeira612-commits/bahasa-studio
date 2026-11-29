@@ -120,7 +120,7 @@ export function validateUnitContract(proposal) {
       addIssue(issues, "warning", "VOCAB_RESEARCH_PENDING", at,
         "La entrada no tiene evidencia de investigación externa; debe investigarse antes de aprobar el vocabulario.");
     } else {
-      issues.push(...validateVocabularyResearchEvidence(word.verification, at));
+      issues.push(...validateVocabularyResearchEvidence(word.verification, at, { includeVerificationContract: false }));
     }
   }
 

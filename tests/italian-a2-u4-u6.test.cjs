@@ -71,5 +71,6 @@ test('Italian A2 U4-U6 have five explicit lessons and 15 unit exercises', () => 
       assert.ok(vocabIds.has(exercise.vocabId) || previouslyIntroduced.has(exercise.vocabId),
         unit.id + ' unit exercise references unknown vocabulary: ' + exercise.vocabId);
     }
+    for (const id of introduced) previouslyIntroduced.add(id);
   }
 });

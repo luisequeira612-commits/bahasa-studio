@@ -332,3 +332,29 @@ test("source metadata rejects unsafe URL schemes and invalid license URLs", () =
   assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_URL_INVALID"));
   assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_LICENSE_URL_INVALID"));
 });
+
+
+test("research access dates must be real calendar dates, not normalized impossible dates", () => {
+  const source = {
+    kind: "secondary", name: "Dictionary", url: "https://example.org/entry", independent: true,
+    accessedAt: "2026-02-31", supports: ["meaning"],
+    license: { status: "open", name: "CC0" }
+  };
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [source, { ...source, name: "Corpus", url: "https://example.net/entry" }]
+  });
+  assert.equal(issues.filter(item => item.code === "VOCAB_SOURCE_ACCESS_DATE_REQUIRED").length, 2);
+});
+
+test("research evidence preserves the legacy verification contract", () => {
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [
+      { kind: "secondary", name: "A", url: "https://example.org", independent: true },
+      { kind: "secondary", name: "B", url: "https://example.net", independent: true }
+    ]
+  });
+  assert.ok(issues.some(item => item.code === "VOCAB_SOURCE_ACCESS_DATE_REQUIRED"));
+  assert.ok(!issues.some(item => item.code === "VERIFICATION_EVIDENCE_INSUFFICIENT"));
+});

@@ -5,7 +5,8 @@ Herramienta de desarrollo independiente de la aplicación educativa. Objetivo: c
 ## Estado
 - Fase 1 (Planner + Prompt Factory): integrada en `main`.
 - Fase 2 (Project Memory): snapshot local de solo lectura en esta entrega.
-- Sin proveedor IA, red, ejecución de comandos generados, escritura GitHub desde los scripts ni dependencias nuevas.
+- Adaptador OpenRouter Free disponible en modo opt-in, pero desactivado por defecto; sin red ni transmisión externa hasta aprobación explícita.
+- Sin ejecución de comandos generados, escritura GitHub desde los scripts ni dependencias nuevas.
 - No modifica el runtime publicado, currículo, Service Worker, IndexedDB v1 ni backup JSON v3.
 
 ## Generar un plan
@@ -60,7 +61,7 @@ Se añade un adaptador inicial para OpenRouter Free Models Router. No se activa 
 - Modelo solicitado fijo: openrouter/free; el modelo realmente elegido debe terminar en :free.
 - Cuota documentada sin comprar créditos: 20 solicitudes/minuto y 50 solicitudes/día.
 - Exige data_collection = "deny" y zdr = true; si no hay proveedor compatible, debe fallar.
-- Requiere configurar expresamente provider.default = "openrouter-free", provider.openrouterFree.enabled = true, permissions.networkAccess = true, permissions.sendExternalPrompts = true y aprobar cada envío con approvedForExternalProcessing = true.
+- Requiere configurar expresamente executionMode = "provider_assisted", provider.default = "openrouter-free", provider.openrouterFree.enabled = true, permissions.networkAccess = true, permissions.sendExternalPrompts = true y aprobar cada envío con approvedForExternalProcessing = true.
 - La clave se pasa en memoria a la función; nunca se guarda en el repositorio. El adaptador no hace reintentos, no invoca herramientas y no ejecuta código.
 - En la configuración actual permanece desactivado: proveedor none, sin clave, sin red y sin transmisión externa.
 

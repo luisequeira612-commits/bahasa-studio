@@ -1,11 +1,13 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — BS-ADS: fase 1 integrada; fase 2 en PR
+## 2026-11-29 — BS-ADS fases 1 y 2 integradas; fase 3 en PR
 
-- PR #1035 integrada por squash en main: `d249688d5d32b8f4fb0d8760f580c88ff3c7e49c`. Los checks de PR test, TypeScript y Offline quality reports estaban en success.
-- Fase 2 Project Memory en rama `feat/autonomous-project-memory-20261129`: snapshot local de solo lectura, hashes SHA-256, extracción de disponibilidad desde LanguageManager, cola aprobada desde AGENTS, faltantes/conflictos y GitHub snapshot opcional no verificado criptográficamente.
-- No hay acceso de red desde los scripts, ni cambios al runtime educativo, currículo, audio, Service Worker, IndexedDB v1, backup JSON v3 o dependencias.
-- Próximo paso: ejecutar tests de memoria en CI; luego fase 3 solo tras revisar opciones gratuitas, términos, privacidad, cuotas y funcionamiento sin proveedor.
+- PR #1035 (Planner + Prompt Factory) integrada por squash en main: d249688d5d32b8f4fb0d8760f580c88ff3c7e49c.
+- PR #1036 (Project Memory) integrada por squash en main: 0e0210d6e4c248314df13f7addf927bb944333f5; test, typecheck y Offline quality reports en success.
+- Fase 3: investigación de cuotas, coste y privacidad. OpenRouter Free es el primer candidato; 20 solicitudes/minuto y 50/día sin comprar créditos, con selección dinámica de modelos gratuitos.
+- PR actual: adaptador opt-in de OpenRouter Free, con ZDR obligatorio, exclusión de proveedores que recopilan datos, modelo openrouter/free, sin reintentos y con aprobación explícita por llamada.
+- El adaptador permanece desactivado: executionMode=planning_only, provider.default=none, enabled=false, networkAccess=false, sendExternalPrompts=false, allowPaid=false. No hay clave ni solicitud real a la API.
+- No cambia runtime educativo, currículo, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Próximo paso tras integrar: orquestación de agentes con presupuesto de solicitudes y herramientas aisladas.
 
 
 ## 2026-11-29 — Francés A1 U1–U3 integrado; U4–U6 en validación

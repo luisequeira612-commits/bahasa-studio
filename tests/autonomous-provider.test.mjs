@@ -9,6 +9,7 @@ import {
 const apiKey = "sk-or-v1-" + "a".repeat(64);
 const messages = [{ role: "user", content: "Resume este objetivo sin modificar archivos." }];
 const enabledPolicy = {
+  executionMode: "provider_assisted",
   provider: {
     default: "openrouter-free",
     allowPaid: false,

@@ -4,6 +4,9 @@ const ALLOWED_ROLES = new Set(["system", "developer", "user", "assistant"]);
 const API_KEY_PATTERN = /^sk-or-v1-[a-f0-9]{64}$/i;
 
 function assertPolicy(policy) {
+  if (policy?.executionMode !== "provider_assisted") {
+    throw new Error("Provider-assisted mode is not enabled");
+  }
   if (policy?.provider?.default !== "openrouter-free") {
     throw new Error("OpenRouter Free is not the selected provider");
   }

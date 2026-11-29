@@ -1220,3 +1220,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 ### Corrección detectada por CI
 - El primer `quality:tests` falló únicamente en la prueba nueva de U11: las lecciones 2 y 3 presentaban los vocablos 5 y 4 en orden invertido. Se reordenaron los bloques para introducir los 12 vocablos de U11 en secuencia, sin alterar las entradas léxicas.
 - Corrección en commit `8294b3b51968a56a49f7c5d62134f7d354b43fa7`; CI del nuevo HEAD pendiente. No fusionar hasta suite completa verde.
+
+
+## 2026-11-29 — Italiano A2 U13–U15 en implementación
+- Rama `feat/italian-a2-u13-u15-20261129`, creada desde el merge commit de PR #1005 `2968ba57147ddc16cf03fad119a694444fde3af1`.
+- U13 recuerdos de la infancia; U14 descripciones físicas y de carácter en el pasado; U15 narración de anécdotas con contraste entre imperfetto y passato prossimo.
+- Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se incorporan ejercicios de orden con tokens mezclados y huecos contextuales.
+- El manifiesto A2 amplía el borrador a U1–U15 en cinco bloques; mantiene `draft:true` e italiano `available:false`.
+- Se añade `tests/italian-a2-u13-u15.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, no duplicación frente a A2 U1–U12, recuperación activa, contexto en ejercicios fill y orden realmente mezclado.
+- Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.

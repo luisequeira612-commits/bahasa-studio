@@ -94,7 +94,7 @@ Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--o
 ## Verification Engine (fase 5)
 - autonomous/verification/verification-engine.mjs valida cada criterio mediante un validador local allowlisted y registra evidencia con SHA-256.
 - El registro de validadores es cerrado; el agente no puede registrar validadores ni presentar su propia salida como evidencia.
-- Los resultados incompletos, excepciones, ausencia de evidencia o validador no configurado fallan de forma cerrada.
+- Los resultados incompletos, excepciones, ausencia de evidencia o validador no configurado fallan de forma cerrada. La orquestación exige además la atestación privada del objeto original emitido por el motor en el mismo proceso; clonar o reconstruir el JSON no conserva confianza.
 - Riesgo low puede completarse tras pasar las verificaciones; medium/high/critical requiere aprobación humana explícita con justificación.
 - Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.
 

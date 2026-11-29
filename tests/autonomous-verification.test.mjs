@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { validateVocabularyResearchEvidence } from "../scripts/vocabulary-research-contract.mjs";
 import { validateLinguisticSourceRegistry } from "../scripts/linguistic-source-registry.mjs";
+import {
+  planLinguisticSourceQuery,
+  createLinguisticCandidate
+} from "../autonomous/sources/source-query-contract.mjs";
 import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -435,4 +439,47 @@ test("linguistic source registry fails closed when ingestion is enabled without 
   assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_REVIEW_INCOMPLETE"));
   assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_VERSION_MISSING"));
   assert.ok(issues.some(issue => issue.code === "SOURCE_INGESTION_ATTRIBUTION_MISSING"));
+});
+
+
+test("source query planner selects matching research sources without network or ingestion", () => {
+  const registry = JSON.parse(readFileSync(new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"));
+  const plan = planLinguisticSourceQuery({ registry, language: "ja", resourceTypes: ["parallel-sentences"] });
+  assert.equal(plan.mode, "local_research_plan");
+  assert.equal(plan.networkRequests, 0);
+  assert.equal(plan.ingestionAuthorized, false);
+  assert.ok(plan.sources.some(source => source.sourceId === "tatoeba-sentences-general"));
+  assert.ok(plan.sources.every(source => source.networkAccess === false && source.ingestionAllowed === false));
+  assert.ok(!plan.sources.some(source => source.approvalStatus === "blocked"));
+});
+
+test("source query planner rejects invalid language and malformed registry", () => {
+  const registry = { schemaVersion: 1, sources: [] };
+  assert.throws(() => planLinguisticSourceQuery({ registry, language: "../ja" }), /language code/);
+  assert.throws(() => planLinguisticSourceQuery({ registry: {}, language: "ja" }), /valid linguistic source registry/);
+});
+
+test("linguistic candidate requires traceable evidence and stays unverified", () => {
+  const candidate = createLinguisticCandidate({
+    language: "ja", variant: "Japanese standard", lemma: "水",
+    gloss: "agua", sourceId: "dictionary-example",
+    sourceUrl: "https://example.org/ja/mizu", accessedAt: "2026-11-29",
+    supports: ["form", "meaning"]
+  });
+  assert.equal(candidate.status, "candidate_unverified");
+  assert.equal(candidate.verification, "not_checked");
+  assert.equal(candidate.ingestionAllowed, false);
+  assert.equal(candidate.publicationAllowed, false);
+  assert.equal(candidate.evidence.length, 1);
+});
+
+test("linguistic candidate rejects unsafe URLs, impossible dates and unsupported evidence claims", () => {
+  const base = {
+    language: "ko", variant: "Korean standard", lemma: "물", gloss: "agua",
+    sourceId: "dictionary-example", sourceUrl: "https://example.org/ko/mul",
+    accessedAt: "2026-11-29", supports: ["meaning"]
+  };
+  assert.throws(() => createLinguisticCandidate({ ...base, sourceUrl: "javascript:alert(1)" }), /safe source URL/);
+  assert.throws(() => createLinguisticCandidate({ ...base, accessedAt: "2026-02-31" }), /real access date/);
+  assert.throws(() => createLinguisticCandidate({ ...base, supports: ["made_up"] }), /recognized evidence categories/);
 });

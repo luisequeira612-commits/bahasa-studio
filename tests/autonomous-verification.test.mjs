@@ -150,6 +150,25 @@ test("unit-contract checks vocabulary chronology, duplicate IDs and unresolved r
   assert.ok(collision.issues.some((item) => item.code === "VOCAB_ID_COLLISION"));
 });
 
+test("unit-contract rejects incomplete vocabulary context and malformed review vocabulary references", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+
+  const incomplete = validateUnitContract(authoringProposal({
+    context: { previousVocabIds: ["old-word"], knownVocabIds: [] }
+  }));
+  assert.ok(incomplete.issues.some((item) => item.code === "AUTHORING_CONTEXT_INCOMPLETE"));
+
+  const malformedType = authoringUnit();
+  malformedType.lessons[0].reviewVocabIds = "old-word";
+  const typeReport = validateUnitContract(authoringProposal({ unit: malformedType }));
+  assert.ok(typeReport.issues.some((item) => item.code === "REVIEW_VOCAB_IDS_INVALID"));
+
+  const malformedEntry = authoringUnit();
+  malformedEntry.lessons[0].reviewVocabIds = ["", null];
+  const entryReport = validateUnitContract(authoringProposal({ unit: malformedEntry }));
+  assert.equal(entryReport.issues.filter((item) => item.code === "REVIEW_VOCAB_REFERENCE_INVALID").length, 2);
+});
+
 test("default Verification Engine registers unit-contract and binds it to the proposal hash", async () => {
   const candidate = {
     summary: "Propuesta estructurada",

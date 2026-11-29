@@ -40,7 +40,7 @@ Cada unidad nueva se intercambia como JSON normalizado:
 
 - `previousVocabIds`: vocabulario introducido antes de esta unidad.
 - `knownVocabIds`: inventario completo conocido para resolver referencias legítimas.
-- Ambos arrays deben prepararse desde el repositorio por el host/colaborador; la IA autora no debe inventarlos, reducirlos ni modificarlos durante una reparación. El Repair Engine fija su hash y rechaza cambios de contexto entre intentos.
+- Ambos arrays deben prepararse desde el repositorio por el host/colaborador; la IA autora no debe inventarlos, reducirlos ni modificarlos durante una reparación. El Repair Engine fija su hash y rechaza cambios de contexto entre intentos. **Limitación actual:** el validador comprueba la coherencia interna (`previousVocabIds` debe estar incluido en `knownVocabIds`), pero todavía no extrae esos inventarios ni verifica criptográficamente su procedencia contra los archivos del repositorio. Hasta que exista ese lector determinista, estos campos son contexto aportado por el host y no una prueba independiente de que el inventario esté completo. No declarar garantizada la cronología global del vocabulario basándose solo en esta validación.
 - Los IDs nuevos deben ser únicos respecto de unidades anteriores.
 - `reviewVocabIds` solo puede incluir vocabulario introducido previamente.
 - Las referencias a vocabulario deben resolverse en el inventario.

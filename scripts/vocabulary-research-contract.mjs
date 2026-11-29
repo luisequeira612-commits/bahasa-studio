@@ -45,6 +45,15 @@ export function validateVocabularyResearchEvidence(verification, basePath = "ver
 
   const status = verification.status;
   const sources = Array.isArray(verification.sources) ? verification.sources : [];
+  if (status === "cross_checked") {
+    const independentSecondarySources = sources.filter(source =>
+      isRecord(source) && source.kind === "secondary" && source.independent === true
+    );
+    if (independentSecondarySources.length < 2) {
+      add(issues, "error", "VOCAB_CROSS_CHECK_SOURCES_INSUFFICIENT", basePath + ".sources",
+        "cross_checked requiere al menos dos fuentes secundarias declaradas como independientes.");
+    }
+  }
   if (status === "not_checked") {
     add(issues, "warning", "VOCAB_RESEARCH_PENDING", basePath,
       "La entrada todavía no tiene verificación lingüística externa; no debe presentarse como investigada o aprobada.");

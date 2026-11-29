@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID } from "../verification/verification-engine.mjs";
+import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, isTrustedVerificationResult } from "../verification/verification-engine.mjs";
 
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
@@ -181,7 +181,7 @@ export function recordTaskVerification(run, taskId, verification) {
   if (!task || task.status !== "awaiting_verification") {
     throw new Error("Task is not awaiting verification: " + taskId);
   }
-  if (!verification || verification.engine !== VERIFICATION_ENGINE_ID ||
+  if (!isTrustedVerificationResult(verification) || verification.engine !== VERIFICATION_ENGINE_ID ||
       verification.schemaVersion !== 1 || verification.authority !== "deterministic" ||
       verification.taskId !== task.id || verification.risk !== task.risk ||
       Number.isNaN(Date.parse(verification.generatedAt)) ||

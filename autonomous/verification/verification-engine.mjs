@@ -13,6 +13,17 @@ export const ALLOWED_VALIDATOR_IDS = Object.freeze([
 
 const ALLOWED = new Set(ALLOWED_VALIDATOR_IDS);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
+const TRUSTED_RESULTS = new WeakSet();
+
+function deepFreeze(value) {
+  if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+  for (const child of Object.values(value)) deepFreeze(child);
+  return Object.freeze(value);
+}
+
+export function isTrustedVerificationResult(value) {
+  return Boolean(value && typeof value === "object" && TRUSTED_RESULTS.has(value));
+}
 
 function requireText(value, label, max = 2000) {
   if (typeof value !== "string" || !value.trim() || value.length > max) {
@@ -95,7 +106,7 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
       const allPassed = checks.length === task.acceptanceCriteria.length &&
         task.acceptanceCriteria.every((criterion) => checks.some((check) => check.criterion === criterion && check.status === "passed"));
       const humanApprovalRequired = risk !== "low";
-      return {
+      const verification = {
         schemaVersion: 1,
         engine: VERIFICATION_ENGINE_ID,
         authority: "deterministic",
@@ -108,6 +119,9 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
         humanApprovalRequired,
         completionEligible: allPassed && !humanApprovalRequired
       };
+      deepFreeze(verification);
+      TRUSTED_RESULTS.add(verification);
+      return verification;
     }
   });
 }

@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
+// Copy VM-owned arrays into the test realm before strict deep equality checks.
 function load(){
  const source=fs.readFileSync(path.join(__dirname,'..','languages','fr','curriculum','a1','units-16-18.js'),'utf8');
  const sandbox={window:{},globalThis:{}};

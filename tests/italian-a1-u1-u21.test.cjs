@@ -21,7 +21,7 @@ test('Italian A1 U1-U21 have five explicit lessons, ordered vocabulary and four 
  for(const unit of units){
   assert.equal(unit.lessons.length,5,unit.id);
   assert.ok(unit.exercises.length>=14&&unit.exercises.length<=22,unit.id);
-  const ids=new Set(unit.vocab.map(x=>x.id));
+  const ids=new Set(Array.from(unit.vocab,x=>x.id));
   assert.equal(ids.size,unit.vocab.length);
   for(const word of unit.vocab){assert.ok(!globalIds.has(word.id),word.id);globalIds.add(word.id);assert.equal(word.verification.status,'not_checked');}
   const introduced=new Set();

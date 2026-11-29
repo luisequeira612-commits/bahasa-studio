@@ -1,3 +1,5 @@
+import { createRepositoryValidators } from "./repository-validators.mjs";
+
 import { createHash } from "node:crypto";
 
 export const VERIFICATION_ENGINE_ID = "bs-ads-verification-engine";
@@ -107,5 +109,12 @@ export function createVerificationEngine({ validators, clock = () => new Date() 
         completionEligible: allPassed && !humanApprovalRequired
       };
     }
+  });
+}
+
+export function createDefaultVerificationEngine({ root, clock } = {}) {
+  return createVerificationEngine({
+    validators: createRepositoryValidators({ root }),
+    ...(clock ? { clock } : {})
   });
 }

@@ -49,7 +49,7 @@ const u24=makeUnit(24,'Unidad 24: Comunicación cotidiana integrada','Integra re
 ['Lección 2: Problemas y necesidades','Explica un problema y lo que necesitas.','Problema es masculino; avere bisogno di introduce una necesidad.',[2,3],['it_a1_u21_v06']],
 ['Lección 3: Posibilidad y ayuda','Pregunta si algo es posible y pide ayuda.','È possibile? es una pregunta impersonal; aiuto es masculino.',[4,5],['it_a1_u14_v11']],
 ['Lección 4: Buscar soluciones','Responde con cortesía y propone una solución.','Certo confirma; magari expresa posibilidad o deseo según el contexto.',[6,7],['it_a1_u21_v02']],
-['Lección 5: Integración y cierre A1','Combina recursos conocidos en intercambios cotidianos.','Repasa insieme, importante y finalmente; elige el tiempo verbal según el contexto.',[8,9,10,11],['it_a1_u21_v05','it_a1_u20_v03']]
+['Lección 5: Integración y cierre A1','Combina recursos conocidos en intercambios cotidianos.','Repasa presto, importante y finalmente; elige el tiempo verbal según el contexto.',[8,9,10,11],['it_a1_u21_v05','it_a1_u20_v03']]
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};

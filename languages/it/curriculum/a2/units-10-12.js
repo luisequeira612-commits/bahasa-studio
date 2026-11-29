@@ -67,8 +67,8 @@ const u11=makeUnit(11,'Unidad 11: Actividades culturales recientes','Habla de co
 ['emozionante','emocionante','È stato uno spettacolo emozionante.','Fue un espectáculo emocionante.']
 ],[
 ['Lección 1: Conciertos y espectáculos','Cuenta a qué concierto o espectáculo asististe.','Passato prossimo de assistere: ho assistito. El participio assistito se combina con avere en este uso.',[0,1],['it_a2_u7_v03']],
-['Lección 2: Exposiciones y entradas','Habla de una exposición y de la entrada.','Mostra es femenino; ingresso es masculino y puede referirse al acceso o al precio de entrada.',[2,4],['it_a2_u7_v04']],
-['Lección 3: Taquilla y colas','Pregunta dónde comprar entradas y cuánto hay que esperar.','Biglietteria nombra la taquilla; fila puede significar fila o cola según el contexto.',[3,5],['it_a2_u4_v09']],
+['Lección 2: Exposiciones y taquilla','Habla de una exposición y pregunta por la taquilla.','Mostra es femenino; biglietteria nombra el lugar donde se venden entradas.',[2,3],['it_a2_u7_v04']],
+['Lección 3: Entradas y colas','Comprende el acceso y pregunta cuánto hay que esperar.','Ingresso puede referirse al acceso o al precio de entrada; fila puede significar fila o cola según el contexto.',[4,5],['it_a2_u4_v09']],
 ['Lección 4: Asientos y disponibilidad','Comprende si quedan asientos o si las entradas están agotadas.','Posto a sedere es una plaza sentada; esaurito concuerda con el sustantivo: biglietti esauriti.',[6,7],['it_a2_u8_v10']],
 ['Lección 5: Participar y valorar una actividad','Cuenta en qué actividad participaste y cómo fue.','Passato prossimo: ho partecipato. Assistere a rige la preposición a; emozionante es invariable en género.',[8,9,10,11],['it_a2_u7_v03']]
 ]);

@@ -12,7 +12,7 @@ function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
  const lessons=lessonSpecs.map(s=>{
   const own=s[3].map(index=>ids[index]);
   const reviews=s[4]||[];
-  const exercises=[...own.map(id=>tr(id,'Traduce «'+vocab[ids.indexOf(id)].esp+'».',vocab[ids.indexOf(id)].target)),...reviews.map(id=>tr(id,'Traduce «'+(reviewAnswers[id]||'vocabulario anterior')+'».',reviewAnswers[id]||'revisar'))];
+  const exercises=[...own.map(id=>tr(id,'Traduce «'+vocab[ids.indexOf(id)].esp+'».',vocab[ids.indexOf(id)].target)),...reviews.map(id=>{if(!reviewAnswers[id])throw new Error('Missing exact review answer: '+id);return tr(id,'Traduce «'+reviewAnswers[id]+'».',reviewAnswers[id]);})];
   const first=vocab[ids.indexOf(own[0])];
   exercises.push(fill(own[0],'Completa: '+first.ex.replace(new RegExp(first.target,'i'),'___'),first.target));
   return {title:s[0],objective:s[1],grammar:s[2],vocabIds:own,reviewVocabIds:reviews,exercises};

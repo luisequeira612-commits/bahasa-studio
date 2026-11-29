@@ -86,6 +86,13 @@ export function validateUnitContract(proposal) {
   const previousVocabIds = validIdList(context.previousVocabIds, "previousVocabIds", issues);
   const knownVocabIds = validIdList(context.knownVocabIds, "knownVocabIds", issues);
   const previous = new Set(previousVocabIds);
+  const known = new Set(knownVocabIds);
+  for (const id of previous) {
+    if (!known.has(id)) {
+      addIssue(issues, "error", "AUTHORING_CONTEXT_INCOMPLETE", "context.knownVocabIds",
+        "knownVocabIds debe incluir todo el vocabulario introducido previamente: " + id);
+    }
+  }
   const current = new Set(
     Array.isArray(unit.vocab)
       ? unit.vocab.filter((item) => isRecord(item) && typeof item.id === "string").map((item) => item.id)
@@ -122,8 +129,17 @@ export function validateUnitContract(proposal) {
     }
     lessonTitles.add(title);
 
+    if (lesson.reviewVocabIds !== undefined && !Array.isArray(lesson.reviewVocabIds)) {
+      addIssue(issues, "error", "REVIEW_VOCAB_IDS_INVALID",
+        "unit.lessons[" + index + "].reviewVocabIds",
+        "reviewVocabIds debe ser un array de IDs de vocabulario anterior.");
+    }
     for (const [referenceIndex, id] of (Array.isArray(lesson.reviewVocabIds) ? lesson.reviewVocabIds : []).entries()) {
-      if (typeof id === "string" && id.trim() && !previous.has(id)) {
+      if (typeof id !== "string" || !id.trim()) {
+        addIssue(issues, "error", "REVIEW_VOCAB_REFERENCE_INVALID",
+          "unit.lessons[" + index + "].reviewVocabIds[" + referenceIndex + "]",
+          "Cada referencia de repaso debe ser un ID de vocabulario no vacío.");
+      } else if (!previous.has(id)) {
         addIssue(issues, "error", "REVIEW_VOCAB_NOT_PREVIOUS",
           "unit.lessons[" + index + "].reviewVocabIds[" + referenceIndex + "]",
           "El vocabulario de repaso debe haberse introducido en una unidad anterior: " + id);

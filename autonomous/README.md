@@ -89,3 +89,11 @@ node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
 ```
 
 Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--output` (siempre dentro de `artifacts/autonomous/`). La ejecución enumera roles, dependencias y tareas listas; no invoca agentes ni proveedores.
+
+
+## Verification Engine (fase 5)
+- autonomous/verification/verification-engine.mjs valida cada criterio mediante un validador local allowlisted y registra evidencia con SHA-256.
+- El registro de validadores es cerrado; el agente no puede registrar validadores ni presentar su propia salida como evidencia.
+- Los resultados incompletos, excepciones, ausencia de evidencia o validador no configurado fallan de forma cerrada.
+- Riesgo low puede completarse tras pasar las verificaciones; medium/high/critical requiere aprobación humana explícita con justificación.
+- Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.

@@ -34,6 +34,19 @@ test("decomposes audit objectives into actionable read-only tasks", () => {
   assert.ok(plan.tasks.every((task) => task.status === "planned"));
 });
 
+test("routes curriculum objectives to the curriculum-specific plan before generic audit or improvement", () => {
+  for (const objective of [
+    "Auditar el currículo de francés B1",
+    "Mejorar el currículo de Bahasa Studio",
+    "Revisar las unidades del idioma francés"
+  ]) {
+    const plan = createPlan({ objective });
+    assert.equal(plan.taskCount, 4, objective);
+    assert.equal(plan.tasks[0].title, "Verificar alcance y estado curricular", objective);
+    assert.equal(plan.tasks.at(-1).title, "Preparar propuesta curricular verificable", objective);
+  }
+});
+
 test("uses a safe generic decomposition when no specialist objective matches", () => {
   const plan = createPlan({ objective: "Organizar una tarea nueva" });
   assert.equal(plan.taskCount, 4);

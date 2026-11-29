@@ -353,3 +353,8 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto A2: U1–U12 en cuatro bloques; `draft:true`; italiano permanece `available:false`.
 - Pendiente: revisar diff y ejecutar regresión específica, `quality:tests`, TypeScript y reportes offline mediante CI. No fusionar hasta CI verde y ausencia de revisiones/hilos pendientes.
 - Sin cambios a runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+### Corrección detectada por CI
+- El primer `quality:tests` señaló que U11 introducía el vocabulario v05 antes de v04. Se corrigió la secuencia de las lecciones 2–3 (ahora U11 L2 introduce v03–v04 y L3 v05–v06), manteniendo objetivos y recuperación previa.
+- Commit correctivo: `8294b3b51968a56a49f7c5d62134f7d354b43fa7`. La suite debe repetirse sobre el nuevo HEAD; no fusionar mientras haya fallos.

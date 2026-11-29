@@ -24,8 +24,8 @@ const verificationEngine = createVerificationEngine({
 async function verified(task) {
   return verificationEngine.verifyTask({ task });
 }
-function makeRun(tasks) {
-  return createAgentRun({ plan: plan(tasks), policy, runId: "test-run" });
+function makeRun(tasks, options = {}) {
+  return createAgentRun({ plan: plan(tasks), policy, runId: "test-run", ...options });
 }
 
 test("assigns specialist roles but grants no write, execution, network or merge capabilities", () => {
@@ -105,7 +105,10 @@ test("requires evidence for every acceptance criterion before completing a task"
 });
 
 test("medium and higher risk tasks wait for explicit human approval after verification", async () => {
-  const run = makeRun([task("Implementar cambio", "implementation", [], "medium")]);
+  const run = makeRun([task("Implementar cambio", "implementation", [], "medium")], {
+    humanApprovalAuthorizer: (request) => request.taskId === "implementar-cambio-01" &&
+      request.runId === "test-run" && request.risk === "medium" && request.verificationStatus === "passed"
+  });
   startAgentTask(run, "implementar-cambio-01");
   recordAgentOutcome(run, "implementar-cambio-01", { status: "draft", summary: "Propuesta lista" });
   const waiting = recordTaskVerification(run, "implementar-cambio-01", await verified(run.tasks[0]));

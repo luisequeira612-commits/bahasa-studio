@@ -132,3 +132,18 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - El workflow `.github/workflows/bs-ads-readonly-memory.yml` es un host de lectura que genera un paquete de planificación desde GitHub Actions. No debe describirse como un agente que implementa tareas.
 - Por tanto, las siete fases de la hoja de ruta modular están integradas en `main`, pero BS-ADS todavía no es un agente autónomo end-to-end. La ejecución aislada de propuestas, el host de confianza y cualquier capacidad de escritura siguen siendo trabajo futuro sujeto a auditoría y autorización humana.
 - Los estados de CI anteriores acreditan únicamente ese commit y esos workflows; no sustituyen las comprobaciones de futuras modificaciones.
+
+
+## Autoría y reparación curricular compartida (PR #1063)
+
+La rama de implementación `bs-ads/unit-contract-validator-20261129` añade:
+- `autonomous/verification/unit-contract-validator.mjs`: contrato determinista por unidad, reutiliza la validación estructural existente y añade reglas específicas de autoría.
+- `autonomous/verification/repair-engine.mjs`: sesiones de reparación dirigidas con un máximo de dos intentos, hash antes/después, identidad de unidad estable y revalidación; no reescribe archivos.
+- `autonomous/verification/repository-validators.mjs`: registro predeterminado de `unit-contract`.
+- `scripts/validate-curriculum-proposal.mjs`: CLI de solo lectura para validar una propuesta JSON dentro del repositorio.
+- `docs/CURRICULUM_AUTHORING_PROTOCOL.md`: contrato común para todas las cuentas ChatGPT y colaboradores.
+- Prompt Factory y Autonomous Loop: incluyen el protocolo curricular y entregan la propuesta y el informe fallido al siguiente intento, sin conceder escritura.
+
+El orquestador conserva la propuesta JSON como dato no verificado, con límite de 250 KB. La verificación queda ligada por SHA-256 al resultado exacto registrado. Los reintentos reutilizan la evidencia anterior y respetan el límite configurado.
+
+**Estado de integración:** estos cambios están en la PR #1063 y todavía no están en `main`. El modo sigue siendo `planning_only`; no se activa un proveedor, no se escriben cursos, no se cambia `available` ni se publica automáticamente. La validación técnica tampoco reemplaza la revisión editorial humana.

@@ -9,6 +9,8 @@ function validatePolicy(policy) {
   if (policy?.executionMode !== "provider_assisted" ||
       policy?.provider?.default !== "openrouter-free" ||
       policy?.provider?.openrouterFree?.enabled !== true ||
+      policy?.provider?.openrouterFree?.dataCollection !== "deny" ||
+      policy?.provider?.openrouterFree?.requireZeroDataRetention !== true ||
       policy?.provider?.allowPaid !== false ||
       policy?.permissions?.networkAccess !== true ||
       policy?.permissions?.sendExternalPrompts !== true) {
@@ -56,8 +58,16 @@ export async function reserveProviderRequest({ root, runId, policy, now = new Da
     let ledger;
     try {
       ledger = JSON.parse(await readFile(ledgerPath, "utf8"));
-      if (ledger.schemaVersion !== 1 || !Array.isArray(ledger.requests)) {
+      if (ledger.schemaVersion !== 1 || !Array.isArray(ledger.requests) ||
+          typeof ledger.utcDay !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(ledger.utcDay)) {
         throw new Error("Provider budget ledger is malformed; refusing to reset it");
+      }
+      if (ledger.requests.some((item) => !item || !Number.isFinite(item.timestamp) ||
+          typeof item.runId !== "string" || !item.runId.trim())) {
+        throw new Error("Provider budget ledger contains invalid entries; refusing to reset it");
+      }
+      if (ledger.utcDay > day) {
+        throw new Error("System date moved backwards; provider budget is locked until the UTC date catches up");
       }
     } catch (error) {
       if (error?.code !== "ENOENT") throw error;
@@ -67,7 +77,7 @@ export async function reserveProviderRequest({ root, runId, policy, now = new Da
 
     const requests = ledger.requests.filter((item) =>
       Number.isFinite(item.timestamp) && typeof item.runId === "string" &&
-      item.timestamp >= Date.parse(day + "T00:00:00.000Z") && item.timestamp <= nowMs
+      item.timestamp >= Date.parse(day + "T00:00:00.000Z")
     );
     const recent = requests.filter((item) => item.timestamp > nowMs - 60_000);
     const runCount = requests.filter((item) => item.runId === runId).length;

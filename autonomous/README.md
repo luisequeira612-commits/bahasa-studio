@@ -79,3 +79,13 @@ Esta fase genera planes, prompts, snapshots y ofrece un adaptador opcional; no e
 - Máximo dos reintentos por tarea, controlados por el orquestador; no se reintenta automáticamente un HTTP 429.
 - El ledger local reserva antes de futuras llamadas y limita el consumo a 10/minuto, 40/día UTC y 8 por ejecución. El ledger no puede conocer llamadas hechas fuera de este programa, por lo que no garantiza el saldo total de la cuenta.
 - La política sigue en \`planning_only\`; no hay llamadas de red, claves, herramientas, ejecución ni escrituras.
+
+
+### Crear una ejecución de agentes en modo propuesta
+Después de generar un plan, crea una ejecución local sin llamar a modelos ni modificar archivos del producto:
+
+\`\`\`bash
+node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
+\`\`\`
+
+Salida: \`artifacts/autonomous/agent-run.json\`. También acepta \`--run-id\` y \`--output\` (siempre dentro de \`artifacts/autonomous/\`). La ejecución enumera roles, dependencias y tareas listas; no invoca agentes ni proveedores.

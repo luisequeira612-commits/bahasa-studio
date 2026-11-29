@@ -84,3 +84,10 @@ Ver `autonomous/README.md`.
 - \`autonomous/orchestration/request-budget.mjs\` reserva cuota en un ledger local antes de futuras llamadas. Límites del proyecto: 10 solicitudes/minuto, 40/día UTC y 8 por ejecución; el máximo está deliberadamente por debajo de la cuota publicada del proveedor.
 - El ledger usa bloqueo exclusivo y escritura atómica. Si encuentra un bloqueo existente o datos corruptos, falla de forma cerrada; no borra el ledger para recuperar cuota.
 - Esta fase no conecta el adaptador ni activa provider_assisted; no hay clave, llamada de red ni transmisión externa. La política de main continúa en planning_only.
+
+
+### CLI de orquestación
+\`\`\`bash
+node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
+\`\`\`
+Genera \`artifacts/autonomous/agent-run.json\` con roles y orden de tareas. Es una ejecución de planificación proposal-only; no realiza llamadas de red ni modifica el repositorio educativo.

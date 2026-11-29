@@ -13,14 +13,15 @@ function loadBlock(filename, blockId) {
   return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1[blockId].units);
 }
 
-test('Italian A1 U1-U12 have five explicit lessons, ordered vocabulary and four practice types', () => {
+test('Italian A1 U1-U15 have five explicit lessons, ordered vocabulary and four practice types', () => {
   const units = [
     ...loadBlock('units-01-03.js', '01-03'),
     ...loadBlock('units-04-06.js', '04-06'),
     ...loadBlock('units-07-09.js', '07-09'),
-    ...loadBlock('units-10-12.js', '10-12')
+    ...loadBlock('units-10-12.js', '10-12'),
+    ...loadBlock('units-13-15.js', '13-15')
   ];
-  assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(units.map(unit => unit.unitNumber), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 
   const previouslyIntroduced = new Set();
   const globalVocabIds = new Set();
@@ -34,7 +35,7 @@ test('Italian A1 U1-U12 have five explicit lessons, ordered vocabulary and four 
     assert.equal(vocabIds.size, unit.vocab.length, unit.id + ' must not duplicate vocabulary IDs');
 
     for (const word of unit.vocab) {
-      assert.ok(!globalVocabIds.has(word.id), 'vocabulary ID must be unique across U1-U12: ' + word.id);
+      assert.ok(!globalVocabIds.has(word.id), 'vocabulary ID must be unique across U1-U15: ' + word.id);
       globalVocabIds.add(word.id);
       assert.equal(word.verification.status, 'not_checked', word.id + ' must remain unverified');
     }

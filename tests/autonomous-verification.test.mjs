@@ -214,6 +214,9 @@ test("repair engine stops after two unsuccessful attempts and refuses identity c
   const changedIdentity = JSON.parse(JSON.stringify(request.currentProposal));
   changedIdentity.language = "fr";
   assert.throws(() => session.submitRepair({ proposal: changedIdentity }), /preserve language/);
+  const changedContext = JSON.parse(JSON.stringify(request.currentProposal));
+  changedContext.context.previousVocabIds.push("invented-old-word");
+  assert.throws(() => session.submitRepair({ proposal: changedContext }), /preserve language/);
   assert.equal(session.getSnapshot().attempts, 0);
 
   const stillBroken = JSON.parse(JSON.stringify(request.currentProposal));

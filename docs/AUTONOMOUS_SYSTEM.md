@@ -18,14 +18,13 @@ BS-ADS es una herramienta de desarrollo separada. No forma parte del bundle publ
 ## Hoja de ruta
 | Fase | Componente | Responsabilidad | Estado |
 |---|---|---|---|
-| 1 | Planner + Prompt Factory | Planes y prompts sin proveedor IA | Integrada en main |
-| 2 | Project Memory | Snapshot verificable de fuentes locales y GitHub opcional | Integrada en #1036 |
-| 3 | Provider adapters | Modelos opt-in, primero opciones gratuitas y sus límites | Integrada en #1037; desactivada por defecto |
-| 4 | Agent orchestration | Roles, dependencias, presupuesto compartido y reintentos acotados | Integrada en #1038 |
-| 5 | Verification engine | Validadores deterministas, evidencia y aprobación según riesgo | Integrada en main (#1039) |
-| 6 | GitHub controller | Propuestas GitHub limitadas en modo dry-run | Integrada en main (#1043) |
-| 7 | Autonomous loop | Ciclos acotados, recuperación y pausa segura | PR de implementación en revisión; proposal-only |
-
+| 1 | Planner + Prompt Factory | Planes y prompts deterministas | Integrada en main (#1035) |
+| 2 | Project Memory | Snapshot local de solo lectura y contexto GitHub opcional | Integrada en main (#1036); conexión al Planner integrada en #1061 |
+| 3 | Provider adapters | Adaptador opcional para modelos externos | Integrada en main (#1037); OpenRouter desactivado y sin credenciales |
+| 4 | Agent orchestration | Roles, dependencias, presupuesto y reintentos acotados | Integrada en main (#1038); proposal-only, sin herramientas |
+| 5 | Verification engine | Validación determinista, evidencia y aprobación según riesgo | Integrada en main (#1039); solo validadores registrados |
+| 6 | GitHub controller | Preparación de cambios GitHub revisables | Integrada en main (#1043); exclusivamente dry-run |
+| 7 | Autonomous loop | Ciclos acotados, propuestas, verificación, pausa y reanudación | Integrada en main (#1045); proposal-only, sin ejecución autónoma de cambios |
 ## Fase 1 — Planner + Prompt Factory (integrada)
 - `autonomous/policy.json`: permisos y límites.
 - `autonomous/core/planner.mjs`: planificador determinista.
@@ -107,7 +106,7 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
 
 
-## Fase 7 — Autonomous Loop (PR de implementación; revisión pendiente)
+## Fase 7 — Autonomous Loop (integrada en main; proposal-only)
 - `autonomous/autonomous-loop.mjs` conecta el planificador/orquestador existente con el motor de verificación determinista mediante un callback de propuestas suministrado por un host de confianza.
 - El callback recibe únicamente una descripción inmutable de la tarea y capacidades declaradas de solo lectura como argumentos. El módulo no le entrega herramientas, secretos, credenciales, comandos ni cliente GitHub.
 - Límite de confianza: el callback es código externo inyectado por el host; este módulo no puede inspeccionar ni garantizar que su implementación no use red, proveedores, secretos o herramientas obtenidos por otros medios. El host debe mantenerlo local, sin credenciales ni efectos secundarios, o auditarlo antes de conectarlo.
@@ -122,3 +121,14 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - Si falla la verificación, la tarea no se completa. Errores inesperados bloquean el ciclo. Se admiten pausa y reanudación solo para estados recuperables.
 - La integración no concede escrituras. El controlador GitHub sigue siendo dry-run independiente y cualquier propuesta requiere revisión humana.
 - La PR incluye pruebas para el límite de ciclos, pausa, callback, verificación fallida y espera de aprobación. No habilita OpenRouter ni altera el runtime educativo.
+
+
+## Estado verificado tras integrar Project Memory en el Planner
+
+- La PR #1061 se fusionó mediante squash en `main` el 2026-11-29. Commit integrado: `6807d15cc828f2f02fc7bf09cdb12bad0d1798e0`.
+- La integración permite que el Planner consuma una proyección allowlisted de Project Memory como `untrusted_reference_data`; el snapshot no concede permisos ni reemplaza la comprobación de las fuentes actuales.
+- CI posterior al merge, ejecutada sobre el commit anterior: Regression tests (workflow run `46301857786`), JavaScript type checks (`46301857864`) y GitHub Pages build/deployment (`46301857310`) finalizaron con conclusión `success`.
+- La fase 7 está implementada e integrada, pero su modo operativo sigue siendo `proposal_only`: el loop recibe un callback de propuestas suministrado por un host, verifica resultados y limita cada ejecución a tres ciclos. No invoca proveedores, no ejecuta código generado y no escribe en GitHub.
+- El workflow `.github/workflows/bs-ads-readonly-memory.yml` es un host de lectura que genera un paquete de planificación desde GitHub Actions. No debe describirse como un agente que implementa tareas.
+- Por tanto, las siete fases de la hoja de ruta modular están integradas en `main`, pero BS-ADS todavía no es un agente autónomo end-to-end. La ejecución aislada de propuestas, el host de confianza y cualquier capacidad de escritura siguen siendo trabajo futuro sujeto a auditoría y autorización humana.
+- Los estados de CI anteriores acreditan únicamente ese commit y esos workflows; no sustituyen las comprobaciones de futuras modificaciones.

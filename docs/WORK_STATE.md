@@ -1,20 +1,16 @@
 # WORK_STATE — plan técnico multiidioma
 
-## 2026-11-29 — Francés A2 completo; Francés B1 U1–U18 integrado y U19–U21 en preparación
-- PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
-- Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.
-- PR [#1047](https://github.com/luisequeira612-commits/bahasa-studio/pull/1047) fusionada por squash; merge commit `222e6809ded85d7908d232e7db5197c5d17d83ef`. B1 U1 experiencias y cambios de vida; U2 argumentación matizada; U3 procesos y funcionamiento. 36 términos, 15 lecciones y 48 ejercicios con MC, traducción, ordenación y producción guiada.
-- PR [#1049](https://github.com/luisequeira612-commits/bahasa-studio/pull/1049) fusionada por squash; merge commit `fb2123c7f34f778469652bfe902b0b8463bd2015`. U4 medios y pensamiento crítico; U5 ciencia e investigación; U6 clima y políticas públicas. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U3.
-- PR [#1051](https://github.com/luisequeira612-commits/bahasa-studio/pull/1051) fusionada por squash; merge commit `7fbb6a8ead4964fa50c3ea887f053bc8326ce732`. U7 urbanismo y movilidad; U8 economía cotidiana y poder adquisitivo; U9 arquitectura y conservación del patrimonio. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U6.
-- PR [#1053](https://github.com/luisequeira612-commits/bahasa-studio/pull/1053) fusionada por squash; merge commit `7f6d71f14a096612413ce446ce2f8578a3b7092f`. U10 instituciones y participación ciudadana; U11 migración, integración y diversidad cultural; U12 emprendimiento e innovación. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U9.
-- PR [#1055](https://github.com/luisequeira612-commits/bahasa-studio/pull/1055) fusionada por squash; merge commit `1486d1715af69c7240640b82402fd503c3ddd92d`. U13 formación continua; U14 salud pública y prevención; U15 estrés, emociones y relaciones equilibradas. Añade 36 términos, 15 lecciones y 48 ejercicios; tests comparan duplicados exactos frente a A1/A2/B1 U1–U12.
-- PR [#1057](https://github.com/luisequeira612-commits/bahasa-studio/pull/1057) fusionada por squash; merge commit `b7cce6f0c5c601805adf54da513690fc3c074ec3`. U16 justicia y procedimientos legales; U17 industria y cadenas de suministro; U18 agricultura y seguridad alimentaria. Añade 36 términos, 15 lecciones y 48 ejercicios; test compara duplicados exactos frente a A1/A2/B1 U1–U15.
-- Bloque U19–U21 en rama `feat/french-b1-u19-u21-20261129`: U19 derechos laborales y diálogo social; U20 privacidad y protección de datos; U21 turismo sostenible y desarrollo local. Añade 36 términos, 15 lecciones y 48 ejercicios; prueba de duplicados exactos contra A1/A2/B1 U1–U18.
-- Manifiesto B1 planificado para 50 unidades; U1–U21 registradas como borrador: 252 términos, 105 lecciones y 336 ejercicios de unidad. Los términos permanecen `not_checked`; francés sigue `available:false`. El bloque U19–U21 incorpora tests de secuencia, recuperación activa, cuatro tipos, escritura guiada y duplicados exactos contra A1/A2/B1 U1–U18. PR/CI U19–U21 pendientes.
-- Mantener francés deshabilitado y los términos `not_checked`; no modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
-- Siguiente: validar y fusionar Francés B1 U19–U21; después diseñar U22–U24 evitando solapamientos temáticos y léxicos frente a A1/A2/B1 U1–U21.
+## 2026-11-29 — Francés B1 U22–U24 preparado; PR pendiente
+- Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios. Continúa `draft:true`, `available:false`; vocabulario `not_checked`.
+- Francés B1 U1–U21 integradas en main; U22–U24 desarrolladas en `feat/french-b1-u22-u24-20261129`, basada en `fb4aa877374163eef6c0ac4d2a878a6d06e5abe4`.
+- U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria. El bloque suma 36 términos, 15 lecciones explícitas y 48 ejercicios; cuatro tipos de práctica y escritura guiada.
+- Prueba nueva `tests/french-b1-u22-u24.test.cjs` añadida a `quality:tests`. Comprueba 5 lecciones, 12 términos y 16 ejercicios por unidad, recuperación activa, progresión, cuatro tipos, respuestas modelo y duplicados exactos contra Francés A1/A2/B1 U1–U21.
+- Manifiesto B1 registra U1–U24 de 50 y sigue `draft:true`; todas las 36 entradas nuevas permanecen `not_checked`. Francés sigue `available:false`.
+- Sin cambios a runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- No abrir PR mientras exista otra PR abierta (actualmente BS-ADS). Después de su cierre: abrir PR de U22–U24, ejecutar CI, resolver hallazgos y fusionar solo con checks verdes.
+- Siguiente bloque curricular: diseñar U25–U27 después de integrar U22–U24 y comprobar solapamientos.
 
-Fuentes: PR #1044/#1046/#1047/#1048/#1049/#1050/#1051/#1052/#1053/#1054/#1055/#1056/#1057/#1058 y Actions #46288836153/#46288836051/#46289602550/#46289602545/#46290450732/#46290450871/#46291488662/#46291488739/#46292484614/#46292484656/#46293470363/#46293470366/#46294465322/#46294465286/#46297500806/#46297500709; rama actual; 29 nov 2026.
+Fuentes: rama y commits `6e04d9a`, `2e17b5b`, `06dedc6`, `3339852`; archivos curriculares y pruebas del repositorio; 29 nov 2026.
 
 ## 2026-11-29 — BS-ADS fase 5 en PR; fases 1–4 integradas
 

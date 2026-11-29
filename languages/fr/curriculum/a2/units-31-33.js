@@ -40,9 +40,9 @@ v('fr_a2_u31_v12','se protéger de','protegerse de','Il faut se protéger du sol
 ];
 const unit31=makeUnit(31,'Clima, pronósticos y fenómenos meteorológicos','Comprende pronósticos sencillos y describe fenómenos meteorológicos, temperaturas y precauciones.','La prévision météo anuncia un fenómeno o una temperatura. Faire doux describe una temperatura agradable; être couvert describe el cielo. Il faut + infinitivo expresa una precaución.','Une averse es un chubasco breve; un orage es una tormenta con actividad eléctrica. La sécheresse es la falta prolongada de lluvia; la canicule es un periodo de calor intenso.',u31,[
 {title:'Lección 1: El pronóstico del tiempo',objective:'Comprende un pronóstico y reconoce fenómenos de lluvia.',grammar:'Une prévision météo anuncia el tiempo esperado; une averse es una lluvia breve e intensa.',fresh:[0,1,2],review:[]},
-{title:'Lección 2: Visibilidad y cielo',objective:'Describe la niebla y un cielo nublado.',grammar:'Le brouillard reduce la visibilidad; être couvert describe un cielo con nubes.',fresh:[3,6],review:[0,2]},
-{title:'Lección 3: Temperaturas y calor',objective:'Habla de temperaturas suaves y periodos de calor intenso.',grammar:'Faire doux es una expresión impersonal; la canicule nombra un periodo de calor excepcional.',fresh:[4,7],review:[1,3]},
-{title:'Lección 4: Frío y sequía',objective:'Describe heladas y periodos prolongados sin lluvia.',grammar:'Geler es un verbo; un degré expresa una unidad de temperatura; la sécheresse nombra la falta de lluvia.',fresh:[5,8,9],review:[4,6]},
+{title:'Lección 2: Niebla y temperaturas',objective:'Describe la niebla y los periodos de calor intenso.',grammar:'Le brouillard reduce la visibilidad; la canicule nombra un periodo de calor excepcional.',fresh:[3,4],review:[0,2]},
+{title:'Lección 3: Sequía y cielo',objective:'Habla de periodos sin lluvia y describe el estado del cielo.',grammar:'La sécheresse nombra la falta prolongada de lluvia; être couvert describe un cielo con nubes.',fresh:[5,6],review:[1,4]},
+{title:'Lección 4: Temperaturas y heladas',objective:'Describe temperaturas suaves y el agua que se congela.',grammar:'Faire doux es una expresión impersonal; geler es un verbo; un degré expresa una unidad de temperatura.',fresh:[7,8,9],review:[3,6]},
 {title:'Lección 5: Alertas y precauciones',objective:'Comprende una alerta meteorológica y expresa cómo protegerse.',grammar:'Une alerte météo comunica un riesgo; se protéger de + sustantivo indica la protección necesaria.',fresh:[10,11],review:[7,8,9]}
 ]);
 const u32=[

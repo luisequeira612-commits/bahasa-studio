@@ -101,3 +101,5 @@ Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una
 - Riesgo low puede completarse después de pasar todos los criterios. Medium, high y critical requieren aprobación humana explícita posterior, con justificación; el agente no puede aprobarse a sí mismo.
 - Los validadores son código local de confianza inyectado por el integrador; el motor no crea procesos, no accede a red y no ejecuta código recibido de agentes. Los nombres de allowlist no implican que todos los validadores estén configurados en cada ejecución.
 - No concede permisos de escritura, ejecución, red ni GitHub. No activa OpenRouter ni modifica el runtime educativo.
+
+- El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.

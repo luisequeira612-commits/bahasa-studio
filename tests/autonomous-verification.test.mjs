@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -235,4 +238,18 @@ test("repair engine enforces immutable bounded JSON proposals and configurable z
   assert.throws(() => zero.createRepairRequest(), /No repair attempt/);
   assert.throws(() => createRepairSession({ proposal, maxAttempts: 3 }), /between 0 and 2/);
   assert.throws(() => createRepairSession({ proposal: { ...proposal, payload: "x".repeat(250001) } }), /250000/);
+});
+
+
+test("proposal validation CLI reads repository-local JSON and returns a structured report without writing", async (t) => {
+  const { validateProposalFile } = await import("../scripts/validate-curriculum-proposal.mjs");
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-proposal-cli-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const proposal = authoringProposal();
+  await writeFile(join(root, "proposal.json"), JSON.stringify(proposal), "utf8");
+  const report = await validateProposalFile("proposal.json", root);
+  assert.equal(report.status, "valid");
+  assert.equal(report.subject.language, "pt-BR");
+  await assert.rejects(() => validateProposalFile("../outside.json", root), /within the repository/);
+  await assert.rejects(() => validateProposalFile("/tmp/outside.json", root), /relative path/);
 });

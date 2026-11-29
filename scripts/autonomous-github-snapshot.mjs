@@ -54,6 +54,7 @@ export async function buildGitHubSnapshot({
   repository,
   token,
   apiBaseUrl = "https://api.github.com",
+  expectedHeadSha = null,
   fetchImpl = globalThis.fetch
 } = {}) {
   repository = requireValue(repository, "GITHUB_REPOSITORY");
@@ -73,6 +74,14 @@ export async function buildGitHubSnapshot({
   );
   const headSha = requireValue(branchResult.data.sha, "default branch SHA");
   if (!/^[a-f0-9]{40}$/i.test(headSha)) throw new TypeError("GitHub returned an invalid default branch SHA");
+  if (expectedHeadSha !== null) {
+    if (typeof expectedHeadSha !== "string" || !/^[a-f0-9]{40}$/i.test(expectedHeadSha)) {
+      throw new TypeError("expectedHeadSha must be a 40-character Git SHA");
+    }
+    if (headSha.toLowerCase() !== expectedHeadSha.toLowerCase()) {
+      throw new Error("GitHub default branch advanced after this workflow checkout; rerun to capture a consistent snapshot");
+    }
+  }
 
   const [pullRequests, checks] = await Promise.all([
     fetchAll(repoUrl + "/pulls?state=open&per_page=100", token, fetchImpl, "pullRequests"),
@@ -109,7 +118,8 @@ async function main() {
   const snapshot = await buildGitHubSnapshot({
     repository: process.env.GITHUB_REPOSITORY,
     token: process.env.GITHUB_TOKEN,
-    apiBaseUrl: process.env.GITHUB_API_URL ?? "https://api.github.com"
+    apiBaseUrl: process.env.GITHUB_API_URL ?? "https://api.github.com",
+    expectedHeadSha: process.env.GITHUB_SHA ?? null
   });
   await mkdir(resolve(ROOT, "artifacts/autonomous"), { recursive: true });
   await writeFile(OUTPUT, JSON.stringify(snapshot, null, 2) + "\n", "utf8");

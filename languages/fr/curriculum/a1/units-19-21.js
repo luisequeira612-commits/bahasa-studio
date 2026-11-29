@@ -4,7 +4,7 @@ const v=(id,target,esp,ex)=>({id,target,esp,ex,verification:{status:'not_checked
 const tr=(w,prompt,answer)=>({vocabId:w.id,type:'translate_es_target',prompt,answer,answerLanguage:'fr',explanation:'Traduce al francés.'});
 const mc=(w)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa '+w.target+'?',options:[w.esp,'casa','agua'],answer:0,explanation:'Práctica de vocabulario.'});
 const fill=(w,prompt)=>({vocabId:w.id,type:'fill',prompt,answer:w.target,acceptedAnswers:[w.target],answerLanguage:'fr',explanation:'Completa con el término adecuado.'});
-const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?]/g,'').split(' ');return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
+const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?,;:]/g,'').split(' ');return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 function buildLessons(u,t,fillPrompt){
  return [
@@ -21,12 +21,12 @@ function buildUnit(n,title,desc,grammar,trap,u,t,fillPrompt,orderPrompts){
  return {unitNumber:n,id:'fr_a1_u'+n,title,desc,grammar,trap,vocab:u,lessons,exercises};
 }
 const u19=[
-v('fr_a1_u19_v01','matin','mañana (parte del día)','Le matin, je lis.'),v('fr_a1_u19_v02','se réveiller','despertarse','Je me réveille à sept heures.'),v('fr_a1_u19_v03','se lever','levantarse','Je me lève tôt.'),v('fr_a1_u19_v04','se laver','lavarse','Je me lave le visage.'),v('fr_a1_u19_v05','s’habiller','vestirse','Je m’habille rapidement.'),v('fr_a1_u19_v06','petit déjeuner','desayuno','Je prends le petit déjeuner.'),v('fr_a1_u19_v07','déjeuner','almorzar','Nous déjeunons à midi.'),v('fr_a1_u19_v08','dîner','cenar','Je dîne à huit heures.'),v('fr_a1_u19_v09','commencer','comenzar','Le cours commence à neuf heures.'),v('fr_a1_u19_v10','finir','terminar','Je finis à cinq heures.'),v('fr_a1_u19_v11','rentrer','regresar a casa','Je rentre à la maison.'),v('fr_a1_u19_v12','dormir','dormir','Je vais dormir à vingt-deux heures.')
+v('fr_a1_u19_v01','matin','mañana (parte del día)','Le matin, je lis.'),v('fr_a1_u19_v02','se réveiller','despertarse','Je me réveille à sept heures.'),v('fr_a1_u19_v03','se lever','levantarse','Je me lève tôt.'),v('fr_a1_u19_v04','se laver','lavarse','Je me lave le visage.'),v('fr_a1_u19_v05','s’habiller','vestirse','Elle va s’habiller avant de sortir.'),v('fr_a1_u19_v06','petit déjeuner','desayuno','Je prends le petit déjeuner.'),v('fr_a1_u19_v07','déjeuner','almorzar','Nous déjeunons à midi.'),v('fr_a1_u19_v08','dîner','cenar','Je dîne à huit heures.'),v('fr_a1_u19_v09','commencer','comenzar','Le cours commence à neuf heures.'),v('fr_a1_u19_v10','finir','terminar','Je finis à cinq heures.'),v('fr_a1_u19_v11','rentrer','regresar a casa','Je rentre à la maison.'),v('fr_a1_u19_v12','dormir','dormir','Je vais dormir à vingt-deux heures.')
 ];
 const t19=[
 ['La mañana','Reconoce matin y habla de cuándo empieza el día.','Matin es masculino; le matin indica una parte del día.'],
-['Despertarse y levantarse','Usa se réveiller y se lever en primera persona.','Los verbos pronominales llevan un pronombre: je me réveille, je me lève.'],
-['Aseo y comidas','Nombra acciones de aseo y comidas cotidianas.','Se laver y s’habiller son pronominales; petit déjeuner también nombra la primera comida del día.'],
+['Aseo y vestido','Usa se laver y s’habiller para hablar de la higiene y la ropa.','Se laver y s’habiller son verbos pronominales y llevan un pronombre reflexivo.'],
+['Las comidas del día','Nombra petit déjeuner, déjeuner y dîner.','Petit déjeuner nombra la primera comida; déjeuner y dîner pueden funcionar como verbos.'],
 ['Empezar y terminar','Expresa cuándo comienza y termina una actividad.','Commencer y finir son verbos regulares del primer y segundo grupo, respectivamente.'],
 ['Regresar y dormir','Habla del regreso a casa y de la hora de dormir.','Rentrer y dormir son infinitivos; dormir es irregular en presente.']
 ];
@@ -42,9 +42,9 @@ v('fr_a1_u20_v01','météo','pronóstico del tiempo','La météo est bonne.'),v(
 const t20=[
 ['El tiempo','Reconoce météo, temps y soleil.','Météo y saison son femeninos; temps y soleil son masculinos.'],
 ['Lluvia y nieve','Nombra dos formas de precipitación.','Pluie y neige son femeninos; se dice de la pluie y de la neige.'],
-['Viento y nubes','Describe fenómenos sencillos del cielo.','Vent y nuage son masculinos.'],
-['La primavera y el verano','Nombra estaciones y habla del clima.','Printemps y été son masculinos; se usa au printemps y en été.'],
-['Otoño, invierno y estaciones','Reconoce automne, hiver y saison.','Se dice en automne y en hiver; saison es femenino.']
+['Viento, nubes y primavera','Nombra vent, nuage y printemps.','Vent, nuage y printemps son masculinos; se dice au printemps.'],
+['Verano y otoño','Nombra été y automne y habla del clima.','Été y automne son masculinos; se dice en été y en automne.'],
+['Invierno y estaciones','Reconoce hiver y saison.','Hiver es masculino y saison es femenino; se dice en hiver.']
 ];
 const u20x=buildUnit(20,'Unidad 20: El tiempo y las estaciones','Describe el tiempo atmosférico y nombra las cuatro estaciones.','Météo, temps, soleil, pluie, neige, vent y nuage permiten describir el cielo; printemps, été, automne e hiver nombran las estaciones.',{title:'Temps tiene varios usos',detail:'Le temps puede significar el tiempo meteorológico o el tiempo que pasa; la expresión quel temps fait-il pregunta por el clima.'},u20,t20,'Completa: L’été est une ___.',[
 {prompt:'Ordena: «En invierno, nieva».',sentence:'En hiver, il neige.'},

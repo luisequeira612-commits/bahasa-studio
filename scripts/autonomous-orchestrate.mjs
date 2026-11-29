@@ -33,7 +33,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.input) throw new Error("--input is required");
   const policy = JSON.parse(await readFile(resolve(ROOT, "autonomous/policy.json"), "utf8"));
-  const planPath = resolve(ROOT, args.input);
+  const planPath = repoPath(args.input, "Input");
   const plan = JSON.parse(await readFile(planPath, "utf8"));
   const runId = args["run-id"] ?? "run-" + new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
   const run = createAgentRun({ plan, policy, runId });

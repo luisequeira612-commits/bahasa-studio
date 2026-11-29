@@ -59,7 +59,7 @@ export async function reserveProviderRequest({ root, runId, policy, now = new Da
     try {
       ledger = JSON.parse(await readFile(ledgerPath, "utf8"));
       if (ledger.schemaVersion !== 1 || !Array.isArray(ledger.requests) ||
-          typeof ledger.utcDay !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(ledger.utcDay)) {
+          typeof ledger.utcDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(ledger.utcDay)) {
         throw new Error("Provider budget ledger is malformed; refusing to reset it");
       }
       if (ledger.requests.some((item) => !item || !Number.isFinite(item.timestamp) ||

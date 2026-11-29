@@ -77,17 +77,17 @@ Ver `autonomous/README.md`.
 
 
 ## Fase 4 — Agent Orchestration (PR de implementación)
-- \`autonomous/orchestration/agent-orchestrator.mjs\` asigna roles deterministas (coordinator, researcher, implementer, verifier), valida dependencias y detecta ciclos.
+- `autonomous/orchestration/agent-orchestrator.mjs` asigna roles deterministas (coordinator, researcher, implementer, verifier), valida dependencias y detecta ciclos.
 - Solo una tarea/agente puede estar activa. Los agentes son proposal-only: no tienen herramientas, red, escritura, ejecución de comandos ni acciones GitHub.
-- Una salida de IA queda en \`awaiting_verification\` y se etiqueta como no verificada. Solo criterios con evidencia de validadores deterministas pueden completar una tarea y desbloquear dependencias.
+- Una salida de IA queda en `awaiting_verification` y se etiqueta como no verificada. Solo criterios con evidencia de validadores deterministas pueden completar una tarea y desbloquear dependencias.
 - Los reintentos son explícitos, limitados a dos por tarea y nunca automáticos ante HTTP 429.
-- \`autonomous/orchestration/request-budget.mjs\` reserva cuota en un ledger local antes de futuras llamadas. Límites del proyecto: 10 solicitudes/minuto, 40/día UTC y 8 por ejecución; el máximo está deliberadamente por debajo de la cuota publicada del proveedor.
+- `autonomous/orchestration/request-budget.mjs` reserva cuota en un ledger local antes de futuras llamadas. Límites del proyecto: 10 solicitudes/minuto, 40/día UTC y 8 por ejecución; el máximo está deliberadamente por debajo de la cuota publicada del proveedor.
 - El ledger usa bloqueo exclusivo y escritura atómica. Si encuentra un bloqueo existente o datos corruptos, falla de forma cerrada; no borra el ledger para recuperar cuota.
 - Esta fase no conecta el adaptador ni activa provider_assisted; no hay clave, llamada de red ni transmisión externa. La política de main continúa en planning_only.
 
 
 ### CLI de orquestación
-\`\`\`bash
+```bash
 node scripts/autonomous-orchestrate.mjs --input artifacts/autonomous/plan.json
-\`\`\`
-Genera \`artifacts/autonomous/agent-run.json\` con roles y orden de tareas. Es una ejecución de planificación proposal-only; no realiza llamadas de red ni modifica el repositorio educativo.
+```
+Genera `artifacts/autonomous/agent-run.json` con roles y orden de tareas. Es una ejecución de planificación proposal-only; no realiza llamadas de red ni modifica el repositorio educativo.

@@ -32,7 +32,7 @@ v('fr_a2_u31_v04','le brouillard','la niebla','Le brouillard réduit la visibili
 v('fr_a2_u31_v05','la canicule','la ola de calor','La canicule dure plusieurs jours en été.','La ola de calor dura varios días en verano.'),
 v('fr_a2_u31_v06','la sécheresse','la sequía','La sécheresse touche plusieurs régions.','La sequía afecta a varias regiones.'),
 v('fr_a2_u31_v07','être couvert','estar nublado','Le ciel va être couvert cet après-midi.','El cielo estará nublado esta tarde.'),
-v('fr_a2_u31_v08','faire doux','hacer una temperatura suave','Il fait doux au printemps.','Hace una temperatura suave en primavera.'),
+v('fr_a2_u31_v08','faire doux','hacer una temperatura agradable','Il fait doux au printemps.','En primavera hace una temperatura agradable.'),
 v('fr_a2_u31_v09','geler','helar / congelarse','L’eau peut geler pendant la nuit.','El agua puede helarse durante la noche.'),
 v('fr_a2_u31_v10','un degré','un grado','La température descend à zéro degré.','La temperatura baja a cero grados.'),
 v('fr_a2_u31_v11','une alerte météo','una alerta meteorológica','Une alerte météo conseille de rester chez soi.','Una alerta meteorológica aconseja quedarse en casa.'),
@@ -48,7 +48,7 @@ const unit31=makeUnit(31,'Clima, pronósticos y fenómenos meteorológicos','Com
 const u32=[
 v('fr_a2_u32_v01','une pièce de théâtre','una obra de teatro','Nous allons voir une pièce de théâtre samedi.','Vamos a ver una obra de teatro el sábado.'),
 v('fr_a2_u32_v02','un spectacle','un espectáculo','Le spectacle commence à vingt heures.','El espectáculo empieza a las veinte horas.'),
-v('fr_a2_u32_v03','une scène','un escenario / una escena','L’actrice entre sur la scène.','La actriz entra en el escenario.'),
+v('fr_a2_u32_v03','une scène','un escenario / una escena','L’actrice entre en scène.','La actriz entra en escena.'),
 v('fr_a2_u32_v04','un acteur','un actor','Cet acteur joue dans une comédie.','Este actor actúa en una comedia.'),
 v('fr_a2_u32_v05','une actrice','una actriz','L’actrice interprète le personnage principal.','La actriz interpreta al personaje principal.'),
 v('fr_a2_u32_v06','un rôle','un papel','Il joue le rôle d’un médecin.','Él interpreta el papel de un médico.'),
@@ -69,7 +69,7 @@ const unit32=makeUnit(32,'Teatro, espectáculos y artes escénicas','Habla de ob
 const u33=[
 v('fr_a2_u33_v01','une tradition','una tradición','Cette tradition existe depuis longtemps.','Esta tradición existe desde hace mucho tiempo.'),
 v('fr_a2_u33_v02','une coutume','una costumbre','C’est une coutume de partager un repas en famille.','Es una costumbre compartir una comida en familia.'),
-v('fr_a2_u33_v03','une fête traditionnelle','una fiesta tradicional','La ville organise une fête traditionnelle chaque année.','La ciudad organiza una fiesta tradicional cada año.'),
+v('fr_a2_u33_v03','un festival culturel','un festival cultural','Le festival culturel attire des visiteurs de la région.','El festival cultural atrae a visitantes de la región.'),
 v('fr_a2_u33_v04','un défilé','un desfile','Le défilé traverse les rues du centre.','El desfile atraviesa las calles del centro.'),
 v('fr_a2_u33_v05','un costume','un traje / disfraz','Les danseurs portent un costume coloré.','Los bailarines llevan un traje colorido.'),
 v('fr_a2_u33_v06','une cérémonie','una ceremonia','La cérémonie commence à midi.','La ceremonia empieza al mediodía.'),
@@ -80,7 +80,7 @@ v('fr_a2_u33_v10','offrir','regalar / ofrecer','Ils vont offrir des fleurs aux a
 v('fr_a2_u33_v11','adresser ses vœux à','expresar sus buenos deseos a','Je voudrais adresser mes vœux à ma voisine.','Quisiera expresar mis buenos deseos a mi vecina.'),
 v('fr_a2_u33_v12','une occasion','una ocasión','C’est une occasion de retrouver la famille.','Es una ocasión para reunirse con la familia.')
 ];
-const unit33=makeUnit(33,'Fiestas, tradiciones y celebraciones','Describe costumbres, fiestas tradicionales, ceremonias y actividades culturales compartidas.','Une tradition y une coutume describen prácticas transmitidas o habituales. Célébrer + événement expresa participar en una celebración. Offrir quelque chose à quelqu’un indica a quién se da un regalo.','Une fête traditionnelle es una celebración cultural; un défilé es un recorrido organizado; un feu d’artifice es un espectáculo pirotécnico.',u33,[
+const unit33=makeUnit(33,'Fiestas, tradiciones y celebraciones','Describe costumbres, fiestas tradicionales, ceremonias y actividades culturales compartidas.','Une tradition y une coutume describen prácticas transmitidas o habituales. Célébrer + événement expresa participar en una celebración. Offrir quelque chose à quelqu’un indica a quién se da un regalo.','Un festival culturel es un evento artístico o cultural; un défilé es un recorrido organizado; un feu d’artifice es un espectáculo pirotécnico.',u33,[
 {title:'Lección 1: Tradiciones y costumbres',objective:'Describe una práctica cultural habitual.',grammar:'Une tradition se transmite entre generaciones; une coutume es una práctica habitual de un grupo.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Desfiles y trajes',objective:'Habla de un desfile y de la ropa tradicional.',grammar:'Un défilé recorre un espacio; un costume puede ser un traje tradicional o de representación.',fresh:[3,4],review:[0,2]},
 {title:'Lección 3: Ceremonias y fuegos artificiales',objective:'Reconoce actividades que forman parte de una celebración.',grammar:'Une cérémonie es un acto organizado; un feu d’artifice es un espectáculo de luces en el cielo.',fresh:[5,6],review:[1,3]},

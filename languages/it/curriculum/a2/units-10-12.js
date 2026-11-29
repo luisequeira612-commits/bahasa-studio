@@ -5,7 +5,7 @@ const tr=(vocabId,prompt,answer)=>({vocabId,type:'translate_es_target',prompt,an
 const mc=(vocabId,prompt,options,answer)=>({vocabId,type:'mc',prompt,options,answer,explanation:'Práctica estructural; pendiente de cotejo lingüístico.'});
 const fill=(vocabId,prompt,answer)=>({vocabId,type:'fill',prompt,answer,acceptedAnswers:[answer],answerLanguage:'it',explanation:'Completa la frase.'});
 const order=(vocabId,prompt,words,correctOrder)=>({vocabId,type:'order',prompt,words,correctOrder,explanation:'Ordena la frase.'});
-const mask=(sentence,target)=>{const i=sentence.toLowerCase().indexOf(target.toLowerCase());return i<0?'___':sentence.slice(0,i)+'___'+sentence.slice(i+target.length);};
+const mask=(sentence,target)=>{const forms=[target,target.replace(/^(?:l['’]|il |lo |la |i |gli |le |un |uno |una )/i,'')];for(const form of forms){if(!form)continue;const i=sentence.toLocaleLowerCase('it').indexOf(form.toLocaleLowerCase('it'));if(i>=0)return sentence.slice(0,i)+'___'+sentence.slice(i+form.length);}return '___';};
 const reviewAnswers={
 'it_a2_u4_v09':'il totale','it_a2_u4_v12':'il bancomat',
 'it_a2_u7_v03':'il tabellone','it_a2_u7_v04':'il ritardo',

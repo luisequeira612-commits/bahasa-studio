@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateUnitContract } from "../autonomous/verification/unit-contract-validator.mjs";
 
 function parseArgs(argv) {
@@ -17,8 +18,8 @@ export async function validateProposalFile(inputPath, root = process.cwd()) {
   if (typeof inputPath !== "string" || !inputPath.trim() || isAbsolute(inputPath)) {
     throw new TypeError("--input debe ser una ruta relativa dentro del repositorio");
   }
-  const absoluteRoot = resolve(root);
-  const absoluteInput = resolve(absoluteRoot, inputPath);
+  const absoluteRoot = await realpath(resolve(root));
+  const absoluteInput = await realpath(resolve(absoluteRoot, inputPath));
   const pathFromRoot = relative(absoluteRoot, absoluteInput);
   if (!pathFromRoot || pathFromRoot === ".." ||
       pathFromRoot.startsWith(".." + sep) || isAbsolute(pathFromRoot)) {
@@ -47,7 +48,7 @@ async function main() {
   if (report.summary.errors > 0) process.exitCode = 1;
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   main().catch((error) => {
     process.stderr.write(JSON.stringify({

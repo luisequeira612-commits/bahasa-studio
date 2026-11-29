@@ -279,6 +279,7 @@ test("provides an immutable read-only Project Memory snapshot to proposal and ve
   const wrappedEngine = {
     async verifyTask(input) {
       verificationMemory = input.context.projectMemory;
+      assert.equal(input.context.projectMemoryTrust, "untrusted_reference_data");
       return engine().verifyTask(input);
     }
   };
@@ -287,6 +288,7 @@ test("provides an immutable read-only Project Memory snapshot to proposal and ve
     projectMemory: memory,
     requestDraft: async (task) => {
       callbackMemory = task.projectMemory;
+      assert.equal(task.projectMemoryTrust, "untrusted_reference_data");
       assert.equal(Object.isFrozen(task.projectMemory), true);
       assert.equal(Object.isFrozen(task.projectMemory.facts.languageCatalog.available), true);
       assert.deepEqual(task.projectMemory.facts.languageCatalog.unavailable, ["it", "fr"]);

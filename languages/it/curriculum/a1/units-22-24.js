@@ -5,7 +5,7 @@ const tr=(vocabId,prompt,answer)=>({vocabId,type:'translate_es_target',prompt,an
 const mc=(vocabId,prompt,options,answer)=>({vocabId,type:'mc',prompt,options,answer,explanation:'Práctica estructural; pendiente de cotejo lingüístico.'});
 const fill=(vocabId,prompt,answer)=>({vocabId,type:'fill',prompt,answer,acceptedAnswers:[answer],answerLanguage:'it',explanation:'Completa la frase.'});
 const order=(vocabId,prompt,words,correctOrder)=>({vocabId,type:'order',prompt,words,correctOrder,explanation:'Ordena la frase.'});
-const reviewAnswers={'it_a1_u21_v05':'appuntamento','it_a1_u14_v11':'dovere','it_a1_u21_v03':'accettare','it_a1_u22_v01':'ufficio postale','it_a1_u22_v03':'farmacia','it_a1_u22_v06':'documento','it_a1_u23_v01':'messaggio','it_a1_u23_v04':'telefono','it_a1_u23_v08':'rispondere','it_a1_u24_v01':'quotidiano','it_a1_u24_v04':'bisogno','it_a1_u24_v07':'possibile'};
+const reviewAnswers={'it_a1_u20_v09':'aspettare','it_a1_u21_v02':'invito','it_a1_u21_v05':'appuntamento','it_a1_u14_v11':'dovere','it_a1_u21_v03':'accettare','it_a1_u22_v01':'ufficio postale','it_a1_u22_v03':'farmacia','it_a1_u22_v06':'documento','it_a1_u23_v01':'messaggio','it_a1_u23_v04':'telefono','it_a1_u23_v08':'rispondere','it_a1_u24_v01':'quotidiano','it_a1_u24_v04':'bisogno','it_a1_u24_v07':'possibile'};
 function makeUnit(number,title,desc,grammar,trap,words,lessonSpecs){
  const vocab=words.map((w,i)=>v('it_a1_u'+number+'_v'+String(i+1).padStart(2,'0'),...w));
  const ids=vocab.map(x=>x.id);

@@ -29,7 +29,7 @@ const agents = [
   "2. Inglés (" + tick + "en" + tick + ")",
   "3. Italiano (" + tick + "it" + tick + ")",
   "4. Francés (" + tick + "fr" + tick + ")"
-].join("\\n");
+].join("\n");
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), "bs-ads-memory-"));

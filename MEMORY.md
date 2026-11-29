@@ -1241,10 +1241,19 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - U16 proyectos y responsabilidades; U17 ocio, actividades y grupos; U18 invitaciones, disculpas y cambios de planes.
 - Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practica `riuscire a`, `iscriversi a`, `mettersi d’accordo` y expresiones para aplazar o negociar planes.
 - El manifiesto A2 amplía el borrador a U1–U18 en seis bloques; mantiene `draft:true` e italiano `available:false`.
-- Se añade `tests/italian-a2-u16-u18.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U15, recuperación activa, contexto en ejercicios fill y orden mezclado.
+- Se añade `tests/italian-a2-u16-u18.test.cjs` a `quality:tests`; CI final del HEAD `f48ac47580c23cb9580bdfc1670b2daa3889d84d` verde. PR #1007 fusionada el 29 nov 2026 como `992e4ad6037cf94f6cdf5fdc2dc3521721ea3967`. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U15, recuperación activa, contexto en ejercicios fill y orden mezclado.
 - Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.
 
 
 ### Corrección detectada por CI
 - La primera ejecución de #1007 detectó comillas mal colocadas en la propiedad `detail` de los tres objetos `trap` (U16–U18), provocando error de sintaxis y fallo de la prueba específica al cargar el bloque.
-- Se corrigieron las tres propiedades en commit `dc1a55723a8bd184a17db2f4bcde49282da547f7`. CI del nuevo HEAD pendiente; no fusionar hasta validación completa.
+- Se corrigieron las tres propiedades en commit `dc1a55723a8bd184a17db2f4bcde49282da547f7`; el HEAD final `f48ac47580c23cb9580bdfc1670b2daa3889d84d` pasó Regression #46218656431, TypeScript #46218656442 y Offline quality reports. PR #1007 quedó fusionada.
+
+
+## 2026-11-29 — Italiano A2 U19–U21 en implementación
+- Rama `feat/italian-a2-u19-u21-20261129`, creada desde el merge commit de PR #1007 `992e4ad6037cf94f6cdf5fdc2dc3521721ea3967`.
+- U19 avisos e instrucciones; U20 normas y trámites; U21 mensajes y llamadas.
+- Cada unidad contiene 12 entradas nuevas `not_checked`, cinco lecciones explícitas y 15 ejercicios. Se practican si impersonale de reconocimiento, prima di + infinitivo, imperativos, pronombres directos/indirectos y registro formal telefónico.
+- El manifiesto A2 amplía el borrador a U1–U21 en siete bloques; mantiene `draft:true` e italiano `available:false`.
+- Se añade `tests/italian-a2-u19-u21.test.cjs` a `quality:tests`; CI pendiente. La prueba verifica secuencia, ausencia de duplicados frente a A2 U1–U18, recuperación activa, contexto en ejercicios fill y orden mezclado.
+- Sin cambios de runtime, `language-manager.js`, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias nuevas.

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -94,4 +94,194 @@ test("default registry executes the existing curriculum validator read-only and 
   assert.equal(result.status, "failed");
   assert.match(result.checks[0].evidence, /LANGUAGE_MANAGER_LOAD_FAILED/);
   assert.equal(result.checks[0].validatorId, "curriculum-structure");
+});
+
+function authoringUnit(lessonCount = 5) {
+  return {
+    id: "a1_u1", unitNumber: 1,
+    vocab: [{ id: "v1", target: "olá", esp: "hola" }],
+    lessons: Array.from({ length: lessonCount }, (_, index) => ({
+      title: "Lección " + (index + 1),
+      objective: "Objetivo " + (index + 1),
+      grammar: "Explicación " + (index + 1),
+      exercises: [{ type: "mc", prompt: "¿Qué significa olá?", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }]
+    })),
+    exercises: [{ type: "order", prompt: "Ordena", words: ["Eu", "sou"], correctOrder: ["Eu", "sou"], vocabId: "v1" }]
+  };
+}
+
+function authoringProposal(overrides = {}) {
+  return {
+    kind: "curriculum_unit", language: "pt-BR", level: "A1",
+    unit: authoringUnit(),
+    context: { previousVocabIds: [], knownVocabIds: [] },
+    ...overrides
+  };
+}
+
+test("unit-contract accepts five or six lessons and rejects out-of-range lesson counts", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  for (const count of [5, 6]) {
+    assert.equal(validateUnitContract(authoringProposal({ unit: authoringUnit(count) })).status, "valid");
+  }
+  for (const count of [0, 4, 7]) {
+    const report = validateUnitContract(authoringProposal({ unit: authoringUnit(count) }));
+    assert.ok(report.issues.some((item) => item.code === "LESSON_COUNT_OUT_OF_RANGE"));
+  }
+});
+
+test("unit-contract checks vocabulary chronology, duplicate IDs and unresolved references", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].reviewVocabIds = ["old-word"];
+  candidate.lessons[0].vocabIds = ["v1"];
+  const missingPrior = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.ok(missingPrior.issues.some((item) => item.code === "REVIEW_VOCAB_NOT_PREVIOUS"));
+
+  const acceptedPrior = validateUnitContract(authoringProposal({
+    unit: candidate,
+    context: { previousVocabIds: ["old-word"], knownVocabIds: ["old-word"] }
+  }));
+  assert.ok(!acceptedPrior.issues.some((item) => item.code === "VOCAB_REFERENCE_UNRESOLVED"));
+
+  const collision = validateUnitContract(authoringProposal({
+    context: { previousVocabIds: ["v1"], knownVocabIds: ["v1"] }
+  }));
+  assert.ok(collision.issues.some((item) => item.code === "VOCAB_ID_COLLISION"));
+});
+
+test("unit-contract rejects incomplete vocabulary context and malformed review vocabulary references", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+
+  const incomplete = validateUnitContract(authoringProposal({
+    context: { previousVocabIds: ["old-word"], knownVocabIds: [] }
+  }));
+  assert.ok(incomplete.issues.some((item) => item.code === "AUTHORING_CONTEXT_INCOMPLETE"));
+
+  const malformedType = authoringUnit();
+  malformedType.lessons[0].reviewVocabIds = "old-word";
+  const typeReport = validateUnitContract(authoringProposal({ unit: malformedType }));
+  assert.ok(typeReport.issues.some((item) => item.code === "REVIEW_VOCAB_IDS_INVALID"));
+
+  const malformedEntry = authoringUnit();
+  malformedEntry.lessons[0].reviewVocabIds = ["", null];
+  const entryReport = validateUnitContract(authoringProposal({ unit: malformedEntry }));
+  assert.equal(entryReport.issues.filter((item) => item.code === "REVIEW_VOCAB_REFERENCE_INVALID").length, 2);
+});
+
+test("default Verification Engine registers unit-contract and binds it to the proposal hash", async () => {
+  const candidate = {
+    summary: "Propuesta estructurada",
+    evidence: ["unidad normalizada"],
+    trust: "unverified_agent_output",
+    proposal: authoringProposal()
+  };
+  const proposalSha256 = createHash("sha256").update(JSON.stringify(candidate), "utf8").digest("hex");
+  const criterion = "La unidad cumple el contrato de autoría";
+  const engine = createDefaultVerificationEngine();
+  const result = await engine.verifyTask({
+    task: {
+      id: "author-unit-01", risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    },
+    context: { proposal: candidate, proposalSha256 }
+  });
+  assert.equal(result.status, "passed");
+  assert.equal(result.checks[0].subjectSha256, proposalSha256);
+
+  const mismatch = await engine.verifyTask({
+    task: {
+      id: "author-unit-02", risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    },
+    context: { proposal: candidate, proposalSha256: "0".repeat(64) }
+  });
+  assert.equal(mismatch.status, "failed");
+});
+
+
+test("repair engine creates targeted issue requests and accepts a corrected unit on revalidation", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const broken = authoringProposal({ unit: authoringUnit(4) });
+  const before = JSON.stringify(broken);
+  const session = createRepairSession({ proposal: broken });
+  const initial = session.getSnapshot();
+  assert.equal(initial.status, "needs_repair");
+  assert.equal(initial.attempts, 0);
+  const request = session.createRepairRequest();
+  assert.equal(request.kind, "curriculum_repair_request");
+  assert.ok(request.issues.some((item) => item.code === "LESSON_COUNT_OUT_OF_RANGE"));
+  assert.equal(JSON.stringify(broken), before);
+
+  const corrected = JSON.parse(JSON.stringify(request.currentProposal));
+  corrected.unit.lessons.push({
+    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5", exercises: []
+  });
+  const result = session.submitRepair({ proposal: corrected });
+  assert.equal(result.status, "valid");
+  assert.equal(result.attempts, 1);
+  assert.equal(result.report.summary.errors, 0);
+  assert.equal(JSON.stringify(broken), before);
+});
+
+test("repair engine stops after two unsuccessful attempts and refuses identity changes", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const session = createRepairSession({ proposal: authoringProposal({ unit: authoringUnit(4) }) });
+  const request = session.createRepairRequest();
+  const changedIdentity = JSON.parse(JSON.stringify(request.currentProposal));
+  changedIdentity.language = "fr";
+  assert.throws(() => session.submitRepair({ proposal: changedIdentity }), /preserve language/);
+  const changedContext = JSON.parse(JSON.stringify(request.currentProposal));
+  changedContext.context.previousVocabIds.push("invented-old-word");
+  assert.throws(() => session.submitRepair({ proposal: changedContext }), /preserve language/);
+  assert.equal(session.getSnapshot().attempts, 0);
+
+  const stillBroken = JSON.parse(JSON.stringify(request.currentProposal));
+  const first = session.submitRepair({ proposal: stillBroken });
+  assert.equal(first.status, "needs_repair");
+  const secondRequest = session.createRepairRequest();
+  const second = session.submitRepair({ proposal: secondRequest.currentProposal });
+  assert.equal(second.status, "blocked");
+  assert.equal(second.attempts, 2);
+  assert.throws(() => session.createRepairRequest(), /No repair attempt/);
+  assert.throws(() => session.submitRepair({ proposal: stillBroken }), /not accepting/);
+});
+
+test("repair engine enforces immutable bounded JSON proposals and configurable zero attempts", async () => {
+  const { createRepairSession } = await import("../autonomous/verification/repair-engine.mjs");
+  const proposal = authoringProposal({ unit: authoringUnit(4) });
+  const zero = createRepairSession({ proposal, maxAttempts: 0 });
+  assert.equal(zero.getSnapshot().status, "blocked");
+  assert.throws(() => zero.createRepairRequest(), /No repair attempt/);
+  assert.throws(() => createRepairSession({ proposal, maxAttempts: 3 }), /between 0 and 2/);
+  assert.throws(() => createRepairSession({ proposal: { ...proposal, payload: "x".repeat(250001) } }), /250000/);
+});
+
+
+test("proposal validation CLI reads repository-local JSON and returns a structured report without writing", async (t) => {
+  const { validateProposalFile } = await import("../scripts/validate-curriculum-proposal.mjs");
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-proposal-cli-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const proposal = authoringProposal();
+  await writeFile(join(root, "proposal.json"), JSON.stringify(proposal), "utf8");
+  const report = await validateProposalFile("proposal.json", root);
+  assert.equal(report.status, "valid");
+  assert.equal(report.subject.language, "pt-BR");
+  await assert.rejects(() => validateProposalFile("../outside.json", root), /dentro del repositorio/);
+  await assert.rejects(() => validateProposalFile("/tmp/outside.json", root), /ruta relativa/);
+});
+
+
+test("requires explicit previous and known vocabulary inventories even when empty", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const report = validateUnitContract({
+    kind: "curriculum_unit",
+    language: "it",
+    level: "A1",
+    unit: authoringUnit()
+  });
+  assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.previousVocabIds"));
+  assert.ok(report.issues.some((item) => item.code === "AUTHORING_CONTEXT_INVALID" && item.path === "context.knownVocabIds"));
 });

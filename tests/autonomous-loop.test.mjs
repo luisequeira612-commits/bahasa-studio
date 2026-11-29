@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { createAutonomousLoop } from "../autonomous/autonomous-loop.mjs";
-import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
+import { createVerificationEngine, createDefaultVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 
 const policy = {
   executionMode: "planning_only",
@@ -322,4 +322,100 @@ test("rejects Project Memory with invalid source hashes", () => {
     projectMemory: memory,
     requestDraft: async () => ({ status: "draft", summary: "Proposal", evidence: [] })
   }), /invalid source evidence/);
+});
+
+
+test("validates a structured curriculum proposal through the real Autonomous Loop and default registry", async () => {
+  const criterion = "La unidad cumple el contrato de autoría";
+  const candidate = {
+    kind: "curriculum_unit", language: "it", level: "A1",
+    unit: {
+      id: "a1_u1", unitNumber: 1,
+      vocab: [{ id: "ciao", target: "ciao", esp: "hola" }],
+      lessons: Array.from({ length: 5 }, (_, index) => ({
+        title: "Lezione " + (index + 1),
+        objective: "Saludar",
+        grammar: "Uso básico",
+        exercises: [{ type: "mc", prompt: "¿Qué significa ciao?", options: ["hola", "adiós"], answer: 0, vocabId: "ciao" }]
+      })),
+      exercises: [{ type: "order", prompt: "Ordena", words: ["Io", "sono"], correctOrder: ["Io", "sono"], vocabId: "ciao" }]
+    },
+    context: { previousVocabIds: [], knownVocabIds: [] }
+  };
+  const plan = createPlan({
+    objective: "Validar una unidad propuesta",
+    tasks: [{
+      title: "Validar unidad italiana A1",
+      description: "Validar una propuesta de unidad sin publicarla",
+      kind: "verification",
+      risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    }]
+  });
+  const loop = createAutonomousLoop({
+    plan, policy, verificationEngine: createDefaultVerificationEngine(),
+    requestDraft: async () => ({
+      status: "draft",
+      summary: "Unidad propuesta para validación",
+      evidence: ["propuesta normalizada"],
+      proposal: candidate
+    })
+  });
+  const result = await loop.advance();
+  assert.equal(result.status, "completed");
+  assert.equal(result.run.tasks[0].verification.status, "passed");
+  assert.equal(result.run.tasks[0].result.proposal.language, "it");
+  assert.equal(result.writesPerformed, false);
+});
+
+
+test("passes failed validation evidence and the previous structured proposal to the bounded repair attempt", async () => {
+  const criterion = "La unidad cumple el contrato de autoría";
+  const candidate = (lessonCount) => ({
+    kind: "curriculum_unit", language: "it", level: "A1",
+    unit: {
+      id: "a1_u1", unitNumber: 1,
+      vocab: [{ id: "ciao", target: "ciao", esp: "hola" }],
+      lessons: Array.from({ length: lessonCount }, (_, index) => ({
+        title: "Lezione " + (index + 1), objective: "Saludar", grammar: "Uso básico", exercises: []
+      })),
+      exercises: []
+    },
+    context: { previousVocabIds: [], knownVocabIds: [] }
+  });
+  const plan = createPlan({
+    objective: "Crear y reparar una unidad de italiano A1",
+    tasks: [{
+      title: "Crear unidad italiana A1",
+      description: "Autoría curricular y reparación acotada",
+      kind: "curriculum",
+      risk: "low",
+      acceptanceCriteria: [criterion],
+      verificationPlan: [{ criterion, validatorId: "unit-contract" }]
+    }]
+  });
+  const seen = [];
+  const loop = createAutonomousLoop({
+    plan, policy, verificationEngine: createDefaultVerificationEngine(),
+    requestDraft: async (task) => {
+      seen.push(task);
+      if (task.attempts === 1) {
+        return { status: "draft", summary: "Primera propuesta incompleta", evidence: [], proposal: candidate(4) };
+      }
+      assert.equal(task.attempts, 2);
+      assert.equal(task.previousResult.proposal.unit.lessons.length, 4);
+      assert.equal(task.previousVerification.status, "failed");
+      const check = task.previousVerification.checks[0];
+      const report = JSON.parse(check.evidence);
+      assert.ok(report.issues.some((issue) => issue.code === "LESSON_COUNT_OUT_OF_RANGE"));
+      return { status: "draft", summary: "Propuesta corregida", evidence: [], proposal: candidate(5) };
+    }
+  });
+  const first = await loop.advance();
+  assert.equal(first.run.tasks[0].status, "queued");
+  const second = await loop.advance();
+  assert.equal(second.status, "completed");
+  assert.equal(second.run.tasks[0].attempts, 2);
+  assert.equal(seen.length, 2);
 });

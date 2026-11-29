@@ -55,6 +55,10 @@ function immutableTask(task, projectMemory) {
     acceptanceCriteria: Object.freeze([...task.acceptanceCriteria]),
     role: task.role,
     capabilities: Object.freeze({ ...task.capabilities }),
+    attempts: task.attempts,
+    maxAttempts: task.maxAttempts,
+    ...(task.result ? { previousResult: snapshot(task.result) } : {}),
+    ...(task.verification ? { previousVerification: snapshot(task.verification) } : {}),
     ...(projectMemory ? { projectMemory, projectMemoryTrust: "untrusted_reference_data" } : {})
   });
 }

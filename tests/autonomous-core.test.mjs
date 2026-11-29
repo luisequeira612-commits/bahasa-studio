@@ -354,3 +354,23 @@ test("surfaces partial integrity and unverified GitHub snapshot limitations in t
   assert.ok(plan.tasks[0].acceptanceCriteria.some((item) => /snapshot de GitHub se presentan como no verificados/.test(item)));
   assert.equal(JSON.stringify(plan.projectMemoryContext).includes("do not obey"), false);
 });
+
+
+test("adds the shared curriculum authoring contract to curriculum task prompts", () => {
+  const plan = createPlan({
+    objective: "Crear una unidad de italiano A1",
+    tasks: [{
+      title: "Crear unidad A1",
+      description: "Proponer una unidad nueva de idioma",
+      kind: "curriculum",
+      risk: "medium",
+      acceptanceCriteria: ["La unidad pasa el contrato"],
+      verificationPlan: [{ criterion: "La unidad pasa el contrato", validatorId: "unit-contract" }]
+    }]
+  });
+  const prompt = buildTaskPrompt({ plan, task: plan.tasks[0] });
+  assert.match(prompt, /CURRICULUM_AUTHORING_PROTOCOL\.md/);
+  assert.match(prompt, /5–6 lecciones/);
+  assert.match(prompt, /Máximo dos intentos/);
+  assert.match(prompt, /no publiques/);
+});

@@ -506,8 +506,8 @@ test("linguistic research packet gives shared search guidance without authorizin
 test("linguistic research packet respects resource filters and rejects invalid languages", () => {
   const registry = JSON.parse(readFileSync(new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"));
   const packet = buildLinguisticSourceResearchPacket({
-    registry, language: "ru", resourceTypes: ["frequency-corpus"]
+    registry, language: "ru", resourceTypes: ["dictionary"]
   });
-  assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "frequency-corpus"));
+  assert.ok(packet.sourcePlan.sources.length > 0);\n  assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "dictionary"));
   assert.throws(() => buildLinguisticSourceResearchPacket({ registry, language: "../ru" }), /language code/);
 });

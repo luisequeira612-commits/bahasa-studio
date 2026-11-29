@@ -56,7 +56,7 @@ const u16=makeUnit(16,'Unidad 16: Proyectos y responsabilidades','Habla de proye
 const u17=makeUnit(17,'Unidad 17: Ocio, actividades y grupos','Habla de actividades recreativas, deporte, talleres y participación en asociaciones o grupos.','Se amplían las expresiones de preferencias y frecuencia. Se practica iscriversi a + sustantivo y allenarsi para describir actividades habituales.',{title:'Iscriversi a','detail:'Iscriversi es un verbo pronominal y rige la preposición a: mi iscrivo a un laboratorio, si iscrive a una squadra.'},[
 ['il passatempo','el pasatiempo','La lettura è il mio passatempo preferito.','La lectura es mi pasatiempo favorito.'],
 ['la palestra','el gimnasio','Vado in palestra due volte alla settimana.','Voy al gimnasio dos veces por semana.'],
-['allenarsi','entrenar','Mi alleno dopo il lavoro.','Entreno después del trabajo.'],
+['allenarsi','entrenar','Allenarsi dopo il lavoro mi aiuta a rilassarmi.','Entreno después del trabajo.'],
 ['il torneo','el torneo','Il torneo comincia sabato.','El torneo empieza el sábado.'],
 ['la squadra','el equipo','La squadra si allena ogni martedì.','El equipo entrena cada martes.'],
 ['fare volontariato','hacer voluntariado','Faccio volontariato nel fine settimana.','Hago voluntariado el fin de semana.'],
@@ -90,7 +90,7 @@ const u18=makeUnit(18,'Unidad 18: Invitaciones, disculpas y cambios de planes','
 ['Lección 1: Reaccionar con cortesía','Explica que no puedes aceptar una invitación y sugiere otra posibilidad.','Purtroppo expresa una dificultad; magari introduce una posibilidad o propuesta tentativa.',[0,1],['it_a2_u6_v12']],
 ['Lección 2: Proponer y organizar','Propón una fecha y habla de organizar una actividad.','Proporre es irregular; vorrei + infinitivo suaviza una propuesta. Organizzare es regular en -are.',[2,3],['it_a2_u1_v01']],
 ['Lección 3: Aplazar por un imprevisto','Explica por qué hay que aplazar un plan.','Rimandare significa aplazar; imprevisto nombra algo no previsto que cambia los planes.',[4,5],['it_a2_u7_v04']],
-['Lección 4: Compromisos y avisos','Comunica un compromiso y promete avisar a alguien.','Impegno es masculino; avvisare puede llevar un pronombre de objeto indirecto: ti avviso.',[6,7],['it_a2_u8_v10']],
+['Lección 4: Compromisos y avisos','Comunica un compromiso y promete avisar a alguien.','Impegno es masculino; avvisare lleva un objeto directo: ti avviso (te aviso).',[6,7],['it_a2_u8_v10']],
 ['Lección 5: Llegar a un acuerdo','Negocia una hora, expresa acuerdo y explica si debes renunciar a un plan.','Mettersi d’accordo es pronominal; essere d’accordo expresa acuerdo; all’ultimo momento sitúa el aviso y rinunciare a rige la preposición a.',[8,9,10,11],['it_a2_u9_v04']]
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

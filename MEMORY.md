@@ -1,3 +1,11 @@
+## 2026-11-29 — Francés B1 U22–U24 preparado en rama; PR pendiente
+- Rama `feat/french-b1-u22-u24-20261129`, basada en main `fb4aa877374163eef6c0ac4d2a878a6d06e5abe4`. Añade U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria.
+- El bloque añade 36 expresiones (12 por unidad), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada. Todos los términos siguen `not_checked`.
+- Registrado el bloque `22-24` en el manifiesto B1 (24/50 unidades en borrador) y la prueba nueva en `quality:tests`; la prueba cubre progresión/recuperación, referencias, tipos de ejercicios, respuestas de escritura y duplicados exactos contra Francés A1/A2 y B1 U1–U21.
+- No se modifican runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Francés continúa `available:false` y B1 `draft:true`.
+- No se abrió PR todavía: hay una PR abierta de BS-ADS y el flujo del proyecto prohíbe PR paralelas. Pendiente: esperar a que esa PR se cierre, abrir PR de este bloque, ejecutar CI, resolver cualquier hallazgo y fusionar solo con checks verdes.
+- Evidencia: commits de rama `6e04d9a`, `2e17b5b`, `06dedc6`, `3339852`; revisión de estructura y reglas del repo; 29 nov 2026.
+
 ## 2026-11-29 — Francés A2 completo; Francés B1 U1–U18 integrado y U19–U21 en preparación
 - PR #1044 y #1046 fusionadas por squash: U34–U40 completan Francés A2. Merge #1046: `f65d154e23998f042d17b876f4f26e35e42a621c`; Regression #46289602550 (112/112), TypeScript #46289602545 y Offline quality reports (10/10) success.
 - Francés A2: 40/40 unidades, 200 lecciones, 480 términos y 600 ejercicios; sigue `draft:true`, `available:false`, vocabulario `not_checked`. No se verificó Pages post-merge.

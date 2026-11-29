@@ -6,9 +6,17 @@ import { createVerificationEngine } from "../autonomous/verification/verificatio
 
 const policy = {
   executionMode: "planning_only",
+  provider: {
+    required: false, default: "none", allowPaid: false,
+    allowUnverifiedFreeEndpoints: false, openrouterFree: { enabled: false }
+  },
   permissions: {
-    writeWorkspace: false, createBranch: false, createPullRequest: false,
-    mergePullRequest: false, networkAccess: false, executeGeneratedCommands: false
+    readRepository: true, writeWorkspace: false, createBranch: false,
+    createPullRequest: false, mergePullRequest: false,
+    modifyApplicationRuntime: false, modifyCurriculum: false,
+    modifyServiceWorker: false, modifyIndexedDb: false,
+    modifyBackupFormat: false, readSecrets: false, networkAccess: false,
+    executeGeneratedCommands: false, sendExternalPrompts: false
   },
   orchestration: { maxConcurrentAgents: 1, maxRetriesPerTask: 2 }
 };
@@ -101,7 +109,7 @@ test("requires planning-only permissions and a host callback", () => {
   assert.throws(() => createAutonomousLoop({
     plan: makePlan(), policy: { ...policy, permissions: { ...policy.permissions, networkAccess: true } },
     verificationEngine: engine(), requestDraft: async () => ({})
-  }), /permissions disabled/);
+  }), /providers disabled/);
   assert.throws(() => createAutonomousLoop({
     plan: makePlan(), policy, verificationEngine: engine()
   }), /proposal callback/);

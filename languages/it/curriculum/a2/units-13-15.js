@@ -75,12 +75,12 @@ const u14=makeUnit(14,'Unidad 14: Cómo eran las personas','Describe el aspecto 
 ]);
 const u15=makeUnit(15,'Unidad 15: Una historia en el pasado','Narra una anécdota sencilla y distingue el contexto de una acción puntual que interrumpe una situación habitual.','Se contrasta imperfetto (contexto, duración, hábito) con passato prossimo (evento terminado): Mentre camminavo, all’improvviso è successo qualcosa. Se usan conectores para ordenar los acontecimientos.',{title:'Mentre camminavo, è successo qualcosa','detail:'El imperfetto presenta el contexto en curso (camminavo); el passato prossimo presenta el hecho puntual (è successo).'},[
 ['mentre','mientras','Mentre studiavo, è suonato il telefono.','Mientras estudiaba, sonó el teléfono.'],
-['all’improvviso','de repente','All’improvviso è iniziato a piovere.','De repente empezó a llover.'],
+['all’improvviso','de repente','All’improvviso ha cominciato a piovere.','De repente empezó a llover.'],
 ['a un certo punto','en cierto momento','A un certo punto abbiamo sentito un rumore.','En cierto momento oímos un ruido.'],
 ['nel frattempo','mientras tanto','Nel frattempo aspettavo alla fermata.','Mientras tanto esperaba en la parada.'],
 ['per fortuna','por suerte','Per fortuna nessuno si è fatto male.','Por suerte nadie se hizo daño.'],
 ['per caso','por casualidad','Ho trovato le chiavi per caso.','Encontré las llaves por casualidad.'],
-['succedere','suceder / ocurrir','Può succedere anche oggi.','¿Qué ocurrió ayer?'],
+['succedere','suceder / ocurrir','Può succedere qualcosa di inaspettato.','¿Qué ocurrió ayer?'],
 ['accorgersi di','darse cuenta de','Accorgersi di un errore può essere difficile.','Me di cuenta del error.'],
 ['dimenticare','olvidar','Non voglio dimenticare l’indirizzo.','Había olvidado la dirección.'],
 ['ricordarsi di','acordarse de','Ricordarsi di un appuntamento è importante.','Me acordé de la cita.'],
@@ -88,7 +88,7 @@ const u15=makeUnit(15,'Unidad 15: Una historia en el pasado','Narra una anécdot
 ['alla fine','al final','Alla fine siamo tornati a casa.','Al final volvimos a casa.']
 ],[
 ['Lección 1: Dos acciones al mismo tiempo','Describe una acción en curso cuando ocurre otra.','Mentre introduce el contexto en imperfetto; el evento puntual suele ir en passato prossimo.',[0,1],['it_a2_u1_v04']],
-['Lección 2: Un hecho inesperado','Ordena los momentos en que ocurre algo inesperado.','All’improvviso y a un certo punto sitúan un evento; è iniziato y abbiamo sentito son passato prossimo.',[2,3],['it_a2_u7_v04']],
+['Lección 2: Un hecho inesperado','Ordena los momentos en que ocurre algo inesperado.','All’improvviso y a un certo punto sitúan un evento; ha cominciato y abbiamo sentito son passato prossimo.',[2,3],['it_a2_u7_v04']],
 ['Lección 3: Suerte y casualidad','Explica si algo ocurrió por suerte o por casualidad.','Per fortuna y per caso son expresiones adverbiales con significados distintos.',[4,5],['it_a2_u9_v04']],
 ['Lección 4: Darse cuenta y olvidar','Cuenta qué notaste y qué olvidaste.','Accorgersi di es pronominal; dimenticare es transitivo. Se contrastan mi sono accorto y ho dimenticato.',[6,7,8],['it_a2_u11_v01']],
 ['Lección 5: Recordar y terminar una historia','Explica qué recordaste, dónde te quedaste y cómo terminó la historia.','Ricordarsi di es pronominal; rimanere forma siamo rimasti; alla fine introduce el desenlace.',[9,10,11],['it_a2_u12_v08']]

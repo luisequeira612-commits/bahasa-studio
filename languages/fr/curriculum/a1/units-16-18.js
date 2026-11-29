@@ -39,7 +39,7 @@ const u16x=unit(16,'Unidad 16: El cuerpo y las sensaciones','Nombra partes bási
 {prompt:'Ordena: «La boca está cerrada».',words:["fermée","est","bouche","La"],correctOrder:["La","bouche","est","fermée"]}
 ]);
 const u17x=unit(17,'Unidad 17: Las aficiones y el tiempo libre','Habla de aficiones, actividades y preferencias sencillas para el tiempo libre.','Loisir, musique y sport nombran aficiones; danser, chanter, lire, dessiner y jouer expresan actividades.',{title:'Jouer cambia de sentido según el complemento',detail:'Jouer à se usa con juegos y deportes; jouer de se usa con instrumentos musicales.'},u17,t17,5,'Completa: Je veux ___.',[
-{prompt:'Ordena: «La película es interesante».',words:['intéressant','est','film','Le'],correctOrder:['Le','film','est','intéressant']},
+{prompt:'Ordena: «Buen fin de semana».',words:['week-end','Bon'],correctOrder:['Bon','week-end']},
 {prompt:'Ordena: «Me gusta bailar».',words:['danser','aime','J’'],correctOrder:['J’','aime','danser']},
 {prompt:'Ordena: «Quiero leer».',words:['lire','veux','Je'],correctOrder:['Je','veux','lire']},
 {prompt:'Ordena: «Voy a jugar».',words:['jouer','vais','Je'],correctOrder:['Je','vais','jouer']}

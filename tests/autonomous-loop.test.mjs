@@ -217,7 +217,8 @@ test("continues only after trusted host authorization approves a verified task",
       authorizationCalls.push(authorization);
       return authorization.taskId === "audit-task-1-01" &&
         authorization.risk === "medium" &&
-        authorization.verificationStatus === "passed";
+        authorization.verificationStatus === "passed" &&
+        authorization.rationale === "Human reviewed the verified proposal";
     },
     requestDraft: async () => ({ status: "draft", summary: "Reviewable proposal", evidence: [] })
   });

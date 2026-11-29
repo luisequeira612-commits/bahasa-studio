@@ -1,3 +1,5 @@
+import { VERIFICATION_ENGINE_ID } from "../verification/verification-engine.mjs";
+
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
 
@@ -93,6 +95,7 @@ export function createAgentRun({ plan, policy, runId, createdAt = new Date().toI
       risk: task.risk ?? "medium",
       dependsOn: [...(task.dependsOn ?? [])],
       acceptanceCriteria: [...task.acceptanceCriteria],
+      verificationPlan: Array.isArray(task.verificationPlan) ? task.verificationPlan.map((item) => ({ ...item })) : [],
       role,
       capabilities: { ...AGENT_CAPABILITIES[role] },
       status: "queued",
@@ -177,29 +180,58 @@ export function recordTaskVerification(run, taskId, verification) {
   if (!task || task.status !== "awaiting_verification") {
     throw new Error("Task is not awaiting verification: " + taskId);
   }
-  if (!verification || !["passed", "failed"].includes(verification.status) ||
-      verification.authority !== "deterministic" || !Array.isArray(verification.checks)) {
-    throw new TypeError("Verification must come from deterministic checks");
+  if (!verification || verification.engine !== VERIFICATION_ENGINE_ID ||
+      verification.schemaVersion !== 1 || verification.authority !== "deterministic" ||
+      !["passed", "failed"].includes(verification.status) || !Array.isArray(verification.checks)) {
+    throw new TypeError("Verification must be produced by the BS-ADS deterministic verification engine");
   }
   const checks = new Map(verification.checks.map((item) => [item.criterion, item]));
   const allPassed = task.acceptanceCriteria.every((criterion) => {
     const check = checks.get(criterion);
-    return check?.status === "passed" && typeof check.evidence === "string" && check.evidence.trim();
+    return check?.status === "passed" &&
+      typeof check.validatorId === "string" &&
+      typeof check.evidence === "string" && check.evidence.trim() &&
+      /^[a-f0-9]{64}$/.test(check.evidenceSha256 ?? "");
   });
+  const passed = allPassed && verification.status === "passed";
   task.verification = {
+    schemaVersion: 1,
+    engine: VERIFICATION_ENGINE_ID,
     authority: "deterministic",
-    status: allPassed && verification.status === "passed" ? "passed" : "failed",
+    status: passed ? "passed" : "failed",
+    generatedAt: verification.generatedAt,
     checks: verification.checks
   };
-  if (task.verification.status === "passed") {
-    task.status = "completed";
-  } else if (task.attempts < task.maxAttempts) {
-    task.status = "queued";
+  if (!passed) {
+    task.status = task.attempts < task.maxAttempts ? "queued" : "blocked";
+  } else if (task.risk !== "low") {
+    task.status = "awaiting_human_approval";
   } else {
-    task.status = "blocked";
+    task.status = "completed";
   }
   if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";
   else if (run.tasks.some((item) => item.status === "blocked")) run.status = "blocked";
+  else run.status = "running";
+  return task;
+}
+
+export function approveVerifiedTask(run, taskId, approval) {
+  const task = run?.tasks?.find((item) => item.id === taskId);
+  if (!task || task.status !== "awaiting_human_approval" || task.verification?.status !== "passed") {
+    throw new Error("Task is not awaiting human approval: " + taskId);
+  }
+  if (!approval || approval.actor !== "human" || approval.approved !== true ||
+      typeof approval.rationale !== "string" || !approval.rationale.trim()) {
+    throw new TypeError("Explicit human approval with a rationale is required");
+  }
+  task.humanApproval = {
+    actor: "human",
+    approved: true,
+    rationale: approval.rationale.trim().slice(0, 1000),
+    approvedAt: approval.approvedAt ?? new Date().toISOString()
+  };
+  task.status = "completed";
+  if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";
   else run.status = "running";
   return task;
 }

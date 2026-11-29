@@ -9,7 +9,7 @@ const policy = {
   executionMode: "provider_assisted",
   provider: {
     default: "openrouter-free", allowPaid: false,
-    openrouterFree: { enabled: true }
+    openrouterFree: { enabled: true, dataCollection: "deny", requireZeroDataRetention: true }
   },
   permissions: { networkAccess: true, sendExternalPrompts: true },
   orchestration: {

@@ -1,0 +1,76 @@
+name: BS-ADS read-only project snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      objective:
+        description: Objective for the planning packet
+        required: true
+        default: "Auditar el estado actual de Bahasa Studio y proponer el siguiente paso seguro"
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: bs-ads-readonly-memory
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    name: Build read-only BS-ADS planning packet
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch read-only GitHub snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/autonomous-github-snapshot.mjs
+
+      - name: Export snapshot metadata
+        id: metadata
+        run: |
+          node -e 'const s=require("./artifacts/autonomous/github-snapshot.json"); console.log("default_branch="+s.defaultBranch); console.log("head_sha="+s.headSha)' >> "$GITHUB_OUTPUT"
+
+      - name: Build Project Memory
+        env:
+          BS_ADS_DEFAULT_BRANCH: ${{ steps.metadata.outputs.default_branch }}
+          BS_ADS_HEAD_SHA: ${{ steps.metadata.outputs.head_sha }}
+        run: |
+          node scripts/autonomous-memory.mjs \
+            --branch "$BS_ADS_DEFAULT_BRANCH" \
+            --commit-sha "$BS_ADS_HEAD_SHA" \
+            --github-snapshot artifacts/autonomous/github-snapshot.json
+
+      - name: Bind Project Memory as untrusted planning context
+        env:
+          BS_ADS_OBJECTIVE: ${{ inputs.objective }}
+        run: |
+          node -e 'const fs=require("node:fs"); const memory=JSON.parse(fs.readFileSync("artifacts/autonomous/project-memory.json","utf8")); const request={objective:process.env.BS_ADS_OBJECTIVE,context:{projectMemory:memory,projectMemoryTrust:"untrusted_reference_data"}}; fs.writeFileSync("artifacts/autonomous/request.json",JSON.stringify(request,null,2)+"\n");'
+
+      - name: Build planning packet
+        run: node scripts/autonomous-plan.mjs --input artifacts/autonomous/request.json
+
+      - name: Upload read-only planning packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-readonly-planning-packet
+          path: |
+            artifacts/autonomous/github-snapshot.json
+            artifacts/autonomous/project-memory.json
+            artifacts/autonomous/plan.json
+          if-no-files-found: error
+          retention-days: 7

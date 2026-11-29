@@ -83,7 +83,7 @@ v('it_a1_u18_v04','febbre','fiebre','Ho la febbre.','Tengo fiebre.'),
 v('it_a1_u18_v05','tosse','tos','Ho la tosse.','Tengo tos.'),
 v('it_a1_u18_v06','raffreddore','resfriado','Ho il raffreddore.','Estoy resfriado.'),
 v('it_a1_u18_v07','medico','médico','Il medico è qui.','El médico está aquí.'),
-v('it_a1_u18_v08','farmacia','farmacia','La farmacia è aperta.','La farmacia está abierta.'),
+v('it_a1_u18_v08','visita','visita / consulta','Ho una visita dal medico.','Tengo una consulta con el médico.'),
 v('it_a1_u18_v09','medicina','medicina / medicamento','Prendo una medicina.','Tomo un medicamento.'),
 v('it_a1_u18_v10','riposo','descanso','Ho bisogno di riposo.','Necesito descansar.'),
 v('it_a1_u18_v11','prendere','tomar','Prendo una medicina.','Tomo un medicamento.'),
@@ -97,10 +97,10 @@ lesson('Lección 2: Síntomas comunes','Expresa que tienes fiebre, tos o un resf
 tr(u18[3].id,'Traduce «fiebre».','febbre'),mc(u18[4].id,'¿Qué significa tosse?',['tos','fiebre','resfriado'],0),fill(u18[5].id,'Completa: Ho il ___. (resfriado)','raffreddore'),tr(u18[2].id,'Traduce «dolor de cabeza».','mal di testa')
 ]),
 lesson('Lección 3: Médico y farmacia','Identifica a quién acudir y dónde conseguir medicamentos.','Medico es masculino; farmacia es femenino. Medicina puede significar medicamento en este contexto.',u18.slice(6,9).map(x=>x.id),[],[
-tr(u18[6].id,'Traduce «médico».','medico'),mc(u18[7].id,'¿Qué significa farmacia?',['farmacia','hospital','consulta'],0),fill(u18[8].id,'Completa: Prendo una ___.','medicina')
+tr(u18[6].id,'Traduce «médico».','medico'),mc(u18[7].id,'¿Qué significa visita?',['visita / consulta','hospital','medicina'],0),fill(u18[8].id,'Completa: Prendo una ___.','medicina')
 ]),
 lesson('Lección 4: Descansar y encontrarse mal','Expresa que necesitas descansar y que te encuentras mal.','Avere bisogno di significa necesitar. Stare se conjuga: sto male (me encuentro mal).',u18.slice(9,10).map(x=>x.id),[u18[3].id],[
-tr(u18[9].id,'Traduce «descanso».','riposo'),mc(u18[11].id,'¿Qué significa sto male?',['me encuentro mal','estoy bien','tengo sueño'],0),fill(u18[9].id,'Completa: Ho bisogno di ___.','riposo'),tr(u18[3].id,'Traduce «fiebre».','febbre')
+tr(u18[9].id,'Traduce «descanso».','riposo'),mc(u18[9].id,'¿Qué significa riposo?',['descanso','medicina','cabeza'],0),fill(u18[9].id,'Completa: Ho bisogno di ___.','riposo'),tr(u18[3].id,'Traduce «fiebre».','febbre')
 ]),
 lesson('Lección 5: Contar qué te ha pasado','Cuenta de forma sencilla que tuviste fiebre o tomaste un medicamento.','Introducción al passato prossimo con avere: ho avuto la febbre, ho preso una medicina. El participio passato de avere es avuto y el de prendere es preso.',u18.slice(10,12).map(x=>x.id),['it_a1_u14_v11','it_a1_u17_v08'],[
 tr(u18[10].id,'Traduce «tomar».','prendere'),mc(u18[11].id,'¿Qué significa stare male?',['encontrarse mal','descansar','tomar una medicina'],0),fill(u18[10].id,'Completa: Ho ___ una medicina. (tomado)','preso'),tr('it_a1_u14_v11','Traduce «deber / tener que».','dovere'),tr('it_a1_u17_v08','Traduce «abrigo».','cappotto')

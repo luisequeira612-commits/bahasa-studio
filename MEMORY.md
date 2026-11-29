@@ -1323,3 +1323,12 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Francés A1 integrado U1–U21: 21 unidades, 105 lecciones explícitas, 252 entradas léxicas `not_checked` y 315 ejercicios de unidad. U19 rutina diaria, U20 tiempo y estaciones, U21 ciudad y direcciones. Cada unidad: 5 lecciones, 12 vocablos y 15 ejercicios de cuatro tipos.
 - El manifiesto conserva `draft:true`; francés sigue `available:false`. No se afirma revisión nativa ni certificación DELF/MCER. Sin cambios de runtime, disponibilidad de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Siguiente lote: U22–U24 para cerrar la estructura de francés A1. Las ejecuciones post-merge del commit `4d0b2b824c414ec0771cbc4e1ad2370c8d97bcc7` (Regression #46231130446, TypeScript #46231130473 y Pages #46231130035) estaban pendientes/en curso al registrar esta nota; no declarar despliegue post-merge verificado hasta comprobarlas.
+
+
+## 2026-11-29 — Francés A1 U22–U24 en preparación
+- Rama `feat/french-a1-u22-u24-20261129-main`, basada en `main` después de PR #1019. Bloque final: U22 salud y consultas; U23 celebraciones e invitaciones; U24 semana y próximos planes.
+- Cada unidad añade 12 términos nuevos, cinco lecciones explícitas y 15 ejercicios de unidad en cuatro tipos (`mc`, `translate_es_target`, `fill`, `order`). Total planificado del bloque: 36 vocablos, 15 lecciones y 45 ejercicios.
+- Test `tests/french-a1-u22-u24.test.cjs`: secuencia de introducción y repaso activo, 12/5/15, cuatro tipos, orden de tokens, ausencia de términos exactos duplicados frente a U1–U21 y guardrail de borrador.
+- Auditoría estructural previa: 3 unidades completas; 12 vocablos, 5 lecciones y 15 ejercicios por unidad; sin repasos prematuros ni ejercicios sin introducción; sin duplicados exactos contra U1–U21; las 12 actividades `order` se alinean con su vocabulario objetivo; todos los prompts `fill` contienen hueco.
+- Manifiesto preparado para U1–U24; mantener `draft:true`, francés `available:false`, vocabulario `not_checked`. No afirmar revisión nativa ni certificación DELF/MCER.
+- Alcance curricular y documentación: no tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.

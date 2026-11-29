@@ -470,3 +470,12 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Manifiesto `draft:true`; francés `available:false`. Sin revisión nativa/certificación DELF/MCER. No tocar runtime, gestor de idiomas, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
 - Próximo trabajo: crear U22–U24 en rama nueva desde `main`; completar 24/24 unidades sin activar francés. Verificar correspondencia pedagógica, secuencia de repaso, CI completo y despliegue post-merge antes de declarar el cierre.
 - CI post-merge para `4d0b2b824c414ec0771cbc4e1ad2370c8d97bcc7`: Regression #46231130446 estaba en cola; TypeScript #46231130473 y Pages #46231130035 en curso al último chequeo.
+
+
+## 2026-11-29 — Francés A1: bloque final U22–U24 preparado
+- Rama `feat/french-a1-u22-u24-20261129-main`, basada en `main` tras #1019.
+- U22 salud y consultas; U23 celebraciones e invitaciones; U24 semana y próximos planes. Cada unidad: 12 vocablos, cinco lecciones explícitas y 15 ejercicios en cuatro modalidades.
+- Añadidos `languages/fr/curriculum/a1/units-22-24.js` y `tests/french-a1-u22-u24.test.cjs`; manifiesto ampliado a U1–U24; test registrado en `quality:tests`; pruebas anteriores de manifiesto extendidas hasta U24.
+- Validación local estructural del bloque: sin duplicados exactos de vocabulario frente a U1–U21, sin repaso prematuro, repasos activos, prompts fill con hueco y ejercicios order asociados a sus términos. Los ejercicios de orden mezclan tokens y conservan todos los tokens de la frase.
+- Guardrails: francés sigue `available:false`; manifiesto `draft:true`; vocabulario `not_checked`; no afirmar revisión nativa/DELF/MCER. No modificar runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Siguiente paso: revisión final del diff, abrir PR y exigir regresión completa, TypeScript y calidad offline en verde antes de fusionar. Tras integrar, francés A1 quedará estructuralmente completo U1–U24 (120 lecciones, 288 entradas y 360 ejercicios), aún en borrador.

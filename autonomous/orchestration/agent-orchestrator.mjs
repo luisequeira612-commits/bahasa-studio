@@ -34,6 +34,18 @@ function validateGraph(tasks) {
     if (!Array.isArray(task.acceptanceCriteria) || task.acceptanceCriteria.length < 1) {
       throw new TypeError("Task needs acceptance criteria: " + task.id);
     }
+    if (!Array.isArray(task.verificationPlan) ||
+        task.verificationPlan.length !== task.acceptanceCriteria.length) {
+      throw new TypeError("Task needs exactly one verification plan entry per acceptance criterion: " + task.id);
+    }
+    const mappedCriteria = new Set();
+    for (const entry of task.verificationPlan) {
+      if (!entry || !task.acceptanceCriteria.includes(entry.criterion) ||
+          mappedCriteria.has(entry.criterion) || !ALLOWED_VALIDATOR_IDS.includes(entry.validatorId)) {
+        throw new TypeError("Task has an invalid or duplicate verification plan entry: " + task.id);
+      }
+      mappedCriteria.add(entry.criterion);
+    }
     byId.set(task.id, task);
   }
   for (const task of tasks) {

@@ -12,7 +12,7 @@ function parseArgs(args) {
   const result = {};
   for (let index = 0; index < args.length; index += 1) {
     const key = args[index];
-    if (!["--objective", "--input", "--output"].includes(key)) throw new Error("Unknown argument: " + key);
+    if (!["--objective", "--input", "--output", "--project-memory"].includes(key)) throw new Error("Unknown argument: " + key);
     const value = args[index + 1];
     if (!value || value.startsWith("--")) throw new Error("Missing value for " + key);
     result[key.slice(2)] = value;
@@ -36,8 +36,31 @@ async function main() {
   const input = args.input
     ? JSON.parse(await readFile(repoPath(args.input, "Input"), "utf8"))
     : { objective: args.objective };
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new TypeError("Plan input must be an object");
+  }
+  if (args["project-memory"]) {
+    const memoryPath = repoPath(args["project-memory"], "Project Memory");
+    const memoryText = await readFile(memoryPath, "utf8");
+    if (memoryText.length > 250000) {
+      throw new RangeError("Project Memory exceeds the 250000-character safety limit");
+    }
+    if (!input.context || typeof input.context !== "object" || Array.isArray(input.context)) {
+      input.context = {};
+    }
+    if (input.context.projectMemory !== undefined) {
+      throw new Error("Project Memory was supplied both in --input and --project-memory");
+    }
+    input.context.projectMemory = JSON.parse(memoryText);
+    input.context.projectMemoryTrust = "untrusted_reference_data";
+  }
   const plan = createPlan(input, { maxTasks: policy.limits.maxTasksPerPlan });
-  plan.context = input.context && typeof input.context === "object" ? input.context : {};
+  plan.context = input.context && typeof input.context === "object" && !Array.isArray(input.context)
+    ? { ...input.context } : {};
+  if (plan.projectMemoryContext) {
+    delete plan.context.projectMemory;
+    delete plan.context.projectMemoryTrust;
+  }
   plan.tasks = plan.tasks.map((task) => ({ ...task, prompt: buildTaskPrompt({ plan, task, policy }) }));
   const outputPath = repoPath(
     args.output ?? "artifacts/autonomous/plan.json",

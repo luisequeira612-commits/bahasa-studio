@@ -37,6 +37,18 @@ node scripts/autonomous-plan.mjs --input autonomous/request.json
 
 Salida predeterminada: `artifacts/autonomous/plan.json`.
 
+### Usar Project Memory al planificar (opcional)
+Primero genera el snapshot local y después pásalo al Planner:
+
+```bash
+node scripts/autonomous-memory.mjs --branch main --commit-sha "<sha-de-main>"
+node scripts/autonomous-plan.mjs --objective "Auditar el currículo de francés B1" --project-memory artifacts/autonomous/project-memory.json
+```
+
+También funciona junto con `--input`, siempre que el JSON de entrada no incluya ya `context.projectMemory`. La ruta del snapshot debe permanecer dentro del repositorio y el archivo no puede superar 250000 caracteres. Sin `--project-memory`, el comportamiento anterior se conserva.
+
+El Planner valida el esquema de solo lectura y proyecta únicamente campos permitidos: catálogo, disponibilidad, cola aprobada, restricciones declaradas, estado de integridad y referencias de evidencia. El snapshot completo y sus campos arbitrarios no se copian al prompt. La proyección se etiqueta `untrusted_reference_data`; no concede permisos, no prueba publicación y nunca reemplaza la comprobación de las fuentes actuales. Si la memoria es parcial o el snapshot de GitHub es `provided_unverified`, el plan debe señalar esas limitaciones.
+
 ## Descomposición determinista de objetivos
 
 Cuando la entrada no incluye una lista explícita de tareas, el Planner genera una descomposición local según el tipo de objetivo:

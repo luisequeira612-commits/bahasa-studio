@@ -247,6 +247,6 @@ test("proposal validation CLI reads repository-local JSON and returns a structur
   const report = await validateProposalFile("proposal.json", root);
   assert.equal(report.status, "valid");
   assert.equal(report.subject.language, "pt-BR");
-  await assert.rejects(() => validateProposalFile("../outside.json", root), /within the repository/);
-  await assert.rejects(() => validateProposalFile("/tmp/outside.json", root), /relative path/);
+  await assert.rejects(() => validateProposalFile("../outside.json", root), /dentro del repositorio/);
+  await assert.rejects(() => validateProposalFile("/tmp/outside.json", root), /ruta relativa/);
 });

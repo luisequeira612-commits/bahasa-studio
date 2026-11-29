@@ -7,7 +7,7 @@ const fill=(w)=>({vocabId:w.id,type:'fill',prompt:'Completa con la expresión fr
 const order=(w)=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:w.id,type:'order',prompt:'Ordena: «'+w.ex+'»',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye la frase con los tokens disponibles.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 const u1=[
-v('fr_a2_u1_v01','se lever','levantarse','Je me lève à six heures et demie.','Me levanto a las seis y media.'),
+v('fr_a2_u1_v01','se préparer','prepararse / arreglarse','Je me prépare avant de sortir.','Me preparo antes de salir.'),
 v('fr_a2_u1_v02','se dépêcher','darse prisa','Nous nous dépêchons le matin.','Nos damos prisa por la mañana.'),
 v('fr_a2_u1_v03','prendre son temps','tomarse su tiempo','Le dimanche, je prends mon temps.','Los domingos me tomo mi tiempo.'),
 v('fr_a2_u1_v04','d\'habitude','normalmente','D\'habitude, elle prend le bus.','Normalmente, ella toma el autobús.'),

@@ -1408,3 +1408,13 @@ Fuente: PR #815/#819/#820, `index.html`, `adaptive-learning.js`, pruebas E2E y A
 - Siguiente paso: revisar la progresión A2 U1–U33 y definir U34–U36 sin duplicar temas ni vocabulario; mantener francés deshabilitado.
 
 Fuentes: PR #1032; Actions #46243658106, #46243658105 y #46243657806; 29 nov 2026.
+
+
+## 2026-11-29 — Correcciones editoriales de Francés A2 U31–U33 en PR #1034
+- PR [#1034](https://github.com/luisequeira612-commits/bahasa-studio/pull/1034), rama `fix/french-a2-u31-u33-editorial-20261129`, basada en main tras sincronizar la documentación.
+- U31: glosa y traducción de `faire doux` ajustadas a «hacer una temperatura agradable». U32: ejemplo de `une scène` corregido a la expresión idiomática `entrer en scène`. U33: `une fête traditionnelle` sustituido por `un festival culturel` para evitar repetir el término genérico `fête` de A1 U23.
+- Se añadieron aserciones de regresión específicas. El diff curricular se limita a tres entradas y su prueba; no cambia estructura, runtime, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- Estado de PR/CI al abrirla: checks pendientes. Mantener `draft:true`, francés `available:false` y vocabulario `not_checked`; no afirmar revisión nativa ni certificación DELF/MCER.
+- Tras integrar, continuar con la revisión y definición de Francés A2 U34–U36.
+
+Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.

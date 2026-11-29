@@ -561,3 +561,11 @@ Una fase no se considera terminada solo porque el código exista. Debe tener:
 - Siguiente paso: auditar la secuencia francesa A2 U1–U33 y definir el contenido de U34–U36 sin solapamientos. Mantener una sola PR de implementación abierta a la vez y exigir regresión, TypeScript y calidad offline verdes antes de fusionar; comprobar también Pages post-merge.
 
 Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 nov 2026.
+
+
+## 2026-11-29 — PR #1034: pulido editorial de Francés A2 U31–U33
+- PR [#1034](https://github.com/luisequeira612-commits/bahasa-studio/pull/1034), rama `fix/french-a2-u31-u33-editorial-20261129`, base main en `6fe428bc7cb70f2119c57d6f934cd701abfaa2a8`.
+- Cambios: `faire doux` ahora tiene glosa/traducción española natural; `une scène` usa `L’actrice entre en scène`; U33 usa `un festival culturel` en lugar de `une fête traditionnelle` para no reciclar `fête` de A1 U23.
+- Test específico añadido para los tres ajustes. Diff de contenido limitado a U31–U33 y el test; sin cambios de runtime, SW, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+- CI de PR pendiente. No fusionar hasta Regression, Offline quality reports y TypeScript en success y sin revisiones/hilos bloqueantes.
+- Después: revisar secuencia A2 U1–U33 y definir U34–U36 sin solapamientos; francés sigue `available:false`, manifiesto `draft:true`, vocabulario `not_checked`.

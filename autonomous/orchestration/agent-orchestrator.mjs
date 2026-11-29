@@ -184,8 +184,27 @@ export function recordAgentOutcome(run, taskId, outcome) {
   const evidence = Array.isArray(outcome.evidence) ? outcome.evidence.map((item) =>
     requireText(item, "evidence", 1000)) : [];
   if (outcome.status === "draft") {
+    let proposal;
+    if (outcome.proposal !== undefined) {
+      if (!outcome.proposal || typeof outcome.proposal !== "object" || Array.isArray(outcome.proposal)) {
+        throw new TypeError("outcome.proposal must be a JSON object");
+      }
+      let serialized;
+      try {
+        serialized = JSON.stringify(outcome.proposal);
+        proposal = JSON.parse(serialized);
+      } catch {
+        throw new TypeError("outcome.proposal must be JSON-serializable");
+      }
+      if (serialized.length > 250000) {
+        throw new RangeError("outcome.proposal exceeds 250000 characters");
+      }
+    }
     task.status = "awaiting_verification";
-    task.result = { summary, evidence, trust: "unverified_agent_output" };
+    task.result = {
+      summary, evidence, trust: "unverified_agent_output",
+      ...(proposal === undefined ? {} : { proposal })
+    };
   } else if (outcome.status === "retryable_failure" && task.attempts < task.maxAttempts) {
     task.status = "queued";
     task.result = { summary, evidence, trust: "unverified_agent_output", retryScheduled: true };

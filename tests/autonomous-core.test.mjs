@@ -20,11 +20,38 @@ test("creates a task plan without an AI provider", () => {
   assert.equal(plan.tasks[0].status, "planned");
 });
 
-test("creates a self-decomposition task when no task list is supplied", () => {
-  const plan = createPlan({ objective: "Preparar italiano A1" });
-  assert.equal(plan.taskCount, 1);
-  assert.match(plan.tasks[0].title, /Descomponer/);
-  assert.ok(plan.tasks[0].acceptanceCriteria.length >= 3);
+test("decomposes audit objectives into actionable read-only tasks", () => {
+  const plan = createPlan({
+    objective: "Auditar el estado actual de Bahasa Studio, detectar problemas y proponer el siguiente paso seguro"
+  });
+  assert.equal(plan.taskCount, 6);
+  assert.equal(plan.tasks[0].title, "Fijar alcance y evidencia de referencia");
+  assert.equal(plan.tasks.at(-1).title, "Proponer el siguiente paso seguro");
+  assert.ok(plan.tasks[2].dependsOn.includes("fijar-alcance-y-evidencia-de-referencia-01"));
+  assert.ok(plan.tasks[4].dependsOn.length >= 3);
+  assert.equal(plan.tasks.at(-1).risk, "medium");
+  assert.equal(plan.tasks.at(-1).requiresHumanApproval, true);
+  assert.ok(plan.tasks.every((task) => task.status === "planned"));
+});
+
+test("routes curriculum objectives to the curriculum-specific plan before generic audit or improvement", () => {
+  for (const objective of [
+    "Auditar el currículo de francés B1",
+    "Mejorar el currículo de Bahasa Studio",
+    "Revisar las unidades del idioma francés"
+  ]) {
+    const plan = createPlan({ objective });
+    assert.equal(plan.taskCount, 4, objective);
+    assert.equal(plan.tasks[0].title, "Verificar alcance y estado curricular", objective);
+    assert.equal(plan.tasks.at(-1).title, "Preparar propuesta curricular verificable", objective);
+  }
+});
+
+test("uses a safe generic decomposition when no specialist objective matches", () => {
+  const plan = createPlan({ objective: "Organizar una tarea nueva" });
+  assert.equal(plan.taskCount, 4);
+  assert.equal(plan.tasks[0].title, "Aclarar alcance y estado de partida");
+  assert.equal(plan.tasks.at(-1).requiresHumanApproval, true);
 });
 
 test("rejects missing objectives, invalid risks and excessive task counts", () => {

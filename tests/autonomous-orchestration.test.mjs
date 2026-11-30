@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 import {
@@ -110,6 +111,60 @@ test("requires evidence for every acceptance criterion before completing a task"
   const item = recordTaskVerification(run, "audit-01", await failedEngine.verifyTask({ task: run.tasks[0] }));
   assert.equal(item.verification.status, "failed");
   assert.equal(item.status, "queued");
+});
+
+test("creates an evidence-bound repair packet when deterministic verification fails", async () => {
+  const run = makeRun([task("Audit", "audit")]);
+  startAgentTask(run, "audit-01");
+  recordAgentOutcome(run, "audit-01", {
+    status: "draft", summary: "Draft proposal", proposal: { claim: "unverified" }
+  });
+  const failedEngine = createVerificationEngine({
+    validators: { "repository-tests": async () => ({ passed: false, evidence: "Expected local test evidence is missing" }) }
+  });
+  const item = recordTaskVerification(run, "audit-01", await failedEngine.verifyTask({ task: run.tasks[0] }));
+  assert.equal(item.status, "queued");
+  assert.equal(item.repairPacket.kind, "bs-ads-verified-repair-packet");
+  assert.equal(item.repairPacket.status, "repair_required");
+  assert.equal(item.repairPacket.taskId, "audit-01");
+  assert.equal(item.repairPacket.failedCriteria.length, 1);
+  assert.equal(item.repairPacket.failedCriteria[0].criterion, "Informe verificable");
+  assert.match(item.repairPacket.failedCriteria[0].evidenceSha256, /^[a-f0-9]{64}$/);
+  assert.equal(item.repairPacket.retriesRemaining, 2);
+  assert.equal(item.repairPacket.repairContract.mayWriteRepository, false);
+  assert.equal(item.repairPacket.repairContract.mayExecuteCode, false);
+  assert.equal(item.repairPacket.repairContract.mayUseNetwork, false);
+  assert.equal(item.repairPacket.repairContract.mayPublishOrMerge, false);
+  assert.equal(item.repairPacket.certification, "not_certified");
+  const retryTask = getReadyAgentTasks(run)[0];
+  assert.equal(retryTask.id, "audit-01");
+  assert.equal(retryTask.repairContext.packet.taskId, "audit-01");
+  assert.equal(item.repairPacket.proposalSha256,
+    createHash("sha256").update(JSON.stringify({ claim: "unverified" }), "utf8").digest("hex"));
+  assert.deepEqual(retryTask.repairContext.previousProposal, { claim: "unverified" });
+  assert.equal(retryTask.repairContext.packet.failedCriteria[0].evidenceSha256,
+    item.repairPacket.failedCriteria[0].evidenceSha256);
+});
+
+test("stops repair retries and requests human review after the final failed verification", async () => {
+  const run = makeRun([task("Audit", "audit")]);
+  const failedEngine = createVerificationEngine({
+    validators: { "repository-tests": async () => ({ passed: false, evidence: "The required test remains failing" }) }
+  });
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    startAgentTask(run, "audit-01");
+    recordAgentOutcome(run, "audit-01", { status: "draft", summary: "Attempt " + attempt });
+    const item = recordTaskVerification(run, "audit-01", await failedEngine.verifyTask({ task: run.tasks[0] }));
+    if (attempt < 3) {
+      assert.equal(item.status, "queued");
+      assert.equal(item.repairPacket.status, "repair_required");
+    } else {
+      assert.equal(item.status, "blocked");
+      assert.equal(item.repairPacket.status, "human_review_required");
+      assert.equal(item.repairPacket.retriesRemaining, 0);
+      assert.equal(item.repairPacket.nextAction, "stop_retries_and_request_human_review");
+    }
+  }
 });
 
 test("medium and higher risk tasks wait for trusted host authorization after verification", async () => {

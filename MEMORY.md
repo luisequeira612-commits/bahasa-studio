@@ -1468,3 +1468,9 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 - No puede probar independencia, exactitud lingüística, actualidad ni derechos de licencia. Siempre requiere revisión humana; no realiza red ni ingestión.
 
 - CI de PR #1070 detectó una aserción frágil por orden de hallazgos; la prueba ahora busca el código de independencia y verifica también el hallazgo de cobertura faltante. Cambio de prueba `9bab0a3`; pendiente CI completo.
+
+## BS-ADS — ciclo de reparación verificable (2026-11-30)
+- Después de integrar el auditor offline de evidencias (#1070), rama `bs-ads/verified-repair-packets-20261130` añade paquetes estructurados ante fallos del verificador.
+- Cada paquete queda ligado a la tarea, al intento, a la propuesta mediante SHA-256 y a los criterios fallidos con evidencia hasheada. No ejecuta ni aplica correcciones.
+- El orquestador mantiene el máximo de dos reintentos y la cola entrega al agente reintentado el paquete y la propuesta anterior como contexto aislado. Tras el último fallo bloquea la tarea y solicita revisión humana. Una nueva propuesta debe verificarse de nuevo; el paquete no constituye certificación.
+- Límites explícitos: sin escritura, ejecución, red, publicación ni fusión desde el paquete. CI pendiente.

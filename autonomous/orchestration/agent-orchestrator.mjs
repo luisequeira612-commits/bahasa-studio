@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, isTrustedVerificationResult } from "../verification/verification-engine.mjs";
+import { createVerifiedRepairPacket } from "../verification/verified-repair-packet.mjs";
 
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
@@ -157,7 +158,17 @@ export function getReadyAgentTasks(run, limit = 1) {
       task.dependsOn.every((id) => run.tasks.find((candidate) => candidate.id === id)?.status === "completed"))
     .sort((a, b) => a.order - b.order)
     .slice(0, Math.min(limit, capacity))
-    .map((task) => ({ id: task.id, role: task.role, title: task.title, capabilities: { ...task.capabilities } }));
+    .map((task) => ({
+      id: task.id,
+      role: task.role,
+      title: task.title,
+      capabilities: { ...task.capabilities },
+      repairContext: task.repairPacket ? {
+        packet: JSON.parse(JSON.stringify(task.repairPacket)),
+        previousProposal: task.result?.proposal === undefined
+          ? null : JSON.parse(JSON.stringify(task.result.proposal))
+      } : null
+    }));
 }
 
 export function startAgentTask(run, taskId) {
@@ -257,10 +268,14 @@ export function recordTaskVerification(run, taskId, verification) {
     checks: verification.checks
   };
   if (!passed) {
+    task.repairPacket = createVerifiedRepairPacket({ task, verification });
     task.status = task.attempts < task.maxAttempts ? "queued" : "blocked";
-  } else if (task.risk !== "low") {
-    task.status = "awaiting_human_approval";
   } else {
+    task.repairPacket = null;
+  }
+  if (passed && task.risk !== "low") {
+    task.status = "awaiting_human_approval";
+  } else if (passed) {
     task.status = "completed";
   }
   if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";

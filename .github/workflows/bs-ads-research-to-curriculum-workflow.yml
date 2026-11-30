@@ -32,14 +32,18 @@ jobs:
       - name: Build authoring and independent-review prompts from research
         env:
           INPUT_PATH: ${{ inputs.input_path }}
+          PROMPT_RUN_ID: ${{ github.run_id }}
         run: |
           node scripts/build-agent-curriculum-workflow-from-research.mjs \
             --input "$INPUT_PATH" \
+            --run-id "$PROMPT_RUN_ID" \
             --output artifacts/autonomous/workflows/curriculum-workflow-from-research.json
-      - name: Upload curriculum workflow artifact
+      - name: Upload curriculum workflow and mobile prompt pack
         uses: actions/upload-artifact@v4
         with:
           name: bs-ads-research-to-curriculum-workflow
-          path: artifacts/autonomous/workflows/curriculum-workflow-from-research.json
+          path: |
+            artifacts/autonomous/workflows/curriculum-workflow-from-research.json
+            artifacts/autonomous/workflows/prompt-pack/${{ github.run_id }}/
           if-no-files-found: error
           retention-days: 14

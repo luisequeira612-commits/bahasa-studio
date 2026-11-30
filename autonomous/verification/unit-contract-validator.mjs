@@ -30,7 +30,6 @@ const REQUIRED_EXERCISE_CATEGORIES = Object.freeze({
   mc: "multiple_choice",
   translate_es_target: "translation",
   order: "ordering",
-  listen: "listening"
 });
 
 function collectUnitExercises(unit) {
@@ -41,9 +40,17 @@ function collectUnitExercises(unit) {
   return exercises;
 }
 
-function exerciseCategory(type) {
-  if (Object.hasOwn(REQUIRED_EXERCISE_CATEGORIES, type)) return REQUIRED_EXERCISE_CATEGORIES[type];
-  if (["write", "writing", "production", "produce"].includes(type)) return "writing";
+function exerciseCategory(exercise) {
+  if (!isRecord(exercise)) return null;
+  if (exercise.type === "listen") {
+    const hasAudioText = typeof exercise.audioText === "string" && exercise.audioText.trim();
+    const hasAnswer = typeof exercise.answer === "string" && exercise.answer.trim();
+    return hasAudioText && hasAnswer ? "listening" : null;
+  }
+  if (Object.hasOwn(REQUIRED_EXERCISE_CATEGORIES, exercise.type)) {
+    return REQUIRED_EXERCISE_CATEGORIES[exercise.type];
+  }
+  if (["write", "writing", "production", "produce"].includes(exercise.type)) return "writing";
   return null;
 }
 
@@ -184,9 +191,18 @@ export function validateUnitContract(proposal) {
     addIssue(issues, "error", "UNIT_EXERCISE_COUNT_OUT_OF_RANGE", "unit.exercises",
       "Cada unidad nueva debe contener entre 14 y 22 ejercicios sumando los ejercicios de unidad y de lección; se encontraron " + unitExercises.length + ".");
   }
+  for (const [index, exercise] of unitExercises.entries()) {
+    if (isRecord(exercise) && exercise.type === "listen") {
+      const hasAudioText = typeof exercise.audioText === "string" && exercise.audioText.trim();
+      const hasAnswer = typeof exercise.answer === "string" && exercise.answer.trim();
+      if (!hasAudioText || !hasAnswer) {
+        addIssue(issues, "error", "UNIT_LISTEN_EXERCISE_AUDIO_INVALID", "unit.exercises[" + index + "]",
+          "Cada ejercicio listen debe incluir audioText y answer no vacíos para que pueda reproducirse y evaluarse.");
+      }
+    }
+  }
   const exerciseCategories = new Set(unitExercises
-    .filter(isRecord)
-    .map(exercise => exerciseCategory(exercise.type))
+    .map(exerciseCategory)
     .filter(Boolean));
   if (exerciseCategories.size < 4) {
     addIssue(issues, "error", "UNIT_EXERCISE_TYPE_DIVERSITY_LOW", "unit.exercises",

@@ -94,6 +94,34 @@ test("finalizes reviewed batch and handoff in one invocation", async () => {
   }
 });
 
+
+
+test("isolates concurrent finalization artifacts by run ID", async () => {
+  const { root } = await fixtureRoot();
+  try {
+    const [first, second] = await Promise.all([
+      finalizeReviewedCurriculumBatch({ root, batchPath: "input/batch.json", reviewsDirectory: "input/reviews", runId: "11111" }),
+      finalizeReviewedCurriculumBatch({ root, batchPath: "input/batch.json", reviewsDirectory: "input/reviews", runId: "22222" })
+    ]);
+    assert.equal(first.status, "ready_for_human_integration_review");
+    assert.equal(second.status, "ready_for_human_integration_review");
+    assert.notEqual(first.assembly.output, second.assembly.output);
+    assert.notEqual(first.handoff.output, second.handoff.output);
+    const [firstAssembly, secondAssembly, firstHandoff, secondHandoff] = await Promise.all([
+      readFile(join(root, first.assembly.output), "utf8"),
+      readFile(join(root, second.assembly.output), "utf8"),
+      readFile(join(root, first.handoff.output), "utf8"),
+      readFile(join(root, second.handoff.output), "utf8")
+    ]);
+    assert.equal(JSON.parse(firstAssembly).status, "passed");
+    assert.equal(JSON.parse(secondAssembly).status, "passed");
+    assert.equal(JSON.parse(firstHandoff).humanApprovalRequired, true);
+    assert.equal(JSON.parse(secondHandoff).humanApprovalRequired, true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("does not create a handoff when review assembly is blocked", async () => {
   const { root, unitId } = await fixtureRoot();
   try {
@@ -101,7 +129,8 @@ test("does not create a handoff when review assembly is blocked", async () => {
     const result = await finalizeReviewedCurriculumBatch({
       root,
       batchPath: "input/batch.json",
-      reviewsDirectory: "input/reviews"
+      reviewsDirectory: "input/reviews",
+      runId: "12346"
     });
     assert.equal(result.status, "blocked");
     assert.equal(result.stage, "reviewed_batch_assembly");
@@ -122,8 +151,10 @@ test("one-shot manual workflow runs review assembly and human handoff with read-
   assert.match(source, /--batch "\$BATCH_PATH"/);
   assert.match(source, /--reviews-dir "\$REVIEWS_DIRECTORY"/);
   assert.match(source, /--run-id "\$FINALIZE_RUN_ID"/);
-  assert.match(source, /reviewed-curriculum-batch-assembly\.json/);
-  assert.match(source, /handoff-report\.json/);
+  assert.ok(source.includes("reviewed-batches/${{ github.run_id }}/reviewed-curriculum-batch-assembly.json"));
+  assert.ok(source.includes("releases/handoff/${{ github.run_id }}/handoff-report.json"));
+  assert.ok(source.includes("group: bs-ads-finalize-reviewed-handoff-${{ github.run_id }}"));
+  assert.ok(source.includes("cancel-in-progress: false"));
   assert.match(source, /candidate\/\$\{\{ github\.run_id \}\}\//);
   assert.match(source, /if: always\(\)/);
   assert.match(source, /steps\.finalize\.outcome == 'failure'/);
@@ -139,8 +170,8 @@ test("finalizer CLI writes a verified human handoff from real batch and review J
   const inputDirectory = await mkdtemp(join(root, "artifacts/autonomous/cli-finalize-"));
   const reviewsDirectory = join(inputDirectory, "reviews");
   const batchPath = join(inputDirectory, "batch.json");
-  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json");
-  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff-report.json");
+  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-batches", runId, "reviewed-curriculum-batch-assembly.json");
+  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff", runId, "handoff-report.json");
   const candidateDirectory = join(root, "artifacts/autonomous/releases/candidate", runId);
   try {
     await mkdir(reviewsDirectory, { recursive: true });
@@ -179,11 +210,12 @@ test("finalizer CLI writes a verified human handoff from real batch and review J
 
 test("finalizer CLI exits blocked and does not emit a handoff when a review is missing", async () => {
   const root = process.cwd();
+  const runId = String(process.pid) + String(Date.now()) + "2";
   const inputDirectory = await mkdtemp(join(root, "artifacts/autonomous/cli-finalize-blocked-"));
   const reviewsDirectory = join(inputDirectory, "reviews");
   const batchPath = join(inputDirectory, "batch.json");
-  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json");
-  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff-report.json");
+  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-batches", runId, "reviewed-curriculum-batch-assembly.json");
+  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff", runId, "handoff-report.json");
   try {
     await mkdir(reviewsDirectory, { recursive: true });
     await writeFile(batchPath, JSON.stringify(batch()), "utf8");
@@ -191,7 +223,8 @@ test("finalizer CLI exits blocked and does not emit a handoff when a review is m
     const result = spawnSync(process.execPath, [
       "scripts/finalize-reviewed-curriculum-batch.mjs",
       "--batch", batchPath.slice(root.length + 1),
-      "--reviews-dir", reviewsDirectory.slice(root.length + 1)
+      "--reviews-dir", reviewsDirectory.slice(root.length + 1),
+      "--run-id", runId
     ], { cwd: root, encoding: "utf8" });
 
     assert.equal(result.status, 1);
@@ -199,7 +232,7 @@ test("finalizer CLI exits blocked and does not emit a handoff when a review is m
     assert.equal(report.status, "blocked");
     assert.equal(report.stage, "reviewed_batch_assembly");
     assert.equal(report.handoff, null);
-    const assembly = JSON.parse(await readFile(assemblyOutput, "utf8"));
+    const assembly = JSON.parse(await readFile(join(root, report.assembly.output), "utf8"));
     assert.equal(assembly.status, "blocked");
     await assert.rejects(readFile(handoffOutput, "utf8"));
   } finally {

@@ -288,8 +288,8 @@ test("executes the complete authoring-to-human-handoff CLI pipeline with a synth
   const authoredOutput = join(ROOT, "artifacts/autonomous/workflows/authored-batch", runId);
   const reviewOutput = join(ROOT, "artifacts/autonomous/reviews/authored-batch", runId);
   const promptOutput = join(ROOT, "artifacts/autonomous/reviews/prompt-pack", runId);
-  const assemblyOutput = join(ROOT, "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json");
-  const handoffOutput = join(ROOT, "artifacts/autonomous/releases/handoff-report.json");
+  const assemblyOutput = join(ROOT, "artifacts/autonomous/reviews/reviewed-batches", runId, "reviewed-curriculum-batch-assembly.json");
+  const handoffOutput = join(ROOT, "artifacts/autonomous/releases/handoff", runId, "handoff-report.json");
   const candidateDirectory = join(ROOT, "artifacts/autonomous/releases/candidate", runId);
 
   try {

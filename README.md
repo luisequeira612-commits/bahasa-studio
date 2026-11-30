@@ -52,24 +52,6 @@ Borrar los datos del sitio, cambiar de navegador o perder el dispositivo puede e
 
 La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el control correspondiente. El navegador puede enviar el audio a su proveedor de reconocimiento; el tratamiento depende del navegador y del sistema operativo.
 
-## BS-ADS: herramientas de preparación curricular
-
-El repositorio incluye **BS-ADS (Bahasa Studio Autonomous Development System)**, un conjunto de herramientas de desarrollo separado de la aplicación Guardi. Su objetivo es ayudar a ChatGPT y a otros agentes que trabajan con GitHub a preparar nuevos cursos de forma más repetible, con menos errores estructurales y con trazabilidad.
-
-El flujo integrado puede ayudar a:
-
-- convertir investigación y fuentes en briefs de unidades;
-- preparar prompts de autoría y revisión por unidad o por lotes;
-- ensamblar propuestas y revisiones usando identificadores de unidad y hashes;
-- ejecutar comprobaciones editoriales y validadores deterministas;
-- preparar un paquete de entrega para integración humana.
-
-**Límites actuales:** BS-ADS no es todavía un sistema completamente autónomo. No certifica la naturalidad de un idioma, la exactitud de las traducciones, el nivel MCER/BIPA ni los derechos de uso de cada fuente. Las pruebas automáticas comprueban reglas explícitas y estructura, no sustituyen la revisión lingüística competente. Los estados como `not_checked` y `not_certified` deben conservarse cuando no exista evidencia suficiente.
-
-El flujo actual mantiene la integración curricular bajo revisión humana: no debe escribir directamente en los cursos publicados, crear commits o pull requests, fusionar cambios ni publicar cursos por sí solo. Las funciones de proveedores externos/red no se consideran habilitadas por defecto. Una propuesta que supere los validadores sigue siendo una candidata, no una certificación.
-
-Consulta `AGENTS.md`, `SKILL.md`, `MEMORY.md`, `PROJECT_RULES.md` y `docs/WORK_STATE.md` para conocer las reglas de trabajo, el estado detallado y las limitaciones vigentes. Esos documentos operativos pueden cambiar con más frecuencia que este resumen.
-
 ## Desarrollo y pruebas
 
 La aplicación publicada es estática. El repositorio contiene pruebas automatizadas, herramientas de auditoría curricular y flujos de GitHub Actions.
@@ -120,7 +102,7 @@ Para probar la PWA localmente, sirve los archivos mediante un servidor HTTP loca
 - `audio-engine.js`, `pronunciation-engine.js`: reproducción y reconocimiento de voz.
 - `audio/`: índices, manifiestos y bibliotecas de audio.
 - `tests/`: pruebas automatizadas.
-- `scripts/`, `autonomous/` y `docs/`: auditorías, validadores, herramientas BS-ADS y documentación.
+- `scripts/`, `autonomous/` y `docs/`: herramientas de mantenimiento, auditoría y documentación del proyecto.
 
 Antes de cambiar código, datos curriculares o herramientas de calidad, revisa las reglas y el estado de trabajo del repositorio. Preserva la compatibilidad de IndexedDB v1 y de las copias de seguridad JSON v3.
 

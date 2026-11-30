@@ -1,7 +1,7 @@
 import test from "node:test";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -137,6 +137,21 @@ test("generates separate numeric run IDs when concurrent callers omit runId", as
     assert.match(second.handoff.output, /^artifacts\/autonomous\/releases\/handoff\/\d+\/handoff-report\.json$/);
     assert.notEqual(first.assembly.output, second.assembly.output);
     assert.notEqual(first.handoff.output, second.handoff.output);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects unsafe run IDs before creating any artifact directory", async () => {
+  const { root } = await fixtureRoot();
+  try {
+    for (const runId of ["../escape", "1".repeat(31), ""]) {
+      await assert.rejects(
+        finalizeReviewedCurriculumBatch({ root, batchPath: "input/batch.json", reviewsDirectory: "input/reviews", runId }),
+        /runId must contain 1-30 decimal digits/
+      );
+    }
+    await assert.rejects(access(join(root, "artifacts/autonomous")));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

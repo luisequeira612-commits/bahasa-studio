@@ -2,7 +2,7 @@
 
 - #1080 integrada con CI verde; la evidencia de documentación de corpus se conserva sin tratarla como evidencia lingüística primaria/secundaria.
 - Se añadió `buildAgentCurriculumWorkflow`: genera prompts separados por unidad para redacción y revisión independiente, junto con contrato de ensamblaje y criterios de calidad; no invoca proveedores ni transmite datos.
-- La generación sigue dependiendo del agente que consuma esos prompts. No se habilitó OpenRouter Free ni se certifica contenido lingüístico automáticamente. CI de la nueva rama pendiente.
+- La generación sigue dependiendo del agente que consuma esos prompts. No se habilitó OpenRouter Free ni se certifica contenido lingüístico automáticamente. CI pasó en `b38b7b5`; una corrección posterior de validación de variante requiere confirmar CI en el último commit antes de fusionar.
 
 ## 2026-11-30 — BS-ADS: briefs de autoría, control de licencias y validación por lotes (#1074–#1076 integradas)
 

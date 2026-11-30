@@ -1,7 +1,7 @@
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
 const LEVELS = new Set(["A1", "A2", "B1", "B2"]);
-const SOURCE_ROLES = new Set(["primary", "secondary"]);
+const SOURCE_ROLES = new Set(["primary", "secondary", "corpus_documentation"]);
 const LICENSE_STATUSES = new Set(["open", "permission_required", "unknown", "not_applicable"]);
 const EVIDENCE_TYPES = new Set(["form", "meaning", "usage", "register", "frequency", "grammar", "regional_variant", "pronunciation", "spelling"]);
 const MAX_BRIEFS = 20;

@@ -57,7 +57,7 @@ test('French B1 U40-U42 introduce no exact vocabulary duplicates against A1, A2 
  const priorB1=['01-03','04-06','07-09','10-12','13-15','16-18','19-21','22-24','25-27','28-30','31-33','34-36','37-39'].flatMap(block=>
   load('units-'+block+'.js','b1',block).flatMap(u=>u.vocab.map(w=>normalize(w.target)))
  );
- const fresh=load('units-40-42.js','b1','37-39').flatMap(u=>u.vocab.map(w=>normalize(w.target)));
+ const fresh=load('units-40-42.js','b1','40-42').flatMap(u=>u.vocab.map(w=>normalize(w.target)));
  const existing=[...a1,...a2,...priorB1];
  assert.deepEqual(fresh.filter(word=>existing.includes(word)),[]);
  assert.equal(new Set(fresh).size,fresh.length);

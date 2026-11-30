@@ -150,8 +150,10 @@ test("one-shot manual workflow runs review assembly and human handoff with read-
   assert.match(source, /--batch "\$BATCH_PATH"/);
   assert.match(source, /--reviews-dir "\$REVIEWS_DIRECTORY"/);
   assert.match(source, /--run-id "\$FINALIZE_RUN_ID"/);
-  assert.match(source, /reviewed-curriculum-batch-assembly\.json/);
-  assert.match(source, /handoff-report\.json/);
+  assert.ok(source.includes("reviewed-batches/${{ github.run_id }}/reviewed-curriculum-batch-assembly.json"));
+  assert.ok(source.includes("releases/handoff/${{ github.run_id }}/handoff-report.json"));
+  assert.ok(source.includes("group: bs-ads-finalize-reviewed-handoff-${{ github.run_id }}"));
+  assert.ok(source.includes("cancel-in-progress: false"));
   assert.match(source, /candidate\/\$\{\{ github\.run_id \}\}\//);
   assert.match(source, /if: always\(\)/);
   assert.match(source, /steps\.finalize\.outcome == 'failure'/);

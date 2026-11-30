@@ -278,7 +278,7 @@ test("one-shot authoring CLI preserves a blocked report and emits no batch when 
 
 
 test("executes the complete authoring-to-human-handoff CLI pipeline with a synthetic independent review", async () => {
-  const runId = String(process.pid) + String(Date.now()) + "full";
+  const runId = String(process.pid) + String(Date.now());
   const artifactRoot = join(ROOT, "artifacts/autonomous");
   await mkdir(artifactRoot, { recursive: true });
   const inputDirectory = await mkdtemp(join(artifactRoot, "bs-ads-full-cli-pipeline-"));

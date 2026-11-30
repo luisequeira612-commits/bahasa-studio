@@ -99,7 +99,7 @@ test("rejects unverified evidence upgrades and incomplete results", () => {
   assert.throws(() => buildAgentBatchUnitBriefFromResearch({ ...input, researchResults: altered }), /candidate_unverified/);
   const missing = structuredClone(input.researchResults);
   missing[1].vocabularyCandidates = [];
-  assert.throws(() => buildAgentBatchUnitBriefFromResearch({ ...input, researchResults: missing }), /At least one evidence-backed/);
+  assert.throws(() => buildAgentBatchUnitBriefFromResearch({ ...input, researchResults: missing }), /complete bs_ads_agent_unit_research_result/);
 });
 
 test("does not mutate research briefs or results", () => {

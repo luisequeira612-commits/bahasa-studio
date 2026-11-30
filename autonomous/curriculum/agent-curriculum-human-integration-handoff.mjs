@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { validateReviewedCurriculumBatch } from "../verification/reviewed-curriculum-batch-validator.mjs";
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const sha256 = value => createHash("sha256").update(value, "utf8").digest("hex");
@@ -11,7 +12,7 @@ function blocked(assemblyReport, issues) {
     gate: "human_integration_handoff_blocked",
     issues,
     candidate: null,
-    gateReport: assemblyReport,
+    gateReport: { assemblyReport, revalidation },
     certification: "not_certified",
     humanApprovalRequired: true,
     mergeAllowed: false,
@@ -60,7 +61,27 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
   }
   if (gateIssues.length > 0) return blocked(assemblyReport, gateIssues);
 
-  const unitReports = Array.isArray(deterministic.unitReports) ? deterministic.unitReports : [];
+  const orderedIds = batch.proposals.map(proposal => proposal?.unit?.id ?? null);
+  if (!Array.isArray(assemblyReport.assembly?.orderedUnitIds) ||
+      JSON.stringify(assemblyReport.assembly.orderedUnitIds) !== JSON.stringify(orderedIds)) {
+    return blocked(assemblyReport, [{
+      code: "ASSEMBLY_ORDER_MISMATCH",
+      message: "Assembly report order does not match the embedded batch proposal order."
+    }]);
+  }
+  const revalidation = validateReviewedCurriculumBatch({ batch, reviews });
+  if (revalidation.status !== "passed" ||
+      revalidation.gate !== "deterministic_validation_passed" ||
+      revalidation.deterministicValidation?.status !== "valid" ||
+      revalidation.deterministicValidation.summary?.errors !== 0) {
+    return blocked(assemblyReport, [{
+      code: "HANDOFF_REVALIDATION_FAILED",
+      message: "Re-running the editorial and deterministic gates did not pass."
+    }]);
+  }
+  const validatedReview = revalidation.reviewValidation;
+  const validatedDeterministic = revalidation.deterministicValidation;
+  const unitReports = Array.isArray(validatedDeterministic.unitReports) ? validatedDeterministic.unitReports : [];
   if (unitReports.length !== batch.proposals.length) {
     return blocked(assemblyReport, [{
       code: "DETERMINISTIC_UNIT_REPORT_COUNT_MISMATCH",
@@ -76,7 +97,7 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
     const review = reviews[index];
     const unit = proposal?.unit;
     const unitReport = unitReports[index];
-    const reviewReport = assemblyReport.reviewValidation.unitReports?.[index];
+    const reviewReport = validatedReview.unitReports?.[index];
     if (!isRecord(proposal) || proposal.kind !== "curriculum_unit" ||
         !isRecord(unit) || !Number.isInteger(unit.unitNumber) ||
         typeof unit.id !== "string" || !unit.id.trim() ||
@@ -151,8 +172,8 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
     scope: { language: batch.language, level: batch.level },
     summary: {
       unitCount: manifestUnits.length,
-      deterministicErrors: deterministic.summary.errors,
-      deterministicWarnings: deterministic.summary.warnings
+      deterministicErrors: validatedDeterministic.summary.errors,
+      deterministicWarnings: validatedDeterministic.summary.warnings
     },
     batchSha256: sha256(JSON.stringify(batch)),
     units: manifestUnits,
@@ -182,11 +203,11 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
     "No se han escrito archivos curriculares, creado commits ni publicado nada.",
     "Certificación: not_certified.",
     "Unidades: " + manifestUnits.length,
-    "Advertencias deterministas: " + deterministic.summary.warnings
+    "Advertencias deterministas: " + validatedDeterministic.summary.warnings
   ].join("\n") + "\n";
   files.unshift({ fileName: "README.txt", unitNumber: null, content: readme });
   files.unshift({ fileName: "manifest.json", unitNumber: null, content: JSON.stringify(manifest, null, 2) + "\n" });
-  files.unshift({ fileName: "gate-report.json", unitNumber: null, content: JSON.stringify(assemblyReport, null, 2) + "\n" });
+  files.unshift({ fileName: "gate-report.json", unitNumber: null, content: JSON.stringify({ assemblyReport, revalidation }, null, 2) + "\n" });
 
   return {
     schemaVersion: 1,
@@ -196,8 +217,8 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
     manifest,
     files,
     gateReportSummary: {
-      editorialStatus: assemblyReport.reviewValidation.status,
-      deterministicStatus: deterministic.status,
+      editorialStatus: validatedReview.status,
+      deterministicStatus: validatedDeterministic.status,
       deterministicErrors: deterministic.summary.errors,
       deterministicWarnings: deterministic.summary.warnings
     },

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -63,10 +64,12 @@ export async function buildCurriculumHumanIntegrationHandoffArtifact({
   }
   const realRoot = await realpath(root);
   const assemblyReport = await readJson(realRoot, assemblyReportPath);
+  const realAssemblyPath = await realpath(resolve(realRoot, assemblyReportPath));
   const handoff = buildCurriculumHumanIntegrationHandoff({ assemblyReport });
   const allowedRoot = resolve(realRoot, OUTPUT_ROOT);
   const absoluteOutput = resolve(realRoot, outputPath);
   if (!isInside(allowedRoot, absoluteOutput)) throw new Error("Output must be inside " + OUTPUT_ROOT);
+  if (absoluteOutput === realAssemblyPath) throw new Error("Output path must be different from the assembly report input");
   await mkdir(dirname(absoluteOutput), { recursive: true });
   const realAllowedRoot = await realpath(allowedRoot);
   if (!isInside(realRoot, realAllowedRoot)) throw new Error("Handoff artifact root must resolve inside the repository");
@@ -78,7 +81,7 @@ export async function buildCurriculumHumanIntegrationHandoffArtifact({
 
   let candidateDirectory = null;
   if (handoff.candidate || handoff.files) {
-    const id = runId ?? "local";
+    const id = runId ?? createHash("sha256").update(JSON.stringify(handoff.manifest)).digest("hex").slice(0, 16);
     const relativeCandidate = OUTPUT_ROOT + "/candidate/" + id;
     const absoluteCandidate = resolve(realRoot, relativeCandidate);
     if (!isInside(allowedRoot, absoluteCandidate)) throw new Error("Candidate directory must be inside " + OUTPUT_ROOT);
@@ -97,7 +100,8 @@ export async function buildCurriculumHumanIntegrationHandoffArtifact({
     }
     candidateDirectory = relative(realRoot, realCandidate);
   }
-  await writeFile(absoluteOutput, JSON.stringify(handoff, null, 2) + "\n", "utf8");
+  const { files: _files, ...handoffReport } = handoff;
+  await writeFile(absoluteOutput, JSON.stringify(handoffReport, null, 2) + "\n", "utf8");
   return {
     kind: handoff.kind,
     status: handoff.status,

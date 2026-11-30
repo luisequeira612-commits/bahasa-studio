@@ -3,6 +3,7 @@ import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildAgentCurriculumWorkflow } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_INPUT_LENGTH = 250000;
@@ -45,7 +46,7 @@ export async function buildAgentCurriculumWorkflowArtifact({
   const repositoryRoot = await realpath(root);
   const absoluteInput = resolve(repositoryRoot, inputPath);
   assertInside(repositoryRoot, absoluteInput, ".", "Input");
-  const actualInput = await realpath(absoluteInput);
+  const actualInput = await resolveRegularJsonInput(absoluteInput, "Input file");
   const inputRelative = relative(repositoryRoot, actualInput);
   if (!inputRelative || inputRelative === ".." || inputRelative.startsWith(".." + sep) ||
       isAbsolute(inputRelative)) {

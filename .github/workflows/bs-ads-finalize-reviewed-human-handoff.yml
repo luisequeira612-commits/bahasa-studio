@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-finalize-reviewed-handoff-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-finalize-reviewed-handoff-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   finalize:
@@ -51,8 +51,8 @@ jobs:
         with:
           name: bs-ads-reviewed-batch-human-handoff-${{ github.run_id }}
           path: |
-            artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json
-            artifacts/autonomous/releases/handoff-report.json
+            artifacts/autonomous/reviews/reviewed-batches/${{ github.run_id }}/reviewed-curriculum-batch-assembly.json
+            artifacts/autonomous/releases/handoff/${{ github.run_id }}/handoff-report.json
             artifacts/autonomous/releases/candidate/${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 14

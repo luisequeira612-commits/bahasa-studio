@@ -52,6 +52,18 @@ test('requires an identifiable primary source for verified_primary without assig
   assert.deepEqual(valid, []);
 });
 
+test('accepts corpus documentation as traceable evidence without treating it as primary or secondary', () => {
+  const documentation = { kind: 'corpus_documentation', name: 'Corpus documentation', url: 'https://example.org/corpus-docs' };
+  assert.deepEqual(validateVerificationContract({ status: 'not_checked', sources: [documentation] }), []);
+  const crossChecked = validateVerificationContract({
+    status: 'cross_checked',
+    sources: [documentation, { ...documentation, name: 'Second documentation', url: 'https://example.net/docs' }]
+  });
+  assert.ok(crossChecked.some(item => item.code === 'VERIFICATION_EVIDENCE_INSUFFICIENT'));
+  const primary = validateVerificationContract({ status: 'verified_primary', sources: [documentation] });
+  assert.ok(primary.some(item => item.code === 'VERIFICATION_PRIMARY_SOURCE_REQUIRED'));
+});
+
 test('preserves unknown historical statuses as warnings rather than blocking legacy data', () => {
   const result = validateVerificationContract({ status: 'not_reviewed', sources: [] });
   assert.equal(result.length, 1);

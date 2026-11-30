@@ -2,7 +2,7 @@ import { validateUnitContract } from "./unit-contract-validator.mjs";
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const normalize = value => typeof value === "string"
-  ? value.normalize("NFC").trim().replace(/\\s+/g, " ").toLocaleLowerCase()
+  ? value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase()
   : "";
 
 function issue(severity, code, path, message) {
@@ -36,7 +36,6 @@ export function validateCurriculumBatch(batch) {
   const unitNumbers = new Map();
   const vocabIds = new Map();
   const lemmas = new Map();
-  const allVocabIds = new Set();
   const previousByIndex = [];
   let priorIds = new Set();
 
@@ -78,7 +77,6 @@ export function validateCurriculumBatch(batch) {
           issues.push(issue("error", "BATCH_VOCAB_ID_DUPLICATE", path + ".unit.vocab",
             "El ID de vocabulario también aparece en proposals[" + vocabIds.get(word.id) + "]."));
         } else vocabIds.set(word.id, index);
-        allVocabIds.add(word.id);
         priorIds.add(word.id);
       }
       const lemma = normalize(word.target);

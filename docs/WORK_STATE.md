@@ -1,3 +1,8 @@
+## 2026-11-30 — Corrección de regresión de BS-ADS workflow móvil
+
+- Primera ejecución de Regression detectó dos fallos exclusivos de las pruebas nuevas (validación de directorio de salida y fixture inválido de batch). Corregidos en `4bfa91b` y `44dcfb5`.
+- HEAD actual `44dcfb5a4a76a58766c18c4ac054d411d459c446`; esperar CI completo de este HEAD. No fusionar hasta los tres controles obligatorios en success y sin revisiones/hilos bloqueantes.
+
 ## 2026-11-30 — BS-ADS: workflow móvil para generar prompts de autoría/revisión (en preparación)
 
 - Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`, basada en `main`; una sola entrega acotada.

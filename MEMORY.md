@@ -1454,3 +1454,10 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 ## 2026-11-29 — BS-ADS fase 1 en PR
 - Iniciada infraestructura de desarrollo autónomo separada de la app: política segura, planificador determinista y fábrica de prompts; sin proveedor IA ni ejecución de comandos.
 - PR en curso: `feat/autonomous-system-core-20261129`. Sin cambios de runtime, currículo, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
+
+## BS-ADS — 2026-11-29: investigación lingüística desde Android
+- PR #1068 integrada en main: workflow manual para generar artefactos de investigación por idioma/variante desde GitHub Actions, sin PC, API key, red lingüística ni permisos de escritura.
+- PR #1069 abierta: mejora el Planner con un DAG de siete tareas para investigación de fuentes, evidencia léxica, licencias y triangulación; mantiene planning_only y aprobación humana para riesgos medios.
+- No confundir fuentes sugeridas con fuentes consultadas, cobertura mul con cobertura real del idioma, ni acceso gratuito con derechos de redistribución.
+- Estado de PR #1069: typecheck del primer head aprobado; regresión y calidad offline estaban en curso. La actualización de WORK_STATE/MEMORY genera un nuevo head y requiere comprobar CI nuevamente antes de fusionar.

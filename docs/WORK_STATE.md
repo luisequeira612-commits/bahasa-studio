@@ -1,3 +1,12 @@
+## 2026-11-30 — BS-ADS: PR #1115 integrada; prueba E2E del pipeline completo
+
+- PR [#1115](https://github.com/luisequeira612-commits/bahasa-studio/pull/1115) fusionada por squash en `main`: merge commit `9279df7fe2e558bdebc986dbbcf6bb86b36e3c28`.
+- Añade a `tests/bs-ads-pipeline-integration.test.mjs` una prueba que ejecuta los tres CLIs reales: ensamblaje de propuestas → paquete de revisión ligado por SHA-256 → finalización de revisiones y handoff humano.
+- Usa fixtures sintéticas y una unidad estructural de italiano A1 U1; no crea ni modifica currículo real. La revisión sintética prueba el encadenamiento técnico, no calidad lingüística ni independencia real.
+- Comprueba `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false` y `certification: not_certified`; limpia artefactos temporales en `finally`.
+- CI del HEAD: Regression [#46494691234](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46494691234) success (113/113 pasos, incluidos E2E de navegador, evaluación y pruebas móviles); TypeScript [#46494691801](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46494691801) success. Sin revisiones, hilos ni comentarios pendientes al fusionar.
+- Sin cambios a runtime/UI/audio/Service Worker/IndexedDB/backup JSON v3 ni dependencias; sin proveedores, secretos ni red. Aprobación humana obligatoria; no certifica ni publica automáticamente.
+
 ## 2026-11-30 — BS-ADS: finalizador one-shot revisión→handoff integrado
 
 - PR [#1109](https://github.com/luisequeira612-commits/bahasa-studio/pull/1109) fusionada por squash en `main`; merge commit `c40f1572c21895b68950926298833984d1ed7642`. HEAD validado: `3b6ec4a80a70a3a10aa7e00d91df53c83fa48545`.

@@ -128,3 +128,26 @@ test('skips only the two known Indonesian legacy manifests and rejects unsafe pa
   assert.equal(safe.legacy, false);
   assert.ok(safe.file.endsWith('/languages/pt-BR/curriculum/a1/index.js'));
 });
+
+
+test('warns when a lesson repeats a vocabulary reference in the same list', () => {
+  const unit = validUnit();
+  unit.lessons[0].vocabIds = ['v1', 'v1'];
+  unit.lessons[0].reviewVocabIds = ['v1', 'v1'];
+  const result = validateCurriculumUnits([unit], { language: 'pt-BR', level: 'A1' });
+  const duplicates = result.issues.filter(item => item.code === 'LESSON_VOCAB_REFERENCE_DUPLICATE');
+  assert.equal(duplicates.length, 2);
+  assert.ok(duplicates.every(item => item.severity === 'warning'));
+  assert.ok(duplicates.some(item => item.path.endsWith('.vocabIds[1]')));
+  assert.ok(duplicates.some(item => item.path.endsWith('.reviewVocabIds[1]')));
+});
+
+test('does not flag repeated vocabulary across different lessons as a duplicate list entry', () => {
+  const unit = validUnit();
+  unit.lessons.push({
+    title: 'Repaso', objective: 'Practicar saludos', grammar: 'Uso básico',
+    vocabIds: ['v1'], reviewVocabIds: ['v1'], exercises: []
+  });
+  const result = validateCurriculumUnits([unit], { language: 'pt-BR', level: 'A1' });
+  assert.ok(!result.issues.some(item => item.code === 'LESSON_VOCAB_REFERENCE_DUPLICATE'));
+});

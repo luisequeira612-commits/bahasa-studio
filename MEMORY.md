@@ -1510,3 +1510,14 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - **No realizar el piloto francés A2 de diez unidades.** El usuario lo canceló expresamente. No crear sus propuestas ni modificar las 40 unidades francesas existentes.
 - La rama bs-ads-batch-authoring-brief-20261130 prepara una capacidad genérica: agrupar 1–20 briefs de unidad en un contrato de autoría por lotes, CLI, pruebas, documentación y workflow Android. Aún requiere CI y revisión antes de merge.
 - No habilitar proveedor externo, red, escrituras curriculares ni publicación. La revisión lingüística, pedagógica y de licencias sigue siendo humana.
+
+
+## 2026-11-30 — BS-ADS: PR #1078 integrada
+
+- PR #1078, **[BS-ADS] Add reusable batch unit authoring briefs**, se fusionó por squash en `main`: commit `4397ba3e683503a8b1e576b2605741d2322a1922`.
+- Integra `buildAgentBatchUnitBrief`: combina de 1 a 20 briefs individuales ya preparados del mismo idioma, variante y nivel; exige IDs/números únicos y orden ascendente, valida contexto y evidencia, y advierte sobre lemas candidatos repetidos entre unidades.
+- Incluye CLI `npm run autonomous:batch-brief -- --input <ruta>`, pruebas y workflow manual GitHub Actions para Android con `contents: read`, checkout sin credenciales persistentes y artefacto descargable.
+- CI del head de PR: Regression tests y Offline quality reports en success (run `46341242606`); JavaScript type checks en success (run `46341242620`). No había revisiones ni hilos pendientes. El estado post-merge de workflows no apareció todavía en la consulta.
+- El builder solo organiza briefs existentes: no investiga, no genera lecciones, no llama modelos ni escribe cursos. Las propuestas siguen `not_checked` / `not_certified`; la revisión lingüística, pedagógica, MCER y de licencias sigue siendo humana.
+- **El piloto francés A2 de diez unidades continúa cancelado.** No crear propuestas de ese piloto ni tocar las 40 unidades francesas existentes.
+- Siguiente desarrollo genérico: cerrar brechas entre briefs, investigación real trazable y validación independiente, sin activar proveedores, red, escritura curricular ni publicación. BS-ADS todavía no es autónomo end-to-end.

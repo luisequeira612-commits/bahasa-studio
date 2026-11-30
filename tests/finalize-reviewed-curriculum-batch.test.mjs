@@ -109,3 +109,24 @@ test("does not create a handoff when review assembly is blocked", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
+
+
+test("one-shot manual workflow runs review assembly and human handoff with read-only permissions", () => {
+  const source = readFileSync(new URL("../.github/workflows/bs-ads-finalize-reviewed-human-handoff.yml", import.meta.url), "utf8");
+  assert.match(source, /workflow_dispatch:/);
+  assert.match(source, /permissions:\\s*\\n\\s+contents: read/);
+  assert.match(source, /persist-credentials: false/);
+  assert.ok(source.includes("ref: " + "$" + "{{ github.ref }}"));
+  assert.match(source, /finalize-reviewed-curriculum-batch\\.mjs/);
+  assert.match(source, /--batch "\\$BATCH_PATH"/);
+  assert.match(source, /--reviews-dir "\\$REVIEWS_DIRECTORY"/);
+  assert.match(source, /--run-id "\\$FINALIZE_RUN_ID"/);
+  assert.match(source, /reviewed-curriculum-batch-assembly\\.json/);
+  assert.match(source, /handoff-report\\.json/);
+  assert.match(source, /candidate\\/\\$\\{\\{ github\\.run_id \\}\\}\\//);
+  assert.match(source, /if: always\\(\\)/);
+  assert.match(source, /steps\\.finalize\\.outcome == 'failure'/);
+  assert.match(source, /retention-days: 14/);
+  assert.doesNotMatch(source, /contents: write/);
+  assert.doesNotMatch(source, /secrets\\./);
+});

@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAgentRun, getReadyAgentTasks } from "../autonomous/orchestration/agent-orchestrator.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -33,7 +34,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.input) throw new Error("--input is required");
   const policy = JSON.parse(await readFile(resolve(ROOT, "autonomous/policy.json"), "utf8"));
-  const planPath = repoPath(args.input, "Input");
+  const planPath = await resolveRegularJsonInput(repoPath(args.input, "Input"), "Plan input");
   const plan = JSON.parse(await readFile(planPath, "utf8"));
   const runId = args["run-id"] ?? "run-" + new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
   const run = createAgentRun({ plan, policy, runId });

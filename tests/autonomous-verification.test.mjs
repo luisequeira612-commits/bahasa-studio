@@ -537,8 +537,10 @@ test("offline evidence audit flags declared independent sources on the same host
   assert.equal(audit.status, "human_review_required");
   assert.equal(audit.independence, "not_provable_offline");
   assert.equal(audit.networkRequests, 0);
-  assert.equal(audit.findings[0].code, "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN");
-  assert.deepEqual(audit.findings[0].sourceIndexes, [0, 1]);
+  const independenceFinding = audit.findings.find(item => item.code === "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN");
+  assert.ok(independenceFinding);
+  assert.deepEqual(independenceFinding.sourceIndexes, [0, 1]);
+  assert.ok(audit.findings.some(item => item.code === "VOCAB_EVIDENCE_CLAIM_NOT_COVERED"));
   assert.deepEqual(audit.missingRequiredClaims, ["pronunciation"]);
   assert.equal(audit.linguisticAccuracy, "not_checked");
 });

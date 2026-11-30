@@ -1,3 +1,15 @@
+## 2026-11-29 — BS-ADS #1081 integrado; Francés B1 U22–U24 en nueva rama
+
+- PR #1081 se fusionó por squash tras CI completo en el HEAD final `1b68c131eea127c7c6111c639522ba4b80165183`; merge commit en `main`: `136d4c3a48002c2e117613935442b6c22814ec62`.
+- `buildAgentCurriculumWorkflow` prepara prompts separados de autoría y revisión por unidad (hasta 20); no redacta por sí solo, no invoca proveedores y no escribe cursos. BS-ADS permanece en `planning_only`; OpenRouter Free sigue desactivado y no se transmitieron prompts a terceros.
+- Se recuperó la rama antigua `feat/french-b1-u22-u24-20261129`, pero estaba divergida y 22 commits detrás de main. No se fusiona ni se usa como base. Su contenido se trasladó a una rama nueva basada en el main actualizado: `feat/french-b1-u22-u24-main-20261129`.
+- U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria. El bloque incorpora 36 términos (12 por unidad), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad), con cuatro tipos: traducción, opción múltiple, ordenación y escritura guiada.
+- Se ajustaron algunas formas terminológicas para mayor precisión: `un compteur communicant`, `une rénovation énergétique`, `un don en nature`; también se evitó afirmar que una etiqueta garantiza más de los criterios que certifica.
+- Prueba `tests/french-b1-u22-u24.test.cjs` añadida a `quality:tests`: comprueba secuencia, 5 lecciones, 12 términos, 16 ejercicios, recuperación activa, referencias, cuatro tipos, respuestas modelo y duplicados exactos contra Francés A1/A2/B1 U1–U21.
+- Manifiesto B1 registra U1–U24 de 50 y conserva `draft:true`; Francés sigue `available:false`. Las 36 entradas nuevas permanecen `not_checked`; los recursos consultados sirven como contexto temático/terminológico y no certifican cada entrada.
+- Referencias consultadas el 29-11-2026: ADEME, guía de alimentación sostenible (https://librairie.ademe.fr/ged/9236/guide-alimentation-plus-durable.pdf) y SERD sobre alimentación sostenible (https://serd.ademe.fr/a-propos/serd-2024-une-alimentation-plus-durable-est-elle-possible/); ADEME, guía EnR'CHOIX sobre sobriedad/eficiencia energética (https://www.enrchoix.idf.ademe.fr/ressources/EnRCHOIX-votre_parcours.pdf); HCR, glosario humanitario (https://www.unhcr.org/fr/glossaire) y situaciones de urgencia (https://www.unhcr.org/fr/situations-durgence.html). Estas consultas no elevan `not_checked`.
+- Sin cambios a runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. CI de la nueva rama/PR pendiente.
+
 ## 2026-11-30 — BS-ADS: flujo de autoría y revisión curricular por unidad
 
 - PR #1080 fusionada en main tras éxito de Regression tests, Offline quality reports y TypeScript; incorpora compatibilidad trazable para documentación de corpus sin elevar estados de verificación.

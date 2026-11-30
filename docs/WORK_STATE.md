@@ -641,3 +641,5 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - El auditor nunca afirma que las fuentes son realmente independientes, correctas, actuales o legalmente reutilizables. Devuelve `human_review_required`, `not_provable_offline`, `not_checked`, `declared_metadata_only` y `networkRequests: 0`.
 - La validación integrada emite una advertencia no bloqueante para fuentes secundarias declaradas independientes que comparten hostname; no marca automáticamente las fuentes como dependientes ni altera estados históricos.
 - Pruebas nuevas cubren señal de mismo host, cobertura de claims y límites de autoridad. No hay acceso de red, scraping, ingestión, publicación ni cambios curriculares/runtime.
+
+- CI inicial (head `96a4dba`) detectó que una prueba asumía un orden fijo de `findings`; el auditor emitía primero la advertencia de cobertura faltante, que también era correcta. Se corrigió la prueba para localizar cada hallazgo por código y comprobar ambos, sin cambiar el comportamiento del auditor. Nuevo head de prueba: `9bab0a3`; esperar CI completo antes de fusionar.

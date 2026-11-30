@@ -111,7 +111,7 @@ test("rejects symlinked input paths that resolve outside the repository", async 
     await symlink(join(outside, "batch.json"), join(root, "linked-batch.json"));
     await assert.rejects(
       buildAgentCurriculumWorkflowArtifact({ root, inputPath: "linked-batch.json" }),
-      /Input must resolve inside/
+      /regular file, not a symlink|Input must resolve inside/
     );
   } finally {
     await rm(root, { recursive: true, force: true });

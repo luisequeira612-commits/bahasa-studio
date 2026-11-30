@@ -154,7 +154,7 @@ test("manual GitHub workflow is read-only, branch-aware and uploads only the bri
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /permissions:\s*\n\s+contents: read/);
   assert.match(workflow, /persist-credentials: false/);
-  assert.match(workflow, /ref: \\$\{\\{ github\\.ref \\}\\}/);
+  assert.ok(workflow.includes("ref: ${{ github.ref }}"));
   assert.match(workflow, /build-agent-batch-unit-brief-from-research\.mjs/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
   assert.match(workflow, /retention-days: 14/);

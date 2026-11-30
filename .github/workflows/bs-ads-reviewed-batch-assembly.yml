@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-reviewed-batch-assembly-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-reviewed-batch-assembly-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   assemble-and-validate:

@@ -1521,3 +1521,10 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - El builder solo organiza briefs existentes: no investiga, no genera lecciones, no llama modelos ni escribe cursos. Las propuestas siguen `not_checked` / `not_certified`; la revisión lingüística, pedagógica, MCER y de licencias sigue siendo humana.
 - **El piloto francés A2 de diez unidades continúa cancelado.** No crear propuestas de ese piloto ni tocar las 40 unidades francesas existentes.
 - Siguiente desarrollo genérico: cerrar brechas entre briefs, investigación real trazable y validación independiente, sin activar proveedores, red, escritura curricular ni publicación. BS-ADS todavía no es autónomo end-to-end.
+
+
+## 2026-11-30 — BS-ADS: compatibilidad de evidencia de documentación de corpus
+- Se detectó una incompatibilidad entre `buildAgentResearchBrief` (que contempla `corpus_documentation`) y los contratos posteriores de autoría/verificación (que solo aceptaban `primary` y `secondary`).
+- La corrección en la rama `bs-ads-corpus-documentation-evidence-20261130` añade `corpus_documentation` como tipo de procedencia válido en el validador, los briefs de unidad/lote y el tipo compartido.
+- Esta clase solo registra documentación metodológica/técnica: no se cuenta como fuente primaria lingüística ni como secundaria independiente para `cross_checked` o `verified_primary`.
+- Se añaden pruebas para validar su preservación y demostrar que no eleva estados. No hay cambios curriculares ni de runtime, descargas, red, ingestión, licencias aprobadas ni publicación.

@@ -46,11 +46,11 @@ export function validateVerificationContract(verification, basePath = 'verificat
   (Array.isArray(sources) ? sources : []).forEach((source, index) => {
     if (typeof source === 'string' && nonEmpty(source)) return; // Historical free-text references remain readable.
     if (!validSourceIdentity(source) ||
-        !['primary', 'secondary'].includes(source.kind) ||
+        !['primary', 'secondary', 'corpus_documentation'].includes(source.kind) ||
         (source.kind === 'secondary' && source.independent !== true)) {
       add(issues, 'warning', basePath + '.sources[' + index + ']',
         'VERIFICATION_SOURCE_INVALID',
-        'La fuente debe incluir name, kind, url o reference; las fuentes secundarias requieren independent: true.');
+        'La fuente debe incluir name, kind (primary, secondary o corpus_documentation) y url o reference; las fuentes secundarias requieren independent: true.');
     }
   });
 

@@ -18,6 +18,8 @@ test("one-shot authoring workflow assembles proposals before generating hash-bou
 
 test("one-shot workflow is manual, branch-aware, read-only and preserves blocked reports", () => {
   assert.match(workflow, /workflow_dispatch:/);
+  assert.ok(workflow.includes("group: bs-ads-authoring-to-review-${{ github.run_id }}"));
+  assert.match(workflow, /cancel-in-progress: false/);
   assert.match(workflow, /ref: \$\{\{ github\.ref \}\}/);
   assert.match(workflow, /permissions:\s*\n\s+contents: read/);
   assert.match(workflow, /persist-credentials: false/);

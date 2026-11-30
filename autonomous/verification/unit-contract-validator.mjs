@@ -13,6 +13,19 @@ function addIssue(issues, severity, code, path, message) {
   issues.push({ severity, code, path, message });
 }
 
+function stableJson(value) {
+  if (Array.isArray(value)) {
+    return "[" + value.map(stableJson).join(",") + "]";
+  }
+  if (isRecord(value)) {
+    return "{" + Object.keys(value).sort()
+      .filter((key) => value[key] !== undefined)
+      .map((key) => JSON.stringify(key) + ":" + stableJson(value[key]))
+      .join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
 function validIdList(value, label, issues) {
   if (!Array.isArray(value)) {
     addIssue(issues, "error", "AUTHORING_CONTEXT_INVALID", "context." + label,
@@ -156,7 +169,7 @@ export function validateUnitContract(proposal) {
     const lessonExerciseFingerprints = new Set();
     for (const [exerciseIndex, exercise] of (Array.isArray(lesson.exercises) ? lesson.exercises : []).entries()) {
       if (!isRecord(exercise)) continue;
-      const fingerprint = JSON.stringify(exercise);
+      const fingerprint = stableJson(exercise);
       if (lessonExerciseFingerprints.has(fingerprint)) {
         addIssue(issues, "warning", "LESSON_EXERCISE_DUPLICATE",
           "unit.lessons[" + index + "].exercises[" + exerciseIndex + "]",

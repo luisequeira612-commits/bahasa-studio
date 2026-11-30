@@ -156,6 +156,19 @@ test("unit-contract warns on duplicate lesson objectives after Unicode and white
   assert.equal(distinctReport.issues.some((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE"), false);
 });
 
+test("unit-contract detects duplicate exercises regardless of object key order", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  const original = candidate.lessons[0].exercises[0];
+  candidate.lessons[0].exercises.push(
+    Object.fromEntries(Object.entries(original).reverse())
+  );
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const duplicates = report.issues.filter((item) => item.code === "LESSON_EXERCISE_DUPLICATE");
+  assert.equal(duplicates.length, 1);
+  assert.equal(duplicates[0].path, "unit.lessons[0].exercises[1]");
+});
+
 test("unit-contract warns only on exact duplicate exercises within the same lesson", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

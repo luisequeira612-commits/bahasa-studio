@@ -157,6 +157,16 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
+## Paquete final para integración humana
+
+Después de que el ensamblador entregue un informe `passed`, crea un paquete descargable con un JSON por unidad, manifiesto de hashes y el informe original de gates:
+
+```bash
+npm run autonomous:curriculum-handoff -- --assembly-report artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json
+```
+
+Desde Android: **Actions → BS-ADS package validated curriculum for human review**. Solo genera un paquete si vuelve a ejecutar y confirma ambos gates. No modifica los archivos de idioma, no crea commits ni publica; el resultado requiere revisión humana y una PR manual.
+
 ## Ensamblar revisiones y ejecutar los gates
 
 Cuando los revisores hayan devuelto un JSON por unidad, guarda todos los archivos en una carpeta y ejecuta una sola acción:

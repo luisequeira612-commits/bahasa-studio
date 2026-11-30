@@ -1,3 +1,8 @@
+## 2026-11-30 — BS-ADS: PR #1103 integrada; handoff de integración humana en curso
+- PR #1103 integrada por squash en `main`: `02ac253f5537361e115f9437bd2de4cd42403722`. CI pre-merge del HEAD `110091d6c1a7fb6918cf30f1790ac5c06fb9b0f8`: Regression 113/113, TypeScript y Offline quality reports success; ensamblaje de revisiones probado. No se encontraron runs post-merge para el commit squash.
+- El ensamblador empareja archivos de revisión por `unitId`, ordena, y ejecuta gates editoriales/deterministas. Siguiente mejora: crear un paquete de handoff descargable solo si los gates pasan, con manifiesto, hashes, informes y un JSON por unidad; requiere revisión humana antes de una PR manual.
+- Nunca escribir automáticamente archivos de idioma, crear commits, fusionar o publicar. Mantener `not_certified`, revisión humana y límites de evidencia; sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: PR #1102 integrada; ensamblaje de revisiones en curso
 - PR #1102 integrada por squash en `main`: `8b346b9f9abda9d4e42313ddbb4938eb62705ab9`. CI pre-merge del HEAD final `91e9d1230031bdeb7e96f5a85a37ba4b5cf73689`: Regression 113/113, TypeScript y Offline quality reports success; la prueba de revisión hash-bound pasó. No se encontraron runs post-merge para el commit squash.
 - El workflow genera prompts de revisión ligados al hash exacto de la propuesta. Siguiente mejora: recoger archivos JSON de revisión independientes desde una carpeta, emparejarlos por `unitId`, restaurar orden de batch y ejecutar el gate editorial seguido de validación determinista solo si todas las revisiones pasan.

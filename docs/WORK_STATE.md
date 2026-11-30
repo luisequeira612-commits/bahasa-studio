@@ -793,11 +793,20 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - Manifiesto B1 registra U1–U36 de 50 y conserva `draft:true`; francés continúa `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
 
 
-## 2026-11-30 — BS-ADS Android workflow integrado y Francés B1 U37–U39 en preparación
+## 2026-11-30 — BS-ADS Android workflow y Francés B1 U37–U39 integrados
 
 - PR [#1088](https://github.com/luisequeira612-commits/bahasa-studio/pull/1088) añadió `scripts/build-agent-curriculum-workflow.mjs`, el comando npm y el workflow manual para generar desde Android artefactos descargables de prompts de autoría/revisión a partir de un `bs_ads_agent_batch_unit_brief`. No ejecuta modelos, no hace llamadas de red, no escribe cursos ni publica. Merge commit `1505c89d03fed285970b09012c5722dba71eb709`.
 - CI post-merge BS-ADS: Regression #46363361968 success (113/113), Offline quality reports 10/10, TypeScript #46363361928 success y Pages #46363361214 success.
-- Nueva rama `feat/french-b1-u37-u39-main-20261130`, basada en el commit anterior. U37 comentarios constructivos y mejora de prácticas; U38 presentación de resultados y defensa de recomendaciones; U39 acompañamiento del cambio organizacional.
-- Propuesta U37–U39: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad); cuatro tipos de ejercicios, recuperación progresiva y modelos de escritura. Manifiesto B1 previsto U1–U39/50, aún `draft:true`; francés sigue `available:false`.
-- Prueba específica cubre progresión, recuperación activa, referencias, ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U36 y manifiesto U1–U39. No fusionar hasta CI verde y ausencia de revisiones/hilos bloqueantes.
-- No hay cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Sin transmisión a proveedores externos.
+- PR [#1089](https://github.com/luisequeira612-commits/bahasa-studio/pull/1089) fusionada por squash: `11bb2f8c65c9ecae3a89c90e609932e93f8545f6`. U37 comentarios constructivos y mejora de prácticas; U38 presentación de resultados y defensa de recomendaciones; U39 acompañamiento del cambio organizacional.
+- U37–U39: 36 términos (`not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad). Se reemplazó el duplicado exacto `mettre en évidence` por `faire ressortir`; la prueba final no detecta duplicados exactos frente a A1/A2/B1 U1–U36.
+- CI del HEAD PR `ee780620b60532cd107abce17ae7a4ac4fe7da2d`: Regression #46364164391 success (113/113), Offline quality reports 10/10 y TypeScript #46364164442 success; sin reviews, hilos ni comentarios.
+- CI post-merge: Regression #46364539980 success (113/113), Offline quality reports 10/10, TypeScript #46364539988 success y Pages #46364539619 success.
+- Manifiesto B1 registra U1–U39 de 50 y conserva `draft:true`; francés continúa `available:false`. Los 36 términos nuevos siguen `not_checked` y requieren revisión lingüística humana. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
+## 2026-11-30 — Francés B1 U40–U42 en preparación
+
+- Nueva rama `feat/french-b1-u40-u42-main-20261130`, basada en `main` tras el merge de PR #1089 (`11bb2f8c65c9ecae3a89c90e609932e93f8545f6`).
+- U40 negociación de condiciones y compromisos; U41 ética y responsabilidad en organizaciones; U42 prevención de riesgos y planes de respuesta.
+- Propuesta: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos, recuperación progresiva y modelos de escritura.
+- Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U39 y manifiesto B1 U1–U42/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
+- Manifiesto conserva `draft:true`; francés sigue `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.

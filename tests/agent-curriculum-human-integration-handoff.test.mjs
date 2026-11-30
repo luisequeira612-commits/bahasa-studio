@@ -57,7 +57,36 @@ function ensureExerciseCoverage(unit) {
     add(templates[(sequence - 1) % templates.length]);
   }
   return unit;
-}function reviewFor(item) {
+}function proposal(unitNumber) {
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
+  const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
+  const oldIds = new Map();
+  unit.unitNumber = unitNumber;
+  unit.id = "it_a1_u" + unitNumber;
+  unit.vocab.forEach((word, index) => {
+    const oldId = word.id;
+    const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
+    oldIds.set(oldId, nextId);
+    word.id = nextId;
+  });
+  for (const lesson of unit.lessons) {
+    lesson.vocabIds = (lesson.vocabIds || []).map(id => oldIds.get(id) || id);
+    lesson.reviewVocabIds = [];
+    for (const exercise of lesson.exercises || []) {
+      if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+    }
+  }
+  for (const exercise of unit.exercises || []) {
+    if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+  }
+  return {
+    kind: "curriculum_unit", language: "it", level: "A1",
+    context: { previousVocabIds: [], knownVocabIds: [] },
+    unit: ensureExerciseCoverage(unit)
+  };
+}
+
+function reviewFor(item) {
   return {
     kind: "bs_ads_curriculum_review",
     proposalSha256: createHash("sha256").update(JSON.stringify(item), "utf8").digest("hex"),

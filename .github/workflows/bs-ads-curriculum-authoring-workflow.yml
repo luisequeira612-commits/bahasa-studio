@@ -1,0 +1,45 @@
+name: BS-ADS curriculum authoring workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_path:
+        description: Repository-relative path to a prepared batch-unit-brief JSON file
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-curriculum-workflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build authoring and independent-review prompts
+        env:
+          INPUT_PATH: ${{ inputs.input_path }}
+        run: |
+          node scripts/build-agent-curriculum-workflow.mjs \
+            --input "$INPUT_PATH" \
+            --output artifacts/autonomous/workflows/curriculum-workflow.json
+      - name: Upload curriculum workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-curriculum-workflow
+          path: artifacts/autonomous/workflows/curriculum-workflow.json
+          if-no-files-found: error
+          retention-days: 14

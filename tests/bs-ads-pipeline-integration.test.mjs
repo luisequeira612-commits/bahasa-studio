@@ -1,0 +1,182 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+import { buildLinguisticSourceResearchPacket } from "../scripts/linguistic-source-research-packet.mjs";
+import { buildAgentBatchResearchBrief } from "../autonomous/sources/agent-batch-research-brief.mjs";
+import { buildAgentCurriculumWorkflowFromResearch } from "../autonomous/curriculum/agent-curriculum-workflow-from-research.mjs";
+import { assembleAgentAuthoredCurriculumBatch } from "../autonomous/curriculum/agent-authored-curriculum-batch-assembler.mjs";
+import { buildAgentCurriculumReviewPacket } from "../autonomous/curriculum/agent-curriculum-review-packet.mjs";
+import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
+import { assembleReviewedCurriculumBatchFromReviewFiles } from "../autonomous/curriculum/agent-reviewed-curriculum-batch-assembler.mjs";
+import { buildCurriculumHumanIntegrationHandoff } from "../autonomous/curriculum/agent-curriculum-human-integration-handoff.mjs";
+
+const registry = JSON.parse(readFileSync(
+  new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"
+));
+
+function curriculumUnitFixture() {
+  const source = readFileSync(
+    new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8"
+  );
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox, { timeout: 5000 });
+  const unit = structuredClone(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units[0]);
+  // The validator treats reviewVocabIds as vocabulary introduced in prior units.
+  // This one-unit fixture therefore keeps active lesson practice but has no prior-unit review IDs.
+  unit.lessons = unit.lessons.map(lesson => ({ ...lesson, reviewVocabIds: [] }));
+  return unit;
+}
+
+function pipelineFixture() {
+  const unit = curriculumUnitFixture();
+  const task = {
+    unitNumber: unit.unitNumber,
+    unitId: unit.id,
+    title: unit.title,
+    objective: "Saludar y presentarse en un primer intercambio.",
+    researchGoal: "Investigar la forma, el significado y el uso cotidiano de un saludo italiano.",
+    claims: ["form", "meaning", "usage"]
+  };
+  const researchPacket = buildLinguisticSourceResearchPacket({ registry, language: "it" });
+  const batchResearchBrief = buildAgentBatchResearchBrief({
+    researchPacket,
+    language: "it",
+    variant: "Italiano estándar",
+    level: "A1",
+    units: [task]
+  });
+  const researchResults = [{
+    kind: "bs_ads_agent_unit_research_result",
+    status: "ready_for_unit_authoring",
+    language: "it",
+    variant: "Italiano estándar",
+    level: "A1",
+    unit: {
+      unitNumber: task.unitNumber,
+      id: task.unitId,
+      title: task.title,
+      objective: task.objective
+    },
+    authoringContext: { previousVocabIds: [], knownVocabIds: [] },
+    vocabularyCandidates: [{
+      lemma: "ciao",
+      gloss: "saludo informal que también puede servir como despedida",
+      status: "candidate_unverified",
+      verification: "not_checked",
+      evidence: [{
+        sourceId: "synthetic-test-dictionary",
+        pageUrl: "https://example.org/it/ciao",
+        accessedAt: "2026-11-30",
+        sourceRole: "primary",
+        supports: ["form", "meaning"],
+        observation: "Registro sintético de prueba; no representa una consulta lingüística real.",
+        independenceBasis: "Fixture sintético aislado para probar el contrato.",
+        licenseStatus: "unknown"
+      }]
+    }]
+  }];
+  const workflow = buildAgentCurriculumWorkflowFromResearch({ batchResearchBrief, researchResults });
+  const proposal = {
+    kind: "curriculum_unit",
+    language: "it",
+    level: "A1",
+    unit,
+    context: { previousVocabIds: [], knownVocabIds: [] }
+  };
+  const authoredAssembly = assembleAgentAuthoredCurriculumBatch({
+    workflow,
+    proposalFiles: [{ fileName: "unit-draft.json", proposal }]
+  });
+  const reviewPacket = buildAgentCurriculumReviewPacket({
+    workflow,
+    batch: authoredAssembly.batch
+  });
+  const review = {
+    kind: "bs_ads_curriculum_review",
+    proposalSha256: reviewPacket.tasks[0].proposalSha256,
+    unitId: proposal.unit.id,
+    language: proposal.language,
+    level: proposal.level,
+    overallStatus: "ready_for_deterministic_validation",
+    criteria: AGENT_CURRICULUM_REVIEW_CRITERIA.map(id => ({
+      id,
+      status: "pass",
+      findings: [],
+      evidence: [{
+        url: "https://example.org/synthetic-review",
+        accessedAt: "2026-11-30",
+        supports: "Fixture sintético; prueba el contrato, no la calidad lingüística."
+      }]
+    })),
+    blockingIssues: [],
+    unresolvedQuestions: [],
+    conciseReviewerSummary: "Revisión sintética usada solo para verificar la integración entre etapas."
+  };
+  const reviewFiles = [{ fileName: "unit-review.json", review }];
+  return {
+    workflow,
+    proposal,
+    authoredAssembly,
+    reviewPacket,
+    reviewFiles,
+    reviewedAssembly: assembleReviewedCurriculumBatchFromReviewFiles({
+      batch: authoredAssembly.batch,
+      reviewFiles
+    })
+  };
+}
+
+test("connects research, authoring assembly, hash-bound review, gates and human handoff", () => {
+  const fixture = pipelineFixture();
+  assert.equal(fixture.workflow.status, "ready_for_agent_execution");
+  assert.equal(fixture.workflow.safety.providerCalls, 0);
+  assert.equal(fixture.workflow.safety.networkRequests, 0);
+  assert.equal(fixture.authoredAssembly.status, "ready_for_independent_review");
+  assert.deepEqual(fixture.authoredAssembly.orderedUnitIds, [fixture.proposal.unit.id]);
+  assert.equal(fixture.reviewPacket.status, "ready_for_independent_review");
+  assert.equal(
+    fixture.reviewPacket.tasks[0].proposalSha256,
+    createHash("sha256").update(JSON.stringify(fixture.proposal), "utf8").digest("hex")
+  );
+  assert.equal(fixture.reviewedAssembly.status, "passed");
+  assert.equal(fixture.reviewedAssembly.gate, "deterministic_validation_passed");
+  assert.equal(fixture.reviewedAssembly.reviewValidation.status, "passed");
+  assert.equal(fixture.reviewedAssembly.deterministicValidation.status, "valid");
+
+  const handoff = buildCurriculumHumanIntegrationHandoff({
+    assemblyReport: fixture.reviewedAssembly
+  });
+  assert.equal(handoff.status, "ready_for_human_integration_review");
+  assert.equal(handoff.manifest.summary.unitCount, 1);
+  assert.deepEqual(
+    handoff.files.filter(file => /^unit-\d{3}\.json$/.test(file.fileName)).map(file => file.fileName),
+    ["unit-001.json"]
+  );
+  assert.equal(handoff.humanApprovalRequired, true);
+  assert.equal(handoff.mergeAllowed, false);
+  assert.equal(handoff.publicationAllowed, false);
+  assert.equal(handoff.certification, "not_certified");
+});
+
+test("proposal changes after hash-bound review stop the pipeline before deterministic validation and handoff", () => {
+  const fixture = pipelineFixture();
+  const tamperedBatch = structuredClone(fixture.authoredAssembly.batch);
+  tamperedBatch.proposals[0].unit.title += " (modificada después de la revisión)";
+  const blocked = assembleReviewedCurriculumBatchFromReviewFiles({
+    batch: tamperedBatch,
+    reviewFiles: fixture.reviewFiles
+  });
+  assert.equal(blocked.status, "blocked");
+  assert.equal(blocked.deterministicValidation, null);
+  assert.ok(blocked.reviewValidation.unitReports[0].issues.some(
+    issue => issue.code === "PROPOSAL_HASH_MISMATCH"
+  ));
+  const handoff = buildCurriculumHumanIntegrationHandoff({ assemblyReport: blocked });
+  assert.equal(handoff.status, "blocked");
+  assert.equal(handoff.candidate, null);
+  assert.equal(handoff.mergeAllowed, false);
+  assert.equal(handoff.publicationAllowed, false);
+});

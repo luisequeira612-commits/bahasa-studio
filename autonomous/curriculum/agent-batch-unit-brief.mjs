@@ -18,7 +18,7 @@ function deepFreeze(value) {
 }
 
 function validDate(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year, month, day] = value.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 &&
@@ -68,7 +68,7 @@ function validateBrief(brief, index) {
         !Array.isArray(candidate.evidence) || candidate.evidence.length === 0) {
       throw new TypeError(label + ".vocabularyCandidates[" + candidateIndex + "] is incomplete");
     }
-    const lemma = candidate.lemma.normalize("NFC").trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+    const lemma = candidate.lemma.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
     if (localLemmas.has(lemma)) {
       throw new TypeError(label + " contains a duplicate candidate lemma: " + candidate.lemma);
     }
@@ -137,7 +137,7 @@ export function buildAgentBatchUnitBrief({ unitBriefs } = {}) {
     unitNumbers.add(brief.unit.unitNumber);
 
     for (const candidate of brief.vocabularyCandidates) {
-      const lemma = candidate.lemma.normalize("NFC").trim().replace(/\\s+/g, " ").toLocaleLowerCase();
+      const lemma = candidate.lemma.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
       if (candidateLemmas.has(lemma)) {
         warnings.push(Object.freeze({
           code: "BATCH_CANDIDATE_LEMMA_REUSED",

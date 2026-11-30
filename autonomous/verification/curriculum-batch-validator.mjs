@@ -117,29 +117,7 @@ export function validateCurriculumBatch(batch) {
     return { index, ...result };
   });
 
-  const unitReports = batch.proposals.map((proposal, index) => {
-    if (!isRecord(proposal) || !isRecord(proposal.unit)) return {
-      index, status: "needs_repair",
-      summary: { errors: 1, warnings: 0, total: 1 },
-      issues: [issue("error", "BATCH_PROPOSAL_INVALID", "proposals[" + index + "]",
-        "No se pudo validar la unidad porque la propuesta o unit no es un objeto.")]
-    };
-    const original = isRecord(proposal.context) ? proposal.context : {};
-    const prior = new Set([
-      ...(Array.isArray(original.previousVocabIds) ? original.previousVocabIds : []),
-      ...previousByIndex[index]
-    ]);
-    const context = {
-      ...original,
-      previousVocabIds: [...prior],
-      knownVocabIds: [...new Set([
-        ...(Array.isArray(original.knownVocabIds) ? original.knownVocabIds : []),
-        ...allKnownIds
-      ])]
-    };
-    const result = validateUnitContract({ ...proposal, context });
-    return { index, ...result };
-  });
+
 
   const errors = issues.filter(item => item.severity === "error").length +
     unitReports.reduce((sum, item) => sum + item.summary.errors, 0);

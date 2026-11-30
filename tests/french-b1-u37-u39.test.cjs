@@ -52,7 +52,7 @@ test('French B1 U37-U39 have five progressive lessons, twelve new terms and sixt
 test('French B1 U37-U39 introduce no exact vocabulary duplicates against A1, A2 or B1 U1-U36',()=>{
  const a1Files=['01-03','04-06','07-09','10-12','13-15','16-18','19-21','22-24'];
  const a1=a1Files.flatMap(block=>load('units-'+block+'.js','a1',block).flatMap(u=>u.vocab.map(w=>normalize(w.target))));
- const a2Files=['01-03','04-06','07-09','10-12','13-15','16-18','19-21','22-24','25-27','28-30','31-33','37-39','37-40'];
+ const a2Files=['01-03','04-06','07-09','10-12','13-15','16-18','19-21','22-24','25-27','28-30','31-33','34-36','37-40'];
  const a2=a2Files.flatMap(block=>load('units-'+block+'.js','a2',block).flatMap(u=>u.vocab.map(w=>normalize(w.target))));
  const priorB1=['01-03','04-06','07-09','10-12','13-15','16-18','19-21','22-24','25-27','28-30','31-33','34-36'].flatMap(block=>
   load('units-'+block+'.js','b1',block).flatMap(u=>u.vocab.map(w=>normalize(w.target)))
@@ -62,7 +62,7 @@ test('French B1 U37-U39 introduce no exact vocabulary duplicates against A1, A2 
  assert.deepEqual(fresh.filter(word=>existing.includes(word)),[]);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('French B1 manifest registers U1-U36 of a planned 50-unit draft',()=>{
+test('French B1 manifest registers U1-U39 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});

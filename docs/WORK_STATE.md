@@ -1,3 +1,8 @@
+## 2026-11-30 — BS-ADS: PR #1104 integrada; ensamblaje de propuestas de autoría en curso
+- PR #1104 integrada por squash en `main`: `ea48913284bd7dbfec81b15a7463d537bbb73f74`. CI pre-merge del HEAD final `de0185adf61bb94073fe83ac9b3db4f6ad9636f2`: Regression 113/113, TypeScript y Offline quality reports success; handoff humano probado. No se encontraron runs post-merge para el commit squash.
+- El pipeline ya genera research→prompts, hash-bound review prompts, ensamblaje de reviews, gates y handoff humano. Siguiente mejora: recoger un JSON de autoría por unidad, emparejarlo por `unitId` con el workflow, restaurar el orden y generar automáticamente el `bs_ads_curriculum_batch` sin copiar arrays a mano.
+- Solo identity/scope en esta fase; revisión editorial y validación determinista permanecen en gates posteriores. Sin proveedores/red, escritura de cursos, commits, PR ni publicación; mantener `not_certified` y revisión humana.
+
 ## 2026-11-30 — BS-ADS: PR #1103 integrada; handoff de integración humana en curso
 - PR #1103 integrada por squash en `main`: `02ac253f5537361e115f9437bd2de4cd42403722`. CI pre-merge del HEAD `110091d6c1a7fb6918cf30f1790ac5c06fb9b0f8`: Regression 113/113, TypeScript y Offline quality reports success; ensamblaje de revisiones probado. No se encontraron runs post-merge para el commit squash.
 - El ensamblador empareja archivos de revisión por `unitId`, ordena, y ejecuta gates editoriales/deterministas. Siguiente mejora: crear un paquete de handoff descargable solo si los gates pasan, con manifiesto, hashes, informes y un JSON por unidad; requiere revisión humana antes de una PR manual.

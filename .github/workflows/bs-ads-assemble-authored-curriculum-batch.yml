@@ -1,0 +1,62 @@
+name: BS-ADS assemble authored curriculum batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      workflow_path:
+        description: Repository-relative path to the bs_ads_curriculum_workflow JSON
+        required: true
+        type: string
+      proposals_directory:
+        description: Repository-relative directory containing one curriculum_unit JSON file per task
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-authored-batch-assembly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble authored unit JSON files in workflow order
+        id: assemble
+        continue-on-error: true
+        env:
+          WORKFLOW_PATH: ${{ inputs.workflow_path }}
+          PROPOSALS_DIRECTORY: ${{ inputs.proposals_directory }}
+          ASSEMBLY_RUN_ID: ${{ github.run_id }}
+        run: |
+          node scripts/assemble-agent-authored-curriculum-batch.mjs \
+            --workflow "$WORKFLOW_PATH" \
+            --proposals-dir "$PROPOSALS_DIRECTORY" \
+            --run-id "$ASSEMBLY_RUN_ID"
+      - name: Upload authored batch assembly report and batch JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-authored-curriculum-batch-assembly
+          path: |
+            artifacts/autonomous/workflows/authored-batch/${{ github.run_id }}/assembly-report.json
+            artifacts/autonomous/workflows/authored-batch/${{ github.run_id }}/curriculum-batch.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep a rejected authored batch visible as a failed workflow
+        if: steps.assemble.outcome == 'failure'
+        run: |
+          echo "La recopilación de propuestas está incompleta o tiene conflictos. Consulta el informe."
+          exit 1

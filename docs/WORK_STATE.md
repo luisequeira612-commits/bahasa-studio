@@ -1,3 +1,7 @@
+## 2026-11-30 — BS-ADS PR #1097: corrección de test pendiente de CI
+- Primera regresión completa: falló una única aserción por ruta de lectura incorrecta del reporte anidado. El estado `blocked` y `deterministicValidation: null` ya se verificaban; el hallazgo del hash está en `reviewValidation.unitReports[0].issues`.
+- Se corrige únicamente la aserción; reejecutar regresión completa y mantener PR abierta hasta checks verdes.
+
 ## 2026-11-30 — BS-ADS: validación encadenada de lotes (PR en curso)
 - Rama: `bs-ads-reviewed-batch-validation-20261130`, basada en main `3a72543eee8236e9a8cbbf5ebfa439af03ea4f2a`.
 - Objetivo: ejecutar `validateCurriculumBatch` solo después de que todas las revisiones pasen y coincidan con el SHA-256 de cada propuesta. Si la revisión falla, el informe bloquea y no ejecuta validación determinista.

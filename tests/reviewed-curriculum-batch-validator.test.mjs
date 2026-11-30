@@ -73,7 +73,7 @@ test("blocks deterministic validation when the review hash does not match", () =
   const result = validateReviewedCurriculumBatch(input);
   assert.equal(result.status, "blocked");
   assert.equal(result.deterministicValidation, null);
-  assert.ok(result.reviewValidation.issues.some(item => item.code === "PROPOSAL_HASH_MISMATCH"));
+  assert.ok(result.reviewValidation.unitReports[0].issues.some(item => item.code === "PROPOSAL_HASH_MISMATCH"));
 });
 
 test("requires repair when a reviewed proposal fails deterministic structure checks", () => {

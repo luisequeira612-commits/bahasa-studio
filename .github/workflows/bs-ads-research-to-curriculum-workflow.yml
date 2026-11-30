@@ -1,0 +1,45 @@
+name: BS-ADS research to curriculum workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_path:
+        description: Repository-relative JSON with batch research brief and ordered research results
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-research-to-curriculum-workflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build authoring and independent-review prompts from research
+        env:
+          INPUT_PATH: ${{ inputs.input_path }}
+        run: |
+          node scripts/build-agent-curriculum-workflow-from-research.mjs \
+            --input "$INPUT_PATH" \
+            --output artifacts/autonomous/workflows/curriculum-workflow-from-research.json
+      - name: Upload curriculum workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-research-to-curriculum-workflow
+          path: artifacts/autonomous/workflows/curriculum-workflow-from-research.json
+          if-no-files-found: error
+          retention-days: 14

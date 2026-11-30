@@ -1,3 +1,9 @@
+## 2026-11-30 — BS-ADS: PR #1099 integrada; workflow directo en curso
+- PR #1099 integrada por squash en `main`: `921530582efed0e3fcba001bcdc84ff39d814846`. CI pre-merge del HEAD `898652d664bf675d986dd4c375714b796c79ba74`: regresión 113/113, TypeScript y Offline quality reports success; ocho pruebas nuevas aprobadas. No se encontraron runs post-merge para el commit squash.
+- Corrección del estado histórico: el puente batch research results → batch authoring brief está integrado, no pendiente.
+- Siguiente mejora: un único comando/workflow toma `batchResearchBrief + researchResults` y genera directamente prompts de autoría y revisión independiente por unidad, reutilizando ambos builders existentes y eliminando el paso manual de pasar el brief intermedio a otro workflow.
+- Alcance offline: sin proveedores, transmisión externa, red, escritura curricular ni publicación. Mantiene `candidate_unverified`, `not_checked`, `not_certified`; sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: PR #1098 integrada y siguiente puente en curso
 - PR #1098 integrada por squash en main: `2e19f2c980d7502e7d6c8be2f7f880906ab09f4c`. CI pre-merge del HEAD `e6f584285bc0bb2a9b65326ba2e6681cb965acec`: regresión 113/113, TypeScript y Offline quality reports success; la prueba nueva quedó ejecutada dentro de `quality:tests`. No se hallaron runs post-merge para el commit squash; Pages no declaradas verificadas.
 - Corrección del estado histórico: los apartados superiores que describían PR #1098 como pendiente quedan supersedidos por esta integración; no hay PR anterior abierta.

@@ -73,6 +73,15 @@ test("converts ordered researched units into one batch authoring brief", () => {
   assert.equal(result.certification, "not_certified");
 });
 
+test("rejects an internally inconsistent batch research scope", () => {
+  const input = fixture();
+  const altered = structuredClone(input.batchResearchBrief);
+  altered.scope.unitCount = 3;
+  assert.throws(() => buildAgentBatchUnitBriefFromResearch({
+    ...input, batchResearchBrief: altered
+  }), /internally consistent/);
+});
+
 test("rejects missing, extra, reordered and mismatched research results", () => {
   const input = fixture();
   assert.throws(() => buildAgentBatchUnitBriefFromResearch({ ...input, researchResults: input.researchResults.slice(0, 1) }), /Exactly one research result/);

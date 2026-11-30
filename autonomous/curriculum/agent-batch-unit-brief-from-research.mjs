@@ -17,8 +17,16 @@ export function buildAgentBatchUnitBriefFromResearch({ batchResearchBrief, resea
       !isRecord(batchResearchBrief.scope) ||
       !Array.isArray(batchResearchBrief.unitResearchBriefs) ||
       batchResearchBrief.unitResearchBriefs.length < 1 ||
-      batchResearchBrief.unitResearchBriefs.length > MAX_UNITS) {
-    throw new TypeError("A complete bs_ads_agent_batch_research_brief is required");
+      batchResearchBrief.unitResearchBriefs.length > MAX_UNITS ||
+      !Number.isInteger(batchResearchBrief.scope.unitCount) ||
+      batchResearchBrief.scope.unitCount !== batchResearchBrief.unitResearchBriefs.length ||
+      batchResearchBrief.scope.firstUnitNumber !== batchResearchBrief.unitResearchBriefs[0]?.unitNumber ||
+      batchResearchBrief.scope.lastUnitNumber !== batchResearchBrief.unitResearchBriefs.at(-1)?.unitNumber ||
+      !/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(batchResearchBrief.scope.language ?? "") ||
+      typeof batchResearchBrief.scope.variant !== "string" ||
+      !batchResearchBrief.scope.variant.trim() ||
+      !["A1", "A2", "B1", "B2"].includes(batchResearchBrief.scope.level)) {
+    throw new TypeError("A complete, internally consistent bs_ads_agent_batch_research_brief is required");
   }
   if (!Array.isArray(researchResults) ||
       researchResults.length !== batchResearchBrief.unitResearchBriefs.length) {

@@ -1,8 +1,19 @@
-## 2026-11-30 — BS-ADS: flujo reutilizable de autoría curricular
+## 2026-11-29 — BS-ADS #1081 integrado; Francés B1 U22–U24 en preparación
 
-- #1080 integrada con CI verde; la evidencia de documentación de corpus se conserva sin tratarla como evidencia lingüística primaria/secundaria.
-- Se añadió `buildAgentCurriculumWorkflow`: genera prompts separados por unidad para redacción y revisión independiente, junto con contrato de ensamblaje y criterios de calidad; no invoca proveedores ni transmite datos.
-- La generación sigue dependiendo del agente que consuma esos prompts. No se habilitó OpenRouter Free ni se certifica contenido lingüístico automáticamente. CI pasó en `b38b7b5`; una corrección posterior de validación de variante requiere confirmar CI en el último commit antes de fusionar.
+- PR #1081 integrada por squash tras CI completo del HEAD `1b68c131eea127c7c6111c639522ba4b80165183`; merge commit: `136d4c3a48002c2e117613935442b6c22814ec62`.
+- BS-ADS `buildAgentCurriculumWorkflow` prepara prompts de autoría/revisión por unidad, pero no genera contenido ni ejecuta proveedores. Orquestador `planning_only`; OpenRouter Free desactivado; sin transmisión externa.
+- Rama antigua `feat/french-b1-u22-u24-20261129` estaba divergida y 22 commits detrás de main; no se fusiona. Contenido recuperado a rama nueva `feat/french-b1-u22-u24-main-20261129`, basada en merge #1081.
+- Francés B1 U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria. Añade 36 términos, 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos y producción guiada. Se refinan `un compteur communicant`, `une rénovation énergétique` y `un don en nature`.
+- Test `tests/french-b1-u22-u24.test.cjs` incorporado a `quality:tests`; cubre estructura, progresión, recuperación, referencias, ejercicios, respuestas modelo y duplicados exactos frente a A1/A2/B1 U1–U21.
+- Manifiesto B1 U1–U24/50, `draft:true`; francés sigue `available:false`. Los 36 términos nuevos quedan `not_checked`; referencias ADEME y HCR se usaron como contexto, no como certificación individual.
+- Sin cambios a runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. CI pendiente.
+
+## 2026-11-29 — BS-ADS: flujo reutilizable de autoría curricular (#1081 integrado)
+
+- PR #1080 y #1081 integradas; #1081 merge commit `136d4c3a48002c2e117613935442b6c22814ec62` después de CI verde completo en el HEAD final.
+- `buildAgentCurriculumWorkflow` genera prompts de autoría/revisión por unidad, contrato de ensamblaje y quality gate para lotes de 1–20. No genera contenido por sí mismo, no llama modelos ni escribe cursos.
+- Orquestación en `planning_only`; OpenRouter Free sigue desactivado. No transmitir contenido a proveedores externos sin autorización expresa.
+- Aplicación del workflow a producción curricular: Francés B1 U22–U24 está preparado en una rama nueva basada en main; ver entrada superior. El piloto Francés A2 cancelado no se reactiva.
 
 ## 2026-11-30 — BS-ADS: briefs de autoría, control de licencias y validación por lotes (#1074–#1076 integradas)
 

@@ -74,7 +74,7 @@ test('French B1 manifest registers only drafted U1-U3 of a planned 50-unit level
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.B1;
  assert.equal(manifest.totalUnits,50);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]);
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:24},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='01-03'&&b.path.endsWith('units-01-03.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='04-06'&&b.path.endsWith('units-04-06.js')));
  assert.ok(manifest.blocks.some(b=>b.id==='07-09'&&b.path.endsWith('units-07-09.js')));

@@ -5,18 +5,18 @@ import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
-import "../languages/fr/curriculum/a2/units-37-40.js";
+import "../languages/it/curriculum/a1/units-01-03.js";
 import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
 import { assembleReviewedCurriculumBatchFromReviewFiles } from "../autonomous/curriculum/agent-reviewed-curriculum-batch-assembler.mjs";
 import { buildCurriculumHumanIntegrationHandoff } from "../autonomous/curriculum/agent-curriculum-human-integration-handoff.mjs";
 import { buildCurriculumHumanIntegrationHandoffArtifact } from "../scripts/build-curriculum-human-integration-handoff.mjs";
 
 function proposal(unitNumber) {
-  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
   const oldIds = new Map();
   unit.unitNumber = unitNumber;
-  unit.id = "fr_a2_u" + unitNumber;
+  unit.id = "it_a1_u" + unitNumber;
   unit.vocab.forEach((word, index) => {
     const oldId = word.id;
     const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
@@ -33,7 +33,7 @@ function proposal(unitNumber) {
   for (const exercise of unit.exercises || []) {
     if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
   }
-  return { kind: "curriculum_unit", language: "fr", level: "A2",
+  return { kind: "curriculum_unit", language: "it", level: "A1",
     context: { previousVocabIds: [], knownVocabIds: [] }, unit };
 }
 function reviewFor(item) {
@@ -50,7 +50,7 @@ function reviewFor(item) {
   };
 }
 function assemblyReport() {
-  const batch = { kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+  const batch = { kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [proposal(41), proposal(42)] };
   const reviewFiles = batch.proposals.map(item => ({ fileName: item.unit.id + ".json", review: reviewFor(item) }));
   return assembleReviewedCurriculumBatchFromReviewFiles({ batch, reviewFiles });
@@ -116,7 +116,7 @@ test("CLI writes manifest, gate report and unit files only under releases artifa
     const unit = JSON.parse(await readFile(join(candidate, "unit-041.json"), "utf8"));
     const gate = JSON.parse(await readFile(join(candidate, "gate-report.json"), "utf8"));
     assert.equal(manifest.units.length, 2);
-    assert.equal(unit.unit.id, "fr_a2_u41");
+    assert.equal(unit.unit.id, "it_a1_u41");
     assert.equal(gate.assemblyReport.status, "passed");
     assert.equal(gate.revalidation.status, "passed");
     assert.equal(await readFile(join(candidate, "README.txt"), "utf8").then(v => v.includes("NO es una publicación")), true);

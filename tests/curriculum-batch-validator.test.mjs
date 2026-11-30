@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import "../languages/fr/curriculum/a2/units-37-40.js";
+import "../languages/it/curriculum/a1/units-01-03.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
 function proposal(unitNumber, targetOverride) {
-  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
   const oldIds = new Map();
   unit.unitNumber = unitNumber;
-  unit.id = "fr_a2_u" + unitNumber;
+  unit.id = "it_a1_u" + unitNumber;
   unit.vocab.forEach((word, index) => {
     const oldId = word.id;
     const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
@@ -29,7 +29,7 @@ function proposal(unitNumber, targetOverride) {
     if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
   }
   return {
-    kind: "curriculum_unit", language: "fr", level: "A2",
+    kind: "curriculum_unit", language: "it", level: "A1",
     context: { previousVocabIds: [], knownVocabIds: [] },
     unit
   };
@@ -40,7 +40,7 @@ test("validates multiple units and accumulates prior vocabulary context", () => 
   const second = proposal(42);
   second.unit.lessons[0].reviewVocabIds = [first.unit.vocab[0].id];
   const result = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [first, second]
   });
   assert.equal(result.unitReports.length, 2);
@@ -55,7 +55,7 @@ test("detects duplicate unit IDs, unit numbers and vocabulary IDs across proposa
   second.unit.unitNumber = first.unit.unitNumber;
   second.unit.vocab[0].id = first.unit.vocab[0].id;
   const result = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [first, second]
   });
   assert.equal(result.status, "needs_repair");
@@ -66,8 +66,8 @@ test("detects duplicate unit IDs, unit numbers and vocabulary IDs across proposa
 
 test("flags repeated normalized lemmas for editorial review without treating them as certain errors", () => {
   const result = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
-    proposals: [proposal(41, "École de Paris"), proposal(42, " école   de paris ")]
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
+    proposals: [proposal(41, "Scuola di Roma"), proposal(42, " scuola   di roma ")]
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_LEMMA_REUSED" && item.severity === "warning"));
   assert.equal(result.issues.filter(item => item.severity === "error").length, 0);
@@ -78,7 +78,7 @@ test("rejects batches outside the bounded contract and mixed language/level", ()
   const mixed = proposal(41);
   mixed.level = "B1";
   const result = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [mixed]
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_SCOPE_MISMATCH"));
@@ -89,7 +89,7 @@ test("allows review of prior-batch vocabulary but rejects forward references", (
   const second = proposal(42);
   second.unit.lessons[0].reviewVocabIds = [first.unit.vocab[0].id];
   const valid = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [first, second]
   });
   assert.equal(valid.unitReports[1].summary.errors, 0);
@@ -98,7 +98,7 @@ test("allows review of prior-batch vocabulary but rejects forward references", (
   const forwardSecond = proposal(42);
   forwardFirst.unit.lessons[0].reviewVocabIds = [forwardSecond.unit.vocab[0].id];
   const invalid = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [forwardFirst, forwardSecond]
   });
   assert.ok(invalid.unitReports[0].issues.some(item => item.code === "REVIEW_VOCAB_NOT_PREVIOUS"));

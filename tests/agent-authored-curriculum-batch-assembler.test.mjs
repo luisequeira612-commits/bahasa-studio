@@ -4,17 +4,17 @@ import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
-import "../languages/fr/curriculum/a2/units-37-40.js";
+import "../languages/it/curriculum/a1/units-01-03.js";
 import { assembleAgentAuthoredCurriculumBatch } from "../autonomous/curriculum/agent-authored-curriculum-batch-assembler.mjs";
 import { assembleAgentAuthoredCurriculumBatchArtifact } from "../scripts/assemble-agent-authored-curriculum-batch.mjs";
 
 function proposals() {
-  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   return [41, 42].map(unitNumber => {
     const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
     const oldIds = new Map();
     unit.unitNumber = unitNumber;
-    unit.id = "fr_a2_u" + unitNumber;
+    unit.id = "it_a1_u" + unitNumber;
     unit.vocab.forEach((word, index) => {
       const oldId = word.id;
       const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
@@ -31,7 +31,7 @@ function proposals() {
     for (const exercise of unit.exercises || []) {
       if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
     }
-    return { kind: "curriculum_unit", language: "fr", level: "A2",
+    return { kind: "curriculum_unit", language: "it", level: "A1",
       context: { previousVocabIds: [], knownVocabIds: [] }, unit };
   });
 }
@@ -40,7 +40,7 @@ function workflow() {
   return {
     kind: "bs_ads_curriculum_workflow",
     status: "ready_for_agent_execution",
-    scope: { language: "fr", variant: "Francés estándar", level: "A2", unitCount: 2 },
+    scope: { language: "it", variant: "Italiano estándar", level: "A1", unitCount: 2 },
     tasks: items.map(proposal => ({
       unitNumber: proposal.unit.unitNumber,
       unitId: proposal.unit.id,
@@ -58,7 +58,7 @@ test("pairs authored proposal files by unitId and restores workflow order", () =
   const result = assembleAgentAuthoredCurriculumBatch({ workflow: workflow(), proposalFiles: proposalFiles().reverse() });
   assert.equal(result.status, "ready_for_independent_review");
   assert.equal(result.gate, "authored_batch_assembled");
-  assert.deepEqual(result.batch.proposals.map(proposal => proposal.unit.id), ["fr_a2_u41", "fr_a2_u42"]);
+  assert.deepEqual(result.batch.proposals.map(proposal => proposal.unit.id), ["it_a1_u41", "it_a1_u42"]);
   assert.equal(result.batch.kind, "bs_ads_curriculum_batch");
   assert.equal(result.deterministicValidation, null);
   assert.equal(result.certification, "not_certified");
@@ -108,7 +108,7 @@ test("CLI writes ordered report and batch JSON under a unique workflow artifact 
     const report = JSON.parse(await readFile(join(root, result.report), "utf8"));
     const batch = JSON.parse(await readFile(join(root, result.batch), "utf8"));
     assert.equal(report.status, "ready_for_independent_review");
-    assert.deepEqual(batch.proposals.map(proposal => proposal.unit.id), ["fr_a2_u41", "fr_a2_u42"]);
+    assert.deepEqual(batch.proposals.map(proposal => proposal.unit.id), ["it_a1_u41", "it_a1_u42"]);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

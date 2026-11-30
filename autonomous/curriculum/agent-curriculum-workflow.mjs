@@ -1,3 +1,5 @@
+import { buildAgentBatchUnitBrief } from "./agent-batch-unit-brief.mjs";
+
 const MAX_UNITS = 20;
 const DEFAULT_MAX_PROMPT_CHARACTERS = 30000;
 const MAX_TOTAL_PROMPT_CHARACTERS = 500000;
@@ -55,6 +57,10 @@ function validateBatchBrief(batchBrief) {
       unitCount !== batchBrief.unitBriefs.length) {
     throw new TypeError("Batch scope is incomplete or inconsistent");
   }
+  if (batchBrief.scope.firstUnitNumber !== batchBrief.unitBriefs[0]?.unit?.unitNumber ||
+      batchBrief.scope.lastUnitNumber !== batchBrief.unitBriefs.at(-1)?.unit?.unitNumber) {
+    throw new TypeError("Batch scope unit-number boundaries do not match the ordered briefs");
+  }
   const seenIds = new Set();
   const seenNumbers = new Set();
   for (const [index, brief] of batchBrief.unitBriefs.entries()) {
@@ -83,6 +89,28 @@ function validateBatchBrief(batchBrief) {
   if (batchBrief.scope.firstUnitNumber !== batchBrief.unitBriefs[0].unit.unitNumber ||
       batchBrief.scope.lastUnitNumber !== batchBrief.unitBriefs.at(-1).unit.unitNumber) {
     throw new TypeError("Batch scope unit-number boundaries do not match the ordered briefs");
+  }
+
+  // Reuse the canonical brief validator instead of trusting an arbitrary
+  // JSON object merely because it claims to be ready for batch drafting.
+  let canonical;
+  try {
+    canonical = buildAgentBatchUnitBrief({ unitBriefs: batchBrief.unitBriefs });
+  } catch (error) {
+    // Preserve a stable, workflow-level uniqueness message while retaining
+    // the canonical builder's more specific duplicate-identity detail.
+    if (error instanceof TypeError && /^Duplicate unit (?:ID|number) in batch:/.test(error.message)) {
+      throw new TypeError("Unit IDs and numbers must be unique; " + error.message);
+    }
+    throw error;
+  }
+  if (canonical.scope.language !== language ||
+      canonical.scope.variant !== variant ||
+      canonical.scope.level !== level ||
+      canonical.scope.unitCount !== unitCount ||
+      canonical.scope.firstUnitNumber !== batchBrief.scope.firstUnitNumber ||
+      canonical.scope.lastUnitNumber !== batchBrief.scope.lastUnitNumber) {
+    throw new TypeError("Batch scope does not match the fully validated unit briefs");
   }
 }
 

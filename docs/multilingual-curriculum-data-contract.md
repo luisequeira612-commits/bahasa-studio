@@ -29,8 +29,9 @@ Los estados canónicos son:
 - `not_checked`: estado conservador por defecto. Puede conservar `sources: []` o no incluir `sources`.
 - `cross_checked`: requiere al menos dos fuentes secundarias independientes, registradas como objetos con `kind: 'secondary'`, `name`, `url` o `reference`, y `independent: true`. Deben identificar recursos distintos; la herramienta no puede determinar por sí sola si dos sitios son realmente independientes.
 - `verified_primary`: reservado exclusivamente al dueño. Debe registrar al menos una fuente `kind: 'primary'` identificable. El validador comprueba la presencia de evidencia, no quién asignó el estado ni si la fuente es correcta.
+- `corpus_documentation`: identifica documentación metodológica o técnica de un corpus. Es una clase de procedencia válida, pero no cuenta como fuente primaria lingüística ni como fuente secundaria independiente para elevar estados.
 
-Ejemplo de evidencia estructurada:
+Ejemplo de evidencia estructurada (la documentación de corpus puede registrarse con `kind: 'corpus_documentation'`, pero nunca satisface por sí sola los requisitos de `cross_checked` o `verified_primary`):
 
 ```js
 verification: {

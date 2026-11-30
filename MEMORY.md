@@ -1555,3 +1555,12 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - La corrección en la rama `bs-ads-corpus-documentation-evidence-20261130` añade `corpus_documentation` como tipo de procedencia válido en el validador, los briefs de unidad/lote y el tipo compartido.
 - Esta clase solo registra documentación metodológica/técnica: no se cuenta como fuente primaria lingüística ni como secundaria independiente para `cross_checked` o `verified_primary`.
 - Se añaden pruebas para validar su preservación y demostrar que no eleva estados. No hay cambios curriculares ni de runtime, descargas, red, ingestión, licencias aprobadas ni publicación.
+
+## 2026-11-30 — Francés B1 U31–U33 en PR de implementación
+
+- Base: main tras PR #1084, commit a5b26ec0fb4a9a7a856bf9c7c3ef3d8abe33e66f; validación post-merge: regresión 113/113, TypeScript, calidad offline y Pages en success.
+- Nuevo bloque propuesto: U31 objetivos y planificación; U32 prioridades y organización del tiempo; U33 problemas, obstáculos y soluciones.
+- Aporta 36 términos nuevos (not_checked), 15 lecciones explícitas (cinco por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; recuperación activa secuenciada dentro de cada unidad.
+- La prueba específica verifica progresión, referencias, modelos de escritura, tipos de ejercicio, duplicados exactos contra francés A1/A2/B1 U1–U30 y registro del manifiesto U1–U33/50. Los términos permanecen sin certificación lingüística.
+- Manifiesto mantiene draft:true; francés continúa available:false. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB, backup JSON v3, dependencias ni transmisión a proveedores externos.
+- Pendiente: CI y revisión del PR. No fusionar hasta checks verdes y ausencia de revisiones/hilos bloqueantes.

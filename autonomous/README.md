@@ -132,7 +132,7 @@ Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--o
 - La aprobación no se autentica mediante `actor: "human"`: cada ejecución que admita aprobación debe recibir `humanApprovalAuthorizer` desde el controlador de confianza de la aplicación. La función solo aprueba si ese callback confirma la acción; sin capacidad o con rechazo, falla de forma cerrada. El callback debe estar conectado a una interacción humana real y nunca exponerse a los agentes.
 - Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.
 
-- El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
+- El registro predeterminado conecta `curriculum-structure` con `scripts/validate-curriculum.mjs` y `unit-contract` con el validador de propuestas por unidad. Los identificadores `repository-tests`, `typecheck` y `offline-quality` requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
 
 
 ## Paquete de investigación lingüística desde Android
@@ -156,3 +156,15 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 - emitir un paquete con brechas pendientes.
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
+
+## Brief de autoría por lotes (fase de preparación)
+
+`autonomous/curriculum/agent-batch-unit-brief.mjs` combina entre 1 y 20 briefs individuales ya preparados en un contrato único para que un agente redacte un lote `bs_ads_curriculum_batch`. Exige mismo idioma/variante/nivel, identidad de unidades única y orden ascendente; advierte sobre lemas repetidos entre unidades sin bloquear automáticamente polisemia o reutilización pedagógica.
+
+```bash
+npm run autonomous:batch-brief -- --input artifacts/autonomous/unit-briefs.json
+```
+
+La entrada JSON contiene `unitBriefs` con briefs completos generados previamente por `buildAgentUnitBrief`. La salida predeterminada es `artifacts/autonomous/batch-unit-brief.json`. El CLI no investiga, genera lecciones, llama modelos ni escribe cursos.
+
+Desde Android también se puede usar **Actions → BS-ADS batch authoring brief** y descargar el artefacto resultante. El workflow recibe JSON como entrada, usa permisos `contents: read` y no persiste credenciales ni escribe en GitHub. La documentación completa está en [BS-ADS batch authoring](../docs/BS_ADS_AGENT_BATCH_AUTHORING.md).

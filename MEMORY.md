@@ -1,3 +1,8 @@
+## 2026-11-30 — Corrección de alcance tras PR #1097
+- La auditoría del árbol real de `main` confirmó que #1097 solo integró la prueba y documentación/estado; faltaban el módulo combinado, la CLI y el workflow anunciados. La prueba tampoco estaba incluida en `quality:tests`, por lo que los checks verdes de #1097 no ejecutaron esa prueba.
+- PR correctiva en curso: añadir el validador revisión→validación determinista, CLI, workflow manual Android y registrar la prueba en `quality:tests`. Mantener #1097 como fusionada, pero no considerar disponible su función hasta que esta corrección se integre.
+- No se modifican datos curriculares ni runtime; preservar `not_certified`, modo offline y salidas restringidas a `artifacts/autonomous/reviews/`.
+
 ## 2026-11-30 — BS-ADS PR #1097: ajuste de aserción tras CI
 - La primera regresión completa detectó un fallo solo en la prueba del hash desactualizado: el gate bloqueaba correctamente, pero el test buscaba el detalle en `reviewValidation.issues`; el contrato de lote coloca los hallazgos de cada unidad en `reviewValidation.unitReports[index].issues`.
 - Corrección limitada a la aserción del test; sin cambios al código de producción. CI debe repetirse completo antes de fusionar.

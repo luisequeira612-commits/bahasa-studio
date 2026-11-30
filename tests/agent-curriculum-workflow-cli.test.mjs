@@ -41,7 +41,20 @@ function unitBrief(unitNumber) {
 }
 
 function batchBrief() {
-  return { unitBriefs: [unitBrief(1), unitBrief(2)] };
+  return {
+    schemaVersion: 1,
+    kind: "bs_ads_agent_batch_unit_brief",
+    status: "ready_for_batch_drafting",
+    scope: {
+      language: "it",
+      variant: "Italiano estándar",
+      level: "A1",
+      unitCount: 2,
+      firstUnitNumber: 1,
+      lastUnitNumber: 2
+    },
+    unitBriefs: [unitBrief(1), unitBrief(2)]
+  };
 }
 
 test("creates a downloadable workflow artifact without provider or network calls", async () => {

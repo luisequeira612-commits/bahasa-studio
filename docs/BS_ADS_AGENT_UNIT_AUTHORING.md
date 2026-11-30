@@ -39,3 +39,16 @@ npm run validate:batch -- --input artifacts/proposals/<language>-<level>-batch.j
 El archivo debe tener `kind: "bs_ads_curriculum_batch"`, `language`, `level` y un array `proposals` de 1 a 20 objetos `curriculum_unit`. Cada propuesta conserva su propio `context`. El validador ejecuta el contrato individual de cada unidad y añade controles cruzados para IDs de unidad, números de unidad e IDs de vocabulario repetidos. También avisa si una forma léxica normalizada aparece en más de una unidad; esa alerta requiere revisión porque la polisemia o una función pedagógica distinta pueden justificar la repetición.
 
 El informe separa errores y advertencias por lote y por unidad. No cambia el JSON de entrada ni los archivos del curso, no asigna verificación lingüística y no aprueba licencias. El límite de 20 propuestas mantiene acotado el trabajo; para cualquier lote, conserva una propuesta JSON aislada y no la incorpores al curso hasta completar la revisión humana.
+
+
+## Validar la revisión editorial ligada a una propuesta
+
+Después de recibir una revisión, guarda el JSON con `proposalSha256` calculado sobre `JSON.stringify(proposal)` en UTF-8, la identidad de unidad y los diez criterios del workflow. Cada criterio declara `pass`, `needs_revision` o `unverified`; la evidencia usa `url`, `accessedAt` y `supports`. Un criterio `pass` sin evidencia no es aceptado.
+
+```bash
+npm run autonomous:review-validate -- --proposal artifacts/proposals/unit.json --review artifacts/reviews/unit-review.json
+```
+
+El informe se guarda bajo `artifacts/autonomous/reviews/`. Solo pasa a `ready_for_deterministic_validation` si los diez criterios están presentes una sola vez, ligados al hash exacto, con evidencia estructurada y sin hallazgos, bloqueos o preguntas pendientes. Errores de revisión requieren reparación; criterios no verificados, advertencias o metadatos inconsistentes exigen revisión humana.
+
+Este gate valida el contrato y la correspondencia con la propuesta; no prueba independencia real, corrección lingüística, adecuación MCER, exactitud de fuentes ni derechos de licencia. Nunca certifica ni publica una unidad.

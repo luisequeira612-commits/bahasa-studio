@@ -147,8 +147,10 @@ function buildReviewPrompt(brief, maxCharacters) {
     ...REVIEW_CRITERIA.map((criterion) => "- " + criterion),
     "",
     "## Formato de salida",
-    "- Devuelve JSON válido con kind=bs_ads_curriculum_review, unitId, language, level, overallStatus y criteria.",
-    "- Cada criterio debe incluir status (pass, needs_revision o unverified), findings y evidence.",
+    "- Devuelve JSON válido con kind=bs_ads_curriculum_review, proposalSha256, unitId, language, level, overallStatus y criteria.",
+    "- Copia proposalSha256 exactamente del marcador {{PROPOSAL_SHA256}}; no lo inventes ni lo recalcules.",
+    "- Cada criterio debe incluir id (uno de los criterios obligatorios), status (pass, needs_revision o unverified), findings y evidence.",
+    "- Cada evidencia debe incluir url HTTP(S) de la página exacta, accessedAt en formato YYYY-MM-DD o ISO UTC y supports con la afirmación respaldada. Un criterio pass necesita al menos una evidencia.",
     "- Cada finding debe incluir severity (error, warning o note), path, explanation y suggestedFix.",
     "- Añade blockingIssues, unresolvedQuestions y a conciseReviewerSummary.",
     "- overallStatus solo puede ser ready_for_deterministic_validation si no hay errores bloqueantes; no uses verified ni certified.",
@@ -158,6 +160,8 @@ function buildReviewPrompt(brief, maxCharacters) {
     briefJson,
     "",
     "## Propuesta que debes revisar",
+    "Hash SHA-256 del JSON compacto exacto de la propuesta: {{PROPOSAL_SHA256}}",
+    "",
     "{{CURRICULUM_UNIT_JSON}}"
   ].join("\n");
   if (prompt.length > maxCharacters) {

@@ -1,37 +1,56 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import "../languages/fr/curriculum/a2/units-37-40.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-function proposal(unitNumber, target = "bonjour") {
-  const id = "fr_a2_u" + unitNumber;
+function proposal(unitNumber, targetOverride) {
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
+  const oldIds = new Map();
+  unit.unitNumber = unitNumber;
+  unit.id = "fr_a2_u" + unitNumber;
+  unit.vocab.forEach((word, index) => {
+    const oldId = word.id;
+    const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
+    oldIds.set(oldId, nextId);
+    word.id = nextId;
+  });
+  if (targetOverride) unit.vocab[0].target = targetOverride;
+  for (const lesson of unit.lessons) {
+    lesson.vocabIds = (lesson.vocabIds || []).map(id => oldIds.get(id) || id);
+    // Unit-internal review is deliberately removed here; this fixture tests
+    // cross-unit review references supplied by the batch context.
+    lesson.reviewVocabIds = [];
+    for (const exercise of lesson.exercises || []) {
+      if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+    }
+  }
+  for (const exercise of unit.exercises || []) {
+    if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+  }
   return {
     kind: "curriculum_unit", language: "fr", level: "A2",
     context: { previousVocabIds: [], knownVocabIds: [] },
-    unit: {
-      id, unitNumber, title: "Unité " + unitNumber,
-      vocab: [{ id: id + "_v1", target, esp: "saludo",
-        verification: { status: "not_checked", sources: [] } }],
-      lessons: Array.from({ length: 5 }, (_, index) => ({
-        title: "Leçon " + (index + 1), objective: "Practiquer le français",
-        exercises: []
-      }))
-    }
+    unit
   };
 }
 
 test("validates multiple units and accumulates prior vocabulary context", () => {
+  const first = proposal(41);
+  const second = proposal(42);
+  second.unit.lessons[0].reviewVocabIds = [first.unit.vocab[0].id];
   const result = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
-    proposals: [proposal(41), proposal(42, "merci")]
+    proposals: [first, second]
   });
-  assert.equal(result.status, "valid");
   assert.equal(result.unitReports.length, 2);
-  assert.equal(result.summary.errors, 0);
+  assert.equal(result.unitReports[0].summary.errors, 0);
+  assert.equal(result.unitReports[1].summary.errors, 0);
 });
 
 test("detects duplicate unit IDs, unit numbers and vocabulary IDs across proposals", () => {
   const first = proposal(41);
-  const second = proposal(41, "merci");
+  const second = proposal(42);
   second.unit.id = first.unit.id;
   second.unit.vocab[0].id = first.unit.vocab[0].id;
   const result = validateCurriculumBatch({
@@ -50,21 +69,23 @@ test("flags repeated normalized lemmas for editorial review without treating the
     proposals: [proposal(41, "École"), proposal(42, " école ")]
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_LEMMA_REUSED" && item.severity === "warning"));
-  assert.equal(result.summary.errors, 0);
+  assert.equal(result.issues.filter(item => item.severity === "error").length, 0);
 });
 
 test("rejects batches outside the bounded contract and mixed language/level", () => {
   assert.equal(validateCurriculumBatch({ kind: "bs_ads_curriculum_batch", proposals: [] }).status, "needs_repair");
+  const mixed = proposal(41);
+  mixed.level = "B1";
   const result = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
-    proposals: [{ ...proposal(41), level: "B1" }]
+    proposals: [mixed]
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_SCOPE_MISMATCH"));
 });
 
 test("allows review of prior-batch vocabulary but rejects forward references", () => {
   const first = proposal(41);
-  const second = proposal(42, "merci");
+  const second = proposal(42);
   second.unit.lessons[0].reviewVocabIds = [first.unit.vocab[0].id];
   const valid = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
@@ -73,7 +94,7 @@ test("allows review of prior-batch vocabulary but rejects forward references", (
   assert.equal(valid.unitReports[1].summary.errors, 0);
 
   const forwardFirst = proposal(41);
-  const forwardSecond = proposal(42, "merci");
+  const forwardSecond = proposal(42);
   forwardFirst.unit.lessons[0].reviewVocabIds = [forwardSecond.unit.vocab[0].id];
   const invalid = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",

@@ -1594,10 +1594,20 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - CI post-merge: Regression #46364539980 success (113/113), Offline quality reports 10/10, TypeScript #46364539988 success y Pages #46364539619 success.
 - Manifiesto B1 registra U1–U39 de 50 y conserva `draft:true`; francés continúa `available:false`. Los 36 términos nuevos siguen `not_checked` y requieren revisión lingüística humana. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
-## 2026-11-30 — Francés B1 U40–U42 en preparación
+## 2026-11-30 — BS-ADS research batches y Francés B1 U40–U42 integrados
 
-- Nueva rama `feat/french-b1-u40-u42-main-20261130`, basada en `main` tras el merge de PR #1089 (`11bb2f8c65c9ecae3a89c90e609932e93f8545f6`).
-- U40 negociación de condiciones y compromisos; U41 ética y responsabilidad en organizaciones; U42 prevención de riesgos y planes de respuesta.
+- PR [#1091](https://github.com/luisequeira612-commits/bahasa-studio/pull/1091) incorporó el constructor de briefs de investigación por lotes, CLI y workflow manual para preparar research briefs de varias unidades en una ejecución. No genera contenido de curso, no ejecuta modelos externos ni publica. Merge commit `8159d373e61138bc214a2f4f759b5a2b440a761b`.
+- CI post-merge BS-ADS: Regression #46366290062 success (113/113), Offline quality reports 10/10, TypeScript #46366290054 success y Pages #46366288913 success.
+- PR [#1090](https://github.com/luisequeira612-commits/bahasa-studio/pull/1090) fusionada por squash: `83817f0549d29312285c1fa053738b02792fcc09`. U40 negociación de condiciones y compromisos; U41 ética y responsabilidad en organizaciones; U42 prevención de riesgos y planes de respuesta.
+- U40–U42: 36 términos (`not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad). Prueba final sin duplicados exactos frente a A1/A2/B1 U1–U39.
+- CI del HEAD PR `d13a47dfd25cffe59b1dc137167beddc9fecfb6c`: Regression #46365095484 success (113/113), Offline quality reports 10/10 y TypeScript #46365095445 success.
+- CI post-merge: Regression #46365453000 success (113/113), Offline quality reports 10/10, TypeScript #46365452988 success y Pages #46365451790 success.
+- Manifiesto B1 registra U1–U42 de 50; `draft:true`; francés `available:false`. Los términos siguen `not_checked` y requieren revisión lingüística humana. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
+## 2026-11-30 — Francés B1 U43–U45 en preparación
+
+- Nueva rama `feat/french-b1-u43-u45-main-20261130`, basada en `main` tras PR #1091 (`8159d373e61138bc214a2f4f759b5a2b440a761b`).
+- U43 verificación de información y evaluación de fuentes; U44 comunicación intercultural y prevención de malentendidos; U45 desafíos mundiales y cooperación internacional.
 - Propuesta: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos, recuperación progresiva y modelos de escritura.
-- Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U39 y manifiesto B1 U1–U42/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
+- Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U42 y manifiesto B1 U1–U45/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
 - Manifiesto conserva `draft:true`; francés sigue `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.

@@ -69,13 +69,13 @@ test('French B1 U16-U18 introduce no exact vocabulary duplicates against A1, A2 
  assert.deepEqual(fresh.filter(w=>existing.includes(w)),[]);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('French B1 manifest registers U1-U42 of a planned 50-unit draft',()=>{
+test('French B1 manifest registers U1-U45 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.B1;
  assert.equal(manifest.totalUnits,50);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:42},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:45},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='16-18'&&b.path.endsWith('units-16-18.js')));
 });

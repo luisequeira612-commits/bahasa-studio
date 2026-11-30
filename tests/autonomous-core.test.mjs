@@ -38,6 +38,27 @@ test("decomposes audit objectives into actionable read-only tasks", () => {
   assert.ok(plan.tasks.every((task) => task.status === "planned"));
 });
 
+test("decomposes linguistic source research into parallel evidence tasks and a gated synthesis", () => {
+  const plan = createPlan({
+    objective: "Investigar fuentes lingüísticas para ruso A1 con Tatoeba y diccionarios"
+  });
+  assert.equal(plan.executionMode, "planning_only");
+  assert.equal(plan.taskCount, 7);
+  assert.equal(plan.tasks[0].title, "Definir idioma, variante y alcance de investigación");
+  assert.equal(plan.tasks[1].title, "Seleccionar recursos candidatos del registro lingüístico");
+  const selectionId = plan.tasks[1].id;
+  assert.deepEqual(plan.tasks[2].dependsOn, [selectionId]);
+  assert.deepEqual(plan.tasks[3].dependsOn, [selectionId]);
+  assert.deepEqual(plan.tasks[4].dependsOn, [selectionId]);
+  assert.equal(plan.tasks[5].dependsOn.length, 3);
+  assert.equal(plan.tasks[5].risk, "medium");
+  assert.equal(plan.tasks[5].requiresHumanApproval, true);
+  assert.deepEqual(plan.tasks[6].dependsOn, [plan.tasks[5].id]);
+  assert.ok(plan.tasks.every((task) => task.status === "planned"));
+  assert.match(plan.tasks[4].description, /licencia del recurso o dataset exacto/);
+  assert.match(plan.tasks[6].description, /ingestionAllowed y publication deshabilitados/);
+});
+
 test("routes curriculum objectives to the curriculum-specific plan before generic audit or improvement", () => {
   for (const objective of [
     "Auditar el currículo de francés B1",

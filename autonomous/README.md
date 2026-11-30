@@ -143,3 +143,16 @@ El workflow **BS-ADS linguistic research packet** permite generar un paquete com
 3. Descargar el artefacto `bs-ads-<idioma>-research-packet`.
 
 Usa `contents: read`, checkout sin credenciales persistentes y no hace red lingüística, descargas de datasets ni commits. El paquete orienta la búsqueda; el agente debe abrir fuentes reales y registrar la URL exacta, fecha y licencia.
+
+
+## Planificación especializada de investigación lingüística
+
+Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, Wiktionary, Leipzig, OPUS o investigación léxica, el Planner genera siete tareas con un DAG explícito:
+- delimitar idioma, variante y tipos de evidencia;
+- seleccionar candidatos del registro;
+- investigar referencias lexicográficas/gramaticales y corpus en paralelo;
+- revisar licencia y reutilización;
+- triangular evidencia y documentar desacuerdos;
+- emitir un paquete con brechas pendientes.
+
+La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).

@@ -25,7 +25,98 @@ function buildSequentialTasks(definitions) {
   }));
 }
 
+function isLinguisticResearchObjective(objective) {
+  const normalized = objective.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  return /(?:fuentes? linguisticas?|diccionarios?|corpus|tatoeba|wiktionary|leipzig|opus|investigacion linguistica|vocabulario|lexico)/i.test(normalized);
+}
+
+function linguisticResearchTasks() {
+  return buildSequentialTasks([
+    {
+      title: "Definir idioma, variante y alcance de investigación",
+      description: "Fijar idioma objetivo, variante regional, sistema de escritura, nivel CEFR y tipo de contenido que se necesita. Separar necesidades de diccionario, gramática, pronunciación, frecuencia y ejemplos; registrar incertidumbres y no inferir cobertura por el nombre de una fuente.",
+      kind: "analysis", risk: "low", dependsOnTitles: [],
+      acceptanceCriteria: [
+        "El idioma y la variante objetivo están identificados o marcados como pendientes",
+        "Los tipos de evidencia necesarios están enumerados por separado",
+        "El alcance no presupone que una fuente cubra todas las variantes o niveles"
+      ]
+    },
+    {
+      title: "Seleccionar recursos candidatos del registro lingüístico",
+      description: "Consultar data/linguistic-source-registry.json y generar el paquete sources:plan para el idioma y los tipos de recurso pertinentes. Comprobar cobertura declarada, identificador del dataset y estado de revisión; tratar cada registro como candidato, no como aprobación.",
+      kind: "research", risk: "low",
+      dependsOnTitles: ["Definir idioma, variante y alcance de investigación"],
+      acceptanceCriteria: [
+        "Cada recurso candidato tiene ID, idioma o cobertura declarada y tipo de recurso",
+        "Los recursos bloqueados o no compatibles quedan excluidos",
+        "La cobertura mul se marca como pendiente de confirmar para el idioma concreto"
+      ]
+    },
+    {
+      title: "Investigar diccionarios, gramáticas y referencias de uso",
+      description: "Contrastar recursos lexicográficos y gramaticales relevantes. Registrar URL exacta, fecha de consulta, variante, alcance de cada afirmación y evidencia de forma, significado, registro y uso; no copiar definiciones ni ejemplos protegidos.",
+      kind: "research", risk: "low",
+      dependsOnTitles: ["Seleccionar recursos candidatos del registro lingüístico"],
+      acceptanceCriteria: [
+        "Cada afirmación léxica o gramatical tiene una referencia localizable y fecha real de consulta",
+        "La variante y el alcance de la evidencia están registrados",
+        "Las fuentes consultadas se distinguen de las fuentes solo sugeridas"
+      ]
+    },
+    {
+      title: "Investigar corpus, frecuencia y ejemplos paralelos",
+      description: "Examinar corpus y colecciones de oraciones para estimar frecuencia, colocaciones y uso contextual. Verificar que el idioma y la variante estén realmente presentes; registrar procedencia y condiciones de acceso sin descargar ni redistribuir datos no aprobados.",
+      kind: "research", risk: "low",
+      dependsOnTitles: ["Seleccionar recursos candidatos del registro lingüístico"],
+      acceptanceCriteria: [
+        "La cobertura real del idioma se comprueba en la fuente consultada",
+        "Frecuencia y ejemplos se registran como evidencias distintas",
+        "No se incorporan corpus ni ejemplos sin revisión de sus condiciones de uso"
+      ]
+    },
+    {
+      title: "Revisar licencias, atribución y permisos de reutilización",
+      description: "Evaluar la licencia del recurso o dataset exacto, versión, titular, atribución, uso comercial/no comercial, modificación y redistribución. No deducir permisos por acceso gratuito, por el nombre del proveedor ni por la licencia general de un sitio.",
+      kind: "compliance", risk: "medium",
+      dependsOnTitles: ["Seleccionar recursos candidatos del registro lingüístico"],
+      acceptanceCriteria: [
+        "La licencia se vincula al recurso y versión exactos",
+        "Atribución, modificación y redistribución están documentadas por separado",
+        "Los casos ambiguos permanecen bloqueados y requieren revisión humana"
+      ]
+    },
+    {
+      title: "Triangular candidatos léxicos y registrar evidencia",
+      description: "Comparar cada candidato con fuentes realmente independientes y adecuadas al tipo de afirmación. Registrar desacuerdos, variantes, frecuencia y límites de confianza; no convertir una coincidencia entre fuentes en certificación automática.",
+      kind: "analysis", risk: "medium",
+      dependsOnTitles: [
+        "Investigar diccionarios, gramáticas y referencias de uso",
+        "Investigar corpus, frecuencia y ejemplos paralelos",
+        "Revisar licencias, atribución y permisos de reutilización"
+      ],
+      acceptanceCriteria: [
+        "Cada candidato conserva fuente, URL, fecha, variante y categoría de evidencia",
+        "La independencia de las fuentes está justificada o marcada como no comprobada",
+        "Los desacuerdos y afirmaciones sin evidencia suficiente permanecen sin verificar"
+      ]
+    },
+    {
+      title: "Emitir paquete de investigación y brechas pendientes",
+      description: "Generar un paquete reproducible con recursos consultados, candidatos no verificados, evidencias, licencias, búsquedas pendientes y recomendaciones para la siguiente fase. Mantener ingestionAllowed y publication deshabilitados; no modificar cursos ni el banco léxico.",
+      kind: "planning", risk: "low",
+      dependsOnTitles: ["Triangular candidatos léxicos y registrar evidencia"],
+      acceptanceCriteria: [
+        "El paquete separa fuentes consultadas, sugeridas y descartadas con motivos",
+        "Los candidatos permanecen candidate_unverified y not_checked",
+        "No se activa ingestión, publicación ni modificación curricular"
+      ]
+    }
+  ]);
+}
+
 function defaultTasksForObjective(objective) {
+  if (isLinguisticResearchObjective(objective)) return linguisticResearchTasks();
   const curriculum = /\b(curr[ií]culo|idioma|lecci[oó]n|unidad|curso|nivel)\b/i.test(objective);
   const audit = !curriculum && /\b(auditar|auditor[ií]a|revisar|diagnosticar|detectar|estado actual|problemas)\b/i.test(objective);
   const improve = !curriculum && /\b(mejorar|optimizar|refactorizar|fortalecer|ampliar)\b/i.test(objective);

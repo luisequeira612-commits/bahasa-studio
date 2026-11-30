@@ -121,7 +121,8 @@ test("isolates concurrent finalization artifacts by run ID", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
-\ntest("does not create a handoff when review assembly is blocked", async () => {
+
+test("does not create a handoff when review assembly is blocked", async () => {
   const { root, unitId } = await fixtureRoot();
   try {
     await rm(join(root, "input/reviews", unitId + ".json"));

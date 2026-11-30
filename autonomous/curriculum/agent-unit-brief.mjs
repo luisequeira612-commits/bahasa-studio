@@ -125,7 +125,7 @@ export function buildAgentUnitBrief({
       requiredTopLevelFields: Object.freeze(["kind", "language", "level", "unit", "context"]),
       requiredUnitFields: Object.freeze(["id", "unitNumber", "vocab", "lessons", "exercises"]),
       lessons: Object.freeze({ min: 5, max: 6, eachRequires: Object.freeze(["title", "objective", "grammar", "exercises"]) }),
-      vocabulary: "Use only supplied candidate lemmas; create each unit.vocab item with the exact app schema (id, word, translation, verification). Map candidate evidence into verification: { status: \"not_checked\", sources: [{ name: sourceId, kind: sourceRole, url: pageUrl, accessedAt, supports, independent (only for secondary), license: { status: licenseStatus, url: licenseUrl when supplied } }] }. Keep not_checked; never promote evidence to cross_checked or verified_primary. Create stable, unique IDs and original contextual Spanish glosses.",
+      vocabulary: "Use only supplied candidate lemmas; create each unit.vocab item with the exact app schema: { id, target: lemma, esp: gloss, verification }. Map evidence into verification: { status: \"not_checked\", sources: [{ name: sourceId, kind: sourceRole, url: pageUrl, accessedAt, supports, independent: true only for secondary sources, license: { status: licenseStatus, url: licenseUrl when supplied } }] }. If licenseStatus is open, identify the actual license name or URL; do not infer it. Keep not_checked; never promote evidence to cross_checked or verified_primary. Create stable, unique IDs and original contextual Spanish glosses.",
       context: "Copy previousVocabIds and knownVocabIds exactly; never invent earlier vocabulary.",
       compatibility: "Match the existing curriculum unit schema and exercise types; do not add runtime fields or change storage formats."
     }),
@@ -134,7 +134,7 @@ export function buildAgentUnitBrief({
       "Use the supplied research candidates as leads only. They are not linguistically certified; map evidence fields to the existing verification-contract schema and preserve not_checked.",
       "Do not copy dictionary definitions, corpus sentences, translations or copyrighted examples. Write original examples and exercises.",
       "Plan 5-6 genuinely distinct lessons with measurable objectives, progressive vocabulary introduction and contextual retrieval of earlier vocabulary.",
-      "Use the app's existing exercise structures and stable vocabulary references; do not create unresolved or duplicate IDs.",
+      "Use the app's existing lesson, exercise and vocabulary structures exactly: vocabulary uses id/target/esp/verification; lessons and exercises must follow the existing validator contract. Use stable references and do not create unresolved or duplicate IDs.",
       "Keep the unit identity, language, level and unit number exactly as supplied.",
       "Return the complete proposal and a concise editorial note listing uncertain meanings, grammar, register, regional usage and unresolved evidence.",
       "Run npm run validate:proposal -- --input <relative-json-path> in a local checkout; fix deterministic errors and rerun. Do not claim this validates linguistic naturalness or CEFR alignment.",

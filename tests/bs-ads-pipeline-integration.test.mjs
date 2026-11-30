@@ -152,7 +152,7 @@ test("connects research, authoring assembly, hash-bound review, gates and human 
   assert.equal(handoff.status, "ready_for_human_integration_review");
   assert.equal(handoff.manifest.summary.unitCount, 1);
   assert.deepEqual(
-    handoff.files.filter(file => /^unit-\\d{3}\\.json$/.test(file.fileName)).map(file => file.fileName),
+    handoff.files.filter(file => /^unit-\d{3}\.json$/.test(file.fileName)).map(file => file.fileName),
     ["unit-001.json"]
   );
   assert.equal(handoff.humanApprovalRequired, true);

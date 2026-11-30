@@ -131,6 +131,7 @@ test("CLI rejects traversal and symlinked review directories/files", async () =>
   try {
     await mkdir(join(root, "input"), { recursive: true });
     await writeFile(join(root, "input/batch.json"), JSON.stringify(batch()), "utf8");
+    await mkdir(join(root, "input/reviews"), { recursive: true });
     await symlink(join(root, "input/batch.json"), join(root, "input/batch-link.json"));
     await assert.rejects(assembleReviewedCurriculumBatchArtifact({
       root, batchPath: "input/batch-link.json", reviewsDirectory: "input/reviews"

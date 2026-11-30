@@ -50,7 +50,8 @@ function validateEvidence(candidate, index) {
       sourceRole: item.sourceRole,
       ...(item.sourceRole === "secondary" ? { independent: true } : {}),
       licenseStatus: item.licenseStatus,
-      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),\n      ...(item.licenseName ? { licenseName: item.licenseName } : {}),
+      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),
+      ...(item.licenseName ? { licenseName: item.licenseName } : {}),
       supports: Object.freeze([...new Set(item.supports)])
     });
   });

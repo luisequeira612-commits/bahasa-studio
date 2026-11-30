@@ -9,6 +9,21 @@ import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent
 import { validateReviewedCurriculumBatch } from "../autonomous/verification/reviewed-curriculum-batch-validator.mjs";
 import { runReviewedCurriculumBatchValidationCli } from "../scripts/validate-reviewed-curriculum-batch.mjs";
 
+function ensureExerciseCoverage(unit) {
+  const vocabId = unit.vocab[0].id;
+  const templates = [
+    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
+  ];
+  unit.exercises = Array.from({ length: 14 }, (_, index) => {
+    const template = templates[index % templates.length];
+    return { ...template, prompt: template.prompt + " " + (index + 1), vocabId };
+  });
+  return unit;
+}
+
 function proposal(unitNumber = 41) {
   const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
@@ -33,7 +48,7 @@ function proposal(unitNumber = 41) {
   }
   return {
     kind: "curriculum_unit", language: "it", level: "A1",
-    context: { previousVocabIds: [], knownVocabIds: [] }, unit
+    context: { previousVocabIds: [], knownVocabIds: [] }, unit: ensureExerciseCoverage(unit)
   };
 }
 

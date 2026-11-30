@@ -61,3 +61,23 @@ test("rejects batches outside the bounded contract and mixed language/level", ()
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_SCOPE_MISMATCH"));
 });
+
+test("allows review of prior-batch vocabulary but rejects forward references", () => {
+  const first = proposal(41);
+  const second = proposal(42, "merci");
+  second.unit.lessons[0].reviewVocabIds = [first.unit.vocab[0].id];
+  const valid = validateCurriculumBatch({
+    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    proposals: [first, second]
+  });
+  assert.equal(valid.unitReports[1].summary.errors, 0);
+
+  const forwardFirst = proposal(41);
+  const forwardSecond = proposal(42, "merci");
+  forwardFirst.unit.lessons[0].reviewVocabIds = [forwardSecond.unit.vocab[0].id];
+  const invalid = validateCurriculumBatch({
+    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    proposals: [forwardFirst, forwardSecond]
+  });
+  assert.ok(invalid.unitReports[0].issues.some(item => item.code === "REVIEW_VOCAB_NOT_PREVIOUS"));
+});

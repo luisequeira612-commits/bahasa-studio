@@ -1,3 +1,9 @@
+## 2026-11-30 — BS-ADS workflow móvil: correcciones tras primera regresión
+
+- La primera regresión detectó dos fallos en las pruebas nuevas: el guard de rutas rechazaba el propio directorio de salida permitido y el fixture de brief inválido no cumplía el esquema mínimo esperado por la prueba.
+- Corregidos ambos en commits `4bfa91b` y `44dcfb5`: el guard permite igualdad solo al verificar el directorio de salida real; la prueba usa ahora un batch brief estructuralmente identificable pero con 0 unidades.
+- Revalidación pendiente en HEAD `44dcfb5`; no fusionar hasta Regression, TypeScript y Offline quality reports verdes y sin bloqueos.
+
 ## 2026-11-30 — BS-ADS: generación móvil del paquete de autoría curricular (en PR)
 
 - Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`: añade CLI `npm run autonomous:curriculum-workflow -- --input <ruta>` para convertir un `bs_ads_agent_batch_unit_brief` validado en prompts de autoría y revisión independiente por unidad, contrato de ensamblaje y quality gate.

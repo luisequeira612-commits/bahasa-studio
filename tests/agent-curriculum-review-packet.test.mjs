@@ -64,6 +64,11 @@ test("rejects wrong count, order, identity, title and mixed scope", () => {
   const wrongScope = batch();
   wrongScope.language = "fr";
   assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: workflow(), batch: wrongScope }), /matching the workflow scope/);
+  const duplicate = workflow();
+  duplicate.tasks[1] = { ...duplicate.tasks[0] };
+  const duplicateBatch = batch();
+  duplicateBatch.proposals[1] = structuredClone(duplicateBatch.proposals[0]);
+  assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: duplicate, batch: duplicateBatch }), /ordered workflow unit/);
 });
 
 test("rejects missing or duplicate review prompt markers", () => {
@@ -128,6 +133,24 @@ test("CLI rejects repository path traversal and external symlinks", async () => 
     await assert.rejects(buildAgentCurriculumReviewPacketArtifact({
       root, workflowPath: "workflow.json", batchPath: "linked.json"
     }), /resolve inside the repository/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
+test("CLI rejects a review prompt directory symlink that escapes the artifact root", async () => {
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-review-packet-link-"));
+  const outside = await mkdtemp(join(tmpdir(), "bs-ads-review-packet-outside-dir-"));
+  try {
+    await mkdir(join(root, "input"), { recursive: true });
+    await writeFile(join(root, "input/workflow.json"), JSON.stringify(workflow()), "utf8");
+    await writeFile(join(root, "input/batch.json"), JSON.stringify(batch()), "utf8");
+    await mkdir(join(root, "artifacts/autonomous/reviews/prompt-pack"), { recursive: true });
+    await symlink(outside, join(root, "artifacts/autonomous/reviews/prompt-pack/123456789"));
+    await assert.rejects(buildAgentCurriculumReviewPacketArtifact({
+      root, workflowPath: "input/workflow.json", batchPath: "input/batch.json", runId: "123456789"
+    }), /Prompt pack directory/);
   } finally {
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });

@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-human-integration-handoff-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-human-integration-handoff-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   package:

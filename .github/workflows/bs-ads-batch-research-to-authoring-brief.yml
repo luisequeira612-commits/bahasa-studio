@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-batch-research-to-authoring-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-batch-research-to-authoring-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build:

@@ -16,8 +16,9 @@ El nombre de archivo no determina la unidad; se usa `proposal.unit.id`.
 1. Guarda el workflow JSON y cada propuesta JSON en una carpeta de la misma rama.
 2. Abre Actions → **BS-ADS assemble authored curriculum batch** → Run workflow.
 3. Introduce la ruta del workflow y del directorio de propuestas.
-4. Descarga `bs-ads-authored-curriculum-batch-assembly`.
-5. Si el estado es `ready_for_independent_review`, usa `curriculum-batch.json` como entrada del generador de prompts de revisión hash-bound.
+4. Para hacer ambos pasos en una sola ejecución, abre Actions → **BS-ADS authoring to hash-bound review packet** → Run workflow.
+5. Introduce la misma ruta del workflow y el directorio de propuestas. Descarga el artefacto `bs-ads-authoring-to-review-<run-id>`: contiene el informe de ensamblaje, el batch y, solo si el ensamblaje pasa, el paquete JSON de revisión hash-bound y los prompts TXT por unidad.
+6. Si prefieres ejecutar solo el ensamblaje, conserva el workflow **BS-ADS assemble authored curriculum batch** descrito abajo.
 
 CLI:
 

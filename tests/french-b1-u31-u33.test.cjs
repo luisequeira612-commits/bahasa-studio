@@ -39,7 +39,7 @@ test('French B1 U31-U33 have five progressive lessons, twelve new terms and sixt
   assert.deepEqual([...new Set(unit.exercises.map(e=>e.type))].sort(),['mc','order','translate_es_target','write']);
   for(const exercise of unit.exercises)assert.ok(ids.has(exercise.vocabId));
   for(const exercise of unit.exercises.filter(e=>e.type==='order')){
-   assert.notDeepEqual(exercise.words,exercise.correctOrder);
+   assert.notEqual(JSON.stringify(exercise.words),JSON.stringify(exercise.correctOrder));
    assert.deepEqual([...exercise.words].sort(),[...exercise.correctOrder].sort());
    assert.ok(!exercise.prompt.includes(exercise.correctOrder.join(' ')),unit.id+' leaks the ordering answer');
   }

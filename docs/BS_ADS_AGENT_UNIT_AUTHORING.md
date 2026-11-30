@@ -26,3 +26,16 @@ El agente devuelve un objeto con `kind: "curriculum_unit"`, `language`, `level`,
 - Sin proveedor de IA, claves, backend, red ni descargas activadas por este builder.
 - Sin escrituras o publicación por el agente como resultado de generar el brief.
 - Los ejemplos y glosas deben ser originales; no copiar definiciones o corpus protegidos.
+
+
+## Validar lotes de unidades (10 propuestas u otros lotes)
+
+Para revisar varias unidades nuevas juntas, sin incorporarlas al curso:
+
+```bash
+npm run validate:batch -- --input artifacts/proposals/french-a2-pilot.json
+```
+
+El archivo debe tener `kind: "bs_ads_curriculum_batch"`, `language`, `level` y un array `proposals` de 1 a 20 objetos `curriculum_unit`. Cada propuesta conserva su propio `context`. El validador ejecuta el contrato individual de cada unidad y añade controles cruzados para IDs de unidad, números de unidad e IDs de vocabulario repetidos. También avisa si una forma léxica normalizada aparece en más de una unidad; esa alerta requiere revisión porque la polisemia o una función pedagógica distinta pueden justificar la repetición.
+
+El informe separa errores y advertencias por lote y por unidad. No cambia el JSON de entrada ni los archivos del curso, no asigna verificación lingüística y no aprueba licencias. El límite de 20 propuestas mantiene acotado el trabajo; para el piloto de diez unidades, utiliza una sola propuesta de lote y conserva la rama aislada.

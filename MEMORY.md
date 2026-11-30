@@ -1466,3 +1466,5 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 ## BS-ADS — auditor de evidencias lingüísticas (2026-11-29)
 - Tras integrar #1069, rama `bs-ads/evidence-triangulation-audit-20261129` añade auditor offline de metadatos para señalar fuentes secundarias declaradas independientes que comparten hostname y afirmaciones requeridas sin fuente declarada.
 - No puede probar independencia, exactitud lingüística, actualidad ni derechos de licencia. Siempre requiere revisión humana; no realiza red ni ingestión.
+
+- CI de PR #1070 detectó una aserción frágil por orden de hallazgos; la prueba ahora busca el código de independencia y verifica también el hallazgo de cobertura faltante. Cambio de prueba `9bab0a3`; pendiente CI completo.

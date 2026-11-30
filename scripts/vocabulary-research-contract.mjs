@@ -76,7 +76,7 @@ export function auditVocabularyResearchEvidence(verification, { requiredClaims =
   const uniqueLocators = new Set(records.map(source => {
     if (validHttpUrl(source.url)) {
       const url = new URL(source.url);
-      return url.origin.toLowerCase() + url.pathname.replace(/\\/+$/, "") + url.search + url.hash;
+      return url.origin.toLowerCase() + url.pathname.replace(/\/+$/, "") + url.search + url.hash;
     }
     return nonEmpty(source.reference) ? source.reference.trim().normalize("NFC").toLowerCase() : null;
   }).filter(Boolean));

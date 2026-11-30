@@ -23,22 +23,33 @@ function validateEvidence(candidate, index) {
   }
   const evidence = candidate.evidence.map((item, evidenceIndex) => {
     if (!isRecord(item) || !nonEmpty(item.sourceId) || !nonEmpty(item.pageUrl) ||
-        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||\n        !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||\n        (item.sourceRole === "secondary" && item.independent !== true) || !Array.isArray(item.supports) ||\n        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl)) ||
-        item.supports.length === 0 || item.supports.some(type => !EVIDENCE_TYPES.has(type))) {
+        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||
+        !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||
+        (item.sourceRole === "secondary" && item.independent !== true) ||
+        !Array.isArray(item.supports) || item.supports.length === 0 ||
+        item.supports.some(type => !EVIDENCE_TYPES.has(type)) ||
+        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl))) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);
     }
-    let url;
-    try { url = new URL(item.pageUrl); } catch {
-      throw new TypeError("Evidence page URL must be HTTP(S)");
-    }
-    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
-      throw new TypeError("Evidence page URL must be HTTP(S) without credentials");
+    for (const [label, value] of [["page", item.pageUrl], ["license", item.licenseUrl]]) {
+      if (value === undefined) continue;
+      let url;
+      try { url = new URL(value); } catch {
+        throw new TypeError(label + " URL must be HTTP(S)");
+      }
+      if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
+        throw new TypeError(label + " URL must be HTTP(S) without credentials");
+      }
     }
     return Object.freeze({
       sourceId: item.sourceId,
       pageUrl: item.pageUrl,
       accessedAt: item.accessedAt,
+      sourceRole: item.sourceRole,
+      ...(item.sourceRole === "secondary" ? { independent: true } : {}),
+      licenseStatus: item.licenseStatus,
+      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),
       supports: Object.freeze([...new Set(item.supports)])
     });
   });

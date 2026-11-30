@@ -47,7 +47,7 @@ export function createVerifiedRepairPacket({ task, verification } = {}) {
     throw new Error("A failed verification must identify at least one failed criterion");
   }
 
-  const proposalJson = JSON.stringify(task.result ?? null);
+  const proposalJson = JSON.stringify(task.result?.proposal ?? null);
   const retryAvailable = task.attempts < task.maxAttempts;
   return Object.freeze({
     schemaVersion: 1,

@@ -9,7 +9,53 @@ import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent
 import { validateReviewedCurriculumBatch } from "../autonomous/verification/reviewed-curriculum-batch-validator.mjs";
 import { runReviewedCurriculumBatchValidationCli } from "../scripts/validate-reviewed-curriculum-batch.mjs";
 
-function proposal(unitNumber = 41) {
+function ensureExerciseCoverage(unit) {
+  const vocabId = unit.vocab[0].id;
+  const templates = [
+    { category: "multiple_choice", type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { category: "translation", type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { category: "ordering", type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { category: "writing", type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
+  ];
+  const lessonExercises = () => (Array.isArray(unit.lessons) ? unit.lessons.flatMap(lesson =>
+    Array.isArray(lesson.exercises) ? lesson.exercises : []
+  ) : []);
+  while (lessonExercises().length > 18) {
+    const lesson = [...(unit.lessons || [])].reverse().find(item =>
+      Array.isArray(item.exercises) && item.exercises.length > 1
+    );
+    if (!lesson) break;
+    lesson.exercises.pop();
+  }
+  const present = new Set(lessonExercises().map(exercise => {
+    if (exercise.type === "mc") return "multiple_choice";
+    if (exercise.type === "translate_es_target") return "translation";
+    if (exercise.type === "order") return "ordering";
+    if (exercise.type === "listen") return "listening";
+    if (["write", "writing", "production", "produce"].includes(exercise.type)) return "writing";
+    return null;
+  }).filter(Boolean));
+  unit.exercises = [];
+  let sequence = 1;
+  const add = template => unit.exercises.push({
+    type: template.type,
+    prompt: template.prompt + " " + sequence++,
+    vocabId,
+    ...Object.fromEntries(Object.entries(template).filter(([key]) =>
+      !["category", "type", "prompt"].includes(key)
+    ))
+  });
+  for (const template of templates) {
+    if (!present.has(template.category)) {
+      add(template);
+      present.add(template.category);
+    }
+  }
+  while (lessonExercises().length + unit.exercises.length < 14) {
+    add(templates[(sequence - 1) % templates.length]);
+  }
+  return unit;
+}function proposal(unitNumber = 41) {
   const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
   const oldIds = new Map();
@@ -33,7 +79,7 @@ function proposal(unitNumber = 41) {
   }
   return {
     kind: "curriculum_unit", language: "it", level: "A1",
-    context: { previousVocabIds: [], knownVocabIds: [] }, unit
+    context: { previousVocabIds: [], knownVocabIds: [] }, unit: ensureExerciseCoverage(unit)
   };
 }
 

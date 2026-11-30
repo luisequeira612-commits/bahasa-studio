@@ -26,6 +26,42 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
+const REQUIRED_EXERCISE_CATEGORIES = Object.freeze({
+  mc: "multiple_choice",
+  translate_es_target: "translation",
+  order: "ordering",
+  listen: "listening"
+});
+
+function collectUnitExercises(unit) {
+  const exercises = Array.isArray(unit.exercises) ? [...unit.exercises] : [];
+  for (const lesson of Array.isArray(unit.lessons) ? unit.lessons : []) {
+    if (isRecord(lesson) && Array.isArray(lesson.exercises)) exercises.push(...lesson.exercises);
+  }
+  return exercises;
+}
+
+function exerciseCategory(type) {
+  if (Object.hasOwn(REQUIRED_EXERCISE_CATEGORIES, type)) return REQUIRED_EXERCISE_CATEGORIES[type];
+  if (["write", "writing", "production", "produce"].includes(type)) return "writing";
+  return null;
+}
+
+function estimatedExerciseAnswer(exercise) {
+  if (Array.isArray(exercise.correctOrder)) return exercise.correctOrder.join(" ");
+  if (typeof exercise.modelAnswer === "string") return exercise.modelAnswer;
+  if (typeof exercise.answer === "string") return exercise.answer;
+  if (Number.isInteger(exercise.answer) && Array.isArray(exercise.options)) {
+    return String(exercise.options[exercise.answer] ?? "");
+  }
+  return "";
+}
+
+function isEstimatedFullSentence(exercise) {
+  const answer = estimatedExerciseAnswer(exercise).trim();
+  return answer.length > 0 && answer.split(/\s+/).filter(Boolean).length >= 2;
+}
+
 function validIdList(value, label, issues) {
   if (!Array.isArray(value)) {
     addIssue(issues, "error", "AUTHORING_CONTEXT_INVALID", "context." + label,
@@ -141,6 +177,35 @@ export function validateUnitContract(proposal) {
   if (lessonCount < 5 || lessonCount > 6) {
     addIssue(issues, "error", "LESSON_COUNT_OUT_OF_RANGE", "unit.lessons",
       "Cada unidad nueva debe contener entre 5 y 6 lecciones explícitas; se encontraron " + lessonCount + ".");
+  }
+
+  const unitExercises = collectUnitExercises(unit);
+  if (unitExercises.length < 14 || unitExercises.length > 22) {
+    addIssue(issues, "error", "UNIT_EXERCISE_COUNT_OUT_OF_RANGE", "unit.exercises",
+      "Cada unidad nueva debe contener entre 14 y 22 ejercicios sumando los ejercicios de unidad y de lección; se encontraron " + unitExercises.length + ".");
+  }
+  const exerciseCategories = new Set(unitExercises
+    .filter(isRecord)
+    .map(exercise => exerciseCategory(exercise.type))
+    .filter(Boolean));
+  if (exerciseCategories.size < 4) {
+    addIssue(issues, "error", "UNIT_EXERCISE_TYPE_DIVERSITY_LOW", "unit.exercises",
+      "Cada unidad nueva debe cubrir al menos cuatro modalidades: opción múltiple, traducción, ordenación, escucha o escritura; se detectaron " + exerciseCategories.size + ".");
+  }
+  const sentenceEstimate = unitExercises.filter(exercise =>
+    isRecord(exercise) && isEstimatedFullSentence(exercise)
+  ).length;
+  if (sentenceEstimate < 5) {
+    addIssue(issues, "warning", "UNIT_FULL_SENTENCE_ESTIMATE_LOW", "unit.exercises",
+      "La estimación estructural detectó menos de cinco respuestas de dos o más palabras (" + sentenceEstimate + "); revisa manualmente las frases completas.");
+  }
+  const guidedProduction = unitExercises.some(exercise =>
+    isRecord(exercise) && ["write", "writing", "production", "produce"].includes(exercise.type) &&
+    typeof exercise.hint === "string" && exercise.hint.trim()
+  );
+  if (!guidedProduction) {
+    addIssue(issues, "warning", "UNIT_GUIDED_PRODUCTION_MISSING", "unit.exercises",
+      "No se detectó una actividad de producción escrita con una pista hint; comprueba si existe producción original guiada.");
   }
 
   const lessonTitles = new Set();

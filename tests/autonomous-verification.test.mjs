@@ -105,6 +105,19 @@ test("default registry executes the existing curriculum validator read-only and 
 });
 
 function authoringUnit(lessonCount = 5) {
+  const exercise = (index) => {
+    const common = { prompt: "Práctica " + index, vocabId: "v1" };
+    switch (index % 4) {
+      case 0:
+        return { ...common, type: "mc", options: ["Eu moro em Managua", "Outra resposta"], answer: 0 };
+      case 1:
+        return { ...common, type: "translate_es_target", answer: "Eu moro em Managua" };
+      case 2:
+        return { ...common, type: "order", words: ["Eu", "moro", "em", "Managua"], correctOrder: ["Eu", "moro", "em", "Managua"] };
+      default:
+        return { ...common, type: "write", modelAnswer: "Eu moro em Managua", hint: "Escreve uma frase sobre onde moras." };
+    }
+  };
   return {
     id: "a1_u1", unitNumber: 1,
     vocab: [{ id: "v1", target: "olá", esp: "hola" }],
@@ -114,7 +127,7 @@ function authoringUnit(lessonCount = 5) {
       grammar: "Explicación " + (index + 1),
       exercises: [{ type: "mc", prompt: "¿Qué significa olá?", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }]
     })),
-    exercises: [{ type: "order", prompt: "Ordena", words: ["Eu", "sou"], correctOrder: ["Eu", "sou"], vocabId: "v1" }]
+    exercises: Array.from({ length: 14 }, (_, index) => exercise(index))
   };
 }
 
@@ -136,6 +149,43 @@ test("unit-contract accepts five or six lessons and rejects out-of-range lesson 
     const report = validateUnitContract(authoringProposal({ unit: authoringUnit(count) }));
     assert.ok(report.issues.some((item) => item.code === "LESSON_COUNT_OUT_OF_RANGE"));
   }
+});
+
+test("unit-contract enforces 14-22 exercises across unit and lesson activities", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const tooFew = authoringUnit();
+  tooFew.exercises = tooFew.exercises.slice(0, 8);
+  const fewReport = validateUnitContract(authoringProposal({ unit: tooFew }));
+  assert.ok(fewReport.issues.some(item => item.code === "UNIT_EXERCISE_COUNT_OUT_OF_RANGE"));
+  const tooMany = authoringUnit();
+  tooMany.exercises = Array.from({ length: 18 }, (_, index) => ({
+    type: "mc", prompt: "Pregunta " + index, options: ["respuesta correcta", "otra"], answer: 0, vocabId: "v1"
+  }));
+  const manyReport = validateUnitContract(authoringProposal({ unit: tooMany }));
+  assert.ok(manyReport.issues.some(item => item.code === "UNIT_EXERCISE_COUNT_OUT_OF_RANGE"));
+});
+
+test("unit-contract requires four distinct curriculum exercise modalities", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.exercises = candidate.exercises.map(exercise => ({ ...exercise, type: "mc" }));
+  candidate.lessons = candidate.lessons.map(lesson => ({
+    ...lesson, exercises: lesson.exercises.map(exercise => ({ ...exercise, type: "mc" }))
+  }));
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.ok(report.issues.some(item => item.code === "UNIT_EXERCISE_TYPE_DIVERSITY_LOW"));
+  assert.equal(report.summary.errors > 0, true);
+});
+
+test("unit-contract flags uncertain sentence-count and guided-production heuristics as warnings", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.exercises = Array.from({ length: 14 }, (_, index) => ({
+    type: "mc", prompt: "Pregunta " + index, options: ["hola", "adiós"], answer: 0, vocabId: "v1"
+  }));
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.ok(report.issues.some(item => item.code === "UNIT_FULL_SENTENCE_ESTIMATE_LOW" && item.severity === "warning"));
+  assert.ok(report.issues.some(item => item.code === "UNIT_GUIDED_PRODUCTION_MISSING" && item.severity === "warning"));
 });
 
 test("unit-contract warns on duplicate lesson objectives after Unicode and whitespace normalization", async () => {

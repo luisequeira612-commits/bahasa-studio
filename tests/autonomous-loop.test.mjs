@@ -325,6 +325,19 @@ test("rejects Project Memory with invalid source hashes", () => {
 });
 
 
+function unitExerciseFixture(vocabId) {
+  const templates = [
+    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
+  ];
+  return Array.from({ length: 14 }, (_, index) => {
+    const template = templates[index % templates.length];
+    return { ...template, prompt: template.prompt + " " + (index + 1), vocabId };
+  });
+}
+
 test("validates a structured curriculum proposal through the real Autonomous Loop and default registry", async () => {
   const criterion = "La unidad cumple el contrato de autoría";
   const candidate = {
@@ -338,7 +351,7 @@ test("validates a structured curriculum proposal through the real Autonomous Loo
         grammar: "Uso básico",
         exercises: [{ type: "mc", prompt: "¿Qué significa ciao?", options: ["hola", "adiós"], answer: 0, vocabId: "ciao" }]
       })),
-      exercises: [{ type: "order", prompt: "Ordena", words: ["Io", "sono"], correctOrder: ["Io", "sono"], vocabId: "ciao" }]
+      exercises: unitExerciseFixture("ciao")
     },
     context: { previousVocabIds: [], knownVocabIds: [] }
   };
@@ -380,7 +393,7 @@ test("passes failed validation evidence and the previous structured proposal to 
       lessons: Array.from({ length: lessonCount }, (_, index) => ({
         title: "Lezione " + (index + 1), objective: "Saludar", grammar: "Uso básico", exercises: []
       })),
-      exercises: []
+      exercises: unitExerciseFixture("ciao")
     },
     context: { previousVocabIds: [], knownVocabIds: [] }
   });

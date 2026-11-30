@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { createVerificationEngine } from "../autonomous/verification/verification-engine.mjs";
 import {
@@ -138,6 +139,8 @@ test("creates an evidence-bound repair packet when deterministic verification fa
   const retryTask = getReadyAgentTasks(run)[0];
   assert.equal(retryTask.id, "audit-01");
   assert.equal(retryTask.repairContext.packet.taskId, "audit-01");
+  assert.equal(item.repairPacket.proposalSha256,
+    createHash("sha256").update(JSON.stringify({ claim: "unverified" }), "utf8").digest("hex"));
   assert.deepEqual(retryTask.repairContext.previousProposal, { claim: "unverified" });
   assert.equal(retryTask.repairContext.packet.failedCriteria[0].evidenceSha256,
     item.repairPacket.failedCriteria[0].evidenceSha256);

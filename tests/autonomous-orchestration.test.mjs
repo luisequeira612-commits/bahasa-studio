@@ -135,6 +135,12 @@ test("creates an evidence-bound repair packet when deterministic verification fa
   assert.equal(item.repairPacket.repairContract.mayUseNetwork, false);
   assert.equal(item.repairPacket.repairContract.mayPublishOrMerge, false);
   assert.equal(item.repairPacket.certification, "not_certified");
+  const retryTask = getReadyAgentTasks(run)[0];
+  assert.equal(retryTask.id, "audit-01");
+  assert.equal(retryTask.repairContext.packet.taskId, "audit-01");
+  assert.deepEqual(retryTask.repairContext.previousProposal, { claim: "unverified" });
+  assert.equal(retryTask.repairContext.packet.failedCriteria[0].evidenceSha256,
+    item.repairPacket.failedCriteria[0].evidenceSha256);
 });
 
 test("stops repair retries and requests human review after the final failed verification", async () => {

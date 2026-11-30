@@ -3,7 +3,6 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateUnitContract } from "../autonomous/verification/unit-contract-validator.mjs";
 import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
-import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 function parseArgs(argv) {
   const args = { input: null, help: false };

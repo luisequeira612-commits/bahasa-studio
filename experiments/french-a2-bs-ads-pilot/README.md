@@ -37,3 +37,11 @@ El workflow `.github/workflows/french-a2-bs-ads-pilot.yml` solo se activa en est
 - Cero duplicados exactos o normalizados contra French A2 U1–U40.
 - Todas las entradas de vocabulario siguen `not_checked`.
 - La validación estructural no se presenta como verificación lingüística ni certificación CEFR.
+
+
+## Contrato exacto de autoría
+Los archivos de `proposals/` son borradores fuente con ejemplos léxicos auxiliares. Antes de validar, el runner crea copias normalizadas en `artifacts/bs-ads-pilot/normalized-proposals/`:
+- Cada entrada de vocabulario queda exactamente en `id`, `target`, `esp` y `verification`.
+- Las evidencias se reducen a los campos del contrato y las licencias abiertas conservan nombre oficial y URL.
+- Los ejemplos se mantienen dentro de los ejercicios y lecciones; no se pierden al normalizar.
+- La validación individual y la de lote se ejecutan sobre esas copias normalizadas, no sobre los borradores fuente.

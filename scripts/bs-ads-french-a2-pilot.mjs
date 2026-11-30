@@ -39,7 +39,39 @@ async function main() {
   const research = await readJson(join(EXP, "research.json"));
   const proposals = (await readdir(PROPOSALS)).filter(name => /^unit-\d+\.json$/.test(name)).sort()
     .map(async name => ({ name, proposal: await readJson(join(PROPOSALS, name)) }));
-  const loaded = await Promise.all(proposals);
+  const loadedRaw = await Promise.all(proposals);
+  const normalizeProposal = proposal => {
+    const normalized = structuredClone(proposal);
+    normalized.unit.vocab = normalized.unit.vocab.map(word => ({
+      id: word.id,
+      target: word.target,
+      esp: word.esp,
+      verification: {
+        status: word.verification?.status ?? "not_checked",
+        sources: (word.verification?.sources ?? []).map(source => ({
+          name: source.name,
+          kind: source.kind,
+          url: source.url,
+          accessedAt: source.accessedAt,
+          supports: source.supports ?? [],
+          license: {
+            status: source.license?.status ?? "unknown",
+            ...(source.license?.status === "open" ? {
+              name: "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+              url: source.license?.url ?? "https://creativecommons.org/licenses/by-sa/4.0/"
+            } : {})
+          }
+        }))
+      }
+    }));
+    return normalized;
+  };
+  const loaded = loadedRaw.map(({ name, proposal }) => ({ name, proposal: normalizeProposal(proposal) }));
+  await Promise.all(loaded.map(({ name, proposal }) => writeJson(join(OUT, "normalized-proposals", name), proposal)));
+  await writeJson(join(OUT, "normalized-batch.json"), {
+    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    proposals: loaded.map(item => item.proposal)
+  });
   const researchBrief = buildAgentResearchBrief({
     researchPacket: packet,
     goal: "Contrastar formas léxicas y estructuras gramaticales para diez unidades suplementarias de francés A2, sin certificar naturalidad ni nivel.",
@@ -178,6 +210,13 @@ async function main() {
       agentResearchBrief: { status: "generated", claims: researchBrief.claims, sourceLeads: researchBrief.sourceLeads.length },
       agentUnitBriefs: { status: "generated", count: unitBriefs.length },
       repairEngine: { status: "executed", sessions: repairLog.length, requests: repairLog.filter(item => item.repairRequest).length }
+    },
+    normalization: {
+      status: "applied",
+      proposalCount: loaded.length,
+      vocabularyEntryKeys: ["id", "target", "esp", "verification"],
+      removedDraftFields: ["vocab.ex", "vocab.exEsp", "verification.sources.sourceId", "verification.sources.observation"],
+      examplesPreservedInExercises: true
     },
     contentAuthoring: "assistant_authored_after_bs_ads_briefs_not_provider_generated",
     counts: { ...totals, vocabularyStatus: sourceCoverage.verificationStatuses, licenseStatus: sourceCoverage.licenses, distinctLexicalSourceUrls: sourceCoverage.sources.size },

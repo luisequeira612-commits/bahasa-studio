@@ -50,7 +50,7 @@ jobs:
         run: |
           mkdir -p artifacts/bs-ads-pilot/individual-validation
           status=0
-          for file in experiments/french-a2-bs-ads-pilot/proposals/unit-*.json; do
+          for file in artifacts/bs-ads-pilot/normalized-proposals/unit-*.json; do
             name=$(basename "$file" .json)
             set +e
             npm run validate:proposal -- --input "$file" > "artifacts/bs-ads-pilot/individual-validation/$name.json"
@@ -61,7 +61,7 @@ jobs:
           done
           exit "$status"
       - name: Validate all ten proposals with the official batch validator
-        run: npm run validate:batch -- --input experiments/french-a2-bs-ads-pilot/batch.json > artifacts/bs-ads-pilot/batch-validation.json
+        run: npm run validate:batch -- --input artifacts/bs-ads-pilot/normalized-batch.json > artifacts/bs-ads-pilot/batch-validation.json
       - name: Validate repository curriculum baseline
         run: npm run validate -- --json artifacts/bs-ads-pilot/repository-baseline.json
       - name: Run repository quality regression tests

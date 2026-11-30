@@ -5,8 +5,14 @@ import { assembleReviewedCurriculumBatchArtifact } from "./assemble-reviewed-cur
 import { buildCurriculumHumanIntegrationHandoffArtifact } from "./build-curriculum-human-integration-handoff.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const REVIEW_OUTPUT = "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json";
-const HANDOFF_OUTPUT = "artifacts/autonomous/releases/handoff-report.json";
+const REVIEW_OUTPUT_ROOT = "artifacts/autonomous/reviews/reviewed-batches";
+const HANDOFF_OUTPUT_ROOT = "artifacts/autonomous/releases/handoff";
+let generatedRunSequence = 0;
+
+function createRunId() {
+  generatedRunSequence += 1;
+  return String(process.pid) + String(Date.now()) + String(generatedRunSequence);
+}
 
 function parseArgs(argv) {
   const args = {};
@@ -42,11 +48,17 @@ export async function finalizeReviewedCurriculumBatch({
   reviewsDirectory,
   runId
 } = {}) {
+  if (runId !== undefined && (typeof runId !== "string" || !/^\\d{1,30}$/.test(runId))) {
+    throw new TypeError("runId must contain 1-30 decimal digits");
+  }
+  const effectiveRunId = runId ?? createRunId();
+  const reviewOutput = REVIEW_OUTPUT_ROOT + "/" + effectiveRunId + "/reviewed-curriculum-batch-assembly.json";
+  const handoffOutput = HANDOFF_OUTPUT_ROOT + "/" + effectiveRunId + "/handoff-report.json";
   const assembly = await assembleReviewedCurriculumBatchArtifact({
     root,
     batchPath,
     reviewsDirectory,
-    outputPath: REVIEW_OUTPUT
+    outputPath: reviewOutput
   });
 
   if (assembly.status !== "passed") {
@@ -60,9 +72,9 @@ export async function finalizeReviewedCurriculumBatch({
 
   const handoff = await buildCurriculumHumanIntegrationHandoffArtifact({
     root,
-    assemblyReportPath: REVIEW_OUTPUT,
-    runId,
-    outputPath: HANDOFF_OUTPUT
+    assemblyReportPath: reviewOutput,
+    runId: effectiveRunId,
+    outputPath: handoffOutput
   });
 
   return {

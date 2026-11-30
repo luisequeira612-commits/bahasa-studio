@@ -159,8 +159,8 @@ export function validateVocabularyResearchEvidence(verification, basePath = "ver
       add(issues, strict ? "error" : "warning", "VOCAB_SOURCE_LICENSE_URL_INVALID", at + ".license.url",
         "La URL de la licencia debe ser HTTP(S).");
     } else if (source.license.status === "open" && !nonEmpty(source.license.name) && !validHttpUrl(source.license.url)) {
-      add(issues, strict ? "error" : "warning", "VOCAB_SOURCE_OPEN_LICENSE_UNSPECIFIED", at + ".license",
-        "Una licencia abierta debe identificar el nombre o la URL de la licencia.");
+      add(issues, "error", "VOCAB_SOURCE_OPEN_LICENSE_UNSPECIFIED", at + ".license",
+        "Una licencia marcada como open debe identificar el nombre o la URL de la licencia; si no se puede identificar, usa unknown.");
     }
   });
 

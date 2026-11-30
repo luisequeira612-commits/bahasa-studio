@@ -1,12 +1,10 @@
-## 2026-11-29 — BS-ADS #1081 integrado; Francés B1 U22–U24 en preparación
+## 2026-11-30 — Francés B1 U22–U24 integrado; U25–U27 en PR #1083
 
-- PR #1081 integrada por squash tras CI completo del HEAD `1b68c131eea127c7c6111c639522ba4b80165183`; merge commit: `136d4c3a48002c2e117613935442b6c22814ec62`.
-- BS-ADS `buildAgentCurriculumWorkflow` prepara prompts de autoría/revisión por unidad, pero no genera contenido ni ejecuta proveedores. Orquestador `planning_only`; OpenRouter Free desactivado; sin transmisión externa.
-- Rama antigua `feat/french-b1-u22-u24-20261129` estaba divergida y 22 commits detrás de main; no se fusiona. Contenido recuperado a rama nueva `feat/french-b1-u22-u24-main-20261129`, basada en merge #1081.
-- Francés B1 U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria. Añade 36 términos, 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos y producción guiada. Se refinan `un compteur communicant`, `une rénovation énergétique` y `un don en nature`.
-- Test `tests/french-b1-u22-u24.test.cjs` incorporado a `quality:tests`; cubre estructura, progresión, recuperación, referencias, ejercicios, respuestas modelo y duplicados exactos frente a A1/A2/B1 U1–U21.
-- Manifiesto B1 U1–U24/50, `draft:true`; francés sigue `available:false`. Los 36 términos nuevos quedan `not_checked`; referencias ADEME y HCR se usaron como contexto, no como certificación individual.
-- Sin cambios a runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. CI pendiente.
+- PR [#1082](https://github.com/luisequeira612-commits/bahasa-studio/pull/1082) integrada por squash en `main`: `a4e4955f49cf01bc1e021c5deb6e981143a5bc77`. La regresión post-merge #46354509023 completó sus 113 pasos y Offline quality reports terminó success; TypeScript y Pages también se verificaron verdes.
+- Francés B1 U1–U24/50 sigue `draft:true`; francés continúa `available:false`. Los 36 términos de U22–U24 permanecen `not_checked`.
+- PR [#1083](https://github.com/luisequeira612-commits/bahasa-studio/pull/1083), rama `feat/french-b1-u25-u27-main-20261129`, añade U25 derechos del consumidor y garantías; U26 seguros y siniestros; U27 fiscalidad cotidiana y presupuesto público. Añade 36 términos, 15 lecciones explícitas (cinco por unidad) y 48 ejercicios (16 por unidad), con recuperación activa y cuatro tipos de ejercicio.
+- Test específico compara duplicados exactos frente a francés A1, A2 y B1 U1–U24. Los 36 términos nuevos siguen `not_checked`; las referencias jurídicas/fiscales se limitan al contexto francés y no constituyen asesoramiento universal.
+- PR #1083 pendiente de CI completo y revisión final. Mantener `draft:true`, `available:false`; no tocar runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 2026-11-29 — BS-ADS: flujo reutilizable de autoría curricular (#1081 integrado)
 

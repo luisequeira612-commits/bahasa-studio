@@ -1,3 +1,19 @@
+## 2026-11-30 — Francés B1 U25–U27 en PR #1083
+
+- PR [#1082](https://github.com/luisequeira612-commits/bahasa-studio/pull/1082) integrada por squash en `main`, merge commit `a4e4955f49cf01bc1e021c5deb6e981143a5bc77`. CI post-merge #46354509023: regresión 113/113 y Offline quality reports success; TypeScript y Pages también verificados verdes.
+- Francés B1 U1–U24 de 50 está integrado como borrador; `draft:true`, francés `available:false`. U22 alimentación responsable y consumo local; U23 energía y eficiencia de edificios; U24 solidaridad y acción humanitaria.
+- PR [#1083](https://github.com/luisequeira612-commits/bahasa-studio/pull/1083), rama `feat/french-b1-u25-u27-main-20261129`, añade:
+  - U25: derechos del consumidor y garantías.
+  - U26: seguros, declaración de siniestros y peritación.
+  - U27: fiscalidad cotidiana y presupuesto público.
+- Lote: 36 términos (12 por unidad), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad); cuatro tipos de ejercicio, escritura guiada y recuperación activa espaciada. Los 36 términos permanecen `not_checked`.
+- Test `tests/french-b1-u25-u27.test.cjs` valida estructura, secuencia, recuperación, ejercicios, modelos de respuesta y duplicados exactos frente a A1/A2/B1 U1–U24; incorporado a `quality:tests`.
+- Los ejemplos de garantías, seguros e impuestos emplean terminología del contexto francés; no presentar plazos o reglas fiscales como universales ni como asesoramiento jurídico.
+- CI de PR #1083 pendiente. No fusionar hasta que regresión completa, Offline quality reports y TypeScript estén en success, sin revisiones ni hilos bloqueantes. Mantener francés `available:false` y B1 `draft:true`.
+- Sin cambios a runtime, UI, Service Worker, audio, IndexedDB v1, backup JSON v3 ni dependencias.
+
+---
+
 ## 2026-11-29 — BS-ADS #1081 integrado; Francés B1 U22–U24 en nueva rama
 
 - PR #1081 se fusionó por squash tras CI completo en el HEAD final `1b68c131eea127c7c6111c639522ba4b80165183`; merge commit en `main`: `136d4c3a48002c2e117613935442b6c22814ec62`.

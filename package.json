@@ -49,6 +49,7 @@
     "autonomous:review-packet": "node scripts/build-agent-curriculum-review-packet.mjs",
     "autonomous:reviewed-batch-assemble": "node scripts/assemble-reviewed-curriculum-batch.mjs",
     "autonomous:curriculum-handoff": "node scripts/build-curriculum-human-integration-handoff.mjs",
+    "autonomous:reviewed-batch-finalize": "node scripts/finalize-reviewed-curriculum-batch.mjs",
     "autonomous:author-batch-assemble": "node scripts/assemble-agent-authored-curriculum-batch.mjs"
   }
 }

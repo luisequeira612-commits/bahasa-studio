@@ -42,9 +42,27 @@ El resultado contiene, por unidad:
 
 ## Límites y garantías
 
-Este builder prepara prompts; no genera texto por sí solo, no llama a proveedores, no navega, no transmite prompts, no escribe archivos, no crea ramas ni publica contenido. No añade dependencias. El proveedor OpenRouter Free continúa desactivado y requiere autorización explícita independiente para cualquier procesamiento externo.
+El builder prepara prompts; no genera texto por sí solo, no llama a proveedores, no navega ni transmite prompts. La CLI escribe únicamente el JSON de workflow generado dentro de `artifacts/autonomous/workflows/`; el workflow de GitHub Actions sube ese archivo como artefacto temporal y no hace commits ni modifica cursos. No crea ramas ni publica contenido. No añade dependencias. OpenRouter Free continúa desactivado y requiere autorización explícita independiente para cualquier procesamiento externo.
 
 La revisión asistida por IA tampoco equivale a certificación lingüística oficial. Los validadores estructurales comprueban contratos y consistencia, no la verdad de una traducción ni la naturalidad de una frase. Ningún resultado se marca como certificado automáticamente.
+
+
+
+## Uso desde Android mediante GitHub Actions
+
+1. Guarda el JSON de entrada generado por `npm run autonomous:batch-brief -- --input <ruta>` en una rama del repositorio, por ejemplo `artifacts/autonomous/input/italian-a1-u04-u06.json`.
+2. En GitHub, abre **Actions → BS-ADS curriculum authoring workflow → Run workflow**.
+3. Selecciona esa misma rama y escribe la ruta relativa exacta del JSON en `input_path`.
+4. Cuando termine el workflow, descarga el artefacto **bs-ads-curriculum-workflow** desde el resumen de la ejecución.
+5. El JSON descargado contiene un prompt de autoría y otro de revisión independiente por unidad, más el contrato de ensamblaje y las puertas de calidad.
+
+CLI equivalente:
+
+```bash
+npm run autonomous:curriculum-workflow -- --input artifacts/autonomous/input/italian-a1-u04-u06.json
+```
+
+La entrada debe ser un `bs_ads_agent_batch_unit_brief` válido. El generador limita el tamaño de entrada, rechaza rutas fuera del repositorio (incluidos enlaces simbólicos externos) y solo escribe bajo `artifacts/autonomous/workflows/`. El workflow manual usa `contents: read`, checkout sin credenciales persistentes y retención de artefactos de 14 días. No llama a IA ni a fuentes externas: la autoría y revisión siguen siendo pasos explícitos realizados por agentes autorizados.
 
 ## CLI y pruebas
 

@@ -34,7 +34,7 @@ test('French B1 U22-U24 have five sequential lessons, twelve new words and sixte
    for(const id of l.reviewVocabIds)assert.ok(exercised.has(id),u.id+' does not actively retrieve '+id);
    for(const id of l.vocabIds){assert.ok(!introduced.has(id));introduced.add(id);}
   }
-  assert.deepEqual([...introduced],u.vocab.map(w=>w.id));
+  assert.deepEqual([...introduced],[...u.vocab].map(w=>w.id));
   assert.deepEqual([...new Set(u.exercises.map(e=>e.type))].sort(),['mc','order','translate_es_target','write']);
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId));
   for(const e of u.exercises.filter(e=>e.type==='order')){

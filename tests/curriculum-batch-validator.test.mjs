@@ -18,8 +18,6 @@ function proposal(unitNumber, targetOverride) {
   if (targetOverride) unit.vocab[0].target = targetOverride;
   for (const lesson of unit.lessons) {
     lesson.vocabIds = (lesson.vocabIds || []).map(id => oldIds.get(id) || id);
-    // Unit-internal review is deliberately removed here; this fixture tests
-    // cross-unit review references supplied by the batch context.
     lesson.reviewVocabIds = [];
     for (const exercise of lesson.exercises || []) {
       if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
@@ -102,4 +100,34 @@ test("allows review of prior-batch vocabulary but rejects forward references", (
     proposals: [forwardFirst, forwardSecond]
   });
   assert.ok(invalid.unitReports[0].issues.some(item => item.code === "REVIEW_VOCAB_NOT_PREVIOUS"));
+});
+
+test("rejects vocabulary from later units declared as previous or known", () => {
+  const first = proposal(41);
+  const second = proposal(42);
+  const futureId = second.unit.vocab[0].id;
+  first.context.previousVocabIds = [futureId];
+  first.context.knownVocabIds = [futureId];
+  const result = validateCurriculumBatch({
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
+    proposals: [first, second]
+  });
+  assert.equal(result.status, "needs_repair");
+  assert.ok(result.issues.some(item =>
+    item.code === "BATCH_FUTURE_VOCAB_CONTEXT" &&
+    item.path === "proposals[0].context.previousVocabIds[0]"
+  ));
+  assert.ok(result.issues.some(item =>
+    item.code === "BATCH_FUTURE_VOCAB_CONTEXT" &&
+    item.path === "proposals[0].context.knownVocabIds[0]"
+  ));
+});
+
+test("requires batch proposals to remain in strictly increasing unit-number order", () => {
+  const result = validateCurriculumBatch({
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
+    proposals: [proposal(42), proposal(41)]
+  });
+  assert.equal(result.status, "needs_repair");
+  assert.ok(result.issues.some(item => item.code === "BATCH_UNIT_ORDER_INVALID"));
 });

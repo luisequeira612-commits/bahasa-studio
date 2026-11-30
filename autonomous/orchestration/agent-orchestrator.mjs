@@ -158,7 +158,17 @@ export function getReadyAgentTasks(run, limit = 1) {
       task.dependsOn.every((id) => run.tasks.find((candidate) => candidate.id === id)?.status === "completed"))
     .sort((a, b) => a.order - b.order)
     .slice(0, Math.min(limit, capacity))
-    .map((task) => ({ id: task.id, role: task.role, title: task.title, capabilities: { ...task.capabilities } }));
+    .map((task) => ({
+      id: task.id,
+      role: task.role,
+      title: task.title,
+      capabilities: { ...task.capabilities },
+      repairContext: task.repairPacket ? {
+        packet: JSON.parse(JSON.stringify(task.repairPacket)),
+        previousProposal: task.result?.proposal === undefined
+          ? null : JSON.parse(JSON.stringify(task.result.proposal))
+      } : null
+    }));
 }
 
 export function startAgentTask(run, taskId) {

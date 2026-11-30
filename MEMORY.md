@@ -1,11 +1,12 @@
-## 2026-11-30 — Estado actualizado de BS-ADS y Francés B1
+## 2026-11-30 — BS-ADS: revisión editorial ligada a la propuesta
 
-- PR [#1088](https://github.com/luisequeira612-commits/bahasa-studio/pull/1088) fusionada en `main`, merge commit `1505c89d03fed285970b09012c5722dba71eb709`: workflow móvil de autoría curricular desde un brief de lote ya preparado. Genera prompts; no llama modelos ni crea cursos.
-- PR [#1089](https://github.com/luisequeira612-commits/bahasa-studio/pull/1089) fusionada en `main`, merge commit `11bb2f8c65c9ecae3a89c90e609932e93f8545f6`: Francés B1 U37–U39.
-- PR [#1090](https://github.com/luisequeira612-commits/bahasa-studio/pull/1090) fusionada en `main`, merge commit `83817f0549d29312285c1fa053738b02792fcc09`: Francés B1 U40–U42. B1 queda en U1–U42/50 como borrador (`draft:true`); francés continúa deshabilitado (`available:false`) y el vocabulario nuevo permanece `not_checked`.
-- Nueva PR [#1091](https://github.com/luisequeira612-commits/bahasa-studio/pull/1091), rama `feat/bs-ads-batch-research-brief-20261130`: preparar briefs de investigación separados para 1–20 unidades del mismo idioma/variante/nivel desde un único paquete local de fuentes. Incluye contrato, CLI, workflow manual Android, tests y documentación.
-- El generador solo crea tareas/artefactos: cero red/proveedores, sin scraping, descargas, copia de contenido, ejecución de prompts, ingestión, escritura curricular ni publicación. Fuentes del registro son pistas, no evidencia; candidatos `candidate_unverified` / `not_checked`, con revisión humana obligatoria.
-- Mantener el piloto francés A2 cancelado sin reactivarlo. Una sola PR de implementación abierta a la vez; no modificar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- PR #1091 integrada en `main` por squash: `8159d373e61138bc214a2f4f759b5a2b440a761b`; PR #1094 integrada por squash: `0793ab042dca6e46b8f2df827de2800072277b12`.
+- #1094 añade el puente entre resultados de investigación ya consultados y el contrato `bs_ads_agent_unit_brief`. Exige URL exacta, fecha real, rol de fuente, claims, observación, independencia declarada y licencia; no navega ni escribe cursos.
+- CI post-merge de #1094 sobre `0793ab042dca6e46b8f2df827de2800072277b12`: Regression #46370090067 success, TypeScript #46370090014 success y Pages #46370088583 success.
+- Francés B1: U1–U48 de 50 en `main`, mantiene `draft:true`; francés continúa `available:false`. Vocabulario nuevo sigue `not_checked`. El piloto francés A2 de diez unidades sigue cancelado.
+- Nueva rama `bs-ads-curriculum-review-gate-20261130`: validador de revisión editorial que exige los diez criterios, vincula revisión y propuesta mediante SHA-256, valida evidencia/fechas/URLs y separa `revision_required` de `human_review_required`. Incluye CLI, pruebas y documentación.
+- El gate solo valida estructura y correspondencia de hash: no demuestra independencia real, exactitud lingüística, adecuación MCER ni derechos de licencia. No escribe cursos, no llama proveedores, no hace red ni publica.
+- Restricciones: una PR de implementación a la vez; no tocar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
 

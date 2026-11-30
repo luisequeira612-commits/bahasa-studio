@@ -71,6 +71,17 @@ function ensureExerciseCoverage(unit) {
   }
   return unit;
 }
+function curriculumUnitFixture() {
+  const source = readFileSync(
+    new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8"
+  );
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox, { timeout: 5000 });
+  const unit = structuredClone(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units[0]);
+  unit.lessons = unit.lessons.map(lesson => ({ ...lesson, reviewVocabIds: [] }));
+  return ensureExerciseCoverage(unit);
+}
+
 function pipelineFixture() {
   const unit = curriculumUnitFixture();
   const task = {

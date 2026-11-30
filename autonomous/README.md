@@ -157,6 +157,16 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
+## Ensamblar propuestas de autoría sin copiar JSON manualmente
+
+Después de que el agente autor devuelva un archivo `curriculum_unit` por unidad, reúne los archivos en una carpeta y genera el batch en el orden original del workflow:
+
+```bash
+npm run autonomous:author-batch-assemble -- --workflow artifacts/autonomous/workflows/curriculum-workflow-from-research.json --proposals-dir artifacts/autonomous/input/proposals
+```
+
+Desde Android: **Actions → BS-ADS assemble authored curriculum batch**. El ensamblador empareja por `unitId`, verifica idioma/nivel/número/ID/título y produce `curriculum-batch.json` solo si todas las unidades coinciden. Ese batch alimenta directamente el generador de prompts de revisión hash-bound.
+
 ## Paquete final para integración humana
 
 Después de que el ensamblador entregue un informe `passed`, crea un paquete descargable con un JSON por unidad, manifiesto de hashes y el informe original de gates:

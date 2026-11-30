@@ -1497,3 +1497,8 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 - Las fallas de validadores de estructura/contrato/repositorio/typecheck se asignan a implementer; offline-quality en tareas de investigación/auditoría se asigna a researcher.
 - verifier permanece como responsable de reverificación independiente. El cambio de rol solo afecta al agente que prepara la propuesta revisada y no concede capacidades de escritura, ejecución, red o merge.
 - Las rutas se calculan con IDs de validadores permitidos y el tipo de tarea; no se interpretan instrucciones desde la evidencia.
+
+
+## Corrección de estado — 2026-11-30 (supersede notas anteriores)
+
+Las entradas históricas que describen #1074 como “en preparación/pendiente”, #1075 como pendiente o #1076 como pendiente están obsoletas y quedan supersedidas por este registro: #1074, #1075 y #1076 están fusionadas en main. #1074 integra el brief de autoría; #1075 exige identificar el nombre o URL de la licencia cuando el estado se declara open; #1076 integra validación por lotes de 1–20 propuestas del mismo idioma y nivel. La validación estructural no certifica exactitud lingüística, nivel MCER, independencia real de fuentes ni derechos de reutilización. Próximo hito: piloto aislado de 10 unidades nuevas de francés A2, sin alterar las 40 existentes ni publicar/activar el contenido.

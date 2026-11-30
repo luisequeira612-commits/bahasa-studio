@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-hash-bound-review-prompts-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-hash-bound-review-prompts-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build:

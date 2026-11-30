@@ -1,0 +1,40 @@
+name: BS-ADS batch authoring brief
+
+on:
+  workflow_dispatch:
+    inputs:
+      unit_briefs_json:
+        description: "JSON object with unitBriefs (1–20 existing BS-ADS unit briefs; max GitHub input size applies)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-batch-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository without persistent credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare input artifact
+        env:
+          UNIT_BRIEFS_JSON: ${{ inputs.unit_briefs_json }}
+        run: |
+          mkdir -p artifacts/autonomous
+          node --input-type=module -e 'import { writeFile } from "node:fs/promises"; await writeFile("artifacts/autonomous/input.json", process.env.UNIT_BRIEFS_JSON ?? "", "utf8");'
+      - name: Build batch authoring brief
+        run: npm run autonomous:batch-brief -- --input artifacts/autonomous/input.json
+      - name: Upload generated brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-batch-authoring-brief
+          path: artifacts/autonomous/batch-unit-brief.json
+          if-no-files-found: error
+          retention-days: 14

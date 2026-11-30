@@ -1,0 +1,63 @@
+name: BS-ADS finalize reviewed batch and prepare human handoff
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_path:
+        description: Repository-relative path to the authored bs_ads_curriculum_batch JSON
+        required: true
+        type: string
+      reviews_directory:
+        description: Repository-relative directory containing one review JSON file per unit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-finalize-reviewed-handoff-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble reviews, run deterministic gates and build human handoff
+        id: finalize
+        continue-on-error: true
+        env:
+          BATCH_PATH: ${{ inputs.batch_path }}
+          REVIEWS_DIRECTORY: ${{ inputs.reviews_directory }}
+          FINALIZE_RUN_ID: ${{ github.run_id }}
+        run: |
+          node scripts/finalize-reviewed-curriculum-batch.mjs \
+            --batch "$BATCH_PATH" \
+            --reviews-dir "$REVIEWS_DIRECTORY" \
+            --run-id "$FINALIZE_RUN_ID"
+      - name: Upload gate report and human handoff candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-reviewed-batch-human-handoff-${{ github.run_id }}
+          path: |
+            artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json
+            artifacts/autonomous/releases/handoff-report.json
+            artifacts/autonomous/releases/candidate/${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep blocked review or handoff gates visible as a failed workflow
+        if: steps.finalize.outcome == 'failure'
+        run: |
+          echo "Las revisiones o los gates no permiten preparar el handoff. Consulta el informe del artefacto."
+          exit 1

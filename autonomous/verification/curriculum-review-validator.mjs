@@ -97,6 +97,7 @@ export function validateCurriculumReview({ review, proposal } = {}) {
   const findings = normalized.flatMap(item => item.findings);
   const hasErrors = findings.some(item => item?.severity === "error");
   const hasWarnings = findings.some(item => item?.severity === "warning");
+  const hasNotes = findings.some(item => item?.severity === "note");
   const hasRevision = normalized.some(item => item.status === "needs_revision");
   const hasUnverified = normalized.some(item => item.status === "unverified");
   const blockers = Array.isArray(review.blockingIssues) ? review.blockingIssues.length > 0 : true;
@@ -105,7 +106,7 @@ export function validateCurriculumReview({ review, proposal } = {}) {
 
   let expectedOverallStatus = "ready_for_deterministic_validation";
   if (hasRevision || hasErrors) expectedOverallStatus = "revision_required";
-  else if (hasUnverified || hasWarnings || blockers || questions || structuralFailure) expectedOverallStatus = "human_review_required";
+  else if (hasUnverified || hasWarnings || hasNotes || blockers || questions || structuralFailure) expectedOverallStatus = "human_review_required";
   if (!["ready_for_deterministic_validation", "revision_required", "human_review_required"].includes(review.overallStatus)) {
     add(issues, "OVERALL_STATUS_INVALID", "overallStatus", "overallStatus is not an allowed review state.");
   } else if (review.overallStatus !== expectedOverallStatus) {

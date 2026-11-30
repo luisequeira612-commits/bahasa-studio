@@ -25,33 +25,19 @@ const registry = JSON.parse(readFileSync(
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function ensureExerciseCoverage(unit) {
-  const allExercises = () => [
-    ...(Array.isArray(unit.exercises) ? unit.exercises : []),
-    ...(Array.isArray(unit.lessons) ? unit.lessons.flatMap(lesson =>
-      Array.isArray(lesson.exercises) ? lesson.exercises : []
-    ) : [])
-  ];
   const vocabId = unit.vocab[0].id;
-  const examples = [
-    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0, vocabId },
-    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it", vocabId },
-    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"], vocabId },
-    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti.", vocabId }
+  const templates = [
+    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
   ];
-  const present = new Set(allExercises().map(exercise => exercise.type));
-  for (const example of examples) {
-    if (!present.has(example.type)) {
-      unit.exercises.push({ ...example, prompt: example.prompt + " " + (unit.exercises.length + 1) });
-      present.add(example.type);
-    }
-  }
-  while (allExercises().length < 14) {
-    const example = examples[unit.exercises.length % examples.length];
-    unit.exercises.push({ ...example, prompt: example.prompt + " " + (unit.exercises.length + 1) });
-  }
+  unit.exercises = Array.from({ length: 14 }, (_, index) => {
+    const template = templates[index % templates.length];
+    return { ...template, prompt: template.prompt + " " + (index + 1), vocabId };
+  });
   return unit;
 }
-
 function curriculumUnitFixture() {
   const source = readFileSync(
     new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8"

@@ -1,3 +1,8 @@
+## 2026-11-30 — BS-ADS: PR #1102 integrada; ensamblaje de revisiones en curso
+- PR #1102 integrada por squash en `main`: `8b346b9f9abda9d4e42313ddbb4938eb62705ab9`. CI pre-merge del HEAD final `91e9d1230031bdeb7e96f5a85a37ba4b5cf73689`: Regression 113/113, TypeScript y Offline quality reports success; la prueba de revisión hash-bound pasó. No se encontraron runs post-merge para el commit squash.
+- El workflow genera prompts de revisión ligados al hash exacto de la propuesta. Siguiente mejora: recoger archivos JSON de revisión independientes desde una carpeta, emparejarlos por `unitId`, restaurar orden de batch y ejecutar el gate editorial seguido de validación determinista solo si todas las revisiones pasan.
+- Sin proveedores/red ni escritura curricular; no publicar. Mantener `not_certified`, revisión humana y límites de evidencia; sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: PR #1101 integrada; paquete de revisión hash-bound en curso
 - PR #1101 integrada por squash en `main`: `6c5978818641db58b4cd4dd5f442b0a391424ad7`. CI pre-merge del HEAD `447426097c9b1000a1b3a90ab29262fb575312ea`: Regression 113/113, TypeScript y Offline quality reports success; prompt pack móvil probado. No se encontraron runs post-merge para el commit squash.
 - El workflow directo desde investigación produce JSON + TXT de autoría/revisión por unidad. Siguiente mejora: dado el workflow JSON y el batch de propuestas ya redactadas, calcular localmente el SHA-256 exacto de cada propuesta con el mismo `JSON.stringify` del validador, insertar hash y JSON de propuesta en los prompts de revisión y exportar TXT por unidad.

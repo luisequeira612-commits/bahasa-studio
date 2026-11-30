@@ -19,8 +19,8 @@ const makeUnit=(number,title,desc,grammar,trap,vocab,defs,writing)=>{
 };
 const u34=[
 v('fr_b1_u34_v01','un ordre du jour','un orden del día','L’ordre du jour est envoyé aux participants avant la réunion.','El orden del día se envía a los participantes antes de la reunión.'),
-v('fr_b1_u34_v02','un compte rendu','un acta; un informe resumido','Le compte rendu résume les décisions prises pendant la séance.','El acta resume las decisiones tomadas durante la sesión.'),
-v('fr_b1_u34_v03','prendre la parole','tomar la palabra','Chacun peut prendre la parole après la présentation.','Cada persona puede tomar la palabra después de la presentación.'),
+v('fr_b1_u34_v02','une synthèse de réunion','una síntesis de la reunión','La synthèse de réunion résume les décisions prises pendant la séance.','El acta resume las decisiones tomadas durante la sesión.'),
+v('fr_b1_u34_v03','intervenir à son tour','intervenir cuando le corresponde','Chacun peut intervenir à son tour après la présentation.','Cada persona puede tomar la palabra después de la presentación.'),
 v('fr_b1_u34_v04','intervenir dans la discussion','intervenir en la discusión','Elle intervient dans la discussion pour apporter une précision.','Ella interviene en la discusión para aportar una aclaración.'),
 v('fr_b1_u34_v05','un point à clarifier','un punto que aclarar','Il reste un point à clarifier avant de valider le document.','Queda un punto que aclarar antes de validar el documento.'),
 v('fr_b1_u34_v06','une proposition concrète','una propuesta concreta','Le groupe formule une proposition concrète pour améliorer l’accueil.','El grupo formula una propuesta concreta para mejorar la atención.'),
@@ -33,7 +33,7 @@ v('fr_b1_u34_v12','donner suite à une demande','dar seguimiento a una solicitud
 ];
 const unit34=makeUnit(34,'Reuniones e intercambios profesionales','Prepara una reunión, participa en una conversación organizada, aclara propuestas y comunica las decisiones y acciones posteriores.','Pour organiser une réunion, on peut employer des expressions nominales comme un ordre du jour et un compte rendu. Pour participer, on utilise prendre la parole ou intervenir dans la discussion. Les verbes résumer, reporter et donner suite décrivent les étapes qui suivent les échanges.','Un compte rendu résume ou rapporte le déroulement d’une séance; ce n’est pas nécessairement une transcription mot à mot. Reporter une décision signifie la remettre à plus tard, et non l’annuler.',u34,[
 {title:'Lección 1: Preparar una reunión',objective:'Identifica los documentos y los momentos que estructuran una reunión.','grammar':'Un ordre du jour annonce les sujets à traiter; un compte rendu conserve une trace des échanges et des décisions.',fresh:[0,1,8],review:[]},
-{title:'Lección 2: Participar en la conversación',objective:'Explica cómo tomar la palabra y aportar una intervención pertinente.','grammar':'Prendre la parole signifie commencer à parler; intervenir dans la discussion consiste à participer à un échange en cours.',fresh:[2,3],review:[0,1]},
+{title:'Lección 2: Participar en la conversación',objective:'Explica cómo tomar la palabra y aportar una intervención pertinente.','grammar':'Intervenir à son tour signifie prendre la parole au moment approprié; intervenir dans la discussion consiste à participer à un échange en cours.',fresh:[2,3],review:[0,1]},
 {title:'Lección 3: Aclarar las propuestas',objective:'Pide aclaraciones y presenta una propuesta que pueda examinar el grupo.','grammar':'Un point à clarifier signale une information en attente; une proposition concrète présente une mesure que le groupe peut examiner.',fresh:[4,5],review:[2,3]},
 {title:'Lección 4: Expresar reservas y resumir',objective:'Matiza tu postura y resume las ideas principales de una reunión.','grammar':'Exprimer une réserve permet de signaler un doute sans rejeter toute la proposition; résumer les échanges consiste à sélectionner les idées essentielles.',fresh:[6,7],review:[4,5,8]},
 {title:'Lección 5: Comunicar las decisiones',objective:'Explica cómo se llega a un acuerdo, se aplaza una decisión y se da seguimiento a una solicitud.','grammar':'Parvenir à un accord describe un resultado compartido; reporter une décision la aplaza y donner suite à une demande indica la acción posterior.',fresh:[9,10,11],review:[1,6,7]}
@@ -78,7 +78,7 @@ v('fr_b1_u36_v05','un point fort','un punto fuerte','La rapidité du service con
 v('fr_b1_u36_v06','un axe d’amélioration','un aspecto que mejorar','La communication reste un axe d’amélioration pour le projet.','La comunicación sigue siendo un aspecto que mejorar para el proyecto.'),
 v('fr_b1_u36_v07','tirer des enseignements','sacar enseñanzas','Nous devons tirer des enseignements de cette première expérience.','Debemos sacar enseñanzas de esta primera experiencia.'),
 v('fr_b1_u36_v08','une marge de progression','un margen de mejora','Il existe encore une marge de progression dans l’organisation.','Todavía existe un margen de mejora en la organización.'),
-v('fr_b1_u36_v09','un résultat inattendu','un resultado inesperado','Le projet produit un résultat inattendu malgré les difficultés.','El proyecto produce un resultado inesperado a pesar de las dificultades.'),
+v('fr_b1_u36_v09','une évolution imprévue','una evolución imprevista','Le projet connaît une évolution imprévue malgré les difficultés.','El proyecto produce un evolución imprevista a pesar de las dificultades.'),
 v('fr_b1_u36_v10','un écart par rapport aux prévisions','una diferencia respecto a las previsiones','L’équipe analyse un écart par rapport aux prévisions initiales.','El equipo analiza una diferencia respecto a las previsiones iniciales.'),
 v('fr_b1_u36_v11','ajuster les objectifs','ajustar los objetivos','Les responsables décident d’ajuster les objectifs pour la suite.','Las personas responsables deciden ajustar los objetivos para la siguiente etapa.'),
 v('fr_b1_u36_v12','capitaliser sur une expérience','aprovechar una experiencia para el futuro','L’organisation souhaite capitaliser sur cette expérience afin d’améliorer ses pratiques.','La organización desea aprovechar esta experiencia para mejorar sus prácticas.')
@@ -92,7 +92,7 @@ const unit36=makeUnit(36,'Evaluar un proyecto y aprender de la experiencia','Pre
 ],[
 [0,'Presenta un balance parcial de un proyecto y explica cómo se observan los avances.','Incluye «un bilan d’étape» y «un indicateur de résultat».','Le bilan d’étape présente les progrès et un indicateur de résultat permet de suivre leur évolution.'],
 [4,'Explica cómo una organización identifica lo que funciona bien y lo que debe mejorar.','Usa «un point fort» y «un axe d’amélioration».','La rapidité constitue un point fort, mais la communication reste un axe d’amélioration.'],
-[8,'Describe cómo un equipo aprende de un resultado inesperado.','Incluye «un résultat inattendu» y «tirer des enseignements».','Après un résultat inattendu, nous devons tirer des enseignements pour améliorer la méthode.'],
+[8,'Describe cómo un equipo aprende de un resultado inesperado.','Incluye «une évolution imprévue» y «tirer des enseignements».','Après un résultat inattendu, nous devons tirer des enseignements pour améliorer la méthode.'],
 [11,'Explica cómo se pueden aprovechar los resultados de un proyecto para el futuro.','Usa «ajuster les objectifs» y «capitaliser sur une expérience».','Nous allons ajuster les objectifs et capitaliser sur une expérience pour préparer la prochaine étape.']
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

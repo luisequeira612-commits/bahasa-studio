@@ -97,8 +97,9 @@ export async function assembleAgentAuthoredCurriculumBatchArtifact({
   await mkdir(dirname(outputDirectory), { recursive: true });
   const realAllowedRoot = await realpath(allowedRoot);
   if (!isInside(realRoot, realAllowedRoot)) throw new Error("Output root must resolve inside the repository");
-  await rejectOutput(dirname(outputDirectory), realAllowedRoot, "Output parent");
+  await rejectOutput(dirname(outputDirectory), resolve(realRoot, "artifacts/autonomous/workflows"), "Output parent");
   await mkdir(outputDirectory, { recursive: true });
+  await rejectOutput(outputDirectory, realAllowedRoot, "Output directory");
   const realOutputDirectory = await realpath(outputDirectory);
   if (!isInside(realAllowedRoot, realOutputDirectory)) throw new Error("Output directory must resolve inside " + OUTPUT_ROOT);
   const reportPath = resolve(realOutputDirectory, "assembly-report.json");

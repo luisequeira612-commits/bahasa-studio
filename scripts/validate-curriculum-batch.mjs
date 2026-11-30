@@ -2,6 +2,8 @@ import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 function parseArgs(argv) {
   const args = { input: null, help: false };
@@ -24,7 +26,7 @@ export async function validateCurriculumBatchFile(inputPath, root = process.cwd(
   if (!lexicalPath || lexicalPath === ".." || lexicalPath.startsWith(".." + sep) || isAbsolute(lexicalPath)) {
     throw new Error("La ruta del lote debe permanecer dentro del repositorio");
   }
-  const absoluteInput = await realpath(unresolvedInput);
+  const absoluteInput = await resolveRegularJsonInput(unresolvedInput, "Batch input");
   const resolvedPath = relative(absoluteRoot, absoluteInput);
   if (!resolvedPath || resolvedPath === ".." || resolvedPath.startsWith(".." + sep) || isAbsolute(resolvedPath)) {
     throw new Error("La ruta del lote debe permanecer dentro del repositorio");

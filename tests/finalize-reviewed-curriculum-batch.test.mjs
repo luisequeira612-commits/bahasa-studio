@@ -229,9 +229,9 @@ test("finalizer CLI exits blocked and does not emit a handoff when a review is m
     assert.equal(report.status, "blocked");
     assert.equal(report.stage, "reviewed_batch_assembly");
     assert.equal(report.handoff, null);
-    const assembly = JSON.parse(await readFile(join(root, result.assembly.output), "utf8"));
+    const assembly = JSON.parse(await readFile(join(root, report.assembly.output), "utf8"));
     assert.equal(assembly.status, "blocked");
-    await assert.rejects(readFile(join(root, "artifacts/autonomous/releases/handoff/12346/handoff-report.json"), "utf8"));
+    await assert.rejects(readFile(handoffOutput, "utf8"));
   } finally {
     await rm(inputDirectory, { recursive: true, force: true });
     await rm(assemblyOutput, { force: true });

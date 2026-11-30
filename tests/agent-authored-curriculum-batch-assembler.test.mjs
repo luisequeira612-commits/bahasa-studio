@@ -160,6 +160,8 @@ test("CLI rejects traversal and symlinked proposal directories/files", async () 
 test("manual workflow is read-only, branch-aware and uploads report plus batch JSON", async () => {
   const source = readFileSync(new URL("../.github/workflows/bs-ads-assemble-authored-curriculum-batch.yml", import.meta.url), "utf8");
   assert.match(source, /workflow_dispatch:/);
+  assert.ok(source.includes("group: bs-ads-authored-batch-assembly-${{ github.run_id }}"));
+  assert.match(source, /cancel-in-progress: false/);
   assert.match(source, /permissions:\s*\n\s+contents: read/);
   assert.match(source, /persist-credentials: false/);
   assert.ok(source.includes("ref: " + "$" + "{{ github.ref }}"));

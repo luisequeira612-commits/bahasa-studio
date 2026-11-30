@@ -142,7 +142,7 @@ test("CLI rejects path traversal and symlinked research inputs", async () => {
     }), /relative repository path|inside the repository/);
     await assert.rejects(buildAgentBatchUnitBriefFromResearchArtifact({
       root, inputPath: "linked.json"
-    }), /resolve inside the repository/);
+    }), /regular file, not a symlink|resolve inside the repository/);
   } finally {
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });

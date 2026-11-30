@@ -1,4 +1,5 @@
 import test from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -129,4 +130,81 @@ test("one-shot manual workflow runs review assembly and human handoff with read-
   assert.match(source, /retention-days: 14/);
   assert.doesNotMatch(source, /contents: write/);
   assert.doesNotMatch(source, /secrets\./);
+});
+
+
+test("finalizer CLI writes a verified human handoff from real batch and review JSON files", async () => {
+  const root = process.cwd();
+  const runId = String(process.pid) + String(Date.now());
+  const inputDirectory = await mkdtemp(join(root, "artifacts/autonomous/cli-finalize-"));
+  const reviewsDirectory = join(inputDirectory, "reviews");
+  const batchPath = join(inputDirectory, "batch.json");
+  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json");
+  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff-report.json");
+  const candidateDirectory = join(root, "artifacts/autonomous/releases/candidate", runId);
+  try {
+    await mkdir(reviewsDirectory, { recursive: true });
+    const input = batch();
+    const item = input.proposals[0];
+    await writeFile(batchPath, JSON.stringify(input), "utf8");
+    await writeFile(join(reviewsDirectory, item.unit.id + ".json"), JSON.stringify(reviewFor(item)), "utf8");
+
+    const result = spawnSync(process.execPath, [
+      "scripts/finalize-reviewed-curriculum-batch.mjs",
+      "--batch", batchPath.slice(root.length + 1),
+      "--reviews-dir", reviewsDirectory.slice(root.length + 1),
+      "--run-id", runId
+    ], { cwd: root, encoding: "utf8" });
+
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.status, "ready_for_human_integration_review");
+    assert.equal(report.assembly.status, "passed");
+    assert.equal(report.handoff.status, "ready_for_human_integration_review");
+    assert.equal(report.handoff.candidateDirectory, "artifacts/autonomous/releases/candidate/" + runId);
+    const handoff = JSON.parse(await readFile(handoffOutput, "utf8"));
+    assert.equal(handoff.humanApprovalRequired, true);
+    assert.equal(handoff.mergeAllowed, false);
+    assert.equal(handoff.publicationAllowed, false);
+    assert.equal(handoff.certification, "not_certified");
+    const candidate = JSON.parse(await readFile(join(candidateDirectory, "unit-001.json"), "utf8"));
+    assert.equal(candidate.unit.id, item.unit.id);
+  } finally {
+    await rm(inputDirectory, { recursive: true, force: true });
+    await rm(assemblyOutput, { force: true });
+    await rm(handoffOutput, { force: true });
+    await rm(candidateDirectory, { recursive: true, force: true });
+  }
+});
+
+test("finalizer CLI exits blocked and does not emit a handoff when a review is missing", async () => {
+  const root = process.cwd();
+  const inputDirectory = await mkdtemp(join(root, "artifacts/autonomous/cli-finalize-blocked-"));
+  const reviewsDirectory = join(inputDirectory, "reviews");
+  const batchPath = join(inputDirectory, "batch.json");
+  const assemblyOutput = join(root, "artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json");
+  const handoffOutput = join(root, "artifacts/autonomous/releases/handoff-report.json");
+  try {
+    await mkdir(reviewsDirectory, { recursive: true });
+    await writeFile(batchPath, JSON.stringify(batch()), "utf8");
+    await rm(handoffOutput, { force: true });
+    const result = spawnSync(process.execPath, [
+      "scripts/finalize-reviewed-curriculum-batch.mjs",
+      "--batch", batchPath.slice(root.length + 1),
+      "--reviews-dir", reviewsDirectory.slice(root.length + 1)
+    ], { cwd: root, encoding: "utf8" });
+
+    assert.equal(result.status, 1);
+    const report = JSON.parse(result.stdout);
+    assert.equal(report.status, "blocked");
+    assert.equal(report.stage, "reviewed_batch_assembly");
+    assert.equal(report.handoff, null);
+    const assembly = JSON.parse(await readFile(assemblyOutput, "utf8"));
+    assert.equal(assembly.status, "blocked");
+    await assert.rejects(readFile(handoffOutput, "utf8"));
+  } finally {
+    await rm(inputDirectory, { recursive: true, force: true });
+    await rm(assemblyOutput, { force: true });
+    await rm(handoffOutput, { force: true });
+  }
 });

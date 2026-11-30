@@ -1,3 +1,12 @@
+## 2026-11-30 — BS-ADS: flujo de autoría y revisión curricular por unidad
+
+- PR #1080 fusionada en main tras éxito de Regression tests, Offline quality reports y TypeScript; incorpora compatibilidad trazable para documentación de corpus sin elevar estados de verificación.
+- Nueva rama `bs-ads-curriculum-authoring-workflow-20261130`: añade `buildAgentCurriculumWorkflow`, que convierte un brief de lote de 1–20 unidades en prompts separados de autoría y revisión editorial independiente por unidad, más contrato de ensamblaje y quality gate.
+- Los prompts consolidan requisitos de 5–6 lecciones, 14–22 ejercicios, variedad compatible con runtime, contexto de vocabulario previo, evidencia, procedencia y revisión de naturalidad/MCER/variante/ejercicios/licencias.
+- El builder no llama modelos, no usa red, no transmite prompts, no escribe cursos ni habilita publicación. OpenRouter Free continúa desactivado; cualquier envío externo sigue requiriendo autorización explícita.
+- Pruebas añadidas a `quality:tests`. Pendiente ejecutar CI en PR; no afirmar aún que la implementación está validada.
+- Siguiente paso tras CI: conectar este workflow a la generación asistida por el agente que opera sobre Guardi, y después evaluar una revisión lingüística realmente independiente. No reactivar ni crear el piloto francés A2 cancelado; no tocar currículo oficial, runtime, audio, IndexedDB v1, backup v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: briefs de autoría, control de licencias y validación por lotes (#1074–#1076 integradas)
 
 - PR #1074 fusionada por squash en `5f6f453108e5e47faa8c385efc6324dbe931f0b0`: `autonomous/curriculum/agent-unit-brief.mjs` y `buildAgentUnitBrief` estandarizan la tarea para redactar propuestas `curriculum_unit` con 5–6 lecciones, contexto de vocabulario anterior, IDs y ejercicios compatibles. El brief no redacta por sí solo, no consulta fuentes ni escribe cursos.

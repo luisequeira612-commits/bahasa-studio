@@ -15,12 +15,12 @@ function sha256(value) {
   return createHash("sha256").update(value, "utf8").digest("hex");
 }
 function validDate(value) {
-  if (!nonEmpty(value) || !/^\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z)?$/.test(value)) return false;
+  if (!nonEmpty(value) || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z)?$/.test(value)) return false;
   const parsed = new Date(value.length === 10 ? value + "T00:00:00Z" : value);
   if (Number.isNaN(parsed.getTime())) return false;
   return value.length === 10
     ? parsed.toISOString().slice(0, 10) === value
-    : parsed.toISOString().replace(/\\.000Z$/, "Z") === value.replace(/\\.0+Z$/, "Z");
+    : parsed.toISOString().replace(/\.000Z$/, "Z") === value.replace(/\.0+Z$/, "Z");
 }
 function add(issues, code, path, message) {
   issues.push({ code, path, message });

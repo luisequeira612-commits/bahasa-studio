@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { ALLOWED_VALIDATOR_IDS, VERIFICATION_ENGINE_ID, isTrustedVerificationResult } from "../verification/verification-engine.mjs";
+import { createVerifiedRepairPacket } from "../verification/verified-repair-packet.mjs";
 
 const VALID_ROLES = new Set(["coordinator", "researcher", "implementer", "verifier"]);
 const VALID_RISKS = new Set(["low", "medium", "high", "critical"]);
@@ -257,10 +258,14 @@ export function recordTaskVerification(run, taskId, verification) {
     checks: verification.checks
   };
   if (!passed) {
+    task.repairPacket = createVerifiedRepairPacket({ task, verification });
     task.status = task.attempts < task.maxAttempts ? "queued" : "blocked";
-  } else if (task.risk !== "low") {
-    task.status = "awaiting_human_approval";
   } else {
+    task.repairPacket = null;
+  }
+  if (passed && task.risk !== "low") {
+    task.status = "awaiting_human_approval";
+  } else if (passed) {
     task.status = "completed";
   }
   if (run.tasks.every((item) => item.status === "completed")) run.status = "completed";

@@ -893,6 +893,22 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - #1104 merge commit `ea48913284bd7dbfec81b15a7463d537bbb73f74`; CI pre-merge Regression `46387129655` y TypeScript `46387129701` success.
 - La cadena sigue siendo asistida, no autónoma: no ejecuta modelos ni proveedores, no transmite prompts, no escribe cursos, no crea commits/PR ni publica. Los workflows son manuales y branch-aware, de solo lectura. El handoff exige aprobación humana; mantiene `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false` y `not_certified`.
 - Los hashes prueban correspondencia con el contenido serializado, no independencia real, exactitud lingüística, adecuación MCER ni derechos de licencia. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
-- Al cierre de esta actualización no hay PRs abiertas; `main` apunta a `71b96f6cc1cde33353a314becc63dc832102fd7c`. CI post-merge/Pages no se declara verificado.
+- En el momento de registrar #1105 no había PRs abiertas y `main` apuntaba a `71b96f6cc1cde33353a314becc63dc832102fd7c`; CI post-merge/Pages no se declaró verificado en ese registro.
 
 Siguiente brecha técnica recomendada: añadir una prueba de integración local que encadene con fixtures sintéticos investigación → autoría → ensamblaje → revisión hash-bound → gates → handoff, para detectar incompatibilidades entre contratos antes de depender de un lote lingüístico real. No reactivar el piloto francés A2 cancelado.
+
+
+## 2026-11-30 — BS-ADS: PR #1106 integrada; continuidad sincronizada
+
+- PR [#1106](https://github.com/luisequeira612-commits/bahasa-studio/pull/1106) fusionada por squash: `2b0f3a887ea107ab5ceae7595f3dea46c7345077`.
+- Actualiza `MEMORY.md` y `docs/WORK_STATE.md` con PR #1099 y la cadena de autoría/revisión/handoff #1100–#1105; corrige el estado obsoleto que marcaba #1099 pendiente.
+- CI del HEAD `dab0b99faa71cdd2456c15584a82a1392702579c`: Regression run `46389830724` success, TypeScript run `46389830672` success, Offline quality reports success; E2E, evaluación, accesibilidad móvil y vista previa también success. Sin revisiones, hilos ni comentarios pendientes.
+
+## 2026-11-30 — BS-ADS: PR #1107 en revisión; prueba integral entre etapas
+
+- Rama `bs-ads-pipeline-e2e-integration-20261130`; PR [#1107](https://github.com/luisequeira612-commits/bahasa-studio/pull/1107) abierta, pendiente CI.
+- Añade `tests/bs-ads-pipeline-integration.test.mjs` y lo incorpora a `quality:tests`. La prueba conecta paquete de investigación → brief de investigación por lote → workflow de prompts → ensamblaje de propuestas → prompts hash-bound → ensamblaje de revisiones → gate editorial → validación determinista → handoff humano.
+- Usa resultados/revisión sintéticos y una copia en memoria de la unidad italiana A1 U1 como fixture estructural; no modifica ni añade contenido curricular. No consulta fuentes ni invoca modelos/proveedores.
+- Un segundo caso modifica la propuesta después de generar el hash y comprueba que el gate determinista y el handoff quedan bloqueados.
+- Mantiene `not_certified`, `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false`. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+- No fusionar hasta que la suite integral y todos los checks CI del HEAD final terminen success y no haya revisiones/comentarios bloqueantes.

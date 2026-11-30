@@ -8,6 +8,12 @@ Comprobar que una revisión editorial cumple el contrato, cubre todos los criter
 
 - `kind: bs_ads_curriculum_review`
 - `proposalSha256`: SHA-256 de `JSON.stringify(proposal)` codificado en UTF-8, sin pretty-print.
+
+Para obtenerlo en Android/Node y sustituir el marcador `{{PROPOSAL_SHA256}}` del prompt de revisión:
+
+```bash
+node --input-type=module -e 'import{readFile}from"node:fs/promises";import{createHash}from"node:crypto";const p=JSON.parse(await readFile(process.argv[1],"utf8"));console.log(createHash("sha256").update(JSON.stringify(p),"utf8").digest("hex"))' artifacts/proposals/unit.json
+```
 - `unitId`, `language` y `level`: deben coincidir con la propuesta.
 - `criteria`: los diez IDs definidos por `AGENT_CURRICULUM_REVIEW_CRITERIA`, exactamente una vez.
 - Cada criterio tiene `status` (`pass`, `needs_revision` o `unverified`), `findings` y `evidence`.

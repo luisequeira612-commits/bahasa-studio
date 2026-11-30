@@ -1564,3 +1564,13 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - La prueba específica verifica progresión, referencias, modelos de escritura, tipos de ejercicio, duplicados exactos contra francés A1/A2/B1 U1–U30 y registro del manifiesto U1–U33/50. Los términos permanecen sin certificación lingüística.
 - Manifiesto mantiene draft:true; francés continúa available:false. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB, backup JSON v3, dependencias ni transmisión a proveedores externos.
 - Pendiente: CI y revisión del PR. No fusionar hasta checks verdes y ausencia de revisiones/hilos bloqueantes.
+
+## 2026-11-30 — Francés B1 U34–U36 en preparación
+
+- Nueva rama `feat/french-b1-u34-u36-main-20261130`, basada en `main` después de PR #1085 (merge commit `17d9c1f63e8be81bf4e335558a0b9df1174698c5`). CI post-merge de main verificado: regresión #46360702382 success (113/113 pasos), Offline quality reports 10/10, TypeScript #46360702452 success y Pages #46360701286 success.
+- U34 reuniones e intercambios profesionales; U35 cooperación y responsabilidades compartidas; U36 evaluación de proyectos y aprendizaje a partir de la experiencia.
+- Bloque propuesto: 36 términos (12 por unidad, todos `not_checked`), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; cada lección introduce vocabulario de forma progresiva y recupera únicamente términos ya presentados en la misma unidad.
+- La prueba específica comprueba secuencia, recuperación activa, referencias locales, cuatro tipos de ejercicio, modelos de escritura, integridad de ordenación, duplicados exactos contra A1/A2/B1 U1–U33 y manifiesto B1 U1–U36/50. Se usa `Array.from`/comparación serializada en aserciones que cruzan el sandbox VM para evitar falsos fallos por prototipos de otro realm.
+- Se consultaron Larousse (ordre du jour, compte rendu, intervenir), Académie française (coopération, partagé, prendre la parole) y OQLF (retour d’expérience) como referencias de orientación terminológica. No cubren cada entrada ni certifican la unidad; los 36 términos permanecen `not_checked` y requieren revisión lingüística humana.
+- Manifiesto conserva `draft:true`; francés continúa `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
+- Pendiente: CI completo y revisión del PR; no fusionar hasta checks verdes y ausencia de revisiones/hilos bloqueantes.

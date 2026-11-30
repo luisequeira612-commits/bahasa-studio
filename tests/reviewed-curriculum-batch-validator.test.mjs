@@ -1,0 +1,116 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import "../languages/fr/curriculum/a2/units-37-40.js";
+import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
+import { validateReviewedCurriculumBatch } from "../autonomous/verification/reviewed-curriculum-batch-validator.mjs";
+import { runReviewedCurriculumBatchValidationCli } from "../scripts/validate-reviewed-curriculum-batch.mjs";
+
+function proposal(unitNumber = 41) {
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
+  const oldIds = new Map();
+  unit.unitNumber = unitNumber;
+  unit.id = "fr_a2_u" + unitNumber;
+  unit.vocab.forEach((word, index) => {
+    const oldId = word.id;
+    const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
+    oldIds.set(oldId, nextId);
+    word.id = nextId;
+  });
+  for (const lesson of unit.lessons) {
+    lesson.vocabIds = (lesson.vocabIds || []).map(id => oldIds.get(id) || id);
+    lesson.reviewVocabIds = [];
+    for (const exercise of lesson.exercises || []) {
+      if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+    }
+  }
+  for (const exercise of unit.exercises || []) {
+    if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
+  }
+  return {
+    kind: "curriculum_unit", language: "fr", level: "A2",
+    context: { previousVocabIds: [], knownVocabIds: [] }, unit
+  };
+}
+
+function reviewFor(item) {
+  return {
+    kind: "bs_ads_curriculum_review",
+    proposalSha256: createHash("sha256").update(JSON.stringify(item), "utf8").digest("hex"),
+    unitId: item.unit.id, language: item.language, level: item.level,
+    overallStatus: "ready_for_deterministic_validation",
+    criteria: AGENT_CURRICULUM_REVIEW_CRITERIA.map(id => ({
+      id, status: "pass", findings: [],
+      evidence: [{ url: "https://example.org/review", accessedAt: "2026-11-30", supports: "Reviewed criterion" }]
+    })),
+    blockingIssues: [], unresolvedQuestions: [], conciseReviewerSummary: "Reviewed."
+  };
+}
+
+function fixture() {
+  const item = proposal();
+  const batch = { kind: "bs_ads_curriculum_batch", language: "fr", level: "A2", proposals: [item] };
+  return { batch, reviews: [reviewFor(item)] };
+}
+
+test("runs deterministic batch validation only after every exact proposal review passes", () => {
+  const input = fixture();
+  const result = validateReviewedCurriculumBatch(input);
+  assert.equal(result.status, "passed");
+  assert.equal(result.gate, "deterministic_validation_passed");
+  assert.equal(result.reviewValidation.status, "passed");
+  assert.equal(result.deterministicValidation.status, "valid");
+  assert.equal(result.certification, "not_certified");
+});
+
+test("blocks deterministic validation when the review hash does not match", () => {
+  const input = fixture();
+  input.batch.proposals[0].unit.title += " changed after review";
+  const result = validateReviewedCurriculumBatch(input);
+  assert.equal(result.status, "blocked");
+  assert.equal(result.deterministicValidation, null);
+  assert.ok(result.reviewValidation.unitReports[0].issues.some(item => item.code === "PROPOSAL_HASH_MISMATCH"));
+});
+
+test("requires repair when a reviewed proposal fails deterministic structure checks", () => {
+  const input = fixture();
+  input.batch.proposals[0].unit.lessons = [];
+  input.reviews = [reviewFor(input.batch.proposals[0])];
+  const result = validateReviewedCurriculumBatch(input);
+  assert.equal(result.reviewValidation.status, "passed");
+  assert.equal(result.status, "needs_repair");
+  assert.equal(result.gate, "deterministic_repair_required");
+  assert.ok(result.summary.deterministicErrors > 0);
+});
+
+test("does not mutate the input batch or reviews", () => {
+  const input = fixture();
+  const before = JSON.stringify(input);
+  validateReviewedCurriculumBatch(input);
+  assert.equal(JSON.stringify(input), before);
+});
+
+test("CLI writes a combined report only inside the review artifact directory", async () => {
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-reviewed-batch-"));
+  const input = fixture();
+  try {
+    await mkdir(join(root, "input"), { recursive: true });
+    await writeFile(join(root, "input/batch.json"), JSON.stringify(input.batch), "utf8");
+    await writeFile(join(root, "input/reviews.json"), JSON.stringify(input.reviews), "utf8");
+    const result = await runReviewedCurriculumBatchValidationCli([
+      "--batch", "input/batch.json", "--reviews", "input/reviews.json"
+    ], root);
+    assert.equal(result.status, "passed");
+    const report = JSON.parse(await readFile(join(root, result.output), "utf8"));
+    assert.equal(report.deterministicValidation.summary.errors, 0);
+    await assert.rejects(runReviewedCurriculumBatchValidationCli([
+      "--batch", "input/batch.json", "--reviews", "input/reviews.json", "--output", "docs/report.json"
+    ], root), /artifacts\/autonomous\/reviews/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

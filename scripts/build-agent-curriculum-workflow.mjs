@@ -22,10 +22,10 @@ function parseArgs(argv) {
   return args;
 }
 
-function assertInside(root, absolutePath, allowedRoot, label) {
+function assertInside(root, absolutePath, allowedRoot, label, allowEqual = false) {
   const relativePath = relative(resolve(root, allowedRoot), absolutePath);
-  if (!relativePath || relativePath === ".." || relativePath.startsWith(".." + sep) ||
-      isAbsolute(relativePath)) {
+  if ((!relativePath && !allowEqual) || relativePath === ".." ||
+      relativePath.startsWith(".." + sep) || isAbsolute(relativePath)) {
     throw new Error(label + " must be inside " + allowedRoot);
   }
 }
@@ -71,7 +71,7 @@ export async function buildAgentCurriculumWorkflowArtifact({
   assertInside(repositoryRoot, absoluteOutput, OUTPUT_ROOT, "Output");
   await mkdir(dirname(absoluteOutput), { recursive: true });
   const actualOutputDirectory = await realpath(dirname(absoluteOutput));
-  assertInside(repositoryRoot, actualOutputDirectory, OUTPUT_ROOT, "Output directory");
+  assertInside(repositoryRoot, actualOutputDirectory, OUTPUT_ROOT, "Output directory", true);
   await writeFile(absoluteOutput, JSON.stringify(workflow, null, 2) + "\n", "utf8");
 
   return {

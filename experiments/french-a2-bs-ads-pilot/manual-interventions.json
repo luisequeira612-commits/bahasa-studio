@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "pilot_manual_interventions",
+  "contentGenerationMode": "assistant_authored_after_bs_ads_briefs",
+  "bsAdsProviderInvoked": false,
+  "note": "Los constructores BS-ADS producen paquetes y briefs deterministas; no generan por sí mismos el contenido de las lecciones. Las propuestas fueron redactadas por el asistente siguiendo esos briefs. No se presentó la autoría manual como generación autónoma de BS-ADS.",
+  "manualInterventions": [
+    {
+      "stage": "research",
+      "kind": "external_source_selection_and_interpretation",
+      "count": 1,
+      "owner": "assistant",
+      "details": "Selección y consulta de Wiktionnaire, TV5MONDE, OQLF y descriptores oficiales CEFR."
+    },
+    {
+      "stage": "authoring",
+      "kind": "complete_unit_drafting",
+      "count": 10,
+      "owner": "assistant",
+      "details": "Redacción de 10 unidades, 50 lecciones, 120 glosas originales y ejemplos originales."
+    },
+    {
+      "stage": "formatting",
+      "kind": "proposal_serialization",
+      "count": 1,
+      "owner": "pilot-script",
+      "details": "Conversión determinista a JSON del contrato curricular existente."
+    },
+    {
+      "stage": "validation",
+      "kind": "official_structural_validation",
+      "count": 0,
+      "owner": "GitHub Actions",
+      "details": "Pendiente de ejecución CI; se registrará en run-log.json."
+    }
+  ],
+  "repairAttempts": "pending_validation",
+  "linguisticReview": "not_checked",
+  "publication": "disabled"
+}

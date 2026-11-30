@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "kind": "french_a2_bs_ads_pilot_research",
+  "language": "fr",
+  "variant": "French (France)",
+  "level": "A2",
+  "accessedAt": "2026-11-29",
+  "lexicalSources": [
+    {
+      "sourceId": "wiktionary-fr-1750-lexical-list",
+      "name": "Wiktionnaire — Annexe: Liste de 1750 mots français les plus courants",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/Annexe:Liste_de_1750_mots_fran%C3%A7ais_les_plus_courants",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form"
+      ],
+      "observation": "Le headword apparaît dans la liste consultée. Cette page est associée à un lexique de petite enfance et ne constitue pas une liste CECR A2.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "note": "Liste lexicale associée à un vocabulaire de petite enfance; consultée uniquement pour confirmer des formes, jamais pour certifier le niveau A2."
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-une-lettre",
+      "name": "Wiktionnaire — entrée française « une lettre »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/lettre",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-un-destinataire",
+      "name": "Wiktionnaire — entrée française « un destinataire »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/destinataire",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-un-expediteur",
+      "name": "Wiktionnaire — entrée française « un expéditeur »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/exp%C3%A9diteur",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-recommande",
+      "name": "Wiktionnaire — entrée française « recommandé »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/recommand%C3%A9",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-le-suivi",
+      "name": "Wiktionnaire — entrée française « le suivi »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/suivi",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "sourceId": "wiktionary-fr-entry-une-carte-postale",
+      "name": "Wiktionnaire — entrée française « une carte postale »",
+      "kind": "primary",
+      "url": "https://fr.wiktionary.org/wiki/carte_postale",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "form",
+        "meaning"
+      ],
+      "observation": "Entrée consultée directement pour la graphie et le sens lexical pertinent; aucun texte de définition ou exemple source n'est repris.",
+      "license": {
+        "status": "open",
+        "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ],
+  "grammarSources": [
+    {
+      "sourceId": "coe-cefr-companion-2020",
+      "name": "Council of Europe — CEFR Companion Volume 2020 descriptors",
+      "kind": "primary",
+      "url": "https://rm.coe.int/cefr-descriptors-2020-/16809ed2c7",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "grammar",
+        "usage"
+      ],
+      "license": {
+        "status": "unknown"
+      },
+      "note": "Referencia de descriptores A2 sobre necesidades concretas y temas familiares; no es un temario gramatical ni una lista de vocabulario."
+    },
+    {
+      "sourceId": "tv5-a2-suggestions-proposals",
+      "name": "TV5MONDE — Grammaire / Suggérer, proposer (A2)",
+      "kind": "primary",
+      "url": "https://apprendre.tv5monde.com/fr/aides/grammaire-suggerer-proposer",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "grammar",
+        "usage"
+      ],
+      "license": {
+        "status": "unknown"
+      },
+      "note": "Presenta imperativo, pregunta, si + imparfait y condicional de cortesía para sugerir; no se copia el texto ni los ejemplos."
+    },
+    {
+      "sourceId": "tv5-a2-past-time-markers",
+      "name": "TV5MONDE — Grammaire / Indiquer le temps dans le passé (A2)",
+      "kind": "primary",
+      "url": "https://apprendre.tv5monde.com/fr/aides/grammaire-indiquer-le-temps-dans-le-passe",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "grammar",
+        "usage"
+      ],
+      "license": {
+        "status": "unknown"
+      },
+      "note": "Referencia A2 para marcadores temporales del pasado y relación entre passé composé y presente."
+    },
+    {
+      "sourceId": "oqlf-pronoms-complements",
+      "name": "OQLF — Pronom personnel complément : reprise ou omission",
+      "kind": "primary",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24134/la-grammaire/les-pronoms/pronoms-personnels/la-reprise-ou-lomission-du-pronom-personnel-complement",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "grammar"
+      ],
+      "license": {
+        "status": "unknown"
+      },
+      "note": "Referencia gramatical francófona sobre pronombres complemento directos e indirectos; el registro regional de Francia requiere revisión separada."
+    },
+    {
+      "sourceId": "oqlf-futur-proche",
+      "name": "OQLF — Futur proche : ce qui le distingue du futur simple",
+      "kind": "primary",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/24122/la-grammaire/le-verbe/temps-grammaticaux/futur/le-futur-proche",
+      "accessedAt": "2026-11-29",
+      "supports": [
+        "grammar",
+        "usage"
+      ],
+      "license": {
+        "status": "unknown"
+      },
+      "note": "Referencia para aller au présent + infinitif y el matiz del futur proche; se usa como apoyo estructural, no como prueba de nivel A2."
+    }
+  ],
+  "unitGrammarMap": {
+    "41": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-suggestions-proposals"
+    ],
+    "42": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-suggestions-proposals"
+    ],
+    "43": [
+      "coe-cefr-companion-2020",
+      "oqlf-pronoms-complements"
+    ],
+    "44": [
+      "coe-cefr-companion-2020",
+      "oqlf-futur-proche"
+    ],
+    "45": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-suggestions-proposals"
+    ],
+    "46": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-past-time-markers"
+    ],
+    "47": [
+      "coe-cefr-companion-2020",
+      "oqlf-futur-proche"
+    ],
+    "48": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-suggestions-proposals"
+    ],
+    "49": [
+      "coe-cefr-companion-2020",
+      "oqlf-pronoms-complements"
+    ],
+    "50": [
+      "coe-cefr-companion-2020",
+      "tv5-a2-suggestions-proposals"
+    ]
+  },
+  "licenseReview": {
+    "wiktionary": {
+      "status": "open",
+      "name": "CC BY-SA 4.0 (sauf indication contraire sur la page)",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Les pages consultées relèvent du Wiktionnaire et déclarent la licence CC BY-SA 4.0 sauf exceptions. La page de politique de copyright consultée comporte un avertissement d'ancienneté; les exceptions propres à chaque page ne sont pas vérifiées. Le pilote ne copie ni définitions ni exemples; seules les formes lexicales sont utilisées avec attribution."
+    },
+    "tv5monde": {
+      "status": "unknown",
+      "notes": "Conditions de réutilisation non établies lors de cette consultation; seules des observations grammaticales factuelles sont notées, sans reprendre le texte."
+    },
+    "oqlf": {
+      "status": "unknown",
+      "notes": "Conditions de réutilisation non établies lors de cette consultation; seules des observations grammaticales factuelles sont notées, sans reprendre le texte."
+    },
+    "councilOfEurope": {
+      "status": "unknown",
+      "notes": "Publication officielle utilisée comme référence de descripteurs; aucune reproduction de texto."
+    }
+  },
+  "limitations": [
+    "La liste Wiktionnaire des 1750 mots n'est pas une liste CEFR A2 et ne démontre pas l'adéquation au niveau.",
+    "Les sources lexicales de la liste soutiennent principalement la forme; les gloses espagnoles et les exemples du pilote sont originaux et restent not_checked.",
+    "Les pages OQLF sont une référence francophone québécoise; toute préférence lexicale ou régionale pour le français de France reste à contrôler.",
+    "La compatibilité déterministe ne certifie ni naturalité, ni registre, ni adéquation CEFR, ni droits juridiques.",
+    "Les prompts de production guidée utilisent le type écrit translate_es_target déjà présent; ils ne constituent pas une réponse libre ouverte."
+  ],
+  "counts": {
+    "units": 10,
+    "lessons": 50,
+    "vocabularyCandidates": 120,
+    "allVocabularyStatus": "not_checked",
+    "openLexicalEvidence": 120,
+    "grammarSources": 5
+  }
+}

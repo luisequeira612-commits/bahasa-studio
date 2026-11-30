@@ -4,36 +4,23 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import { finalizeReviewedCurriculumBatch } from "../scripts/finalize-reviewed-curriculum-batch.mjs";
 import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
 
-function proposal(unitId) {
+function proposal() {
+  const source = readFileSync(new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox, { timeout: 5000 });
+  const unit = structuredClone(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units[0]);
+  unit.lessons = unit.lessons.map(lesson => ({ ...lesson, reviewVocabIds: [] }));
   return {
     kind: "curriculum_unit",
     language: "it",
     level: "A1",
     context: { previousVocabIds: [], knownVocabIds: [] },
-    unit: {
-      id: unitId,
-      unitNumber: Number(unitId.slice(-1)),
-      title: "Fixture",
-      vocab: [{ id: unitId + "_v1", target: "ciao", gloss: "hola" }],
-      lessons: [{
-        id: unitId + "_l1",
-        title: "Lezione",
-        objective: "Práctica",
-        vocabIds: [unitId + "_v1"],
-        reviewVocabIds: [],
-        exercises: [{
-          id: unitId + "_e1",
-          type: "mc",
-          vocabId: unitId + "_v1",
-          prompt: "Fixture",
-          answer: "ciao"
-        }]
-      }],
-      exercises: []
-    }
+    unit
   };
 }
 
@@ -42,7 +29,7 @@ function batch() {
     kind: "bs_ads_curriculum_batch",
     language: "it",
     level: "A1",
-    proposals: [proposal("it_a1_u1"), proposal("it_a1_u2")]
+    proposals: [proposal()]
   };
 }
 
@@ -59,33 +46,33 @@ function reviewFor(item) {
       status: "pass",
       findings: [],
       evidence: [{
-        url: "https://example.org/review",
+        url: "https://example.org/synthetic-review",
         accessedAt: "2026-11-30",
-        supports: "Reviewed criterion"
+        supports: "Fixture sintético; prueba el contrato, no la calidad lingüística."
       }]
     })),
     blockingIssues: [],
     unresolvedQuestions: [],
-    conciseReviewerSummary: "Reviewed."
+    conciseReviewerSummary: "Revisión sintética usada solo para verificar el finalizador."
   };
 }
 
 async function fixtureRoot() {
   const root = await mkdtemp(join(tmpdir(), "bs-ads-one-shot-"));
   await mkdir(join(root, "input/reviews"), { recursive: true });
-  await writeFile(join(root, "input/batch.json"), JSON.stringify(batch()), "utf8");
-  for (const item of batch().proposals) {
-    await writeFile(
-      join(root, "input/reviews", item.unit.id + ".json"),
-      JSON.stringify(reviewFor(item)),
-      "utf8"
-    );
-  }
-  return root;
+  const input = batch();
+  await writeFile(join(root, "input/batch.json"), JSON.stringify(input), "utf8");
+  const item = input.proposals[0];
+  await writeFile(
+    join(root, "input/reviews", item.unit.id + ".json"),
+    JSON.stringify(reviewFor(item)),
+    "utf8"
+  );
+  return { root, unitId: item.unit.id };
 }
 
 test("finalizes reviewed batch and handoff in one invocation", async () => {
-  const root = await fixtureRoot();
+  const { root } = await fixtureRoot();
   try {
     const result = await finalizeReviewedCurriculumBatch({
       root,
@@ -98,6 +85,8 @@ test("finalizes reviewed batch and handoff in one invocation", async () => {
     assert.equal(result.handoff.status, "ready_for_human_integration_review");
     const handoff = JSON.parse(await readFile(join(root, result.handoff.output), "utf8"));
     assert.equal(handoff.humanApprovalRequired, true);
+    assert.equal(handoff.mergeAllowed, false);
+    assert.equal(handoff.publicationAllowed, false);
     assert.equal(handoff.certification, "not_certified");
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -105,9 +94,9 @@ test("finalizes reviewed batch and handoff in one invocation", async () => {
 });
 
 test("does not create a handoff when review assembly is blocked", async () => {
-  const root = await fixtureRoot();
+  const { root, unitId } = await fixtureRoot();
   try {
-    await rm(join(root, "input/reviews/it_a1_u2.json"));
+    await rm(join(root, "input/reviews", unitId + ".json"));
     const result = await finalizeReviewedCurriculumBatch({
       root,
       batchPath: "input/batch.json",

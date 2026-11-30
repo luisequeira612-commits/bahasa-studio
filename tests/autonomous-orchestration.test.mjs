@@ -232,3 +232,48 @@ test("rejects non-object, non-serializable or oversized curriculum proposal payl
     status: "draft", summary: "Draft created", proposal: { content: "x".repeat(250001) }
   }), /250000/);
 });
+
+
+test("routes repository test failures to an implementer while retaining independent verification", async () => {
+  const run = makeRun([task("Build curriculum", "implementation")]);
+  startAgentTask(run, "build-curriculum-01");
+  recordAgentOutcome(run, "build-curriculum-01", {
+    status: "draft", summary: "Initial proposal", proposal: { section: "draft" }
+  });
+  const failedEngine = createVerificationEngine({
+    validators: { "repository-tests": async () => ({ passed: false, evidence: "A required regression test failed" }) }
+  });
+  const item = recordTaskVerification(run, "build-curriculum-01",
+    await failedEngine.verifyTask({ task: run.tasks[0] }));
+  const retry = getReadyAgentTasks(run)[0];
+  assert.equal(item.role, "implementer");
+  assert.equal(retry.role, "implementer");
+  assert.equal(retry.repairContext.routing.recommendedRole, "implementer");
+  assert.equal(retry.repairContext.routing.verificationRole, "verifier");
+  assert.deepEqual(retry.repairContext.routing.specialists, ["implementer"]);
+  assert.equal(retry.capabilities.canWrite, false);
+  assert.equal(run.tasks[0].role, "implementer");
+});
+
+test("routes offline research quality failures to a researcher without granting new capabilities", async () => {
+  const researchTask = {
+    ...task("Research vocabulary sources", "research"),
+    verificationPlan: [{ criterion: "Informe verificable", validatorId: "offline-quality" }]
+  };
+  const run = makeRun([researchTask]);
+  startAgentTask(run, "research-vocabulary-sources-01");
+  recordAgentOutcome(run, "research-vocabulary-sources-01", {
+    status: "draft", summary: "Source review proposal", proposal: { sources: [] }
+  });
+  const failedEngine = createVerificationEngine({
+    validators: { "offline-quality": async () => ({ passed: false, evidence: "Source coverage evidence is incomplete" }) }
+  });
+  recordTaskVerification(run, "research-vocabulary-sources-01",
+    await failedEngine.verifyTask({ task: run.tasks[0] }));
+  const retry = getReadyAgentTasks(run)[0];
+  assert.equal(retry.role, "researcher");
+  assert.equal(retry.repairContext.routing.recommendedRole, "researcher");
+  assert.equal(retry.repairContext.routing.verificationRole, "verifier");
+  assert.equal(retry.capabilities.canWrite, false);
+  assert.equal(retry.capabilities.canUseNetwork, false);
+});

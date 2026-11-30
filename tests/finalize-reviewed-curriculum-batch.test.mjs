@@ -131,10 +131,10 @@ test("generates separate numeric run IDs when concurrent callers omit runId", as
     ]);
     assert.equal(first.status, "ready_for_human_integration_review");
     assert.equal(second.status, "ready_for_human_integration_review");
-    assert.match(first.assembly.output, /^artifacts\\/autonomous\\/reviews\\/reviewed-batches\\/\\d+\\/reviewed-curriculum-batch-assembly\\.json$/);
-    assert.match(second.assembly.output, /^artifacts\\/autonomous\\/reviews\\/reviewed-batches\\/\\d+\\/reviewed-curriculum-batch-assembly\\.json$/);
-    assert.match(first.handoff.output, /^artifacts\\/autonomous\\/releases\\/handoff\\/\\d+\\/handoff-report\\.json$/);
-    assert.match(second.handoff.output, /^artifacts\\/autonomous\\/releases\\/handoff\\/\\d+\\/handoff-report\\.json$/);
+    assert.match(first.assembly.output, /^artifacts\/autonomous\/reviews\/reviewed-batches\/\d+\/reviewed-curriculum-batch-assembly\.json$/);
+    assert.match(second.assembly.output, /^artifacts\/autonomous\/reviews\/reviewed-batches\/\d+\/reviewed-curriculum-batch-assembly\.json$/);
+    assert.match(first.handoff.output, /^artifacts\/autonomous\/releases\/handoff\/\d+\/handoff-report\.json$/);
+    assert.match(second.handoff.output, /^artifacts\/autonomous\/releases\/handoff\/\d+\/handoff-report\.json$/);
     assert.notEqual(first.assembly.output, second.assembly.output);
     assert.notEqual(first.handoff.output, second.handoff.output);
   } finally {

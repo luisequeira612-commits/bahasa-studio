@@ -33,6 +33,9 @@ function validateEvidence(candidate, index) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);
     }
+    if (item.licenseStatus === "open" && !item.licenseName && !item.licenseUrl) {
+      throw new TypeError("An open license must identify its actual license name or URL; use unknown when it cannot be identified");
+    }
     for (const [label, value] of [["page", item.pageUrl], ["license", item.licenseUrl]]) {
       if (value === undefined) continue;
       let url;

@@ -60,6 +60,29 @@ test("rejects unverified evidence gaps and unsafe URLs", () => {
   })), /candidate_unverified/);
 });
 
+test("requires an identifiable license when evidence is marked open", () => {
+  const openEvidence = { ...candidate, evidence: [{
+    ...candidate.evidence[0], licenseStatus: "open"
+  }] };
+  assert.throws(() => buildAgentUnitBrief(input({
+    vocabularyCandidates: [openEvidence]
+  })), /identify its actual license name or URL/);
+
+  const namedLicense = buildAgentUnitBrief(input({
+    vocabularyCandidates: [{ ...openEvidence, evidence: [{
+      ...openEvidence.evidence[0], licenseName: "CC BY 4.0"
+    }] }]
+  }));
+  assert.equal(namedLicense.vocabularyCandidates[0].evidence[0].licenseName, "CC BY 4.0");
+
+  const linkedLicense = buildAgentUnitBrief(input({
+    vocabularyCandidates: [{ ...openEvidence, evidence: [{
+      ...openEvidence.evidence[0], licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    }] }]
+  }));
+  assert.match(linkedLicense.vocabularyCandidates[0].evidence[0].licenseUrl, /^https:/);
+});
+
 test("rejects duplicate lemmas and incomplete prior vocabulary context", () => {
   assert.throws(() => buildAgentUnitBrief(input({
     vocabularyCandidates: [candidate, { ...candidate, lemma: "OLÁ" }]

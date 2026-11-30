@@ -683,3 +683,13 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 ## Corrección de estado — 2026-11-30 (supersede notas anteriores)
 
 Las entradas históricas que describen #1074 como “en preparación/pendiente”, #1075 como pendiente o #1076 como pendiente están obsoletas y quedan supersedidas por este registro: #1074, #1075 y #1076 están fusionadas en main. #1074 integra el brief de autoría; #1075 exige identificar el nombre o URL de la licencia cuando el estado se declara open; #1076 integra validación por lotes de 1–20 propuestas del mismo idioma y nivel. La validación estructural no certifica exactitud lingüística, nivel MCER, independencia real de fuentes ni derechos de reutilización. Próximo hito: piloto aislado de 10 unidades nuevas de francés A2, sin alterar las 40 existentes ni publicar/activar el contenido.
+
+
+## 2026-11-30 — BS-ADS: #1077 integrada y cancelación del piloto francés
+
+- PR #1077 se fusionó por squash en main: commit 2d40dec7c2d5ade4104f4553338aa8ad4cfb11bf. Se completaron con éxito TypeScript, regresión y calidad offline; no había revisiones ni hilos bloqueantes.
+- La nota anterior que proponía un piloto aislado de diez unidades de francés A2 queda **cancelada y supersedida por instrucción expresa del usuario**. No crear ese piloto, no generar propuestas de sus unidades y no modificar ni sobrescribir las 40 unidades francesas existentes.
+- Nueva mejora genérica en la rama bs-ads-batch-authoring-brief-20261130: brief agregado para 1–20 briefs de unidad, con mismo idioma/variante/nivel, IDs únicos, orden ascendente y advertencias por lemas candidatos repetidos. Incluye CLI npm run autonomous:batch-brief, pruebas, documentación y workflow manual para uso desde Android. No genera lecciones ni escribe cursos.
+- La nueva capacidad permanece en revisión hasta que la PR y todos sus checks se completen. No activar proveedores IA, red externa ni permisos de escritura.
+- Limitaciones: el brief organiza la autoría; no demuestra exactitud lingüística, naturalidad, nivel MCER, independencia de fuentes ni derechos de licencia. El validador por lotes es estructural y exige revisión humana independiente.
+- HEAD de main al iniciar esta mejora: 2d40dec7c2d5ade4104f4553338aa8ad4cfb11bf.

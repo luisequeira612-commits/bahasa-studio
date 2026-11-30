@@ -147,3 +147,12 @@ La rama de implementación `bs-ads/unit-contract-validator-20261129` añade:
 El orquestador conserva la propuesta JSON como dato no verificado, con límite de 250 KB. La verificación queda ligada por SHA-256 al resultado exacto registrado. Los reintentos reutilizan la evidencia anterior y respetan el límite configurado.
 
 **Estado de integración:** estos cambios están en la PR #1063 y todavía no están en `main`. El modo sigue siendo `planning_only`; no se activa un proveedor, no se escriben cursos, no se cambia `available` ni se publica automáticamente. La validación técnica tampoco reemplaza la revisión editorial humana.
+
+
+## Corrección de estado — 2026-11-30
+
+La nota histórica que deja la implementación del contrato de unidad, el motor de reparación y el registro unit-contract en la PR #1063 como pendiente está obsoleta. Estos componentes ya están presentes en main; la CLI validate:proposal, el validador de lotes y los briefs de investigación/autoría también forman parte del estado integrado posterior a #1076. #1077 sincronizó la documentación y se fusionó en main con commit 2d40dec7c2d5ade4104f4553338aa8ad4cfb11bf.
+
+El registro predeterminado del Verification Engine conecta curriculum-structure y unit-contract. Los validadores de pruebas completas, TypeScript y calidad offline requieren adaptadores de host explícitos; no se debe asumir que están activos solo porque sus IDs estén permitidos.
+
+**Cambio de alcance:** no se realizará el piloto de diez unidades de francés A2. No crear propuestas de ese piloto ni modificar las 40 unidades francesas existentes. El siguiente desarrollo de BS-ADS debe ser genérico y reutilizable por idioma, sin producir contenido curricular ni activar cursos.

@@ -1502,3 +1502,11 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 ## Corrección de estado — 2026-11-30 (supersede notas anteriores)
 
 Las entradas históricas que describen #1074 como “en preparación/pendiente”, #1075 como pendiente o #1076 como pendiente están obsoletas y quedan supersedidas por este registro: #1074, #1075 y #1076 están fusionadas en main. #1074 integra el brief de autoría; #1075 exige identificar el nombre o URL de la licencia cuando el estado se declara open; #1076 integra validación por lotes de 1–20 propuestas del mismo idioma y nivel. La validación estructural no certifica exactitud lingüística, nivel MCER, independencia real de fuentes ni derechos de reutilización. Próximo hito: piloto aislado de 10 unidades nuevas de francés A2, sin alterar las 40 existentes ni publicar/activar el contenido.
+
+
+## Corrección de continuidad — 2026-11-30
+
+- #1077 está fusionada en main (squash commit 2d40dec7c2d5ade4104f4553338aa8ad4cfb11bf); CI completo verde.
+- **No realizar el piloto francés A2 de diez unidades.** El usuario lo canceló expresamente. No crear sus propuestas ni modificar las 40 unidades francesas existentes.
+- La rama bs-ads-batch-authoring-brief-20261130 prepara una capacidad genérica: agrupar 1–20 briefs de unidad en un contrato de autoría por lotes, CLI, pruebas, documentación y workflow Android. Aún requiere CI y revisión antes de merge.
+- No habilitar proveedor externo, red, escrituras curriculares ni publicación. La revisión lingüística, pedagógica y de licencias sigue siendo humana.

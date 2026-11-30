@@ -91,7 +91,7 @@ test("CLI rejects path traversal, external symlinks, malformed JSON and unsafe o
     await writeFile(join(outside, "brief.json"), JSON.stringify(base));
     await symlink(join(outside, "brief.json"), join(root, "linked.json"));
     await assert.rejects(buildAgentBatchResearchBriefArtifact({ root, inputPath: "../brief.json" }), /relative repository path|inside the repository/);
-    await assert.rejects(buildAgentBatchResearchBriefArtifact({ root, inputPath: "linked.json" }), /resolve inside the repository/);
+    await assert.rejects(buildAgentBatchResearchBriefArtifact({ root, inputPath: "linked.json" }), /regular file, not a symlink|resolve inside the repository/);
     await writeFile(join(root, "bad.json"), "{");
     await assert.rejects(buildAgentBatchResearchBriefArtifact({ root, inputPath: "bad.json" }), /Invalid JSON/);
     await writeFile(join(root, "brief.json"), JSON.stringify(base));

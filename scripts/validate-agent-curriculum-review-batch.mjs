@@ -3,6 +3,7 @@ import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateCurriculumReviewBatch } from "../autonomous/verification/curriculum-review-batch-validator.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = "artifacts/autonomous/reviews";
@@ -36,7 +37,7 @@ async function readJson(root, relativePath, label) {
   if (!lexical || lexical === ".." || lexical.startsWith(".." + sep) || isAbsolute(lexical)) {
     throw new Error(label + " debe permanecer dentro del repositorio");
   }
-  const actual = await realpath(unresolved);
+  const actual = await resolveRegularJsonInput(unresolved, label);
   assertInside(root, actual, ".", label);
   const source = await readFile(actual, "utf8");
   if (source.length > MAX_INPUT_LENGTH) throw new RangeError(label + " supera 2000000 caracteres");

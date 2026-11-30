@@ -3,6 +3,7 @@ import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildAgentBatchResearchBrief } from "../autonomous/sources/agent-batch-research-brief.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_INPUT_LENGTH = 250000;
@@ -38,7 +39,7 @@ export async function buildAgentBatchResearchBriefArtifact({
   const realRoot = await realpath(root);
   const absoluteInput = resolve(realRoot, inputPath);
   if (!isInside(realRoot, absoluteInput)) throw new Error("Input must be inside the repository");
-  const realInput = await realpath(absoluteInput);
+  const realInput = await resolveRegularJsonInput(absoluteInput, "Input file");
   if (!isInside(realRoot, realInput)) throw new Error("Input must resolve inside the repository");
   const source = await readFile(realInput, "utf8");
   if (source.length > MAX_INPUT_LENGTH) throw new RangeError("Input exceeds 250000 characters");

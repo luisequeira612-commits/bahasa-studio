@@ -62,6 +62,7 @@ function validateBatchBrief(batchBrief) {
         brief.kind !== "bs_ads_agent_unit_brief" ||
         brief.status !== "ready_for_unit_drafting" ||
         brief.language !== language || brief.level !== level ||
+        typeof brief.variant !== "string" || !brief.variant.trim() ||
         !isRecord(brief.unit) ||
         !Number.isInteger(brief.unit.unitNumber) ||
         !Array.isArray(brief.vocabularyCandidates) ||

@@ -1604,10 +1604,19 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - CI post-merge: Regression #46365453000 success (113/113), Offline quality reports 10/10, TypeScript #46365452988 success y Pages #46365451790 success.
 - Manifiesto B1 registra U1–U42 de 50; `draft:true`; francés `available:false`. Los términos siguen `not_checked` y requieren revisión lingüística humana. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
-## 2026-11-30 — Francés B1 U43–U45 en preparación
+## 2026-11-30 — Francés B1 U43–U45 integrado
 
-- Nueva rama `feat/french-b1-u43-u45-main-20261130`, basada en `main` tras PR #1091 (`8159d373e61138bc214a2f4f759b5a2b440a761b`).
+- PR [#1092](https://github.com/luisequeira612-commits/bahasa-studio/pull/1092) fusionada por squash en `main`: `b5a98fa5a60640d5f0c147328be8d49b1c92bc14`.
 - U43 verificación de información y evaluación de fuentes; U44 comunicación intercultural y prevención de malentendidos; U45 desafíos mundiales y cooperación internacional.
+- Lote: 36 términos (`not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad). El primer CI detectó tres duplicados exactos (`vérifier une affirmation`, `prendre du recul`, `une chaîne d’approvisionnement`); se sustituyeron por `valider une déclaration`, `garder une certaine distance` y `un réseau d’approvisionnement`. La prueba final no detecta duplicados frente a A1/A2/B1 U1–U42.
+- CI del HEAD PR `e7b579c0528f309a7148fe4b4a21a910277e8d06`: Regression #46367049491 success (113/113), Offline quality reports 10/10 y TypeScript #46367049472 success.
+- CI post-merge: Regression #46367392975 success (113/113), Offline quality reports 10/10, TypeScript #46367393016 success y Pages #46367392295 success.
+- Manifiesto B1 registra U1–U45 de 50; `draft:true`; francés `available:false`. Los 36 términos siguen `not_checked` y requieren revisión lingüística humana. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+
+## 2026-11-30 — Francés B1 U46–U48 en preparación
+
+- Nueva rama `feat/french-b1-u46-u48-main-20261130`, basada en `main` tras PR #1092 (`b5a98fa5a60640d5f0c147328be8d49b1c92bc14`).
+- U46 vivienda, alquiler y habitabilidad; U47 movilidad cotidiana y opciones de transporte; U48 equilibrio entre vida laboral y vida personal.
 - Propuesta: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos, recuperación progresiva y modelos de escritura.
-- Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U42 y manifiesto B1 U1–U45/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
+- Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U45 y manifiesto B1 U1–U48/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
 - Manifiesto conserva `draft:true`; francés sigue `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.

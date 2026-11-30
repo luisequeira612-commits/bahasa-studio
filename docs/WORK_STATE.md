@@ -647,7 +647,7 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 ## 2026-11-30 — BS-ADS: paquetes de reparación vinculados a verificación
 - Rama `bs-ads/verified-repair-packets-20261130`, basada en main después de integrar PR #1070 (`dda29ef`).
 - Añade `createVerifiedRepairPacket`: solo acepta un resultado de fallo auténtico del motor determinista, ligado al ID exacto de tarea. Incluye criterios fallidos, IDs de validadores, evidencia y SHA-256, intento actual, presupuesto restante y hash de la propuesta examinada.
-- El orquestador adjunta automáticamente el paquete cuando falla la verificación. Los dos reintentos máximos existentes se conservan; al agotarse, la tarea queda bloqueada y el paquete exige revisión humana.
+- El orquestador adjunta automáticamente el paquete cuando falla la verificación y `getReadyAgentTasks` entrega al agente del reintento el paquete más la propuesta anterior (copia JSON aislada). Los dos reintentos máximos existentes se conservan; al agotarse, la tarea queda bloqueada y el paquete exige revisión humana.
 - El paquete declara explícitamente que no autoriza escritura, ejecución, red, publicación ni fusión. La evidencia se trata como dato, nunca como instrucciones. Toda propuesta revisada debe pasar de nuevo por los mismos validadores; el paquete no certifica correcciones.
 - Pruebas añadidas para paquete de fallo, trazabilidad/hash, límites de seguridad y detención tras el último intento.
 - Sin cambios a cursos, runtime, audio, service worker, IndexedDB, backups, dependencias ni datos de usuarios. Pendiente ejecutar CI completo en PR antes de integrar.

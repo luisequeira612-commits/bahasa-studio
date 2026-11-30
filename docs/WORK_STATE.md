@@ -620,3 +620,16 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - Fase 4 Agent Orchestration: implementación en PR pendiente. Roles y dependencias deterministas, serialización de agentes, resultados no confiables hasta verificación determinista, reintentos limitados y ledger de cuota local 10 RPM/40 RPD/8 por ejecución.
 - El proveedor sigue desactivado y no se realizan llamadas de red. Los agentes no tienen herramientas, acceso de escritura, ejecución de comandos ni permisos GitHub.
 - Próximo: fase 5 Verification Engine. Mantener separada la app educativa y las protecciones de runtime, currículo, audio, Service Worker, IndexedDB v1 y backup JSON v3.
+
+
+## 2026-11-29 — BS-ADS: planificador especializado de investigación lingüística (PR #1069)
+- PR [#1069](https://github.com/luisequeira612-commits/bahasa-studio/pull/1069), rama `bs-ads/linguistic-research-planner-20261129`, basada en main después de integrar #1068 (commit `5840ba5c3ec8b0702f3427f5e4982e19abceac89`).
+- El Planner reconoce objetivos sobre fuentes lingüísticas, diccionarios, corpus, Tatoeba, Wiktionary, Leipzig, OPUS, vocabulario e investigación léxica, normalizando acentos del español.
+- Genera siete tareas con dependencias explícitas: definir idioma/variante/alcance; seleccionar recursos del registro; investigar diccionarios/gramáticas; investigar corpus/ejemplos paralelos; revisar licencias; triangular evidencia; emitir paquete y brechas pendientes.
+- Las tareas lexicográficas, de corpus y de licencias pueden avanzar en paralelo tras seleccionar recursos; la triangulación depende de las tres.
+- Riesgo medio y aprobación humana para revisión de licencias y triangulación. El plan sigue `planning_only`; no concede red, scraping, descargas, ingestión, publicación ni escritura curricular.
+- Candidatos permanecen `candidate_unverified` / `not_checked`; cobertura `mul`, independencia de fuentes y licencias deben comprobarse para el recurso/dataset exacto.
+- Prueba añadida a `tests/autonomous-core.test.mjs`, que ya forma parte de `quality:tests`. Documentación: `docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md`.
+- Estado de validación del head inicial `e9361d7`: JavaScript type checks success; Regression tests y Offline quality reports seguían en curso al registrar esta nota. La actualización documental vuelve a disparar CI para el nuevo head; no fusionar hasta que regresión, reportes offline y TypeScript estén en success y no haya revisiones/hilos pendientes.
+- Sin cambios a runtime educativo, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- PR #1068 se fusionó en main con commit `5840ba5c3ec8b0702f3427f5e4982e19abceac89`; añadió workflow manual Android para generar paquetes de investigación desde Actions con permisos `contents: read`, sin red lingüística ni escritura en el repositorio.

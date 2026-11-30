@@ -1,3 +1,5 @@
+import { buildAgentBatchUnitBrief } from "./agent-batch-unit-brief.mjs";
+
 const MAX_UNITS = 20;
 const DEFAULT_MAX_PROMPT_CHARACTERS = 30000;
 const MAX_TOTAL_PROMPT_CHARACTERS = 500000;
@@ -48,7 +50,18 @@ function validateBatchBrief(batchBrief) {
       batchBrief.unitBriefs.length > MAX_UNITS) {
     throw new TypeError("A ready bs_ads_agent_batch_unit_brief with 1-20 unit briefs is required");
   }
+  // Reuse the canonical brief validator instead of trusting an arbitrary
+  // JSON object merely because it claims to be ready for batch drafting.
+  const canonical = buildAgentBatchUnitBrief({ unitBriefs: batchBrief.unitBriefs });
   const { language, variant, level, unitCount } = batchBrief.scope;
+  if (canonical.scope.language !== language ||
+      canonical.scope.variant !== variant ||
+      canonical.scope.level !== level ||
+      canonical.scope.unitCount !== unitCount ||
+      canonical.scope.firstUnitNumber !== batchBrief.scope.firstUnitNumber ||
+      canonical.scope.lastUnitNumber !== batchBrief.scope.lastUnitNumber) {
+    throw new TypeError("Batch scope does not match the fully validated unit briefs");
+  }
   if (typeof language !== "string" || !language.trim() ||
       typeof variant !== "string" || !variant.trim() ||
       !["A1", "A2", "B1", "B2"].includes(level) ||

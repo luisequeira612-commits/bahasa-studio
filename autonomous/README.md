@@ -157,6 +157,16 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
+## Ensamblar revisiones y ejecutar los gates
+
+Cuando los revisores hayan devuelto un JSON por unidad, guarda todos los archivos en una carpeta y ejecuta una sola acción:
+
+```bash
+npm run autonomous:reviewed-batch-assemble -- --batch artifacts/autonomous/input/curriculum-batch.json --reviews-dir artifacts/autonomous/input/reviews
+```
+
+Desde Android: **Actions → BS-ADS assemble reviewed curriculum batch**. El ensamblador empareja por `unitId`, recupera el orden del batch y ejecuta primero el gate editorial por hash; la validación determinista solo corre si todas las revisiones pasan. Faltantes, duplicados, archivos desconocidos o JSON inválidos bloquean el gate y dejan el informe descargable.
+
 ## Paquete de revisión con hash automático
 
 Cuando el autor haya entregado el lote, liga los prompts de revisión a las propuestas exactas sin calcular hashes a mano:

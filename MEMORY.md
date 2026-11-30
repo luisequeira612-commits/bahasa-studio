@@ -1,3 +1,13 @@
+## 2026-11-30 — BS-ADS: PR #1122; concurrencia aislada por ejecución
+
+- [PR #1122](https://github.com/luisequeira612-commits/bahasa-studio/pull/1122) fusionada por squash; merge commit `31630acd1b55dbf02909fbd69a97681549c2c7f5`.
+- Diez workflows manuales BS-ADS ahora usan grupos de concurrencia únicos con `github.run_id` y `cancel-in-progress: false`. Ejecutar otro lote desde la misma rama no cancela el anterior.
+- Se preservan permisos, entradas, comandos, artefactos y retención; los workflows ya independientes no se modifican.
+- CI del HEAD `99b4585d6148c632e89c66786efa5f6902b5166b`: Regression [#46502088811](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46502088811) success (113/113), TypeScript [#46502089024](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46502089024) success y Offline quality reports 10/10.
+- Solo configuración de workflows; sin cambios curriculares, runtime, dependencias, secretos ni permisos.
+
+Fuentes: PR #1122, merge commit `31630acd1b55dbf02909fbd69a97681549c2c7f5` y ejecuciones CI citadas; verificados el 30 nov 2026.
+
 ## 2026-11-30 — BS-ADS: PR #1117–#1119; aislamiento y validación de run IDs
 
 ### PR #1117 — aislar artefactos por ejecución

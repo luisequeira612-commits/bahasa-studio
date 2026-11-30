@@ -4,7 +4,7 @@
 - #1094 añade el puente entre resultados de investigación ya consultados y el contrato `bs_ads_agent_unit_brief`. Exige URL exacta, fecha real, rol de fuente, claims, observación, independencia declarada y licencia; no navega ni escribe cursos.
 - CI post-merge de #1094 sobre `0793ab042dca6e46b8f2df827de2800072277b12`: Regression #46370090067 success, TypeScript #46370090014 success y Pages #46370088583 success.
 - Francés B1: U1–U48 de 50 en `main`, mantiene `draft:true`; francés continúa `available:false`. Vocabulario nuevo sigue `not_checked`. El piloto francés A2 de diez unidades sigue cancelado.
-- Nueva rama `bs-ads-curriculum-review-gate-20261130`: validador de revisión editorial que exige los diez criterios, vincula revisión y propuesta mediante SHA-256, valida evidencia/fechas/URLs y separa `revision_required` de `human_review_required`. Incluye CLI, pruebas y documentación.
+- PR [#1095](https://github.com/luisequeira612-commits/bahasa-studio/pull/1095), rama `bs-ads-curriculum-review-gate-20261130`: validador de revisión editorial que exige los diez criterios, vincula revisión y propuesta mediante SHA-256, valida evidencia/fechas/URLs y separa `revision_required` de `human_review_required`. Incluye CLI, pruebas y documentación.
 - El gate solo valida estructura y correspondencia de hash: no demuestra independencia real, exactitud lingüística, adecuación MCER ni derechos de licencia. No escribe cursos, no llama proveedores, no hace red ni publica.
 - Restricciones: una PR de implementación a la vez; no tocar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 

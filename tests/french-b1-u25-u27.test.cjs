@@ -11,7 +11,7 @@ function load(relative,level,block){
  vm.runInNewContext(source,sandbox,{timeout:5000});
  return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.fr[level.toUpperCase()][block].units);
 }
-const normalize=value=>value.normalize('NFC').trim().replace(/\\s+/g,' ').toLocaleLowerCase();
+const normalize=value=>value.normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
 test('French B1 U25-U27 have five progressive lessons, twelve new terms and sixteen exercises each',()=>{
  const units=load('units-25-27.js','b1','25-27');
  assert.deepEqual(units.map(u=>u.unitNumber),[25,26,27]);
@@ -45,7 +45,7 @@ test('French B1 U25-U27 have five progressive lessons, twelve new terms and sixt
   }
   for(const exercise of unit.exercises.filter(e=>e.type==='write')){
    assert.ok(exercise.prompt&&exercise.hint&&exercise.modelAnswer&&exercise.explanation);
-   assert.ok(exercise.modelAnswer.split(/\\s+/).length>=6,unit.id+' writing model is too short');
+   assert.ok(exercise.modelAnswer.split(/\s+/).length>=6,unit.id+' writing model is too short');
   }
  }
 });

@@ -138,6 +138,34 @@ test("unit-contract accepts five or six lessons and rejects out-of-range lesson 
   }
 });
 
+test("unit-contract warns on duplicate lesson objectives after Unicode and whitespace normalization", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].objective = "Objetivo 1 café";
+  candidate.lessons[1].objective = "OBJETIVO   1 cafe\u0301";
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const duplicates = report.issues.filter((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE");
+  assert.equal(report.summary.errors, 0, JSON.stringify(report.issues));
+  assert.equal(report.status, "valid");
+  assert.equal(duplicates.length, 1);
+  assert.equal(duplicates[0].path, "unit.lessons[1].objective");
+
+  const distinct = authoringUnit();
+  distinct.lessons[1].objective = "Practicar saludos cotidianos";
+  const distinctReport = validateUnitContract(authoringProposal({ unit: distinct }));
+  assert.equal(distinctReport.issues.some((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE"), false);
+});
+
+test("unit-contract ignores missing or blank lesson objectives instead of inventing duplicates", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].objective = "";
+  candidate.lessons[1].objective = null;
+  delete candidate.lessons[2].objective;
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.equal(report.issues.some((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE"), false);
+});
+
 test("unit-contract checks vocabulary chronology, duplicate IDs and unresolved references", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

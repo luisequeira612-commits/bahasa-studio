@@ -62,12 +62,12 @@ function validateBatchBrief(batchBrief) {
         brief.kind !== "bs_ads_agent_unit_brief" ||
         brief.status !== "ready_for_unit_drafting" ||
         brief.language !== language || brief.level !== level ||
-        brief.variant !== variant || !isRecord(brief.unit) ||
+        !isRecord(brief.unit) ||
         !Number.isInteger(brief.unit.unitNumber) ||
         !Array.isArray(brief.vocabularyCandidates) ||
         !isRecord(brief.authoringContext) ||
         typeof brief.unit.id !== "string" || !brief.unit.id.trim() ||
-        brief.variant.trim() !== variant) {
+        brief.variant.trim() !== variant.trim()) {
       throw new TypeError("unitBriefs[" + index + "] does not match the declared batch scope");
     }
     if (seenIds.has(brief.unit.id) || seenNumbers.has(brief.unit.unitNumber)) {

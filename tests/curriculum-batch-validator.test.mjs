@@ -67,7 +67,7 @@ test("detects duplicate unit IDs, unit numbers and vocabulary IDs across proposa
 test("flags repeated normalized lemmas for editorial review without treating them as certain errors", () => {
   const result = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
-    proposals: [proposal(41, "École"), proposal(42, " école ")]
+    proposals: [proposal(41, "École de Paris"), proposal(42, " école   de paris ")]
   });
   assert.ok(result.issues.some(item => item.code === "BATCH_LEMMA_REUSED" && item.severity === "warning"));
   assert.equal(result.issues.filter(item => item.severity === "error").length, 0);

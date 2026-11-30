@@ -117,7 +117,8 @@ test("CLI writes manifest, gate report and unit files only under releases artifa
     const gate = JSON.parse(await readFile(join(candidate, "gate-report.json"), "utf8"));
     assert.equal(manifest.units.length, 2);
     assert.equal(unit.unit.id, "fr_a2_u41");
-    assert.equal(gate.status, "passed");
+    assert.equal(gate.assemblyReport.status, "passed");
+    assert.equal(gate.revalidation.status, "passed");
     assert.equal(await readFile(join(candidate, "README.txt"), "utf8").then(v => v.includes("NO es una publicación")), true);
     await assert.rejects(buildCurriculumHumanIntegrationHandoffArtifact({
       root, assemblyReportPath: "input/assembly.json", outputPath: "docs/report.json"

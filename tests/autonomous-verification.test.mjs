@@ -177,6 +177,31 @@ test("unit-contract requires four distinct curriculum exercise modalities", asyn
   assert.equal(report.summary.errors > 0, true);
 });
 
+test("unit-contract counts listening only when playable text and transcript answer are present", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const valid = authoringUnit();
+  valid.exercises[3] = {
+    type: "listen", prompt: "Escucha y transcribe",
+    audioText: "Saya tinggal di Managua.", answer: "Saya tinggal di Managua.", vocabId: "v1"
+  };
+  const validReport = validateUnitContract(authoringProposal({ unit: valid }));
+  assert.ok(!validReport.issues.some(item => item.code === "UNIT_LISTEN_EXERCISE_AUDIO_INVALID"));
+  assert.ok(!validReport.issues.some(item => item.code === "UNIT_EXERCISE_TYPE_DIVERSITY_LOW"));
+
+  for (const incomplete of [
+    { audioText: "Saya tinggal di Managua.", answer: "" },
+    { audioText: " ", answer: "Saya tinggal di Managua." }
+  ]) {
+    const candidate = authoringUnit();
+    candidate.exercises[3] = {
+      type: "listen", prompt: "Escucha y transcribe", ...incomplete, vocabId: "v1"
+    };
+    const report = validateUnitContract(authoringProposal({ unit: candidate }));
+    assert.ok(report.issues.some(item => item.code === "UNIT_LISTEN_EXERCISE_AUDIO_INVALID" && item.severity === "error"));
+    assert.ok(report.issues.some(item => item.code === "UNIT_EXERCISE_TYPE_DIVERSITY_LOW"));
+  }
+});
+
 test("unit-contract flags uncertain sentence-count and guided-production heuristics as warnings", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

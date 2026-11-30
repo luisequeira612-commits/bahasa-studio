@@ -26,6 +26,7 @@ function workflow() {
       title: proposal.unit.title,
       independentReviewPrompt: [
         "Review " + index,
+        "Copy hash marker {{PROPOSAL_SHA256}}",
         "Hash: {{PROPOSAL_SHA256}}",
         "Proposal: {{CURRICULUM_UNIT_JSON}}"
       ].join("\n")
@@ -74,7 +75,7 @@ test("rejects wrong count, order, identity, title and mixed scope", () => {
 test("rejects missing or duplicate review prompt markers", () => {
   const noHash = workflow();
   noHash.tasks[0].independentReviewPrompt = "Only {{CURRICULUM_UNIT_JSON}}";
-  assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: noHash, batch: batch() }), /each review marker exactly once/);
+  assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: noHash, batch: batch() }), /two hash markers and one proposal marker/);
   const duplicate = workflow();
   duplicate.tasks[0].independentReviewPrompt += "\n{{PROPOSAL_SHA256}}";
   assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: duplicate, batch: batch() }), /each review marker exactly once/);

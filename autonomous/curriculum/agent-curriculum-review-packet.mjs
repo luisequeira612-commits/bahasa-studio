@@ -45,15 +45,16 @@ export function buildAgentCurriculumReviewPacket({ workflow, batch } = {}) {
     }
     const hashMarker = "{{PROPOSAL_SHA256}}";
     const unitMarker = "{{CURRICULUM_UNIT_JSON}}";
-    if (task.independentReviewPrompt.split(hashMarker).length !== 2 ||
-        task.independentReviewPrompt.split(unitMarker).length !== 2) {
-      throw new TypeError("Workflow task " + index + " must contain each review marker exactly once");
+    const hashMarkerCount = task.independentReviewPrompt.split(hashMarker).length - 1;
+    const unitMarkerCount = task.independentReviewPrompt.split(unitMarker).length - 1;
+    if (hashMarkerCount !== 2 || unitMarkerCount !== 1) {
+      throw new TypeError("Workflow task " + index + " must contain two hash markers and one proposal marker");
     }
     const compactProposal = JSON.stringify(proposal);
     if (typeof compactProposal !== "string") throw new TypeError("Proposal " + index + " must be JSON-serializable");
     const proposalSha256 = sha256(compactProposal);
     const reviewPrompt = task.independentReviewPrompt
-      .replace(hashMarker, proposalSha256)
+      .replaceAll(hashMarker, proposalSha256)
       .replace(unitMarker, JSON.stringify(proposal, null, 2));
     if (reviewPrompt.includes(hashMarker) || reviewPrompt.includes(unitMarker)) {
       throw new Error("Review prompt markers were not fully resolved");

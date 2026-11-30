@@ -163,17 +163,18 @@ export function getReadyAgentTasks(run, limit = 1) {
       const repairRouting = task.repairPacket
         ? routeVerifiedRepair({ task, packet: task.repairPacket }) : null;
       return {
-      id: task.id,
-      role: repairRouting?.recommendedRole ?? task.role,
-      title: task.title,
-      capabilities: { ...task.capabilities },
-      repairContext: task.repairPacket ? {
-        routing: repairRouting,
-        packet: JSON.parse(JSON.stringify(task.repairPacket)),
-        previousProposal: task.result?.proposal === undefined
-          ? null : JSON.parse(JSON.stringify(task.result.proposal))
-      } : null
-    }; });
+        id: task.id,
+        role: repairRouting?.recommendedRole ?? task.role,
+        title: task.title,
+        capabilities: { ...AGENT_CAPABILITIES[repairRouting?.recommendedRole ?? task.role] },
+        repairContext: task.repairPacket ? {
+          routing: repairRouting,
+          packet: JSON.parse(JSON.stringify(task.repairPacket)),
+          previousProposal: task.result?.proposal === undefined
+            ? null : JSON.parse(JSON.stringify(task.result.proposal))
+        } : null
+      };
+    });
 }
 
 export function startAgentTask(run, taskId) {

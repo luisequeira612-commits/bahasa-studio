@@ -1,0 +1,58 @@
+name: BS-ADS reviewed batch validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_path:
+        description: Repository-relative path to a bs_ads_curriculum_batch JSON file
+        required: true
+        type: string
+      reviews_path:
+        description: Repository-relative path to the matching review array JSON file
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-reviewed-batch-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate review gate and curriculum batch
+        id: validation
+        continue-on-error: true
+        env:
+          BATCH_PATH: ${{ inputs.batch_path }}
+          REVIEWS_PATH: ${{ inputs.reviews_path }}
+        run: |
+          npm run autonomous:reviewed-batch-validate -- \
+            --batch "$BATCH_PATH" \
+            --reviews "$REVIEWS_PATH"
+      - name: Upload combined validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-reviewed-batch-validation
+          path: artifacts/autonomous/reviews/reviewed-batch-validation-report.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve validation failure status
+        if: steps.validation.outcome == 'failure'
+        run: |
+          echo "The review gate or deterministic curriculum validation did not pass. Inspect the uploaded report."
+          exit 1

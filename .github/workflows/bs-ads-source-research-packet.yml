@@ -29,8 +29,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-source-packet-${{ github.ref }}-${{ inputs.language }}
-  cancel-in-progress: true
+  group: bs-ads-source-packet-${{ github.ref }}-${{ inputs.language }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build:

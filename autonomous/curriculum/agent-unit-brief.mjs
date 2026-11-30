@@ -28,7 +28,8 @@ function validateEvidence(candidate, index) {
         (item.sourceRole === "secondary" && item.independent !== true) ||
         !Array.isArray(item.supports) || item.supports.length === 0 ||
         item.supports.some(type => !EVIDENCE_TYPES.has(type)) ||
-        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl)) ||\n        (item.licenseName !== undefined && !nonEmpty(item.licenseName))) {
+        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl)) ||
+        (item.licenseName !== undefined && !nonEmpty(item.licenseName))) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);
     }

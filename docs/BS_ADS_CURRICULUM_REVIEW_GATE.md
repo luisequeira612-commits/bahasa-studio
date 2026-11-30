@@ -9,6 +9,12 @@ Comprobar que una revisión editorial cumple el contrato, cubre todos los criter
 - `kind: bs_ads_curriculum_review`
 - `proposalSha256`: SHA-256 de `JSON.stringify(proposal)` codificado en UTF-8, sin pretty-print.
 
+Para calcularlo y sustituir el marcador `{{PROPOSAL_SHA256}}` del prompt en Node/Android:
+
+```bash
+node --input-type=module -e 'import{readFile}from"node:fs/promises";import{createHash}from"node:crypto";const p=JSON.parse(await readFile(process.argv[1],"utf8"));console.log(createHash("sha256").update(JSON.stringify(p),"utf8").digest("hex"))' artifacts/proposals/unit.json
+```
+
 Para obtenerlo en Android/Node y sustituir el marcador `{{PROPOSAL_SHA256}}` del prompt de revisión:
 
 ```bash

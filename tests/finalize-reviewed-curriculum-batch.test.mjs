@@ -11,12 +11,28 @@ import { finalizeReviewedCurriculumBatch } from "../scripts/finalize-reviewed-cu
 import { buildCurriculumHumanIntegrationHandoffArtifact } from "../scripts/build-curriculum-human-integration-handoff.mjs";
 import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
 
+function ensureExerciseCoverage(unit) {
+  const vocabId = unit.vocab[0].id;
+  const templates = [
+    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
+  ];
+  unit.exercises = Array.from({ length: 14 }, (_, index) => {
+    const template = templates[index % templates.length];
+    return { ...template, prompt: template.prompt + " " + (index + 1), vocabId };
+  });
+  return unit;
+}
+
 function proposal() {
   const source = readFileSync(new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8");
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox, { timeout: 5000 });
   const unit = structuredClone(sandbox.window.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units[0]);
   unit.lessons = unit.lessons.map(lesson => ({ ...lesson, reviewVocabIds: [] }));
+  ensureExerciseCoverage(unit);
   return {
     kind: "curriculum_unit",
     language: "it",

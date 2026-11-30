@@ -791,3 +791,13 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - CI post-merge sobre `bf90e45909389b2c3418f7bf98d6142526f16a1a`: Regression #46362127146 success (113/113), Offline quality reports 10/10, TypeScript #46362127160 success y Pages #46362126275 success.
 - Se consultaron Larousse (ordre du jour, compte rendu, intervenir), Académie française (coopération, partagé, prendre la parole) y OQLF (retour d’expérience) como orientación terminológica; no cubren cada entrada ni certifican la unidad. Los 36 términos siguen `not_checked` y requieren revisión lingüística humana.
 - Manifiesto B1 registra U1–U36 de 50 y conserva `draft:true`; francés continúa `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
+
+
+## 2026-11-30 — BS-ADS Android workflow integrado y Francés B1 U37–U39 en preparación
+
+- PR [#1088](https://github.com/luisequeira612-commits/bahasa-studio/pull/1088) añadió `scripts/build-agent-curriculum-workflow.mjs`, el comando npm y el workflow manual para generar desde Android artefactos descargables de prompts de autoría/revisión a partir de un `bs_ads_agent_batch_unit_brief`. No ejecuta modelos, no hace llamadas de red, no escribe cursos ni publica. Merge commit `1505c89d03fed285970b09012c5722dba71eb709`.
+- CI post-merge BS-ADS: Regression #46363361968 success (113/113), Offline quality reports 10/10, TypeScript #46363361928 success y Pages #46363361214 success.
+- Nueva rama `feat/french-b1-u37-u39-main-20261130`, basada en el commit anterior. U37 comentarios constructivos y mejora de prácticas; U38 presentación de resultados y defensa de recomendaciones; U39 acompañamiento del cambio organizacional.
+- Propuesta U37–U39: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad); cuatro tipos de ejercicios, recuperación progresiva y modelos de escritura. Manifiesto B1 previsto U1–U39/50, aún `draft:true`; francés sigue `available:false`.
+- Prueba específica cubre progresión, recuperación activa, referencias, ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U36 y manifiesto U1–U39. No fusionar hasta CI verde y ausencia de revisiones/hilos bloqueantes.
+- No hay cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Sin transmisión a proveedores externos.

@@ -10,14 +10,13 @@
 - Referencias consultadas el 29-11-2026: ADEME, guía de alimentación sostenible (https://librairie.ademe.fr/ged/9236/guide-alimentation-plus-durable.pdf) y SERD sobre alimentación sostenible (https://serd.ademe.fr/a-propos/serd-2024-une-alimentation-plus-durable-est-elle-possible/); ADEME, guía EnR'CHOIX sobre sobriedad/eficiencia energética (https://www.enrchoix.idf.ademe.fr/ressources/EnRCHOIX-votre_parcours.pdf); HCR, glosario humanitario (https://www.unhcr.org/fr/glossaire) y situaciones de urgencia (https://www.unhcr.org/fr/situations-durgence.html). Estas consultas no elevan `not_checked`.
 - Sin cambios a runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. CI de la nueva rama/PR pendiente.
 
-## 2026-11-30 — BS-ADS: flujo de autoría y revisión curricular por unidad
+## 2026-11-29 — BS-ADS: flujo de autoría y revisión curricular por unidad (#1081 integrada)
 
-- PR #1080 fusionada en main tras éxito de Regression tests, Offline quality reports y TypeScript; incorpora compatibilidad trazable para documentación de corpus sin elevar estados de verificación.
-- Nueva rama `bs-ads-curriculum-authoring-workflow-20261130`: añade `buildAgentCurriculumWorkflow`, que convierte un brief de lote de 1–20 unidades en prompts separados de autoría y revisión editorial independiente por unidad, más contrato de ensamblaje y quality gate.
-- Los prompts consolidan requisitos de 5–6 lecciones, 14–22 ejercicios, variedad compatible con runtime, contexto de vocabulario previo, evidencia, procedencia y revisión de naturalidad/MCER/variante/ejercicios/licencias.
-- El builder no llama modelos, no usa red, no transmite prompts, no escribe cursos ni habilita publicación. OpenRouter Free continúa desactivado; cualquier envío externo sigue requiriendo autorización explícita.
-- Pruebas añadidas a `quality:tests`. En el commit `b38b7b5`, Regression tests, Offline quality reports y TypeScript finalizaron correctamente; después se añadió una comprobación explícita del tipo de variante y CI debe repetirse en el último commit antes de fusionar.
-- Siguiente paso tras CI: conectar este workflow a la generación asistida por el agente que opera sobre Guardi, y después evaluar una revisión lingüística realmente independiente. No reactivar ni crear el piloto francés A2 cancelado; no tocar currículo oficial, runtime, audio, IndexedDB v1, backup v3 ni dependencias.
+- PR #1080 integrada; PR #1081 integrada por squash en `136d4c3a48002c2e117613935442b6c22814ec62` tras CI completo en su HEAD final.
+- `buildAgentCurriculumWorkflow` transforma un brief de lote de 1–20 unidades en prompts separados de autoría y revisión editorial independiente, contrato de ensamblaje y quality gate.
+- El builder no redacta contenido, no llama modelos, no usa red, no transmite prompts ni escribe cursos. La orquestación sigue en `planning_only`; OpenRouter Free permanece desactivado y requiere autorización explícita antes de transmitir datos a terceros.
+- Requisitos del workflow: 5–6 lecciones explícitas, 14–22 ejercicios compatibles con runtime, contexto léxico, procedencia, revisión de naturalidad/MCER/variante, respuestas y licencias.
+- Próximo paso operativo: aplicar el contrato a la producción curricular real por lotes, empezando por Francés B1 U22–U24 en rama independiente. No reactivar el piloto francés A2 cancelado ni habilitar cursos.
 
 ## 2026-11-30 — BS-ADS: briefs de autoría, control de licencias y validación por lotes (#1074–#1076 integradas)
 

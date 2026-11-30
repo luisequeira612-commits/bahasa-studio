@@ -52,6 +52,7 @@ test("detects duplicate unit IDs, unit numbers and vocabulary IDs across proposa
   const first = proposal(41);
   const second = proposal(42);
   second.unit.id = first.unit.id;
+  second.unit.unitNumber = first.unit.unitNumber;
   second.unit.vocab[0].id = first.unit.vocab[0].id;
   const result = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",

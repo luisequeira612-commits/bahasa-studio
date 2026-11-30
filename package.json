@@ -39,6 +39,7 @@
     "validate:batch": "node scripts/validate-curriculum-batch.mjs",
     "autonomous:batch-brief": "node scripts/build-agent-batch-unit-brief.mjs",
     "autonomous:curriculum-workflow": "node scripts/build-agent-curriculum-workflow.mjs",
-    "autonomous:batch-research-brief": "node scripts/build-agent-batch-research-brief.mjs",\n    "autonomous:unit-brief-from-research": "node scripts/build-agent-unit-brief-from-research.mjs"
+    "autonomous:batch-research-brief": "node scripts/build-agent-batch-research-brief.mjs",
+    "autonomous:unit-brief-from-research": "node scripts/build-agent-unit-brief-from-research.mjs"
   }
 }

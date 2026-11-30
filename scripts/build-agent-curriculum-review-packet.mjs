@@ -57,6 +57,10 @@ export async function buildAgentCurriculumReviewPacketArtifact({
     readJson(realRoot, workflowPath, "Workflow"),
     readJson(realRoot, batchPath, "Batch")
   ]);
+  const [realWorkflow, realBatch] = await Promise.all([
+    realpath(resolve(realRoot, workflowPath)),
+    realpath(resolve(realRoot, batchPath))
+  ]);
   const allowedRoot = resolve(realRoot, OUTPUT_ROOT);
   const absoluteOutput = resolve(realRoot, outputPath);
   if (!isInside(allowedRoot, absoluteOutput)) throw new Error("Output must be inside " + OUTPUT_ROOT);
@@ -65,9 +69,8 @@ export async function buildAgentCurriculumReviewPacketArtifact({
   if (!isInside(realRoot, realAllowedRoot)) throw new Error("Review artifact root must resolve inside the repository");
   const realOutputDirectory = await realpath(dirname(absoluteOutput));
   if (realOutputDirectory !== realAllowedRoot && !isInside(realAllowedRoot, realOutputDirectory)) throw new Error("Output directory must resolve inside " + OUTPUT_ROOT);
-  await rejectSymlinkOrEscape(absoluteOutput, realAllowedRoot, "Output file");
-
-  if (realWorkflow === absoluteOutput || realBatch === absoluteOutput) {
+  const realOutput = await rejectSymlinkOrEscape(absoluteOutput, realAllowedRoot, "Output file");
+  if (realOutput && (realOutput === realWorkflow || realOutput === realBatch)) {
     throw new Error("Output path must be different from both input paths");
   }
   const packet = buildAgentCurriculumReviewPacket({ workflow, batch });

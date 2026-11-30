@@ -63,7 +63,17 @@ function validateBatchBrief(batchBrief) {
   }
   // Reuse the canonical brief validator instead of trusting an arbitrary
   // JSON object merely because it claims to be ready for batch drafting.
-  const canonical = buildAgentBatchUnitBrief({ unitBriefs: batchBrief.unitBriefs });
+  let canonical;
+  try {
+    canonical = buildAgentBatchUnitBrief({ unitBriefs: batchBrief.unitBriefs });
+  } catch (error) {
+    // Preserve a stable, workflow-level uniqueness message while retaining
+    // the canonical builder's more specific duplicate-identity detail.
+    if (error instanceof TypeError && /^Duplicate unit (?:ID|number) in batch:/.test(error.message)) {
+      throw new TypeError("Unit IDs and numbers must be unique; " + error.message);
+    }
+    throw error;
+  }
   if (canonical.scope.language !== language ||
       canonical.scope.variant !== variant ||
       canonical.scope.level !== level ||

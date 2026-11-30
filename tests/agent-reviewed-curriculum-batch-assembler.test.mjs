@@ -61,8 +61,8 @@ function proposal(unitNumber) {
     if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
   }
   return {
-    kind: "curriculum_ensureExerciseCoverage(unit)", language: "it", level: "A1",
-    context: { previousVocabIds: [], knownVocabIds: [] }, unit
+    kind: "curriculum_unit", language: "it", level: "A1",
+    context: { previousVocabIds: [], knownVocabIds: [] }, unit: ensureExerciseCoverage(unit)
   };
 }
 function reviewFor(item) {

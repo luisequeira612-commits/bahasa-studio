@@ -1,3 +1,12 @@
+## 2026-11-30 — BS-ADS: finalizador one-shot revisión→handoff (PR en preparación)
+
+- Rama: `feat/bs-ads-one-shot-reviewed-handoff-20261130`, basada en `main` después de PR #1108.
+- Objetivo: reducir desde Android un paso manual entre `assemble-reviewed-curriculum-batch` y `build-curriculum-human-integration-handoff`, sin cambiar sus gates.
+- Añade `scripts/finalize-reviewed-curriculum-batch.mjs` y `tests/finalize-reviewed-curriculum-batch.test.mjs`; registra la prueba en `quality:tests` y el comando `npm run autonomous:reviewed-batch-finalize`.
+- Flujo: reviews JSON → ensamblaje hash-bound/editorial/determinista → si pasa, handoff humano. Si el primer gate queda bloqueado, no se genera handoff.
+- Límites: no escribe currículo, no crea PR/commit automáticamente, no fusiona ni publica; mantiene `humanApprovalRequired: true`, `not_certified`, `mergeAllowed: false`, `publicationAllowed: false`. Sin cambios de runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+- CI/PR todavía pendientes. Una sola PR de implementación abierta.
+
 ## 2026-11-30 — BS-ADS: PR #1104 integrada; ensamblaje de propuestas de autoría en curso
 - PR #1104 integrada por squash en `main`: `ea48913284bd7dbfec81b15a7463d537bbb73f74`. CI pre-merge del HEAD final `de0185adf61bb94073fe83ac9b3db4f6ad9636f2`: Regression 113/113, TypeScript y Offline quality reports success; handoff humano probado. No se encontraron runs post-merge para el commit squash.
 - El pipeline ya genera research→prompts, hash-bound review prompts, ensamblaje de reviews, gates y handoff humano. Siguiente mejora: recoger un JSON de autoría por unidad, emparejarlo por `unitId` con el workflow, restaurar el orden y generar automáticamente el `bs_ads_curriculum_batch` sin copiar arrays a mano.

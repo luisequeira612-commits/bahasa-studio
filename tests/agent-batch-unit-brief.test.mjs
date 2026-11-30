@@ -132,3 +132,36 @@ test("rejects malformed candidate evidence and open licenses without an identifi
   openWithLicense.vocabularyCandidates[0].evidence[0].licenseName = "CC BY 4.0";
   assert.doesNotThrow(() => buildAgentBatchUnitBrief({ unitBriefs: [openWithLicense] }));
 });
+
+
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+
+test("batch brief CLI reads bounded JSON and writes only its artifact", async () => {
+  const root = process.cwd();
+  const directory = resolve(root, "artifacts/autonomous");
+  const suffix = process.pid + "-" + Date.now();
+  const input = "artifacts/autonomous/.batch-brief-input-" + suffix + ".json";
+  const output = "artifacts/autonomous/.batch-brief-output-" + suffix + ".json";
+  await mkdir(directory, { recursive: true });
+  try {
+    await writeFile(resolve(root, input), JSON.stringify({
+      unitBriefs: [unitBrief(1), unitBrief(2)]
+    }), "utf8");
+    const result = spawnSync(process.execPath, [
+      resolve(root, "scripts/build-agent-batch-unit-brief.mjs"),
+      "--input", input, "--output", output
+    ], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.equal(summary.kind, "bs_ads_agent_batch_unit_brief");
+    assert.equal(summary.unitCount, 2);
+    const generated = JSON.parse(await readFile(resolve(root, output), "utf8"));
+    assert.equal(generated.unitBriefs.length, 2);
+    assert.equal(generated.validation.courseWritesAllowed, false);
+  } finally {
+    await rm(resolve(root, input), { force: true });
+    await rm(resolve(root, output), { force: true });
+  }
+});

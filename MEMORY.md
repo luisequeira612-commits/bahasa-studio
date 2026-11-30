@@ -1,10 +1,11 @@
-## 2026-11-30 — BS-ADS: finalizador de una sola ejecución para revisión→handoff (PR en preparación)
+## 2026-11-30 — BS-ADS: finalizador one-shot revisión→handoff integrado
 
-- Rama `feat/bs-ads-one-shot-reviewed-handoff-20261130`: añade `scripts/finalize-reviewed-curriculum-batch.mjs`, que compone los dos builders existentes para reducir el trabajo manual desde Android: archivos JSON de revisión → ensamblaje del batch revisado → handoff humano.
-- La nueva CLI `npm run autonomous:reviewed-batch-finalize -- --batch <ruta> --reviews-dir <ruta> [--run-id <id>]` detiene el proceso si el ensamblaje de revisiones no pasa; no genera handoff parcial.
-- Añade prueba específica para el camino verde y para revisión incompleta; queda registrada en `quality:tests`.
-- No escribe archivos curriculares, no crea commits/PR, no fusiona ni publica. Conserva `humanApprovalRequired: true`, `not_certified` y los gates existentes. No cambia runtime/UI/audio/Service Worker/IndexedDB v1/backup JSON v3 ni añade dependencias.
-- Objetivo de esta mejora: eliminar una invocación manual de Actions/script entre el ensamblaje de revisiones y la generación del paquete de handoff, sin convertir BS-ADS en un proceso autónomo de publicación.
+- PR [#1109](https://github.com/luisequeira612-commits/bahasa-studio/pull/1109) fusionada por squash en `main`; merge commit `c40f1572c21895b68950926298833984d1ed7642`. HEAD validado: `3b6ec4a80a70a3a10aa7e00d91df53c83fa48545`.
+- Añade `scripts/finalize-reviewed-curriculum-batch.mjs` y `npm run autonomous:reviewed-batch-finalize -- --batch <ruta> --reviews-dir <ruta> [--run-id <id>]`. Una ejecución combina ensamblaje de revisiones hash-bound y generación del handoff humano; si la revisión/ensamblaje se bloquea, no se crea handoff.
+- La prueba `tests/finalize-reviewed-curriculum-batch.test.mjs` está incluida en `quality:tests`: cubre lote válido y revisión faltante. Usa una unidad real de italiano A1 para pasar la validación determinista; la evidencia de revisión es sintética y prueba solo el contrato del finalizador, no calidad lingüística.
+- CI del HEAD final: Regression [#46488821679](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46488821679), JavaScript type checks [#46488821673](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46488821673) y Offline quality reports: success. Sin reviews, hilos ni comentarios pendientes al fusionar.
+- Salvaguardas: `humanApprovalRequired: true`, `certification: not_certified`, `mergeAllowed: false`, `publicationAllowed: false`. No escribe currículo, crea commits/PR, fusiona ni publica automáticamente. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+- Próximo frente: simplificar la entrada de autoría para producir el batch de propuestas desde archivos por unidad, manteniendo emparejamiento por `unitId`, orden del workflow y revisión humana obligatoria.
 
 ## 2026-11-30 — BS-ADS: PR #1104 integrada; ensamblaje de propuestas de autoría en curso
 - PR #1104 integrada por squash en `main`: `ea48913284bd7dbfec81b15a7463d537bbb73f74`. CI pre-merge del HEAD final `de0185adf61bb94073fe83ac9b3db4f6ad9636f2`: Regression 113/113, TypeScript y Offline quality reports success; handoff humano probado. No se encontraron runs post-merge para el commit squash.

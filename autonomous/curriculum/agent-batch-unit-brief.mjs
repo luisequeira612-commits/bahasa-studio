@@ -3,6 +3,7 @@ const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
 const LEVELS = new Set(["A1", "A2", "B1", "B2"]);
 const SOURCE_ROLES = new Set(["primary", "secondary"]);
 const LICENSE_STATUSES = new Set(["open", "permission_required", "unknown", "not_applicable"]);
+const EVIDENCE_TYPES = new Set(["form", "meaning", "usage", "register", "frequency", "grammar", "regional_variant", "pronunciation", "spelling"]);
 const MAX_BRIEFS = 20;
 const MAX_SERIALIZED_LENGTH = 250000;
 
@@ -78,6 +79,7 @@ function validateBrief(brief, index) {
           !SOURCE_ROLES.has(evidence.sourceRole) ||
           (evidence.sourceRole === "secondary" && evidence.independent !== true) ||
           !Array.isArray(evidence.supports) || evidence.supports.length === 0 ||
+          evidence.supports.some(type => !EVIDENCE_TYPES.has(type)) ||
           !LICENSE_STATUSES.has(evidence.licenseStatus) ||
           (evidence.licenseStatus === "open" && !nonEmpty(evidence.licenseName) && !validHttpUrl(evidence.licenseUrl)) ||
           (evidence.licenseUrl !== undefined && !validHttpUrl(evidence.licenseUrl))) {

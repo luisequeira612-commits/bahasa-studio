@@ -90,7 +90,8 @@ test("rechecks exact proposal and review hashes before creating the handoff", ()
   source.reviewedInput.reviews[0].proposalSha256 = "0".repeat(64);
   const handoff = buildCurriculumHumanIntegrationHandoff({ assemblyReport: source });
   assert.equal(handoff.status, "blocked");
-  assert.ok(handoff.issues.some(item => item.code === "UNIT_PROPOSAL_HASH_MISMATCH"));
+  assert.ok(handoff.issues.some(item => item.code === "HANDOFF_REVALIDATION_FAILED"));
+  assert.ok(handoff.issues.some(item => item.code === "PROPOSAL_HASH_MISMATCH"));
 });
 
 test("does not mutate the gate report", () => {

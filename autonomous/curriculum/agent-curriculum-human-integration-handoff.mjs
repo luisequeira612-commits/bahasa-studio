@@ -74,10 +74,16 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
       revalidation.gate !== "deterministic_validation_passed" ||
       revalidation.deterministicValidation?.status !== "valid" ||
       revalidation.deterministicValidation.summary?.errors !== 0) {
+    const detailedIssues = (revalidation.reviewValidation?.unitReports ?? [])
+      .flatMap(report => (report.issues ?? []).map(item => ({
+        code: item.code,
+        unitId: report.unitId,
+        message: item.message ?? item.code
+      })));
     return blocked(assemblyReport, [{
       code: "HANDOFF_REVALIDATION_FAILED",
       message: "Re-running the editorial and deterministic gates did not pass."
-    }]);
+    }, ...detailedIssues]);
   }
   const validatedReview = revalidation.reviewValidation;
   const validatedDeterministic = revalidation.deterministicValidation;

@@ -678,3 +678,8 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - El contexto del reintento incluye ruta, paquete de evidencia y propuesta anterior. No amplía permisos: todos los roles siguen sin escritura, ejecución, red ni capacidad de fusión.
 - Pruebas nuevas cubren las dos rutas y confirman que las capacidades siguen siendo de solo lectura. Sin cambios curriculares, runtime, audio, Service Worker, IndexedDB, backups ni dependencias.
 - PR siguiente: validar CI completo antes de fusionar.
+
+
+## Corrección de estado — 2026-11-30 (supersede notas anteriores)
+
+Las entradas históricas que describen #1074 como “en preparación/pendiente”, #1075 como pendiente o #1076 como pendiente están obsoletas y quedan supersedidas por este registro: #1074, #1075 y #1076 están fusionadas en main. #1074 integra el brief de autoría; #1075 exige identificar el nombre o URL de la licencia cuando el estado se declara open; #1076 integra validación por lotes de 1–20 propuestas del mismo idioma y nivel. La validación estructural no certifica exactitud lingüística, nivel MCER, independencia real de fuentes ni derechos de reutilización. Próximo hito: piloto aislado de 10 unidades nuevas de francés A2, sin alterar las 40 existentes ni publicar/activar el contenido.

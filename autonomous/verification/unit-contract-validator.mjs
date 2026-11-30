@@ -59,7 +59,7 @@ function estimatedExerciseAnswer(exercise) {
 
 function isEstimatedFullSentence(exercise) {
   const answer = estimatedExerciseAnswer(exercise).trim();
-  return answer.length > 0 && answer.split(/\\s+/).filter(Boolean).length >= 2;
+  return answer.length > 0 && answer.split(/\s+/).filter(Boolean).length >= 2;
 }
 
 function validIdList(value, label, issues) {

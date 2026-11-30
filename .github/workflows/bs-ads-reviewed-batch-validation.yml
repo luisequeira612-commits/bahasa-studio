@@ -1,0 +1,52 @@
+name: BS-ADS reviewed batch validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_path:
+        description: "Ruta relativa del JSON bs_ads_curriculum_batch en la rama seleccionada"
+        required: true
+        type: string
+        default: "artifacts/autonomous/input/curriculum-batch.json"
+      reviews_path:
+        description: "Ruta relativa del arreglo JSON de revisiones editoriales"
+        required: true
+        type: string
+        default: "artifacts/autonomous/input/curriculum-reviews.json"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-reviewed-batch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected branch without persistent credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate editorial review and curriculum batch
+        id: validate
+        continue-on-error: true
+        env:
+          BATCH_PATH: ${{ inputs.batch_path }}
+          REVIEWS_PATH: ${{ inputs.reviews_path }}
+        run: |
+          npm run autonomous:reviewed-batch-validate -- --batch "$BATCH_PATH" --reviews "$REVIEWS_PATH"
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-reviewed-batch-validation
+          path: artifacts/autonomous/reviews/batch-validation-report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep a rejected gate visible as a failed workflow
+        if: steps.validate.outcome == 'failure'
+        run: |
+          echo "La revisión editorial o la validación determinista no pasó. Consulta el artefacto del informe."
+          exit 1

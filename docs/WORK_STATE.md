@@ -693,3 +693,14 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - La nueva capacidad permanece en revisión hasta que la PR y todos sus checks se completen. No activar proveedores IA, red externa ni permisos de escritura.
 - Limitaciones: el brief organiza la autoría; no demuestra exactitud lingüística, naturalidad, nivel MCER, independencia de fuentes ni derechos de licencia. El validador por lotes es estructural y exige revisión humana independiente.
 - HEAD de main al iniciar esta mejora: 2d40dec7c2d5ade4104f4553338aa8ad4cfb11bf.
+
+
+## 2026-11-30 — BS-ADS: PR #1078 integrada
+
+- PR #1078, **[BS-ADS] Add reusable batch unit authoring briefs**, se fusionó por squash en `main`: commit `4397ba3e683503a8b1e576b2605741d2322a1922`.
+- Integra `buildAgentBatchUnitBrief`: combina de 1 a 20 briefs individuales ya preparados del mismo idioma, variante y nivel; exige IDs/números únicos y orden ascendente, valida contexto y evidencia, y advierte sobre lemas candidatos repetidos entre unidades.
+- Incluye CLI `npm run autonomous:batch-brief -- --input <ruta>`, pruebas y workflow manual GitHub Actions para Android con `contents: read`, checkout sin credenciales persistentes y artefacto descargable.
+- CI del head de PR: Regression tests y Offline quality reports en success (run `46341242606`); JavaScript type checks en success (run `46341242620`). No había revisiones ni hilos pendientes. El estado post-merge de workflows no apareció todavía en la consulta.
+- El builder solo organiza briefs existentes: no investiga, no genera lecciones, no llama modelos ni escribe cursos. Las propuestas siguen `not_checked` / `not_certified`; la revisión lingüística, pedagógica, MCER y de licencias sigue siendo humana.
+- **El piloto francés A2 de diez unidades continúa cancelado.** No crear propuestas de ese piloto ni tocar las 40 unidades francesas existentes.
+- Siguiente desarrollo genérico: cerrar brechas entre briefs, investigación real trazable y validación independiente, sin activar proveedores, red, escritura curricular ni publicación. BS-ADS todavía no es autónomo end-to-end.

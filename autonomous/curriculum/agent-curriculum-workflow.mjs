@@ -65,7 +65,9 @@ function validateBatchBrief(batchBrief) {
         brief.variant !== variant || !isRecord(brief.unit) ||
         !Number.isInteger(brief.unit.unitNumber) ||
         !Array.isArray(brief.vocabularyCandidates) ||
-        !isRecord(brief.authoringContext)) {
+        !isRecord(brief.authoringContext) ||
+        typeof brief.unit.id !== "string" || !brief.unit.id.trim() ||
+        brief.variant.trim() !== variant) {
       throw new TypeError("unitBriefs[" + index + "] does not match the declared batch scope");
     }
     if (seenIds.has(brief.unit.id) || seenNumbers.has(brief.unit.unitNumber)) {
@@ -76,6 +78,10 @@ function validateBatchBrief(batchBrief) {
     if (index > 0 && brief.unit.unitNumber <= batchBrief.unitBriefs[index - 1].unit.unitNumber) {
       throw new TypeError("Unit briefs must be in strictly increasing unit-number order");
     }
+  }
+  if (batchBrief.scope.firstUnitNumber !== batchBrief.unitBriefs[0].unit.unitNumber ||
+      batchBrief.scope.lastUnitNumber !== batchBrief.unitBriefs.at(-1).unit.unitNumber) {
+    throw new TypeError("Batch scope unit-number boundaries do not match the ordered briefs");
   }
 }
 

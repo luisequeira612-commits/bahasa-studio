@@ -37,6 +37,6 @@ test("CLI rejects output paths outside the review artifact directory", async () 
     await writeFile(join(root, "inputs/review.json"), JSON.stringify(review));
     await assert.rejects(runAgentCurriculumReviewValidationCli([
       "--proposal", "inputs/proposal.json", "--review", "inputs/review.json", "--output", "docs/report.json"
-    ], root), /inside artifacts\\/autonomous\\/reviews/);
+    ], root), error => error.message.includes("inside artifacts/autonomous/reviews"));
   } finally { await rm(root, { recursive: true, force: true }); }
 });

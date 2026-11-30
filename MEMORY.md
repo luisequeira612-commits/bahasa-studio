@@ -1,16 +1,11 @@
-## 2026-11-30 — BS-ADS workflow móvil: correcciones tras primera regresión
+## 2026-11-30 — Estado actualizado de BS-ADS y Francés B1
 
-- La primera regresión detectó dos fallos en las pruebas nuevas: el guard de rutas rechazaba el propio directorio de salida permitido y el fixture de brief inválido no cumplía el esquema mínimo esperado por la prueba.
-- Corregidos ambos en commits `4bfa91b` y `44dcfb5`: el guard permite igualdad solo al verificar el directorio de salida real; la prueba usa ahora un batch brief estructuralmente identificable pero con 0 unidades.
-- Revalidación pendiente en HEAD `44dcfb5`; no fusionar hasta Regression, TypeScript y Offline quality reports verdes y sin bloqueos.
-
-## 2026-11-30 — BS-ADS: generación móvil del paquete de autoría curricular (en PR)
-
-- Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`: añade CLI `npm run autonomous:curriculum-workflow -- --input <ruta>` para convertir un `bs_ads_agent_batch_unit_brief` validado en prompts de autoría y revisión independiente por unidad, contrato de ensamblaje y quality gate.
-- Añade workflow manual `.github/workflows/bs-ads-curriculum-authoring-workflow.yml`: el usuario selecciona la rama y ruta del JSON, y descarga el artefacto `bs-ads-curriculum-workflow` desde GitHub Actions. Permisos `contents: read`, checkout sin credenciales persistentes, sin secrets/proveedor/red y retención 14 días.
-- La CLI limita tamaño y rutas; rechaza enlaces simbólicos de entrada que salgan del repo y solo escribe en `artifacts/autonomous/workflows/`. No ejecuta prompts, no llama modelos ni escribe cursos.
-- Añade pruebas de CLI/rutas/artefacto y contrato del workflow, registra test y script npm, y documenta el uso Android. Sin cambios a currículos, runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
-- Estado: implementación en rama; CI y revisión pendientes. No fusionar hasta Regression, TypeScript y Offline quality reports verdes en el HEAD final y sin revisiones/hilos bloqueantes.
+- PR [#1088](https://github.com/luisequeira612-commits/bahasa-studio/pull/1088) fusionada en `main`, merge commit `1505c89d03fed285970b09012c5722dba71eb709`: workflow móvil de autoría curricular desde un brief de lote ya preparado. Genera prompts; no llama modelos ni crea cursos.
+- PR [#1089](https://github.com/luisequeira612-commits/bahasa-studio/pull/1089) fusionada en `main`, merge commit `11bb2f8c65c9ecae3a89c90e609932e93f8545f6`: Francés B1 U37–U39.
+- PR [#1090](https://github.com/luisequeira612-commits/bahasa-studio/pull/1090) fusionada en `main`, merge commit `83817f0549d29312285c1fa053738b02792fcc09`: Francés B1 U40–U42. B1 queda en U1–U42/50 como borrador (`draft:true`); francés continúa deshabilitado (`available:false`) y el vocabulario nuevo permanece `not_checked`.
+- Nueva PR [#1091](https://github.com/luisequeira612-commits/bahasa-studio/pull/1091), rama `feat/bs-ads-batch-research-brief-20261130`: preparar briefs de investigación separados para 1–20 unidades del mismo idioma/variante/nivel desde un único paquete local de fuentes. Incluye contrato, CLI, workflow manual Android, tests y documentación.
+- El generador solo crea tareas/artefactos: cero red/proveedores, sin scraping, descargas, copia de contenido, ejecución de prompts, ingestión, escritura curricular ni publicación. Fuentes del registro son pistas, no evidencia; candidatos `candidate_unverified` / `not_checked`, con revisión humana obligatoria.
+- Mantener el piloto francés A2 cancelado sin reactivarlo. Una sola PR de implementación abierta a la vez; no modificar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
 

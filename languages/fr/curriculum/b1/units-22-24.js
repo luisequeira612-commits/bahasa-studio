@@ -62,8 +62,8 @@ v('fr_b1_u23_v07','la sobriété énergétique','la moderación del consumo ener
 v('fr_b1_u23_v08','un bâtiment basse consommation','un edificio de bajo consumo','Un bâtiment basse consommation utilise moins d’énergie.','Un edificio de bajo consumo utiliza menos energía.'),
 v('fr_b1_u23_v09','isoler un logement','aislar una vivienda','Il faut isoler un logement pour limiter les pertes de chaleur.','Hay que aislar una vivienda para limitar las pérdidas de calor.'),
 v('fr_b1_u23_v10','une facture énergétique','una factura energética','La facture énergétique augmente pendant l’hiver.','La factura energética aumenta durante el invierno.'),
-v('fr_b1_u23_v11','un compteur communicant','un contador inteligente','Le compteur communicant transmet les données de consommation en temps réel.','El contador comunicante transmite los datos de consumo en tiempo real.'),
-v('fr_b1_u23_v12','la rénovation énergétique','la rehabilitación térmica','La rénovation énergétique améliore l’isolation des bâtiments.','La renovación energética mejora el aislamiento de los edificios.')
+v('fr_b1_u23_v11','un compteur communicant','un contador inteligente','Le compteur communicant transmet les données de consommation en temps réel.','El contador inteligente transmite los datos de consumo en tiempo real.'),
+v('fr_b1_u23_v12','la rénovation énergétique','la rehabilitación energética','La rénovation énergétique améliore l’isolation des bâtiments.','La rehabilitación energética mejora el aislamiento de los edificios.')
 ];
 const unit23=makeUnit(23,'Energía y eficiencia de los edificios','Explica cómo se produce y distribuye la electricidad, describe interrupciones del suministro y compara medidas para reducir el consumo energético de una vivienda.','Transformer quelque chose en quelque chose describe un cambio de forma o uso. Pour + infinitif expresa finalidad. Le conditionnel puede formular una recomendación: il faudrait mieux isoler le logement.','Une source renouvelable se repone de manera natural a escala humana; el almacenamiento ayuda a equilibrar producción y demanda, pero no crea energía.',u23,[
 {title:'Lección 1: Fuentes de energía',objective:'Identifica fuentes renovables y describe cómo producen electricidad.',grammar:'Une source renouvelable puede producir energía; l’énergie solaire y une éolienne son ejemplos distintos.',fresh:[0,1,2],review:[]},
@@ -75,7 +75,7 @@ const unit23=makeUnit(23,'Energía y eficiencia de los edificios','Explica cómo
 [0,'Compara dos fuentes renovables de electricidad.','Incluye «l’énergie solaire» y «une éolienne».','L’énergie solaire utilise le rayonnement du soleil, tandis qu’une éolienne transforme la force du vent en électricité.'],
 [4,'Explica por qué puede ser útil almacenar energía.','Usa «le stockage de l’énergie» y «un réseau électrique».','Le stockage de l’énergie aide le réseau électrique à équilibrer la production et la demande.'],
 [7,'Propón una mejora para reducir el consumo de una vivienda.','Incluye «un bâtiment basse consommation» y «isoler un logement».','Pour obtenir un bâtiment basse consommation, il est utile d’isoler un logement correctement.'],
-[11,'Describe cómo una renovación térmica puede reducir los gastos.','Usa «la rénovation énergétique» y «une facture énergétique».','La rénovation thermique réduit les pertes de chaleur et peut diminuer la facture énergétique.']
+[11,'Describe cómo una renovación térmica puede reducir los gastos.','Usa «la rénovation énergétique» y «une facture énergétique».','La rénovation énergétique réduit les pertes de chaleur et peut diminuer la facture énergétique.']
 ]);
 const u24=[
 v('fr_b1_u24_v01','une association caritative','una asociación benéfica','Une association caritative aide les personnes en difficulté.','Una asociación benéfica ayuda a las personas en dificultad.'),

@@ -127,10 +127,22 @@ test("rejects malformed JSON and malformed batch briefs without producing an art
       buildAgentCurriculumWorkflowArtifact({ root, inputPath: "invalid.json" }),
       /Invalid JSON/
     );
-    await writeFile(join(root, "wrong.json"), JSON.stringify({ unitBriefs: [] }));
+    await writeFile(join(root, "wrong.json"), JSON.stringify({
+      kind: "bs_ads_agent_batch_unit_brief",
+      status: "ready_for_batch_drafting",
+      scope: {
+        language: "it",
+        variant: "Italiano estándar",
+        level: "A1",
+        unitCount: 0,
+        firstUnitNumber: 1,
+        lastUnitNumber: 0
+      },
+      unitBriefs: []
+    }));
     await assert.rejects(
       buildAgentCurriculumWorkflowArtifact({ root, inputPath: "wrong.json" }),
-      /between 1 and 20/
+      /1-20 unit briefs/
     );
   } finally {
     await rm(root, { recursive: true, force: true });

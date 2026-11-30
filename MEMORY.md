@@ -8,11 +8,12 @@
 - Manifiesto B1 U1–U24/50, `draft:true`; francés sigue `available:false`. Los 36 términos nuevos quedan `not_checked`; referencias ADEME y HCR se usaron como contexto, no como certificación individual.
 - Sin cambios a runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. CI pendiente.
 
-## 2026-11-30 — BS-ADS: flujo reutilizable de autoría curricular
+## 2026-11-29 — BS-ADS: flujo reutilizable de autoría curricular (#1081 integrado)
 
-- #1080 integrada con CI verde; la evidencia de documentación de corpus se conserva sin tratarla como evidencia lingüística primaria/secundaria.
-- Se añadió `buildAgentCurriculumWorkflow`: genera prompts separados por unidad para redacción y revisión independiente, junto con contrato de ensamblaje y criterios de calidad; no invoca proveedores ni transmite datos.
-- La generación sigue dependiendo del agente que consuma esos prompts. No se habilitó OpenRouter Free ni se certifica contenido lingüístico automáticamente. CI pasó en `b38b7b5`; una corrección posterior de validación de variante requiere confirmar CI en el último commit antes de fusionar.
+- PR #1080 y #1081 integradas; #1081 merge commit `136d4c3a48002c2e117613935442b6c22814ec62` después de CI verde completo en el HEAD final.
+- `buildAgentCurriculumWorkflow` genera prompts de autoría/revisión por unidad, contrato de ensamblaje y quality gate para lotes de 1–20. No genera contenido por sí mismo, no llama modelos ni escribe cursos.
+- Orquestación en `planning_only`; OpenRouter Free sigue desactivado. No transmitir contenido a proveedores externos sin autorización expresa.
+- Aplicación del workflow a producción curricular: Francés B1 U22–U24 está preparado en una rama nueva basada en main; ver entrada superior. El piloto Francés A2 cancelado no se reactiva.
 
 ## 2026-11-30 — BS-ADS: briefs de autoría, control de licencias y validación por lotes (#1074–#1076 integradas)
 

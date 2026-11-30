@@ -26,7 +26,8 @@ function buildSequentialTasks(definitions) {
 }
 
 function isLinguisticResearchObjective(objective) {
-  return /(?:fuentes? lingu[ií]sticas?|diccionarios?|corpus|tatoeba|wiktionary|leipzig|opus|investigaci[oó]n lingu[ií]stica|vocabulario|l[eé]xico)/i.test(objective);
+  const normalized = objective.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  return /(?:fuentes? linguisticas?|diccionarios?|corpus|tatoeba|wiktionary|leipzig|opus|investigacion linguistica|vocabulario|lexico)/i.test(normalized);
 }
 
 function linguisticResearchTasks() {

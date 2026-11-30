@@ -22,16 +22,15 @@ const normalizeLemma = value => normalize(value)
 const decodeJs = value => value.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
 function extractVocab(source) {
   const found = [];
-  const patterns = [
-    /v\(\s*'([^']+)'\s*,\s*'((?:\\.|[^'])*)'/g,
-    /v\(\s*"([^"]+)"\s*,\s*"((?:\\.|[^"])*)"/g
-  ];
-  for (const pattern of patterns) {
-    for (const match of source.matchAll(pattern)) {
-      if (match[1].startsWith("fr_a2_u")) found.push({ id: match[1], target: decodeJs(match[2]) });
-    }
+  const pattern = /v\(\s*(['"])(fr_a2_u\d+_v\d+)\1\s*,\s*(['"])((?:\\.|(?!\3)[\s\S])*?)\3/g;
+  for (const match of source.matchAll(pattern)) {
+    found.push({ id: match[2], target: decodeJs(match[4]) });
   }
   return found;
+}
+const mixedQuoteFixture = `v('fr_a2_u19_v01', "un panneau d'affichage", {})`;
+if (extractVocab(mixedQuoteFixture)[0]?.target !== "un panneau d'affichage") {
+  throw new Error("French A2 duplicate audit parser must support mixed quote delimiters.");
 }
 async function main() {
   await mkdir(resolve(ROOT, OUT), { recursive: true });
@@ -221,7 +220,7 @@ async function main() {
     contentAuthoring: "assistant_authored_after_bs_ads_briefs_not_provider_generated",
     counts: { ...totals, vocabularyStatus: sourceCoverage.verificationStatuses, licenseStatus: sourceCoverage.licenses, distinctLexicalSourceUrls: sourceCoverage.sources.size },
     structuralSnapshots: repairLog,
-    duplicateAudit: { status: audit.status, againstExisting: duplicatesAgainstExisting.length, withinPilot: duplicatePilot.length, idCollisions: idCollisions.length },
+    duplicateAudit: { status: audit.status, existingVocabularyIds: audit.existingVocabularyIds, parserCoverage: "mixed_quote_safe", againstExisting: duplicatesAgainstExisting.length, withinPilot: duplicatePilot.length, idCollisions: idCollisions.length },
     linguisticVerification: "not_checked",
     publicationAllowed: false,
     mergeAllowed: false

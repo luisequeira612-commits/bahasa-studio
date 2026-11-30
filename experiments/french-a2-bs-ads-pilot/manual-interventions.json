@@ -32,9 +32,40 @@
       "count": 0,
       "owner": "GitHub Actions",
       "details": "Pendiente de ejecución CI; se registrará en run-log.json."
+    },
+    {
+      "stage": "duplicate_audit",
+      "kind": "parser_correction",
+      "count": 1,
+      "owner": "assistant",
+      "details": "El parser inicial exigía el mismo delimitador de comillas para ID y lema y omitía fr_a2_u19_v01 (ID con comillas simples y lema con comillas dobles). Se corrigió y se añadió una prueba de regresión; el inventario esperado es 480 entradas y 480 IDs."
+    },
+    {
+      "stage": "schema",
+      "kind": "normalization_to_authoring_contract",
+      "count": 1,
+      "owner": "pilot-runner",
+      "details": "Las copias que se validan eliminan campos auxiliares ex/exEsp y metadatos extra de evidencia; los ejemplos permanecen en ejercicios. Cada vocabulario queda con id, target, esp y verification."
     }
   ],
   "repairAttempts": "pending_validation",
   "linguisticReview": "not_checked",
-  "publication": "disabled"
+  "publication": "disabled",
+  "workflowSetupIssues": [
+    {
+      "runId": 46341074856,
+      "issue": "El primer workflow pidió caché npm sin package-lock.json; no alcanzó los validadores.",
+      "resolution": "Se cambió a npm install sin caché, siguiendo el workflow de regresión existente."
+    },
+    {
+      "runId": 46341231664,
+      "issue": "El snapshot inicial de la rama no incluía validate:batch, porque precedía a la integración del PR #1076.",
+      "resolution": "Se incorporaron el validador oficial de lote, su CLI, su test y el script npm desde main."
+    },
+    {
+      "runId": 46341337651,
+      "issue": "El workflow estaba deshabilitado con if:false en la rama.",
+      "resolution": "Tras la autorización explícita del usuario, se reactivó solo para esta rama, con contents:read y sin publicación ni merge."
+    }
+  ]
 }

@@ -26,19 +26,64 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function ensureExerciseCoverage(unit) {
   const vocabId = unit.vocab[0].id;
+  unit.exercises = Array.isArray(unit.exercises) ? unit.exercises : [];
   const templates = [
-    { type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
-    { type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
-    { type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
-    { type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
+    { category: "multiple_choice", type: "mc", prompt: "Fixture: elige la respuesta", options: ["Ciao, come stai?", "Altra risposta"], answer: 0 },
+    { category: "translation", type: "translate_es_target", prompt: "Fixture: traduce una frase", answer: "Abito a Managua", answerLanguage: "it" },
+    { category: "ordering", type: "order", prompt: "Fixture: ordena la frase", words: ["Abito", "a", "Managua"], correctOrder: ["Abito", "a", "Managua"] },
+    { category: "writing", type: "write", prompt: "Fixture: escribe una frase propia", modelAnswer: "Abito a Managua", hint: "Scrivi dove abiti." }
   ];
-  unit.exercises = Array.from({ length: 14 }, (_, index) => {
-    const template = templates[index % templates.length];
-    return { ...template, prompt: template.prompt + " " + (index + 1), vocabId };
-  });
+  const allExercises = () => [
+    ...unit.exercises,
+    ...(Array.isArray(unit.lessons) ? unit.lessons.flatMap(lesson =>
+      Array.isArray(lesson.exercises) ? lesson.exercises : []
+    ) : [])
+  ];
+  const categories = () => new Set(allExercises().map(exercise => {
+    if (exercise.type === "mc") return "multiple_choice";
+    if (exercise.type === "translate_es_target") return "translation";
+    if (exercise.type === "order") return "ordering";
+    if (exercise.type === "listen") return "listening";
+    if (["write", "writing", "production", "produce"].includes(exercise.type)) return "writing";
+    return null;
+  }).filter(Boolean));
+  const trimOne = () => {
+    if (unit.exercises.length) {
+      unit.exercises.pop();
+      return true;
+    }
+    const lesson = [...(unit.lessons || [])].reverse().find(item =>
+      Array.isArray(item.exercises) && item.exercises.length > 1
+    );
+    if (!lesson) return false;
+    lesson.exercises.pop();
+    return true;
+  };
+  while (allExercises().length > 22 && trimOne()) {}
+  let sequence = 1;
+  const add = template => {
+    while (allExercises().length >= 22 && trimOne()) {}
+    if (allExercises().length < 22) {
+      unit.exercises.push({
+        type: template.type,
+        prompt: template.prompt + " " + sequence++,
+        vocabId,
+        ...Object.fromEntries(Object.entries(template).filter(([key]) =>
+          !["category", "type", "prompt"].includes(key)
+        ))
+      });
+    }
+  };
+  const present = categories();
+  for (const template of templates) {
+    if (!present.has(template.category)) {
+      add(template);
+      present.add(template.category);
+    }
+  }
+  while (allExercises().length < 14) add(templates[(sequence - 1) % templates.length]);
   return unit;
-}
-function curriculumUnitFixture() {
+}function curriculumUnitFixture() {
   const source = readFileSync(
     new URL("../languages/it/curriculum/a1/units-01-03.js", import.meta.url), "utf8"
   );

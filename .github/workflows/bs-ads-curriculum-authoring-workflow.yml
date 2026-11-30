@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bs-ads-curriculum-workflow-${{ github.ref }}
-  cancel-in-progress: true
+  group: bs-ads-curriculum-workflow-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build:

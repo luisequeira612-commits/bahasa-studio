@@ -131,14 +131,27 @@ export function validateUnitContract(proposal) {
   }
 
   const lessonTitles = new Set();
+  const lessonObjectives = new Set();
   for (const [index, lesson] of (Array.isArray(unit.lessons) ? unit.lessons : []).entries()) {
-    if (!isRecord(lesson) || typeof lesson.title !== "string" || !lesson.title.trim()) continue;
-    const title = lesson.title.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-    if (lessonTitles.has(title)) {
-      addIssue(issues, "warning", "LESSON_TITLE_DUPLICATE", "unit.lessons[" + index + "].title",
-        "El título de la lección se repite; comprueba que no sean lecciones redundantes.");
+    if (!isRecord(lesson)) continue;
+
+    if (typeof lesson.title === "string" && lesson.title.trim()) {
+      const title = lesson.title.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+      if (lessonTitles.has(title)) {
+        addIssue(issues, "warning", "LESSON_TITLE_DUPLICATE", "unit.lessons[" + index + "].title",
+          "El título de la lección se repite; comprueba que no sean lecciones redundantes.");
+      }
+      lessonTitles.add(title);
     }
-    lessonTitles.add(title);
+
+    if (typeof lesson.objective === "string" && lesson.objective.trim()) {
+      const objective = lesson.objective.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+      if (lessonObjectives.has(objective)) {
+        addIssue(issues, "warning", "LESSON_OBJECTIVE_DUPLICATE", "unit.lessons[" + index + "].objective",
+          "El objetivo de aprendizaje se repite; comprueba que las lecciones desarrollen resultados distintos.");
+      }
+      lessonObjectives.add(objective);
+    }
 
     if (lesson.reviewVocabIds !== undefined && !Array.isArray(lesson.reviewVocabIds)) {
       addIssue(issues, "error", "REVIEW_VOCAB_IDS_INVALID",

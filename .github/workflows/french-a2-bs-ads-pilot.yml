@@ -1,4 +1,4 @@
-name: French A2 BS-ADS pilot disabled
+name: French A2 BS-ADS pilot
 
 on:
   push:
@@ -7,6 +7,10 @@ on:
     paths:
       - "experiments/french-a2-bs-ads-pilot/**"
       - "scripts/bs-ads-french-a2-pilot.mjs"
+      - "scripts/validate-curriculum-batch.mjs"
+      - "autonomous/verification/curriculum-batch-validator.mjs"
+      - "tests/curriculum-batch-validator.test.mjs"
+      - "package.json"
       - ".github/workflows/french-a2-bs-ads-pilot.yml"
 
 permissions:
@@ -18,8 +22,59 @@ concurrency:
 
 jobs:
   pilot:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
-      - name: Disabled by explicit user instruction
-        run: echo "The French A2 pilot is not authorized and will not run."
+      - name: Checkout isolated experiment branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install existing declared project dependencies
+        run: npm install
+      - name: Install Chromium for existing browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Build BS-ADS linguistic research packet
+        run: |
+          mkdir -p artifacts/autonomous/sources
+          node scripts/linguistic-source-research-packet.mjs --language fr --output artifacts/autonomous/sources/fr-research-packet.json
+      - name: Build BS-ADS research and authoring briefs; run repair and duplicate audits
+        run: node scripts/bs-ads-french-a2-pilot.mjs
+      - name: Build BS-ADS plan and prompts
+        run: node scripts/autonomous-plan.mjs --objective "Investigar y preparar diez unidades suplementarias de francés A2 con fuentes, procedencia, licencias, validación individual y de lote; no publicar ni modificar el currículo oficial."
+      - name: Validate each proposal with the official unit validator
+        shell: bash
+        run: |
+          mkdir -p artifacts/bs-ads-pilot/individual-validation
+          status=0
+          for file in experiments/french-a2-bs-ads-pilot/proposals/unit-*.json; do
+            name=$(basename "$file" .json)
+            set +e
+            npm run validate:proposal -- --input "$file" > "artifacts/bs-ads-pilot/individual-validation/$name.json"
+            rc=$?
+            set -e
+            echo "$file exit=$rc"
+            if [ "$rc" -ne 0 ]; then status=1; fi
+          done
+          exit "$status"
+      - name: Validate all ten proposals with the official batch validator
+        run: npm run validate:batch -- --input experiments/french-a2-bs-ads-pilot/batch.json > artifacts/bs-ads-pilot/batch-validation.json
+      - name: Validate repository curriculum baseline
+        run: npm run validate -- --json artifacts/bs-ads-pilot/repository-baseline.json
+      - name: Run repository quality regression tests
+        run: npm run quality:tests
+      - name: Run TypeScript checks
+        run: npm run typecheck
+      - name: Upload complete pilot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-a2-bs-ads-pilot-evidence
+          path: |
+            artifacts/bs-ads-pilot/
+            artifacts/autonomous/
+          if-no-files-found: warn
+          retention-days: 14

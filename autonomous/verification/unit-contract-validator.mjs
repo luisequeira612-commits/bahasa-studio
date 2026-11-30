@@ -153,6 +153,19 @@ export function validateUnitContract(proposal) {
       lessonObjectives.add(objective);
     }
 
+    const lessonExerciseFingerprints = new Set();
+    for (const [exerciseIndex, exercise] of (Array.isArray(lesson.exercises) ? lesson.exercises : []).entries()) {
+      if (!isRecord(exercise)) continue;
+      const fingerprint = JSON.stringify(exercise);
+      if (lessonExerciseFingerprints.has(fingerprint)) {
+        addIssue(issues, "warning", "LESSON_EXERCISE_DUPLICATE",
+          "unit.lessons[" + index + "].exercises[" + exerciseIndex + "]",
+          "El ejercicio repite exactamente otro ejercicio de esta misma lección; comprueba si la repetición es intencional.");
+      } else {
+        lessonExerciseFingerprints.add(fingerprint);
+      }
+    }
+
     if (lesson.reviewVocabIds !== undefined && !Array.isArray(lesson.reviewVocabIds)) {
       addIssue(issues, "error", "REVIEW_VOCAB_IDS_INVALID",
         "unit.lessons[" + index + "].reviewVocabIds",

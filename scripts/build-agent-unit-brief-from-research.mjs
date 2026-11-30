@@ -3,6 +3,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAgentUnitBriefFromResearch } from "../autonomous/curriculum/agent-unit-brief-from-research.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_INPUT_LENGTH = 250000;
@@ -28,7 +30,8 @@ async function main() {
   if (isAbsolute(args.input)) throw new TypeError("Input must be a relative repository path");
   const inputPath = resolve(ROOT,args.input);
   if (!inside(ROOT,inputPath)) throw new Error("Input must be inside the repository");
-  const source = await readFile(inputPath,"utf8");
+  const actualInput = await resolveRegularJsonInput(inputPath, "Input file");
+  const source = await readFile(actualInput,"utf8");
   if (source.length > MAX_INPUT_LENGTH) throw new RangeError("Input exceeds 250000 characters");
   let input; try { input = JSON.parse(source); } catch(error) { throw new Error("Invalid JSON: " + error.message); }
   const outputRelative = args.output ?? "artifacts/autonomous/research/unit-brief.json";

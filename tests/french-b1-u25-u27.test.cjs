@@ -35,7 +35,7 @@ test('French B1 U25-U27 have five progressive lessons, twelve new terms and sixt
    for(const id of lesson.reviewVocabIds)assert.ok(exercised.has(id),unit.id+' does not actively retrieve '+id);
    for(const id of lesson.vocabIds){assert.ok(!introduced.has(id));introduced.add(id);}
   }
-  assert.deepEqual([...introduced],unit.vocab.map(w=>w.id));
+  assert.deepEqual([...introduced],[...unit.vocab].map(w=>w.id));
   assert.deepEqual([...new Set(unit.exercises.map(e=>e.type))].sort(),['mc','order','translate_es_target','write']);
   for(const exercise of unit.exercises)assert.ok(ids.has(exercise.vocabId));
   for(const exercise of unit.exercises.filter(e=>e.type==='order')){

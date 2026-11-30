@@ -32,6 +32,7 @@
     "test:multilingual-contracts": "node --test tests/language-config-validation.test.cjs tests/curriculum-manifest-validation.test.cjs",
     "new-lang": "node scripts/new-lang.mjs",
     "validate": "node scripts/validate-curriculum.mjs",
+    "validate:proposal": "node scripts/validate-curriculum-proposal.mjs",
     "validate:reports": "node scripts/build-curriculum-validation-reports.mjs",
     "autonomous:orchestrate": "node scripts/autonomous-orchestrate.mjs",
     "sources:plan": "node scripts/linguistic-source-research-packet.mjs"

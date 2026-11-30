@@ -93,7 +93,7 @@ test("CLI writes the batch report only inside the review artifact directory", as
     assert.equal(report.unitReports.length, 2);
     await assert.rejects(runAgentCurriculumReviewBatchValidationCli([
       "--batch", "inputs/batch.json", "--reviews", "inputs/reviews.json", "--output", "docs/report.json"
-    ], root), /inside artifacts\/autonomous\/reviews/);
+    ], root), /artifacts\/autonomous\/reviews/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

@@ -144,8 +144,8 @@ test("unit-contract warns on duplicate lesson objectives after Unicode and white
   candidate.lessons[1].objective = "  OBJETIVO   1  ";
   const report = validateUnitContract(authoringProposal({ unit: candidate }));
   const duplicates = report.issues.filter((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE");
+  assert.equal(report.summary.errors, 0, JSON.stringify(report.issues));
   assert.equal(report.status, "valid");
-  assert.equal(report.summary.errors, 0);
   assert.equal(duplicates.length, 1);
   assert.equal(duplicates[0].path, "unit.lessons[1].objective");
 

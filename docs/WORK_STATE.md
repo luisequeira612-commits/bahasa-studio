@@ -1,16 +1,11 @@
-## 2026-11-30 — Corrección de regresión de BS-ADS workflow móvil
+## 2026-11-30 — Estado actualizado de BS-ADS y Francés B1
 
-- Primera ejecución de Regression detectó dos fallos exclusivos de las pruebas nuevas (validación de directorio de salida y fixture inválido de batch). Corregidos en `4bfa91b` y `44dcfb5`.
-- HEAD actual `44dcfb5a4a76a58766c18c4ac054d411d459c446`; esperar CI completo de este HEAD. No fusionar hasta los tres controles obligatorios en success y sin revisiones/hilos bloqueantes.
-
-## 2026-11-30 — BS-ADS: workflow móvil para generar prompts de autoría/revisión (en preparación)
-
-- Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`, basada en `main`; una sola entrega acotada.
-- Añade `scripts/build-agent-curriculum-workflow.mjs` y `npm run autonomous:curriculum-workflow -- --input <ruta>` para generar un JSON con prompts separados por unidad desde un `bs_ads_agent_batch_unit_brief` ya preparado.
-- Añade workflow manual `.github/workflows/bs-ads-curriculum-authoring-workflow.yml` para ejecutar desde Android y descargar el artefacto; `contents: read`, checkout sin credenciales persistentes, sin secretos, proveedores, llamadas de red ni escrituras GitHub.
-- Valida rutas de entrada/salida y enlaces simbólicos, limita el tamaño de entrada y solo escribe bajo `artifacts/autonomous/workflows/`. No genera lecciones, no modifica cursos ni publica.
-- Test nuevo `tests/agent-curriculum-workflow-cli.test.mjs` conectado a `quality:tests`; documentación Android añadida a `docs/BS_ADS_CURRICULUM_AUTHORING_WORKFLOW.md`.
-- CI/PR pendientes. No fusionar hasta que Regression, TypeScript y Offline quality reports pasen en el HEAD final y no haya revisiones/hilos bloqueantes. OpenRouter Free sigue desactivado.
+- PR [#1088](https://github.com/luisequeira612-commits/bahasa-studio/pull/1088) fusionada en `main`, merge commit `1505c89d03fed285970b09012c5722dba71eb709`: workflow móvil de autoría curricular desde un brief de lote ya preparado. Genera prompts; no llama modelos ni crea cursos.
+- PR [#1089](https://github.com/luisequeira612-commits/bahasa-studio/pull/1089) fusionada en `main`, merge commit `11bb2f8c65c9ecae3a89c90e609932e93f8545f6`: Francés B1 U37–U39.
+- PR [#1090](https://github.com/luisequeira612-commits/bahasa-studio/pull/1090) fusionada en `main`, merge commit `83817f0549d29312285c1fa053738b02792fcc09`: Francés B1 U40–U42. B1 queda en U1–U42/50 como borrador (`draft:true`); francés continúa deshabilitado (`available:false`) y el vocabulario nuevo permanece `not_checked`.
+- Nueva PR [#1091](https://github.com/luisequeira612-commits/bahasa-studio/pull/1091), rama `feat/bs-ads-batch-research-brief-20261130`: preparar briefs de investigación separados para 1–20 unidades del mismo idioma/variante/nivel desde un único paquete local de fuentes. Incluye contrato, CLI, workflow manual Android, tests y documentación.
+- El generador solo crea tareas/artefactos: cero red/proveedores, sin scraping, descargas, copia de contenido, ejecución de prompts, ingestión, escritura curricular ni publicación. Fuentes del registro son pistas, no evidencia; candidatos `candidate_unverified` / `not_checked`, con revisión humana obligatoria.
+- Mantener el piloto francés A2 cancelado sin reactivarlo. Una sola PR de implementación abierta a la vez; no modificar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
 

@@ -4,6 +4,7 @@ import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPlan } from "../autonomous/core/planner.mjs";
 import { buildTaskPrompt } from "../autonomous/core/prompt-factory.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const POLICY_PATH = resolve(ROOT, "autonomous/policy.json");
@@ -34,13 +35,13 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const policy = JSON.parse(await readFile(POLICY_PATH, "utf8"));
   const input = args.input
-    ? JSON.parse(await readFile(repoPath(args.input, "Input"), "utf8"))
+    ? JSON.parse(await readFile(await resolveRegularJsonInput(repoPath(args.input, "Input"), "Input file"), "utf8"))
     : { objective: args.objective };
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new TypeError("Plan input must be an object");
   }
   if (args["project-memory"]) {
-    const memoryPath = repoPath(args["project-memory"], "Project Memory");
+    const memoryPath = await resolveRegularJsonInput(repoPath(args["project-memory"], "Project Memory"), "Project Memory file");
     const memoryText = await readFile(memoryPath, "utf8");
     if (memoryText.length > 250000) {
       throw new RangeError("Project Memory exceeds the 250000-character safety limit");

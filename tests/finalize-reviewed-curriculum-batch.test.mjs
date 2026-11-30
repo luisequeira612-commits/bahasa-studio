@@ -122,6 +122,26 @@ test("isolates concurrent finalization artifacts by run ID", async () => {
   }
 });
 
+test("generates separate numeric run IDs when concurrent callers omit runId", async () => {
+  const { root } = await fixtureRoot();
+  try {
+    const [first, second] = await Promise.all([
+      finalizeReviewedCurriculumBatch({ root, batchPath: "input/batch.json", reviewsDirectory: "input/reviews" }),
+      finalizeReviewedCurriculumBatch({ root, batchPath: "input/batch.json", reviewsDirectory: "input/reviews" })
+    ]);
+    assert.equal(first.status, "ready_for_human_integration_review");
+    assert.equal(second.status, "ready_for_human_integration_review");
+    assert.match(first.assembly.output, /^artifacts\/autonomous\/reviews\/reviewed-batches\/\d+\/reviewed-curriculum-batch-assembly\.json$/);
+    assert.match(second.assembly.output, /^artifacts\/autonomous\/reviews\/reviewed-batches\/\d+\/reviewed-curriculum-batch-assembly\.json$/);
+    assert.match(first.handoff.output, /^artifacts\/autonomous\/releases\/handoff\/\d+\/handoff-report\.json$/);
+    assert.match(second.handoff.output, /^artifacts\/autonomous\/releases\/handoff\/\d+\/handoff-report\.json$/);
+    assert.notEqual(first.assembly.output, second.assembly.output);
+    assert.notEqual(first.handoff.output, second.handoff.output);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("does not create a handoff when review assembly is blocked", async () => {
   const { root, unitId } = await fixtureRoot();
   try {

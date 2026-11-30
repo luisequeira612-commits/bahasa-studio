@@ -1,3 +1,9 @@
+## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR en preparación)
+- Nueva capa `buildAgentResearchBrief` convierte el paquete común de fuentes en una tarea con objetivo, variante, nivel, claims, instrucciones, registro de evidencias y esquema de candidato.
+- Cada URL del registro se marca `research_lead_not_verified`; exige URL de página exacta, fecha real, mapeo claim-evidencia, revisión de independencia y licencia.
+- El agente puede consultar páginas públicas con herramientas autorizadas, pero no hay fetch automatizado, scraping, descarga masiva, escritura, ejecución, ingestión o publicación desde BS-ADS.
+- Pruebas añadidas y conectadas a `quality:tests`; docs/WORK_STATE.md y docs/LINGUISTIC_SOURCE_QUERY_CONTRACT.md actualizados. Pendiente CI del head final.
+ 
 ## 2026-11-29 — BS-ADS: workflow móvil para generar paquetes de investigación
 - PR #1067 fusionada por squash en `6cc11a7ec98fe0c080086b1a76ec72ddbe3c654a`. La cabeza validada `0c04d637f10820facd74e0e725487fab7d75c3e3` pasó Regression tests, Offline quality reports y TypeScript antes del merge. CI post-merge: TypeScript y Pages success; Regression en ejecución al iniciar esta entrega.
 - La CLI `npm run sources:plan -- --language <code>` genera un paquete JSON de solo lectura con fuentes del registro, búsquedas sugeridas, procedencia y restricciones. No hace red, no descarga, no copia ni certifica vocabulario.

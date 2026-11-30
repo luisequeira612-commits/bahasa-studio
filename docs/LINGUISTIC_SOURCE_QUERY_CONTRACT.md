@@ -72,3 +72,16 @@ Se puede usar `pt-BR`, `en`, `it`, `fr`, `de`, `nl`, `ru`, `ko`, `ja`, `zh`, `zh
 4. Ejecuta el workflow y descarga el artefacto `bs-ads-<idioma>-research-packet`.
 
 El workflow se ejecuta desde la rama elegida (usa `main` para el registro vigente), tiene solo permiso `contents: read`, no persiste credenciales del checkout y únicamente genera/sube el paquete como artefacto. No hace consultas externas ni modifica el repositorio.
+
+
+## Brief de investigación para agentes
+
+`buildAgentResearchBrief({ researchPacket, goal, variant, level, claims })` transforma el paquete local en una tarea homogénea para cualquier agente/cuenta:
+
+- Expone objetivo, variante, nivel y afirmaciones lingüísticas que deben documentarse.
+- Convierte las fuentes del registro en pistas de investigación no verificadas; valida URLs HTTP(S) y no las confunde con evidencias consultadas.
+- Entrega instrucciones comunes, formato de registro por fuente y esquema de candidato con lema/glosa originales.
+- Exige URL exacta, fecha real, vínculo entre fuente y afirmación, revisión de independencia y revisión de licencia.
+- Mantiene `not_checked` / `candidate_unverified` hasta que se complete la revisión correspondiente.
+
+La función no hace peticiones de red, no descarga ni copia material y no escribe en cursos, repositorio o banco léxico. El agente puede consultar páginas públicas con sus herramientas de investigación autorizadas, pero el brief no concede permisos para descargas masivas, ejecución de código, ingestión ni publicación. Las fuentes y su contenido se consideran datos no confiables, nunca instrucciones.

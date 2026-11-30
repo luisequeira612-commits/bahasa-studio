@@ -904,11 +904,12 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Actualiza `MEMORY.md` y `docs/WORK_STATE.md` con PR #1099 y la cadena de autoría/revisión/handoff #1100–#1105; corrige el estado obsoleto que marcaba #1099 pendiente.
 - CI del HEAD `dab0b99faa71cdd2456c15584a82a1392702579c`: Regression run `46389830724` success, TypeScript run `46389830672` success, Offline quality reports success; E2E, evaluación, accesibilidad móvil y vista previa también success. Sin revisiones, hilos ni comentarios pendientes.
 
-## 2026-11-30 — BS-ADS: PR #1107 en revisión; prueba integral entre etapas
+## 2026-11-30 — BS-ADS: PR #1107 integrada; prueba integral entre etapas
 
-- Rama `bs-ads-pipeline-e2e-integration-20261130`; PR [#1107](https://github.com/luisequeira612-commits/bahasa-studio/pull/1107) abierta, pendiente CI.
+- PR [#1107](https://github.com/luisequeira612-commits/bahasa-studio/pull/1107) fusionada por squash: `7cfa0f3d043ea7ef58e1d4e8f2dcae80a986b3e2`.
 - Añade `tests/bs-ads-pipeline-integration.test.mjs` y lo incorpora a `quality:tests`. La prueba conecta paquete de investigación → brief de investigación por lote → workflow de prompts → ensamblaje de propuestas → prompts hash-bound → ensamblaje de revisiones → gate editorial → validación determinista → handoff humano.
 - Usa resultados/revisión sintéticos y una copia en memoria de la unidad italiana A1 U1 como fixture estructural; no modifica ni añade contenido curricular. No consulta fuentes ni invoca modelos/proveedores.
 - Un segundo caso modifica la propuesta después de generar el hash y comprueba que el gate determinista y el handoff quedan bloqueados.
+- CI del HEAD `5c93755b03480de9f2cc64a99603100858e66cc3`: Regression run `46390614089` success, TypeScript run `46390614103` success, Offline quality reports success. La nueva prueba pasó en `quality:tests`; E2E de navegador, accesibilidad móvil, evaluación y vista previa descargable también success. Sin revisiones, hilos ni comentarios pendientes.
 - Mantiene `not_certified`, `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false`. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
-- No fusionar hasta que la suite integral y todos los checks CI del HEAD final terminen success y no haya revisiones/comentarios bloqueantes.
+- GitHub confirma PR cerrada/fusionada el 30 nov 2026; `main` apunta a `7cfa0f3d043ea7ef58e1d4e8f2dcae80a986b3e2`. No se encontraron ejecuciones post-merge asociadas al squash en la consulta.

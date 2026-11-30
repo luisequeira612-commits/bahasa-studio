@@ -23,7 +23,7 @@ function validateEvidence(candidate, index) {
   }
   const evidence = candidate.evidence.map((item, evidenceIndex) => {
     if (!isRecord(item) || !nonEmpty(item.sourceId) || !nonEmpty(item.pageUrl) ||
-        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||\n        !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||\n        (item.sourceRole === "secondary" && item.independent !== true) || !Array.isArray(item.supports) ||
+        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||\n        !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||\n        (item.sourceRole === "secondary" && item.independent !== true) || !Array.isArray(item.supports) ||\n        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl)) ||
         item.supports.length === 0 || item.supports.some(type => !EVIDENCE_TYPES.has(type))) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);

@@ -157,6 +157,16 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
+## Workflow completo desde resultados de investigación
+
+Para generar los prompts de autoría y revisión directamente desde el JSON de investigación por lotes, sin ejecutar por separado el puente a brief y el generador de prompts:
+
+```bash
+npm run autonomous:curriculum-workflow-from-research -- --input artifacts/autonomous/input/batch-research-results.json
+```
+
+Desde Android: **Actions → BS-ADS research to curriculum workflow** → Run workflow. Descarga `bs-ads-research-to-curriculum-workflow`, con un prompt de autoría y otro de revisión independiente por unidad y el contrato de ensamblaje. Reutiliza los validadores existentes; no llama modelos, no transmite prompts ni escribe cursos. Conserva `candidate_unverified`, `not_checked` y `not_certified`.
+
 ## Puente de resultados de investigación a autoría por lotes
 
 Después de ejecutar la investigación por lotes y consultar las páginas exactas, se puede convertir el conjunto de resultados en un solo brief de autoría sin construir manualmente cada brief individual:

@@ -23,6 +23,18 @@ CLI:
 
 Salida: `artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json`, con el input ordenado, validación editorial y validación determinista cuando corresponda.
 
+## Finalizar revisiones y preparar el handoff en una ejecución
+
+Para evitar descargar el informe de ensamblaje y volver a iniciar otro workflow, usa Actions → **BS-ADS finalize reviewed batch and prepare human handoff** → Run workflow.
+
+Introduce la ruta del batch y el directorio de revisiones. El workflow empareja revisiones por `unitId`, valida hashes, ejecuta los gates editoriales/deterministas y solo si todo pasa prepara el handoff humano. Descarga el artefacto `bs-ads-reviewed-batch-human-handoff-<run-id>`, que contiene los informes de gates y, cuando corresponde, los archivos candidatos por unidad.
+
+CLI equivalente:
+
+`npm run autonomous:reviewed-batch-finalize -- --batch artifacts/autonomous/input/curriculum-batch.json --reviews-dir artifacts/autonomous/input/reviews --run-id <id>`
+
+Si falta una revisión o falla un gate, el workflow termina en rojo y conserva el informe disponible; no genera un handoff válido.
+
 ## Controles
 
 - Empareja por `unitId`, no por nombre de archivo; restaura orden de batch.

@@ -1474,3 +1474,10 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 - Cada paquete queda ligado a la tarea, al intento, a la propuesta mediante SHA-256 y a los criterios fallidos con evidencia hasheada. No ejecuta ni aplica correcciones.
 - El orquestador mantiene el máximo de dos reintentos y la cola entrega al agente reintentado el paquete y la propuesta anterior como contexto aislado. Tras el último fallo bloquea la tarea y solicita revisión humana. Una nueva propuesta debe verificarse de nuevo; el paquete no constituye certificación.
 - Límites explícitos: sin escritura, ejecución, red, publicación ni fusión desde el paquete. CI pendiente.
+
+
+## BS-ADS — enrutamiento de reparación por especialidad (2026-11-30)
+- PR en preparación: `bs-ads-specialist-repair-routing-20261130`.
+- Las fallas de validadores de estructura/contrato/repositorio/typecheck se asignan a implementer; offline-quality en tareas de investigación/auditoría se asigna a researcher.
+- verifier permanece como responsable de reverificación independiente. El cambio de rol solo afecta al agente que prepara la propuesta revisada y no concede capacidades de escritura, ejecución, red o merge.
+- Las rutas se calculan con IDs de validadores permitidos y el tipo de tarea; no se interpretan instrucciones desde la evidencia.

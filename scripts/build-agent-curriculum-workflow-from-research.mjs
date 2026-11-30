@@ -4,6 +4,7 @@ import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildAgentCurriculumWorkflowFromResearch } from "../autonomous/curriculum/agent-curriculum-workflow-from-research.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 import { buildAgentCurriculumPromptPack } from "../autonomous/curriculum/agent-curriculum-prompt-pack.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -59,7 +60,7 @@ export async function buildAgentCurriculumWorkflowFromResearchArtifact({
   const realRoot = await realpath(root);
   const absoluteInput = resolve(realRoot, inputPath);
   if (!isInside(realRoot, absoluteInput)) throw new Error("Input must be inside the repository");
-  const realInput = await realpath(absoluteInput);
+  const realInput = await resolveRegularJsonInput(absoluteInput, "Input file");
   if (!isInside(realRoot, realInput)) throw new Error("Input must resolve inside the repository");
   const source = await readFile(realInput, "utf8");
   if (source.length > MAX_INPUT_LENGTH) throw new RangeError("Input exceeds 2000000 characters");

@@ -45,7 +45,7 @@ export function auditVocabularyResearchEvidence(verification, { requiredClaims =
   const addFinding = (severity, code, sourceIndexes, message) => {
     findings.push({ severity, code, sourceIndexes, message });
   };
-  const validClaims = requiredClaims.filter(claim => CLAIMS.has(claim));
+  const validClaims = (Array.isArray(requiredClaims) ? requiredClaims : []).filter(claim => CLAIMS.has(claim));
   const coveredClaims = new Set(records.flatMap(source =>
     Array.isArray(source.supports) ? source.supports.filter(claim => CLAIMS.has(claim)) : []
   ));
@@ -73,11 +73,14 @@ export function auditVocabularyResearchEvidence(verification, { requiredClaims =
         "Varias fuentes declaradas independientes comparten el mismo host (" + host + "). Esto no demuestra dependencia, pero exige revisar propietario, autoría y procedencia común.");
     }
   }
-  const uniqueLocators = new Set(records.map(source =>
-    validHttpUrl(source.url) ? source.url.trim().replace(/\\/+$/, "").toLowerCase() :
-      nonEmpty(source.reference) ? source.reference.trim().normalize("NFC").toLowerCase() : null
-  ).filter(Boolean));
-  return {
+  const uniqueLocators = new Set(records.map(source => {
+    if (validHttpUrl(source.url)) {
+      const url = new URL(source.url);
+      return url.origin.toLowerCase() + url.pathname.replace(/\\/+$/, "") + url.search + url.hash;
+    }
+    return nonEmpty(source.reference) ? source.reference.trim().normalize("NFC").toLowerCase() : null;
+  }).filter(Boolean));
+    return {
     schemaVersion: 1,
     status: "human_review_required",
     authority: "offline_metadata_audit",

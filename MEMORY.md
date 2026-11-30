@@ -1,10 +1,22 @@
-## 2026-11-30 — Francés B1 U22–U24 integrado; U25–U27 en PR #1083
+## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
+
+- Base verificada: main `72856c0e4c8eebebf9fb4eb03e74dd0ba0e20488`; PR #1083 U25–U27 ya integrada y su regresión post-merge #46356247160 terminó 112/112; TypeScript #46356247217 y Pages #46356246582 success.
+- Nueva rama `feat/french-b1-u28-u30-main-20261129`: U28 patrimonio cultural y conservación; U29 accesibilidad de espacios y servicios; U30 participación vecinal y voluntariado.
+- Lote de 36 términos nuevos (`not_checked`), 15 lecciones explícitas (cinco por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; recuperación activa de vocabulario previamente introducido en cada unidad.
+- Añade prueba de secuencia didáctica, referencias, tipos de ejercicio, modelos de escritura y duplicados exactos frente a francés A1/A2/B1 U1–U27. Manifiesto B1 registra U1–U30 de 50 y conserva `draft:true`; francés continúa `available:false`.
+- Referencias temáticas consultadas: Ministerio de Cultura (conservación-restauración: https://www.culture.gouv.fr/thematiques/conservation-restauration/la-conservation-restauration-en-france; colecciones: https://www.culture.gouv.fr/thematiques/musees/Les-musees-en-France/les-collections-des-musees-de-france/la-vie-des-collections); Ministerio de Transición Ecológica (accesibilidad: https://www.ecologie.gouv.fr/politiques-publiques/laccessibilite-voirie-espaces-publics); info.gouv.fr (engagement citoyen: https://www.info.gouv.fr/grand-dossier/chacun-pour-tous). Las fuentes orientan el contexto, no certifican cada término.
+- Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. No se transmitió contenido a proveedores externos.
+- Pendiente: CI completo y revisión del PR. No fusionar hasta que todos los checks estén verdes y no haya revisiones/hilos bloqueantes.
+
+---
+
+## 2026-11-30 — Francés B1 U22–U27 integrado
 
 - PR [#1082](https://github.com/luisequeira612-commits/bahasa-studio/pull/1082) integrada por squash en `main`: `a4e4955f49cf01bc1e021c5deb6e981143a5bc77`. La regresión post-merge #46354509023 completó sus 113 pasos y Offline quality reports terminó success; TypeScript y Pages también se verificaron verdes.
-- Francés B1 U1–U24/50 sigue `draft:true`; francés continúa `available:false`. Los 36 términos de U22–U24 permanecen `not_checked`.
-- PR [#1083](https://github.com/luisequeira612-commits/bahasa-studio/pull/1083), rama `feat/french-b1-u25-u27-main-20261129`, añade U25 derechos del consumidor y garantías; U26 seguros y siniestros; U27 fiscalidad cotidiana y presupuesto público. Añade 36 términos, 15 lecciones explícitas (cinco por unidad) y 48 ejercicios (16 por unidad), con recuperación activa y cuatro tipos de ejercicio.
+- Francés B1 U1–U27/50 sigue `draft:true`; francés continúa `available:false`. Los términos nuevos de U22–U27 permanecen `not_checked`.
+- PR [#1083](https://github.com/luisequeira612-commits/bahasa-studio/pull/1083) fusionada por squash en `72856c0e4c8eebebf9fb4eb03e74dd0ba0e20488`: U25–U27 añaden 36 términos, 15 lecciones explícitas y 48 ejercicios, con recuperación activa y cuatro tipos.
 - Test específico compara duplicados exactos frente a francés A1, A2 y B1 U1–U24. Los 36 términos nuevos siguen `not_checked`; las referencias jurídicas/fiscales se limitan al contexto francés y no constituyen asesoramiento universal.
-- PR #1083 pendiente de CI completo y revisión final. Mantener `draft:true`, `available:false`; no tocar runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- CI post-merge de #1083: regresión #46356247160 success (112/112), TypeScript #46356247217 success y Pages #46356246582 success. Mantener `draft:true`, `available:false`; sin cambios de runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
 ## 2026-11-29 — BS-ADS: flujo reutilizable de autoría curricular (#1081 integrado)
 

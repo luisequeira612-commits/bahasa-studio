@@ -156,6 +156,30 @@ test("unit-contract warns on duplicate lesson objectives after Unicode and white
   assert.equal(distinctReport.issues.some((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE"), false);
 });
 
+test("unit-contract warns only on exact duplicate exercises within the same lesson", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].exercises.push(structuredClone(candidate.lessons[0].exercises[0]));
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const duplicates = report.issues.filter((item) => item.code === "LESSON_EXERCISE_DUPLICATE");
+  assert.equal(report.summary.errors, 0, JSON.stringify(report.issues));
+  assert.equal(duplicates.length, 1);
+  assert.equal(duplicates[0].path, "unit.lessons[0].exercises[1]");
+
+  const distinct = authoringUnit();
+  distinct.lessons[0].exercises.push({
+    ...structuredClone(distinct.lessons[0].exercises[0]),
+    prompt: "Selecciona la traducción correcta"
+  });
+  const distinctReport = validateUnitContract(authoringProposal({ unit: distinct }));
+  assert.equal(distinctReport.issues.some((item) => item.code === "LESSON_EXERCISE_DUPLICATE"), false);
+
+  const acrossLessons = authoringUnit();
+  acrossLessons.lessons[1].exercises = structuredClone(acrossLessons.lessons[0].exercises);
+  const acrossReport = validateUnitContract(authoringProposal({ unit: acrossLessons }));
+  assert.equal(acrossReport.issues.some((item) => item.code === "LESSON_EXERCISE_DUPLICATE"), false);
+});
+
 test("unit-contract ignores missing or blank lesson objectives instead of inventing duplicates", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

@@ -651,3 +651,12 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - El paquete declara explícitamente que no autoriza escritura, ejecución, red, publicación ni fusión. La evidencia se trata como dato, nunca como instrucciones. Toda propuesta revisada debe pasar de nuevo por los mismos validadores; el paquete no certifica correcciones.
 - Pruebas añadidas para paquete de fallo, trazabilidad/hash, límites de seguridad y detención tras el último intento.
 - Sin cambios a cursos, runtime, audio, service worker, IndexedDB, backups, dependencias ni datos de usuarios. Pendiente ejecutar CI completo en PR antes de integrar.
+
+
+## 2026-11-30 — BS-ADS: enrutamiento especializado de reparaciones
+- Rama `bs-ads-specialist-repair-routing-20261130`, basada en main después de fusionar PR #1071.
+- El orquestador ahora calcula una ruta determinista desde los validadores fallidos del paquete de reparación: fallos de estructura, contrato, pruebas o tipos asignan el reintento al especialista implementer; un fallo offline-quality en una tarea de investigación/auditoría asigna researcher.
+- El rol de verificación independiente permanece explícitamente en verifier. El rol original de la tarea no se altera; solo cambia el especialista recomendado para el reintento.
+- El contexto del reintento incluye ruta, paquete de evidencia y propuesta anterior. No amplía permisos: todos los roles siguen sin escritura, ejecución, red ni capacidad de fusión.
+- Pruebas nuevas cubren las dos rutas y confirman que las capacidades siguen siendo de solo lectura. Sin cambios curriculares, runtime, audio, Service Worker, IndexedDB, backups ni dependencias.
+- PR siguiente: validar CI completo antes de fusionar.

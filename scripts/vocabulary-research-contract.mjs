@@ -33,6 +33,68 @@ function validHttpUrl(value) {
 }
 
 /**
+ * Performs a conservative, offline audit of declared vocabulary evidence.
+ * It can expose metadata gaps and obvious same-host independence claims, but
+ * cannot fetch sources, establish ownership, prove independence, or certify
+ * linguistic accuracy or license rights.
+ */
+export function auditVocabularyResearchEvidence(verification, { requiredClaims = [] } = {}) {
+  const sources = Array.isArray(verification?.sources) ? verification.sources : [];
+  const records = sources.filter(isRecord);
+  const findings = [];
+  const addFinding = (severity, code, sourceIndexes, message) => {
+    findings.push({ severity, code, sourceIndexes, message });
+  };
+  const validClaims = requiredClaims.filter(claim => CLAIMS.has(claim));
+  const coveredClaims = new Set(records.flatMap(source =>
+    Array.isArray(source.supports) ? source.supports.filter(claim => CLAIMS.has(claim)) : []
+  ));
+  for (const claim of validClaims) {
+    if (!coveredClaims.has(claim)) {
+      addFinding("warning", "VOCAB_EVIDENCE_CLAIM_NOT_COVERED", [],
+        "No hay una fuente declarada que respalde la afirmación requerida: " + claim + ".");
+    }
+  }
+  const secondary = records.map((source, index) => ({ source, index }))
+    .filter(({ source }) => source.kind === "secondary" && source.independent === true);
+  const hostGroups = new Map();
+  for (const item of secondary) {
+    if (!validHttpUrl(item.source.url)) continue;
+    try {
+      const host = new URL(item.source.url).hostname.toLowerCase();
+      const group = hostGroups.get(host) ?? [];
+      group.push(item);
+      hostGroups.set(host, group);
+    } catch { /* Invalid URLs are reported by the structural contract. */ }
+  }
+  for (const [host, group] of hostGroups) {
+    if (group.length > 1) {
+      addFinding("warning", "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN", group.map(item => item.index),
+        "Varias fuentes declaradas independientes comparten el mismo host (" + host + "). Esto no demuestra dependencia, pero exige revisar propietario, autoría y procedencia común.");
+    }
+  }
+  const uniqueLocators = new Set(records.map(source =>
+    validHttpUrl(source.url) ? source.url.trim().replace(/\\/+$/, "").toLowerCase() :
+      nonEmpty(source.reference) ? source.reference.trim().normalize("NFC").toLowerCase() : null
+  ).filter(Boolean));
+  return {
+    schemaVersion: 1,
+    status: "human_review_required",
+    authority: "offline_metadata_audit",
+    sourceCount: records.length,
+    distinctLocatorCount: uniqueLocators.size,
+    declaredIndependentSecondaryCount: secondary.length,
+    coveredClaims: [...coveredClaims].sort(),
+    missingRequiredClaims: validClaims.filter(claim => !coveredClaims.has(claim)),
+    independence: "not_provable_offline",
+    linguisticAccuracy: "not_checked",
+    licenseRights: "declared_metadata_only",
+    networkRequests: 0,
+    findings
+  };
+}
+
+/**
  * Validates research provenance for a newly authored vocabulary entry.
  * This checks declared evidence metadata; it does not fetch URLs or certify
  * that sources are independent, accurate, licensed, or linguistically sound.
@@ -45,6 +107,11 @@ export function validateVocabularyResearchEvidence(verification, basePath = "ver
 
   const status = verification.status;
   const sources = Array.isArray(verification.sources) ? verification.sources : [];
+  const evidenceAudit = auditVocabularyResearchEvidence(verification);
+  for (const finding of evidenceAudit.findings) {
+    add(issues, finding.severity, finding.code,
+      basePath + ".sources", finding.message);
+  }
   if (status === "cross_checked") {
     const independentSecondarySources = sources.filter(source =>
       isRecord(source) && source.kind === "secondary" && source.independent === true

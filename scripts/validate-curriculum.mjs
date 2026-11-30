@@ -221,10 +221,21 @@ export function validateCurriculumUnits(units, context = {}) {
       for (const field of ['vocabIds', 'reviewVocabIds']) {
         if (lesson[field] !== undefined) {
           if (!Array.isArray(lesson[field])) issue(issues, 'error', 'LESSON_VOCAB_REFERENCES_INVALID', lp + '.' + field, field + ' debe ser un array.');
-          else lesson[field].forEach((id, i) => {
-            if (!nonEmpty(id)) issue(issues, 'error', 'VOCAB_REFERENCE_INVALID', lp + '.' + field + '[' + i + ']', 'La referencia debe ser texto no vacío.');
-            else references.push({ id, path: lp + '.' + field + '[' + i + ']' });
-          });
+          else {
+            const seenReferences = new Set();
+            lesson[field].forEach((id, i) => {
+              if (!nonEmpty(id)) {
+                issue(issues, 'error', 'VOCAB_REFERENCE_INVALID', lp + '.' + field + '[' + i + ']', 'La referencia debe ser texto no vacío.');
+              } else {
+                if (seenReferences.has(id)) {
+                  issue(issues, 'warning', 'LESSON_VOCAB_REFERENCE_DUPLICATE', lp + '.' + field + '[' + i + ']',
+                    'La misma referencia de vocabulario aparece más de una vez en esta lista de la lección.');
+                }
+                seenReferences.add(id);
+                references.push({ id, path: lp + '.' + field + '[' + i + ']' });
+              }
+            });
+          }
         }
       }
     }

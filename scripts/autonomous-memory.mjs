@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildProjectMemory } from "../autonomous/memory/project-memory.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -33,7 +34,7 @@ function repoPath(path, label, allowedRoot = ROOT) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const githubSnapshot = args["github-snapshot"]
-    ? JSON.parse(await readFile(repoPath(args["github-snapshot"], "GitHub snapshot"), "utf8"))
+    ? JSON.parse(await readFile(await resolveRegularJsonInput(repoPath(args["github-snapshot"], "GitHub snapshot"), "GitHub snapshot file"), "utf8"))
     : null;
   const memory = await buildProjectMemory({
     root: ROOT,

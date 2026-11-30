@@ -142,3 +142,21 @@ test("returns an immutable workflow and a stable independent-review rubric", () 
   assert.equal(AGENT_CURRICULUM_REVIEW_CRITERIA.length, 10);
   assert.throws(() => { result.tasks[0].unitId = "tampered"; }, TypeError);
 });
+
+
+test("rejects malformed nested vocabulary evidence before creating prompts", () => {
+  const malformed = unitBrief(1);
+  malformed.vocabularyCandidates[0].evidence[0].pageUrl = "javascript:alert(1)";
+  assert.throws(() => buildAgentCurriculumWorkflow({
+    batchBrief: batchBrief([malformed])
+  }), /incomplete or invalid/);
+});
+
+test("rejects invalid authoring context even when the outer batch scope looks valid", () => {
+  const malformed = unitBrief(1);
+  malformed.authoringContext.previousVocabIds = ["prior-id", "prior-id"];
+  malformed.authoringContext.knownVocabIds = ["prior-id"];
+  assert.throws(() => buildAgentCurriculumWorkflow({
+    batchBrief: batchBrief([malformed])
+  }), /invalid previous\/known vocabulary context/);
+});

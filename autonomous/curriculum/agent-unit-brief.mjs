@@ -1,6 +1,7 @@
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
 const LEVELS = new Set(["A1", "A2", "B1", "B2"]);
+const SOURCE_ROLES = new Set(["primary", "secondary", "corpus_documentation"]);
 const EVIDENCE_TYPES = new Set([
   "form", "meaning", "usage", "register", "frequency", "grammar",
   "regional_variant", "pronunciation", "spelling"
@@ -23,7 +24,7 @@ function validateEvidence(candidate, index) {
   }
   const evidence = candidate.evidence.map((item, evidenceIndex) => {
     if (!isRecord(item) || !nonEmpty(item.sourceId) || !nonEmpty(item.pageUrl) ||
-        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||
+        !validDate(item.accessedAt) || !SOURCE_ROLES.has(item.sourceRole) ||
         !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||
         (item.sourceRole === "secondary" && item.independent !== true) ||
         !Array.isArray(item.supports) || item.supports.length === 0 ||

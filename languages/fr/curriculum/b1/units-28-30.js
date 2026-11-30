@@ -27,13 +27,13 @@ const u28=[
 v('fr_b1_u28_v01','un édifice classé','un edificio protegido','Cet édifice classé fait partie du patrimoine local.','Este edificio protegido forma parte del patrimonio local.'),
 v('fr_b1_u28_v02','une collection permanente','una colección permanente','La collection permanente présente des œuvres de différentes périodes.','La colección permanente presenta obras de distintas épocas.'),
 v('fr_b1_u28_v03','la conservation préventive','la conservación preventiva','La conservation préventive limite les risques de détérioration.','La conservación preventiva limita los riesgos de deterioro.'),
-v('fr_b1_u28_v04','une restauration','una restauración','La restauration de la façade demande plusieurs mois.','La restauración de la fachada requiere varios meses.'),
+v('fr_b1_u28_v04','un atelier de restauration','una restauración','La restauration de la façade demande plusieurs mois.','La restauración de la fachada requiere varios meses.'),
 v('fr_b1_u28_v05','un inventaire patrimonial','un inventario patrimonial','L’équipe réalise un inventaire patrimonial avant les travaux.','El equipo realiza un inventario patrimonial antes de las obras.'),
 v('fr_b1_u28_v06','un objet d’art','un objeto artístico','Chaque objet d’art est documenté dans le catalogue.','Cada objeto artístico está documentado en el catálogo.'),
 v('fr_b1_u28_v07','une archive','un documento de archivo','Cette archive apporte des informations sur l’histoire du quartier.','Este documento de archivo aporta información sobre la historia del barrio.'),
 v('fr_b1_u28_v08','une exposition temporaire','una exposición temporal','Le musée prépare une exposition temporaire sur les métiers anciens.','El museo prepara una exposición temporal sobre los oficios antiguos.'),
 v('fr_b1_u28_v09','un cartel explicatif','una cartela explicativa','Un cartel explicatif accompagne chaque œuvre.','Una cartela explicativa acompaña cada obra.'),
-v('fr_b1_u28_v10','une visite guidée','una visita guiada','La visite guidée permet de mieux comprendre le bâtiment.','La visita guiada permite comprender mejor el edificio.'),
+v('fr_b1_u28_v10','un parcours commenté','una visita guiada','La visite guidée permet de mieux comprendre le bâtiment.','La visita guiada permite comprender mejor el edificio.'),
 v('fr_b1_u28_v11','un médiateur culturel','un mediador cultural','Un médiateur culturel répond aux questions des visiteurs.','Un mediador cultural responde a las preguntas de los visitantes.'),
 v('fr_b1_u28_v12','transmettre un savoir-faire','transmitir un saber hacer','Les artisans transmettent un savoir-faire aux nouvelles générations.','Los artesanos transmiten un saber hacer a las nuevas generaciones.')
 ];
@@ -84,7 +84,7 @@ v('fr_b1_u30_v05','un appel à bénévoles','una convocatoria de voluntariado','
 v('fr_b1_u30_v06','un créneau de disponibilité','una franja de disponibilidad','Chaque participant indique un créneau de disponibilité.','Cada participante indica una franja de disponibilidad.'),
 v('fr_b1_u30_v07','une réunion d’information','una reunión informativa','Une réunion d’information présente les objectifs du projet.','Una reunión informativa presenta los objetivos del proyecto.'),
 v('fr_b1_u30_v08','un partage de compétences','un intercambio de competencias','Le partage de compétences aide l’équipe à progresser.','El intercambio de competencias ayuda al equipo a progresar.'),
-v('fr_b1_u30_v09','un projet collectif','un proyecto colectivo','Le projet collectif rassemble plusieurs générations.','El proyecto colectivo reúne a varias generaciones.'),
+v('fr_b1_u30_v09','une initiative citoyenne','un proyecto colectivo','Le projet collectif rassemble plusieurs générations.','El proyecto colectivo reúne a varias generaciones.'),
 v('fr_b1_u30_v10','une action de proximité','una acción de proximidad','Une action de proximité répond à un besoin local.','Una acción de proximidad responde a una necesidad local.'),
 v('fr_b1_u30_v11','un compte rendu','un informe / acta','Le compte rendu résume les décisions de la réunion.','El informe resume las decisiones de la reunión.'),
 v('fr_b1_u30_v12','une reconnaissance de l’engagement','un reconocimiento del compromiso','La reconnaissance de l’engagement valorise la contribution des bénévoles.','El reconocimiento del compromiso pone en valor la contribución de los voluntarios.')

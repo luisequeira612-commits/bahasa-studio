@@ -1,3 +1,11 @@
+## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR en preparación)
+- Rama `bs-ads-agent-research-brief-20261130`, basada en main tras integrar #1072.
+- Añade `buildAgentResearchBrief`: transforma el paquete local de fuentes en una tarea estandarizada por idioma, variante, nivel y afirmaciones; incluye pistas de fuentes, instrucciones, formato de evidencia y esquema de candidato.
+- Exige registrar URL exacta y fecha real, vincular cada afirmación a su evidencia, revisar independencia y licencia; las fuentes del registro siguen siendo pistas no verificadas.
+- El brief permite a un agente consultar páginas públicas mediante sus herramientas autorizadas, pero no habilita fetch automatizado, scraping, descargas masivas, ejecución, ingestión, escritura en cursos/repositorio ni publicación.
+- Añade pruebas de contrato, esquema, validación de URLs, claims y límites de seguridad; el nuevo test queda incluido en `quality:tests`.
+- No modifica cursos, runtime, audio, Service Worker, IndexedDB v1, backups ni dependencias. CI debe validar el head final antes de abrir/fusionar PR.
+ 
 # WORK_STATE — plan técnico multiidioma
 
 ## 2026-11-29 — BS-ADS: workflow móvil para generar paquetes de investigación

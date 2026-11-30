@@ -23,7 +23,7 @@ function validateEvidence(candidate, index) {
   }
   const evidence = candidate.evidence.map((item, evidenceIndex) => {
     if (!isRecord(item) || !nonEmpty(item.sourceId) || !nonEmpty(item.pageUrl) ||
-        !validDate(item.accessedAt) || !Array.isArray(item.supports) ||
+        !validDate(item.accessedAt) || !["primary", "secondary"].includes(item.sourceRole) ||\n        !["open", "permission_required", "unknown", "not_applicable"].includes(item.licenseStatus) ||\n        (item.sourceRole === "secondary" && item.independent !== true) || !Array.isArray(item.supports) ||
         item.supports.length === 0 || item.supports.some(type => !EVIDENCE_TYPES.has(type))) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);
@@ -114,13 +114,13 @@ export function buildAgentUnitBrief({
       requiredTopLevelFields: Object.freeze(["kind", "language", "level", "unit", "context"]),
       requiredUnitFields: Object.freeze(["id", "unitNumber", "vocab", "lessons", "exercises"]),
       lessons: Object.freeze({ min: 5, max: 6, eachRequires: Object.freeze(["title", "objective", "grammar", "exercises"]) }),
-      vocabulary: "Use only supplied candidate lemmas; retain candidate evidence and not_checked status. Create stable, unique IDs and original contextual Spanish glosses.",
+      vocabulary: "Use only supplied candidate lemmas; create each unit.vocab item with the exact app schema (id, word, translation, verification). Map candidate evidence into verification: { status: \"not_checked\", sources: [{ name: sourceId, kind: sourceRole, url: pageUrl, accessedAt, supports, independent (only for secondary), license: { status: licenseStatus, url: licenseUrl when supplied } }] }. Keep not_checked; never promote evidence to cross_checked or verified_primary. Create stable, unique IDs and original contextual Spanish glosses.",
       context: "Copy previousVocabIds and knownVocabIds exactly; never invent earlier vocabulary.",
       compatibility: "Match the existing curriculum unit schema and exercise types; do not add runtime fields or change storage formats."
     }),
     agentInstructions: Object.freeze([
       "Draft exactly one complete JSON proposal; do not write files, create branches, commit or publish.",
-      "Use the supplied research candidates as leads only. They are not linguistically certified; preserve not_checked.",
+      "Use the supplied research candidates as leads only. They are not linguistically certified; map evidence fields to the existing verification-contract schema and preserve not_checked.",
       "Do not copy dictionary definitions, corpus sentences, translations or copyrighted examples. Write original examples and exercises.",
       "Plan 5-6 genuinely distinct lessons with measurable objectives, progressive vocabulary introduction and contextual retrieval of earlier vocabulary.",
       "Use the app's existing exercise structures and stable vocabulary references; do not create unresolved or duplicate IDs.",

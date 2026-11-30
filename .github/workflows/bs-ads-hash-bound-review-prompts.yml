@@ -1,0 +1,55 @@
+name: BS-ADS hash-bound independent review prompts
+
+on:
+  workflow_dispatch:
+    inputs:
+      workflow_path:
+        description: Repository-relative path to the bs_ads_curriculum_workflow JSON
+        required: true
+        type: string
+      batch_path:
+        description: Repository-relative path to the authored bs_ads_curriculum_batch JSON
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-hash-bound-review-prompts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate hash-bound independent-review prompts
+        env:
+          WORKFLOW_PATH: ${{ inputs.workflow_path }}
+          BATCH_PATH: ${{ inputs.batch_path }}
+          REVIEW_RUN_ID: ${{ github.run_id }}
+        run: |
+          node scripts/build-agent-curriculum-review-packet.mjs \
+            --workflow "$WORKFLOW_PATH" \
+            --batch "$BATCH_PATH" \
+            --run-id "$REVIEW_RUN_ID" \
+            --output artifacts/autonomous/reviews/hash-bound-review-packet.json
+      - name: Upload review packet and TXT prompts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-hash-bound-review-prompts
+          path: |
+            artifacts/autonomous/reviews/hash-bound-review-packet.json
+            artifacts/autonomous/reviews/prompt-pack/${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 14

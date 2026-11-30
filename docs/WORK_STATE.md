@@ -1,3 +1,8 @@
+## 2026-11-30 — BS-ADS: PR #1101 integrada; prompts de revisión hash-bound en curso
+- PR #1101 integrada por squash en `main`: `6c5978818641db58b4cd4dd5f442b0a391424ad7`. CI pre-merge del HEAD `447426097c9b1000a1b3a90ab29262fb575312ea`: Regression 113/113, TypeScript y Offline quality reports success; prompt pack móvil probado. No se encontraron runs post-merge para el commit squash.
+- El workflow de prompts ahora entrega JSON + TXT independientes por unidad. Siguiente mejora: después de recibir el batch de propuestas, generar prompts de revisión con SHA-256 calculado localmente sobre el mismo JSON compacto que usa el validador, sustituyendo los marcadores y comprobando el orden/identidad antes de enviar a un revisor distinto.
+- No llamar proveedores, no transmitir propuestas/prompts, no escribir cursos ni publicar. Mantener `not_certified`, revisión humana y el límite de evidencia; sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: PR #1100 integrada; paquete TXT móvil en curso
 - PR #1100 integrada por squash en `main`: `a9fdb929b0e05bc23d8c669ae4c9179f33faa2e3`. CI pre-merge del HEAD `161fb5831a9226f0fbdb9338eaaccc11c2c6ee5b`: Regression 113/113, TypeScript y Offline quality reports success; la prueba nueva se ejecutó dentro de `quality:tests`. No se encontraron runs post-merge para el commit squash.
 - El workflow directo investigación→prompts está integrado. Siguiente mejora: incluir archivos TXT independientes por unidad (autoría y revisión) más README dentro del mismo artefacto, para facilitar copiar prompts desde Android sin editar JSON largo.

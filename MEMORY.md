@@ -1620,3 +1620,11 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - Propuesta: 36 términos (12 por unidad, `not_checked`), 15 lecciones (5 por unidad) y 48 ejercicios (16 por unidad), cuatro tipos, recuperación progresiva y modelos de escritura.
 - Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U45 y manifiesto B1 U1–U48/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
 - Manifiesto conserva `draft:true`; francés sigue `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
+
+## 2026-11-30 — BS-ADS: puente research result → unit brief (en integración)
+
+- Nueva rama `bs-ads-research-to-unit-brief-20261130`, basada en `main` tras #1092.
+- Añade `autonomous/curriculum/agent-unit-brief-from-research.mjs` y CLI `autonomous:unit-brief-from-research` para transformar resultados de investigación ya aportados en el contrato `bs_ads_agent_unit_brief` existente.
+- Exige página exacta HTTP(S), fecha real, rol de fuente, claims soportados, observación original, base de independencia y licencia; rechaza duplicados de `sourceId + pageUrl` por candidato.
+- Mantiene `candidate_unverified`, `not_checked` y `not_certified`; no navega, no llama proveedores, no descarga, no escribe cursos ni permite ingestión/publicación.
+- Añade pruebas y documentación. Pendiente CI/PR; no modificar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.

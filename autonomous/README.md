@@ -157,15 +157,15 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
-## Prompts de revisión ligados al hash de la propuesta
+## Paquete de revisión con hash automático
 
-Después de generar las propuestas, calcula y fija el hash exacto de cada unidad en el prompt de revisión antes de enviarlo a un revisor distinto:
+Cuando el autor haya entregado el lote, liga los prompts de revisión a las propuestas exactas sin calcular hashes a mano:
 
 ```bash
 npm run autonomous:review-packet -- --workflow artifacts/autonomous/workflows/curriculum-workflow-from-research.json --batch artifacts/autonomous/input/curriculum-batch.json
 ```
 
-Desde Android: **Actions → BS-ADS hash-bound independent review prompts** → Run workflow. Descarga el JSON y los TXT de revisión. El generador usa el mismo SHA-256 de `JSON.stringify(proposal)` que el validador de revisiones, comprueba el orden/identidad de las unidades y reemplaza los marcadores automáticamente. No certifica la revisión ni demuestra independencia.
+Desde Android: **Actions → BS-ADS hash-bound independent review prompts**. El generador comprueba idioma, nivel, orden, número, ID y título de cada unidad; calcula el mismo SHA-256 compacto que usa el validador editorial y genera un TXT por unidad con hash y JSON de propuesta insertados. Después, el revisor devuelve un JSON `bs_ads_curriculum_review` por unidad. El hash no prueba independencia ni verdad lingüística.
 
 ## Workflow completo desde resultados de investigación
 

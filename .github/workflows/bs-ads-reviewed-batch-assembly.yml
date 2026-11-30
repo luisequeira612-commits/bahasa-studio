@@ -1,0 +1,59 @@
+name: BS-ADS assemble reviewed curriculum batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_path:
+        description: Repository-relative path to the authored bs_ads_curriculum_batch JSON
+        required: true
+        type: string
+      reviews_directory:
+        description: Repository-relative directory containing one review JSON file per unit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-reviewed-batch-assembly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble-and-validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pair review files and run editorial/deterministic gates
+        id: assemble
+        continue-on-error: true
+        env:
+          BATCH_PATH: ${{ inputs.batch_path }}
+          REVIEWS_DIRECTORY: ${{ inputs.reviews_directory }}
+        run: |
+          node scripts/assemble-reviewed-curriculum-batch.mjs \
+            --batch "$BATCH_PATH" \
+            --reviews-dir "$REVIEWS_DIRECTORY" \
+            --output artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json
+      - name: Upload reviewed batch assembly and gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-reviewed-curriculum-batch-assembly
+          path: artifacts/autonomous/reviews/reviewed-curriculum-batch-assembly.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep a rejected review gate visible as a failed workflow
+        if: steps.assemble.outcome == 'failure'
+        run: |
+          echo "El ensamblaje o los gates editoriales/deterministas no pasaron. Consulta el artefacto."
+          exit 1

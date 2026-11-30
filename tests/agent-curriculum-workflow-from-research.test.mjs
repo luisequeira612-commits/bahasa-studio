@@ -115,13 +115,21 @@ test("CLI writes a workflow artifact only beneath the workflow artifact director
     await mkdir(join(root, "input"), { recursive: true });
     await writeFile(join(root, "input/research.json"), JSON.stringify(fixture()), "utf8");
     const result = await buildAgentCurriculumWorkflowFromResearchArtifact({
-      root, inputPath: "input/research.json"
+      root, inputPath: "input/research.json", runId: "123456789"
     });
     assert.equal(result.kind, "bs_ads_curriculum_workflow");
     assert.equal(result.unitCount, 2);
     assert.equal(result.draftPromptCount, 2);
+    assert.equal(result.promptFileCount, 5);
     const output = JSON.parse(await readFile(join(root, result.output), "utf8"));
     assert.equal(output.tasks.length, 2);
+    const promptRoot = join(root, result.promptDirectory);
+    const readme = await readFile(join(promptRoot, "README.txt"), "utf8");
+    const draft = await readFile(join(promptRoot, "unit-004-draft.txt"), "utf8");
+    const review = await readFile(join(promptRoot, "unit-004-independent-review.txt"), "utf8");
+    assert.match(readme, /Sustituye/);
+    assert.equal(draft.trimEnd(), output.tasks[0].draftPrompt);
+    assert.equal(review.trimEnd(), output.tasks[0].independentReviewPrompt);
     await assert.rejects(buildAgentCurriculumWorkflowFromResearchArtifact({
       root, inputPath: "input/research.json", outputPath: "artifacts/autonomous/research/out.json"
     }), /Output must be inside/);
@@ -148,7 +156,24 @@ test("CLI rejects path traversal and symlinked research inputs", async () => {
   }
 });
 
-test("manual GitHub workflow is read-only, branch-aware and uploads only the prompt artifact", async () => {
+test("CLI rejects a prompt-pack directory symlink that escapes the workflow artifacts", async () => {
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-research-workflow-pack-link-"));
+  const outside = await mkdtemp(join(tmpdir(), "bs-ads-research-workflow-pack-outside-"));
+  try {
+    await mkdir(join(root, "input"), { recursive: true });
+    await writeFile(join(root, "input/research.json"), JSON.stringify(fixture()), "utf8");
+    await mkdir(join(root, "artifacts/autonomous/workflows/prompt-pack"), { recursive: true });
+    await symlink(outside, join(root, "artifacts/autonomous/workflows/prompt-pack/123456789"));
+    await assert.rejects(buildAgentCurriculumWorkflowFromResearchArtifact({
+      root, inputPath: "input/research.json", runId: "123456789"
+    }), /Prompt pack directory|Prompt pack parent/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
+test("manual GitHub workflow is read-only, branch-aware and uploads JSON plus mobile prompt files", async () => {
   const workflow = readFileSync(new URL("../.github/workflows/bs-ads-research-to-curriculum-workflow.yml", import.meta.url), "utf8");
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /permissions:\s*\n\s+contents: read/);
@@ -156,6 +181,8 @@ test("manual GitHub workflow is read-only, branch-aware and uploads only the pro
   assert.ok(workflow.includes("ref: ${{ github.ref }}"));
   assert.match(workflow, /build-agent-curriculum-workflow-from-research\.mjs/);
   assert.match(workflow, /actions\/upload-artifact@v4/);
+  assert.ok(workflow.includes("run-id"));
+  assert.ok(workflow.includes("prompt-pack/" + "$" + "{{ github.run_id }}/"));
   assert.match(workflow, /retention-days: 14/);
   assert.doesNotMatch(workflow, /secrets\./);
   assert.doesNotMatch(workflow, /contents: write/);

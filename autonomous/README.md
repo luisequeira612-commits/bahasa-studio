@@ -167,6 +167,12 @@ npm run autonomous:curriculum-workflow-from-research -- --input artifacts/autono
 
 Desde Android: **Actions → BS-ADS research to curriculum workflow** → Run workflow. Descarga `bs-ads-research-to-curriculum-workflow`, con un prompt de autoría y otro de revisión independiente por unidad y el contrato de ensamblaje. Reutiliza los validadores existentes; no llama modelos, no transmite prompts ni escribe cursos. Conserva `candidate_unverified`, `not_checked` y `not_certified`.
 
+### Paquete TXT para copiar prompts desde Android
+
+El mismo workflow también incluye `README.txt` y dos archivos TXT independientes por unidad: `unit-NNN-draft.txt` y `unit-NNN-independent-review.txt`. Abre cada archivo directamente desde el ZIP del artefacto y copia el prompt completo; el JSON original sigue incluido para conservar el contrato y la estructura.
+
+Los nombres de archivo se construyen solo con el número de unidad validado. No se usan títulos ni IDs recibidos como rutas. El paquete no cambia el estado de verificación ni sustituye la revisión humana.
+
 ## Puente de resultados de investigación a autoría por lotes
 
 Después de ejecutar la investigación por lotes y consultar las páginas exactas, se puede convertir el conjunto de resultados en un solo brief de autoría sin construir manualmente cada brief individual:

@@ -1,3 +1,9 @@
+## 2026-11-30 — BS-ADS: PR #1100 integrada; paquete TXT móvil en curso
+- PR #1100 integrada por squash en `main`: `a9fdb929b0e05bc23d8c669ae4c9179f33faa2e3`. CI pre-merge del HEAD `161fb5831a9226f0fbdb9338eaaccc11c2c6ee5b`: Regression 113/113, TypeScript y Offline quality reports success; la prueba nueva se ejecutó dentro de `quality:tests`. No se encontraron runs post-merge para el commit squash.
+- El workflow directo investigación→prompts está integrado. Siguiente mejora: incluir archivos TXT independientes por unidad (autoría y revisión) más README dentro del mismo artefacto, para facilitar copiar prompts desde Android sin editar JSON largo.
+- Los nombres de archivo se derivan solo del número de unidad validado; salida bajo `artifacts/autonomous/workflows/`. No se activan proveedores ni transmisión externa; no se escribe currículo ni se publica. Mantener `candidate_unverified`, `not_checked`, `not_certified` y revisión humana.
+- Sin cambios a runtime/UI/audio/Service Worker/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — BS-ADS: PR #1099 integrada; workflow directo en curso
 - PR #1099 integrada por squash en `main`: `921530582efed0e3fcba001bcdc84ff39d814846`. CI pre-merge del HEAD `898652d664bf675d986dd4c375714b796c79ba74`: regresión 113/113, TypeScript y Offline quality reports success; ocho pruebas nuevas aprobadas. No se encontraron runs post-merge para el commit squash.
 - Corrección del estado histórico: el puente batch research results → batch authoring brief está integrado, no pendiente.

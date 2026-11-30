@@ -179,11 +179,18 @@ test("unit-contract requires four distinct curriculum exercise modalities", asyn
 
 test("unit-contract counts listening only when playable text and transcript answer are present", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
-  const valid = authoringUnit();
-  valid.exercises[3] = {
-    type: "listen", prompt: "Escucha y transcribe",
-    audioText: "Saya tinggal di Managua.", answer: "Saya tinggal di Managua.", vocabId: "v1"
+  const candidateWithListen = listenExercise => {
+    const candidate = authoringUnit();
+    candidate.exercises = candidate.exercises.map((exercise, index) => {
+      if (index === 0 || index === 1 || index === 2) return exercise;
+      if (index === 3) return { type: "listen", prompt: "Escucha y transcribe", ...listenExercise, vocabId: "v1" };
+      return { ...exercise, type: "fill" };
+    });
+    return candidate;
   };
+  const valid = candidateWithListen({
+    audioText: "Saya tinggal di Managua.", answer: "Saya tinggal di Managua."
+  });
   const validReport = validateUnitContract(authoringProposal({ unit: valid }));
   assert.ok(!validReport.issues.some(item => item.code === "UNIT_LISTEN_EXERCISE_AUDIO_INVALID"));
   assert.ok(!validReport.issues.some(item => item.code === "UNIT_EXERCISE_TYPE_DIVERSITY_LOW"));
@@ -192,10 +199,7 @@ test("unit-contract counts listening only when playable text and transcript answ
     { audioText: "Saya tinggal di Managua.", answer: "" },
     { audioText: " ", answer: "Saya tinggal di Managua." }
   ]) {
-    const candidate = authoringUnit();
-    candidate.exercises[3] = {
-      type: "listen", prompt: "Escucha y transcribe", ...incomplete, vocabId: "v1"
-    };
+    const candidate = candidateWithListen(incomplete);
     const report = validateUnitContract(authoringProposal({ unit: candidate }));
     assert.ok(report.issues.some(item => item.code === "UNIT_LISTEN_EXERCISE_AUDIO_INVALID" && item.severity === "error"));
     assert.ok(report.issues.some(item => item.code === "UNIT_EXERCISE_TYPE_DIVERSITY_LOW"));

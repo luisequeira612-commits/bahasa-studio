@@ -141,7 +141,8 @@ test("unit-contract accepts five or six lessons and rejects out-of-range lesson 
 test("unit-contract warns on duplicate lesson objectives after Unicode and whitespace normalization", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();
-  candidate.lessons[1].objective = "  OBJETIVO   1  ";
+  candidate.lessons[0].objective = "Objetivo 1 café";
+  candidate.lessons[1].objective = "OBJETIVO   1 cafe\u0301";
   const report = validateUnitContract(authoringProposal({ unit: candidate }));
   const duplicates = report.issues.filter((item) => item.code === "LESSON_OBJECTIVE_DUPLICATE");
   assert.equal(report.summary.errors, 0, JSON.stringify(report.issues));

@@ -13,7 +13,7 @@ type GuardiAudioPolicy = 'recorded' | 'device_speech' | 'planned' | 'none';
 type GuardiVerificationStatus = 'not_checked' | 'cross_checked' | 'verified_primary';
 /** Read-only compatibility alias for older records; new content should use cross_checked. */
 type GuardiLegacyVerificationStatus = 'cross_checked_secondary';
-type GuardiVerificationSourceKind = 'primary' | 'secondary';
+type GuardiVerificationSourceKind = 'primary' | 'secondary' | 'corpus_documentation';
 
 interface GuardiVerificationSource {
     readonly kind: GuardiVerificationSourceKind;

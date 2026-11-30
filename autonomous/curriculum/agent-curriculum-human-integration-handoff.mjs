@@ -12,7 +12,7 @@ function blocked(assemblyReport, issues) {
     gate: "human_integration_handoff_blocked",
     issues,
     candidate: null,
-    gateReport: { assemblyReport, revalidation },
+    gateReport: assemblyReport,
     certification: "not_certified",
     humanApprovalRequired: true,
     mergeAllowed: false,
@@ -225,8 +225,8 @@ export function buildCurriculumHumanIntegrationHandoff({ assemblyReport } = {}) 
     gateReportSummary: {
       editorialStatus: validatedReview.status,
       deterministicStatus: validatedDeterministic.status,
-      deterministicErrors: deterministic.summary.errors,
-      deterministicWarnings: deterministic.summary.warnings
+      deterministicErrors: validatedDeterministic.summary.errors,
+      deterministicWarnings: validatedDeterministic.summary.warnings
     },
     certification: "not_certified",
     humanApprovalRequired: true,

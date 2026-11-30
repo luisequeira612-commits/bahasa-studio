@@ -4,7 +4,6 @@ import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateCurriculumReview } from "../autonomous/verification/curriculum-review-validator.mjs";
 import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
-import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = "artifacts/autonomous/reviews";

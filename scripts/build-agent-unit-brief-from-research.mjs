@@ -4,7 +4,6 @@ import { dirname, relative, resolve, sep, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAgentUnitBriefFromResearch } from "../autonomous/curriculum/agent-unit-brief-from-research.mjs";
 import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
-import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_INPUT_LENGTH = 250000;

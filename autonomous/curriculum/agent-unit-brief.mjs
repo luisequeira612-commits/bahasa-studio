@@ -28,7 +28,7 @@ function validateEvidence(candidate, index) {
         (item.sourceRole === "secondary" && item.independent !== true) ||
         !Array.isArray(item.supports) || item.supports.length === 0 ||
         item.supports.some(type => !EVIDENCE_TYPES.has(type)) ||
-        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl))) {
+        (item.licenseUrl !== undefined && !nonEmpty(item.licenseUrl)) ||\n        (item.licenseName !== undefined && !nonEmpty(item.licenseName))) {
       throw new TypeError("Vocabulary candidate " + index +
         " has an incomplete evidence record at index " + evidenceIndex);
     }
@@ -49,7 +49,7 @@ function validateEvidence(candidate, index) {
       sourceRole: item.sourceRole,
       ...(item.sourceRole === "secondary" ? { independent: true } : {}),
       licenseStatus: item.licenseStatus,
-      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),
+      ...(item.licenseUrl ? { licenseUrl: item.licenseUrl } : {}),\n      ...(item.licenseName ? { licenseName: item.licenseName } : {}),
       supports: Object.freeze([...new Set(item.supports)])
     });
   });
@@ -125,7 +125,7 @@ export function buildAgentUnitBrief({
       requiredTopLevelFields: Object.freeze(["kind", "language", "level", "unit", "context"]),
       requiredUnitFields: Object.freeze(["id", "unitNumber", "vocab", "lessons", "exercises"]),
       lessons: Object.freeze({ min: 5, max: 6, eachRequires: Object.freeze(["title", "objective", "grammar", "exercises"]) }),
-      vocabulary: "Use only supplied candidate lemmas; create each unit.vocab item with the exact app schema: { id, target: lemma, esp: gloss, verification }. Map evidence into verification: { status: \"not_checked\", sources: [{ name: sourceId, kind: sourceRole, url: pageUrl, accessedAt, supports, independent: true only for secondary sources, license: { status: licenseStatus, url: licenseUrl when supplied } }] }. If licenseStatus is open, identify the actual license name or URL; do not infer it. Keep not_checked; never promote evidence to cross_checked or verified_primary. Create stable, unique IDs and original contextual Spanish glosses.",
+      vocabulary: "Use only supplied candidate lemmas; create each unit.vocab item with the exact app schema: { id, target: lemma, esp: gloss, verification }. Map evidence into verification: { status: \"not_checked\", sources: [{ name: sourceId, kind: sourceRole, url: pageUrl, accessedAt, supports, independent: true only for secondary sources, license: { status: licenseStatus, name: licenseName when supplied, url: licenseUrl when supplied } }] }. If licenseStatus is open, identify the actual license name or URL; do not infer it. Keep not_checked; never promote evidence to cross_checked or verified_primary. Create stable, unique IDs and original contextual Spanish glosses.",
       context: "Copy previousVocabIds and knownVocabIds exactly; never invent earlier vocabulary.",
       compatibility: "Match the existing curriculum unit schema and exercise types; do not add runtime fields or change storage formats."
     }),

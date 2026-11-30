@@ -48,7 +48,7 @@ export async function finalizeReviewedCurriculumBatch({
   reviewsDirectory,
   runId
 } = {}) {
-  if (runId !== undefined && (typeof runId !== "string" || !/^\\d{1,30}$/.test(runId))) {
+  if (runId !== undefined && (typeof runId !== "string" || !/^\d{1,30}$/.test(runId))) {
     throw new TypeError("runId must contain 1-30 decimal digits");
   }
   const effectiveRunId = runId ?? createRunId();

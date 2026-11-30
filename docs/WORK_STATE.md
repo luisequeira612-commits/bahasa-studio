@@ -1,3 +1,9 @@
+## 2026-11-30 — BS-ADS: PR #1098 integrada y siguiente puente en curso
+- PR #1098 integrada por squash en main: `2e19f2c980d7502e7d6c8be2f7f880906ab09f4c`. CI pre-merge del HEAD `e6f584285bc0bb2a9b65326ba2e6681cb965acec`: regresión 113/113, TypeScript y Offline quality reports success; la prueba nueva quedó ejecutada dentro de `quality:tests`. No se hallaron runs post-merge para el commit squash; Pages no declaradas verificadas.
+- Corrección del estado histórico: los apartados superiores que describían PR #1098 como pendiente quedan supersedidos por esta integración; no hay PR anterior abierta.
+- Siguiente brecha de BS-ADS: los resultados de investigación por lotes debían convertirse manualmente en briefs individuales antes de combinarlos. PR actual añade puente batch research results → batch authoring brief, con emparejamiento estricto de identidad/orden, CLI, workflow Android, pruebas y documentación.
+- Alcance solo de herramientas offline: no navega, no llama proveedores, no genera contenido ni escribe cursos; conserva `candidate_unverified`, `not_checked`, `not_certified`, sin cambios de runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+
 ## 2026-11-30 — Corrección de alcance tras PR #1097
 - La auditoría del árbol real de `main` confirmó que #1097 solo integró la prueba y documentación/estado; faltaban el módulo combinado, la CLI y el workflow anunciados. La prueba tampoco estaba incluida en `quality:tests`, por lo que los checks verdes de #1097 no ejecutaron esa prueba.
 - PR correctiva en curso: añadir el validador revisión→validación determinista, CLI, workflow manual Android y registrar la prueba en `quality:tests`. Mantener #1097 como fusionada, pero no considerar disponible su función hasta que esta corrección se integre.

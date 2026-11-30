@@ -17,6 +17,8 @@ const candidate = {
     sourceId: "dict-1",
     pageUrl: "https://example.org/entry/ola",
     accessedAt: "2026-11-30",
+    sourceRole: "primary",
+    licenseStatus: "unknown",
     supports: ["form", "meaning", "usage"]
   }]
 };

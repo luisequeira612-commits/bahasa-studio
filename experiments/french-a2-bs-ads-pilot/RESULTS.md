@@ -25,7 +25,7 @@ No declarar éxito hasta revisar los informes del artefacto y el estado del últ
 
 ## Resultado final — run [#46342372493](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46342372493)
 
-<badge color="success">CI completo: success</badge>
+**CI completo: SUCCESS**
 
 - 10/10 validaciones individuales: válidas, 0 errores.
 - Validación oficial de lote: `valid`, 0 errores de lote; 120 advertencias `VOCAB_RESEARCH_PENDING` (12 por unidad).

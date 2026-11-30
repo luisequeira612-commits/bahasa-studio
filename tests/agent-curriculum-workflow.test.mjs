@@ -104,6 +104,17 @@ test("requires the declared batch scope and unique, increasing unit identities",
   assert.throws(() => buildAgentCurriculumWorkflow({ batchBrief: wrongLanguage }), /match the declared batch scope/);
 });
 
+test("normalizes the declared variant boundary and rejects incorrect unit-number boundaries", () => {
+  const normalizedVariant = unitBrief(1, { variant: " Italiano estándar " });
+  const valid = batchBrief([normalizedVariant]);
+  valid.scope.variant = "Italiano estándar";
+  assert.equal(buildAgentCurriculumWorkflow({ batchBrief: valid }).scope.variant, "Italiano estándar");
+
+  const invalidBoundary = batchBrief([unitBrief(1), unitBrief(2)]);
+  invalidBoundary.scope.lastUnitNumber = 3;
+  assert.throws(() => buildAgentCurriculumWorkflow({ batchBrief: invalidBoundary }), /boundaries do not match/);
+});
+
 test("rejects oversized prompts and invalid prompt budgets before returning a partial workflow", () => {
   assert.throws(() => buildAgentCurriculumWorkflow({
     batchBrief: batchBrief([unitBrief(1)]),

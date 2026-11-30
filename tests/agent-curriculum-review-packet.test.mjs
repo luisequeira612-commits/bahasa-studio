@@ -127,13 +127,18 @@ test("CLI rejects repository path traversal and external symlinks", async () => 
   try {
     await writeFile(join(outside, "batch.json"), JSON.stringify(batch()), "utf8");
     await writeFile(join(root, "workflow.json"), JSON.stringify(workflow()), "utf8");
+    await writeFile(join(root, "batch.json"), JSON.stringify(batch()), "utf8");
+    await symlink(join(root, "workflow.json"), join(root, "workflow-link.json"));
+    await assert.rejects(buildAgentCurriculumReviewPacketArtifact({
+      root, workflowPath: "workflow-link.json", batchPath: "batch.json"
+    }), /regular file, not a symlink/);
     await symlink(join(outside, "batch.json"), join(root, "linked.json"));
     await assert.rejects(buildAgentCurriculumReviewPacketArtifact({
       root, workflowPath: "workflow.json", batchPath: "../batch.json"
     }), /relative repository path|inside the repository/);
     await assert.rejects(buildAgentCurriculumReviewPacketArtifact({
       root, workflowPath: "workflow.json", batchPath: "linked.json"
-    }), /resolve inside the repository/);
+    }), /regular file, not a symlink|resolve inside the repository/);
   } finally {
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });

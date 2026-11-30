@@ -29,6 +29,8 @@ async function readJson(root, relativePath, label) {
   if (typeof relativePath !== "string" || !relativePath.trim() || isAbsolute(relativePath)) throw new TypeError(label + " must be a relative repository path");
   const absolute = resolve(root, relativePath);
   if (!isInside(root, absolute)) throw new Error(label + " must be inside the repository");
+  const info = await lstat(absolute);
+  if (info.isSymbolicLink() || !info.isFile()) throw new Error(label + " must be a regular file, not a symlink");
   const actual = await realpath(absolute);
   if (!isInside(root, actual)) throw new Error(label + " must resolve inside the repository");
   const source = await readFile(actual, "utf8");

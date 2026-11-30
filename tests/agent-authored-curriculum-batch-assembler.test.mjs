@@ -138,6 +138,11 @@ test("CLI rejects traversal and symlinked proposal directories/files", async () 
   try {
     await mkdir(join(root, "input"), { recursive: true });
     await writeFile(join(root, "input/workflow.json"), JSON.stringify(workflow()), "utf8");
+    await mkdir(join(root, "input/proposals"), { recursive: true });
+    await symlink(join(root, "input/workflow.json"), join(root, "input/workflow-link.json"));
+    await assert.rejects(assembleAgentAuthoredCurriculumBatchArtifact({
+      root, workflowPath: "input/workflow-link.json", proposalsDirectory: "input/proposals"
+    }), /regular file, not a symlink/);
     await writeFile(join(outside, "proposal.json"), JSON.stringify(proposals()[0]), "utf8");
     await symlink(outside, join(root, "linked-dir"));
     await assert.rejects(assembleAgentAuthoredCurriculumBatchArtifact({

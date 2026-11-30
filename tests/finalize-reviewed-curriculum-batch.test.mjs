@@ -1,13 +1,14 @@
 import test from "node:test";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { access, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { finalizeReviewedCurriculumBatch } from "../scripts/finalize-reviewed-curriculum-batch.mjs";
+import { buildCurriculumHumanIntegrationHandoffArtifact } from "../scripts/build-curriculum-human-integration-handoff.mjs";
 import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
 
 function proposal() {
@@ -175,6 +176,37 @@ test("does not create a handoff when review assembly is blocked", async () => {
   }
 });
 
+
+test("finalizer rejects an in-repository symlinked batch JSON input", async () => {
+  const { root } = await fixtureRoot();
+  try {
+    await symlink(join(root, "input/batch.json"), join(root, "input/batch-link.json"));
+    await assert.rejects(finalizeReviewedCurriculumBatch({
+      root,
+      batchPath: "input/batch-link.json",
+      reviewsDirectory: "input/reviews",
+      runId: "12347"
+    }), /regular file, not a symlink/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("human handoff rejects an in-repository symlinked assembly report", async () => {
+  const root = await mkdtemp(join(tmpdir(), "bs-ads-handoff-symlink-"));
+  try {
+    await mkdir(join(root, "input"), { recursive: true });
+    await writeFile(join(root, "input/assembly.json"), JSON.stringify({ kind: "bs_ads_reviewed_curriculum_batch_assembly", status: "passed" }), "utf8");
+    await symlink(join(root, "input/assembly.json"), join(root, "input/assembly-link.json"));
+    await assert.rejects(buildCurriculumHumanIntegrationHandoffArtifact({
+      root,
+      assemblyReportPath: "input/assembly-link.json",
+      runId: "12348"
+    }), /regular file, not a symlink/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 test("one-shot manual workflow runs review assembly and human handoff with read-only permissions", () => {
   const source = readFileSync(new URL("../.github/workflows/bs-ads-finalize-reviewed-human-handoff.yml", import.meta.url), "utf8");

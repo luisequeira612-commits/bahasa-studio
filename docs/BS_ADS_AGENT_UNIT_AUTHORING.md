@@ -18,7 +18,7 @@ El validador local comprueba el contrato estructural, referencias, IDs, contexto
 
 ## Salida esperada
 
-El agente devuelve un objeto con `kind: "curriculum_unit"`, `language`, `level`, `unit` y `context`. La unidad incluye `id`, `unitNumber`, `vocab`, `lessons` y `exercises`. Cada entrada de `vocab` usa exactamente `id`, `target`, `esp` y `verification`; esta última contiene `status: not_checked` y `sources` con `name`, `kind`, `url`, `accessedAt`, `supports` y `license`. Debe conservar los IDs previos y utilizar solo vocabulario candidato investigado, sin elevar artificialmente el estado de verificación.
+El agente devuelve un objeto con `kind: "curriculum_unit"`, `language`, `level`, `unit` y `context`. La unidad incluye `id`, `unitNumber`, `vocab`, `lessons` y `exercises`. Cada entrada de `vocab` usa exactamente `id`, `target`, `esp` y `verification`; esta última contiene `status: not_checked` y `sources` con `name`, `kind`, `url`, `accessedAt`, `supports` y `license` (incluye el nombre o URL solo cuando se haya identificado). Debe conservar los IDs previos y utilizar solo vocabulario candidato investigado, sin elevar artificialmente el estado de verificación.
 
 ## Límites
 

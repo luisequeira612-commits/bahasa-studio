@@ -5,17 +5,17 @@ import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
-import "../languages/fr/curriculum/a2/units-37-40.js";
+import "../languages/it/curriculum/a1/units-01-03.js";
 import { AGENT_CURRICULUM_REVIEW_CRITERIA } from "../autonomous/curriculum/agent-curriculum-workflow.mjs";
 import { assembleReviewedCurriculumBatchFromReviewFiles } from "../autonomous/curriculum/agent-reviewed-curriculum-batch-assembler.mjs";
 import { assembleReviewedCurriculumBatchArtifact } from "../scripts/assemble-reviewed-curriculum-batch.mjs";
 
 function proposal(unitNumber) {
-  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.fr.A2["37-40"].units;
+  const sourceUnits = globalThis.GUARDI_CURRICULUM_BLOCKS.it.A1["01-03"].units;
   const unit = structuredClone(sourceUnits[unitNumber % sourceUnits.length]);
   const oldIds = new Map();
   unit.unitNumber = unitNumber;
-  unit.id = "fr_a2_u" + unitNumber;
+  unit.id = "it_a1_u" + unitNumber;
   unit.vocab.forEach((word, index) => {
     const oldId = word.id;
     const nextId = unit.id + "_v" + String(index + 1).padStart(2, "0");
@@ -33,7 +33,7 @@ function proposal(unitNumber) {
     if (exercise.vocabId) exercise.vocabId = oldIds.get(exercise.vocabId) || exercise.vocabId;
   }
   return {
-    kind: "curriculum_unit", language: "fr", level: "A2",
+    kind: "curriculum_unit", language: "it", level: "A1",
     context: { previousVocabIds: [], knownVocabIds: [] }, unit
   };
 }
@@ -52,7 +52,7 @@ function reviewFor(item) {
 }
 function batch() {
   return {
-    kind: "bs_ads_curriculum_batch", language: "fr", level: "A2",
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
     proposals: [proposal(41), proposal(42)]
   };
 }
@@ -64,7 +64,7 @@ test("pairs unordered review files by unitId and restores exact batch order befo
   const result = assembleReviewedCurriculumBatchFromReviewFiles({ batch: batch(), reviewFiles: reviewFiles().reverse() });
   assert.equal(result.status, "passed");
   assert.equal(result.gate, "deterministic_validation_passed");
-  assert.deepEqual(result.reviewedInput.reviews.map(review => review.unitId), ["fr_a2_u41", "fr_a2_u42"]);
+  assert.deepEqual(result.reviewedInput.reviews.map(review => review.unitId), ["it_a1_u41", "it_a1_u42"]);
   assert.equal(result.reviewValidation.status, "passed");
   assert.equal(result.deterministicValidation.status, "valid");
   assert.equal(result.certification, "not_certified");

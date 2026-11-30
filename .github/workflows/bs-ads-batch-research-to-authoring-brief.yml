@@ -1,0 +1,45 @@
+name: BS-ADS batch research to authoring brief
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_path:
+        description: Repository-relative JSON with the batch research brief and ordered unit research results
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-batch-research-to-authoring-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build batch authoring brief from research results
+        env:
+          INPUT_PATH: ${{ inputs.input_path }}
+        run: |
+          node scripts/build-agent-batch-unit-brief-from-research.mjs \
+            --input "$INPUT_PATH" \
+            --output artifacts/autonomous/research/batch-unit-brief-from-research.json
+      - name: Upload batch authoring brief artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-batch-authoring-brief-from-research
+          path: artifacts/autonomous/research/batch-unit-brief-from-research.json
+          if-no-files-found: error
+          retention-days: 14

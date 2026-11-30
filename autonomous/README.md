@@ -157,6 +157,18 @@ Si el objetivo menciona fuentes lingüísticas, diccionarios, corpus, Tatoeba, W
 
 La revisión de licencias y la triangulación quedan clasificadas como riesgo medio y requieren aprobación humana cuando corresponda. El plan sigue en `planning_only`: no activa red, ingestión, publicación ni escritura curricular. Ver [contrato del planificador de investigación](../docs/BS_ADS_LINGUISTIC_RESEARCH_PLANNER.md).
 
+## Puente de resultados de investigación a autoría por lotes
+
+Después de ejecutar la investigación por lotes y consultar las páginas exactas, se puede convertir el conjunto de resultados en un solo brief de autoría sin construir manualmente cada brief individual:
+
+```bash
+npm run autonomous:batch-brief-from-research -- --input artifacts/autonomous/input/batch-research-results.json
+```
+
+El JSON contiene `batchResearchBrief` y `researchResults`, uno por tarea y en el mismo orden. El puente comprueba idioma, variante, nivel, número, ID, título y objetivo de cada unidad; reutiliza los validadores individuales y el builder de briefs por lotes. La salida `artifacts/autonomous/research/batch-unit-brief-from-research.json` se puede entregar al agente de autoría.
+
+Desde Android: **Actions → BS-ADS batch research to authoring brief** → Run workflow. El flujo solo lee el JSON de entrada y sube el artefacto; no investiga, no llama modelos ni escribe cursos. Mantiene candidatos `candidate_unverified` / `not_checked` y `not_certified`.
+
 ## Brief de autoría por lotes (fase de preparación)
 
 `autonomous/curriculum/agent-batch-unit-brief.mjs` combina entre 1 y 20 briefs individuales ya preparados en un contrato único para que un agente redacte un lote `bs_ads_curriculum_batch`. Exige mismo idioma/variante/nivel, identidad de unidades única y orden ascendente; advierte sobre lemas repetidos entre unidades sin bloquear automáticamente polisemia o reutilización pedagógica.

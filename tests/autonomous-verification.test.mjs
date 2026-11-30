@@ -527,7 +527,6 @@ test("Android research packet workflow is manual, read-only and uses no persiste
 });
 
 test("offline evidence audit flags declared independent sources on the same host without claiming dependency", () => {
-  const audit = auditVocabularyResearchEvidence
   const audit = auditVocabularyResearchEvidence({
     status: "cross_checked",
     sources: [

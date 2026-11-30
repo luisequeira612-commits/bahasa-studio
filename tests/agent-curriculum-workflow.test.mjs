@@ -72,6 +72,9 @@ test("builds one drafting prompt and one independent review prompt per unit", ()
   assert.match(result.tasks[0].independentReviewPrompt, /revisor distinto del autor/);
   assert.match(result.tasks[0].independentReviewPrompt, /meaning_and_translation/);
   assert.match(result.tasks[0].independentReviewPrompt, /\{\{CURRICULUM_UNIT_JSON\}\}/);
+  assert.match(result.tasks[0].independentReviewPrompt, /proposalSha256/);
+  assert.match(result.tasks[0].independentReviewPrompt, /\{\{PROPOSAL_SHA256\}\}/);
+  assert.match(result.tasks[0].independentReviewPrompt, /accessedAt/);
   assert.equal(result.assemblyContract.publicationAllowed, false);
   assert.equal(result.assemblyContract.mergeAllowed, false);
   assert.equal(result.safety.providerCalls, 0);

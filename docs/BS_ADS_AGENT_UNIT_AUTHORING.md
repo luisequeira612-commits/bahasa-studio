@@ -1,0 +1,28 @@
+# BS-ADS: creación de unidades por agentes
+
+## Flujo común
+
+1. Generar el paquete de fuentes desde Android o con `npm run sources:plan -- --language <code>`.
+2. Crear un brief de investigación con `buildAgentResearchBrief`; consultar páginas reales con herramientas autorizadas y registrar URL exacta, fecha y evidencia.
+3. Preparar candidatos originales con estado `candidate_unverified` y `verification: not_checked`. No convertir pistas de fuentes en hechos verificados.
+4. Crear el brief de unidad con `buildAgentUnitBrief`, pasando idioma, variante, nivel, número/ID, objetivo, contexto de vocabulario anterior, candidatos y el brief de investigación coincidente.
+5. El agente redacta una propuesta JSON `curriculum_unit` con 5-6 lecciones reales, vocabulario y ejercicios compatibles con el esquema existente.
+6. En un checkout local, validar con `npm run validate:proposal -- --input <ruta-relativa.json>`. Corregir los errores deterministas y volver a ejecutar.
+7. Someter la propuesta a revisión lingüística/editorial y de licencia. Solo después se prepara una PR de contenido separada.
+
+## Qué automatiza y qué no
+
+El brief reduce la variación entre agentes y evita que cada cuenta invente su propio formato, contexto o criterios. Reutiliza el contrato de autoría existente y dirige los errores estructurales al validador común. No genera por sí solo la lección, no consulta fuentes, no certifica exactitud lingüística, no decide licencias y no escribe archivos.
+
+El validador local comprueba el contrato estructural, referencias, IDs, contexto y recuento de lecciones. No puede determinar si una frase suena natural, si una traducción conserva el sentido o si una unidad corresponde realmente al nivel MCER. La revisión humana sigue siendo necesaria para esos aspectos.
+
+## Salida esperada
+
+El agente devuelve un objeto con `kind: "curriculum_unit"`, `language`, `level`, `unit` y `context`. La unidad incluye `id`, `unitNumber`, `vocab`, `lessons` y `exercises`. Cada entrada de `vocab` usa exactamente `id`, `target`, `esp` y `verification`; esta última contiene `status: not_checked` y `sources` con `name`, `kind`, `url`, `accessedAt`, `supports` y `license` (incluye el nombre o URL solo cuando se haya identificado). Debe conservar los IDs previos y utilizar solo vocabulario candidato investigado, sin elevar artificialmente el estado de verificación.
+
+## Límites
+
+- Sin cambios automáticos en cursos, runtime, IndexedDB v1, backup JSON v3, audio o Service Worker.
+- Sin proveedor de IA, claves, backend, red ni descargas activadas por este builder.
+- Sin escrituras o publicación por el agente como resultado de generar el brief.
+- Los ejemplos y glosas deben ser originales; no copiar definiciones o corpus protegidos.

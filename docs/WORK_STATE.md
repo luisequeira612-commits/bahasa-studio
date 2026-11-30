@@ -1,10 +1,10 @@
-## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR en preparación)
+## 2026-11-30 — BS-ADS: brief de autoría de unidades para agentes (PR en preparación)\n- Rama `bs-ads-agent-unit-brief-20261130`, basada en main tras #1073: añade `buildAgentUnitBrief` para transformar candidatos con evidencia en un contrato de tarea que genera propuestas `curriculum_unit` compatibles con el validador existente.\n- El brief fija identidad/contexto, 5–6 lecciones reales, vocabulario no certificado, referencias y ejercicios; exige salida JSON y revisión editorial/lingüística.\n- Añade pruebas, documentación y registro en `quality:tests`. CI/PR pendientes. No modifica contenido curricular, runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.\n\n## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR #1073 fusionada)
 - Rama `bs-ads-agent-research-brief-20261130`, basada en main tras integrar #1072.
 - Añade `buildAgentResearchBrief`: transforma el paquete local de fuentes en una tarea estandarizada por idioma, variante, nivel y afirmaciones; incluye pistas de fuentes, instrucciones, formato de evidencia y esquema de candidato.
 - Exige registrar URL exacta y fecha real, vincular cada afirmación a su evidencia, revisar independencia y licencia; las fuentes del registro siguen siendo pistas no verificadas.
 - El brief permite a un agente consultar páginas públicas mediante sus herramientas autorizadas, pero no habilita fetch automatizado, scraping, descargas masivas, ejecución, ingestión, escritura en cursos/repositorio ni publicación.
 - Añade pruebas de contrato, esquema, validación de URLs, claims y límites de seguridad; el nuevo test queda incluido en `quality:tests`.
-- No modifica cursos, runtime, audio, Service Worker, IndexedDB v1, backups ni dependencias. CI debe validar el head final antes de abrir/fusionar PR.
+- No modifica cursos, runtime, audio, Service Worker, IndexedDB v1, backups ni dependencias. PR #1073 fusionada tras CI verde.
  
 # WORK_STATE — plan técnico multiidioma
 

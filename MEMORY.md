@@ -1,8 +1,8 @@
-## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR en preparación)
+## 2026-11-30 — BS-ADS: brief de autoría de unidades para agentes (en preparación)\n- Rama `bs-ads-agent-unit-brief-20261130`: añade `buildAgentUnitBrief`, que conecta el brief de investigación con el contrato real `curriculum_unit`, contexto de vocabulario anterior y candidatos con evidencia aún `not_checked`.\n- Estandariza la salida de unidad con 5–6 lecciones explícitas, IDs/referencias, ejercicios compatibles y comando del validador existente; no escribe cursos ni certifica calidad lingüística.\n- Añade pruebas y guía de autoría; CI/PR pendientes. No modifica contenido, runtime, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.\n\n## 2026-11-30 — BS-ADS: brief de investigación reutilizable para agentes (PR #1073 fusionada)
 - Nueva capa `buildAgentResearchBrief` convierte el paquete común de fuentes en una tarea con objetivo, variante, nivel, claims, instrucciones, registro de evidencias y esquema de candidato.
 - Cada URL del registro se marca `research_lead_not_verified`; exige URL de página exacta, fecha real, mapeo claim-evidencia, revisión de independencia y licencia.
 - El agente puede consultar páginas públicas con herramientas autorizadas, pero no hay fetch automatizado, scraping, descarga masiva, escritura, ejecución, ingestión o publicación desde BS-ADS.
-- Pruebas añadidas y conectadas a `quality:tests`; docs/WORK_STATE.md y docs/LINGUISTIC_SOURCE_QUERY_CONTRACT.md actualizados. Pendiente CI del head final.
+- Pruebas añadidas y conectadas a `quality:tests`; docs/WORK_STATE.md y docs/LINGUISTIC_SOURCE_QUERY_CONTRACT.md actualizados. PR #1073 fusionada tras CI verde.
  
 ## 2026-11-29 — BS-ADS: workflow móvil para generar paquetes de investigación
 - PR #1067 fusionada por squash en `6cc11a7ec98fe0c080086b1a76ec72ddbe3c654a`. La cabeza validada `0c04d637f10820facd74e0e725487fab7d75c3e3` pasó Regression tests, Offline quality reports y TypeScript antes del merge. CI post-merge: TypeScript y Pages success; Regression en ejecución al iniciar esta entrega.

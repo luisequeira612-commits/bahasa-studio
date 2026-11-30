@@ -1,0 +1,56 @@
+name: BS-ADS package validated curriculum for human review
+
+on:
+  workflow_dispatch:
+    inputs:
+      assembly_report_path:
+        description: Repository-relative path to a passed reviewed-curriculum-batch-assembly JSON
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-human-integration-handoff-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build read-only human integration handoff
+        id: handoff
+        continue-on-error: true
+        env:
+          ASSEMBLY_REPORT_PATH: ${{ inputs.assembly_report_path }}
+          HANDOFF_RUN_ID: ${{ github.run_id }}
+        run: |
+          node scripts/build-curriculum-human-integration-handoff.mjs \
+            --assembly-report "$ASSEMBLY_REPORT_PATH" \
+            --run-id "$HANDOFF_RUN_ID"
+      - name: Upload handoff report and candidate files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-curriculum-human-integration-handoff
+          path: |
+            artifacts/autonomous/releases/handoff-report.json
+            artifacts/autonomous/releases/candidate/${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep a blocked handoff visible as a failed workflow
+        if: steps.handoff.outcome == 'failure'
+        run: |
+          echo "El lote no está listo para revisión humana de integración. Consulta el informe."
+          exit 1

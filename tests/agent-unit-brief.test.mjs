@@ -36,6 +36,8 @@ test("builds a bounded app-compatible authoring brief", () => {
   assert.equal(brief.validation.validator, "validateUnitContract");
   assert.equal(brief.validation.courseWritesAllowed, false);
   assert.equal(brief.vocabularyCandidates[0].verification, "not_checked");
+  assert.match(brief.outputContract.vocabulary, /target: lemma, esp: gloss/);
+  assert.match(brief.outputContract.vocabulary, /status: \\"not_checked\\"/);
 });
 
 test("requires matching research, level and unit identity", () => {

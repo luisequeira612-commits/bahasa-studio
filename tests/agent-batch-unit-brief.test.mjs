@@ -30,7 +30,7 @@ function unitBrief(unitNumber, overrides = {}) {
         sourceId: "dictionary-primary",
         pageUrl: "https://example.org/lemma",
         accessedAt: "2026-11-30",
-        sourceRole: "primary",
+        sourceRole: overrides.sourceRole ?? "primary",
         licenseStatus: "unknown",
         supports: ["meaning"]
       }]
@@ -38,6 +38,13 @@ function unitBrief(unitNumber, overrides = {}) {
     ...overrides.brief
   };
 }
+
+test("accepts corpus documentation evidence in batch unit briefs", () => {
+  const result = buildAgentBatchUnitBrief({
+    unitBriefs: [unitBrief(1, { sourceRole: "corpus_documentation" })]
+  });
+  assert.equal(result.unitBriefs[0].vocabularyCandidates[0].evidence[0].sourceRole, "corpus_documentation");
+});
 
 test("builds one bounded batch contract from ordered unit briefs", () => {
   const result = buildAgentBatchUnitBrief({

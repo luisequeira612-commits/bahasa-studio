@@ -1,3 +1,17 @@
+## 2026-11-30 — BS-ADS workflow móvil: correcciones tras primera regresión
+
+- La primera regresión detectó dos fallos en las pruebas nuevas: el guard de rutas rechazaba el propio directorio de salida permitido y el fixture de brief inválido no cumplía el esquema mínimo esperado por la prueba.
+- Corregidos ambos en commits `4bfa91b` y `44dcfb5`: el guard permite igualdad solo al verificar el directorio de salida real; la prueba usa ahora un batch brief estructuralmente identificable pero con 0 unidades.
+- Revalidación pendiente en HEAD `44dcfb5`; no fusionar hasta Regression, TypeScript y Offline quality reports verdes y sin bloqueos.
+
+## 2026-11-30 — BS-ADS: generación móvil del paquete de autoría curricular (en PR)
+
+- Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`: añade CLI `npm run autonomous:curriculum-workflow -- --input <ruta>` para convertir un `bs_ads_agent_batch_unit_brief` validado en prompts de autoría y revisión independiente por unidad, contrato de ensamblaje y quality gate.
+- Añade workflow manual `.github/workflows/bs-ads-curriculum-authoring-workflow.yml`: el usuario selecciona la rama y ruta del JSON, y descarga el artefacto `bs-ads-curriculum-workflow` desde GitHub Actions. Permisos `contents: read`, checkout sin credenciales persistentes, sin secrets/proveedor/red y retención 14 días.
+- La CLI limita tamaño y rutas; rechaza enlaces simbólicos de entrada que salgan del repo y solo escribe en `artifacts/autonomous/workflows/`. No ejecuta prompts, no llama modelos ni escribe cursos.
+- Añade pruebas de CLI/rutas/artefacto y contrato del workflow, registra test y script npm, y documenta el uso Android. Sin cambios a currículos, runtime, disponibilidad, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- Estado: implementación en rama; CI y revisión pendientes. No fusionar hasta Regression, TypeScript y Offline quality reports verdes en el HEAD final y sin revisiones/hilos bloqueantes.
+
 ## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
 
 - Base verificada: main `72856c0e4c8eebebf9fb4eb03e74dd0ba0e20488`; PR #1083 U25–U27 ya integrada y su regresión post-merge #46356247160 terminó 112/112; TypeScript #46356247217 y Pages #46356246582 success.

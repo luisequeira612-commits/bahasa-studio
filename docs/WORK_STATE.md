@@ -1,3 +1,17 @@
+## 2026-11-30 — Corrección de regresión de BS-ADS workflow móvil
+
+- Primera ejecución de Regression detectó dos fallos exclusivos de las pruebas nuevas (validación de directorio de salida y fixture inválido de batch). Corregidos en `4bfa91b` y `44dcfb5`.
+- HEAD actual `44dcfb5a4a76a58766c18c4ac054d411d459c446`; esperar CI completo de este HEAD. No fusionar hasta los tres controles obligatorios en success y sin revisiones/hilos bloqueantes.
+
+## 2026-11-30 — BS-ADS: workflow móvil para generar prompts de autoría/revisión (en preparación)
+
+- Rama `feat/bs-ads-mobile-curriculum-workflow-20261130`, basada en `main`; una sola entrega acotada.
+- Añade `scripts/build-agent-curriculum-workflow.mjs` y `npm run autonomous:curriculum-workflow -- --input <ruta>` para generar un JSON con prompts separados por unidad desde un `bs_ads_agent_batch_unit_brief` ya preparado.
+- Añade workflow manual `.github/workflows/bs-ads-curriculum-authoring-workflow.yml` para ejecutar desde Android y descargar el artefacto; `contents: read`, checkout sin credenciales persistentes, sin secretos, proveedores, llamadas de red ni escrituras GitHub.
+- Valida rutas de entrada/salida y enlaces simbólicos, limita el tamaño de entrada y solo escribe bajo `artifacts/autonomous/workflows/`. No genera lecciones, no modifica cursos ni publica.
+- Test nuevo `tests/agent-curriculum-workflow-cli.test.mjs` conectado a `quality:tests`; documentación Android añadida a `docs/BS_ADS_CURRICULUM_AUTHORING_WORKFLOW.md`.
+- CI/PR pendientes. No fusionar hasta que Regression, TypeScript y Offline quality reports pasen en el HEAD final y no haya revisiones/hilos bloqueantes. OpenRouter Free sigue desactivado.
+
 ## 2026-11-29 — Francés B1 U28–U30 en PR de implementación
 
 - Base verificada: main `72856c0e4c8eebebf9fb4eb03e74dd0ba0e20488`; PR #1083 U25–U27 ya integrada y su regresión post-merge #46356247160 terminó 112/112; TypeScript #46356247217 y Pages #46356246582 success.

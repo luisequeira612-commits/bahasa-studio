@@ -1461,3 +1461,8 @@ Fuente: PR #1034 y revisión de vocabulario A1/A2; 29 nov 2026.
 - PR #1069 abierta: mejora el Planner con un DAG de siete tareas para investigación de fuentes, evidencia léxica, licencias y triangulación; mantiene planning_only y aprobación humana para riesgos medios.
 - No confundir fuentes sugeridas con fuentes consultadas, cobertura mul con cobertura real del idioma, ni acceso gratuito con derechos de redistribución.
 - Estado de PR #1069: typecheck del primer head aprobado; regresión y calidad offline estaban en curso. La actualización de WORK_STATE/MEMORY genera un nuevo head y requiere comprobar CI nuevamente antes de fusionar.
+
+
+## BS-ADS — auditor de evidencias lingüísticas (2026-11-29)
+- Tras integrar #1069, rama `bs-ads/evidence-triangulation-audit-20261129` añade auditor offline de metadatos para señalar fuentes secundarias declaradas independientes que comparten hostname y afirmaciones requeridas sin fuente declarada.
+- No puede probar independencia, exactitud lingüística, actualidad ni derechos de licencia. Siempre requiere revisión humana; no realiza red ni ingestión.

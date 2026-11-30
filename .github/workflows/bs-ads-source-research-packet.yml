@@ -1,0 +1,63 @@
+name: BS-ADS linguistic research packet
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Language or variant to prepare
+        required: true
+        type: choice
+        options:
+          - pt-BR
+          - en
+          - it
+          - fr
+          - de
+          - nl
+          - ru
+          - ko
+          - ja
+          - zh
+          - zh-CN
+          - zh-TW
+      resource_types:
+        description: Optional comma-separated resource types (for example dictionary,parallel-sentences)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bs-ads-source-packet-${{ github.ref }}-${{ inputs.language }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate read-only research packet
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          RESOURCE_TYPES: ${{ inputs.resource_types }}
+        run: |
+          args=(--language "$LANGUAGE" --output "artifacts/autonomous/sources/${LANGUAGE}-research-packet.json")
+          if [[ -n "$RESOURCE_TYPES" ]]; then
+            args+=(--resource-types "$RESOURCE_TYPES")
+          fi
+          node scripts/linguistic-source-research-packet.mjs "${args[@]}"
+      - name: Upload research packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: bs-ads-${{ inputs.language }}-research-packet
+          path: artifacts/autonomous/sources/*-research-packet.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,3 +1,9 @@
+## 2026-11-29 — BS-ADS: workflow móvil para generar paquetes de investigación
+- PR #1067 fusionada por squash en `6cc11a7ec98fe0c080086b1a76ec72ddbe3c654a`. La cabeza validada `0c04d637f10820facd74e0e725487fab7d75c3e3` pasó Regression tests, Offline quality reports y TypeScript antes del merge. CI post-merge: TypeScript y Pages success; Regression en ejecución al iniciar esta entrega.
+- La CLI `npm run sources:plan -- --language <code>` genera un paquete JSON de solo lectura con fuentes del registro, búsquedas sugeridas, procedencia y restricciones. No hace red, no descarga, no copia ni certifica vocabulario.
+- Nueva rama `bs-ads/android-research-packet-workflow-20261129`: añade workflow manual de GitHub Actions para generar y descargar el paquete directamente desde Android, con selector de pt-BR/en/it/fr/de/nl/ru/ko/ja/zh/zh-CN/zh-TW, filtro opcional, `contents: read`, checkout sin credenciales persistentes y artefacto de 14 días. Añade test de límites de permisos y documentación móvil. PR/CI pendientes.
+- No tocar French B1, runtime, cursos, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Mantener una sola PR de implementación abierta a la vez.
+
 ## 2026-11-29 — BS-ADS: consulta lingüística y paquete común de investigación
 - PR #1066 fusionada por squash en `44c7ac654546721d89bf274fe133e7583046ea60`; CI de la cabeza corregida `c8887aff64326c49387946862caa79d0a2f3be41`: Regression tests y Offline quality reports success; TypeScript type checks success. La primera repetición había validado un merge-ref anterior y falló dos pruebas de fecha; se corrigió la regex ISO y se confirmó el nuevo run sobre la cabeza actual.
 - #1066 añadió `autonomous/sources/source-query-contract.mjs`: plan local de fuentes por idioma/tipo y candidatos con procedencia, siempre `not_checked`, sin red, ingestión ni publicación.

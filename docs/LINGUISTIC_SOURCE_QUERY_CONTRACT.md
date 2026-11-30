@@ -62,3 +62,13 @@ npm run sources:plan -- --language ru --resource-types dictionary,frequency-corp
 El comando genera `artifacts/autonomous/sources/<idioma>-research-packet.json`. El paquete combina las fuentes compatibles del registro con búsquedas sugeridas y una lista común de evidencias que debe recoger el agente. El resultado es orientación de investigación: no visita páginas, no consulta APIs, no descarga datasets y no valida automáticamente la exactitud o independencia de las fuentes.
 
 Se puede usar `pt-BR`, `en`, `it`, `fr`, `de`, `nl`, `ru`, `ko`, `ja`, `zh`, `zh-CN` o `zh-TW`. La cobertura real debe confirmarse en cada recurso; `mul` no significa que todos los idiomas o variantes estén cubiertos.
+
+
+## Ejecutarlo desde Android sin PC
+
+1. Abre el repositorio en GitHub desde el teléfono.
+2. Entra en **Actions** y selecciona **BS-ADS linguistic research packet**.
+3. Pulsa **Run workflow**, elige idioma/variante y, si hace falta, indica tipos separados por comas (por ejemplo `dictionary,parallel-sentences`).
+4. Ejecuta el workflow y descarga el artefacto `bs-ads-<idioma>-research-packet`.
+
+El workflow se ejecuta desde la rama elegida (usa `main` para el registro vigente), tiene solo permiso `contents: read`, no persiste credenciales del checkout y únicamente genera/sube el paquete como artefacto. No hace consultas externas ni modifica el repositorio.

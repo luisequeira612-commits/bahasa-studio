@@ -133,3 +133,13 @@ Salida: `artifacts/autonomous/agent-run.json`. También acepta `--run-id` y `--o
 - Los validadores se inyectan desde código local de confianza; esta fase no activa proveedor, red ni ejecución de comandos.
 
 - El registro predeterminado conecta actualmente solo `curriculum-structure` con `scripts/validate-curriculum.mjs`. Los otros identificadores permitidos (`unit-contract`, `repository-tests`, `typecheck`, `offline-quality`) requieren un adaptador local explícito; si no está registrado, el criterio falla. No se simula que esas pruebas se hayan ejecutado.
+
+
+## Paquete de investigación lingüística desde Android
+
+El workflow **BS-ADS linguistic research packet** permite generar un paquete común sin PC ni API key:
+1. GitHub → Actions → BS-ADS linguistic research packet → Run workflow.
+2. Seleccionar idioma/variante; opcionalmente filtrar tipos de recurso.
+3. Descargar el artefacto `bs-ads-<idioma>-research-packet`.
+
+Usa `contents: read`, checkout sin credenciales persistentes y no hace red lingüística, descargas de datasets ni commits. El paquete orienta la búsqueda; el agente debe abrir fuentes reales y registrar la URL exacta, fecha y licencia.

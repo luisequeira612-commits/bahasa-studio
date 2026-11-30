@@ -512,3 +512,16 @@ test("linguistic research packet respects resource filters and rejects invalid l
   assert.ok(packet.sourcePlan.sources.every(source => source.resourceType === "dictionary"));
   assert.throws(() => buildLinguisticSourceResearchPacket({ registry, language: "../ru" }), /language code/);
 });
+
+
+test("Android research packet workflow is manual, read-only and uses no persisted checkout credentials", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/bs-ads-source-research-packet.yml", import.meta.url), "utf8");
+  assert.ok(workflow.includes("workflow_dispatch:"));
+  assert.ok(workflow.includes("permissions:\n  contents: read"));
+  assert.ok(workflow.includes("persist-credentials: false"));
+  assert.ok(workflow.includes("node scripts/linguistic-source-research-packet.mjs"));
+  assert.ok(workflow.includes("actions/upload-artifact@v4"));
+  assert.equal(workflow.includes("contents: write"), false);
+  assert.equal(workflow.includes("pull-requests: write"), false);
+  assert.equal(workflow.includes("secrets."), false);
+});

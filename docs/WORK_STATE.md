@@ -1,3 +1,26 @@
+## 2026-11-30 — BS-ADS: PR #1117–#1119; aislamiento y validación de run IDs
+
+### PR #1117 — aislar artefactos por ejecución
+- [PR #1117](https://github.com/luisequeira612-commits/bahasa-studio/pull/1117) fusionada por squash; merge commit `bee1e222d8ddbc2cbaee0e0282595e3979d900b2`.
+- El finalizador one-shot deja de escribir informes en rutas globales fijas: ensamblaje y handoff se guardan bajo directorios propios de `runId`. Si no se proporciona, genera un ID numérico local.
+- El workflow manual deja de cancelar ejecuciones independientes, usa un grupo por `github.run_id` y carga informes desde rutas específicas de cada ejecución. Se actualizan las pruebas CLI y el E2E completo de autoría a handoff para consumir las rutas devueltas.
+- CI del HEAD [1154247f314f70435c96ce65bdcafcafa398f817](https://github.com/luisequeira612-commits/bahasa-studio/commit/1154247f314f70435c96ce65bdcafcafa398f817): Regression [#46497427857](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46497427857) success (113/113), TypeScript [#46497427849](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46497427849) success y Offline quality reports 10/10.
+
+### PR #1118 — ID automático concurrente
+- [PR #1118](https://github.com/luisequeira612-commits/bahasa-studio/pull/1118) fusionada por squash; merge commit `24726162516bfd92c244f1ee9e9978c8afff6020`.
+- Añade prueba de dos llamadas simultáneas sin `runId`; verifica IDs numéricos distintos y rutas separadas para ensamblaje y handoff.
+- CI del HEAD [b70894a0ad5fb9e3ac7e7a559d62a381f5baae06](https://github.com/luisequeira612-commits/bahasa-studio/commit/b70894a0ad5fb9e3ac7e7a559d62a381f5baae06): Regression [#46498255665](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46498255665) success (113/113), TypeScript [#46498255736](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46498255736) success y Offline quality reports 10/10.
+
+### PR #1119 — rechazar IDs inseguros
+- [PR #1119](https://github.com/luisequeira612-commits/bahasa-studio/pull/1119) fusionada por squash; merge commit `1e54c5995e568a6eeb9544d9a3dd90123c2c8e77`.
+- Añade pruebas para IDs vacíos, mayores de 30 dígitos y traversal (`../escape`), comprobando que el finalizador los rechaza antes de crear el directorio de artefactos.
+- CI del HEAD [afc290bf6073848c87446f85b029f172b05f4d15](https://github.com/luisequeira612-commits/bahasa-studio/commit/afc290bf6073848c87446f85b029f172b05f4d15): Regression [#46499057956](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46499057956) success (113/113), TypeScript [#46499057963](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46499057963) success y Offline quality reports 10/10.
+
+### Límites preservados
+Sin cambios curriculares, runtime ni dependencias. No se añaden proveedores, secretos ni llamadas de red. Aprobación humana obligatoria; `certification: not_certified`, `mergeAllowed: false` y `publicationAllowed: false`.
+
+Fuentes: PR #1117–#1119, sus commits de fusión y ejecuciones CI citadas; verificados el 30 nov 2026.
+
 ## 2026-11-30 — BS-ADS: PR #1115 integrada; prueba E2E del pipeline completo
 
 - PR [#1115](https://github.com/luisequeira612-commits/bahasa-studio/pull/1115) fusionada por squash en `main`: merge commit `9279df7fe2e558bdebc986dbbcf6bb86b36e3c28`.

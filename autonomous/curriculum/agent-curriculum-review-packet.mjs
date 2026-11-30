@@ -20,14 +20,26 @@ export function buildAgentCurriculumReviewPacket({ workflow, batch } = {}) {
       batch.language !== workflow.scope.language || batch.level !== workflow.scope.level) {
     throw new TypeError("A bs_ads_curriculum_batch matching the workflow scope and unit count is required");
   }
+  const seenUnitIds = new Set();
+  const seenUnitNumbers = new Set();
+  let previousUnitNumber = 0;
   const tasks = workflow.tasks.map((task, index) => {
     const proposal = batch.proposals[index];
     if (!isRecord(task) || !isRecord(proposal) || proposal.kind !== "curriculum_unit" ||
-        !isRecord(proposal.unit) || task.unitNumber !== proposal.unit.unitNumber ||
-        task.unitId !== proposal.unit.id || task.title !== proposal.unit.title ||
+        !isRecord(proposal.unit) || !Number.isInteger(task.unitNumber) ||
+        task.unitNumber <= previousUnitNumber || typeof task.unitId !== "string" ||
+        !task.unitId.trim() || typeof task.title !== "string" || !task.title.trim() ||
+        task.unitNumber !== proposal.unit.unitNumber || task.unitId !== proposal.unit.id ||
+        task.title !== proposal.unit.title ||
         proposal.language !== workflow.scope.language || proposal.level !== workflow.scope.level) {
       throw new TypeError("Proposal " + index + " does not match the ordered workflow unit identity and scope");
     }
+    if (seenUnitIds.has(task.unitId) || seenUnitNumbers.has(task.unitNumber)) {
+      throw new TypeError("Workflow unit IDs and numbers must be unique");
+    }
+    seenUnitIds.add(task.unitId);
+    seenUnitNumbers.add(task.unitNumber);
+    previousUnitNumber = task.unitNumber;
     if (typeof task.independentReviewPrompt !== "string" || !task.independentReviewPrompt.trim()) {
       throw new TypeError("Workflow task " + index + " has no independent-review prompt");
     }
@@ -85,12 +97,18 @@ export function buildAgentCurriculumReviewPromptPack({ packet } = {}) {
     "No marques como pass aquello que no tenga evidencia; conserva las dudas como unverified.", "",
     "ARCHIVOS"
   ];
+  let previousUnitNumber = 0;
+  const seenUnitNumbers = new Set();
   const files = packet.tasks.map((task, index) => {
     if (!Number.isInteger(task.unitNumber) || task.unitNumber < 1 ||
+        task.unitNumber <= previousUnitNumber ||
         typeof task.reviewPrompt !== "string" || !task.reviewPrompt.trim() ||
         !/^[a-f0-9]{64}$/.test(task.proposalSha256)) {
-      throw new TypeError("Review packet task " + index + " is incomplete");
+      throw new TypeError("Review packet task " + index + " is incomplete or out of order");
     }
+    if (seenUnitNumbers.has(task.unitNumber)) throw new TypeError("Review packet unit numbers must be unique");
+    seenUnitNumbers.add(task.unitNumber);
+    previousUnitNumber = task.unitNumber;
     const fileName = "unit-" + String(task.unitNumber).padStart(3, "0") + "-independent-review.txt";
     lines.push("- Unidad " + task.unitNumber + ": " + fileName);
     return { fileName, unitNumber: task.unitNumber,

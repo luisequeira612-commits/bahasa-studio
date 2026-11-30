@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -66,9 +67,12 @@ export async function buildAgentCurriculumReviewPacketArtifact({
   if (realOutputDirectory !== realAllowedRoot && !isInside(realAllowedRoot, realOutputDirectory)) throw new Error("Output directory must resolve inside " + OUTPUT_ROOT);
   await rejectSymlinkOrEscape(absoluteOutput, realAllowedRoot, "Output file");
 
+  if (realWorkflow === absoluteOutput || realBatch === absoluteOutput) {
+    throw new Error("Output path must be different from both input paths");
+  }
   const packet = buildAgentCurriculumReviewPacket({ workflow, batch });
   const promptPack = buildAgentCurriculumReviewPromptPack({ packet });
-  const packId = runId ?? packet.tasks[0].proposalSha256.slice(0, 16);
+  const packId = runId ?? createHash("sha256").update(JSON.stringify(packet)).digest("hex").slice(0, 16);
   const promptDirectoryRelative = OUTPUT_ROOT + "/prompt-pack/" + packId;
   const absolutePromptDirectory = resolve(realRoot, promptDirectoryRelative);
   if (!isInside(allowedRoot, absolutePromptDirectory)) throw new Error("Prompt pack directory must be inside " + OUTPUT_ROOT);

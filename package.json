@@ -36,6 +36,7 @@
     "validate:reports": "node scripts/build-curriculum-validation-reports.mjs",
     "autonomous:orchestrate": "node scripts/autonomous-orchestrate.mjs",
     "sources:plan": "node scripts/linguistic-source-research-packet.mjs",
-    "validate:batch": "node scripts/validate-curriculum-batch.mjs"
+    "validate:batch": "node scripts/validate-curriculum-batch.mjs",
+    "autonomous:batch-brief": "node scripts/build-agent-batch-unit-brief.mjs"
   }
 }

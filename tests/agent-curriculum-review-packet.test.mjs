@@ -78,7 +78,7 @@ test("rejects missing or duplicate review prompt markers", () => {
   assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: noHash, batch: batch() }), /two hash markers and one proposal marker/);
   const duplicate = workflow();
   duplicate.tasks[0].independentReviewPrompt += "\n{{PROPOSAL_SHA256}}";
-  assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: duplicate, batch: batch() }), /each review marker exactly once/);
+  assert.throws(() => buildAgentCurriculumReviewPacket({ workflow: duplicate, batch: batch() }), /two hash markers and one proposal marker/);
 });
 
 test("builds a plain-text review prompt pack with stable unit filenames", () => {

@@ -2,7 +2,7 @@ import { buildLinguisticSourceResearchPacket } from "../scripts/linguistic-sourc
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { validateVocabularyResearchEvidence } from "../scripts/vocabulary-research-contract.mjs";
+import { validateVocabularyResearchEvidence, auditVocabularyResearchEvidence } from "../scripts/vocabulary-research-contract.mjs";
 import { validateLinguisticSourceRegistry } from "../scripts/linguistic-source-registry.mjs";
 import {
   planLinguisticSourceQuery,
@@ -524,4 +524,42 @@ test("Android research packet workflow is manual, read-only and uses no persiste
   assert.equal(workflow.includes("contents: write"), false);
   assert.equal(workflow.includes("pull-requests: write"), false);
   assert.equal(workflow.includes("secrets."), false);
+});
+
+test("offline evidence audit flags declared independent sources on the same host without claiming dependency", () => {
+  const audit = auditVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [
+      { kind: "secondary", name: "Dictionary A", independent: true, url: "https://lex.example.org/a", supports: ["meaning"] },
+      { kind: "secondary", name: "Dictionary B", independent: true, url: "https://lex.example.org/b", supports: ["meaning"] }
+    ]
+  }, { requiredClaims: ["meaning", "pronunciation"] });
+  assert.equal(audit.status, "human_review_required");
+  assert.equal(audit.independence, "not_provable_offline");
+  assert.equal(audit.networkRequests, 0);
+  const independenceFinding = audit.findings.find(item => item.code === "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN");
+  assert.ok(independenceFinding);
+  assert.deepEqual(independenceFinding.sourceIndexes, [0, 1]);
+  assert.ok(audit.findings.some(item => item.code === "VOCAB_EVIDENCE_CLAIM_NOT_COVERED"));
+  assert.deepEqual(audit.missingRequiredClaims, ["pronunciation"]);
+  assert.equal(audit.linguisticAccuracy, "not_checked");
+});
+
+test("vocabulary contract surfaces same-host independence concerns as non-blocking review warnings", () => {
+  const source = {
+    kind: "secondary", name: "Dictionary", independent: true,
+    accessedAt: "2026-11-29", supports: ["meaning"],
+    license: { status: "unknown" }
+  };
+  const issues = validateVocabularyResearchEvidence({
+    status: "cross_checked",
+    sources: [
+      { ...source, url: "https://same.example.org/a" },
+      { ...source, name: "Corpus", url: "https://same.example.org/b" }
+    ]
+  });
+  assert.ok(issues.some(item =>
+    item.code === "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN" && item.severity === "warning"
+  ));
+  assert.ok(!issues.some(item => item.code === "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN" && item.severity === "error"));
 });

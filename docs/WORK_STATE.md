@@ -633,3 +633,13 @@ Fuentes: PR #1032 y Actions #46243658106/#46243658105/#46243657806; PR #625; 29 
 - Estado de validación del head inicial `e9361d7`: JavaScript type checks success; Regression tests y Offline quality reports seguían en curso al registrar esta nota. La actualización documental vuelve a disparar CI para el nuevo head; no fusionar hasta que regresión, reportes offline y TypeScript estén en success y no haya revisiones/hilos pendientes.
 - Sin cambios a runtime educativo, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 - PR #1068 se fusionó en main con commit `5840ba5c3ec8b0702f3427f5e4982e19abceac89`; añadió workflow manual Android para generar paquetes de investigación desde Actions con permisos `contents: read`, sin red lingüística ni escritura en el repositorio.
+
+
+## 2026-11-29 — BS-ADS: auditor offline de triangulación de evidencias (PR siguiente)
+- Rama `bs-ads/evidence-triangulation-audit-20261129` creada desde main después de fusionar #1069 (`1199b2796528fbe69e3b736f0ee15d9dd1f3a31d`).
+- Añade `auditVocabularyResearchEvidence`: inspección determinista y offline de metadatos de procedencia, cobertura de afirmaciones y señales obvias de independencia no demostrada (fuentes secundarias declaradas independientes bajo el mismo hostname).
+- El auditor nunca afirma que las fuentes son realmente independientes, correctas, actuales o legalmente reutilizables. Devuelve `human_review_required`, `not_provable_offline`, `not_checked`, `declared_metadata_only` y `networkRequests: 0`.
+- La validación integrada emite una advertencia no bloqueante para fuentes secundarias declaradas independientes que comparten hostname; no marca automáticamente las fuentes como dependientes ni altera estados históricos.
+- Pruebas nuevas cubren señal de mismo host, cobertura de claims y límites de autoridad. No hay acceso de red, scraping, ingestión, publicación ni cambios curriculares/runtime.
+
+- CI inicial (head `96a4dba`) detectó que una prueba asumía un orden fijo de `findings`; el auditor emitía primero la advertencia de cobertura faltante, que también era correcta. Se corrigió la prueba para localizar cada hallazgo por código y comprobar ambos, sin cambiar el comportamiento del auditor. Nuevo head de prueba: `9bab0a3`; esperar CI completo antes de fusionar.

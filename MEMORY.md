@@ -1556,21 +1556,20 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - Esta clase solo registra documentación metodológica/técnica: no se cuenta como fuente primaria lingüística ni como secundaria independiente para `cross_checked` o `verified_primary`.
 - Se añaden pruebas para validar su preservación y demostrar que no eleva estados. No hay cambios curriculares ni de runtime, descargas, red, ingestión, licencias aprobadas ni publicación.
 
-## 2026-11-30 — Francés B1 U31–U33 en PR de implementación
+## 2026-11-30 — Francés B1 U31–U33 integrado
 
-- Base: main tras PR #1084, commit a5b26ec0fb4a9a7a856bf9c7c3ef3d8abe33e66f; validación post-merge: regresión 113/113, TypeScript, calidad offline y Pages en success.
-- Nuevo bloque propuesto: U31 objetivos y planificación; U32 prioridades y organización del tiempo; U33 problemas, obstáculos y soluciones.
-- Aporta 36 términos nuevos (not_checked), 15 lecciones explícitas (cinco por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; recuperación activa secuenciada dentro de cada unidad.
-- La prueba específica verifica progresión, referencias, modelos de escritura, tipos de ejercicio, duplicados exactos contra francés A1/A2/B1 U1–U30 y registro del manifiesto U1–U33/50. Los términos permanecen sin certificación lingüística.
-- Manifiesto mantiene draft:true; francés continúa available:false. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB, backup JSON v3, dependencias ni transmisión a proveedores externos.
-- Pendiente: CI y revisión del PR. No fusionar hasta checks verdes y ausencia de revisiones/hilos bloqueantes.
+- PR [#1085](https://github.com/luisequeira612-commits/bahasa-studio/pull/1085) fusionada por squash en `main`: `17d9c1f63e8be81bf4e335558a0b9df1174698c5`.
+- U31 objetivos y planificación; U32 prioridades y organización del tiempo; U33 problemas, obstáculos y soluciones. 36 términos (`not_checked`), 15 lecciones explícitas y 48 ejercicios.
+- CI post-merge: Regression #46360702382 success (113/113), Offline quality reports 10/10, TypeScript #46360702452 success y Pages #46360701286 success.
+- Manifiesto B1 U1–U33/50; `draft:true`; francés `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
 
-## 2026-11-30 — Francés B1 U34–U36 en preparación
+## 2026-11-30 — Francés B1 U34–U36 integrado
 
-- Nueva rama `feat/french-b1-u34-u36-main-20261130`, basada en `main` después de PR #1085 (merge commit `17d9c1f63e8be81bf4e335558a0b9df1174698c5`). CI post-merge de main verificado: regresión #46360702382 success (113/113 pasos), Offline quality reports 10/10, TypeScript #46360702452 success y Pages #46360701286 success.
+- PR [#1086](https://github.com/luisequeira612-commits/bahasa-studio/pull/1086) fusionada por squash en `main`: `bf90e45909389b2c3418f7bf98d6142526f16a1a`.
 - U34 reuniones e intercambios profesionales; U35 cooperación y responsabilidades compartidas; U36 evaluación de proyectos y aprendizaje a partir de la experiencia.
-- Bloque propuesto: 36 términos (12 por unidad, todos `not_checked`), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; cada lección introduce vocabulario de forma progresiva y recupera únicamente términos ya presentados en la misma unidad.
-- La prueba específica comprueba secuencia, recuperación activa, referencias locales, cuatro tipos de ejercicio, modelos de escritura, integridad de ordenación, duplicados exactos contra A1/A2/B1 U1–U33 y manifiesto B1 U1–U36/50. Se usa `Array.from`/comparación serializada en aserciones que cruzan el sandbox VM para evitar falsos fallos por prototipos de otro realm.
-- Se consultaron Larousse (ordre du jour, compte rendu, intervenir), Académie française (coopération, partagé, prendre la parole) y OQLF (retour d’expérience) como referencias de orientación terminológica. No cubren cada entrada ni certifican la unidad; los 36 términos permanecen `not_checked` y requieren revisión lingüística humana.
-- Manifiesto conserva `draft:true`; francés continúa `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
-- Pendiente: CI completo y revisión del PR; no fusionar hasta checks verdes y ausencia de revisiones/hilos bloqueantes.
+- Lote: 36 términos (12 por unidad, todos `not_checked`), 15 lecciones explícitas (5 por unidad) y 48 ejercicios (16 por unidad), con traducción, opción múltiple, ordenación y escritura guiada; recuperación activa secuenciada.
+- El primer CI detectó tres duplicados exactos (`un compte rendu`, `prendre la parole`, `un résultat inattendu`) y expectativas históricas del manifiesto U1–U33. Se sustituyeron por `une synthèse de réunion`, `intervenir à son tour` y `une évolution imprévue`; se actualizaron las pruebas históricas a U1–U36. La prueba final no detecta duplicados exactos frente a A1/A2/B1 U1–U33.
+- CI del HEAD PR `6b4057a3d40500980567e5266400adf8bda552c7`: Regression #46361751685 success (113/113), Offline quality reports 10/10 y TypeScript #46361751668 success; sin reviews, hilos ni comentarios.
+- CI post-merge sobre `bf90e45909389b2c3418f7bf98d6142526f16a1a`: Regression #46362127146 success (113/113), Offline quality reports 10/10, TypeScript #46362127160 success y Pages #46362126275 success.
+- Se consultaron Larousse (ordre du jour, compte rendu, intervenir), Académie française (coopération, partagé, prendre la parole) y OQLF (retour d’expérience) como orientación terminológica; no cubren cada entrada ni certifican la unidad. Los 36 términos siguen `not_checked` y requieren revisión lingüística humana.
+- Manifiesto B1 registra U1–U36 de 50 y conserva `draft:true`; francés continúa `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.

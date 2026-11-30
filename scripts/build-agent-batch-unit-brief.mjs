@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 import { dirname, relative, resolve, sep, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAgentBatchUnitBrief } from "../autonomous/curriculum/agent-batch-unit-brief.mjs";
@@ -37,7 +38,7 @@ async function main() {
   if (!args.input) throw new Error("--input is required");
   const inputPath = await resolveInside(ROOT, args.input, "Input", ".");
   const realRoot = await realpath(ROOT);
-  const realInput = await realpath(inputPath);
+  const realInput = await resolveRegularJsonInput(inputPath, "Input file");
   const resolvedInput = relative(realRoot, realInput);
   if (!resolvedInput || resolvedInput === ".." || resolvedInput.startsWith(".." + sep) || isAbsolute(resolvedInput)) {
     throw new Error("Input must resolve inside the repository");

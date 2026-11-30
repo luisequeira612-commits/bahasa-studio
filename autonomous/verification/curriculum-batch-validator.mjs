@@ -9,11 +9,6 @@ function issue(severity, code, path, message) {
   return { severity, code, path, message };
 }
 
-/**
- * Validates a bounded batch of curriculum_unit proposals without mutating them.
- * Cross-unit identity and vocabulary checks complement, but do not replace,
- * each proposal's normal unit-contract validation.
- */
 export function validateCurriculumBatch(batch) {
   const issues = [];
   if (!isRecord(batch) || batch.kind !== "bs_ads_curriculum_batch" ||
@@ -35,9 +30,11 @@ export function validateCurriculumBatch(batch) {
   const unitIds = new Map();
   const unitNumbers = new Map();
   const vocabIds = new Map();
+  const vocabUnitIndexes = new Map();
   const lemmas = new Map();
   const previousByIndex = [];
   let priorIds = new Set();
+  let priorUnitNumber = null;
 
   for (const [index, proposal] of batch.proposals.entries()) {
     const path = "proposals[" + index + "]";
@@ -68,6 +65,11 @@ export function validateCurriculumBatch(batch) {
         issues.push(issue("error", "BATCH_UNIT_NUMBER_DUPLICATE", path + ".unit.unitNumber",
           "El número de unidad también aparece en proposals[" + unitNumbers.get(unit.unitNumber) + "]."));
       } else unitNumbers.set(unit.unitNumber, index);
+      if (priorUnitNumber !== null && unit.unitNumber <= priorUnitNumber) {
+        issues.push(issue("error", "BATCH_UNIT_ORDER_INVALID", path + ".unit.unitNumber",
+          "Las unidades del lote deben aparecer en orden estrictamente creciente."));
+      }
+      priorUnitNumber = unit.unitNumber;
     }
     previousByIndex.push(new Set(priorIds));
     for (const word of Array.isArray(unit.vocab) ? unit.vocab : []) {
@@ -77,6 +79,7 @@ export function validateCurriculumBatch(batch) {
           issues.push(issue("error", "BATCH_VOCAB_ID_DUPLICATE", path + ".unit.vocab",
             "El ID de vocabulario también aparece en proposals[" + vocabIds.get(word.id) + "]."));
         } else vocabIds.set(word.id, index);
+        if (!vocabUnitIndexes.has(word.id)) vocabUnitIndexes.set(word.id, index);
         priorIds.add(word.id);
       }
       const lemma = normalize(word.target);
@@ -86,6 +89,22 @@ export function validateCurriculumBatch(batch) {
             "La forma léxica «" + word.target + "» ya aparece en proposals[" + lemmas.get(lemma) +
             "]; revisa duplicación, polisemia y necesidad pedagógica."));
         } else lemmas.set(lemma, index);
+      }
+    }
+  }
+
+  for (const [index, proposal] of batch.proposals.entries()) {
+    if (!isRecord(proposal) || !isRecord(proposal.context)) continue;
+    for (const field of ["previousVocabIds", "knownVocabIds"]) {
+      const values = proposal.context[field];
+      if (!Array.isArray(values)) continue;
+      for (const [valueIndex, id] of values.entries()) {
+        const introducedAt = vocabUnitIndexes.get(id);
+        if (introducedAt !== undefined && introducedAt > index) {
+          issues.push(issue("error", "BATCH_FUTURE_VOCAB_CONTEXT",
+            "proposals[" + index + "].context." + field + "[" + valueIndex + "]",
+            "El vocabulario " + id + " se introduce en una unidad posterior del lote y no puede figurar como conocido aquí."));
+        }
       }
     }
   }
@@ -114,8 +133,6 @@ export function validateCurriculumBatch(batch) {
     const result = validateUnitContract({ ...proposal, context });
     return { index, ...result };
   });
-
-
 
   const errors = issues.filter(item => item.severity === "error").length +
     unitReports.reduce((sum, item) => sum + item.summary.errors, 0);

@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtemp, mkdir, readFile, readFileSync, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 import { buildLinguisticSourceResearchPacket } from "../scripts/linguistic-source-research-packet.mjs";
@@ -16,6 +20,8 @@ import { buildCurriculumHumanIntegrationHandoff } from "../autonomous/curriculum
 const registry = JSON.parse(readFileSync(
   new URL("../data/linguistic-source-registry.json", import.meta.url), "utf8"
 ));
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function curriculumUnitFixture() {
   const source = readFileSync(
@@ -179,4 +185,92 @@ test("proposal changes after hash-bound review stop the pipeline before determin
   assert.equal(handoff.candidate, null);
   assert.equal(handoff.mergeAllowed, false);
   assert.equal(handoff.publicationAllowed, false);
+});
+
+
+test("one-shot authoring and review CLIs create the batch, hash-bound packet and TXT prompts", async () => {
+  const runId = String(process.pid) + String(Date.now());
+  const artifactRoot = join(ROOT, "artifacts/autonomous");
+  await mkdir(artifactRoot, { recursive: true });
+  const inputDirectory = await mkdtemp(join(artifactRoot, "bs-ads-one-shot-input-"));
+  const authoredOutput = join(ROOT, "artifacts/autonomous/workflows/authored-batch", runId);
+  const reviewOutput = join(ROOT, "artifacts/autonomous/reviews/authored-batch", runId);
+  const promptOutput = join(ROOT, "artifacts/autonomous/reviews/prompt-pack", runId);
+  try {
+    const fixture = pipelineFixture();
+    const proposalDirectory = join(inputDirectory, "proposals");
+    await mkdir(proposalDirectory, { recursive: true });
+    const workflowPath = join(inputDirectory, "workflow.json");
+    await writeFile(workflowPath, JSON.stringify(fixture.workflow), "utf8");
+    await writeFile(join(proposalDirectory, "unit-draft.json"), JSON.stringify(fixture.proposal), "utf8");
+
+    const assemble = spawnSync(process.execPath, [
+      join(ROOT, "scripts/assemble-agent-authored-curriculum-batch.mjs"),
+      "--workflow", relative(ROOT, workflowPath),
+      "--proposals-dir", relative(ROOT, proposalDirectory),
+      "--run-id", runId
+    ], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(assemble.status, 0, assemble.stderr);
+    const assemblyResult = JSON.parse(assemble.stdout);
+    assert.equal(assemblyResult.status, "ready_for_independent_review");
+    const batchPath = assemblyResult.batch;
+    const batch = JSON.parse(await readFile(join(ROOT, batchPath), "utf8"));
+    assert.deepEqual(batch.proposals.map(item => item.unit.id), [fixture.proposal.unit.id]);
+
+    const packetPath = "artifacts/autonomous/reviews/authored-batch/" + runId + "/review-packet.json";
+    const review = spawnSync(process.execPath, [
+      join(ROOT, "scripts/build-agent-curriculum-review-packet.mjs"),
+      "--workflow", relative(ROOT, workflowPath),
+      "--batch", batchPath,
+      "--run-id", runId,
+      "--output", packetPath
+    ], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(review.status, 0, review.stderr);
+    const reviewResult = JSON.parse(review.stdout);
+    const packet = JSON.parse(await readFile(join(ROOT, reviewResult.output), "utf8"));
+    const expectedHash = createHash("sha256").update(JSON.stringify(fixture.proposal), "utf8").digest("hex");
+    assert.equal(packet.status, "ready_for_independent_review");
+    assert.equal(packet.tasks[0].proposalSha256, expectedHash);
+    assert.equal(reviewResult.promptFileCount, 2);
+    const prompt = await readFile(join(ROOT, reviewResult.promptDirectory, "unit-001-independent-review.txt"), "utf8");
+    assert.equal(prompt.trimEnd(), packet.tasks[0].reviewPrompt);
+    assert.ok(prompt.includes(expectedHash));
+    assert.equal(packet.certification, "not_certified");
+  } finally {
+    await rm(inputDirectory, { recursive: true, force: true });
+    await rm(authoredOutput, { recursive: true, force: true });
+    await rm(reviewOutput, { recursive: true, force: true });
+    await rm(promptOutput, { recursive: true, force: true });
+  }
+});
+
+test("one-shot authoring CLI preserves a blocked report and emits no batch when a proposal is missing", async () => {
+  const runId = String(process.pid) + String(Date.now()) + "1";
+  const artifactRoot = join(ROOT, "artifacts/autonomous");
+  await mkdir(artifactRoot, { recursive: true });
+  const inputDirectory = await mkdtemp(join(artifactRoot, "bs-ads-one-shot-blocked-"));
+  const authoredOutput = join(ROOT, "artifacts/autonomous/workflows/authored-batch", runId);
+  try {
+    const fixture = pipelineFixture();
+    const proposalDirectory = join(inputDirectory, "proposals");
+    await mkdir(proposalDirectory, { recursive: true });
+    const workflowPath = join(inputDirectory, "workflow.json");
+    await writeFile(workflowPath, JSON.stringify(fixture.workflow), "utf8");
+    const assemble = spawnSync(process.execPath, [
+      join(ROOT, "scripts/assemble-agent-authored-curriculum-batch.mjs"),
+      "--workflow", relative(ROOT, workflowPath),
+      "--proposals-dir", relative(ROOT, proposalDirectory),
+      "--run-id", runId
+    ], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(assemble.status, 1);
+    const result = JSON.parse(assemble.stdout);
+    assert.equal(result.status, "blocked");
+    assert.equal(result.batch, null);
+    const report = JSON.parse(await readFile(join(ROOT, result.report), "utf8"));
+    assert.equal(report.status, "blocked");
+    await assert.rejects(readFile(join(ROOT, "artifacts/autonomous/workflows/authored-batch", runId, "curriculum-batch.json")));
+  } finally {
+    await rm(inputDirectory, { recursive: true, force: true });
+    await rm(authoredOutput, { recursive: true, force: true });
+  }
 });

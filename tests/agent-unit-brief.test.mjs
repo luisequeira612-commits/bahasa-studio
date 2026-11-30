@@ -40,6 +40,16 @@ test("builds a bounded app-compatible authoring brief", () => {
   assert.match(brief.outputContract.vocabulary, /status: "not_checked"/);
 });
 
+test("preserves corpus documentation as a distinct non-primary evidence role", () => {
+  const brief = buildAgentUnitBrief(input({
+    vocabularyCandidates: [{ ...candidate, evidence: [{
+      ...candidate.evidence[0], sourceRole: "corpus_documentation"
+    }] }]
+  }));
+  assert.equal(brief.vocabularyCandidates[0].evidence[0].sourceRole, "corpus_documentation");
+  assert.match(brief.outputContract.vocabulary, /kind: sourceRole/);
+});
+
 test("requires matching research, level and unit identity", () => {
   assert.throws(() => buildAgentUnitBrief(input({ level: "C1" })), /CEFR level/);
   assert.throws(() => buildAgentUnitBrief(input({

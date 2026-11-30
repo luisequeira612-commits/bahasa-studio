@@ -1672,10 +1672,21 @@ Las entradas históricas que describen #1074 como “en preparación/pendiente�
 - Prueba específica cubre progresión, recuperación activa, referencias, cuatro tipos de ejercicios, modelos de escritura, integridad de ordenación, duplicados exactos frente a A1/A2/B1 U1–U45 y manifiesto B1 U1–U48/50. Pendiente CI y revisión; no fusionar antes de checks verdes y ausencia de bloqueos.
 - Manifiesto conserva `draft:true`; francés sigue `available:false`. Sin cambios de runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni transmisión a proveedores externos.
 
-## 2026-11-30 — BS-ADS: puente research result → unit brief (en integración)
+## 2026-11-30 — BS-ADS: PR #1099 integrada; puente de investigación a briefs de autoría
 
-- Nueva rama `bs-ads-research-to-unit-brief-20261130`, basada en `main` tras #1092.
-- Añade `autonomous/curriculum/agent-unit-brief-from-research.mjs` y CLI `autonomous:unit-brief-from-research` para transformar resultados de investigación ya aportados en el contrato `bs_ads_agent_unit_brief` existente.
-- Exige página exacta HTTP(S), fecha real, rol de fuente, claims soportados, observación original, base de independencia y licencia; rechaza duplicados de `sourceId + pageUrl` por candidato.
-- Mantiene `candidate_unverified`, `not_checked` y `not_certified`; no navega, no llama proveedores, no descarga, no escribe cursos ni permite ingestión/publicación.
-- Añade pruebas y documentación. Pendiente CI/PR; no modificar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias.
+- PR [#1099](https://github.com/luisequeira612-commits/bahasa-studio/pull/1099) fusionada el 30 nov 2026; merge commit `921530582efed0e3fcba001bcdc84ff39d814846`.
+- Añade `buildAgentBatchUnitBriefFromResearch` y CLI `autonomous:batch-brief-from-research` para convertir resultados de investigación ya aportados en briefs de autoría por unidad y combinarlos por lote.
+- Exige URL exacta, fecha, rol de fuente, claims soportados, observación original, independencia y licencia; rechaza duplicados de `sourceId + pageUrl`. Mantiene `candidate_unverified`, `not_checked` y `not_certified`.
+- No navega, no llama proveedores, no descarga ni escribe cursos. La revisión lingüística, pedagógica, MCER y de licencias sigue siendo humana.
+
+## 2026-11-30 — BS-ADS: cadena de autoría, revisión y handoff (#1100–#1105) integrada
+
+- PRs [#1100](https://github.com/luisequeira612-commits/bahasa-studio/pull/1100), [#1101](https://github.com/luisequeira612-commits/bahasa-studio/pull/1101), [#1102](https://github.com/luisequeira612-commits/bahasa-studio/pull/1102), [#1103](https://github.com/luisequeira612-commits/bahasa-studio/pull/1103), [#1104](https://github.com/luisequeira612-commits/bahasa-studio/pull/1104) y [#1105](https://github.com/luisequeira612-commits/bahasa-studio/pull/1105) están fusionadas en `main`.
+- #1100 genera prompts de autoría y revisión directamente desde resultados de investigación por lotes; #1101 agrega archivos TXT por unidad para copiar desde Android; #1102 vincula cada revisión al SHA-256 de la propuesta exacta; #1103 ensambla revisiones JSON y ejecuta gate editorial + validación determinista; #1104 empaqueta unidades que superaron ambos gates para integración humana; #1105 reúne archivos JSON de autoría por `unitId` y restaura el orden del workflow.
+- #1105: merge commit `71b96f6cc1cde33353a314becc63dc832102fd7c`. CI final del HEAD `d7433e11aa66c1fac16092a236e5de11b4bb5b8c`: Regression run `46388279503` success, TypeScript run `46388279538` success, Offline quality reports success; E2E navegador, pruebas de evaluación, accesibilidad móvil y vista previa descargable también success. La primera ejecución detectó dos fallos en la ruta de salida; se corrigió la comprobación del directorio padre y la ejecución completa posterior quedó verde.
+- #1104 merge commit `ea48913284bd7dbfec81b15a7463d537bbb73f74`; CI pre-merge Regression `46387129655` y TypeScript `46387129701` success.
+- La cadena sigue siendo asistida, no autónoma: no ejecuta modelos ni proveedores, no transmite prompts, no escribe cursos, no crea commits/PR ni publica. Los workflows son manuales y branch-aware, de solo lectura. El handoff exige aprobación humana; mantiene `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false` y `not_certified`.
+- Los hashes prueban correspondencia con el contenido serializado, no independencia real, exactitud lingüística, adecuación MCER ni derechos de licencia. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
+- Al cierre de esta actualización no hay PRs abiertas; `main` apunta a `71b96f6cc1cde33353a314becc63dc832102fd7c`. CI post-merge/Pages no se declara verificado.
+
+Siguiente brecha técnica recomendada: añadir una prueba de integración local que encadene con fixtures sintéticos investigación → autoría → ensamblaje → revisión hash-bound → gates → handoff, para detectar incompatibilidades entre contratos antes de depender de un lote lingüístico real. No reactivar el piloto francés A2 cancelado.

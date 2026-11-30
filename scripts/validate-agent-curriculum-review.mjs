@@ -3,6 +3,8 @@ import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateCurriculumReview } from "../autonomous/verification/curriculum-review-validator.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
+import { resolveRegularJsonInput } from "../autonomous/verification/regular-json-input.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT_ROOT = "artifacts/autonomous/reviews";
@@ -27,7 +29,7 @@ function assertInside(root, candidate, allowedRoot, label, allowEqual = false) {
 }
 async function readJson(root, relativePath, label) {
   if (isAbsolute(relativePath)) throw new Error(label + " must be a relative repository path");
-  const actual = await realpath(resolve(root, relativePath));
+  const actual = await resolveRegularJsonInput(resolve(root, relativePath), label);
   assertInside(root, actual, ".", label);
   const source = await readFile(actual, "utf8");
   if (source.length > MAX_INPUT_LENGTH) throw new RangeError(label + " exceeds 250000 characters");

@@ -1,3 +1,8 @@
+## 2026-11-30 — BS-ADS: contratos curriculares #1127–#1135 integrados
+- #1127–#1135 refuerzan validación de lotes/briefs, duplicados normalizados, requisitos didácticos (5–6 lecciones, 14–22 ejercicios, 4 modalidades), contratos listen y rutas diagnósticas. Detalle y CI: `docs/WORK_STATE.md`.
+- #1135 post-merge verificada: regresión 112 aprobados/1 omitido, calidad 10/10, TypeScript y Pages verdes; `main` = `ccb8256e642f46b98ea9dc6e4b54ec17be283429`. Sin PR abiertas.
+- Solo autoría/verificación; revisión humana obligatoria, `not_certified`; sin cambios runtime, almacenamiento ni publicación automática.
+
 ## 2026-11-30 — BS-ADS: PR #1122; concurrencia aislada por ejecución
 
 - [PR #1122](https://github.com/luisequeira612-commits/bahasa-studio/pull/1122) fusionada por squash; merge commit `31630acd1b55dbf02909fbd69a97681549c2c7f5`.

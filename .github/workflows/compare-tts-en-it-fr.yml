@@ -114,6 +114,6 @@ jobs:
           if [ -d audio-samples/multilingual/audio ]; then
             du -sh audio-samples/multilingual/audio | tee -a "$GITHUB_STEP_SUMMARY"
             find audio-samples/multilingual/audio -name '*.mp3' | wc -l | awk '{print "MP3 files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
-            find audio-samples/multilingual/audio -name '*.opus' | wc -l | awk '{print "Ogg Opus files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.ogg' | wc -l | awk '{print "Ogg Opus files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           echo "The samples PR must be merged before the GitHub Pages URL is publicly updated." | tee -a "$GITHUB_STEP_SUMMARY"

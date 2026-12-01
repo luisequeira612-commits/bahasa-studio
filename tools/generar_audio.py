@@ -40,11 +40,11 @@ def load_tts_config() -> dict:
     return data
 
 
-def resolve_voice_config(code: str, piper_config: dict, tts_config: dict) -> dict:
+def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
     selected = tts_config.get("languages", {}).get(code)
     if selected is None:
-        voice = piper_config[code]
-        return {"engine":"piper","voice":voice["model"],"model":voice["model"],"repository":voice["repository"],"model_path":voice["model_path"],"revision":voice["revision"],"attribution":voice.get("attribution","")}
+        voice = config[code]
+        return {"engine":"piper","voice":voice["model"],"model":voice["model"],"repository":voice["repository"],"model_path":voice["model_path"],"revision":voice["revision"],"attribution":config[code].get("attribution","")}
     if selected["engine"] == "piper":
         voice = selected["piper"]
         return {**voice,"engine":"piper","voice":voice["model"],"model":voice["model"]}

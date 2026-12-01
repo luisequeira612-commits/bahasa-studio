@@ -47,7 +47,7 @@ const unit44=make(44,'Organizzare una spiegazione','Organizza un’esposizione c
 ['richiamare un dato presentato in precedenza','recordar un dato presentado anteriormente','Per sostenere l’argomento, conviene richiamare un dato presentato in precedenza.','Para respaldar el argumento, conviene recordar un dato presentado anteriormente.'],
 ['mettere in evidenza una differenza importante','destacar una diferencia importante','Il confronto permette di mettere in evidenza una differenza importante.','La comparación permite destacar una diferencia importante.'],
 ['organizzare le idee in paragrafi coerenti','organizar las ideas en párrafos coherentes','Prima di scrivere, è utile organizzare le idee in paragrafi coerenti.','Antes de escribir, es útil organizar las ideas en párrafos coherentes.'],
-['concludere un’esposizione in modo coerente','concluir una exposición de manera coherente','Una buona esposizione deve concludere un’esposizione in modo coerente.','Una buena exposición debe concluir una exposición de manera coherente.']
+['concludere un’esposizione in modo coerente','concluir una exposición de manera coherente','Il relatore deve concludere un’esposizione in modo coerente.','Una buena exposición debe concluir una exposición de manera coherente.']
 ],[
 {t:'Lección 1: Presentar el tema',o:'Introducir una idea principal y organizar el comienzo de una explicación.',g:'Bisogna + infinitivo expresa necesidad; in modo chiaro indica la manera de presentar el tema.',f:[0,1],r:[]},
 {t:'Lección 2: Aportar ejemplos y distinciones',o:'Ilustrar una idea y separar aspectos diferentes de una cuestión.',g:'Vorrei + infinitivo atenúa una intención; prima di + infinitivo organiza el orden de la explicación.',f:[2,3],r:[0,1]},

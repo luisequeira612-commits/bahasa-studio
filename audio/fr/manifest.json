@@ -1,5 +1,55 @@
 [
   {
+    "id": "01fca59c025a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Bonsoir, madame.",
+    "file": "./audio/fr/01fca59c025a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "03a4747c3011",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Au revoir, à demain.",
+    "file": "./audio/fr/03a4747c3011.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "1bfbdf35b135",
     "language": "fr",
     "locale": "fr-FR",
@@ -55,11 +105,401 @@
     ]
   },
   {
+    "id": "2c86539b937b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Salut, Paul !",
+    "file": "./audio/fr/2c86539b937b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5e8405ef788f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "bonsoir",
+    "file": "./audio/fr/5e8405ef788f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "68d2ad23b5e1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "je",
+    "file": "./audio/fr/68d2ad23b5e1.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "794d9c596219",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "s’il vous plaît",
+    "file": "./audio/fr/794d9c596219.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9d35d673548f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Un café, s’il vous plaît.",
+    "file": "./audio/fr/9d35d673548f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9f98291e4410",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "merci",
+    "file": "./audio/fr/9f98291e4410.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a3da4c6307d2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "tu",
+    "file": "./audio/fr/a3da4c6307d2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a5bed8a656ca",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Tu es Ana.",
+    "file": "./audio/fr/a5bed8a656ca.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a86a058f8be5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Merci, Marie !",
+    "file": "./audio/fr/a86a058f8be5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "ab6275dbf5d3",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Merci. — De rien.",
+    "file": "./audio/fr/ab6275dbf5d3.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "ac0c3547a54f",
     "language": "fr",
     "locale": "fr-FR",
     "text": "Bonjour, Marie !",
     "file": "./audio/fr/ac0c3547a54f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c52892095b5f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "au revoir",
+    "file": "./audio/fr/c52892095b5f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d11cf0eee258",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Excusez-moi, monsieur.",
+    "file": "./audio/fr/d11cf0eee258.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e88b303ce5d4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "de rien",
+    "file": "./audio/fr/e88b303ce5d4.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f24d0288ee65",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "excusez-moi",
+    "file": "./audio/fr/f24d0288ee65.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f85f2d50a61d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je suis Luis.",
+    "file": "./audio/fr/f85f2d50a61d.opus",
     "sources": [
       {
         "level": "A1",

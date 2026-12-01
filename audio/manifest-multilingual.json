@@ -203,6 +203,31 @@
   },
   "entries": [
     {
+      "id": "107d8a6cfae6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Write the letter A.",
+      "file": "./audio/en/107d8a6cfae6.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "18cc852c9ac8",
       "language": "en",
       "locale": "en-US",
@@ -213,6 +238,56 @@
           "level": "A1",
           "unit": "en_a1_u1",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "1dcc1008b11b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "This word is short.",
+      "file": "./audio/en/1dcc1008b11b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "1f1945e76692",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Please write your full name.",
+      "file": "./audio/en/1f1945e76692.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -278,6 +353,31 @@
       ]
     },
     {
+      "id": "2b0618478387",
+      "language": "en",
+      "locale": "en-US",
+      "text": "last name",
+      "file": "./audio/en/2b0618478387.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "37a9d6966711",
       "language": "en",
       "locale": "en-US",
@@ -303,11 +403,186 @@
       ]
     },
     {
+      "id": "3cbcd90adc4b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "word",
+      "file": "./audio/en/3cbcd90adc4b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "498950c72e2c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My last name is García.",
+      "file": "./audio/en/498950c72e2c.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "5b8bb3c3093f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The spelling is easy.",
+      "file": "./audio/en/5b8bb3c3093f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "5e2e97c3c7ba",
+      "language": "en",
+      "locale": "en-US",
+      "text": "sound",
+      "file": "./audio/en/5e2e97c3c7ba.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "5f0b3108257e",
       "language": "en",
       "locale": "en-US",
       "text": "The word is in lowercase letters.",
       "file": "./audio/en/5f0b3108257e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "610f06363235",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Listen to the first sound.",
+      "file": "./audio/en/610f06363235.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6ae999552a0d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "name",
+      "file": "./audio/en/6ae999552a0d.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6ebb427c77bb",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My name is Ana.",
+      "file": "./audio/en/6ebb427c77bb.opus",
       "sources": [
         {
           "level": "A1",
@@ -428,6 +703,56 @@
       ]
     },
     {
+      "id": "a7afddb68260",
+      "language": "en",
+      "locale": "en-US",
+      "text": "read",
+      "file": "./audio/en/a7afddb68260.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "aadc40f4881f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "first name",
+      "file": "./audio/en/aadc40f4881f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "b1e11da2fe27",
       "language": "en",
       "locale": "en-US",
@@ -503,6 +828,56 @@
       ]
     },
     {
+      "id": "ca1bc4c23d25",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My first name is Luis.",
+      "file": "./audio/en/ca1bc4c23d25.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "d3c00bb4e1ed",
+      "language": "en",
+      "locale": "en-US",
+      "text": "spelling",
+      "file": "./audio/en/d3c00bb4e1ed.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "db5494b306b1",
       "language": "en",
       "locale": "en-US",
@@ -513,6 +888,31 @@
           "level": "A1",
           "unit": "en_a1_u1",
           "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "e1d0c6c1c29e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "write",
+      "file": "./audio/en/e1d0c6c1c29e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -547,6 +947,81 @@
         "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
         "model_path": null,
         "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "f626892d30cd",
+      "language": "en",
+      "locale": "en-US",
+      "text": "full name",
+      "file": "./audio/en/f626892d30cd.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "en_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "01fca59c025a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Bonsoir, madame.",
+      "file": "./audio/fr/01fca59c025a.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "03a4747c3011",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Au revoir, à demain.",
+      "file": "./audio/fr/03a4747c3011.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
       },
       "levels": [
         "A1"
@@ -608,11 +1083,401 @@
       ]
     },
     {
+      "id": "2c86539b937b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Salut, Paul !",
+      "file": "./audio/fr/2c86539b937b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "5e8405ef788f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "bonsoir",
+      "file": "./audio/fr/5e8405ef788f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "68d2ad23b5e1",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "je",
+      "file": "./audio/fr/68d2ad23b5e1.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "794d9c596219",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "s’il vous plaît",
+      "file": "./audio/fr/794d9c596219.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "9d35d673548f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Un café, s’il vous plaît.",
+      "file": "./audio/fr/9d35d673548f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "9f98291e4410",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "merci",
+      "file": "./audio/fr/9f98291e4410.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "a3da4c6307d2",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "tu",
+      "file": "./audio/fr/a3da4c6307d2.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "a5bed8a656ca",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Tu es Ana.",
+      "file": "./audio/fr/a5bed8a656ca.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "a86a058f8be5",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Merci, Marie !",
+      "file": "./audio/fr/a86a058f8be5.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "ab6275dbf5d3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Merci. — De rien.",
+      "file": "./audio/fr/ab6275dbf5d3.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "ac0c3547a54f",
       "language": "fr",
       "locale": "fr-FR",
       "text": "Bonjour, Marie !",
       "file": "./audio/fr/ac0c3547a54f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "c52892095b5f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "au revoir",
+      "file": "./audio/fr/c52892095b5f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "d11cf0eee258",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Excusez-moi, monsieur.",
+      "file": "./audio/fr/d11cf0eee258.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "e88b303ce5d4",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "de rien",
+      "file": "./audio/fr/e88b303ce5d4.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "f24d0288ee65",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "excusez-moi",
+      "file": "./audio/fr/f24d0288ee65.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "f85f2d50a61d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Je suis Luis.",
+      "file": "./audio/fr/f85f2d50a61d.opus",
       "sources": [
         {
           "level": "A1",
@@ -47837,6 +48702,56 @@
       ]
     },
     {
+      "id": "03a7bbbf5eab",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Buonasera, Paolo.",
+      "file": "./audio/it/03a7bbbf5eab.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "0fd32ba65c5e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "arrivederci",
+      "file": "./audio/it/0fd32ba65c5e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "1e4e888ac66f",
       "language": "it",
       "locale": "it-IT",
@@ -47852,6 +48767,116 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "33ce98531ad1",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Grazie. — Prego.",
+      "file": "./audio/it/33ce98531ad1.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "4baca4ff5cd7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Un caffè, per favore.",
+      "file": "./audio/it/4baca4ff5cd7.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "58c25fe45e84",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "per favore",
+      "file": "./audio/it/58c25fe45e84.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "5a258230180d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "io",
+      "file": "./audio/it/5a258230180d.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -47892,6 +48917,246 @@
       ]
     },
     {
+      "id": "87942ce297e2",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Buonanotte, Anna.",
+      "file": "./audio/it/87942ce297e2.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "906e5ef86e8e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Grazie, Maria!",
+      "file": "./audio/it/906e5ef86e8e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "997062d653c4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Io sono Luis.",
+      "file": "./audio/it/997062d653c4.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "9aa482c33a8a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "prego",
+      "file": "./audio/it/9aa482c33a8a.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "a3da4c6307d2",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "tu",
+      "file": "./audio/it/a3da4c6307d2.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "bd57224e34ea",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "grazie",
+      "file": "./audio/it/bd57224e34ea.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "c3eb54e68a19",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "buonasera",
+      "file": "./audio/it/c3eb54e68a19.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "c6411e5a4c21",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Arrivederci, a domani.",
+      "file": "./audio/it/c6411e5a4c21.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "ce8c31f1f37d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Buongiorno, signora.",
+      "file": "./audio/it/ce8c31f1f37d.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "f0fa9097a41d",
       "language": "it",
       "locale": "it-IT",
@@ -47907,6 +49172,31 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "fab33a7549d2",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "buonanotte",
+      "file": "./audio/it/fab33a7549d2.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {

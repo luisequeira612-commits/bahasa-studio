@@ -1,5 +1,30 @@
 [
   {
+    "id": "107d8a6cfae6",
+    "language": "en",
+    "locale": "en-US",
+    "text": "Write the letter A.",
+    "file": "./audio/en/107d8a6cfae6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "18cc852c9ac8",
     "language": "en",
     "locale": "en-US",
@@ -10,6 +35,56 @@
         "level": "A1",
         "unit": "en_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1dcc1008b11b",
+    "language": "en",
+    "locale": "en-US",
+    "text": "This word is short.",
+    "file": "./audio/en/1dcc1008b11b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1f1945e76692",
+    "language": "en",
+    "locale": "en-US",
+    "text": "Please write your full name.",
+    "file": "./audio/en/1f1945e76692.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -75,6 +150,31 @@
     ]
   },
   {
+    "id": "2b0618478387",
+    "language": "en",
+    "locale": "en-US",
+    "text": "last name",
+    "file": "./audio/en/2b0618478387.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "37a9d6966711",
     "language": "en",
     "locale": "en-US",
@@ -100,11 +200,186 @@
     ]
   },
   {
+    "id": "3cbcd90adc4b",
+    "language": "en",
+    "locale": "en-US",
+    "text": "word",
+    "file": "./audio/en/3cbcd90adc4b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "498950c72e2c",
+    "language": "en",
+    "locale": "en-US",
+    "text": "My last name is García.",
+    "file": "./audio/en/498950c72e2c.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5b8bb3c3093f",
+    "language": "en",
+    "locale": "en-US",
+    "text": "The spelling is easy.",
+    "file": "./audio/en/5b8bb3c3093f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5e2e97c3c7ba",
+    "language": "en",
+    "locale": "en-US",
+    "text": "sound",
+    "file": "./audio/en/5e2e97c3c7ba.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "5f0b3108257e",
     "language": "en",
     "locale": "en-US",
     "text": "The word is in lowercase letters.",
     "file": "./audio/en/5f0b3108257e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "610f06363235",
+    "language": "en",
+    "locale": "en-US",
+    "text": "Listen to the first sound.",
+    "file": "./audio/en/610f06363235.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6ae999552a0d",
+    "language": "en",
+    "locale": "en-US",
+    "text": "name",
+    "file": "./audio/en/6ae999552a0d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6ebb427c77bb",
+    "language": "en",
+    "locale": "en-US",
+    "text": "My name is Ana.",
+    "file": "./audio/en/6ebb427c77bb.opus",
     "sources": [
       {
         "level": "A1",
@@ -225,6 +500,56 @@
     ]
   },
   {
+    "id": "a7afddb68260",
+    "language": "en",
+    "locale": "en-US",
+    "text": "read",
+    "file": "./audio/en/a7afddb68260.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "aadc40f4881f",
+    "language": "en",
+    "locale": "en-US",
+    "text": "first name",
+    "file": "./audio/en/aadc40f4881f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "b1e11da2fe27",
     "language": "en",
     "locale": "en-US",
@@ -300,6 +625,56 @@
     ]
   },
   {
+    "id": "ca1bc4c23d25",
+    "language": "en",
+    "locale": "en-US",
+    "text": "My first name is Luis.",
+    "file": "./audio/en/ca1bc4c23d25.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d3c00bb4e1ed",
+    "language": "en",
+    "locale": "en-US",
+    "text": "spelling",
+    "file": "./audio/en/d3c00bb4e1ed.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "db5494b306b1",
     "language": "en",
     "locale": "en-US",
@@ -325,11 +700,61 @@
     ]
   },
   {
+    "id": "e1d0c6c1c29e",
+    "language": "en",
+    "locale": "en-US",
+    "text": "write",
+    "file": "./audio/en/e1d0c6c1c29e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "f2d494f23cdd",
     "language": "en",
     "locale": "en-US",
     "text": "vowel",
     "file": "./audio/en/f2d494f23cdd.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f626892d30cd",
+    "language": "en",
+    "locale": "en-US",
+    "text": "full name",
+    "file": "./audio/en/f626892d30cd.opus",
     "sources": [
       {
         "level": "A1",

@@ -10,7 +10,8 @@ const makeUnit=(number,title,desc,grammar,trap,items,lessonDefs,writes)=>{
  const write=(i,prompt,hint,modelAnswer)=>({vocabId:vocab[i].id,type:'write',prompt,hint,modelAnswer,explanation:'Producción guiada; el modelo es una respuesta posible, no la única.'});
  const lessons=lessonDefs.map(d=>lesson(d.title,d.objective,d.grammar,d.fresh.map(i=>vocab[i].id),d.review.map(i=>vocab[i].id),[
   ...d.fresh.map(i=>tr(vocab[i],'Practica «'+vocab[i].esp+'» en una frase.')),
-  ...d.review.map(i=>tr(vocab[i],'Recupera «'+vocab[i].esp+'» sin mirar.'))
+  ...d.review.map(i=>tr(vocab[i],'Recupera «'+vocab[i].esp+'» sin mirar.')),
+  {vocabId:vocab[d.fresh[0]].id,type:'mc',prompt:'Elige el sentido adecuado de «'+vocab[d.fresh[0]].target+'» en contexto.',options:[vocab[d.fresh[0]].esp,vocab[(d.fresh[0]+1)%12].esp,vocab[(d.fresh[0]+2)%12].esp],answer:0,explanation:'Comprueba el significado de la expresión en contexto.'}
  ]));
  const exercises=[
   ...[0,1,2,3].map(i=>tr(vocab[i],'Traduce «'+vocab[i].esp+'».')),

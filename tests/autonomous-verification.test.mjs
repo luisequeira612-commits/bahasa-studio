@@ -779,3 +779,17 @@ test("unit-contract warns when a multi-exercise lesson uses only one recognized 
   assert.equal(diversity[0].severity, "warning");
   assert.equal(diversity[0].path, "unit.lessons[0].exercises");
 });
+
+
+test("unit-contract warns when a lesson contains only one exercise", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[2].exercises = candidate.lessons[2].exercises.slice(0, 1);
+
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const coverage = report.issues.filter(item => item.code === "LESSON_EXERCISE_COUNT_LOW");
+  assert.equal(report.status, "valid");
+  assert.equal(coverage.length, 1);
+  assert.equal(coverage[0].severity, "warning");
+  assert.equal(coverage[0].path, "unit.lessons[2].exercises");
+});

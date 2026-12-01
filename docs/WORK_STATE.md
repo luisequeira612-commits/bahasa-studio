@@ -1,4 +1,13 @@
-## 2026-12-01 — Italiano B1 U29–U30 en revisión
+## 2026-12-01 — Italiano B1 U29–U30 integradas; U31–U32 en preparación
+
+- PR [#1165](https://github.com/luisequeira612-commits/bahasa-studio/pull/1165) fusionada por squash en `main`: merge commit `235195c76f761574304354c039f7d72c1ac0b681`; `main` verificado en el mismo SHA.
+- CI pre-merge del HEAD `1f5e1aee9921160a9fbd8f57d3cfd76e18875f0e`: Regression [#46573400547](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46573400547) success (113/113), Offline quality reports success (10/10) y TypeScript [#46573400679](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46573400679) success (8/8). Sin reviews ni hilos pendientes. No se afirma CI post-merge.
+- U29 noticias e información; U30 comunicación digital responsable. Cada unidad contiene cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios de cuatro modalidades. Manifiesto italiano B1 integrado U1–U30/50; `draft:true`; italiano `available:false`.
+- Las 24 entradas nuevas permanecen `not_checked`; requieren revisión lingüística humana. U29–U30 incluyen práctica explícita del congiuntivo en expresiones de duda y condición. Las pruebas sincronizan las expectativas de manifiesto de todos los bloques B1 y verifican cobertura, progresión, modalidades, ordenación y duplicados frente a A1/A2 y B1 U1–U28.
+- Fuentes: Treccani, *Notizia*, *Informazione* y *Comunicare*; AgID, *DigComp 2.2* y *Guida dei diritti di cittadinanza digitali*. Orientan temas y léxico; no certifican cada entrada ni el nivel MCER. Ejemplos originales.
+- Siguiente bloque: U31 tecnología en la vida diaria y U32 ciudad, movilidad y servicios. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
+
+## 2026-12-01 — Italiano B1 U29–U30 integradas; U31–U32 en preparación
 
 - U29 noticias e información; U30 comunicación digital responsable. Cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios por unidad.
 - Manifiesto B1 registra U1–U30/50 y conserva `draft:true`; las 24 entradas nuevas siguen `not_checked`. La prueba específica compara vocabulario con A1, A2 y B1 U1–U28 y verifica progresión, cobertura, modalidades y ordenación.

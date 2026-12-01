@@ -1,33 +1,35 @@
-name: Compare English Italian French TTS pilot
+name: English TTS pilot
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - audio/tts-pilot-small-batch
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: tts-comparison-pilot-${{ github.run_id }}
+  group: tts-pilot-english-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     env:
       HF_HOME: ${{ runner.temp }}/guardi-tts-cache
       TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
       HF_HUB_DISABLE_TELEMETRY: "1"
       PIP_NO_CACHE_DIR: "1"
-      GH_TOKEN: ${{ github.token }}
       GUARDI_TTS_PILOT: "1"
+      GUARDI_TTS_LANGUAGE: "en"
     steps:
       - name: Check out pilot branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -50,7 +52,7 @@ jobs:
             "safetensors>=0.4"
       - name: Validate generator syntax
         run: python -m py_compile scripts/generate_tts_comparison.py
-      - name: Generate pilot samples only
+      - name: Generate English pilot samples only
         run: python scripts/generate_tts_comparison.py
       - name: Validate pilot sample set
         run: |
@@ -59,30 +61,25 @@ jobs:
           from pathlib import Path
           root = Path("audio-samples/multilingual")
           records = json.loads((root / "samples.json").read_text(encoding="utf-8"))["records"]
-          assert len(records) == 96, f"Expected 96 encoded files, got {len(records)}"
-          assert len({(x["language"], x["engine"], x["voice"]) for x in records}) == 8
-          assert len({(x["language"], x["phrase"], x["engine"], x["voice"]) for x in records}) == 24
+          assert len(records) == 24, f"Expected 24 encoded files, got {len(records)}"
+          assert {x["language"] for x in records} == {"en"}
+          assert len({(x["language"], x["engine"], x["voice"]) for x in records}) == 2
+          assert len({(x["language"], x["phrase"], x["engine"], x["voice"]) for x in records}) == 6
+          assert {x["format"] for x in records} == {"mp3", "opus"}
           for item in records:
               path = root / item["file"]
               assert path.is_file() and path.stat().st_size > 1000
               assert item["size_bytes"] == path.stat().st_size
               assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
-          print("Validated 96 files: 8 voice combinations x 3 phrases x 4 encodings.")
+          print("Validated 24 English files: 2 engines x 1 voice x 3 phrases x 4 encodings.")
           PY
-      - name: Create temporary pilot samples PR
-        env:
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          BRANCH="audio/tts-pilot-samples-${RUN_ID}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add audio-samples/multilingual/audio audio-samples/multilingual/samples.json
-          git commit -m "Add small multilingual TTS pilot samples"
-          git push origin "$BRANCH"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
-            --title "Audio pilot: small English, Italian and French TTS comparison" \
-            --body "Small pilot: 3 phrases per language, one Kokoro and one Piper voice per language, plus MMS for English and French. 8 voice combinations and 96 encoded files. No production audio, app runtime, IndexedDB or backup format changed. Do not merge until the owner has listened and approved."
+      - name: Upload samples for phone listening
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-pilot-english
+          path: audio-samples/multilingual/
+          if-no-files-found: error
+          retention-days: 7
       - name: Report output size
         if: always()
         run: |

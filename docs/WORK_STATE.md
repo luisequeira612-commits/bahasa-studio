@@ -1,3 +1,21 @@
+## 2026-11-30 — BS-ADS: PR #1127–#1135 integradas; contratos curriculares reforzados
+
+- PR [#1127](https://github.com/luisequeira612-commits/bahasa-studio/pull/1127): validador de lotes de 1–20 unidades; comprueba identidad, scope, orden, vocabulario y referencias a vocabulario futuro. Advierte lemmas repetidos normalizados; no repara ni escribe currículo.
+- PR [#1128](https://github.com/luisequeira612-commits/bahasa-studio/pull/1128): valida briefs completos y coherencia de scope antes de generar prompts.
+- PR [#1129](https://github.com/luisequeira612-commits/bahasa-studio/pull/1129): advierte objetivos duplicados con normalización Unicode/espacios/mayúsculas.
+- PR [#1130](https://github.com/luisequeira612-commits/bahasa-studio/pull/1130): detecta referencias duplicadas de vocabulario/revisión dentro de una lista de una lección.
+- PR [#1131](https://github.com/luisequeira612-commits/bahasa-studio/pull/1131): detecta ejercicios idénticos exactos dentro de una misma lección.
+- PR [#1132](https://github.com/luisequeira612-commits/bahasa-studio/pull/1132): estabiliza la huella de ejercicios ordenando recursivamente las claves de objetos; arrays conservan su orden.
+- PR [#1133](https://github.com/luisequeira612-commits/bahasa-studio/pull/1133): refuerza el contrato de unidades nuevas: 5–6 lecciones explícitas, 14–22 ejercicios y al menos cuatro modalidades didácticas; algunos criterios cualitativos quedan como advertencias.
+- PR [#1134](https://github.com/luisequeira612-commits/bahasa-studio/pull/1134): los ejercicios listen requieren audioText y answer no vacíos.
+- PR [#1135](https://github.com/luisequeira612-commits/bahasa-studio/pull/1135): diagnósticos listen incluyen rutas reales tanto para ejercicios top-level como anidados en lecciones.
+- Todas las PR #1127–#1135 están integradas en main. La última, #1135, tiene merge commit `ccb8256e642f46b98ea9dc6e4b54ec17be283429`.
+- Verificación post-merge de #1135: Regression [#46541734939](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46541734939) success (112 pasos aprobados, 1 omitido: vista previa descargable exclusiva de PR); Offline quality reports 10/10; TypeScript [#46541734963](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46541734963) success; Pages [#46541732781](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46541732781) build/deploy success.
+- Estado verificado: `main` = `ccb8256e642f46b98ea9dc6e4b54ec17be283429`; no había PR abiertas al 30 nov 2026.
+- Alcance: contratos de autoría/verificación y pruebas. No se alteraron runtime, currículos publicados, IndexedDB v1, backup JSON v3, dependencias ni publicación automática. Se mantiene revisión humana y `not_certified`.
+
+Fuentes: PR #1127–#1135, merge commits y workflows post-merge enlazados; verificados el 30 nov 2026.
+
 ## 2026-11-30 — BS-ADS: PR #1122; concurrencia aislada por ejecución
 
 - [PR #1122](https://github.com/luisequeira612-commits/bahasa-studio/pull/1122) fusionada por squash; merge commit `31630acd1b55dbf02909fbd69a97681549c2c7f5`.

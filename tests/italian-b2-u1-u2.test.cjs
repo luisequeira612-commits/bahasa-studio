@@ -14,10 +14,10 @@ const a1Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.j
 const a2Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
 const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js','units-23-24.js','units-25-26.js','units-27-28.js','units-29-30.js','units-31-32.js','units-33-34.js','units-35-36.js','units-37-38.js','units-39-40.js','units-41-42.js','units-43-44.js','units-45-46.js','units-47-48.js','units-49-50.js'];
 const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>String(Number(m[1])).padStart(2,'0')+'-'+String(Number(m[2])).padStart(2,'0'));
-const b2Files=['units-01-02.js','units-03-04.js'];
+const b2Files=['units-01-02.js','units-03-04.js','units-05-06.js'];
 function allB2(){const b2=loadLevel('b2',b2Files);return b2Files.flatMap((file,i)=>Array.from(b2[blockIds(b2Files)[i]].units));}
-test('Italian B2 U1-U4 have five sequential lessons, twelve new words and twenty-two exercises each',()=>{
- const units=allB2();assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3,4]);
+test('Italian B2 U1-U6 have five sequential lessons, twelve new words and twenty-two exercises each',()=>{
+ const units=allB2();assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3,4,5,6]);
  const introduced=new Set();
  for(const u of units){
   assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);
@@ -48,7 +48,7 @@ test('Italian B2 U1-U4 vocabulary has no exact duplicates against A1, A2 or B1',
  const priorTargets=new Set(previous.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
  const fresh=allB2().flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>priorTargets.has(w)).length,0,'B2 repeats an exact target from A1/A2/B1');
- assert.equal(new Set(fresh).size,fresh.length,'B2 U1-U4 contain exact duplicates');
+ assert.equal(new Set(fresh).size,fresh.length,'B2 U1-U6 contain exact duplicates');
 });
 test('Italian B2 manifest registers only U1-U4 in a fifty-unit draft and does not enable Italian',()=>{
  const source=fs.readFileSync(path.join(root,'b2','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
@@ -57,5 +57,5 @@ test('Italian B2 manifest registers only U1-U4 in a fifty-unit draft and does no
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
  assert.deepEqual(Array.from(m.publishedUnits),[1,2,3,4]);
  assert.notEqual(m.available,true);
- assert.deepEqual(Array.from(m.blocks,b=>b.id),['01-02','03-04']);
+ assert.deepEqual(Array.from(m.blocks,b=>b.id),['01-02','03-04','05-06']);
 });

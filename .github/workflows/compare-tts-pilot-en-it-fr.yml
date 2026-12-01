@@ -1,0 +1,93 @@
+name: Compare English Italian French TTS pilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tts-comparison-pilot-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HOME: ${{ runner.temp }}/guardi-tts-cache
+      TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PIP_NO_CACHE_DIR: "1"
+      GH_TOKEN: ${{ github.token }}
+      GUARDI_TTS_PILOT: "1"
+    steps:
+      - name: Check out pilot branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+      - name: Install CPU-only TTS engines
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install \
+            "kokoro==0.9.4" \
+            "piper-tts==1.8.0" \
+            "transformers==4.57.1" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4"
+      - name: Validate generator syntax
+        run: python -m py_compile scripts/generate_tts_comparison.py
+      - name: Generate pilot samples only
+        run: python scripts/generate_tts_comparison.py
+      - name: Validate pilot sample set
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("audio-samples/multilingual")
+          records = json.loads((root / "samples.json").read_text(encoding="utf-8"))["records"]
+          assert len(records) == 96, f"Expected 96 encoded files, got {len(records)}"
+          assert len({(x["language"], x["engine"], x["voice"]) for x in records}) == 8
+          assert len({(x["language"], x["phrase"], x["engine"], x["voice"]) for x in records}) == 24
+          for item in records:
+              path = root / item["file"]
+              assert path.is_file() and path.stat().st_size > 1000
+              assert item["size_bytes"] == path.stat().st_size
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+          print("Validated 96 files: 8 voice combinations x 3 phrases x 4 encodings.")
+          PY
+      - name: Create temporary pilot samples PR
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          BRANCH="audio/tts-pilot-samples-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add audio-samples/multilingual/audio audio-samples/multilingual/samples.json
+          git commit -m "Add small multilingual TTS pilot samples"
+          git push origin "$BRANCH"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+            --title "Audio pilot: small English, Italian and French TTS comparison" \
+            --body "Small pilot: 3 phrases per language, one Kokoro and one Piper voice per language, plus MMS for English and French. 8 voice combinations and 96 encoded files. No production audio, app runtime, IndexedDB or backup format changed. Do not merge until the owner has listened and approved."
+      - name: Report output size
+        if: always()
+        run: |
+          if [ -d audio-samples/multilingual/audio ]; then
+            du -sh audio-samples/multilingual/audio | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.mp3' | wc -l | awk '{print "MP3 files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.ogg' | wc -l | awk '{print "Ogg Opus files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U39–U40 preparados
+
+- U39 ética, filosofía y dilemas contemporáneos; U40 traducción, mediación y comunicación intercultural.
+- Manifiesto acumulado U1–U40/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS usa lotes de máximo 20 propuestas con contexto acumulativo, según el límite del validador. Las 480 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U41–U42.
+
 ## 2026-12-01 — Italiano B2 U37–U38 preparados
 
 - U37 crisis, emergencias y comunicación pública; U38 demografía, envejecimiento y sistemas de bienestar.

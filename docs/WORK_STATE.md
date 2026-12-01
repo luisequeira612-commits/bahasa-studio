@@ -1,3 +1,12 @@
+## 2026-11-30 — Italiano B2 U1–U2 en primera PR
+
+- Rama `curriculum/italian-b2-u1-u2-20261130`, basada en `main` tras integrar italiano B1 U1–U50. Primer lote: U1 argumentación y tesis; U2 reformulación y reorganización del discurso.
+- Cada unidad incorpora cinco lecciones explícitas, 12 candidatos léxicos, 12 ejercicios de unidad y dos por lección (22 en total), con cuatro modalidades y recuperación de vocabulario previo.
+- Se actualiza el manifiesto B2 a 2/50 unidades, `draft:true`; italiano sigue `available:false`. Las 24 entradas nuevas permanecen `not_checked`.
+- Se añaden pruebas de estructura, progresión, cobertura, duplicados frente a A1/A2/B1 y validación BS-ADS mediante `validateCurriculumBatch`.
+- Fuentes orientativas: Council of Europe, CEFR Companion Volume (producción escrita y mediación B2); Treccani, texto argumentativo. No certifican cada entrada ni el nivel; revisión lingüística independiente pendiente.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni servicios externos. Siguiente bloque: U3–U4, tras revisar CI del lote actual.
+
 ## 2026-12-01 — Italiano B1 U1–U50 integrado; B2 como siguiente objetivo
 
 - PR [#1181](https://github.com/luisequeira612-commits/bahasa-studio/pull/1181) integró U33–U40 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`); PR [#1183](https://github.com/luisequeira612-commits/bahasa-studio/pull/1183) integró U41–U50 (merge commit `d4ed37bbfe6632748f4203d3e41bfd806ee33194`). `main` verificado en este último SHA.

@@ -17,7 +17,8 @@ blocks:Object.freeze([
 {id:'21-22',path:'./languages/it/curriculum/b1/units-21-22.js',units:Object.freeze([21,22])},
 {id:'23-24',path:'./languages/it/curriculum/b1/units-23-24.js',units:Object.freeze([23,24])},
 {id:'25-26',path:'./languages/it/curriculum/b1/units-25-26.js',units:Object.freeze([25,26])},
-{id:'27-28',path:'./languages/it/curriculum/b1/units-27-28.js',units:Object.freeze([27,28])},\n{id:'29-30',path:'./languages/it/curriculum/b1/units-29-30.js',units:Object.freeze([29,30])}
+{id:'27-28',path:'./languages/it/curriculum/b1/units-27-28.js',units:Object.freeze([27,28])},
+{id:'29-30',path:'./languages/it/curriculum/b1/units-29-30.js',units:Object.freeze([29,30])}
 ]),
 draft:true
 });

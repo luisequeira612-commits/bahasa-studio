@@ -309,15 +309,15 @@ def main() -> None:
         language_entries = [entry for entry in entries if entry["language"] == code]
         if not language_entries:
             continue
-        # Keep selected language directories aligned with the Opus manifest.
-        # Remove previous MP3 encodings and orphaned Opus files; Indonesian is
-        # never selected by this generator and remains untouched.
+        # During partial batches, keep unprocessed clips on disk. Cleanup is
+        # safe only after every pending clip for this language has been generated.
         expected_files = {entry["id"] + ".opus" for entry in language_entries}
         language_dir = ROOT / "audio" / code
-        for pattern in ("*.mp3", "*.opus"):
-            for candidate in language_dir.glob(pattern):
-                if candidate.name not in expected_files:
-                    candidate.unlink()
+        if not remaining_pending.get(code):
+            for pattern in ("*.mp3", "*.opus"):
+                for candidate in language_dir.glob(pattern):
+                    if candidate.name not in expected_files:
+                        candidate.unlink()
         audio_hashes = {}
         for entry in language_entries:
             audio_file = ROOT / entry["file"].removeprefix("./")

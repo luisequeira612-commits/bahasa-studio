@@ -80,10 +80,9 @@ KOKORO = {
     "fr": [("ff_siwis", "Français · ff_siwis (B-)", "f")],
 }
 PIPER = {
-    "en": [("en_US-joe-medium", "English US · joe", "en/en_US/joe/medium"),
-           ("en_GB-alba-medium", "English UK · alba", "en/en_GB/alba/medium")],
-    "it": [("it_IT-paola-medium", "Italiano · paola", "it/it_IT/paola/medium")],
-    "fr": [("fr_FR-siwis-medium", "Français · siwis", "fr/fr_FR/siwis/medium")],
+    "en": [("en_US-kristin-medium", "English US · Kristin (female)", "en/en_US/kristin/medium", "bae641dcb5a608cff81ccaf7ff018baaca1a33e1")],
+    "it": [("it_IT-paola-medium", "Italiano · Paola (female)", "it/it_IT/paola/medium", "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3")],
+    "fr": [("fr_FR-siwis-medium", "Français · Siwis (female)", "fr/fr_FR/siwis/medium", "cf910fb59f1d79ab3b625a63993a108751c6c25d")],
 }
 MMS = {
     "en": "facebook/mms-tts-eng",
@@ -98,22 +97,22 @@ KOKORO_LICENSES = {
     "ff_siwis": "Kokoro model Apache-2.0; SIWIS voice dataset CC BY 4.0",
 }
 PIPER_LICENSES = {
-    "en_US-joe-medium": "Piper engine GPL-3.0-or-later; voice dataset CC0; rdh base CC0",
-    "en_GB-alba-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
-    "it_IT-paola-medium": "Piper engine GPL-3.0-or-later; voice dataset CC0; hifi_tts_92 base CC BY 4.0",
-    "fr_FR-siwis-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
+    "en_US-kristin-medium": "Voice recordings: public domain (LibriVox); trained from scratch; Piper engine GPL-3.0-or-later used only in CI, not shipped in app",
+    "it_IT-paola-medium": "Voice recordings: CC0 (OHF-Voice voice-datasets); hifi_tts_92 base recordings: CC BY 4.0; Piper engine GPL-3.0-or-later used only in CI",
+    "fr_FR-siwis-medium": "Voice recordings: SIWIS CC BY 4.0; hifi_tts_92 base recordings: CC BY 4.0; Piper engine GPL-3.0-or-later used only in CI",
 }
 
 # The pilot is deliberately restricted to one language, two engines,
 # one voice per engine and three phrases. MMS is excluded from this first pass.
 # Production audio is untouched.
 if os.environ.get("GUARDI_TTS_PILOT") == "1":
-    pilot_language = os.environ.get("GUARDI_TTS_LANGUAGE", "en")
-    if pilot_language not in PHRASES or pilot_language not in KOKORO or pilot_language not in PIPER:
+    pilot_language = os.environ.get("GUARDI_TTS_LANGUAGE", "all")
+    languages = list(PHRASES) if pilot_language == "all" else [pilot_language]
+    if any(language not in PHRASES or language not in KOKORO or language not in PIPER for language in languages):
         raise ValueError(f"Unsupported TTS pilot language: {pilot_language}")
-    PHRASES = {pilot_language: PHRASES[pilot_language][:3]}
-    KOKORO = {pilot_language: KOKORO[pilot_language][:1]}
-    PIPER = {pilot_language: PIPER[pilot_language][:1]}
+    PHRASES = {language: PHRASES[language][:3] for language in languages}
+    KOKORO = {language: KOKORO[language][:1] for language in languages}
+    PIPER = {language: PIPER[language][:1] for language in languages}
     MMS = {}
 
 
@@ -159,14 +158,29 @@ def append_variants(records: list[dict], wav: Path, base: Path, metadata: dict) 
         records.append({**metadata, **variant})
 
 def generate_kokoro(records: list[dict]) -> None:
+    import torch
+    from huggingface_hub import snapshot_download
     from kokoro import KModel, KPipeline
-    model = KModel(repo_id="hexgrad/Kokoro-82M").to("cpu").eval()
+    kokoro_repo = Path(snapshot_download(
+        "hexgrad/Kokoro-82M", revision="f3ff3571791e39611d31c381e3a41a3af07b4987"
+    ))
+    # KModel expects a Hub repo ID plus explicit local config/weights paths;
+    # passing snapshot_download's local directory as repo_id is invalid.
+    model = KModel(
+        repo_id="hexgrad/Kokoro-82M",
+        config=str(kokoro_repo / "config.json"),
+        model=str(kokoro_repo / "kokoro-v1_0.pth"),
+    ).to("cpu").eval()
     pipelines = {}
     for language, voices in KOKORO.items():
         for voice, label, lang_code in voices:
             if lang_code not in pipelines:
                 pipelines[lang_code] = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M", model=model)
             pipeline = pipelines[lang_code]
+            # Load the voice embedding from the same pinned snapshot, not mutable main.
+            if voice not in pipeline.voices:
+                voice_path = kokoro_repo / "voices" / f"{voice}.pt"
+                pipeline.voices[voice] = torch.load(voice_path, map_location="cpu", weights_only=True)
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "kokoro", voice, index)
                 if target.exists():
@@ -177,6 +191,7 @@ def generate_kokoro(records: list[dict]) -> None:
                 if not chunks:
                     raise RuntimeError(f"Kokoro returned empty audio: {language}/{voice}/{index}")
                 wav = target.with_suffix(".wav")
+                wav.parent.mkdir(parents=True, exist_ok=True)
                 sf.write(wav, np.concatenate(chunks), 24000)
                 append_variants(records, wav, target, {
                     "language": language, "phrase": index, "text": text,
@@ -188,13 +203,17 @@ def generate_kokoro(records: list[dict]) -> None:
 def generate_piper(records: list[dict]) -> None:
     from huggingface_hub import hf_hub_download
     for language, voices in PIPER.items():
-        for model, label, folder in voices:
-            model_file = hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx", revision="main")
+        for model, label, folder, revision in voices:
+            model_file = hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx", revision=revision)
+            # Pin the matching config and model card to the same immutable voice revision.
+            hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx.json", revision=revision)
+            hf_hub_download("rhasspy/piper-voices", f"{folder}/MODEL_CARD", revision=revision)
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "piper", model, index)
                 if target.exists():
                     continue
                 wav = target.with_suffix(".wav")
+                wav.parent.mkdir(parents=True, exist_ok=True)
                 subprocess.run(["piper", "--model", model_file, "--output_file", str(wav)],
                                input=text, text=True, check=True)
                 append_variants(records, wav, target, {

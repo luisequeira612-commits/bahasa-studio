@@ -1,4 +1,4 @@
-name: English TTS pilot
+name: Female multilingual TTS license pilot
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tts-pilot-english-${{ github.ref }}
+  group: tts-pilot-female-multilingual-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
       HF_HUB_DISABLE_TELEMETRY: "1"
       PIP_NO_CACHE_DIR: "1"
       GUARDI_TTS_PILOT: "1"
-      GUARDI_TTS_LANGUAGE: "en"
+      GUARDI_TTS_LANGUAGE: "all"
     steps:
       - name: Check out pilot branch
         uses: actions/checkout@v4
@@ -53,7 +53,7 @@ jobs:
             "safetensors>=0.4"
       - name: Validate generator syntax
         run: python -m py_compile scripts/generate_tts_comparison.py
-      - name: Generate English pilot samples only
+      - name: Generate small female-voice pilot in English, Italian and French
         run: python scripts/generate_tts_comparison.py
       - name: Validate pilot sample set
         run: |
@@ -62,22 +62,22 @@ jobs:
           from pathlib import Path
           root = Path("audio-samples/multilingual")
           records = json.loads((root / "samples.json").read_text(encoding="utf-8"))["records"]
-          assert len(records) == 24, f"Expected 24 encoded files, got {len(records)}"
-          assert {x["language"] for x in records} == {"en"}
-          assert len({(x["language"], x["engine"], x["voice"]) for x in records}) == 2
-          assert len({(x["language"], x["phrase"], x["engine"], x["voice"]) for x in records}) == 6
+          assert len(records) == 72, f"Expected 72 encoded files, got {len(records)}"
+          assert {x["language"] for x in records} == {"en", "it", "fr"}
+          assert len({(x["language"], x["engine"], x["voice"]) for x in records}) == 6
+          assert len({(x["language"], x["phrase"], x["engine"], x["voice"]) for x in records}) == 18
           assert {x["format"] for x in records} == {"mp3", "opus"}
           for item in records:
               path = root / item["file"]
               assert path.is_file() and path.stat().st_size > 1000
               assert item["size_bytes"] == path.stat().st_size
               assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
-          print("Validated 24 English files: 2 engines x 1 voice x 3 phrases x 4 encodings.")
+          print("Validated 72 files: 3 languages x 2 engines x 1 female voice x 3 phrases x 4 encodings.")
           PY
       - name: Upload samples for phone listening
         uses: actions/upload-artifact@v4
         with:
-          name: tts-pilot-english
+          name: tts-pilot-female-multilingual
           path: audio-samples/multilingual/
           if-no-files-found: error
           retention-days: 7

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U7–U8 preparados en secuencia
+
+- U7 condiciones, hipótesis y escenarios alternativos; U8 registro, cortesía y adecuación comunicativa.
+- Manifiesto B2 8/50; cada unidad mantiene cinco lecciones, 12 candidatos y 22 ejercicios, con cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a ocho unidades. Las 96 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente.
+- Italiano `available:false`, manifiesto `draft:true`. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U9–U10.
+
 ## 2026-12-01 — Italiano B2 U5–U6 preparados en secuencia
 
 - Rama `curriculum/italian-b2-u3-u4-20261201` amplía el lote acumulativo a U1–U6: U5 causa, consecuencia y explicación; U6 concesión y contraargumentación.

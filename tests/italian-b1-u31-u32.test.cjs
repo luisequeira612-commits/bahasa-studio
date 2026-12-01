@@ -17,6 +17,10 @@ const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>St
 test('Italian B1 U31-U32 have five sequential lessons, twelve new words and sixteen varied unit exercises',()=>{
  const b1=loadLevel('b1',b1Files),units=Array.from(b1['31-32'].units);
  assert.deepEqual(units.map(u=>u.unitNumber),[31,32]);
+ const u32=Array.from(b1['31-32'].units).find(u=>u.unitNumber===32);
+ assert.match(u32.lessons[1].grammar,/preferire \\+ infinitivo/i);
+ assert.doesNotMatch(u32.lessons[1].grammar,/preferire di \\+ infinitivo/i);
+
  for(const u of units){
   assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,16,u.id);
   assert.equal(new Set(u.vocab.map(w=>w.id)).size,12,u.id);

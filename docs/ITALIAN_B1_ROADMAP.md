@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U8 están integradas en dos tandas; U9–U10 están en preparación. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U10 están integradas en tres tandas; U11–U12 están en preparación. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -80,7 +80,7 @@
 - Società Dante Alighieri, *Sillabo della certificazione PLIDA*, secciones B1 y B2: https://cms.plida.dante.global/wp-content/uploads/2022/11/Sillabo_della_certificazione_PLIDA-1.pdf
 - Società Dante Alighieri, descripción de niveles PLIDA: https://societadantealighieri.org/plida/contenuto_livelli/
 
-Las fuentes orientan competencias, estructuras y géneros textuales. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
+Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–U12 se consultaron además Treccani, *Pronomi personali* (https://www.treccani.it/enciclopedia/pronomi-personali_%28La-grammatica-italiana%29/) y VIVIT, *I pronomi personali oggetto diretto* (https://www.viv-it.org/percorsi-linguistico-didattici/pronomi-personali-oggetto-diretto), consultadas el 1 dic 2026. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
 
 ## Estado de implementación
 

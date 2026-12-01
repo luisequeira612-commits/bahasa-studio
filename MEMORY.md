@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U36
+
+- U35 IA/automatización; U36 ciberseguridad/privacidad. Borrador U1–U36 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 432 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U37–U38. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U34
 
 - U33 política/gobernanza/participación; U34 cooperación internacional. Borrador U1–U34 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

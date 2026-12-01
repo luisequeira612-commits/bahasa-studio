@@ -1,1 +1,252 @@
-[]
+[
+  {
+    "id": "18cc852c9ac8",
+    "language": "en",
+    "locale": "en-US",
+    "text": "letter",
+    "file": "./audio/en/18cc852c9ac8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "239e7d4e44bf",
+    "language": "en",
+    "locale": "en-US",
+    "text": "Write your name with a capital letter.",
+    "file": "./audio/en/239e7d4e44bf.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "28d92c505730",
+    "language": "en",
+    "locale": "en-US",
+    "text": "B is a consonant.",
+    "file": "./audio/en/28d92c505730.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "37a9d6966711",
+    "language": "en",
+    "locale": "en-US",
+    "text": "consonant",
+    "file": "./audio/en/37a9d6966711.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7398f3488d11",
+    "language": "en",
+    "locale": "en-US",
+    "text": "The English alphabet has twenty-six letters.",
+    "file": "./audio/en/7398f3488d11.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "77a0b498fece",
+    "language": "en",
+    "locale": "en-US",
+    "text": "capital letter",
+    "file": "./audio/en/77a0b498fece.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "b1e11da2fe27",
+    "language": "en",
+    "locale": "en-US",
+    "text": "A is a vowel.",
+    "file": "./audio/en/b1e11da2fe27.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c65dc3b9a9ee",
+    "language": "en",
+    "locale": "en-US",
+    "text": "alphabet",
+    "file": "./audio/en/c65dc3b9a9ee.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "db5494b306b1",
+    "language": "en",
+    "locale": "en-US",
+    "text": "The first letter is A.",
+    "file": "./audio/en/db5494b306b1.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f2d494f23cdd",
+    "language": "en",
+    "locale": "en-US",
+    "text": "vowel",
+    "file": "./audio/en/f2d494f23cdd.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  }
+]

@@ -1,5 +1,31 @@
 {
-  "engine": "not-configured",
-  "formats": [],
-  "audio_hashes": {}
+  "engine": "kokoro",
+  "formats": [
+    "opus"
+  ],
+  "audio_hashes": {
+    "18cc852c9ac8": "6dee41236b3c43e2fced6a83049a341c2d9c830987ae562150ef376b8abf132f",
+    "239e7d4e44bf": "361a9ab2405d79d6c08d4762f46441e350067ee08b30e73af147c03f95388a36",
+    "28d92c505730": "e1abdf7e093fe0a567050c482186bc929e12f548d81a87d5f7ca50d65a51aa8d",
+    "37a9d6966711": "389697979ed04d004c46c7c4481495e7b101a19b9e665c8c88862e0764aa5608",
+    "7398f3488d11": "d6dd7625ad4c3637be4e66050fdd1144ce30e8d69098d1963787f3b61bad0654",
+    "77a0b498fece": "91c32ba4d9cb133a8380b6939098e624254dd5a58ee5185ab75fc31dfca6a5ec",
+    "b1e11da2fe27": "a7a8de502398076b22beaecd7ed4f0a10d9fa72dd565a3732512d04bb32ce4c3",
+    "c65dc3b9a9ee": "25cdaa7729d17b721f90541cab1c6411e41d2ffbe471de177590c262dc030516",
+    "db5494b306b1": "8b5ebfa7fd99851fc7cd35080c99e0a12852407046cf8f33238bccd685b8bdca",
+    "f2d494f23cdd": "5e045a33649af6c648cd8d924920c6337f760ccc8b1eee016da70a464cd514ee"
+  },
+  "voice": "Kokoro / af_heart",
+  "model": "hexgrad/Kokoro-82M",
+  "repository": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "model_card": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "model_license": "Apache-2.0 (pesos del modelo únicamente; no asigna licencia individual a los datos de entrenamiento ni a los audios generados)",
+  "model_license_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "model_attribution": "hexgrad/Kokoro-82M; revisar docs/AUDIO.md para procedencia específica y atribución SIWIS.",
+  "voice_provenance": "VOICES.md asigna grado A, pero no identifica corpus ni duración de entrenamiento para esta voz.",
+  "voice_dataset": null,
+  "voice_dataset_license": "not_specified_per_voice",
+  "voice_attribution": "unknown",
+  "voice_rights_note": ""
 }

@@ -36,6 +36,8 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
     manager.audioUrl(id, 'id'),
     'https://guardi.example/app/audio/id/' + id + '.mp3'
   );
+  assert.equal(manager.audioContentType('https://guardi.example/app/audio/it/' + id + '.opus'), 'audio/ogg; codecs=opus');
+  assert.equal(manager.audioContentType('https://guardi.example/app/audio/id/' + id + '.mp3'), 'audio/mpeg');
   const ids = manager.idsFromCacheKeys([
     'https://guardi.example/app/audio/it/' + id + '.opus',
     'https://guardi.example/app/audio/id/' + id + '.mp3'

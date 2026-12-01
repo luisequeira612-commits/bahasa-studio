@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital; integradas.
-- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [ ] U35–U40: presupuesto, relaciones personales y tareas integradas.
+- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [x] U35–U36: presupuesto y servicios; relaciones personales y convivencia (en preparación, PR apilada).\n- [ ] U37–U40: participación cívica, experiencias y tareas integradas.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -107,3 +107,6 @@ Para U31–U32 se consultaron AgID, *DigComp 2.2* (https://www.agid.gov.it/sites
 
 
 Para U33–U34 se consultaron ISTAT, *Il volontariato in Italia — Anno 2023* (https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/) y *Giornata della solidarietà* (https://www.istat.it/infografiche/giornata-della-solidarieta/), para participación comunitaria y voluntariado; y AGCM, *Per i consumatori* (https://agcm.it/per-i-consumatori/index) y *Diritto alla trasparenza* (https://convienesaperlo.agcm.it/diritto/diritto-alla-trasparenza/), para publicidad y transparencia de la información comercial. Las fuentes orientan los dominios, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.
+
+
+Para U35–U36 se consultaron el Dipartimento per l’educazione finanziaria, *Linee guida di educazione finanziaria per gli adulti* (https://www.quellocheconta.gov.it/export/sites/sitopef/modules/linee_guida/Linee-guida-adulti.pdf), para planificación de ingresos y gastos, presupuestos y gestión de imprevistos; e ISTAT, *Chi trova un amico…* (https://www.istat.it/news-dati-alla-mano/chi-trova-un-amico/) y *Relazioni sociali* (https://www.istat.it/it/files/2021/03/BES_2020.pdf), para empatía, comunicación, apoyo y resolución de conflictos. Las fuentes orientan los temas, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.

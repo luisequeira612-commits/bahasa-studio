@@ -191,11 +191,14 @@ def generate_piper(records: list[dict]) -> None:
     for language, voices in PIPER.items():
         for model, label, folder in voices:
             model_file = hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx", revision="main")
+            # Piper requires the matching JSON config beside the ONNX model.
+            hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx.json", revision="main")
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "piper", model, index)
                 if target.exists():
                     continue
                 wav = target.with_suffix(".wav")
+                wav.parent.mkdir(parents=True, exist_ok=True)
                 subprocess.run(["piper", "--model", model_file, "--output_file", str(wav)],
                                input=text, text=True, check=True)
                 append_variants(records, wav, target, {

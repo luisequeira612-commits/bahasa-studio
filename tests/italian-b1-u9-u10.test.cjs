@@ -68,7 +68,7 @@ test('Italian B1 U9-U10 add no exact vocabulary duplicates against A1, A2 or B1 
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers U1-U16 of a planned 50-unit level without enabling the course',()=>{
+test('Italian B1 manifest registers U1-U32 of a planned 50-unit level without enabling the course',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});

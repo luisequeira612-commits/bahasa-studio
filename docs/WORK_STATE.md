@@ -1,3 +1,9 @@
+## 2026-12-01 — BS-ADS: detección de ejercicios duplicados entre ámbitos en preparación
+
+- Rama `fix/bs-ads-exercise-duplicate-scope-20261201`, basada en `main` tras PR #1138 (`b3b3856c73d9349e22d5f82b40e314099f04c310`).
+- Refuerza `unit-contract-validator.mjs`: advierte ejercicios idénticos dentro de `unit.exercises` (`UNIT_EXERCISE_DUPLICATE`) y duplicados exactos entre `unit.exercises` y ejercicios de lecciones (`UNIT_EXERCISE_DUPLICATE_ACROSS_SCOPES`). La comparación usa huella JSON estable; la repetición intencional entre lecciones distintas no se penaliza.
+- Añade cobertura a `tests/autonomous-verification.test.mjs`. Pendiente CI/PR; no se han modificado datos curriculares, runtime, almacenamiento, dependencias ni publicación.
+
 ## 2026-11-30 — BS-ADS: PR #1136 integrada; contexto léxico del lote en refuerzo
 
 - PR [#1136](https://github.com/luisequeira612-commits/bahasa-studio/pull/1136) sincronizó MEMORY.md y docs/WORK_STATE.md con #1127–#1135. Merge squash: `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`.

@@ -1,8 +1,17 @@
-## 2026-12-01 — Italiano B1 U33–U40 preparate; U31–U32 integrate
+## 2026-12-01 — Italiano B1 U41–U50 en revisión; manifiesto completo en borrador
 
-- PR #1178 ha integrato U31–U32 in `main`. CI pre-merge verificata: Regression [run #46575134506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134506) success, Offline quality reports success; TypeScript [run #46575134438](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134438) success. Nessuna affermazione di CI post-merge.
+- Rama `curriculum/italian-b1-u41-u50-main6-20261201`, PR #1183 sobre `main` después de integrar U33–U40 mediante PR #1181 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`). U41–U50 están authored: causas/opiniones; relaciones temporales/organización discursiva; registro/cortesía/estrategias de comprensión oral; lectura/escritura; presentación/debate/proyecto integrado.
+- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada unidad añade cinco lecciones secuenciales, 12 candidatos, 12 ejercicios de unidad y 2 por lección (22 totales) en cuatro modalidades.
+- Se ejecuta `validateCurriculumBatch` de BS-ADS en CI sobre U29–U50; pruebas específicas comprueban el lote completo y los bloques U41–U50. Las 120 entradas U41–U50 siguen `not_checked`.
+- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel; revisión lingüística independiente pendiente.
+- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse después de completar italiano B2 y francés B2.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI de PR #1183 y revisión lingüística independiente pendientes.
+
+## 2026-12-01 — Italiano B1 U33–U40 integradas; U31–U32 integradas
+
+- PR #1178 integró U31–U32. PR #1181 integró U33–U40 en `main` mediante merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`. CI pre-merge de #1181: Regression [run #46577573746](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46577573746) success y TypeScript [run #46577573794](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46577573794) success. No se afirma CI post-merge.
 - Rama `curriculum/italian-b1-u33-u40-main5-20261201` aggiunge U33–U40 in quattro blocchi: comunità/volontariato e consumo/pubblicità; budget/servizi e relazioni; emozioni/famiglia; migrazione/interculturalità e partecipazione cittadina.
-- Ogni unità: cinque lezioni sequenziali, 12 termini candidati, 12 esercizi di unità e due per lezione (22 totali) in quattro modalità. Manifiesto propuesto U1–U40/50, `draft:true`, italiano `available:false`. Le 96 voci U33–U40 restano `not_checked`.
+- Ogni unità: cinque lezioni sequenziali, 12 termini candidati, 12 esercizi di unità e due per lezione (22 totali) in quattro modalità. Manifiesto integrado U1–U40/50, `draft:true`, italiano `available:false`. Le 96 voci U33–U40 restano `not_checked`.
 - Pruebas sincronizan expectativas de manifiesto previas y comprueban secuencia, recuperación, cobertura, variedad, ordenación, duplicados y el validador BS-ADS de lote (22 ejercicios totales por unidad).
 - Fuentes orientativas: ISTAT, AGCM y Dipartimento per l’educazione finanziaria. No certifican cada entrada ni el nivel MCER. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI y revisión independiente pendientes.
 

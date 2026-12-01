@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U32 están integradas; U33–U34 están en preparación. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U40 están integradas; U41–U50 están en revisión. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
-- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [ ] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica (en preparación, PR #1181).
+- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [x] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica; integradas mediante PR #1181.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -116,3 +116,12 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U37–U38: ISTAT, *Famiglie e soggetti sociali* (https://www.istat.it/informazioni-sulla-rilevazione/famiglia-e-soggetti-sociali-anno-2024/), para familias y generaciones.
 - U39–U40: ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* (https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/) y *La partecipazione politica in Italia — Anno 2024* (https://www.istat.it/comunicato-stampa/la-partecipazione-politica-in-italia-anno-2024/), para movilidad y participación cívica.
 - Las fuentes orientan los dominios, no certifican cada lema, la naturalidad ni el nivel MCER. Las 96 entradas U33–U40 permanecen `not_checked`.
+
+
+## U41–U50 — Descriptores y fuentes orientativas
+
+- U41–U42: Treccani, [uso del congiuntivo](https://www.treccani.it/enciclopedia/uso-del-prontuario-congiuntivo_%28Enciclopedia-dell%27Italiano%29/), para subordinación y modo verbal.
+- U43–U44: Council of Europe, [CEFR Companion Volume 2020](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions), para coherencia, organización y mediación textual.
+- U45–U46: CEFR Companion Volume, escalas de interacción, comprensión oral y adecuación sociolingüística; U46 contiene estrategias y diálogos transcritos, pero aún no archivos de audio.
+- U47–U48: CEFR Companion Volume, escalas de comprensión lectora y producción escrita (https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4).
+- U49–U50: CEFR Companion Volume, producción oral, interacción, mediación y tareas integradas. Las fuentes orientan el diseño; no certifican por sí solas el nivel MCER ni sustituyen evaluación independiente.

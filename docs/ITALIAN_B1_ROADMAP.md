@@ -118,3 +118,10 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U33 comunità e volontariato: ISTAT, [Il volontariato in Italia — Anno 2023](https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/) e [Giornata della solidarietà 2025](https://www.istat.it/infografiche/giornata-della-solidarieta/), per partecipazione organizzata, aiuto diretto e contributo alle comunità.
 - U34 consumo e pubblicità: AGCM, [Per i consumatori](https://agcm.it/per-i-consumatori/index) e [Diritto alla trasparenza](https://convienesaperlo.agcm.it/diritto/diritto-alla-trasparenza/), per informazioni complete, pubblicità ingannevole e scelte consapevoli.
 - Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza o il livello MCER. Le voci restano `not_checked`.
+
+
+## U35–U36 — Fonti orientative
+
+- U35 budget e servizi: Dipartimento per l’educazione finanziaria, [Linee guida di educazione finanziaria per gli adulti](https://www.quellocheconta.gov.it/export/sites/sitopef/modules/linee_guida/Linee-guida-adulti.pdf), per pianificazione di entrate e uscite, budget e gestione degli imprevisti.
+- U36 relazioni personali e convivenza: ISTAT, [Chi trova un amico…](https://www.istat.it/news-dati-alla-mano/chi-trova-un-amico/) e [Relazioni sociali](https://www.istat.it/it/files/2021/03/BES_2020.pdf), per empatia, comunicazione, sostegno e capacità di risolvere conflitti.
+- Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza o il livello MCER. Le voci restano `not_checked`.

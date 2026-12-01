@@ -1,11 +1,12 @@
-## 2026-12-01 — Italiano B1 U1–U8 integradas; U9–U10 en preparación
+## 2026-12-01 — Italiano B1 U1–U10 integradas; U11–U12 en preparación
 
-- PR [#1145](https://github.com/luisequeira612-commits/bahasa-studio/pull/1145) y [#1146](https://github.com/luisequeira612-commits/bahasa-studio/pull/1146) integradas por squash. #1146 merge commit: `253294bdbf8bc1f67b8a149edc888151c5981a46`.
-- Italiano B1: U1–U8 authored e integradas; cada unidad contiene cinco lecciones explícitas, 12 entradas léxicas y 16 ejercicios de cuatro modalidades. Total: 8/50 unidades.
-- Las entradas nuevas siguen `not_checked`; el manifiesto mantiene `draft:true` e italiano `available:false`. No se habilita el runtime ni se declara certificación. CILS/PLIDA siguen como referencias de diseño, con ingestión desactivada y sin copiar materiales protegidos.
-- CI pre-merge de #1146: Regression #46559931960 success (112 pasos), Offline quality 10/10 y TypeScript #46559931993 success. No se encontraron workflows post-merge asociados al squash; no afirmar CI post-merge.
-- Rama activa de implementación: `curriculum/italian-b1-u9-u10-20261201`, basada en el merge #1146. Alcance: U9 relativas che/cui; U10 indefinidos; manifiesto, tests, hoja de ruta y memoria. Sin PR paralelas.
-- Prioridad vigente: completar italiano B1 y B2; después francés A1–B2; solo entonces audio offline para inglés, italiano y francés. No iniciar alemán.
+- PR [#1145](https://github.com/luisequeira612-commits/bahasa-studio/pull/1145), [#1146](https://github.com/luisequeira612-commits/bahasa-studio/pull/1146) y [#1147](https://github.com/luisequeira612-commits/bahasa-studio/pull/1147) integradas por squash. #1147 merge commit: `1c36bbceed6978d4f11f2f69cbbbdfb5098d452c`.
+- Italiano B1: U1–U10 integradas; cada unidad contiene cinco lecciones explícitas, 12 entradas léxicas y 16 ejercicios de cuatro modalidades. Total: 10/50 unidades.
+- PR #1147: Regression [#46560936077](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46560936077) success (113/113 pasos), TypeScript [#46560936194](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46560936194) success y Offline quality 10/10. No se encontraron workflows post-merge asociados al squash; no afirmar CI post-merge.
+- Las 24 entradas de U9–U10 siguen `not_checked`; el manifiesto mantiene `draft:true` e italiano `available:false`. No se habilita el runtime ni se declara certificación. CILS/PLIDA son referencias de diseño; Treccani y VIVIT orientan las estructuras de pronombres de U11–U12. No se copian ejemplos protegidos.
+- Rama activa de implementación: `curriculum/italian-b1-u11-u12-20261201`, basada en el merge #1147. Alcance: U11 pronombres personales de objeto directo y concordancia del participio; U12 pronombres indirectos y verbos de comunicación. Añade pruebas de cinco lecciones, 12 entradas, 16 ejercicios, cobertura, secuencia y duplicados contra A1/A2/B1 U1–U10; actualiza manifiesto y documentación. CI/PR pendientes.
+- Las 24 entradas candidatas de U11–U12 se mantienen `not_checked`; revisión lingüística humana pendiente. No se afirma validación nativa ni calibración oficial MCER.
+- Prioridad vigente: completar italiano B1 y B2; después francés A1–B2; solo entonces audio offline para inglés, italiano y francés. No iniciar alemán. Sin cambios a audio, UI, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni servicios externos.
 
 ## 2026-12-01 — PR #1143 integrada; secuencia de idiomas y piloto francés aclarados
 

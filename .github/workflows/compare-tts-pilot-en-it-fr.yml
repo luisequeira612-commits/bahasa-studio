@@ -44,6 +44,7 @@ jobs:
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
           python -m pip install \
             "kokoro==0.9.4" \
+            "misaki==0.9.4" \
             "piper-tts==1.8.0" \
             "transformers==4.57.1" \
             "huggingface_hub>=0.26,<2" \

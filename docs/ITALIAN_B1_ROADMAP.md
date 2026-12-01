@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U30 están integradas; U31–U32 están en revisión. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U32 están integradas; U33–U34 están en preparación. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -15,7 +15,7 @@
 1. Usar descriptores B1 como objetivos de desempeño: comprender los puntos esenciales de textos claros sobre asuntos familiares, narrar experiencias, expresar opiniones y justificarlas brevemente, comparar opciones y desenvolverse con autonomía en situaciones habituales.
 2. Distribuir las estructuras del nivel de forma funcional, no como listas aisladas: contraste passato prossimo/imperfetto, condizionale presente, comparativos/superlativos, pronombres tónicos y átonos, reflexivos, relativos, indefinidos y subordinación temporal, causal, declarativa y relativa.
 3. Integrar comprensión lectora y auditiva, interacción, narración y producción escrita. La unidad no se reduce a traducción de vocabulario.
-4. Cada unidad nueva: 12 entradas léxicas candidatas, cinco lecciones explícitas, 16 ejercicios iniciales de cuatro tipos y recuperación de vocabulario previo. Ajustar sin forzar vocabulario si la calidad lo exige.
+4. Cada unidad nueva: 12 entradas léxicas candidatas, cinco lecciones explícitas, 12 ejercicios de unidad y dos por lección (22 en total), con recuperación de vocabulario previo. Ajustar sin forzar vocabulario si la calidad lo exige.
 5. Mantener los estados léxicos honestos. Las entradas nuevas comienzan en \`not_checked\`; nunca marcar \`verified_primary\` por automatización.
 6. No afirmar que el curso está certificado, calibrado oficialmente o validado por hablantes nativos. CILS/PLIDA son referencias de alcance y destrezas, no una certificación del producto.
 
@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
-- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; PR #1178 fusionada.\n- [x] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica (en preparación, PR apilada).
+- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [ ] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica (en preparación, PR #1181).
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -108,7 +108,6 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U31 tecnologia nella vita quotidiana: AgID, *DigComp 2.2* (aree di sicurezza, risoluzione dei problemi, aggiornamento di dispositivi e applicazioni, accessibilità e gestione dei dati): https://www.agid.gov.it/sites/agid/files/2024-05/digcomp_2.2_italiano.pdf
 - U32 città, mobilità e servizi: ISTAT, *Ambiente urbano — Anno 2024* (trasporto pubblico locale, rete ciclabile, mobilità condivisa e accessibilità delle infrastrutture): https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/; ISTAT, *Incidenti stradali in Italia — 2025* (tendenze degli spostamenti e mobilità attiva): https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2025/
 - Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza delle frasi o il livello MCER. Gli esempi didattici sono originali; le voci restano `not_checked`.
-
 
 ## U33–U40 — Fonti orientative
 

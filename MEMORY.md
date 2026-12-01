@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U48
+
+- U47 comunicación organizativa/cambio; U48 diseño/innovación/gestión de proyectos. Borrador U1–U48 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 576 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U49–U50, repaso integrado y desempeño B2. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U46
 
 - U45 variación lingüística/identidad; U46 cine/medios audiovisuales. Borrador U1–U46 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

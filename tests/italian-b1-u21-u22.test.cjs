@@ -52,4 +52,5 @@ test('Italian B1 manifest registers U1-U22 of a planned 50-unit draft',()=>{
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
  assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:22},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='21-22'&&b.path.endsWith('units-21-22.js')));
+ assert.ok(m.blocks.some(b=>b.id==='23-24'&&b.path.endsWith('units-23-24.js')));
 });

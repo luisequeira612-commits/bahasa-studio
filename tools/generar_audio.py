@@ -150,7 +150,7 @@ def main() -> None:
     args = parser.parse_args()
     config = load_config()
     tts_config = load_tts_config()
-    selected = set(args.language or config.keys())
+    selected = set(args.language or ["en", "it", "fr"])
     unknown = selected - set(config)
     if unknown:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")

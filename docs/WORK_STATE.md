@@ -1,3 +1,12 @@
+## 2026-12-01 — Italiano B1 U31–U32 integradas; U33–U34 en preparación
+
+- PR [#1178](https://github.com/luisequeira612-commits/bahasa-studio/pull/1178) fusionada por squash en <code>main</code>: merge commit `4bcf08c98b1af619586f64d953de196c2e9fd493`; <code>main</code> verificado en el mismo SHA.
+- CI pre-merge del HEAD `6e57e048dd3a1b6b26da913d50dd211a18fb7377`: Regression [#46575134506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134506) success (113/113), Offline quality reports success (10/10) y TypeScript [#46575134438](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134438) success (8/8). Sin reviews ni hilos pendientes. No se afirma CI post-merge.
+- U31 tecnología en la vida cotidiana; U32 ciudad, movilidad y servicios. Cada unidad contiene cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios de cuatro modalidades. Manifiesto italiano B1 integrado U1–U32/50; <code>draft:true</code>; italiano <code>available:false</code>.
+- Las 24 entradas nuevas siguen <code>not_checked</code> y requieren revisión lingüística humana. Se corrigió y probó <em>preferire + infinitivo</em> sin preposición; tests comprueban progresión, recuperación, cobertura, variedad, ordenación y duplicados frente a A1/A2 y B1 U1–U30.
+- Fuentes: AgID, *DigComp 2.2* (seguridad, resolución de problemas, actualizaciones, accesibilidad y datos); ISTAT, *Ambiente urbano — Anno 2024* e *Incidenti stradali in Italia — 2025* (transporte público, red ciclista, movilidad y accesibilidad). Orientan los dominios, no certifican cada entrada ni el nivel MCER; ejemplos originales.
+- Siguiente bloque: italiano B1 U33–U34, después U35–U50; luego italiano B2, francés A1–B2 y finalmente audio offline para inglés, italiano y francés. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B1 U31–U32 en revisión
 
 - Rama limpia `curriculum/italian-b1-u31-u32-clean-20261201`, basada en <code>main</code> tras integrar U29–U30 y sincronizar la documentación. La antigua PR #1161 estaba apilada sobre una rama U29–U30 no integrada; se cerrará como supersedida cuando la nueva PR esté abierta.

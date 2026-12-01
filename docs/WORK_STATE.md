@@ -1,9 +1,23 @@
-## 2026-12-01 — Italiano B1 U29–U30 en revisión
+## 2026-12-01 — Italiano B1 U31–U32 in preparazione
 
-- U29 noticias e información; U30 comunicación digital responsable. Cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios por unidad.
-- Manifiesto B1 registra U1–U30/50 y conserva `draft:true`; las 24 entradas nuevas siguen `not_checked`. La prueba específica compara vocabulario con A1, A2 y B1 U1–U28 y verifica progresión, cobertura, modalidades y ordenación.
-- Fuentes: Treccani, *Notizia*, *Informazione* y *Comunicare*; AgID, *DigComp 2.2* y *Guida dei diritti di cittadinanza digitali*. No certifican cada entrada ni el nivel MCER; ejemplos originales.
-- Runtime italiano sigue deshabilitado. Sin cambios a UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI pendiente; no fusionar hasta todos los checks verdes.
+- PR #1165 ha integrato U29–U30 in `main`; manifesto B1 ora U1–U30/50, ancora `draft:true` e italiano `available:false`.
+- U31 tecnologia nella vita quotidiana; U32 città, mobilità e servizi. Cinque lezioni sequenziali, 12 termini candidati e 16 esercizi di quattro modalità per unità. Test di progressione, recupero attivo, copertura, varietà, ordinamento e duplicati contro A1/A2 e B1 U1–U30.
+- Fonti orientative: AgID, *DigComp 2.2*; ISTAT, *Ambiente urbano — Anno 2024* e *Incidenti stradali in Italia — 2025*. Non certificano ogni lemma né il livello MCER; 24 voci `not_checked`.
+- Nessuna modifica a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dipendenze o servizi esterni. PR e CI pendenti.
+
+## 2026-12-01 — Italiano B1 U31–U32 in preparazione
+
+- Rama `curriculum/italian-b1-u31-u32-main4-20261201`, basada en la rama de U29–U30 `curriculum/italian-b1-u29-u30-main-20261201`.
+- U31 tecnología en la vida cotidiana; U32 ciudad, movilidad y servicios. Propuesta de 12 términos por unidad, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades.
+- Referencias orientativas: AgID, *DigComp 2.2*; ISTAT, *Ambiente urbano — Anno 2024* e *Incidenti stradali in Italia — 2025*. No certifican vocabulario ni MCER; entradas `not_checked`.
+- Pendiente integrar en manifiesto B1 hasta U32/50, pruebas y CI. Mantener `draft:true` y `available:false`; sin cambios de runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B1 U29–U30: rama sincronizada con main
+
+- La rama anterior `curriculum/italian-b1-u29-u30-20261201` estaba divergida y no era integrable de forma segura; se conservó para trazabilidad y se recreó el bloque sobre `main` en `curriculum/italian-b1-u29-u30-main-20261201`.
+- U29 noticias e información y U30 comunicación digital responsable: cinco lecciones por unidad, 12 términos candidatos y 16 ejercicios de cuatro modalidades; vocabulario `not_checked`, manifiesto `draft:true`, italiano `available:false`.
+- Se aclaró el uso del congiuntivo tras `sembra che`, `non si può escludere che`, `nel caso in cui` y `a patto che`, con ejemplos y pruebas específicas.
+- CI y revisión lingüística pendientes; no fusionar hasta regresión, calidad offline y TypeScript en verde, sin conflictos ni bloqueos. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
 
 ## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en preparación
 

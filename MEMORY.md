@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U24
+
+- U23 ciudad/planificación urbana; U24 desigualdades/inclusión/políticas sociales. Borrador U1–U24 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 288 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U25–U26. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U22
 
 - U21 migración/movilidad; U22 turismo/territorio/desarrollo local. Borrador U1–U22 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

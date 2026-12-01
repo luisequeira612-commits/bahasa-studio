@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U39–U40 in preparazione
+
+- Rama `curriculum/italian-b1-u39-u40-main4-20261201`, apilada sobre U37–U38, U35–U36, U33–U34 y U31–U32; U29–U30 ya están en `main` mediante PR #1165.
+- U39 viajes, migración e interculturalidad; U40 participación ciudadana. Cada unidad: 12 términos candidatos, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades. Pruebas de secuencia, recuperación, cobertura, modalidades, ordenación, duplicados y manifiesto U1–U40/50.
+- Fuentes orientativas: ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* y *La partecipazione politica in Italia — Anno 2024*. No certifican naturalidad ni nivel MCER; 24 entradas `not_checked`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. PR y CI pendientes.
+
 ## 2026-12-01 — Italiano B1 U37–U38 in preparazione
 
 - Rama `curriculum/italian-b1-u37-u38-main4-20261201`, apilada sobre U35–U36, U33–U34, U31–U32 y U29–U30 ya integradas en `main` mediante PR #1165.

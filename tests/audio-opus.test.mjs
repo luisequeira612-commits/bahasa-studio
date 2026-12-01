@@ -72,6 +72,11 @@ test('service worker routes MP3 and Opus and supplies the correct MIME type', as
   assert.equal(context.audioClipIdFromRequest({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), id);
   assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), 'audio/ogg; codecs=opus');
   assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/id/' + id + '.mp3' }), 'audio/mpeg');
+  const normalized = await context.normalizeAudioResponse(
+    new Response('opus bytes', { headers: { 'Content-Type': 'application/octet-stream' } }),
+    new Request('https://guardi.example/audio/fr/' + id + '.opus')
+  );
+  assert.equal(normalized.headers.get('Content-Type'), 'audio/ogg; codecs=opus');
 
   const response = await context.createRangeResponse(
     new Response('0123456789', { headers: { 'Content-Type': 'application/octet-stream' } }),

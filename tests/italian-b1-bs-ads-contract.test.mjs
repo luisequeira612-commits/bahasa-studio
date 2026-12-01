@@ -33,6 +33,8 @@ test("BS-ADS validates Italian B1 U29-U40 as one ordered batch", () => {
   for (const unitReport of report.unitReports) {
     assert.equal(unitReport.summary.errors, 0, JSON.stringify(unitReport.issues, null, 2));
     assert.equal(unitReport.proposal.unit.lessons.length, 5);
+    assert.equal(unitReport.proposal.unit.exercises.length, 12);
+    assert.ok(unitReport.proposal.unit.lessons.every(lesson => lesson.exercises.length === 2));
     assert.equal(unitReport.proposal.unit.exercises.length +
       unitReport.proposal.unit.lessons.reduce((n, lesson) => n + lesson.exercises.length, 0), 22);
   }

@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U16
+
+- U15 economía/trabajo; U16 salud pública/bienestar/servicios. Borrador U1–U16, cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 192 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U17–U18. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U14
 
 - U13 tecnología/innovación; U14 medios/información. Borrador U1–U14 con cinco lecciones, 12 términos y 22 ejercicios por unidad.

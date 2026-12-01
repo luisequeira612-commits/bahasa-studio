@@ -89,6 +89,19 @@ MMS = {
     "it": "facebook/mms-tts-ita",
     "fr": "facebook/mms-tts-fra",
 }
+KOKORO_LICENSES = {
+    "af_bella": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
+    "bf_emma": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
+    "if_sara": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
+    "im_nicola": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
+    "ff_siwis": "Kokoro model Apache-2.0; SIWIS voice dataset CC BY 4.0",
+}
+PIPER_LICENSES = {
+    "en_US-joe-medium": "Voice dataset CC0; rdh base CC0",
+    "en_GB-alba-medium": "Voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
+    "it_IT-paola-medium": "Voice dataset CC0; hifi_tts_92 base CC BY 4.0",
+    "fr_FR-siwis-medium": "Voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
+}
 
 def slug(value: str) -> str:
     return "".join(c.lower() if c.isalnum() else "-" for c in value).strip("-")
@@ -109,7 +122,9 @@ def generate_kokoro(records: list[dict]) -> None:
     pipelines = {}
     for language, voices in KOKORO.items():
         for voice, label, lang_code in voices:
-            pipeline = pipelines.setdefault(lang_code, KPipeline(lang_code=lang_code))
+            if lang_code not in pipelines:
+                pipelines[lang_code] = KPipeline(lang_code=lang_code)
+            pipeline = pipelines[lang_code]
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "kokoro", voice, index)
                 if target.exists():
@@ -126,7 +141,7 @@ def generate_kokoro(records: list[dict]) -> None:
                 records.append({"language": language, "phrase": index, "text": text,
                                 "engine": "Kokoro-82M", "voice": label,
                                 "file": target.relative_to(OUT).as_posix(),
-                                "license": "Model Apache-2.0; voice dataset terms must be checked separately"})
+                                "license": KOKORO_LICENSES[voice]})
 
 def generate_piper(records: list[dict]) -> None:
     from huggingface_hub import hf_hub_download
@@ -145,7 +160,7 @@ def generate_piper(records: list[dict]) -> None:
                 records.append({"language": language, "phrase": index, "text": text,
                                 "engine": "Piper", "voice": label,
                                 "file": target.relative_to(OUT).as_posix(),
-                                "license": "See the exact Piper voice MODEL_CARD and training-base chain"})
+                                "license": PIPER_LICENSES[model]})
 
 def generate_mms(records: list[dict]) -> None:
     import torch
@@ -177,6 +192,8 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
+    if len(records) != 180:
+        raise RuntimeError(f"Expected 180 samples (12 voice combinations x 15 phrases), got {len(records)}")
     records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

@@ -21,35 +21,52 @@ import "../languages/it/curriculum/b2/units-35-36.js";
 import "../languages/it/curriculum/b2/units-37-38.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U38 as one ordered cumulative batch", () => {
+test("BS-ADS validates Italian B2 U1-U38 in bounded ordered batches with cumulative context", () => {
   const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
-  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units, ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units, ...blocks["13-14"].units, ...blocks["15-16"].units, ...blocks["17-18"].units, ...blocks["19-20"].units, ...blocks["21-22"].units, ...blocks["23-24"].units, ...blocks["25-26"].units, ...blocks["27-28"].units, ...blocks["29-30"].units, ...blocks["31-32"].units, ...blocks["33-34"].units, ...blocks["35-36"].units, ...blocks["37-38"].units];
+  const units = [
+    ...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units,
+    ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units,
+    ...blocks["13-14"].units, ...blocks["15-16"].units, ...blocks["17-18"].units,
+    ...blocks["19-20"].units, ...blocks["21-22"].units, ...blocks["23-24"].units,
+    ...blocks["25-26"].units, ...blocks["27-28"].units, ...blocks["29-30"].units,
+    ...blocks["31-32"].units, ...blocks["33-34"].units, ...blocks["35-36"].units,
+    ...blocks["37-38"].units
+  ];
   const previous = [];
-  const proposals = units.map(unit => {
-    const context = {
-      previousVocabIds: previous.map(word => word.id),
-      knownVocabIds: previous.map(word => word.id)
-    };
-    previous.push(...unit.vocab);
-    return { kind: "curriculum_unit", language: "it", level: "B2", unit, context };
-  });
-  const report = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch", language: "it", level: "B2", proposals
-  });
-  assert.equal(report.status, "valid",
-    JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
-  assert.equal(report.subject.proposalCount, 38);
-  assert.equal(report.unitReports.length, 38);
-  assert.equal(report.summary.errors, 0);
-  assert.ok(report.summary.warnings > 0,
-    "not_checked vocabulary should remain visible for human review");
-  for (const unitReport of report.unitReports) {
-    const unit = units[unitReport.index];
-    assert.equal(unitReport.summary.errors, 0, JSON.stringify(unitReport.issues, null, 2));
-    assert.equal(unit.lessons.length, 5);
-    assert.equal(unit.exercises.length, 12);
-    assert.ok(unit.lessons.every(lesson => lesson.exercises.length === 2));
-    assert.equal(unit.exercises.length +
-      unit.lessons.reduce((n, lesson) => n + lesson.exercises.length, 0), 22);
+  let validated = 0;
+  for (let offset = 0; offset < units.length; offset += 20) {
+    const batchUnits = units.slice(offset, offset + 20);
+    const proposals = batchUnits.map(unit => ({
+      kind: "curriculum_unit",
+      language: "it",
+      level: "B2",
+      unit,
+      context: {
+        previousVocabIds: previous.map(word => word.id),
+        knownVocabIds: previous.map(word => word.id)
+      }
+    }));
+    const report = validateCurriculumBatch({
+      kind: "bs_ads_curriculum_batch", language: "it", level: "B2", proposals
+    });
+    assert.equal(report.status, "valid",
+      JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
+    assert.equal(report.subject.proposalCount, batchUnits.length);
+    assert.equal(report.unitReports.length, batchUnits.length);
+    assert.equal(report.summary.errors, 0);
+    assert.ok(report.summary.warnings > 0,
+      "not_checked vocabulary should remain visible for human review");
+    for (const unitReport of report.unitReports) {
+      const unit = batchUnits[unitReport.index];
+      assert.equal(unitReport.summary.errors, 0, JSON.stringify(unitReport.issues, null, 2));
+      assert.equal(unit.lessons.length, 5);
+      assert.equal(unit.exercises.length, 12);
+      assert.ok(unit.lessons.every(lesson => lesson.exercises.length === 2));
+      assert.equal(unit.exercises.length +
+        unit.lessons.reduce((n, lesson) => n + lesson.exercises.length, 0), 22);
+    }
+    previous.push(...batchUnits.flatMap(unit => unit.vocab));
+    validated += batchUnits.length;
   }
+  assert.equal(validated, 38);
 });

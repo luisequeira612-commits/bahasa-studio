@@ -42,7 +42,7 @@ jobs:
             "huggingface_hub>=0.26,<2" \
             "soundfile>=0.12" \
             "scipy>=1.11" \
-            "safetensors>=0.4" \\
+            "safetensors>=0.4" \
             "openai-whisper==20250625"
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng

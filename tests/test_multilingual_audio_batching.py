@@ -38,5 +38,15 @@ class BoundedAudioBatchTests(unittest.TestCase):
                     MODULE.take_round_robin_batch({"en": [{"id": "x"}]}, size)
 
 
+    def test_whisper_review_uses_language_and_hash_pair(self):
+        entries = [
+            {"language": "en", "id": "same", "text": "same"},
+            {"language": "it", "id": "same", "text": "same"},
+            {"language": "fr", "id": "other", "text": "other"},
+        ]
+        selected = MODULE.select_review_entries(entries, {("it", "same")})
+        self.assertEqual(selected, [entries[1]])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,13 @@
+## 2026-12-01 — Italiano B1 iniciado; U1–U3 en preparación
+
+- Rama `curriculum/italian-b1-start-20261201`, basada en `main` tras PR #1144 (merge `d28fba16b71103421da22f488a03c08d2d4f0e5e`).
+- Se añade `docs/ITALIAN_B1_ROADMAP.md` con mapa de 50 unidades, progresión comunicativa y estructuras B1; usa CILS y PLIDA como referencias de diseño, sin afirmar equivalencia oficial ni certificación.
+- B1 U1–U3: 3 unidades authored, cinco lecciones explícitas cada una, 12 entradas léxicas por unidad, 16 ejercicios por unidad y cuatro tipos (`mc`, `order`, `translate_es_target`, `write`). Todas las entradas nuevas permanecen `not_checked`; curso y nivel siguen en borrador.
+- Manifiesto italiano B1 actualizado a 50 unidades previstas y U1–U3 registradas. No se modifica `LanguageManager.available` ni se habilita italiano: el mapa de rutas runtime sigue pendiente hasta completar el currículo.
+- Se añade `tests/italian-b1-u1-u3.test.cjs` a `quality:tests`; comprueba estructura, secuencia, ejercicios, ausencia de duplicados exactos frente a italiano A1/A2 y manifiesto.
+- Registro de fuentes añade CILS y PLIDA como `pending_review`, con ingestión desactivada y redistribución restringida. Solo se consultan manualmente; no se descargan corpus ni se copian ejemplos protegidos.
+- Sin cambios a audio, UI, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI de la rama y revisión de los posibles hallazgos de duplicación antes de fusionar.
+
 ## 2026-12-01 — PR #1143 integrada; secuencia de idiomas y piloto francés aclarados
 
 - PR [#1143](https://github.com/luisequeira612-commits/bahasa-studio/pull/1143) fusionada por squash en `main`: `2016d53f4cf0bb1f8a1405acf9e54945d0043f9c`. Añade `LESSON_EXERCISE_COUNT_LOW` como warning no bloqueante para lecciones con exactamente un ejercicio propio; el mínimo bloqueante sigue siendo uno por lección.

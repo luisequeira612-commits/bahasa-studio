@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U29–U30: rama sincronizada con main
+
+- La rama anterior `curriculum/italian-b1-u29-u30-20261201` estaba divergida y no era integrable de forma segura; se conservó para trazabilidad y se recreó el bloque sobre `main` en `curriculum/italian-b1-u29-u30-main3-20261201`.
+- U29 noticias e información y U30 comunicación digital responsable: cinco lecciones por unidad, 12 términos candidatos y 16 ejercicios de cuatro modalidades; vocabulario `not_checked`, manifiesto `draft:true`, italiano `available:false`.
+- Se aclaró el uso del congiuntivo tras `sembra che`, `non si può escludere che`, `nel caso in cui` y `a patto che`, con ejemplos y pruebas específicas.
+- CI y revisión lingüística pendientes; no fusionar hasta regresión, calidad offline y TypeScript en verde, sin conflictos ni bloqueos. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en preparación
 
 - PR [#1157](https://github.com/luisequeira612-commits/bahasa-studio/pull/1157) fusionada por squash en `main`: merge commit `f31be6d75689a04288640631deaa377b5c1cf9f2`. Main verificado en el mismo SHA.

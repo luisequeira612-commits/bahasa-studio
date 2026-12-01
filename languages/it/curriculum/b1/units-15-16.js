@@ -66,9 +66,9 @@ const unit16=makeUnit(16,'Formazione e apprendimento continuo','Explica cómo ap
 {title:'Lección 4: Expresar objetivos y necesidades',objective:'Comunica planes de formación y necesidades de estudio.',grammar:'Avere intenzione di y avere bisogno di introducen un infinitivo con di; el complemento nominal puede aparecer sin infinitivo.',fresh:[6,7],review:[2,3]},
 {title:'Lección 5: Organizar el trabajo autónomo',objective:'Integra expresiones de inicio, finalización, intento y hábitos de estudio.',grammar:'Mettersi a + infinitivo marca el inicio; finire di + infinitivo señala la terminación; provare a + infinitivo expresa un intento; essere abituato a introduce un hábito.',fresh:[8,9,10,11],review:[4,5,6,7]}
 ],[
-[0,'Explica qué herramienta estás aprendiendo a utilizar y para qué.','Usa sto imparando a usare y añade el objetivo.','Sto imparando a usare un programma per organizzare i miei appunti e preparare meglio le lezioni.'],
-[4,'Cuenta qué curso has decidido empezar y cuándo.','Usa ho deciso di iscrivermi y añade una razón.','Ho deciso di iscrivermi a un corso serale di informatica perché voglio migliorare le mie competenze professionali.'],
+[8,'Describe cómo empiezas a tomar apuntes durante una clase.','Usa mi metto a prendere appunti y añade qué información registras.','Quando inizia la spiegazione mi metto a prendere appunti e segno le informazioni più importanti.'],
 [9,'Describe qué tienes que terminar esta noche.','Usa finirò di preparare y añade para quién es la presentación.','Stasera finirò di preparare la presentazione per il gruppo, così domani potremo discuterla insieme.'],
+[10,'Explica qué haces antes de pedir ayuda con un ejercicio difícil.','Usa provo a risolvere y añade qué haces si non riesci.','Prima di chiedere aiuto provo a risolvere l’esercizio da solo e controllo i passaggi che non capisco.'],
 [11,'Describe cómo estudias normalmente y qué haces para comprobar tu comprensión.','Usa sono abituato a studiare in autonomia y añade una estrategia.','Sono abituato a studiare in autonomia, ma confronto spesso i miei appunti con quelli dei compagni per verificare di aver capito bene.']
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

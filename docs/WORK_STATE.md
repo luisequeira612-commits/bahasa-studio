@@ -1,3 +1,14 @@
+## 2026-12-01 — PR #1143 integrada; secuencia de idiomas y piloto francés aclarados
+
+- PR [#1143](https://github.com/luisequeira612-commits/bahasa-studio/pull/1143) fusionada por squash en `main`: `2016d53f4cf0bb1f8a1405acf9e54945d0043f9c`. Añade `LESSON_EXERCISE_COUNT_LOW` como warning no bloqueante para lecciones con exactamente un ejercicio propio; el mínimo bloqueante sigue siendo uno por lección.
+- CI post-merge: Regression [#46553782535](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46553782535) success (112/112, un paso omitido), Offline quality 10/10; TypeScript [#46553782318](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46553782318) y Pages build/deploy [#46553780178](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46553780178) success.
+- Italiano A1 U1–U24 y A2 U1–U24 quedaron integrados el 29 nov. Después se inició francés. No se encontró instrucción explícita del usuario ni motivo documentado para saltar italiano B1/B2. La guía vigente exige completar A1–B2 antes de pasar al siguiente idioma; no está confirmado si esa regla ya estaba vigente en la fecha del salto. Si lo estaba, fue una desviación de proceso, no una decisión atribuible al usuario.
+- Francés A2 oficial: U1–U40. Francés B1: U1–U48 de 50 en `main`. Francés continúa `available:false`, niveles en borrador y vocabulario nuevo `not_checked`.
+- El piloto experimental francés A2 de U41–U50 se ejecutó después de que el usuario reanudara la prueba: 10 unidades, 50 lecciones, 120 términos y 398 ejercicios. Validación estructural sin errores, colisiones ni duplicados y sin reparaciones; vocabulario `not_checked`, revisión lingüística pendiente. BS-ADS preparó briefs/prompts y validaciones, pero la redacción fue manual: no demostró generación autónoma ni ahorro de tiempo cuantificado. No se integró ni habilitó.
+- Siguiente prueba aceptada: piloto alemán A1 de 10 unidades, aislado como evaluación del flujo BS-ADS; no integrarlo en `main`, no habilitar alemán ni tratarlo como inicio de la producción oficial alemana antes de completar la cola vigente. Medir tiempo, intervención manual, errores, reparaciones y cobertura. Mantener `not_certified` y revisión humana.
+
+Fuentes: PR #1143 y runs CI post-merge; `MEMORY.md`, `docs/WORK_STATE.md`, y conversaciones del 29 nov–1 dic 2026.
+
 ## 2026-12-01 — BS-ADS: PR #1142 integrada; diversidad por lección
 
 - PR [#1142](https://github.com/luisequeira612-commits/bahasa-studio/pull/1142) fusionada por squash en `main`: `7b6541b18ee31fdfa33ba850486454daa7f6a23d`.

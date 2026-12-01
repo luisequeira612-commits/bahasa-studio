@@ -159,12 +159,13 @@ def append_variants(records: list[dict], wav: Path, base: Path, metadata: dict) 
         records.append({**metadata, **variant})
 
 def generate_kokoro(records: list[dict]) -> None:
-    from kokoro import KPipeline
+    from kokoro import KModel, KPipeline
+    model = KModel(repo_id="hexgrad/Kokoro-82M").to("cpu").eval()
     pipelines = {}
     for language, voices in KOKORO.items():
         for voice, label, lang_code in voices:
             if lang_code not in pipelines:
-                pipelines[lang_code] = KPipeline(lang_code=lang_code)
+                pipelines[lang_code] = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M", model=model)
             pipeline = pipelines[lang_code]
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "kokoro", voice, index)

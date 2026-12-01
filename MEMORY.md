@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U12
+
+- U11 comunicación profesional/negociación; U12 educación/aprendizaje/conocimiento. Borrador acumulado U1–U12 con cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- BS-ADS valida la secuencia de doce unidades y el repaso acumulativo; 144 entradas candidatas `not_checked`, sin certificación lingüística humana.
+- Manifiesto B2 12/50, `draft:true`; italiano `available:false`. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U13–U14.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U10
 
 - U9 cohesión/arquitectura textual; U10 colocaciones/precisión léxica. Borrador acumulado U1–U10, cinco lecciones, 12 términos y 22 ejercicios por unidad.

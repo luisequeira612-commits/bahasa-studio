@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U33–U34 in preparazione
+
+- Rama `curriculum/italian-b1-u33-u34-main4-20261201`, apilada sobre U31–U32 y sobre U29–U30 ya integradas en `main` mediante PR #1165.
+- U33 comunidad y voluntariado; U34 consumo y publicidad. Cada unidad: 12 términos candidatos, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades. Pruebas de secuencia, recuperación activa, cobertura, variedad, ordenación, duplicados y manifiesto U1–U34/50.
+- Fuentes orientativas: ISTAT, *Il volontariato in Italia — Anno 2023*; AGCM, información para consumidores y transparencia. No certifican naturalidad ni nivel MCER; 24 entradas `not_checked`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. PR y CI pendientes.
+
 ## 2026-12-01 — Italiano B1 U31–U32 in preparazione
 
 - PR #1165 ha integrato U29–U30 in `main`; manifesto B1 ora U1–U30/50, ancora `draft:true` e italiano `available:false`.

@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U22
+
+- U21 migración/movilidad; U22 turismo/territorio/desarrollo local. Borrador U1–U22 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 264 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U23–U24. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U20
 
 - U19 investigación/datos/método científico; U20 cultura/patrimonio/identidad. Borrador U1–U20 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

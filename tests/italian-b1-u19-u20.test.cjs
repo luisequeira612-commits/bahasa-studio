@@ -15,7 +15,7 @@ function loadLevel(level,files){
 }
 const a1Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
 const a2Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
-const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js'];
+const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js'];
 const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>String(Number(m[1])).padStart(2,'0')+'-'+String(Number(m[2])).padStart(2,'0'));
 test('Italian B1 U19-U20 have five sequential lessons, twelve new words and sixteen varied unit exercises',()=>{
  const blocks=loadLevel('b1',b1Files);
@@ -81,6 +81,6 @@ test('Italian B1 manifest registers U1-U20 of a planned 50-unit level without en
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(manifest.totalUnits,50);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:20},(_,i)=>i+1));
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:22},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='19-20'&&b.path.endsWith('units-19-20.js')));
 });

@@ -1,3 +1,11 @@
+## 2026-12-01 — Italiano B1 U31–U32 en revisión
+
+- Rama limpia `curriculum/italian-b1-u31-u32-clean-20261201`, basada en <code>main</code> tras integrar U29–U30 y sincronizar la documentación. La antigua PR #1161 estaba apilada sobre una rama U29–U30 no integrada; se cerrará como supersedida cuando la nueva PR esté abierta.
+- U31 tecnología en la vida cotidiana; U32 ciudad, movilidad y servicios. Cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios de cuatro modalidades por unidad. El manifiesto llega a U1–U32/50, pero sigue <code>draft:true</code>; italiano <code>available:false</code>.
+- Las 24 entradas siguen <code>not_checked</code>. Tests específicos comprueban progresión, recuperación, cobertura léxica, variedad, ordenación y duplicados frente a A1/A2 y B1 U1–U30. CI pendiente; no fusionar hasta regresión, calidad offline y TypeScript verdes.
+- Fuentes orientativas: AgID, *DigComp 2.2* (seguridad, resolución de problemas, actualizaciones, accesibilidad y datos); ISTAT, *Ambiente urbano — Anno 2024* e *Incidenti stradali in Italia — 2025* (transporte público, red ciclista, movilidad y accesibilidad). No certifican cada entrada ni el nivel MCER; ejemplos originales.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
+
 ## 2026-12-01 — Italiano B1 U29–U30 integradas; U31–U32 en preparación
 
 - PR [#1165](https://github.com/luisequeira612-commits/bahasa-studio/pull/1165) fusionada por squash en `main`: merge commit `235195c76f761574304354c039f7d72c1ac0b681`; `main` verificado en el mismo SHA.

@@ -1,3 +1,11 @@
+## 2026-12-01 — Italiano B2 U3–U4 preparados en lote acumulativo
+
+- Rama `curriculum/italian-b2-u3-u4-20261201`, apilada sobre la PR inicial U1–U2. U3 discurso referido y perspectiva; U4 certeza, duda y evidencia.
+- U1–U4: cuatro unidades, cinco lecciones por unidad, 12 candidatos léxicos y 22 ejercicios por unidad (12 de unidad + 2 por lección), cuatro modalidades y repaso acumulativo entre unidades.
+- BS-ADS valida las cuatro unidades en una sola secuencia; pruebas estructurales comparan vocabulario con A1/A2/B1 y comprueban manifiesto 4/50. Nuevas entradas `not_checked`; no se presentan como lingüísticamente certificadas.
+- Manifiesto B2 sigue `draft:true`, italiano `available:false`; no tocar runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni servicios externos.
+- CI de la PR U1–U2 había detectado un contrato de repaso: se corrigió para que el repaso solo cite vocabulario de unidades anteriores. Reejecución CI pendiente en el HEAD corregido.
+- Siguiente lote: U5–U6, tras asegurar que la validación acumulativa y la regresión completa pasen.
 ## 2026-11-30 — Italiano B2 U1–U2 en primera PR
 
 - Rama `curriculum/italian-b2-u1-u2-20261130`, basada en `main` tras integrar italiano B1 U1–U50. Primer lote: U1 argumentación y tesis; U2 reformulación y reorganización del discurso.

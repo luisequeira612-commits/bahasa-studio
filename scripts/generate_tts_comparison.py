@@ -134,6 +134,7 @@ def encode_variants(wav: Path, base: Path) -> list[dict]:
             "file": target.relative_to(OUT).as_posix(),
             "format": format_name,
             "bitrate_kbps": bitrate,
+            "size_bytes": target.stat().st_size,
             "sha256": digest,
         })
     return results

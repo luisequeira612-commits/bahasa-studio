@@ -38,7 +38,7 @@ test('Italian B1 U49-U50 have five sequential lessons, twelve new words and sixt
   for(const e of u.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer&&e.modelAnswer.split(/\s+/).length>=6,u.id+' incomplete writing model');
  }
 });
-test('Italian B1 U49-U50 vocabulary has no exact duplicates against A1, A2 or B1 U1-U48',()=>{
+test('Italian B1 U49-U50 vocabulary has no exact duplicates against A1, A2 or B1 U1-U50',()=>{
  const a1=loadLevel('a1',a1Files),a2=loadLevel('a2',a2Files),b1=loadLevel('b1',b1Files);
  const prior=[...a1Files.flatMap((f,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((f,i)=>Array.from(a2[blockIds(a2Files)[i]].units)),...['01-03','04-08','09-10','11-12','13-14','15-16','17-18','19-20','21-22','23-24','25-26','27-28','29-30','31-32','33-34','35-36','37-38','39-40','41-42','43-44','45-46','47-48'].flatMap(id=>Array.from(b1[id].units))];
  const existing=new Set(prior.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));

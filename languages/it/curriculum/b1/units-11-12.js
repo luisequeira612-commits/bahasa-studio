@@ -42,9 +42,9 @@ const unit11=makeUnit(11,'Contar una experiencia a otra persona','Sustituye nomb
 {title:'Lección 5: Pronombres junto al infinitivo',objective:'Integra pronombres directos en narraciones y planes con infinitivo.',grammar:'Con un infinitivo, el pronombre puede unirse al final y se elimina la -e final: ringraziare + la → ringraziarla; invitare + li → invitarli.',fresh:[9,10,11],review:[6,7,8]}
 ],[
 [1,'Cuenta cómo ayudaste a una persona a llegar a un lugar.','Incluye ti accompagno y explica el motivo.','Se vuoi, ti accompagno alla fermata perché conosco bene questa zona.'],
-[6,'Cuenta a quién encontraste ayer y dónde.','Usa li ho incontrati y añade un detalle del encuentro.','Ieri ho visto Paolo e Marco in centro: li ho incontrati davanti alla stazione.'],
-[9,'Explica si ya leíste un mensaje importante.','Usa l’ho già letto y explica qué harás después.','Il messaggio è arrivato ieri, l’ho già letto e risponderò nel pomeriggio.'],
-[8,'Explica qué dato no recuerdas bien.','Usa non lo ricordo bene y aclara qué intentarás hacer.','Il nome del ristorante non lo ricordo bene, ma posso cercarlo nel telefono.']
+[6,'Cuenta a quién encontraste ayer y dónde.','Usa li ho incontrati y añade un detalle del encuentro.','Paolo e Marco erano in centro: li ho incontrati ieri davanti alla stazione.'],
+[10,'Explica por qué quieres conocer a una persona mañana.','Usa voglio incontrarla domani y añade un motivo.','La nuova responsabile arriva oggi e voglio incontrarla domani per conoscere il progetto.'],
+[11,'Explica a quién prefieres invitar a cenar.','Usa preferisco invitarli a cena y añade una razón.','I miei nuovi colleghi sono simpatici e preferisco invitarli a cena per conoscerli meglio.']
 ]);
 const unit12=makeUnit(12,'Dar y recibir información','Comunica mensajes, preguntas, explicaciones y consejos usando pronombres de objeto indirecto para identificar a quién se dirige la acción.','Los pronombres indirectos responden a «¿a quién?» con verbos que rigen a: mi, ti, gli, le, ci y vi. Se colocan antes del verbo conjugado: gli telefono, le mando una copia. Con infinitivo pueden unirse al final: dirgli, scriverle. A diferencia del objeto directo, el pronombre indirecto no provoca concordancia del participio: le ho scritto.','No confundas chiamare qualcuno (objeto directo: lo/la chiamo) con telefonare a qualcuno (indirecto: gli/le telefono). El participio no concuerda con el pronombre indirecto.',[
 ['mi risponde subito','me responde enseguida','Quando gli scrivo, mi risponde subito.','Cuando le escribo, me responde enseguida.'],
@@ -67,8 +67,8 @@ const unit12=makeUnit(12,'Dar y recibir información','Comunica mensajes, pregun
 {title:'Lección 5: Pronombres con infinitivo',objective:'Integra pronombres indirectos al expresar lo que necesitas o deseas comunicar.',grammar:'Con infinitivo, el pronombre puede unirse al final: dire + gli → dirgli; scrivere + le → scriverle.',fresh:[8,9,10,11],review:[4,5,6,7]}
 ],[
 [1,'Explica cuándo escribirás a una persona y por qué.','Usa ti scrivo domani y añade el motivo.','Oggi sono molto impegnato, ma ti scrivo domani per spiegarti tutto con calma.'],
-[4,'Cuenta que enviarás una copia de un documento.','Usa le mando una copia y aclara a quién.','La responsabile non ha ricevuto il documento, quindi le mando una copia oggi.'],
-[8,'Cuenta qué información no recuerdas bien y cómo vas a recuperarla.','Usa non lo ricordo bene y añade una acción concreta.','Il nome del ristorante non lo ricordo bene, ma posso cercarlo nel telefono.'],
+[6,'Cuenta qué consejo pediste antes de tomar una decisión.','Usa gli ho chiesto un consiglio y explica el resultado.','Prima di cambiare lavoro, gli ho chiesto un consiglio e ho riflettuto sulla sua risposta.'],
+[10,'Explica qué resumen preparas para una persona y por qué.','Usa gli preparo un riepilogo y añade un detalle.','Il responsabile è in riunione: gli preparo un riepilogo dei punti principali.'],
 [11,'Recomienda un libro a una persona interesada en historia.','Usa le consiglio un libro y explica por qué.','Se le interessa la storia, le consiglio un libro breve e interessante.']
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

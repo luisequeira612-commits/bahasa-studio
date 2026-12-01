@@ -42,7 +42,7 @@ test('Italian B2 U1-U6 have five sequential lessons, twelve new words and twenty
   for(const id of unitIntroduced)introduced.add(id);
  }
 });
-test('Italian B2 U1-U4 vocabulary has no exact duplicates against A1, A2 or B1',()=>{
+test('Italian B2 U1-U6 vocabulary has no exact duplicates against A1, A2 or B1',()=>{
  const a1=loadLevel('a1',a1Files),a2=loadLevel('a2',a2Files),b1=loadLevel('b1',b1Files);
  const previous=[...a1Files.flatMap((f,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((f,i)=>Array.from(a2[blockIds(a2Files)[i]].units)),...b1Files.flatMap((f,i)=>Array.from(b1[blockIds(b1Files)[i]].units))];
  const priorTargets=new Set(previous.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
@@ -50,12 +50,12 @@ test('Italian B2 U1-U4 vocabulary has no exact duplicates against A1, A2 or B1',
  assert.equal(fresh.filter(w=>priorTargets.has(w)).length,0,'B2 repeats an exact target from A1/A2/B1');
  assert.equal(new Set(fresh).size,fresh.length,'B2 U1-U6 contain exact duplicates');
 });
-test('Italian B2 manifest registers only U1-U4 in a fifty-unit draft and does not enable Italian',()=>{
+test('Italian B2 manifest registers only U1-U6 in a fifty-unit draft and does not enable Italian',()=>{
  const source=fs.readFileSync(path.join(root,'b2','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B2;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),[1,2,3,4]);
+ assert.deepEqual(Array.from(m.publishedUnits),[1,2,3,4,5,6]);
  assert.notEqual(m.available,true);
  assert.deepEqual(Array.from(m.blocks,b=>b.id),['01-02','03-04','05-06']);
 });

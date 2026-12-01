@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U11–U12 preparados
+
+- U11 comunicación profesional y negociación; U12 educación, aprendizaje y conocimiento.
+- B2 acumula U1–U12/50; cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad, cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 12 unidades. Las 144 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente.
+- Italiano `available:false`, manifiesto `draft:true`; sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U13–U14.
+
 ## 2026-12-01 — Italiano B2 U9–U10 preparados
 
 - U9 cohesión y arquitectura textual; U10 colocaciones y precisión léxica.

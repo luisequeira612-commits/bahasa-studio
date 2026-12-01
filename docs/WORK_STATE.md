@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 U13–U14 preparados
+
+- U13 tecnología e innovación; U14 medios, información y opinión pública. Manifiesto acumulado U1–U14/50.
+- Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; BS-ADS y pruebas estructurales acumulativas.
+- 168 entradas candidatas `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`. Siguiente: U15–U16.
+
 ## 2026-12-01 — Italiano B2 U11–U12 preparados
 
 - U11 comunicación profesional y negociación; U12 educación, aprendizaje y conocimiento.

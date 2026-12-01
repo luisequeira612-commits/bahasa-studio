@@ -177,6 +177,7 @@ def generate_kokoro(records: list[dict]) -> None:
                 if not chunks:
                     raise RuntimeError(f"Kokoro returned empty audio: {language}/{voice}/{index}")
                 wav = target.with_suffix(".wav")
+                wav.parent.mkdir(parents=True, exist_ok=True)
                 sf.write(wav, np.concatenate(chunks), 24000)
                 append_variants(records, wav, target, {
                     "language": language, "phrase": index, "text": text,

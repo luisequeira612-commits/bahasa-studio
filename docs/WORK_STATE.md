@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U9–U10 preparados
+
+- U9 cohesión y arquitectura textual; U10 colocaciones y precisión léxica.
+- El manifiesto B2 acumula U1–U10/50. Cada unidad mantiene cinco lecciones, 12 candidatos léxicos y 22 ejercicios de cuatro modalidades, con repaso de unidades previas.
+- Pruebas estructurales y BS-ADS amplían la secuencia a diez unidades. Las 120 entradas siguen `not_checked`; revisión lingüística independiente pendiente.
+- Italiano `available:false`, manifiesto `draft:true`; sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U11–U12.
+
 ## 2026-12-01 — Italiano B2 U7–U8 preparados en secuencia
 
 - U7 condiciones, hipótesis y escenarios alternativos; U8 registro, cortesía y adecuación comunicativa.

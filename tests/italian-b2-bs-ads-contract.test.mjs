@@ -7,11 +7,12 @@ import "../languages/it/curriculum/b2/units-07-08.js";
 import "../languages/it/curriculum/b2/units-09-10.js";
 import "../languages/it/curriculum/b2/units-11-12.js";
 import "../languages/it/curriculum/b2/units-13-14.js";
+import "../languages/it/curriculum/b2/units-15-16.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U14 as one ordered cumulative batch", () => {
+test("BS-ADS validates Italian B2 U1-U16 as one ordered cumulative batch", () => {
   const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
-  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units, ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units, ...blocks["13-14"].units];
+  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units, ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units, ...blocks["13-14"].units, ...blocks["15-16"].units];
   const previous = [];
   const proposals = units.map(unit => {
     const context = {
@@ -26,8 +27,8 @@ test("BS-ADS validates Italian B2 U1-U14 as one ordered cumulative batch", () =>
   });
   assert.equal(report.status, "valid",
     JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
-  assert.equal(report.subject.proposalCount, 14);
-  assert.equal(report.unitReports.length, 14);
+  assert.equal(report.subject.proposalCount, 16);
+  assert.equal(report.unitReports.length, 16);
   assert.equal(report.summary.errors, 0);
   assert.ok(report.summary.warnings > 0,
     "not_checked vocabulary should remain visible for human review");

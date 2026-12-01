@@ -8,7 +8,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: tts-comparison-\${{ github.ref }}
+  group: tts-comparison-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      HF_HOME: \${{ runner.temp }}/guardi-tts-cache
-      TORCH_HOME: \${{ runner.temp }}/guardi-tts-cache/torch
+      HF_HOME: ${{ runner.temp }}/guardi-tts-cache
+      TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
       HF_HUB_DISABLE_TELEMETRY: "1"
       PIP_NO_CACHE_DIR: "1"
-      GH_TOKEN: \${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Start timer
         id: clock
@@ -88,9 +88,9 @@ jobs:
 
       - name: Create a temporary samples branch and pull request
         env:
-          RUN_ID: \${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
         run: |
-          BRANCH="audio/tts-comparison-samples-\${RUN_ID}"
+          BRANCH="audio/tts-comparison-samples-${RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
@@ -107,10 +107,10 @@ jobs:
       - name: Report runtime and output size
         if: always()
         env:
-          STARTED: \${{ steps.clock.outputs.started }}
+          STARTED: ${{ steps.clock.outputs.started }}
         run: |
           ELAPSED=$(( $(date +%s) - STARTED ))
-          echo "Runtime: \${ELAPSED}s" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Runtime: ${ELAPSED}s" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ -d audio-samples/multilingual/audio ]; then
             du -sh audio-samples/multilingual/audio | tee -a "$GITHUB_STEP_SUMMARY"
             find audio-samples/multilingual/audio -name '*.mp3' | wc -l | awk '{print "MP3 files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"

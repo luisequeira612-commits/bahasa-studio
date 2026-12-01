@@ -1,7 +1,7 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.168';
-// Force a worker update after the PT-BR curriculum correction release; install refreshes this cache with cache: 'reload'.
+const CACHE_NAME = 'bahasa-studio-v3.8.169';
+// Exclude temporary multilingual TTS samples from every offline cache; keep production audio caches unchanged.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 const LANGUAGE_AUDIO_INVENTORY_ASSETS = LanguageManager.list()
@@ -382,6 +382,11 @@ self.addEventListener('fetch', (e) => {
     const req = e.request;
     const requestUrl = new URL(req.url);
     if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
+    // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
+    if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
+        e.respondWith(fetch(req, { cache: 'no-store' }));
+        return;
+    }
     const audioLanguage = audioLanguageFromRequest(req);
     const audioRequest = audioLanguage !== null;
     // The offline preparation manager verifies SHA-256 before writing a new clip.

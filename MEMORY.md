@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U32
+
+- U31 energía/seguridad del suministro; U32 globalización/comercio/cadenas de valor. Borrador U1–U32 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 384 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U33–U34. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U30
 
 - U29 finanzas personales; U30 administración pública y servicios ciudadanos. Borrador U1–U30 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

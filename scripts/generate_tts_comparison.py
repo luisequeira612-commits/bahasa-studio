@@ -72,7 +72,8 @@ PHRASES = {
 }
 
 KOKORO = {
-    "en": [("af_bella", "English US · af_bella (A-)", "a"),
+    "en": [("af_heart", "English US · af_heart (A)", "a"),
+           ("af_bella", "English US · af_bella (A-)", "a"),
            ("bf_emma", "English UK · bf_emma (B-)", "b")],
     "it": [("if_sara", "Italiano · if_sara (C)", "i"),
            ("im_nicola", "Italiano · im_nicola (C)", "i")],
@@ -89,6 +90,7 @@ MMS = {
     "fr": "facebook/mms-tts-fra",
 }
 KOKORO_LICENSES = {
+    "af_heart": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
     "af_bella": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
     "bf_emma": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
     "if_sara": "Kokoro model Apache-2.0; separate voice-dataset license not specified in official voice table",
@@ -191,8 +193,8 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
-    if len(records) != 165:
-        raise RuntimeError(f"Expected 165 samples (11 verified voice combinations x 15 phrases), got {len(records)}")
+    if len(records) != 180:
+        raise RuntimeError(f"Expected 180 samples (12 verified voice combinations x 15 phrases), got {len(records)}")
     records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

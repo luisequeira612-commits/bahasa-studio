@@ -49,6 +49,11 @@ footer{font-size:.85rem;color:#52677d;padding:20px 2px}
   for(const code of ['en','it','fr']){
    const section=document.createElement('section');section.className='language';section.id=code;
    const title=document.createElement('h2');title.textContent=names[code];section.append(title);
+   if(code==='it'){
+    const notice=document.createElement('p');notice.className='phrase';
+    notice.textContent='MMS-TTS: no se ha confirmado un checkpoint oficial italiano de síntesis; por eso no hay audio MMS para este idioma.';
+    section.append(notice);
+   }
    const grouped=new Map();
    byLanguage[code].forEach(item=>{if(!grouped.has(item.phrase))grouped.set(item.phrase,[]);grouped.get(item.phrase).push(item)});
    for(const [number,items] of grouped){

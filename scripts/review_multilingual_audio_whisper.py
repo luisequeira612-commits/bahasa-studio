@@ -46,7 +46,7 @@ def main() -> None:
         selected = selected_by_language[code]
         rows = []
         for index, entry in enumerate(selected, 1):
-            relative = str(entry.get("file") or f"audio/{code}/{entry['id']}.mp3").removeprefix("./")
+            relative = str(entry.get("file") or f"audio/{code}/{entry['id']}.opus").removeprefix("./")
             audio = args.audio_root / relative
             if not audio.is_file(): transcript, score, status = "", 0.0, "falló"
             else:

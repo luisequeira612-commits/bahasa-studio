@@ -104,12 +104,17 @@ PIPER_LICENSES = {
     "fr_FR-siwis-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
 }
 
-# The pilot intentionally limits synthesis to one voice per engine/language
-# and three representative phrases per language. Production audio is untouched.
+# The pilot is deliberately restricted to one language, two engines,
+# one voice per engine and three phrases. MMS is excluded from this first pass.
+# Production audio is untouched.
 if os.environ.get("GUARDI_TTS_PILOT") == "1":
-    PHRASES = {language: phrases[:3] for language, phrases in PHRASES.items()}
-    KOKORO = {language: voices[:1] for language, voices in KOKORO.items()}
-    PIPER = {language: voices[:1] for language, voices in PIPER.items()}
+    pilot_language = os.environ.get("GUARDI_TTS_LANGUAGE", "en")
+    if pilot_language not in PHRASES or pilot_language not in KOKORO or pilot_language not in PIPER:
+        raise ValueError(f"Unsupported TTS pilot language: {pilot_language}")
+    PHRASES = {pilot_language: PHRASES[pilot_language][:3]}
+    KOKORO = {pilot_language: KOKORO[pilot_language][:1]}
+    PIPER = {pilot_language: PIPER[pilot_language][:1]}
+    MMS = {}
 
 
 

@@ -1,3 +1,13 @@
+## 2026-12-01 — Italiano B1 U41–U50 preparate; manifesto completo in bozza
+
+- Rama `curriculum/italian-b1-u41-u50-main5-20261201`, apilada sobre U33–U40 (PR #1181). Completa U41–U50: causas/opiniones; relaciones temporales/organización discursiva; registro/cortesía/estrategias de comprensión oral; lectura/escritura; presentación/debate/proyecto integrado.
+- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada unidad añade cinco lecciones secuenciales, 12 candidatos y 16 ejercicios en cuatro modalidades.
+- Pruebas sincronizan los manifiestos de todos los bloques y verifican progresión, recuperación, cobertura, modalidades, ordenación y duplicados frente a A1/A2/B1 anterior. Las 120 entradas U41–U50 siguen `not_checked`.
+- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel; revisión lingüística independiente pendiente.
+- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse después de completar italiano B2 y francés B2.
+- El contrato estructural BS-ADS se refleja en los briefs de unidad, secuencia, cobertura y controles deterministas. No se afirma que la cadena autónoma completa de investigación/revisión ni una validación nativa humana se hayan ejecutado.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI y revisión independiente pendientes.
+
 ## 2026-12-01 — Italiano B1 U33–U40 preparate; U31–U32 integrate
 
 - PR #1178 ha integrato U31–U32 in `main`. CI pre-merge verificata: Regression [run #46575134506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134506) success, Offline quality reports success; TypeScript [run #46575134438](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134438) success. Nessuna affermazione di CI post-merge.

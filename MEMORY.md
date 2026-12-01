@@ -1,3 +1,13 @@
+## 2026-11-30 — Italiano B1 U21–U22 integradas; U23–U24 en preparación
+
+- PR [#1153](https://github.com/luisequeira612-commits/bahasa-studio/pull/1153) fusionada por squash en `main`: merge commit `d234236ebc8759131f04b83e38135b9a093de1d4`. U21 organiza itinerarios complejos; U22 resuelve retrasos, cancelaciones, equipaje y reclamaciones.
+- CI pre-merge del HEAD `77f657fa7ca35c46a52a172a2fb0f46c65863ee3`: Regression run [#46567210636](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46567210636) success (113/113), Offline quality 10/10 y TypeScript [#46567210686](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46567210686) success (8/8). Sin reviews ni hilos. No se afirma CI post-merge.
+- Manifiesto B1 queda U1–U22/50; `draft:true`; italiano sigue `available:false`. Las 24 entradas U21–U22 continúan `not_checked`, pendientes de revisión humana.
+- Nueva rama `curriculum/italian-b1-u23-u24-20261201`, basada en el merge #1153. U23 eventos culturales y actividades públicas; U24 reseñas de libros, películas y espectáculos. Diseño: cinco lecciones, 12 entradas candidatas y 16 ejercicios por unidad, cuatro modalidades; manifest y pruebas en actualización hacia U24.
+- Fuentes U23–U24: Treccani, *Partecipare*, *Spettatore* y *Spettacolo*; Accademia della Crusca, consulta sobre *piacere*. Orientan usos y construcciones; no certifican las entradas ni el nivel MCER. Ejemplos redactados de forma original.
+- BS-ADS se usa para controles estructurales; la revisión lingüística humana sigue siendo obligatoria. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
+- Prioridad: completar italiano B1 y B2; después francés A1–B2; solo entonces audio offline para inglés, italiano y francés. No iniciar alemán.
+
 ## 2026-12-01 — Italiano B1 U19–U20 integradas; U21–U22 en preparación
 
 - PR [#1152](https://github.com/luisequeira612-commits/bahasa-studio/pull/1152) fusionada por squash: merge commit `8b7463cb0b3ac053b22afe19426d8878f58a40b4`; `main` verificado en ese SHA. U19 entrevistas y conversaciones de trabajo; U20 correos y comunicaciones profesionales.

@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital; integradas.
-- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [x] U35–U36: presupuesto y servicios; relaciones personales y convivencia (en preparación, PR apilada).\n- [x] U37–U38: emociones y gestión de situaciones difíciles; familia y generaciones (en preparación, PR apilada).\n- [ ] U39–U40: viajes, migración e interculturalidad; participación ciudadana.
+- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [x] U35–U36: presupuesto y servicios; relaciones personales y convivencia (en preparación, PR apilada).\n- [x] U37–U38: emociones y gestión de situaciones difíciles; familia y generaciones (en preparación, PR apilada).\n- [x] U39–U40: viajes, migración e interculturalidad; participación ciudadana (en preparación, PR apilada).\n- [ ] U41–U50: bloques finales, integración y evaluación.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -113,3 +113,6 @@ Para U35–U36 se consultaron el Dipartimento per l’educazione finanziaria, *L
 
 
 Para U37–U38 se consultaron ISTAT, *Chi trova un amico…* (https://www.istat.it/news-dati-alla-mano/chi-trova-un-amico/), para empatía, comunicación y resolución de conflictos; e ISTAT, *Famiglie e soggetti sociali* (https://www.istat.it/informazioni-sulla-rilevazione/famiglia-e-soggetti-sociali-anno-2024/) y *Indicatori demografici — Anno 2025* (https://www.istat.it/comunicato-stampa/indicatori-demografici-anno-2025/), para estructuras familiares, redes de apoyo y cambios generacionales. Las fuentes orientan los dominios, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.
+
+
+Para U39–U40 se consultaron ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* (https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/), para movilidad y experiencias de traslado; e ISTAT, *La partecipazione politica in Italia — Anno 2024* (https://www.istat.it/comunicato-stampa/la-partecipazione-politica-in-italia-anno-2024/), para participación cívica, peticiones y consultas. Las fuentes orientan los dominios, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.

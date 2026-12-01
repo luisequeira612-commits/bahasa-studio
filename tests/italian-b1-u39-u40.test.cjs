@@ -45,11 +45,11 @@ test('Italian B1 U39-U40 vocabulary has no exact duplicates against A1, A2 or B1
  const fresh=Array.from(b1['39-40'].units).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers U1-U40 of a planned 50-unit draft',()=>{
+test('Italian B1 manifest registers U1-U50 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:40},(_,i)=>i+1));
+ assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:50},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='39-40'&&b.path.endsWith('units-39-40.js')));
 });

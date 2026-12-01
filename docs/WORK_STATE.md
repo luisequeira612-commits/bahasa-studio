@@ -1,12 +1,12 @@
-## 2026-12-01 — Italiano B1 U41–U50 en revisión; manifiesto completo en borrador
+## 2026-12-01 — Italiano B1 U1–U50 integrado; B2 como siguiente objetivo
 
-- Rama `curriculum/italian-b1-u41-u50-main6-20261201`, PR #1183 sobre `main` después de integrar U33–U40 mediante PR #1181 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`). U41–U50 están authored: causas/opiniones; relaciones temporales/organización discursiva; registro/cortesía/estrategias de comprensión oral; lectura/escritura; presentación/debate/proyecto integrado.
-- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada unidad añade cinco lecciones secuenciales, 12 candidatos, 12 ejercicios de unidad y 2 por lección (22 totales) en cuatro modalidades.
-- Se ejecuta `validateCurriculumBatch` de BS-ADS en CI sobre U29–U50; pruebas específicas comprueban el lote completo y los bloques U41–U50. Las 120 entradas U41–U50 siguen `not_checked`.
-- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel; revisión lingüística independiente pendiente.
-- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse después de completar italiano B2 y francés B2.
-- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI de PR #1183 y revisión lingüística independiente pendientes.
-
+- PR [#1181](https://github.com/luisequeira612-commits/bahasa-studio/pull/1181) integró U33–U40 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`); PR [#1183](https://github.com/luisequeira612-commits/bahasa-studio/pull/1183) integró U41–U50 (merge commit `d4ed37bbfe6632748f4203d3e41bfd806ee33194`). `main` verificado en este último SHA.
+- CI pre-merge de #1183: Regression [run #46578396326](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578396326) success; TypeScript [run #46578396339](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578396339) success; offline quality, validación BS-ADS U29–U50 en dos lotes dentro del límite de 20, readiness B1, accesibilidad de navegador y E2E success. CI post-merge en `main`: Regression [run #46578706506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578706506), TypeScript [run #46578706461](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578706461) y Pages [run #46578704792](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578704792), todos success.
+- Italiano B1 registra ahora U1–U50/50: cinco lecciones explícitas por unidad, 12 términos candidatos, 12 ejercicios de unidad más dos por lección (22 en total) y cuatro modalidades. El manifiesto conserva `draft:true`; el curso no se habilita.
+- Las 216 entradas nuevas de U33–U50 permanecen `not_checked`. BS-ADS verifica estructura, progresión, cobertura, modalidades y duplicados, pero no certifica la corrección lingüística. Sigue pendiente una revisión independiente por una persona competente.
+- U46 prepara estrategias de comprensión mediante transcripciones, pero todavía no contiene archivos de audio. El audio offline queda planificado después de italiano B2 y francés B2.
+- Secuencia confirmada: completar italiano B2; después francés A1–B2; finalmente generar audio offline para inglés, italiano y francés.
+- Sin cambios a runtime, UI, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
 ## 2026-12-01 — Italiano B1 U33–U40 integradas; U31–U32 integradas
 
 - PR #1178 integró U31–U32. PR #1181 integró U33–U40 en `main` mediante merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`. CI pre-merge de #1181: Regression [run #46577573746](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46577573746) success y TypeScript [run #46577573794](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46577573794) success. No se afirma CI post-merge.

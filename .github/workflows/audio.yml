@@ -56,6 +56,8 @@ jobs:
         run: node --test tests/tts-config.test.cjs
       - name: Validate generator syntax
         run: python -m py_compile tools/generar_audio.py
+      - name: Test bounded multilingual audio batches
+        run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
       - name: Generate missing multilingual audio
         env:
           LANGUAGE: ${{ inputs.language }}

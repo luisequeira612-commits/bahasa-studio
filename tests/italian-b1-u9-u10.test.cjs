@@ -68,13 +68,13 @@ test('Italian B1 U9-U10 add no exact vocabulary duplicates against A1, A2 or B1 
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers U1-U10 of a planned 50-unit level without enabling the course',()=>{
+test('Italian B1 manifest registers U1-U16 of a planned 50-unit level without enabling the course',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8');
  const sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(manifest.totalUnits,50);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:16},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='09-10'&&b.path.endsWith('units-09-10.js')));
 });

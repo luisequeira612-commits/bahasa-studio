@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U29–U30 en revisión
+
+- U29 noticias e información; U30 comunicación digital responsable. Cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios por unidad.
+- Manifiesto B1 registra U1–U30/50 y conserva `draft:true`; las 24 entradas nuevas siguen `not_checked`. La prueba específica compara vocabulario con A1, A2 y B1 U1–U28 y verifica progresión, cobertura, modalidades y ordenación.
+- Fuentes: Treccani, *Notizia*, *Informazione* y *Comunicare*; AgID, *DigComp 2.2* y *Guida dei diritti di cittadinanza digitali*. No certifican cada entrada ni el nivel MCER; ejemplos originales.
+- Runtime italiano sigue deshabilitado. Sin cambios a UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI pendiente; no fusionar hasta todos los checks verdes.
+
 ## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en preparación
 
 - PR [#1157](https://github.com/luisequeira612-commits/bahasa-studio/pull/1157) fusionada por squash en `main`: merge commit `f31be6d75689a04288640631deaa377b5c1cf9f2`. Main verificado en el mismo SHA.

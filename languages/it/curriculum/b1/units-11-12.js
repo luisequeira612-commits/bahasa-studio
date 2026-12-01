@@ -16,12 +16,12 @@ const makeUnit=(number,title,desc,grammar,trap,items,lessonDefs,writes)=>{
  const exercises=[
   ...[0,1,2,3].map(i=>tr(vocab[i],'Traduce «'+vocab[i].esp+'».')),
   mc(4,vocab[5].esp,vocab[6].esp),mc(5,vocab[6].esp,vocab[7].esp),mc(6,vocab[7].esp,vocab[8].esp),mc(7,vocab[8].esp,vocab[9].esp),
-  ...[0,3,6,9].map(order),
+  ...[0,3,8,9].map(order),
   ...writes.map(([i,p,h,a])=>write(i,p,h,a))
  ];
  return {unitNumber:number,id:'it_b1_u'+number,title,desc,grammar,trap,vocab,lessons,exercises};
 };
-const unit11=makeUnit(11,'Contar una experiencia a otra persona','Sustituye nombres de personas y cosas por pronombres de objeto directo para contar experiencias sin repetir continuamente los mismos referentes.','Los pronombres directos átonos son mi, ti, lo, la, ci, vi, li y le. Normalmente van antes del verbo conjugado: la vedo. Con un infinitivo pueden unirse al final: voglio ringraziarla. Con lo, la, li y le antepuestos al passato prossimo, el participio concuerda en género y número: l’ho letta, li ho incontrati.','Distingue el objeto directo (¿a quién o qué?) del indirecto (¿a quién? con verbos como telefonare a). No olvides la concordancia del participio cuando el pronombre directo precede al passato prossimo.',[
+const unit11=makeUnit(11,'Contar una experiencia a otra persona','Sustituye nombres de personas y cosas por pronombres de objeto directo para contar experiencias sin repetir continuamente los mismos referentes.','Los pronombres directos átonos son mi, ti, lo, la, ci, vi, li y le. Normalmente van antes del verbo conjugado: la vedo. Con un infinitivo pueden unirse al final: voglio ringraziarla. Con lo, la, li y le antepuestos al passato prossimo, el participio concuerda en género y número: l’ho letta, li ho incontrati.','Distingue el objeto directo, que responde a chi? o che cosa?, del indirecto, que aparece con verbos como telefonare a. No olvides la concordancia del participio cuando el pronombre directo precede al passato prossimo.',[
 ['mi riconosce subito','me reconoce enseguida','Il nuovo collega mi riconosce subito anche fuori dall’ufficio.','El nuevo compañero me reconoce enseguida incluso fuera de la oficina.'],
 ['ti accompagno alla fermata','te acompaño a la parada','Se vuoi, ti accompagno alla fermata dell’autobus.','Si quieres, te acompaño a la parada del autobús.'],
 ['ci invitano spesso','nos invitan a menudo','I vicini ci invitano spesso alle loro feste.','Los vecinos nos invitan a menudo a sus fiestas.'],
@@ -32,7 +32,7 @@ const unit11=makeUnit(11,'Contar una experiencia a otra persona','Sustituye nomb
 ['le ho chiamate stamattina','las llamé esta mañana','Le mie amiche erano in viaggio e le ho chiamate stamattina.','Mis amigas estaban de viaje y las llamé esta mañana.'],
 ['non lo ricordo bene','no lo recuerdo bien','Il nome del ristorante? Non lo ricordo bene.','¿El nombre del restaurante? No lo recuerdo bien.'],
 ['l’ho già letto','ya lo he leído','Il messaggio è arrivato ieri e l’ho già letto.','El mensaje llegó ayer y ya lo he leído.'],
-['voglio ringraziarla di persona','quiero agradecérselo en persona','La direttrice mi ha aiutato e voglio ringraziarla di persona.','La directora me ayudó y quiero agradecérselo en persona.'],
+['voglio incontrarla domani','quiero encontrarme con ella mañana','La nuova responsabile arriva oggi e voglio incontrarla domani.','La nueva responsable llega hoy y quiero encontrarme con ella mañana.'],
 ['preferisco invitarli a cena','prefiero invitarlos a cenar','I miei nuovi colleghi sono simpatici e preferisco invitarli a cena.','Mis nuevos compañeros son agradables y prefiero invitarlos a cenar.']
 ],[
 {title:'Lección 1: Hablar de mí, ti y nosotros',objective:'Usa mi, ti y ci para evitar repetir a las personas que participan en una conversación.',grammar:'Mi, ti y ci pueden funcionar como objeto directo: mi riconosce, ti accompagno, ci invitano. Se colocan antes del verbo conjugado.',fresh:[0,1,2],review:[]},

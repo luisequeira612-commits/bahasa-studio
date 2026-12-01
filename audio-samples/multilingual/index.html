@@ -27,7 +27,7 @@ footer{font-size:.85rem;color:#52677d;padding:20px 2px}
 <body>
 <header>
 <h1>Guardi · Comparación de voces</h1>
-<p>Escucha la misma frase en cada motor y voz. Los controles son grandes y funcionan directamente en el navegador del teléfono.</p>
+<p>Compara la misma voz y frase en Ogg Opus (24, 32 y 48 kbps) y MP3 (64 kbps). Usa los controles del teléfono para valorar claridad y tamaño.</p>
 </header>
 <nav aria-label="Idiomas">
 <a href="#en">🇬🇧 Inglés</a><a href="#it">🇮🇹 Italiano</a><a href="#fr">🇫🇷 Francés</a>
@@ -61,10 +61,10 @@ footer{font-size:.85rem;color:#52677d;padding:20px 2px}
     const heading=document.createElement('h3');heading.textContent=number+'. '+items[0].text;card.append(heading);
     items.forEach(item=>{
      const sample=document.createElement('div');sample.className='sample';
-     const label=document.createElement('span');label.className='label';label.textContent=item.engine+' · '+item.voice;
+     const label=document.createElement('span');label.className='label';label.textContent=item.engine+' · '+item.voice+' · '+item.format.toUpperCase()+' '+item.bitrate_kbps+' kbps';
      const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src='./'+item.file;
      audio.setAttribute('aria-label',item.engine+' '+item.voice+' '+items[0].text);
-     const note=document.createElement('small');note.textContent='Licencia declarada: '+item.license;
+     const note=document.createElement('small');note.textContent='Licencia: '+item.license+' · SHA-256: '+item.sha256;
      sample.append(label,audio,note);card.append(sample);
     });
     section.append(card);
@@ -72,7 +72,7 @@ footer{font-size:.85rem;color:#52677d;padding:20px 2px}
    root.append(section);
   }
   const size=(records.length||0);
-  status.textContent=size+' muestras disponibles · '+(data.elapsed_seconds||0)+' segundos de generación · MP3';
+  status.textContent=size+' archivos de audio disponibles · '+(data.elapsed_seconds||0)+' segundos de generación · MP3 y Ogg Opus';
  }catch(error){status.textContent=error.message||'Error al cargar las muestras.'}
 })();
 </script>

@@ -312,7 +312,7 @@ def main() -> None:
             model_license_url = "./audio/voices/" + code + "/MODEL_CARD"
             model_card = model_license_url
             model_attribution = selected_voice.get("attribution", "Piper voice model; consult MODEL_CARD for dataset attribution")
-        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"formats":["mp3"],"audio_hashes":audio_hashes})
+        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":["mp3"],"audio_hashes":audio_hashes})
         metadata_path.write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"
@@ -331,7 +331,8 @@ def main() -> None:
         else:
             attribution_lines.append("Repositorio Piper: https://huggingface.co/rhasspy/piper-voices")
             attribution_lines.append("Revisión fijada: " + cfg["revision"])
-            attribution_lines.append("Atribución: " + cfg.get("attribution", "consultar MODEL_CARD"))
+            attribution_lines.append("Atribución: " + cfg.get("attribution_text", cfg.get("attribution", "consultar MODEL_CARD")))
+            if cfg.get("model_rights_note"): attribution_lines.append("Nota de derechos: " + cfg["model_rights_note"])
             if (ROOT / "audio" / "voices" / code / "MODEL_CARD").is_file(): attribution_lines.append("MODEL_CARD: ./voices/" + code + "/MODEL_CARD")
         attribution_lines.append("")
     attribution_lines.append("Los metadatos de procedencia no equivalen a asesoría legal ni a una garantía sobre derechos de todos los audios generados.")

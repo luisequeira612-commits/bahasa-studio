@@ -34,5 +34,9 @@ test('voice provenance is not overstated and SIWIS attribution is present', () =
 
 test('the mobile settings screen exposes the audio provenance notice', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['Créditos y procedencia del audio','af_heart','if_sara','ff_siwis','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+    for (const value of ['Créditos y procedencia del audio','af_heart','if_sara','ff_siwis','SIWIS','CC BY 4.0','Junichi','Pierre-Edouard','DOI 10.7488/ds/1705']) assert.ok(html.includes(value), value);
+    const docs = fs.readFileSync(path.join(__dirname, '..', 'docs', 'AUDIO.md'), 'utf8');
+    assert.match(docs, /VOICES\.md/);
+    assert.match(docs, /hexgrad\/Kokoro-82M/);
+    assert.match(docs, /CC BY 4\.0/);
 });

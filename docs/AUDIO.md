@@ -167,7 +167,7 @@ Los pesos de hexgrad/Kokoro-82M están publicados bajo **Apache 2.0**. Esa licen
 
 ### Atribución CC BY 4.0 — SIWIS (voz francesa)
 
-Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). *The SIWIS French Speech Synthesis Database, 2016* [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. [DOI 10.7488/ds/1705](https://doi.org/10.7488/ds/1705). Licencia [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Se identifica como fuente de entrenamiento de ff_siwis; esta mención no implica respaldo ni afiliación de la Universidad de Edimburgo.
+Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). *The SIWIS French Speech Synthesis Database, 2016* [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. [DOI 10.7488/ds/1705](https://doi.org/10.7488/ds/1705). Licencia [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Se identifica como fuente de entrenamiento de ff_siwis; esta mención no implica respaldo ni afiliación de la Universidad de Edimburgo. La atribución se incluye como reconocimiento de la fuente de entrenamiento; no afirmamos que el audio generado sea el corpus SIWIS ni que sus outputs hereden automáticamente CC BY 4.0.
 
 ### Plan B: Piper por idioma
 
@@ -180,3 +180,6 @@ El motor y la voz se seleccionan de forma independiente para cada idioma en audi
 Las revisiones inmutables de las tres alternativas están fijadas en el archivo de configuración. Piper sigue siendo un plan B documentado, no el motor principal elegido.
 
 **Límite de esta documentación:** la incertidumbre de af_heart e if_sara se acepta expresamente para este proyecto personal, pero no se presenta como autorización legal. No se redistribuyen los pesos Kokoro en la PWA; el workflow los descarga temporalmente en GitHub Actions. No se añaden servicios, cuentas, APIs de pago ni dependencias al runtime de la app.
+
+
+Fuentes primarias de esta decisión: [VOICES.md](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md), [model card Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), [SIWIS dataset record](https://datashare.ed.ac.uk/handle/10283/2353), [texto de licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) y [licencia Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Revisión de fuentes: 1 dic 2026.

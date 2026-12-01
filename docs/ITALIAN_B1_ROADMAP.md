@@ -15,7 +15,7 @@
 1. Usar descriptores B1 como objetivos de desempeño: comprender los puntos esenciales de textos claros sobre asuntos familiares, narrar experiencias, expresar opiniones y justificarlas brevemente, comparar opciones y desenvolverse con autonomía en situaciones habituales.
 2. Distribuir las estructuras del nivel de forma funcional, no como listas aisladas: contraste passato prossimo/imperfetto, condizionale presente, comparativos/superlativos, pronombres tónicos y átonos, reflexivos, relativos, indefinidos y subordinación temporal, causal, declarativa y relativa.
 3. Integrar comprensión lectora y auditiva, interacción, narración y producción escrita. La unidad no se reduce a traducción de vocabulario.
-4. Cada unidad nueva: 12 entradas léxicas candidatas, cinco lecciones explícitas, 16 ejercicios iniciales de cuatro tipos y recuperación de vocabulario previo. Ajustar sin forzar vocabulario si la calidad lo exige.
+4. Cada unidad nueva: 12 entradas léxicas candidatas, cinco lecciones explícitas, 12 ejercicios de unidad y dos por lección (22 en total), con recuperación de vocabulario previo. Ajustar sin forzar vocabulario si la calidad lo exige.
 5. Mantener los estados léxicos honestos. Las entradas nuevas comienzan en \`not_checked\`; nunca marcar \`verified_primary\` por automatización.
 6. No afirmar que el curso está certificado, calibrado oficialmente o validado por hablantes nativos. CILS/PLIDA son referencias de alcance y destrezas, no una certificación del producto.
 
@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
-- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [ ] U33–U40: medios, consumo y relaciones sociales.
+- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [ ] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica (en preparación, PR #1181).
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -108,3 +108,11 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U31 tecnologia nella vita quotidiana: AgID, *DigComp 2.2* (aree di sicurezza, risoluzione dei problemi, aggiornamento di dispositivi e applicazioni, accessibilità e gestione dei dati): https://www.agid.gov.it/sites/agid/files/2024-05/digcomp_2.2_italiano.pdf
 - U32 città, mobilità e servizi: ISTAT, *Ambiente urbano — Anno 2024* (trasporto pubblico locale, rete ciclabile, mobilità condivisa e accessibilità delle infrastrutture): https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/; ISTAT, *Incidenti stradali in Italia — 2025* (tendenze degli spostamenti e mobilità attiva): https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2025/
 - Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza delle frasi o il livello MCER. Gli esempi didattici sono originali; le voci restano `not_checked`.
+
+## U33–U40 — Fonti orientative
+
+- U33–U34: ISTAT, *Il volontariato in Italia — Anno 2023* (https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/) y AGCM, *Per i consumatori* (https://agcm.it/per-i-consumatori/index), para participación comunitaria, transparencia y publicidad.
+- U35–U36: Dipartimento per l’educazione finanziaria, *Linee guida di educazione finanziaria per gli adulti* (https://www.quellocheconta.gov.it/export/sites/sitopef/modules/linee_guida/Linee-guida-adulti.pdf); ISTAT, *Chi trova un amico…* (https://www.istat.it/news-dati-alla-mano/chi-trova-un-amico/), para presupuesto, apoyo y relaciones sociales.
+- U37–U38: ISTAT, *Famiglie e soggetti sociali* (https://www.istat.it/informazioni-sulla-rilevazione/famiglia-e-soggetti-sociali-anno-2024/), para familias y generaciones.
+- U39–U40: ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* (https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/) y *La partecipazione politica in Italia — Anno 2024* (https://www.istat.it/comunicato-stampa/la-partecipazione-politica-in-italia-anno-2024/), para movilidad y participación cívica.
+- Las fuentes orientan los dominios, no certifican cada lema, la naturalidad ni el nivel MCER. Las 96 entradas U33–U40 permanecen `not_checked`.

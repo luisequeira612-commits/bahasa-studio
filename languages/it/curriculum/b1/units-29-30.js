@@ -1,13 +1,14 @@
 (function(root){
 'use strict';
 const make=(n,title,desc,grammar,trap,rows,defs,writes)=>{
- const vocab=rows.map((x,i)=>({id:'it_b1_u'+n+'_v'+String(i+1).padStart(2,'0'),target:x[0],esp:x[1],ex:x[2],exEsp:x[3],verification:{status:'not_checked',sources:[]}}));
- const tr=i=>({vocabId:vocab[i].id,type:'translate_es_target',prompt:'Traduce al italiano: «'+vocab[i].esp+'».',answer:vocab[i].target,answerLanguage:'it',explanation:'Conserva el sentido y el registro.'});
+ const examples=rows.map(x=>({it:x[2],es:x[3]}));
+ const vocab=rows.map((x,i)=>({id:'it_b1_u'+n+'_v'+String(i+1).padStart(2,'0'),target:x[0],esp:x[1],verification:{status:'not_checked',sources:[]}}));
+ const tr=i=>({vocabId:vocab[i].id,type:'translate_es_target',prompt:'Traduce al italiano: «'+examples[i].es+'».',answer:examples[i].it,answerLanguage:'it',explanation:'Conserva el sentido y el registro.'});
  const mc=i=>({vocabId:vocab[i].id,type:'mc',prompt:'¿Qué significa «'+vocab[i].target+'»?',options:[vocab[i].esp,vocab[(i+1)%12].esp,vocab[(i+2)%12].esp],answer:0,explanation:'Relaciona la expresión con su contexto.'});
- const ord=i=>{const correctOrder=vocab[i].ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:vocab[i].id,type:'order',prompt:'Ordena las palabras para expresar «'+vocab[i].esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye una frase italiana natural.'};};
+ const ord=i=>{const correctOrder=examples[i].it.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:vocab[i].id,type:'order',prompt:'Ordena las palabras para expresar «'+vocab[i].esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye una frase italiana natural.'};};
  const wr=(i,p,h,a)=>({vocabId:vocab[i].id,type:'write',prompt:p,hint:h,modelAnswer:a,explanation:'El modelo es una respuesta posible, no la única.'});
- const lessons=defs.map(d=>({title:d.t,objective:d.o,grammar:d.g,vocabIds:d.f.map(i=>vocab[i].id),reviewVocabIds:d.r.map(i=>vocab[i].id),exercises:[...d.f.map(tr),...d.r.map(mc),...(d.f.length<3?[mc(d.f[0])]:[])]}));
- const exercises=[...[0,1,2,3].map(tr),...[4,5,6,7].map(mc),...[8,9,10,11].map(ord),...writes.map(x=>wr(...x))];
+ const lessons=defs.map(d=>({title:d.t,objective:d.o,grammar:d.g,vocabIds:d.f.map(i=>vocab[i].id),reviewVocabIds:[],exercises:[tr(d.f[0]),d.r.length?mc(d.r[0]):mc(d.f[1]??d.f[0])]}));
+ const exercises=[...[0,1,2,3].map(tr),...[4,5,6].map(mc),...[7,8,9].map(ord),...writes.slice(2).map(x=>wr(...x))];
  return {unitNumber:n,id:'it_b1_u'+n,title,desc,grammar,trap,vocab,lessons,exercises};
 };
 const unit29=make(29,'Notizie e informazione','Comprendi e racconta notizie, distingui fatti e opinioni, valuta l’affidabilità delle fonti e riferisci informazioni senza presentare voci o supposizioni come fatti.','Per introdurre una fonte: secondo..., stando a..., da quanto riferito da... Per distinguere certezza e cautela: è stato confermato che, sembra che, non è ancora chiaro se. Per riportare informazioni: riferire che, sostenere che, precisare che + indicativo; per esprimere dubbio o possibilità: potrebbe trattarsi di + nome; sembra che + congiuntivo (Sembra che la notizia sia attendibile); non si può escludere che + congiuntivo (Non si può escludere che i dati siano incompleti). Dopo sembra che e non si può escludere che, usa il congiuntivo quando la frase esprime incertezza.  Usa connettivi di causa, contrasto e conseguenza per ricostruire il contesto.','Distingui una notizia verificata da una voce non confermata. Un titolo può essere fuorviante anche quando contiene un elemento vero. Attribuisci le dichiarazioni alla fonte e non trasformare una possibilità in una certezza.',[

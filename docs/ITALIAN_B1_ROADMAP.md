@@ -99,8 +99,11 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital; integradas.
-- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [ ] U33–U40: comunidad, consumo, presupuesto, relaciones y tareas integradas.
+- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [ ] U35–U40: presupuesto, relaciones personales y tareas integradas.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
 Para U31–U32 se consultaron AgID, *DigComp 2.2* (https://www.agid.gov.it/sites/agid/files/2024-05/digcomp_2.2_italiano.pdf), para competencias digitales, seguridad, resolución de problemas y accesibilidad; e ISTAT, *Ambiente urbano — Anno 2024* (https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/) e *Incidenti stradali in Italia — 2025* (https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2025/), para movilidad, transporte público e infraestructuras. Las fuentes orientan dominios comunicativos, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.
+
+
+Para U33–U34 se consultaron ISTAT, *Il volontariato in Italia — Anno 2023* (https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/) y *Giornata della solidarietà* (https://www.istat.it/infografiche/giornata-della-solidarieta/), para participación comunitaria y voluntariado; y AGCM, *Per i consumatori* (https://agcm.it/per-i-consumatori/index) y *Diritto alla trasparenza* (https://convienesaperlo.agcm.it/diritto/diritto-alla-trasparenza/), para publicidad y transparencia de la información comercial. Las fuentes orientan los dominios, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.

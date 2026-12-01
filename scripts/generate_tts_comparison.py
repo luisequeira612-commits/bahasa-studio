@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Generate temporary multilingual TTS comparison samples in GitHub Actions only."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "audio-samples" / "multilingual"
+CACHE = Path(os.environ.get("HF_HOME", "/tmp/guardi-tts-cache"))
+CACHE.mkdir(parents=True, exist_ok=True)
+
+PHRASES = {
+    "en": [
+        "Good morning. How are you today?",
+        "Hello, my name is Ana. It is nice to meet you.",
+        "Thank you very much for your help.",
+        "I would like a glass of water, please.",
+        "One, two, three, ten, twenty, one hundred.",
+        "The train leaves at seven thirty tomorrow morning.",
+        "I have been learning English for six months.",
+        "Could you tell me where the nearest pharmacy is?",
+        "The weather is beautiful today, but it might rain later.",
+        "She thought the thorough explanation was particularly useful.",
+        "The squirrel quickly climbed the tree near the railway station.",
+        "I need to schedule an appointment for Thursday afternoon.",
+        "Although the project was delayed, we eventually found a practical solution.",
+        "Three hundred and thirty-three people attended the international conference.",
+        "Worcestershire, comfortable, rural, world, clothes, and thoroughly.",
+    ],
+    "it": [
+        "Buongiorno, come stai oggi?",
+        "Ciao, mi chiamo Anna. Piacere di conoscerti.",
+        "Grazie mille per il tuo aiuto.",
+        "Vorrei un bicchiere d'acqua, per favore.",
+        "Uno, due, tre, dieci, venti, cento.",
+        "Il treno parte alle sette e trenta domani mattina.",
+        "Studio l'italiano da sei mesi.",
+        "Potrebbe dirmi dov'è la farmacia più vicina?",
+        "Oggi il tempo è bellissimo, ma più tardi potrebbe piovere.",
+        "Gli gnocchi e il ghiaccio sono difficili da pronunciare?",
+        "La famiglia ha scelto un itinerario attraverso la campagna.",
+        "Devo fissare un appuntamento per giovedì pomeriggio.",
+        "Sebbene il progetto fosse in ritardo, abbiamo trovato una soluzione concreta.",
+        "Trecentotrentatré persone hanno partecipato alla conferenza internazionale.",
+        "Acquazzone, scioglilingua, chiacchierare, ghiacciato, eccezionale.",
+    ],
+    "fr": [
+        "Bonjour, comment allez-vous aujourd'hui ?",
+        "Salut, je m'appelle Anne. Enchantée de vous rencontrer.",
+        "Merci beaucoup pour votre aide.",
+        "Je voudrais un verre d'eau, s'il vous plaît.",
+        "Un, deux, trois, dix, vingt, cent.",
+        "Le train part à sept heures et demie demain matin.",
+        "J'apprends le français depuis six mois.",
+        "Pourriez-vous me dire où se trouve la pharmacie la plus proche ?",
+        "Il fait très beau aujourd'hui, mais il pourrait pleuvoir plus tard.",
+        "Les yeux bleus de cette vieille dame brillent sous la pluie.",
+        "Le serrurier a soigneusement réparé la serrure de la vieille maison.",
+        "Je voudrais prendre rendez-vous jeudi après-midi.",
+        "Bien que le projet ait pris du retard, nous avons trouvé une solution pratique.",
+        "Trois cent trente-trois personnes ont assisté à la conférence internationale.",
+        "Écureuil, accueillant, serrurerie, bouilloire, vraisemblablement.",
+    ],
+}
+
+KOKORO = {
+    "en": [("af_bella", "English US · af_bella", "a"),
+           ("bf_emma", "English UK · bf_emma", "b")],
+    "it": [("if_sara", "Italiano · if_sara", "i"),
+           ("im_nicola", "Italiano · im_nicola", "i")],
+    "fr": [("ff_siwis", "Français · ff_siwis", "f")],
+}
+PIPER = {
+    "en": [("en_US-joe-medium", "English US · joe", "en/en_US/joe/medium"),
+           ("en_GB-alba-medium", "English UK · alba", "en/en_GB/alba/medium")],
+    "it": [("it_IT-paola-medium", "Italiano · paola", "it/it_IT/paola/medium")],
+    "fr": [("fr_FR-siwis-medium", "Français · siwis", "fr/fr_FR/siwis/medium")],
+}
+MMS = {
+    "en": "facebook/mms-tts-eng",
+    "it": "facebook/mms-tts-ita",
+    "fr": "facebook/mms-tts-fra",
+}
+
+def slug(value: str) -> str:
+    return "".join(c.lower() if c.isalnum() else "-" for c in value).strip("-")
+
+def mp3_path(language: str, engine: str, voice: str, index: int) -> Path:
+    return OUT / "audio" / language / engine / slug(voice) / f"{index:02d}.mp3"
+
+def encode(wav: Path, mp3: Path) -> None:
+    mp3.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(wav), "-ac", "1", "-ar", "24000",
+        "-c:a", "libmp3lame", "-b:a", "48k", str(mp3)
+    ], check=True)
+
+def generate_kokoro(records: list[dict]) -> None:
+    from kokoro import KPipeline
+    pipelines = {}
+    for language, voices in KOKORO.items():
+        for voice, label, lang_code in voices:
+            pipeline = pipelines.setdefault(lang_code, KPipeline(lang_code=lang_code))
+            for index, text in enumerate(PHRASES[language], 1):
+                target = mp3_path(language, "kokoro", voice, index)
+                if target.exists():
+                    continue
+                chunks = []
+                for _, _, audio in pipeline(text, voice=voice, speed=1):
+                    chunks.append(audio.cpu().numpy() if hasattr(audio, "cpu") else np.asarray(audio))
+                if not chunks:
+                    raise RuntimeError(f"Kokoro returned empty audio: {language}/{voice}/{index}")
+                wav = target.with_suffix(".wav")
+                sf.write(wav, np.concatenate(chunks), 24000)
+                encode(wav, target)
+                wav.unlink(missing_ok=True)
+                records.append({"language": language, "phrase": index, "text": text,
+                                "engine": "Kokoro-82M", "voice": label,
+                                "file": target.relative_to(OUT).as_posix(),
+                                "license": "Model Apache-2.0; voice dataset terms must be checked separately"})
+
+def generate_piper(records: list[dict]) -> None:
+    from huggingface_hub import hf_hub_download
+    for language, voices in PIPER.items():
+        for model, label, folder in voices:
+            model_file = hf_hub_download("rhasspy/piper-voices", f"{folder}/{model}.onnx", revision="main")
+            for index, text in enumerate(PHRASES[language], 1):
+                target = mp3_path(language, "piper", model, index)
+                if target.exists():
+                    continue
+                wav = target.with_suffix(".wav")
+                subprocess.run(["piper", "--model", model_file, "--output_file", str(wav)],
+                               input=text, text=True, check=True)
+                encode(wav, target)
+                wav.unlink(missing_ok=True)
+                records.append({"language": language, "phrase": index, "text": text,
+                                "engine": "Piper", "voice": label,
+                                "file": target.relative_to(OUT).as_posix(),
+                                "license": "See the exact Piper voice MODEL_CARD and training-base chain"})
+
+def generate_mms(records: list[dict]) -> None:
+    import torch
+    from transformers import AutoTokenizer, VitsModel
+    for language, model_id in MMS.items():
+        tokenizer = AutoTokenizer.from_pretrained(model_id)
+        model = VitsModel.from_pretrained(model_id).to("cpu").eval()
+        rate = int(model.config.sampling_rate)
+        for index, text in enumerate(PHRASES[language], 1):
+            target = mp3_path(language, "mms", model_id.rsplit("-", 1)[-1], index)
+            if target.exists():
+                continue
+            inputs = tokenizer(text, return_tensors="pt")
+            with torch.inference_mode():
+                audio = model(**inputs).waveform[0].cpu().numpy()
+            wav = target.with_suffix(".wav")
+            sf.write(wav, audio, rate)
+            encode(wav, target)
+            wav.unlink(missing_ok=True)
+            records.append({"language": language, "phrase": index, "text": text,
+                            "engine": "MMS-TTS", "voice": model_id,
+                            "file": target.relative_to(OUT).as_posix(),
+                            "license": "CC BY-NC 4.0"})
+
+def main() -> None:
+    started = time.monotonic()
+    OUT.mkdir(parents=True, exist_ok=True)
+    records: list[dict] = []
+    generate_kokoro(records)
+    generate_piper(records)
+    generate_mms(records)
+    records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"]))
+    (OUT / "samples.json").write_text(json.dumps({
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "elapsed_seconds": round(time.monotonic() - started, 1),
+        "count": len(records),
+        "records": records
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    total = sum(p.stat().st_size for p in (OUT / "audio").rglob("*.mp3"))
+    print(f"Generated {len(records)} sample records; MP3 total {total} bytes; "
+          f"elapsed {time.monotonic() - started:.1f}s")
+
+if __name__ == "__main__":
+    main()

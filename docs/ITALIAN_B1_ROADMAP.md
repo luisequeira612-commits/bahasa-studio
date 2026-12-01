@@ -100,7 +100,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
 - [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; PR #1178 fusionada.\n- [x] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica (en preparación, PR apilada).
-- [ ] U41–U50: subordinación, registro y tareas integradas.
+- [x] U41–U42: motivos, causas, deseos y opiniones (en preparación).\n- [x] U43–U44: relaciones temporales y organización del discurso (en preparación).\n- [x] U45–U46: registro, cortesía y estrategias de comprensión oral (audio pendiente) (en preparación).\n- [x] U47–U48: comprensión lectora y escritura (en preparación).\n- [x] U49–U50: presentación, debate y proyecto integrado (en preparación).
 
 
 ## U31–U32 — Fonti orientative
@@ -117,3 +117,12 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U37–U38: ISTAT, *Famiglie e soggetti sociali* (https://www.istat.it/informazioni-sulla-rilevazione/famiglia-e-soggetti-sociali-anno-2024/), para familias y generaciones.
 - U39–U40: ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* (https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/) y *La partecipazione politica in Italia — Anno 2024* (https://www.istat.it/comunicato-stampa/la-partecipazione-politica-in-italia-anno-2024/), para movilidad y participación cívica.
 - Las fuentes orientan los dominios, no certifican cada lema, la naturalidad ni el nivel MCER. Las 96 entradas U33–U40 permanecen `not_checked`.
+
+
+## U41–U50 — Descriptores y fuentes orientativas
+
+- U41–U42: Treccani, [uso del congiuntivo](https://www.treccani.it/enciclopedia/uso-del-prontuario-congiuntivo_%28Enciclopedia-dell%27Italiano%29/), para subordinación y modo verbal.
+- U43–U44: Council of Europe, [CEFR Companion Volume 2020](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions), para coherencia, organización y mediación textual.
+- U45–U46: CEFR Companion Volume, escalas de interacción, comprensión oral y adecuación sociolingüística; U46 contiene estrategias y diálogos transcritos, pero aún no archivos de audio.
+- U47–U48: CEFR Companion Volume, escalas de comprensión lectora y producción escrita (https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4).
+- U49–U50: CEFR Companion Volume, producción oral, interacción, mediación y tareas integradas. Las fuentes orientan el diseño; no certifican por sí solas el nivel MCER ni sustituyen evaluación independiente.

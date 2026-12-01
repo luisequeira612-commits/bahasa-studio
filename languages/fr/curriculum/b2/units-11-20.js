@@ -8,7 +8,7 @@ const make=(d)=>{
  const mc=i=>({vocabId:vocab[i].id,type:'mc',prompt:'¿Qué expresa «'+vocab[i].target+'» en este contexto?',options:[vocab[i].esp,vocab[(i+1)%12].esp,vocab[(i+2)%12].esp],answer:0,explanation:'Relaciona la expresión con su función contextual.'});
  const ord=i=>{const correctOrder=examples[i].fr.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:vocab[i].id,type:'order',prompt:'Ordena las palabras para expresar «'+vocab[i].esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Reconstruye una frase francesa coherente.'};};
  const wr=i=>({vocabId:vocab[i].id,type:'write',prompt:'Rédige une phrase qui emploie «'+vocab[i].target+'» dans une analyse nuancée.',hint:'Situe l’expression dans un raisonnement et précise sa portée.',modelAnswer:examples[i].fr+' Cette observation doit toutefois être replacée dans son contexte.',explanation:'Le modèle est une réponse possible; d’autres formulations correctes sont acceptées.'});
- const groups=[[0,1],[2,3],[4,5],[6,7],[8,9,10,11]],reviews=[[],[0],[2],[4],[6,7]];
+ const groups=[[0,1],[2,3],[4,5],[6,7],[8,9,10,11]],reviews=[[],[0],[2],[4],[6]];
  const lessons=groups.map((fresh,i)=>({title:'Leçon '+(i+1)+' : '+d.focus[i],objective:'Analyser '+d.focus[i].toLocaleLowerCase('fr')+' et mobiliser les expressions du thème avec précision.',grammar:d.grammar+' Focus : '+d.focus[i]+'.',vocabIds:fresh.map(k=>vocab[k].id),reviewVocabIds:reviews[i].map(k=>vocab[k].id),exercises:[tr(fresh[0]),mc(reviews[i][0]??fresh[1])]}));
  const exercises=[tr(0),tr(1),tr(2),tr(3),mc(4),mc(5),mc(6),ord(7),ord(8),ord(9),wr(10),wr(11)];
  return {unitNumber:n,id:'fr_b2_u'+n,title:d.title,desc:d.desc,grammar:d.grammar,trap:d.trap,vocab,lessons,exercises};

@@ -1,3 +1,7 @@
+## 2026-12-01 — BS-ADS: duplicados de ejercicios entre ámbitos en preparación
+- Nueva mejora en `unit-contract-validator.mjs`: advertir ejercicios idénticos dentro de `unit.exercises` y entre la lista de unidad y las lecciones, sin penalizar repetición entre lecciones distintas. Añadida prueba; rama `fix/bs-ads-exercise-duplicate-scope-20261201`, pendiente CI/PR.
+- Sin cambios curriculares/runtime/almacenamiento/dependencias; warnings no bloqueantes.
+
 ## 2026-11-30 — BS-ADS: PR #1136 integrada; siguiente control léxico en preparación
 - #1136 fusionada: sincroniza el historial #1127–#1135 en MEMORY.md y docs/WORK_STATE.md. Merge `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`; regresión PR 110 pasos success, calidad 10/10 y TypeScript 8/8.
 - #1137 integrada por squash (`eb745a83f562c60d902284672ea5c66e67a0309c`): `BATCH_CURRENT_VOCAB_CONTEXT` bloquea vocabulario introducido por la propia unidad cuando se declara previo/conocido. CI del HEAD: Regression 113/113, calidad 10/10 y TypeScript 8/8; sin revisiones/hilos. No se encontraron workflows post-merge asociados al commit.

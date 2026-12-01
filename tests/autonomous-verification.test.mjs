@@ -285,6 +285,26 @@ test("unit-contract warns only on exact duplicate exercises within the same less
   assert.equal(acrossReport.issues.some((item) => item.code === "LESSON_EXERCISE_DUPLICATE"), false);
 });
 
+test("unit-contract warns on exact duplicate exercises within the unit scope and across unit/lesson scopes", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.exercises.push(structuredClone(candidate.exercises[0]));
+  candidate.lessons[0].exercises.push(structuredClone(candidate.exercises[1]));
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const unitDuplicates = report.issues.filter(item => item.code === "UNIT_EXERCISE_DUPLICATE");
+  const crossScopeDuplicates = report.issues.filter(item => item.code === "UNIT_EXERCISE_DUPLICATE_ACROSS_SCOPES");
+  assert.equal(report.summary.errors, 0, JSON.stringify(report.issues));
+  assert.equal(unitDuplicates.length, 1);
+  assert.equal(unitDuplicates[0].path, "unit.exercises[14]");
+  assert.equal(crossScopeDuplicates.length, 1);
+  assert.equal(crossScopeDuplicates[0].path, "unit.lessons[0].exercises[1]");
+
+  const repeatedAcrossLessons = authoringUnit();
+  repeatedAcrossLessons.lessons[1].exercises = structuredClone(repeatedAcrossLessons.lessons[0].exercises);
+  const repeatedReport = validateUnitContract(authoringProposal({ unit: repeatedAcrossLessons }));
+  assert.equal(repeatedReport.issues.some(item => item.code === "UNIT_EXERCISE_DUPLICATE_ACROSS_SCOPES"), false);
+});
+
 test("unit-contract ignores missing or blank lesson objectives instead of inventing duplicates", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

@@ -236,6 +236,18 @@ export function validateUnitContract(proposal) {
 
   const lessonTitles = new Set();
   const lessonObjectives = new Set();
+  const unitExerciseFingerprints = new Set();
+  for (const [index, exercise] of (Array.isArray(unit.exercises) ? unit.exercises : []).entries()) {
+    if (!isRecord(exercise)) continue;
+    const fingerprint = stableJson(exercise);
+    if (unitExerciseFingerprints.has(fingerprint)) {
+      addIssue(issues, "warning", "UNIT_EXERCISE_DUPLICATE",
+        "unit.exercises[" + index + "]",
+        "El ejercicio repite exactamente otro ejercicio de la lista de unidad; comprueba si la repetición es intencional.");
+    } else {
+      unitExerciseFingerprints.add(fingerprint);
+    }
+  }
   for (const [index, lesson] of (Array.isArray(unit.lessons) ? unit.lessons : []).entries()) {
     if (!isRecord(lesson)) continue;
 
@@ -261,6 +273,11 @@ export function validateUnitContract(proposal) {
     for (const [exerciseIndex, exercise] of (Array.isArray(lesson.exercises) ? lesson.exercises : []).entries()) {
       if (!isRecord(exercise)) continue;
       const fingerprint = stableJson(exercise);
+      if (unitExerciseFingerprints.has(fingerprint)) {
+        addIssue(issues, "warning", "UNIT_EXERCISE_DUPLICATE_ACROSS_SCOPES",
+          "unit.lessons[" + index + "].exercises[" + exerciseIndex + "]",
+          "El ejercicio es idéntico a uno de la lista de unidad; comprueba si se está contabilizando dos veces.");
+      }
       if (lessonExerciseFingerprints.has(fingerprint)) {
         addIssue(issues, "warning", "LESSON_EXERCISE_DUPLICATE",
           "unit.lessons[" + index + "].exercises[" + exerciseIndex + "]",

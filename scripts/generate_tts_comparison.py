@@ -104,6 +104,15 @@ PIPER_LICENSES = {
     "fr_FR-siwis-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
 }
 
+# The pilot intentionally limits synthesis to one voice per engine/language
+# and three representative phrases per language. Production audio is untouched.
+if os.environ.get("GUARDI_TTS_PILOT") == "1":
+    PHRASES = {language: phrases[:3] for language, phrases in PHRASES.items()}
+    KOKORO = {language: voices[:1] for language, voices in KOKORO.items()}
+    PIPER = {language: voices[:1] for language, voices in PIPER.items()}
+
+
+
 def slug(value: str) -> str:
     return "".join(c.lower() if c.isalnum() else "-" for c in value).strip("-")
 
@@ -219,8 +228,11 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
-    if len(records) != 720:
-        raise RuntimeError(f"Expected 720 encoded files (12 voices x 15 phrases x 4 formats), got {len(records)}")
+    expected = sum(len(voices) * len(PHRASES[language]) * 4 for language, voices in KOKORO.items())
+    expected += sum(len(voices) * len(PHRASES[language]) * 4 for language, voices in PIPER.items())
+    expected += sum(len(PHRASES[language]) * 4 for language in MMS)
+    if len(records) != expected:
+        raise RuntimeError(f"Expected {expected} encoded files for selected comparison set, got {len(records)}")
     records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"], r["format"], r["bitrate_kbps"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U14
+
+- U13 tecnología/innovación; U14 medios/información. Borrador U1–U14 con cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- 168 entradas `not_checked`; BS-ADS no equivale a certificación lingüística. Manifiesto `draft:true`, italiano `available:false`.
+- Siguiente: U15–U16. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U12
 
 - U11 comunicación profesional/negociación; U12 educación/aprendizaje/conocimiento. Borrador acumulado U1–U12 con cinco lecciones, 12 términos y 22 ejercicios por unidad.

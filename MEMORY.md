@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U38
+
+- U37 emergencias/comunicación pública; U38 demografía/welfare. Borrador U1–U38 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 456 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U39–U40. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U36
 
 - U35 IA/automatización; U36 ciberseguridad/privacidad. Borrador U1–U36 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

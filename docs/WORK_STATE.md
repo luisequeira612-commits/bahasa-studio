@@ -1,9 +1,9 @@
-## 2026-12-01 — BS-ADS: cobertura mínima por lección en preparación
+## 2026-12-01 — BS-ADS: PR #1140 integrada; cobertura mínima por lección
 
-- Rama `fix/bs-ads-empty-lesson-exercises-20261201`, basada en `main` tras PR #1139 (`ff05ea6f291930ce61b46ff38db9d9b2b5174a10`).
-- El contrato de unidad ahora exige al menos un ejercicio propio en cada lección explícita; las unidades con 5–6 lecciones ya no pueden concentrar los 14–22 ejercicios únicamente en el nivel superior dejando lecciones vacías.
-- Error `LESSON_EXERCISES_MISSING` para arrays ausentes o vacíos; prueba ambas variantes. Pendiente CI/PR.
-- Sin cambios curriculares, runtime, almacenamiento, dependencias ni publicación.
+- PR [#1140](https://github.com/luisequeira612-commits/bahasa-studio/pull/1140) fusionada por squash en `75b93e67a2e05364153eb0ec1456e39e06f23754`.
+- `unit-contract-validator.mjs` emite el error `LESSON_EXERCISES_MISSING` si una lección explícita no contiene al menos un ejercicio propio (array ausente o vacío), aunque la unidad cumpla el total global de 14–22 ejercicios.
+- Tests cubren ambos casos y mantienen válidos los fixtures del motor de reparación y del loop autónomo. CI del HEAD `380104d1ba1859242f8d395b054aa94ddb536245`: Regression 113/113, Offline quality 10/10 y TypeScript 8/8; sin revisiones/hilos. Post-merge: TypeScript 8/8, Offline quality 10/10 y Pages success; regresión completa en ejecución al preparar esta sincronización.
+- Sin cambios de contenido curricular existente, runtime, IndexedDB, backup JSON v3, dependencias ni publicación automática.
 
 ## 2026-12-01 — BS-ADS: detección de ejercicios duplicados entre ámbitos en preparación
 

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U19–U20 preparados
+
+- U19 investigación, datos y método científico; U20 cultura, patrimonio e identidad.
+- Manifiesto acumulado U1–U20/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 20 unidades. Las 240 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U21–U22.
+
 ## 2026-12-01 — Italiano B2 U17–U18 preparados
 
 - U17 ambiente, clima y transición ecológica; U18 derecho, instituciones y ciudadanía.

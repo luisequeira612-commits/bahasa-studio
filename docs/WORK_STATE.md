@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U23–U24 preparados
+
+- U23 ciudad, planificación y transformaciones urbanas; U24 desigualdades, inclusión y políticas sociales.
+- Manifiesto acumulado U1–U24/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 24 unidades. Las 288 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U25–U26.
+
 ## 2026-12-01 — Italiano B2 U21–U22 preparados
 
 - U21 migración, movilidad y sociedad multicultural; U22 turismo, territorio y desarrollo local.

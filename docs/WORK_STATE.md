@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U47–U48 preparados
+
+- U47 comunicación organizativa y gestión del cambio; U48 diseño, innovación y evaluación de proyectos.
+- Manifiesto acumulado U1–U48/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS trabaja en lotes de máximo 20 propuestas con contexto acumulativo. Las 576 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U49–U50 (repaso integrado y desempeño B2).
+
 ## 2026-12-01 — Italiano B2 U45–U46 preparados
 
 - U45 lengua, variación e identidad social; U46 cine, audiovisual y lenguajes narrativos.

@@ -1,3 +1,12 @@
+## 2026-12-01 — Italiano B1 U33–U40 en revisión
+
+- Rama limpia `curriculum/italian-b1-u33-u40-clean-20261201`, basada directamente en <code>main</code> después de integrar U31–U32 y sincronizar la documentación. La PR #1181 anterior estaba en una base desactualizada; se cerrará como supersedida al abrir la PR limpia.
+- U33–U40 cubren comunidad y voluntariado, consumo y publicidad, presupuesto y servicios, relaciones personales, emociones, familia y generaciones, migración e interculturalidad y participación ciudadana. Cuatro bloques de dos unidades; cada unidad tiene cinco lecciones, 12 términos candidatos y 16 ejercicios de cuatro modalidades.
+- El manifiesto llega a U1–U40/50, pero permanece `draft:true`; italiano `available:false`. Las 96 entradas nuevas siguen `not_checked` y requieren revisión lingüística humana.
+- La PR anterior #1181 detectó tres expectativas de manifiesto obsoletas (U34/U36/U38); la rama limpia sincroniza las pruebas con U1–U40 sin debilitar validadores. CI de la rama limpia pendiente; no fusionar hasta regresión, calidad offline y TypeScript verdes.
+- Fuentes: ISTAT sobre voluntariado, familias, migrazione y participación política; AGCM sobre información al consumidor; Dipartimento per l’educazione finanziaria sobre presupuesto y decisiones financieras. Orientan los dominios, no certifican naturalidad ni nivel MCER; ejemplos originales.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
+
 ## 2026-12-01 — Italiano B1 U31–U32 integradas; U33–U34 en preparación
 
 - PR [#1178](https://github.com/luisequeira612-commits/bahasa-studio/pull/1178) fusionada por squash en <code>main</code>: merge commit `4bcf08c98b1af619586f64d953de196c2e9fd493`; <code>main</code> verificado en el mismo SHA.

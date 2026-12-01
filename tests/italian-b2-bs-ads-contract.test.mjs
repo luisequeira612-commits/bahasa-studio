@@ -10,11 +10,12 @@ import "../languages/it/curriculum/b2/units-13-14.js";
 import "../languages/it/curriculum/b2/units-15-16.js";
 import "../languages/it/curriculum/b2/units-17-18.js";
 import "../languages/it/curriculum/b2/units-19-20.js";
+import "../languages/it/curriculum/b2/units-21-22.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U20 as one ordered cumulative batch", () => {
+test("BS-ADS validates Italian B2 U1-U22 as one ordered cumulative batch", () => {
   const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
-  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units, ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units, ...blocks["13-14"].units, ...blocks["15-16"].units, ...blocks["17-18"].units, ...blocks["19-20"].units];
+  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units, ...blocks["07-08"].units, ...blocks["09-10"].units, ...blocks["11-12"].units, ...blocks["13-14"].units, ...blocks["15-16"].units, ...blocks["17-18"].units, ...blocks["19-20"].units, ...blocks["21-22"].units];
   const previous = [];
   const proposals = units.map(unit => {
     const context = {
@@ -29,8 +30,8 @@ test("BS-ADS validates Italian B2 U1-U20 as one ordered cumulative batch", () =>
   });
   assert.equal(report.status, "valid",
     JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
-  assert.equal(report.subject.proposalCount, 20);
-  assert.equal(report.unitReports.length, 20);
+  assert.equal(report.subject.proposalCount, 22);
+  assert.equal(report.unitReports.length, 22);
   assert.equal(report.summary.errors, 0);
   assert.ok(report.summary.warnings > 0,
     "not_checked vocabulary should remain visible for human review");

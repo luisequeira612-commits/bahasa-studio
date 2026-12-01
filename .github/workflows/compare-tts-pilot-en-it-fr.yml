@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      HF_HOME: ${{ runner.temp }}/guardi-tts-cache
-      TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
+      HF_HOME: /tmp/guardi-tts-cache
+      TORCH_HOME: /tmp/guardi-tts-cache/torch
       HF_HUB_DISABLE_TELEMETRY: "1"
       PIP_NO_CACHE_DIR: "1"
       GUARDI_TTS_PILOT: "1"

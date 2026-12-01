@@ -60,6 +60,8 @@ const unit28=make(28,'Ambiente e sostenibilità','Descrivi problemi ambientali v
 [9,'Propón una iniciativa ambiental para tu barrio y explica quién podría participar.','Usa promuovere iniziative per la tutela dell’ambiente.','Il quartiere potrebbe promuovere iniziative per la tutela dell’ambiente, coinvolgendo le scuole, le famiglie e i negozi della zona.'],
 [11,'Describe una solución concreta para mejorar la gestión de residuos en tu barrio.','Usa proporre una soluzione concreta per il quartiere.','I residenti potrebbero proporre una soluzione concreta per il quartiere, organizzando punti di raccolta e incontri informativi per contribuire alla riduzione dei rifiuti.']
 ]);
+// Explicit unit-level practice for the eleventh lexical item; keep the 16-exercise contract.
+unit28.exercises[12]={vocabId:unit28.vocab[10].id,type:'write',prompt:'Spiega come una famiglia può contribuire a ridurre i rifiuti.',hint:'Usa contribuire alla riduzione dei rifiuti e cita un comportamento concreto.',modelAnswer:'Ogni famiglia può contribuire alla riduzione dei rifiuti riutilizzando gli oggetti, separando i materiali e limitando gli imballaggi.',explanation:'Il modello è una risposta possibile, non l’unica.'};
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B1=root.GUARDI_CURRICULUM_BLOCKS.it.B1||{};

@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital; integradas.
-- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [x] U35–U36: presupuesto y servicios; relaciones personales y convivencia (en preparación, PR apilada).\n- [x] U37–U38: emociones y gestión de situaciones difíciles; familia y generaciones (en preparación, PR apilada).\n- [x] U39–U40: viajes, migración e interculturalidad; participación ciudadana (en preparación, PR apilada).\n- [ ] U41–U50: bloques finales, integración y evaluación.
+- [x] U31–U32: tecnología en la vida quotidiana; città, mobilità e servizi (en preparación, PR apilada).\n- [x] U33–U34: comunidad y voluntariado; consumo y publicidad (en preparación, PR apilada).\n- [x] U35–U36: presupuesto y servicios; relaciones personales y convivencia (en preparación, PR apilada).\n- [x] U37–U38: emociones y gestión de situaciones difíciles; familia y generaciones (en preparación, PR apilada).\n- [x] U39–U40: viajes, migración e interculturalidad; participación ciudadana (en preparación, PR apilada).\n- [x] U41–U42: motivos, causas, deseos y opiniones (en preparación).\n- [x] U43–U44: relaciones temporales y organización de explicaciones (en preparación).\n- [x] U45–U46: registro, cortesía y estrategias de comprensión oral (audio pendiente) (en preparación).\n- [x] U47–U48: comprensión lectora y escritura (en preparación).\n- [x] U49–U50: presentación, debate y proyecto integrado (en preparación).
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 
@@ -116,3 +116,12 @@ Para U37–U38 se consultaron ISTAT, *Chi trova un amico…* (https://www.istat.
 
 
 Para U39–U40 se consultaron ISTAT, *Migrazioni interne e internazionali della popolazione residente — Anni 2024/2025* (https://www.istat.it/comunicato-stampa/migrazioni-interne-e-internazionali-della-popolazione-residente-anni-2024-2025/), para movilidad y experiencias de traslado; e ISTAT, *La partecipazione politica in Italia — Anno 2024* (https://www.istat.it/comunicato-stampa/la-partecipazione-politica-in-italia-anno-2024/), para participación cívica, peticiones y consultas. Las fuentes orientan los dominios, no certifican cada lema ni el nivel MCER. Consultadas el 1 dic 2026.
+
+
+## U41–U50 — Descriptores y fuentes orientativas
+
+- U41–U42: Treccani, [uso del congiuntivo](https://www.treccani.it/enciclopedia/uso-del-prontuario-congiuntivo_%28Enciclopedia-dell%27Italiano%29/), para subordinación y modo verbal.
+- U43–U44: Council of Europe, [CEFR Companion Volume 2020](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions), para coherencia, organización y mediación textual.
+- U45–U46: CEFR Companion Volume, escalas de interacción, comprensión oral y adecuación sociolingüística; U46 contiene estrategias y diálogos transcritos, pero aún no archivos de audio.
+- U47–U48: CEFR Companion Volume, escalas de comprensión lectora y producción escrita (https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4).
+- U49–U50: CEFR Companion Volume, producción oral, interacción, mediación y tareas integradas. Las fuentes orientan el diseño; no certifican por sí solas el nivel MCER ni sustituyen evaluación independiente.

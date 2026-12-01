@@ -1,0 +1,67 @@
+(function(root){
+'use strict';
+const make=(n,title,desc,grammar,trap,rows,defs,writes)=>{
+ const vocab=rows.map((x,i)=>({id:'it_b1_u'+n+'_v'+String(i+1).padStart(2,'0'),target:x[0],esp:x[1],ex:x[2],exEsp:x[3],verification:{status:'not_checked',sources:[]}}));
+ const tr=i=>({vocabId:vocab[i].id,type:'translate_es_target',prompt:'Traduce al italiano: «'+vocab[i].esp+'».',answer:vocab[i].target,answerLanguage:'it',explanation:'Conserva el sentido y el registro.'});
+ const mc=i=>({vocabId:vocab[i].id,type:'mc',prompt:'¿Qué significa «'+vocab[i].target+'»?',options:[vocab[i].esp,vocab[(i+1)%12].esp,vocab[(i+2)%12].esp],answer:0,explanation:'Relaciona la expresión con su contexto.'});
+ const ord=i=>{const correctOrder=vocab[i].ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:vocab[i].id,type:'order',prompt:'Ordena las palabras para expresar «'+vocab[i].esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye una frase italiana natural.'};};
+ const wr=(i,p,h,a)=>({vocabId:vocab[i].id,type:'write',prompt:p,hint:h,modelAnswer:a,explanation:'El modelo es una respuesta posible, no la única.'});
+ const lessons=defs.map(d=>({title:d.t,objective:d.o,grammar:d.g,vocabIds:d.f.map(i=>vocab[i].id),reviewVocabIds:d.r.map(i=>vocab[i].id),exercises:[...d.f.map(tr),...d.r.map(mc),...(d.f.length<3?[mc(d.f[0])]:[])]}));
+ const exercises=[...[0,1,2,3].map(tr),...[4,5,6,7].map(mc),...[8,9,10,11].map(ord),...writes.map(x=>wr(...x))];
+ return {unitNumber:n,id:'it_b1_u'+n,title,desc,grammar,trap,vocab,lessons,exercises};
+};
+const unit45=make(45,'Registro e cortesia','Scegli forme di cortesia adeguate a situazioni formali e informali, formula richieste con tatto e adatta il tono al rapporto con l’interlocutore.','Per rivolgersi formalmente: Lei, La, Le e le forme verbali alla terza persona singolare. Per attenuare richieste: vorrei, potrebbe, sarebbe possibile e Le sarei grato/a. Per situazioni informali: tu, ti, potresti e ti va di. Per chiudere: cordiali saluti, a presto e grazie in anticipo secondo il contesto.','Non confondere la cortesia con la distanza obbligatoria: scegli Lei o tu in base al rapporto, al contesto e alle convenzioni dell’ambiente. Mantieni coerenti pronomi e forme verbali; non passare da Lei a tu nella stessa comunicazione senza motivo.',[
+['rivolgersi a qualcuno usando il Lei','dirigirse a alguien usando el tratamiento formal Lei','In un ufficio è spesso opportuno rivolgersi a qualcuno usando il Lei.','En una oficina suele ser adecuado dirigirse a alguien usando el tratamiento formal Lei.'],
+['dare del tu a un collega','tutear a un compañero de trabajo','Nel nostro gruppo è normale dare del tu a un collega.','En nuestro grupo es normal tutear a un compañero de trabajo.'],
+['formulare una richiesta in modo cortese','formular una solicitud de manera cortés','Vorrei formulare una richiesta in modo cortese.','Quisiera formular una solicitud de manera cortés.'],
+['attenuare una richiesta con il condizionale','suavizar una solicitud con el condicional','Potrebbe aiutarmi? è un modo per attenuare una richiesta con il condizionale.','¿Podría ayudarme? es una forma de suavizar una solicitud con el condicional.'],
+['aprire un messaggio con una formula di cortesia','abrir un mensaje con una fórmula de cortesía','È buona norma aprire un messaggio con una formula di cortesia.','Es buena práctica abrir un mensaje con una fórmula de cortesía.'],
+['concludere una comunicazione formale','cerrar una comunicación formal','È importante concludere una comunicazione formale con una formula adatta.','La carta debe cerrar una comunicación formal con una fórmula adecuada.'],
+['segnalare un errore con tatto','señalar un error con tacto','Vorrei segnalare un errore con tatto, senza mettere in difficoltà il collega.','Quisiera señalar un error con tacto, sin poner en una situación incómoda al compañero.'],
+['chiedere conferma senza insistere','pedir confirmación sin insistir','Le scrivo per chiedere conferma senza insistere.','Le escribo para pedir confirmación sin insistir.'],
+['declinare un invito con garbo','rechazar una invitación con amabilidad','Purtroppo devo declinare un invito con garbo perché ho già un impegno.','Lamentablemente tengo que rechazar una invitación con amabilidad porque ya tengo un compromiso.'],
+['scusarsi per il disturbo','disculparse por la molestia','Mi scuso per il disturbo e La ringrazio per il tempo.','Me disculpo por la molestia y le agradezco su tiempo.'],
+['ringraziare per la disponibilità','agradecer la disponibilidad','Desidero ringraziare per la disponibilità dimostrata.','Deseo agradecer la disponibilidad demostrada.'],
+['mantenere un tono professionale','mantener un tono profesional','Anche in una situazione difficile, è importante mantenere un tono professionale.','Incluso en una situación difícil, es importante mantener un tono profesional.']
+],[
+{t:'Lección 1: Elegir el tratamiento',o:'Distinguir cuándo utilizar Lei y cuándo utilizar tu.',g:'Lei requiere formas verbales de tercera persona; tu utiliza la segunda persona singular.',f:[0,1],r:[]},
+{t:'Lección 2: Formular peticiones',o:'Expresar una solicitud con fórmulas corteses y el condicional.',g:'Vorrei y potrebbe attenúan la petición; il condizionale presenta una posibilidad de manera menos directa.',f:[2,3],r:[0,1]},
+{t:'Lección 3: Abrir y cerrar mensajes',o:'Elegir fórmulas de inicio y cierre según el tipo de comunicación.',g:'È buona norma + infinitivo introduce una convención; la fórmula final depende del grado de formalidad.',f:[4,5],r:[2,3]},
+{t:'Lección 4: Corregir y pedir confirmación',o:'Señalar un error y solicitar información sin presionar al interlocutor.',g:'Vorrei + infinitivo suaviza una observación; senza + infinitivo indica una forma de actuar que se evita.',f:[6,7],r:[4,5]},
+{t:'Lección 5: Responder con cortesía',o:'Declinar una invitación, disculparse y mantener un tono profesional.',g:'Dovere + infinitivo expresa necesidad; desiderare di + infinitivo formula una intención formal.',f:[8,9,10,11],r:[6,7]}
+],[
+[8,'Rechaza una invitación de forma amable y explica brevemente el motivo.','Usa declinare un invito con garbo.','La ringrazio per l’invito, ma purtroppo devo declinare un invito con garbo perché ho già un impegno.'],
+[9,'Escribe una frase para disculparte por interrumpir una reunión.','Usa scusarsi per il disturbo.','Mi scuso per il disturbo; vorrei soltanto chiedere un chiarimento prima di continuare.'],
+[10,'Agradece a una persona por su ayuda y tiempo.','Usa ringraziare per la disponibilità.','Desidero ringraziare per la disponibilità e per il tempo che mi ha dedicato.'],
+[11,'Explica cómo responderías a un mensaje tenso en el trabajo.','Usa mantenere un tono professionale.','Anche se non condivido la decisione, cercherei di mantenere un tono professionale e di spiegare il mio punto di vista.']
+]);
+const unit46=make(46,'Comprendere conversazioni e messaggi','Allena strategie per seguire dialoghi e messaggi orali: cogli l’idea generale, individua dettagli, riconosci cambi di argomento e verifica le informazioni comprese.','Per ascoltare in modo strategico: anticipare il tema, prestare attenzione alle parole chiave, distinguere idea generale e dettagli, riconoscere il tono e annotare nomi, date e motivi. Per chiedere chiarimenti: potrebbe ripetere, intende dire che, se ho capito bene. Le attività testuali di questa bozza preparano le strategie; gli audio reali saranno aggiunti nella fase di produzione audio.','Questa unità non contiene ancora file audio: gli esercizi testuali allenano le strategie e la comprensione di dialoghi trascritti, ma non sostituiscono l’ascolto reale. Non presentare la sezione come ascolto completato finché l’audio non sarà disponibile.',[
+['cogliere il senso generale di un dialogo','captar el sentido general de un diálogo','Anche se non capisco ogni parola, cerco di cogliere il senso generale di un dialogo.','Aunque no entienda cada palabra, intento captar el sentido general de un diálogo.'],
+['individuare le informazioni essenziali','identificar la información esencial','Durante una telefonata, è importante individuare le informazioni essenziali.','Durante una llamada, es importante identificar la información esencial.'],
+['riconoscere un cambio di argomento','reconocer un cambio de tema','Un connettore può aiutare a riconoscere un cambio di argomento.','Un conector puede ayudar a reconocer un cambio de tema.'],
+['distinguere un’opinione da un dato','distinguir una opinión de un dato','Bisogna distinguere un’opinione da un dato verificabile.','Hay que distinguir una opinión de un dato verificable.'],
+['identificare il tono del parlante','identificar el tono del hablante','Il tono del parlante può indicare se sta scherzando o parlando seriamente.','El tono del hablante puede indicar si está bromeando o hablando en serio.'],
+['seguire le istruzioni nell’ordine indicato','seguir las instrucciones en el orden indicado','Per completare la procedura, bisogna seguire le istruzioni nell’ordine indicato.','Para completar el procedimiento, hay que seguir las instrucciones en el orden indicado.'],
+['capire il motivo di una telefonata','entender el motivo de una llamada','Dalle prime frasi è possibile capire il motivo di una telefonata.','A partir de las primeras frases es posible entender el motivo de una llamada.'],
+['ricostruire i passaggi di una conversazione','reconstruir los pasos de una conversación','Gli appunti aiutano a ricostruire i passaggi di una conversazione.','Los apuntes ayudan a reconstruir los pasos de una conversación.'],
+['prestare attenzione alle parole chiave','prestar atención a las palabras clave','Quando ascolto un’intervista, cerco di prestare attenzione alle parole chiave.','Cuando escucho una entrevista, intento prestar atención a las palabras clave.'],
+['chiedere di ripetere un’informazione','pedir que repitan una información','Se non ho capito, posso chiedere di ripetere un’informazione.','Si no he entendido, puedo pedir que repitan una información.'],
+['verificare di aver capito correttamente','comprobar que se ha entendido correctamente','Prima di agire, è meglio verificare di aver capito correttamente.','Antes de actuar, es mejor comprobar que se ha entendido correctamente.'],
+['prendere appunti durante un’intervista','tomar apuntes durante una entrevista','Prendo appunti durante un’intervista per ricordare i dettagli principali.','Tomo apuntes durante una entrevista para recordar los detalles principales.']
+],[
+{t:'Lección 1: Captar la idea general',o:'Identificar el tema principal de un diálogo aunque no se comprendan todas las palabras.',g:'Anche se + indicativo introduce una concesión; cercare di + infinitivo expresa una estrategia.',f:[0,1],r:[]},
+{t:'Lección 2: Seguir la estructura',o:'Reconocer cuándo cambia el tema y distinguir datos de opiniones.',g:'Può aiutare a + infinitivo presenta una estrategia; bisogna + infinitivo expresa necesidad.',f:[2,3],r:[0,1]},
+{t:'Lección 3: Interpretar la intención',o:'Utilizar el tono y el contexto para interpretar el mensaje.',g:'Potere + infinitivo expresa posibilidad; se + presente introduce una condición real.',f:[4,5],r:[2,3]},
+{t:'Lección 4: Reconstruir información',o:'Identificar el motivo de una llamada y ordenar los pasos de una conversación.',g:'Dalle prime frasi sitúa la información; aiutare a + infinitivo introduce el efecto de los apuntes.',f:[6,7],r:[4,5]},
+{t:'Lección 5: Verificar y tomar notas',o:'Pedir que repitan un dato y comprobar que la información se ha entendido.',g:'Chiedere di + infinitivo expresa una petición; prima di + infinitivo organiza la comprobación.',f:[8,9,10,11],r:[6,7]}
+],[
+[8,'Explica cómo seguirías una entrevista si no entiendes todas las palabras.','Usa prestare attenzione alle parole chiave.','Durante un’intervista cercherei di prestare attenzione alle parole chiave e di annotare i nomi e i dati più importanti.'],
+[9,'Pide a un interlocutor que repita un dato importante.','Usa chiedere di ripetere un’informazione.','Mi scusi, potrebbe ripetere un’informazione? Vorrei essere sicuro di aver capito correttamente.'],
+[10,'Explica cómo comprobarías una instrucción antes de actuar.','Usa verificare di aver capito correttamente.','Prima di agire, verificherei di aver capito correttamente tutte le istruzioni.'],
+[11,'Describe cómo tomarías notas durante una entrevista.','Usa prendere appunti durante un’intervista.','Prenderei appunti durante un’intervista, segnando le parole chiave e i passaggi principali della conversazione.']
+]);
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
+root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B1=root.GUARDI_CURRICULUM_BLOCKS.it.B1||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B1['45-46']={units:[unit45,unit46]};
+})(typeof window!=='undefined'?window:globalThis);

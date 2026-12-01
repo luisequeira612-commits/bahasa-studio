@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U18
+
+- U17 ambiente/clima/transición ecológica; U18 derecho/instituciones/ciudadanía. Borrador U1–U18, cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 216 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U19–U20. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U16
 
 - U15 economía/trabajo; U16 salud pública/bienestar/servicios. Borrador U1–U16, cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

@@ -42,16 +42,19 @@ test("BS-ADS validates Italian B2 U1-U50 in bounded ordered batches with cumulat
   let validated = 0;
   for (let offset = 0; offset < units.length; offset += 20) {
     const batchUnits = units.slice(offset, offset + 20);
-    const proposals = batchUnits.map(unit => ({
-      kind: "curriculum_unit",
-      language: "it",
-      level: "B2",
-      unit,
-      context: {
-        previousVocabIds: previous.map(word => word.id),
-        knownVocabIds: previous.map(word => word.id)
-      }
-    }));
+    const proposals = batchUnits.map((unit, index) => {
+      const known = [
+        ...previous,
+        ...batchUnits.slice(0, index).flatMap(priorUnit => priorUnit.vocab)
+      ].map(word => word.id);
+      return {
+        kind: "curriculum_unit",
+        language: "it",
+        level: "B2",
+        unit,
+        context: { previousVocabIds: known, knownVocabIds: known }
+      };
+    });
     const report = validateCurriculumBatch({
       kind: "bs_ads_curriculum_batch", language: "it", level: "B2", proposals
     });

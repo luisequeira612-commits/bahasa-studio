@@ -30,6 +30,6 @@ blocks:Object.freeze([
 {id:'47-48',path:'./languages/it/curriculum/b1/units-47-48.js',units:Object.freeze([47,48])},
 {id:'49-50',path:'./languages/it/curriculum/b1/units-49-50.js',units:Object.freeze([49,50])}
 ]),
-draft:true
+draft:true,available:false
 });
 })(typeof window!=='undefined'?window:globalThis);

@@ -61,6 +61,8 @@ const unit2=make(2,'Riformulare e riorganizzare un discorso','Riformula idee com
 [10,'Explica qué debe conservar una paráfrasis bien hecha.','Usa preservare il significato di fondo.','Una parafrasi efficace deve preservare il significato di fondo, anche quando cambia l’ordine delle informazioni o la struttura delle frasi.'],
 [11,'Describe cómo transformarías un mensaje informal en uno formal.','Usa passare da un registro colloquiale a uno formale.','Per passare da un registro colloquiale a uno formale, sostituirei le espressioni troppo dirette, chiarirei la richiesta e sceglierei formule di cortesia.']
 ]);
+unit1.lessons.forEach(l=>{l.reviewVocabIds=[];});
+unit2.lessons.forEach((l,i)=>{l.reviewVocabIds=i===0?[]:i===1?[unit1.vocab[0].id]:i===2?[unit1.vocab[2].id]:i===3?[unit1.vocab[4].id]:[unit1.vocab[6].id,unit1.vocab[7].id];});
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B2=root.GUARDI_CURRICULUM_BLOCKS.it.B2||{};

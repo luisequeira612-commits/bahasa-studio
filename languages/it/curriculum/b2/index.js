@@ -4,7 +4,7 @@ root.GUARDI_CURRICULUM_MANIFESTS=root.GUARDI_CURRICULUM_MANIFESTS||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it']=root.GUARDI_CURRICULUM_MANIFESTS['it']||{};
 root.GUARDI_CURRICULUM_MANIFESTS['it'].B2=Object.freeze({
 id:'B2',language:'it',title:'B2 — Borrador',totalUnits:50,
-publishedUnits:Object.freeze([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]),
+publishedUnits:Object.freeze([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]),
 blocks:Object.freeze([
 {id:'01-02',path:'./languages/it/curriculum/b2/units-01-02.js',units:Object.freeze([1,2])},
 {id:'03-04',path:'./languages/it/curriculum/b2/units-03-04.js',units:Object.freeze([3,4])},
@@ -26,7 +26,8 @@ blocks:Object.freeze([
 {id:'35-36',path:'./languages/it/curriculum/b2/units-35-36.js',units:Object.freeze([35,36])},
 {id:'37-38',path:'./languages/it/curriculum/b2/units-37-38.js',units:Object.freeze([37,38])},
 {id:'39-40',path:'./languages/it/curriculum/b2/units-39-40.js',units:Object.freeze([39,40])},
-{id:'41-42',path:'./languages/it/curriculum/b2/units-41-42.js',units:Object.freeze([41,42])}
+{id:'41-42',path:'./languages/it/curriculum/b2/units-41-42.js',units:Object.freeze([41,42])},
+{id:'43-44',path:'./languages/it/curriculum/b2/units-43-44.js',units:Object.freeze([43,44])}
 ]),
 draft:true
 });

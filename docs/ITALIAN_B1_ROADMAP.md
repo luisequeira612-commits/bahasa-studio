@@ -101,3 +101,10 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [ ] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
+
+
+## U31–U32 — Fonti orientative
+
+- U31 tecnologia nella vita quotidiana: AgID, *DigComp 2.2* (aree di sicurezza, risoluzione dei problemi, aggiornamento di dispositivi e applicazioni, accessibilità e gestione dei dati): https://www.agid.gov.it/sites/agid/files/2024-05/digcomp_2.2_italiano.pdf
+- U32 città, mobilità e servizi: ISTAT, *Ambiente urbano — Anno 2024* (trasporto pubblico locale, rete ciclabile, mobilità condivisa e accessibilità delle infrastrutture): https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/; ISTAT, *Incidenti stradali in Italia — 2025* (tendenze degli spostamenti e mobilità attiva): https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2025/
+- Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza delle frasi o il livello MCER. Gli esempi didattici sono originali; le voci restano `not_checked`.

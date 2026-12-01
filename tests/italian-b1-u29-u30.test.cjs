@@ -45,6 +45,17 @@ test('Italian B1 U29-U30 vocabulary has no exact duplicates against A1, A2 or B1
  const fresh=Array.from(b1['29-30'].units).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);assert.equal(new Set(fresh).size,fresh.length);
 });
+test('Italian B1 U29-U30 explicitly teach the subjunctive in doubt and hypothetical clauses',()=>{
+ const b1=loadLevel('b1',['units-29-30.js']);
+ const u29=Array.from(b1['29-30'].units).find(u=>u.unitNumber===29);
+ const u30=Array.from(b1['29-30'].units).find(u=>u.unitNumber===30);
+ assert.match(u29.grammar,/sembra che \+ congiuntivo/i);
+ assert.match(u29.grammar,/non si può escludere che \+ congiuntivo/i);
+ assert.match(u29.lessons[4].grammar,/sembra che \+ congiuntivo/i);
+ assert.match(u30.grammar,/nel caso in cui \+ congiuntivo/i);
+ assert.match(u30.grammar,/a patto che \+ congiuntivo/i);
+ assert.match(u30.lessons[3].grammar,/congiuntivo/i);
+});
 test('Italian B1 manifest registers U1-U30 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});

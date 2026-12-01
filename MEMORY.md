@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U40
+
+- U39 ética/filosofía/dilemas; U40 traducción/mediación intercultural. Borrador U1–U40 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 480 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U41–U42. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U38
 
 - U37 emergencias/comunicación pública; U38 demografía/welfare. Borrador U1–U38 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

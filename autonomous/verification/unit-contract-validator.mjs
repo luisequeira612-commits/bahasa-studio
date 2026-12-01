@@ -274,6 +274,14 @@ export function validateUnitContract(proposal) {
         "Cada lección debe incluir al menos un ejercicio propio; no basta con alcanzar el total de ejercicios a nivel de unidad.");
     }
 
+    const lessonExercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+    const lessonCategories = new Set(lessonExercises.map(exerciseCategory).filter(Boolean));
+    if (lessonExercises.length >= 2 && lessonCategories.size === 1) {
+      addIssue(issues, "warning", "LESSON_EXERCISE_TYPE_DIVERSITY_LOW",
+        "unit.lessons[" + index + "].exercises",
+        "La lección contiene varios ejercicios, pero todos usan la misma modalidad; considera variar la práctica cuando sea pedagógicamente apropiado.");
+    }
+
     const lessonExerciseFingerprints = new Set();
     for (const [exerciseIndex, exercise] of (Array.isArray(lesson.exercises) ? lesson.exercises : []).entries()) {
       if (!isRecord(exercise)) continue;

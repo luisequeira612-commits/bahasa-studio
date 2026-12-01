@@ -36,12 +36,12 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 
 - El Service Worker actual precarga `audio/index.json` y `audio/metadata.json`.
 - Los clips MP3/Opus se descargan y guardan bajo demanda cuando se reproducen; la biblioteca completa no se precarga.
-- La caché de recursos de la app usa un nombre versionado (`bahasa-studio-v3.8.104`). Los MP3 pasan a una caché persistente separada `guardi-audio-v2`, que no se elimina al actualizar la versión de la app.
+- La caché de recursos de la app usa un nombre versionado (`bahasa-studio-v3.8.104`). Los clips de audio pasan a cachés persistentes separadas por idioma (`guardi-audio-v2` y sufijos de idioma), que no se eliminan al actualizar la versión de la app.
 - En la activación, el Service Worker copia clips completos (200 y cuerpo no vacío) desde todas las cachés antiguas `bahasa-studio-*` a sus cachés de idioma `guardi-audio-v2`. Solo elimina las cachés antiguas después de completar todas las copias; si falla una copia, conserva las fuentes y sigue sirviendo desde ellas mientras reintenta en la siguiente activación.
 - La migración es idempotente y no sobrescribe clips que ya están en la caché persistente. La nueva caché no incluye recursos generales de la aplicación.
 - Los archivos metadata por idioma incorporan SHA-256 de cada clip cuando se ejecuta una generación. En la siguiente activación, el Service Worker comprueba los bytes de los clips persistidos y elimina solo los que cambiaron o ya no pertenecen al índice; los clips intactos sobreviven aunque se añadan IDs nuevos. La generación incrementa automáticamente la versión de caché de la app para activar esta comprobación.
 - PR #585 registra `waitUntil()` sincrónicamente durante el evento fetch y trata los errores de `cache.put()` como fail-open. Solo guarda respuestas HTTP 200 completas; no almacena respuestas 206 parciales.
-- La caché independiente mantiene la separación entre clips y recursos de la aplicación. PR #588 implementa Range 206/416 desde MP3 completos cacheados, sin almacenar respuestas parciales.
+- La caché independiente mantiene la separación entre clips y recursos de la aplicación. PR #588 implementa Range 206/416 desde MP3 completos cacheados; PR #1192 extiende la misma ruta a Ogg Opus, sin almacenar respuestas parciales.
 - Una prueba física en Tecno Pova 4 confirmó que un clip reproducido primero con conexión volvió a sonar en modo avión, sin voz indonesia instalada. Esto valida ese clip ya almacenado, no que toda la biblioteca esté disponible offline.
 - No se ha probado Safari/iOS. No afirmar compatibilidad de reproducción Range en esos entornos.
 

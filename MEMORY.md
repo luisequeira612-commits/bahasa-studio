@@ -2029,3 +2029,15 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - CI del HEAD `5c93755b03480de9f2cc64a99603100858e66cc3`: Regression run `46390614089` success, TypeScript run `46390614103` success, Offline quality reports success. La nueva prueba pasó en `quality:tests`; E2E de navegador, accesibilidad móvil, evaluación y vista previa descargable también success. Sin revisiones, hilos ni comentarios pendientes.
 - Mantiene `not_certified`, `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false`. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
 - GitHub confirma PR cerrada/fusionada el 30 nov 2026; `main` apunta a `7cfa0f3d043ea7ef58e1d4e8f2dcae80a986b3e2`. No se encontraron ejecuciones post-merge asociadas al squash en la consulta.
+
+
+## 2026-12-01 — Decisión Kokoro principal EN/IT/FR y configuración TTS por idioma
+
+- Decisión explícita del dueño: Kokoro-82M será el motor principal de inglés, italiano y francés por preferencia auditiva; acepta riesgo residual de procedencia para Guardi personal, gratuita y no comercial, con documentación transparente.
+- Voces fijadas: EN af_heart, IT if_sara, FR ff_siwis; snapshot hexgrad/Kokoro-82M fijado a f3ff3571791e39611d31c381e3a41a3af07b4987. Pesos Apache 2.0; no presentar esa licencia como autorización de todos los corpus ni de los outputs.
+- VOICES.md: af_heart grado A sin corpus/duración/licencia individual; if_sara calidad B, MM minutos, grado C sin corpus/licencia individual; ff_siwis vinculado a SIWIS (<11h, B-), CC BY 4.0. La model card declara mezcla de audio público, permisivo y sintético de TTS comerciales cerrados; no asigna cada fuente a cada voicepack.
+- Se incluye atribución SIWIS CC BY 4.0 en docs/AUDIO.md, audio/VOICE_ATTRIBUTION.md y ajustes de la app: Yamagishi, Honnet, Garner y Lazaridis (2017), DOI 10.7488/ds/1705.
+- Plan B por idioma en audio/tts-config.json: EN Piper Kristin (LibriVox dominio público), IT Paola (CC0 + hifi_tts_92 CC BY 4.0), FR Siwis (SIWIS + hifi_tts_92 CC BY 4.0). Cada idioma se puede cambiar a Piper independientemente.
+- La generación selectiva --language preserva manifiestos y audios de idiomas no seleccionados; motor/voz/revisión se registran por idioma. Workflow manual permite seleccionar all/en/it/fr desde GitHub Actions móvil. La generación final aún no se ha ejecutado.
+- Se mantiene intacto runtime de reproducción, Service Worker, IndexedDB v1 y backup JSON v3. No se añaden dependencias al runtime PWA; dependencias TTS solo en runner GitHub Actions. No merge sin aprobación.
+- Fuente: decisión explícita del dueño y auditoría de fuentes oficiales; 1 dic 2026.

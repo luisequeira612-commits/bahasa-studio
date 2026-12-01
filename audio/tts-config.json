@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "model": {
+    "repository": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "license": "Apache-2.0",
+    "model_card_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "provenance_note": "Los pesos se publican bajo Apache 2.0. La ficha declara datos de dominio público, licencias permisivas y audio sintético de sistemas TTS comerciales cerrados; no ofrece un mapa completo de fuentes por voicepack."
+  },
+  "languages": {
+    "en": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "lang_code": "a",
+      "voice_sha256_prefix": "0ab5709b",
+      "provenance": "VOICES.md asigna grado A, pero no identifica corpus ni duración de entrenamiento para esta voz.",
+      "dataset_license": "not_specified_per_voice",
+      "attribution": "unknown",
+      "piper": {
+        "model": "en_US-kristin-medium",
+        "repository": "rhasspy/piper-voices",
+        "model_path": "en/en_US/kristin/medium",
+        "revision": "bae641dcb5a608cff81ccaf7ff018baaca1a33e1",
+        "attribution": "LibriVox recordings; public domain; trained from scratch."
+      }
+    },
+    "it": {
+      "engine": "kokoro",
+      "voice": "if_sara",
+      "lang_code": "i",
+      "voice_sha256_prefix": "6c0b253b",
+      "provenance": "VOICES.md indica calidad objetivo B, duración MM minutes y grado C; no identifica corpus ni licencia de los datos de esta voz.",
+      "dataset_license": "not_specified_per_voice",
+      "attribution": "unknown",
+      "piper": {
+        "model": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "model_path": "it/it_IT/paola/medium",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "attribution": "OHF-Voice voice-datasets CC0; fine-tuned from hifi_tts_92 (CC BY 4.0); attribute Hi-Fi TTS / Reader 92 / Cori Samuel."
+      }
+    },
+    "fr": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "lang_code": "f",
+      "voice_sha256_prefix": "8073bf2d",
+      "provenance": "VOICES.md vincula ff_siwis con SIWIS; menos de 11 horas; calidad B, grado global B-.",
+      "dataset": "The SIWIS French Speech Synthesis Database (2016)",
+      "dataset_license": "CC BY 4.0",
+      "attribution": "required",
+      "attribution_text": "Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). The SIWIS French Speech Synthesis Database, 2016 [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. https://doi.org/10.7488/ds/1705. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ .",
+      "piper": {
+        "model": "fr_FR-siwis-medium",
+        "repository": "rhasspy/piper-voices",
+        "model_path": "fr/fr_FR/siwis/medium",
+        "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+        "attribution": "SIWIS CC BY 4.0 and hifi_tts_92 base CC BY 4.0; preserve attribution."
+      }
+    }
+  }
+}

@@ -151,3 +151,32 @@ La migración conserva el SHA-1 existente que determina cada ID, los mismos nomb
 - Los estados automáticos son \`auto_whisper\`, nunca verificados por una persona; los dudosos se anotan en \`pronunciation_unresolved.txt\`.
 - Producción solo se procesa tras aprobación explícita, en lotes configurables de 150–200 y con reanudación por hashes en \`audio_progress.json\`.
 - Cada lote regenera solo textos/overrides nuevos o cambiados, refresca SHA-256 y abre una PR; IndexedDB y backup JSON v3 no se modifican.
+
+
+## Decisión de voz para inglés, italiano y francés — 1 dic 2026
+
+**Motor principal elegido por el usuario: Kokoro-82M para los tres idiomas.** La selección se basa en la escucha directa del piloto: el usuario prefiere Kokoro y acepta el riesgo residual de procedencia para el uso personal, gratuito y no comercial de Guardi. Esta decisión documenta incertidumbres; no las convierte en permisos ni en una conclusión legal.
+
+Los pesos de hexgrad/Kokoro-82M están publicados bajo **Apache 2.0**. Esa licencia se refiere a los pesos; no debe interpretarse como licencia individual de todos los corpus de entrenamiento ni como una licencia automática de los audios generados. La ficha oficial declara una mezcla de audio de dominio público, material bajo licencias permisivas y audio sintético generado por sistemas TTS comerciales cerrados. También identifica Koniwa tnc (<1 h, CC BY 3.0) y SIWIS (<11 h, CC BY 4.0), sin asignar de forma completa cada fuente a cada voz.
+
+| Idioma | Motor y voz | Procedencia documentada | Licencia | Atribución | Incertidumbre |
+|---|---|---|---|---|---|
+| Inglés | Kokoro-82M · af_heart | VOICES.md: grado A; no indica corpus ni duración | Pesos Apache 2.0; licencia individual de datos no especificada | No determinable para esta voz | Alta: falta procedencia voz por voz |
+| Italiano | Kokoro-82M · if_sara | VOICES.md: calidad B, MM minutos, grado C; corpus no identificado | Pesos Apache 2.0; licencia individual de datos no especificada | No determinable para esta voz | Alta: falta corpus y licencia individual |
+| Francés | Kokoro-82M · ff_siwis | VOICES.md la vincula a SIWIS; <11 h, grado B- | Pesos Apache 2.0; SIWIS CC BY 4.0 | Sí, se incluye atribución a SIWIS abajo | Parcial: SIWIS está identificada, pero no hay mapa completo de todas las fuentes de entrenamiento |
+
+### Atribución CC BY 4.0 — SIWIS (voz francesa)
+
+Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). *The SIWIS French Speech Synthesis Database, 2016* [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. [DOI 10.7488/ds/1705](https://doi.org/10.7488/ds/1705). Licencia [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Se identifica como fuente de entrenamiento de ff_siwis; esta mención no implica respaldo ni afiliación de la Universidad de Edimburgo.
+
+### Plan B: Piper por idioma
+
+El motor y la voz se seleccionan de forma independiente para cada idioma en audio/tts-config.json. Si una voz Kokoro presenta un problema, basta con cambiar el campo engine de ese idioma a piper; los otros dos idiomas no cambian.
+
+- Inglés: en_US-kristin-medium — LibriVox, dominio público, entrenada desde cero.
+- Italiano: it_IT-paola-medium — corpus OHF-Voice CC0 y base hifi_tts_92 CC BY 4.0; conservar atribución.
+- Francés: fr_FR-siwis-medium — SIWIS CC BY 4.0 y base hifi_tts_92 CC BY 4.0; conservar atribución.
+
+Las revisiones inmutables de las tres alternativas están fijadas en el archivo de configuración. Piper sigue siendo un plan B documentado, no el motor principal elegido.
+
+**Límite de esta documentación:** la incertidumbre de af_heart e if_sara se acepta expresamente para este proyecto personal, pero no se presenta como autorización legal. No se redistribuyen los pesos Kokoro en la PWA; el workflow los descarga temporalmente en GitHub Actions. No se añaden servicios, cuentas, APIs de pago ni dependencias al runtime de la app.

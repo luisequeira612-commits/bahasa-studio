@@ -382,6 +382,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <p id="offlineAudioStatus" role="status" aria-live="polite" aria-atomic="true" style="font-size:0.85rem;color:var(--text-muted);margin:10px 0 0;">Consultando audios guardados…</p>
                 <progress id="offlineAudioProgress" max="1" value="0" style="display:block;width:100%;height:10px;margin-top:8px;"></progress>
             </div>
+            <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <summary style="cursor:pointer;font-weight:600;">Créditos y procedencia del audio</summary>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0 6px;">Inglés (af_heart) e italiano (if_sara): Kokoro-82M. Sus pesos usan Apache 2.0; la documentación oficial no identifica con precisión el corpus ni la licencia individual de estas dos voces. La ficha del modelo describe una mezcla de audio público, permisivo y sintético, sin desglose completo por voz.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0;">Francés (ff_siwis): incluye datos de SIWIS, CC BY 4.0. Atribución: Yamagishi, Honnet, Garner y Lazaridis (2017), <em>The SIWIS French Speech Synthesis Database, 2016</em>, University of Edinburgh, CSTR. <a href="https://doi.org/10.7488/ds/1705" target="_blank" rel="noopener">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0 0;">Los pesos Apache 2.0 no determinan por sí solos los derechos sobre los datos de entrenamiento ni sobre los audios generados. Plan B por idioma: Piper. Más detalles en <a href="./docs/AUDIO.md">documentación de audio</a>.</p>
+            </details>
         </div>
 
         <div class="card">

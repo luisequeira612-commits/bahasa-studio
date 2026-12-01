@@ -1338,3 +1338,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - CI del HEAD `5c93755b03480de9f2cc64a99603100858e66cc3`: Regression run `46390614089` success, TypeScript run `46390614103` success, Offline quality reports success. La nueva prueba pasó en `quality:tests`; E2E de navegador, accesibilidad móvil, evaluación y vista previa descargable también success. Sin revisiones, hilos ni comentarios pendientes.
 - Mantiene `not_certified`, `humanApprovalRequired: true`, `mergeAllowed: false`, `publicationAllowed: false`. Sin cambios a runtime/UI/audio/SW/IndexedDB v1/backup JSON v3 ni dependencias.
 - GitHub confirma PR cerrada/fusionada el 30 nov 2026; `main` apunta a `7cfa0f3d043ea7ef58e1d4e8f2dcae80a986b3e2`. No se encontraron ejecuciones post-merge asociadas al squash en la consulta.
+
+
+## 10. Audio EN/IT/FR — Kokoro por idioma (1 dic 2026)
+
+- PR activa de trabajo: #1192 (audio/tts-pilot-small-batch), extendida para documentar la decisión y preparar la arquitectura; no fusionar sin aprobación explícita del dueño.
+- Decisión del dueño: Kokoro-82M como motor principal para EN af_heart, IT if_sara y FR ff_siwis; riesgo residual de procedencia aceptado para uso personal/no comercial con divulgación honesta. Modelo fijado a f3ff3571791e39611d31c381e3a41a3af07b4987; pesos Apache 2.0. SIWIS CC BY 4.0 atribuido en docs y pantalla Ajustes.
+- audio/tts-config.json es la configuración por idioma de motor/voz y contiene el plan B Piper fijado por revisión. Cambiar engine en un solo idioma no cambia los otros.
+- tools/generar_audio.py usa esa configuración, verifica el hash-prefix de cada voicepack Kokoro y preserva entradas/archivos de idiomas no seleccionados al usar --language.
+- .github/workflows/audio.yml se ejecuta solo manualmente y permite seleccionar all/en/it/fr; el runner instala motores CPU-only. El piloto comparativo #1192 ya no se dispara automáticamente al hacer push.
+- Alcance: documentación, configuración y generación en CI. No generar audios finales en esta fase; no tocar runtime de reproducción, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias de la PWA. Requiere CI verde y revisión del diff antes de pedir autorización de merge.

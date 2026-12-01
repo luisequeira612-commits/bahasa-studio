@@ -2,9 +2,6 @@ name: Female multilingual TTS license pilot
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - audio/tts-pilot-small-batch
 
 permissions:
   contents: read

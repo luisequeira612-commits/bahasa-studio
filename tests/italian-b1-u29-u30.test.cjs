@@ -56,11 +56,11 @@ test('Italian B1 U29-U30 explicitly teach the subjunctive in doubt and hypotheti
  assert.match(u30.grammar,/a patto che \+ congiuntivo/i);
  assert.match(u30.lessons[3].grammar,/congiuntivo/i);
 });
-test('Italian B1 manifest registers U1-U32 of a planned 50-unit draft',()=>{
+test('Italian B1 manifest registers U1-U40 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:32},(_,i)=>i+1));
+ assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:40},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='29-30'&&b.path.endsWith('units-29-30.js')));
 });

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U6
+
+- Rama `curriculum/italian-b2-u3-u4-20261201` contiene U1 argumentación, U2 reformulación, U3 discurso referido, U4 certeza/evidencia, U5 causalidad y U6 concesión/contraargumentación.
+- Cada unidad tiene cinco lecciones, 12 términos candidatos y 22 ejercicios de cuatro modalidades. BS-ADS valida el lote acumulativo de seis unidades y el repaso entre unidades.
+- Manifiesto B2 6/50, `draft:true`; italiano `available:false`. 72 entradas candidatas `not_checked`; no equivale a certificación lingüística.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U7–U8.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U4 en rama apilada
 
 - Rama `curriculum/italian-b2-u3-u4-20261201` añade U3 discurso referido/perspectiva y U4 certeza/duda/evidencia sobre la PR U1–U2.

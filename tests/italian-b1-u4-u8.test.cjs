@@ -73,6 +73,6 @@ test('Italian B1 manifest registers U1-U8 of a planned 50-unit level without ena
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(manifest.totalUnits,50);
  assert.equal(manifest.draft,true);
- assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4,5,6,7,8,9,10,11,12]);
+ assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
  assert.ok(manifest.blocks.some(b=>b.id==='04-08'&&b.path.endsWith('units-04-08.js')));
 });

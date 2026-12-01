@@ -275,6 +275,12 @@ export function validateUnitContract(proposal) {
     }
 
     const lessonExercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+    if (lessonExercises.length === 1) {
+      addIssue(issues, "warning", "LESSON_EXERCISE_COUNT_LOW",
+        "unit.lessons[" + index + "].exercises",
+        "La lección solo contiene un ejercicio propio; revisa si necesita más práctica para reforzar su objetivo.");
+    }
+
     const lessonCategories = new Set(lessonExercises.map(exerciseCategory).filter(Boolean));
     if (lessonExercises.length >= 2 && lessonCategories.size === 1) {
       addIssue(issues, "warning", "LESSON_EXERCISE_TYPE_DIVERSITY_LOW",

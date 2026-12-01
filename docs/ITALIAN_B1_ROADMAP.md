@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U28 están integradas; U29–U30 están en preparación. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U28 están integradas; U29–U30 están en revisión. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -51,11 +51,11 @@
 | 26 | Salud y bienestar | Describir hábitos y molestias cotidianas; solicitar una cita e información y pedir aclaraciones sin formular diagnósticos. |
 | 27 | Estilos de vida y hábitos | Comparar rutinas y explicar ventajas/desventajas. |
 | 28 | Medioambiente y sostenibilidad | Expresar causas, consecuencias y propuestas sencillas. |
-| 29 | Ciudad, movilidad y servicios | Describir problemas urbanos y valorar soluciones. |
-| 30 | Comunidad y voluntariado | Explicar participación, objetivos y resultados. |
+| 29 | Noticias e información | Identificar fuentes, distinguir hechos de opiniones, contrastar versiones y explicar el contexto. |
+| 30 | Comunicación digital responsable | Proteger datos personales, compartir contenidos con criterio y participar con respeto. |
 | 31 | Tecnología en la vida diaria | Explicar usos, ventajas y dificultades; instrucciones claras. |
-| 32 | Noticias e información | Identificar información relevante y resumir hechos. |
-| 33 | Redes y comunicación digital | Expresar opiniones, acuerdo y desacuerdo con razones. |
+| 32 | Ciudad, movilidad y servicios | Describir problemas urbanos y valorar soluciones de movilidad y servicios. |
+| 33 | Comunidad y voluntariado | Explicar participación, objetivos y resultados de iniciativas comunitarias. |
 | 34 | Consumo y publicidad | Comparar productos y valorar información; lenguaje de opinión. |
 | 35 | Presupuesto y servicios | Explicar decisiones económicas cotidianas y condiciones de un servicio. |
 | 36 | Relaciones personales y convivencia | Expresar necesidades, acuerdos y desacuerdos de manera adecuada. |
@@ -95,9 +95,9 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U21–U22: organizar un viaje complejo y resolver problemas durante un viaje; integradas mediante PR #1153.
 - [x] U23–U24: eventos culturales y actividades públicas; libros, películas y espectáculos; PR #1154 fusionada.
 - [x] U27–U28: estilos de vida y hábitos; medioambiente y sostenibilidad; PR #1157 fusionada.
-- [ ] U29–U30: noticias e información; comunicación digital responsable.
+- [ ] U29–U30: noticias e información; comunicación digital responsable; en revisión.
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
-- [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
+- [ ] U21–U30: viajes, cultura, salud, entorno y comunidad; pendientes de integración de U29–U30.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.
 - [ ] U41–U50: subordinación, registro y tareas integradas.

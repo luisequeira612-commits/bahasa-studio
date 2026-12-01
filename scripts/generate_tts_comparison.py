@@ -104,6 +104,20 @@ PIPER_LICENSES = {
     "fr_FR-siwis-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
 }
 
+# The pilot is deliberately restricted to one language, two engines,
+# one voice per engine and three phrases. MMS is excluded from this first pass.
+# Production audio is untouched.
+if os.environ.get("GUARDI_TTS_PILOT") == "1":
+    pilot_language = os.environ.get("GUARDI_TTS_LANGUAGE", "en")
+    if pilot_language not in PHRASES or pilot_language not in KOKORO or pilot_language not in PIPER:
+        raise ValueError(f"Unsupported TTS pilot language: {pilot_language}")
+    PHRASES = {pilot_language: PHRASES[pilot_language][:3]}
+    KOKORO = {pilot_language: KOKORO[pilot_language][:1]}
+    PIPER = {pilot_language: PIPER[pilot_language][:1]}
+    MMS = {}
+
+
+
 def slug(value: str) -> str:
     return "".join(c.lower() if c.isalnum() else "-" for c in value).strip("-")
 
@@ -145,12 +159,13 @@ def append_variants(records: list[dict], wav: Path, base: Path, metadata: dict) 
         records.append({**metadata, **variant})
 
 def generate_kokoro(records: list[dict]) -> None:
-    from kokoro import KPipeline
+    from kokoro import KModel, KPipeline
+    model = KModel(repo_id="hexgrad/Kokoro-82M").to("cpu").eval()
     pipelines = {}
     for language, voices in KOKORO.items():
         for voice, label, lang_code in voices:
             if lang_code not in pipelines:
-                pipelines[lang_code] = KPipeline(lang_code=lang_code)
+                pipelines[lang_code] = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M", model=model)
             pipeline = pipelines[lang_code]
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "kokoro", voice, index)
@@ -219,8 +234,11 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
-    if len(records) != 720:
-        raise RuntimeError(f"Expected 720 encoded files (12 voices x 15 phrases x 4 formats), got {len(records)}")
+    expected = sum(len(voices) * len(PHRASES[language]) * 4 for language, voices in KOKORO.items())
+    expected += sum(len(voices) * len(PHRASES[language]) * 4 for language, voices in PIPER.items())
+    expected += sum(len(PHRASES[language]) * 4 for language in MMS)
+    if len(records) != expected:
+        raise RuntimeError(f"Expected {expected} encoded files for selected comparison set, got {len(records)}")
     records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"], r["format"], r["bitrate_kbps"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

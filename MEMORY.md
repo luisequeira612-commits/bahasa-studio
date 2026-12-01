@@ -1,12 +1,11 @@
-## 2026-12-01 — Italiano B1 iniciado; U1–U3 en preparación
+## 2026-12-01 — Italiano B1 U1–U8 integradas; U9–U10 en preparación
 
-- Rama `curriculum/italian-b1-start-20261201`, basada en `main` tras PR #1144 (merge `d28fba16b71103421da22f488a03c08d2d4f0e5e`).
-- Se añade `docs/ITALIAN_B1_ROADMAP.md` con mapa de 50 unidades, progresión comunicativa y estructuras B1; usa CILS y PLIDA como referencias de diseño, sin afirmar equivalencia oficial ni certificación.
-- B1 U1–U3: 3 unidades authored, cinco lecciones explícitas cada una, 12 entradas léxicas por unidad, 16 ejercicios por unidad y cuatro tipos (`mc`, `order`, `translate_es_target`, `write`). Todas las entradas nuevas permanecen `not_checked`; curso y nivel siguen en borrador.
-- Manifiesto italiano B1 actualizado a 50 unidades previstas y U1–U3 registradas. No se modifica `LanguageManager.available` ni se habilita italiano: el mapa de rutas runtime sigue pendiente hasta completar el currículo.
-- Se añade `tests/italian-b1-u1-u3.test.cjs` a `quality:tests`; comprueba estructura, secuencia, ejercicios, ausencia de duplicados exactos frente a italiano A1/A2 y manifiesto.
-- Registro de fuentes añade CILS y PLIDA como `pending_review`, con ingestión desactivada y redistribución restringida. Solo se consultan manualmente; no se descargan corpus ni se copian ejemplos protegidos.
-- Sin cambios a audio, UI, Service Worker, IndexedDB v1, backup JSON v3 ni dependencias. Pendiente CI de la rama y revisión de los posibles hallazgos de duplicación antes de fusionar.
+- PR [#1145](https://github.com/luisequeira612-commits/bahasa-studio/pull/1145) y [#1146](https://github.com/luisequeira612-commits/bahasa-studio/pull/1146) integradas por squash. #1146 merge commit: `253294bdbf8bc1f67b8a149edc888151c5981a46`.
+- Italiano B1: U1–U8 authored e integradas; cada unidad contiene cinco lecciones explícitas, 12 entradas léxicas y 16 ejercicios de cuatro modalidades. Total: 8/50 unidades.
+- Las entradas nuevas siguen `not_checked`; el manifiesto mantiene `draft:true` e italiano `available:false`. No se habilita el runtime ni se declara certificación. CILS/PLIDA siguen como referencias de diseño, con ingestión desactivada y sin copiar materiales protegidos.
+- CI pre-merge de #1146: Regression #46559931960 success (112 pasos), Offline quality 10/10 y TypeScript #46559931993 success. No se encontraron workflows post-merge asociados al squash; no afirmar CI post-merge.
+- Rama activa de implementación: `curriculum/italian-b1-u9-u10-20261201`, basada en el merge #1146. Alcance: U9 relativas che/cui; U10 indefinidos; manifiesto, tests, hoja de ruta y memoria. Sin PR paralelas.
+- Prioridad vigente: completar italiano B1 y B2; después francés A1–B2; solo entonces audio offline para inglés, italiano y francés. No iniciar alemán.
 
 ## 2026-12-01 — PR #1143 integrada; secuencia de idiomas y piloto francés aclarados
 

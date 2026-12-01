@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "policy": {
     "defaultApprovalStatus": "pending_review",
     "ingestionRequires": "approved_for_ingestion",
@@ -20,8 +20,12 @@
       "homepageUrl": "https://en.wiktionary.org/wiki/Wiktionary:Database_dumps",
       "resourceUrl": "https://dumps.wikimedia.org/backup-index.html",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["language-specific entries; review per language and entry"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "language-specific entries; review per language and entry"
+      ],
       "accessMethod": "official-dump",
       "license": {
         "status": "unknown",
@@ -45,8 +49,12 @@
       "homepageUrl": "https://tatoeba.org/en/downloads",
       "resourceUrl": "https://tatoeba.org/en/downloads",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["sentence-level contributor and license metadata"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "sentence-level contributor and license metadata"
+      ],
       "accessMethod": "official-download",
       "license": {
         "status": "open",
@@ -70,8 +78,12 @@
       "homepageUrl": "https://tatoeba.org/en/downloads",
       "resourceUrl": "https://tatoeba.org/en/downloads",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["CC0 subset only; verify item membership"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "CC0 subset only; verify item membership"
+      ],
       "accessMethod": "official-download",
       "license": {
         "status": "open",
@@ -95,8 +107,12 @@
       "homepageUrl": "https://tatoeba.org/en/downloads",
       "resourceUrl": "https://tatoeba.org/en/downloads",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["per-contributor license"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "per-contributor license"
+      ],
       "accessMethod": "official-download",
       "license": {
         "status": "unknown",
@@ -120,8 +136,12 @@
       "homepageUrl": "https://opus.nlpl.eu/",
       "resourceUrl": "https://opus.nlpl.eu/",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["dataset-specific"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "dataset-specific"
+      ],
       "accessMethod": "catalog-review-required",
       "license": {
         "status": "unknown",
@@ -145,8 +165,12 @@
       "homepageUrl": "https://wortschatz.uni-leipzig.de/en",
       "resourceUrl": "https://wortschatz.uni-leipzig.de/en/download",
       "version": null,
-      "languages": ["mul"],
-      "variants": ["language- and corpus-specific"],
+      "languages": [
+        "mul"
+      ],
+      "variants": [
+        "language- and corpus-specific"
+      ],
       "accessMethod": "catalog-review-required",
       "license": {
         "status": "unknown",
@@ -161,6 +185,66 @@
       "approvalStatus": "blocked",
       "ingestionAllowed": false,
       "notes": "Do not infer that every Leipzig dataset has the same license or redistribution rights."
+    },
+    {
+      "sourceId": "cils-linee-guida-italiano-b1-b2",
+      "provider": "Centro CILS, Università per Stranieri di Siena",
+      "dataset": "Linee guida CILS — profili e sillabi UNO-B1 e DUE-B2",
+      "resourceType": "syllabus",
+      "homepageUrl": "https://cils.unistrasi.it/1/100/52/Come_prepararsi_agli_esami_CILS.htm",
+      "resourceUrl": "https://cils.unistrasi.it/public/articoli/74/linee_guida_cils.pdf",
+      "version": "Edizione 2009, PDF ufficiale consultato il 2026-12-01",
+      "languages": [
+        "it"
+      ],
+      "variants": [
+        "Italiano standard; italiano L2 generale"
+      ],
+      "accessMethod": "official-publication",
+      "license": {
+        "status": "permission_required",
+        "name": "Diritti riservati indicati nella pubblicazione",
+        "url": null,
+        "notes": "Usare come riferimento di ricerca; non copiare prove, esempi o fragmenti protetti."
+      },
+      "redistribution": "restricted",
+      "attribution": "Centro CILS, Università per Stranieri di Siena, Linee guida CILS.",
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "pending_review",
+      "ingestionAllowed": false,
+      "retrievedAt": "2026-12-01",
+      "notes": "Referencia de perfiles comunicativos, estructuras morfosintácticas y destrezas B1/B2. Consulta manual; no autoriza ingestión ni redistribución."
+    },
+    {
+      "sourceId": "plida-sillabo-italiano-b1-b2",
+      "provider": "Società Dante Alighieri — PLIDA",
+      "dataset": "Sillabo della certificazione PLIDA — niveles B1 y B2",
+      "resourceType": "syllabus",
+      "homepageUrl": "https://societadantealighieri.org/plida/contenuto_livelli/",
+      "resourceUrl": "https://cms.plida.dante.global/wp-content/uploads/2022/11/Sillabo_della_certificazione_PLIDA-1.pdf",
+      "version": "PDF publicado en 2022, consultado el 2026-12-01",
+      "languages": [
+        "it"
+      ],
+      "variants": [
+        "Italiano standard; italiano L2 generale"
+      ],
+      "accessMethod": "official-publication",
+      "license": {
+        "status": "permission_required",
+        "name": "Tutti i diritti riservati (publicación PLIDA)",
+        "url": null,
+        "notes": "Usar como referencia de investigación; no copiar textos, ejemplos ni materiales de examen."
+      },
+      "redistribution": "restricted",
+      "attribution": "Società Dante Alighieri, Sillabo della certificazione PLIDA.",
+      "termsReviewedAt": null,
+      "reviewedBy": null,
+      "approvalStatus": "pending_review",
+      "ingestionAllowed": false,
+      "retrievedAt": "2026-12-01",
+      "notes": "Referencia para tareas comunicativas y géneros textuales B1/B2. Consulta manual; no autoriza ingestión ni redistribución."
     }
   ]
 }

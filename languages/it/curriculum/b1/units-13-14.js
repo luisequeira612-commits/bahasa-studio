@@ -68,7 +68,7 @@ const unit14=makeUnit(14,'Consigli e suggerimenti','Da consejos, recomienda alte
 ],[
 [0,'Aconseja a una persona hablar con calma antes de tomar una decisión.','Usa dovresti parlarne con calma y explica el motivo.','Secondo me, dovresti parlarne con calma prima di decidere, così puoi valutare tutte le possibilità.'],
 [4,'Recomienda una de dos opciones y justifica tu elección.','Empieza con al tuo posto sceglierei y añade una razón.','Al tuo posto sceglierei l’altra opzione, perché costa meno e risponde meglio alle tue esigenze.'],
-[8,'Explica por qué sería útil informarse mejor antes de firmar.','Usa sarebbe utile informarsi meglio y añade qué detalles comprobar.','Prima di firmare, sarebbe utile informarsi meglio e controllare tutte le condizioni del contratto.'],
+[10,'Aconseja a alguien que tiene un desacuerdo con su responsable.','Usa io al tuo posto ne parlerei y explica cómo iniciarías la conversación.','Io al tuo posto ne parlerei direttamente con la responsabile, con calma e spiegando il problema.'],
 [11,'Da un consejo para evitar un error antes de confirmar una reserva.','Usa ti converrebbe controllare i dettagli.','Ti converrebbe controllare i dettagli prima di confermare la prenotazione, così eviteresti possibili problemi.']
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};

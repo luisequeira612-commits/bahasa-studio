@@ -47,7 +47,7 @@ test('Italian B1 U23-U24 vocabulary has no exact duplicates against A1, A2 or B1
  assert.equal(duplicates.length,0,'Exact duplicates: '+duplicates.join(' | '));
  assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers U1-U28 of a planned 50-unit draft',()=>{
+test('Italian B1 manifest registers U1-U34 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;

@@ -859,12 +859,21 @@ test('B2 contains 1,188 distinct targets within the level and allows intentional
   assert.ok(targets.every(target=>target.length>0));
 });
 
-test('English release catalog enables en-US only with A1-B2 manifests and no audio inventory',()=>{
+test('English release catalog enables en-US with A1-B2 manifests and integrity-backed audio',()=>{
   const manager=fs.readFileSync(path.join(root,'language-manager.js'),'utf8');
   assert.match(manager,/en: Object\.freeze\(\{ code: 'en', locale: 'en-US'[^]*available: true \}\)/);
   for(const level of ['A1','A2','B1','B2'])assert.ok(manager.includes(level+": './languages/en/curriculum/"+level.toLowerCase()+"/index.js'"));
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/en/manifest.json'),'utf8'));
-  assert.deepEqual(manifest,[]);
+  assert.ok(manifest.length > 0, 'the approved English audio pilot must remain in the release inventory');
   const metadata=JSON.parse(fs.readFileSync(path.join(root,'audio/en/metadata.json'),'utf8'));
-  assert.deepEqual(metadata.audio_hashes,{});
+  const ids=manifest.map(entry=>entry.id).sort();
+  assert.deepEqual(Object.keys(metadata.audio_hashes).sort(),ids);
+  for(const entry of manifest) {
+    assert.equal(entry.language,'en');
+    assert.equal(entry.voice_signature.engine,'kokoro');
+    assert.equal(entry.voice_signature.voice,'af_heart');
+    assert.ok(entry.file.endsWith('.opus'));
+    assert.ok(fs.existsSync(path.join(root,entry.file.replace(/^\.\//,''))), entry.file);
+  }
+  assert.ok(metadata.formats.includes('opus'));
 });

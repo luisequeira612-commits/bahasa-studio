@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U42
+
+- U41 agricultura/alimentación; U42 transporte/infraestructuras/logística. Borrador U1–U42 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 504 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U43–U44. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U40
 
 - U39 ética/filosofía/dilemas; U40 traducción/mediación intercultural. Borrador U1–U40 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

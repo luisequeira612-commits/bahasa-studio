@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U14 están integradas en cinco tandas; U15–U16 están en preparación. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U16 están integradas en seis tandas; U17–U18 están en preparación. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -39,8 +39,8 @@
 | 14 | Consejos y sugerencias | Condizionale presente para consejos, propuestas y deseos. |
 | 15 | Planes, previsiones y posibilidades | Futuro semplice y expresiones de probabilidad en contextos cotidianos. |
 | 16 | Formación y aprendizaje continuo | Explicar objetivos, dificultades y métodos; infinitivo y complementos verbales. |
-| 17 | Experiencia y responsabilidades laborales | Describir tareas y responsabilidades; narrar experiencias profesionales. |
-| 18 | CV y búsqueda de empleo | Presentar trayectoria, habilidades y motivaciones; registro formal. |
+| 17 | Experiencia y responsabilidades laborales | Describir tareas, encargos y responsabilidades; narrar experiencias y resultados profesionales. |
+| 18 | CV y búsqueda de empleo | Presentar formación y competencias; adaptar la candidatura y cerrar comunicaciones formales. |
 | 19 | Entrevistas y conversaciones de trabajo | Responder, aclarar y justificar; interacción y turnos de palabra. |
 | 20 | Correos y comunicaciones formales | Fórmulas de apertura/cierre, registro y organización de mensajes. |
 | 21 | Organizar un viaje complejo | Itinerarios, alternativas y coordinación; secuenciación narrativa. |
@@ -80,7 +80,7 @@
 - Società Dante Alighieri, *Sillabo della certificazione PLIDA*, secciones B1 y B2: https://cms.plida.dante.global/wp-content/uploads/2022/11/Sillabo_della_certificazione_PLIDA-1.pdf
 - Società Dante Alighieri, descripción de niveles PLIDA: https://societadantealighieri.org/plida/contenuto_livelli/
 
-Para U15–U16 se consultaron además Treccani, *Futuro semplice, indicativo* (https://www.treccani.it/enciclopedia/indicativo-futuro-semplice_%28La-grammatica-italiana%29/), *Indicativo* (https://www.treccani.it/enciclopedia/indicativo_%28Enciclopedia-dell%27Italiano%29/), *Frasi infinitive* (https://www.treccani.it/enciclopedia/frasi-infinitive_%28Enciclopedia-dell%27Italiano%29/) y *Frasi completive* (https://www.treccani.it/enciclopedia/frasi-completive_%28Enciclopedia-dell%27Italiano%29/). Estas fuentes respaldan el futuro temporal y conjetural y las construcciones de infinitivo con a/di o sin preposición. Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–U12 se consultaron además Treccani, *Pronomi personali* (https://www.treccani.it/enciclopedia/pronomi-personali_%28La-grammatica-italiana%29/) y VIVIT, *I pronomi personali oggetto diretto* (https://www.viv-it.org/percorsi-linguistico-didattici/pronomi-personali-oggetto-diretto). Para U13–U14 se consultó Treccani, *Condizionale* (https://www.treccani.it/enciclopedia/condizionale_%28La-grammatica-italiana%29/) y *Interrogative dirette* (https://www.treccani.it/enciclopedia/interrogative-dirette_%28Enciclopedia-dell%27Italiano%29/), que describen el condicional de cortesía y la atenuación de peticiones. Consultadas el 1 dic 2026. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
+Para U17–U18 se consultaron además Treccani, *Verbi riflessivi* (https://www.treccani.it/enciclopedia/verbi-riflessivi_%28Enciclopedia-dell%27Italiano%29/) y *Verbi pronominali* (https://www.treccani.it/enciclopedia/verbi-pronominali_%28La-grammatica-italiana%29/); Cliclavoro, *Come scrivere il Curriculum Vitae* (https://www.cliclavoro.gov.it/guide/orientamento-al-lavoro/come-scrivere-il-curriculum-vitae?language_content_entity=it); y EURES, *Condizioni di vita e di lavoro: Italia* (https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-italy_it) y *Come si scrive la lettera di candidatura?* (https://eures.europa.eu/6-steps-starting-professional-career-abroad-part-2-2019-07-12_it). Respaldan patrones pronominales y vocabulario de CV/candidatura. Para U15–U16 se consultaron además Treccani, *Futuro semplice, indicativo* (https://www.treccani.it/enciclopedia/indicativo-futuro-semplice_%28La-grammatica-italiana%29/), *Indicativo* (https://www.treccani.it/enciclopedia/indicativo_%28Enciclopedia-dell%27Italiano%29/), *Frasi infinitive* (https://www.treccani.it/enciclopedia/frasi-infinitive_%28Enciclopedia-dell%27Italiano%29/) y *Frasi completive* (https://www.treccani.it/enciclopedia/frasi-completive_%28Enciclopedia-dell%27Italiano%29/). Estas fuentes respaldan el futuro temporal y conjetural y las construcciones de infinitivo con a/di o sin preposición. Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–U12 se consultaron además Treccani, *Pronomi personali* (https://www.treccani.it/enciclopedia/pronomi-personali_%28La-grammatica-italiana%29/) y VIVIT, *I pronomi personali oggetto diretto* (https://www.viv-it.org/percorsi-linguistico-didattici/pronomi-personali-oggetto-diretto). Para U13–U14 se consultó Treccani, *Condizionale* (https://www.treccani.it/enciclopedia/condizionale_%28La-grammatica-italiana%29/) y *Interrogative dirette* (https://www.treccani.it/enciclopedia/interrogative-dirette_%28Enciclopedia-dell%27Italiano%29/), que describen el condicional de cortesía y la atenuación de peticiones. Consultadas el 1 dic 2026. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
 
 ## Estado de implementación
 
@@ -89,7 +89,8 @@ Para U15–U16 se consultaron además Treccani, *Futuro semplice, indicativo* (h
 - [x] U9–U10: pronombres relativos e indefinidos; integradas mediante PR #1147.
 - [x] U11–U12: pronombres personales de objeto directo e indirecto; integradas mediante PR #1148.
 - [x] U13–U14: peticiones corteses, consejos y sugerencias con condizionale presente; integradas mediante PR #1149.
-- [ ] U15–U16: planes, previsiones, posibilidades y aprendizaje continuo; en preparación en `curriculum/italian-b1-u15-u16-20261201`.
+- [x] U15–U16: planes, previsiones, posibilidades y aprendizaje continuo; integradas mediante PR #1150.
+- [ ] U17–U18: experiencia y responsabilidades laborales, CV y búsqueda de empleo; en preparación en `curriculum/italian-b1-u17-u18-20261201`.
 - [ ] U13–U20: cortesía, planes, estudios y trabajo.
 - [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.

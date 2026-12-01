@@ -41,7 +41,7 @@ const unit13=makeUnit(13,'Pedir ayuda con cortesía','Formula peticiones, pregun
 {title:'Lección 4: Negociar una gestión',objective:'Propón cambios y pide una pequeña ayuda con expresiones atenuadas.',grammar:'Sarebbe possibile + infinitivo pregunta por la posibilidad; mi darebbe una mano y le dispiacerebbe + infinitivo son fórmulas corteses.',fresh:[4,6,10],review:[0,3]},
 {title:'Lección 5: Concertar y continuar',objective:'Integra las peticiones en reservas, mensajes y situaciones profesionales.',grammar:'Vorrei prenotare y vorrei fissare son solicitudes frecuentes. Con potresti + infinitivo se mantiene el trato informal.',fresh:[8,9,11],review:[5,6,7,10]}
 ],[
-[1,'Pide ayuda formal para completar un formulario.','Usa potrebbe aiutarmi y añade por qué necesitas ayuda.','Scusi, potrebbe aiutarmi a compilare questo modulo? Non conosco bene questa procedura.'],
+[10,'Pide ayuda formal para completar un formulario.','Usa potrebbe aiutarmi y añade por qué necesitas ayuda.','Scusi, potrebbe aiutarmi a compilare questo modulo? Non conosco bene questa procedura.'],
 [6,'Pregunta formalmente si puedes cambiar una cita.','Usa sarebbe possibile spostare l’appuntamento y propone un día.','Sarebbe possibile spostare l’appuntamento a venerdì mattina? Quel giorno sarei libero.'],
 [9,'Escribe a un compañero para pedirle un documento actualizado.','Usa potresti mandarmi y añade cuándo lo necesitas.','Quando hai un momento, potresti mandarmi il documento aggiornato? Mi servirebbe entro domani.'],
 [11,'Solicita una entrevista para explicar una propuesta.','Usa vorrei fissare un colloquio y mantén un tono profesional.','Buongiorno, vorrei fissare un colloquio per parlare della proposta e rispondere alle vostre domande.']

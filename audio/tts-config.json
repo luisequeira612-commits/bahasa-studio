@@ -42,7 +42,8 @@
       "provenance": "La MODEL_CARD de la revisión fijada indica dataset OHF-Voice/voice-datasets CC0 y fine-tuning desde hifi_tts_92 (Cori Samuel, reader 92).",
       "piper_voice_license": "CC0",
       "base_voice_license": "CC BY 4.0",
-      "onnx_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20"
+      "onnx_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20",
+      "voice": "it_IT-paola-medium"
     },
     "fr": {
       "engine": "kokoro",

@@ -52,7 +52,7 @@ def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
         return {"engine":"piper","voice":voice["model"],"model":voice["model"],"repository":voice["repository"],"model_path":voice["model_path"],"revision":voice["revision"],"attribution":config[code].get("attribution","")}
     if selected["engine"] == "piper":
         voice = selected if selected.get("model") else selected.get("piper", {})
-        return {**voice,"engine":"piper","voice":voice["model"],"model":voice["model"]}
+        return {**voice,"engine":"piper","voice":voice.get("voice", voice["model"]),"model":voice["model"]}
     model = tts_config["model"]
     return {**selected,"engine":"kokoro","model":model["repository"],"repository":model["repository"],"revision":model["revision"],"model_license":model["license"],"model_card_url":model["model_card_url"],"provenance_note":model["provenance_note"]}
 

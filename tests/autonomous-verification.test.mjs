@@ -784,6 +784,16 @@ test("unit-contract warns when a multi-exercise lesson uses only one recognized 
 test("unit-contract warns when a lesson contains only one exercise", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();
+  for (const [index, lesson] of candidate.lessons.entries()) {
+    if (index !== 2) {
+      lesson.exercises.push({
+        type: "translate_es_target",
+        prompt: "Práctica adicional " + index,
+        answer: "Eu moro aqui " + index,
+        vocabId: "v1"
+      });
+    }
+  }
   candidate.lessons[2].exercises = candidate.lessons[2].exercises.slice(0, 1);
 
   const report = validateUnitContract(authoringProposal({ unit: candidate }));

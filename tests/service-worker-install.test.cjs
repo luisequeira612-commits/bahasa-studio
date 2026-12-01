@@ -182,3 +182,55 @@ test('todos los recursos locales del precache existen en el repositorio', () => 
         assert.ok(fs.statSync(filename).isFile(), 'el recurso del precache debe ser un archivo: ' + asset);
     }
 });
+
+
+test('las muestras TTS temporales evitan todas las cachés offline de la aplicación', async () => {
+    const handlers = {};
+    const cacheOpens = [];
+    const fetchCalls = [];
+    const sandbox = {
+        self: {
+            addEventListener: (name, handler) => { handlers[name] = handler; },
+            location: { origin: 'https://example.test' }
+        },
+        caches: {
+            open: async name => {
+                cacheOpens.push(name);
+                return { match: async () => null, put: async () => {} };
+            }
+        },
+        fetch: async (request, options) => {
+            fetchCalls.push({ url: request.url, cache: options && options.cache });
+            return new Response('temporary sample', { status: 200 });
+        },
+        Response,
+        Request,
+        Promise,
+        URL
+    };
+    vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
+
+    const worker = loadInstallHandler(new Set());
+    assert.equal(worker.assets.some(asset => asset.includes('audio-samples/multilingual')), false,
+        'la página temporal no debe precargarse');
+
+    for (const path of [
+        '/bahasa-studio/audio-samples/multilingual/index.html',
+        '/bahasa-studio/audio-samples/multilingual/audio/en/kokoro/af-bella/01.mp3',
+        '/bahasa-studio/audio-samples/multilingual/samples.json'
+    ]) {
+        const event = {
+            request: new Request('https://example.test' + path),
+            waitUntil: () => { throw new Error('la ruta temporal no debe registrar caché en waitUntil'); },
+            respondWith: promise => { event.responsePromise = promise; }
+        };
+        handlers.fetch(event);
+        const response = await event.responsePromise;
+        assert.equal(response.status, 200);
+    }
+
+    assert.deepEqual(cacheOpens, [], 'ningún recurso temporal debe abrir cachés de la aplicación');
+    assert.equal(fetchCalls.length, 3);
+    assert.ok(fetchCalls.every(call => call.cache === 'no-store'),
+        'las muestras deben consultarse online sin entrar en la caché HTTP del Service Worker');
+});

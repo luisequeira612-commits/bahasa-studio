@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U30 están integradas; U31–U32 están en revisión. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U32 están integradas; U33–U34 están en preparación. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -99,7 +99,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
-- [ ] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios (en revisión).\n- [ ] U33–U40: medios, consumo y relaciones sociales.
+- [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [ ] U33–U40: medios, consumo y relaciones sociales.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 

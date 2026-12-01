@@ -20,7 +20,7 @@ test('Italian B1 U43-U44 have five sequential lessons, twelve new words and sixt
  for(const u of units){
   assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),22,u.id+' BS-ADS exercise contract');
   assert.equal(new Set(u.vocab.map(w=>w.id)).size,12,u.id);
-  assert.ok(u.vocab.every(w=>w.verification.status==='not_checked'&&w.ex&&w.exEsp&&/[.!?]/.test(w.ex)),u.id);
+  assert.ok(u.vocab.every(w=>w.verification.status==='not_checked'&&Object.keys(w).sort().join(',')==='esp,id,target,verification'),u.id);
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();
   for(const l of u.lessons){
    assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.ok(l.exercises.length===2,u.id+' '+l.title);

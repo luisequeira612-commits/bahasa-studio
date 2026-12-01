@@ -20,6 +20,7 @@ blocks:Object.freeze([
 {id:'27-28',path:'./languages/it/curriculum/b1/units-27-28.js',units:Object.freeze([27,28])},
 {id:'29-30',path:'./languages/it/curriculum/b1/units-29-30.js',units:Object.freeze([29,30])},
 {id:'31-32',path:'./languages/it/curriculum/b1/units-31-32.js',units:Object.freeze([31,32])},
+{id:'33-34',path:'./languages/it/curriculum/b1/units-33-34.js',units:Object.freeze([33,34])},
 {id:'33-34',path:'./languages/it/curriculum/b1/units-33-34.js',units:Object.freeze([33,34])}
 ]),
 draft:true

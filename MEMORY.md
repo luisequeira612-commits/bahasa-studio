@@ -1,3 +1,7 @@
+## 2026-11-30 — BS-ADS: PR #1136 integrada; siguiente control léxico en preparación
+- #1136 fusionada: sincroniza el historial #1127–#1135 en MEMORY.md y docs/WORK_STATE.md. Merge `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`; regresión PR 110 pasos success, calidad 10/10 y TypeScript 8/8.
+- Siguiente guardrail: bloquear vocabulario de la misma unidad declarado como previo/conocido en el contexto del lote; no modifica cursos ni runtime. Revisión humana y not_certified se mantienen.
+
 ## 2026-11-30 — BS-ADS: contratos curriculares #1127–#1135 integrados
 - #1127–#1135 refuerzan validación de lotes/briefs, duplicados normalizados, requisitos didácticos (5–6 lecciones, 14–22 ejercicios, 4 modalidades), contratos listen y rutas diagnósticas. Detalle y CI: `docs/WORK_STATE.md`.
 - #1135 post-merge verificada: regresión 112 aprobados/1 omitido, calidad 10/10, TypeScript y Pages verdes; `main` = `ccb8256e642f46b98ea9dc6e4b54ec17be283429`. Sin PR abiertas.

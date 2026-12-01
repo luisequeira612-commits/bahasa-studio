@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U41–U42 preparados
+
+- U41 agricultura, alimentación y seguridad alimentaria; U42 transporte, infraestructuras y redes logísticas.
+- Manifiesto acumulado U1–U42/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS trabaja en lotes de máximo 20 propuestas con contexto acumulativo. Las 504 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U43–U44.
+
 ## 2026-12-01 — Italiano B2 U39–U40 preparados
 
 - U39 ética, filosofía y dilemas contemporáneos; U40 traducción, mediación y comunicación intercultural.

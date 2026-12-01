@@ -56,7 +56,7 @@ test('Italian B1 U19-U20 have five sequential lessons, twelve new words and sixt
   }
  }
 });
-test('Italian B1 U19-U20 vocabulary has no exact duplicates against A1, A2 or B1 U1-U16',()=>{
+test('Italian B1 U19-U20 vocabulary has no exact duplicates against A1, A2 or B1 U1-U18',()=>{
  const a1=loadLevel('a1',a1Files),a2=loadLevel('a2',a2Files),b1=loadLevel('b1',b1Files);
  const prior=[
   ...a1Files.flatMap((file,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),

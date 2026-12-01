@@ -1,14 +1,14 @@
 # Biblioteca de audio de Guardi
 
-Última revisión del código y los artefactos: 28 nov 2026. La revisión actual se basa en `main` (`62225700228d733fedf84888219c0147c8c6901b`).
+Última revisión: 1 dic 2026. Esta nota describe la biblioteca indonesia vigente y el piloto EN/IT/FR de la PR #1192, que sigue abierto y aún no contiene audios finales.
 
 ## Reproducción actual
 
 - `audio-engine.js` normaliza el texto, calcula SHA-1 y utiliza los primeros 12 caracteres hexadecimales como ID.
-- La normalización actual es exactamente: quitar espacios al inicio/final (`trim()`), colapsar secuencias de espacios (`/\s+/g`) a un espacio y convertir a minúsculas (`toLowerCase()`).
-- No elimina puntuación final ni aplica normalización Unicode NFC/NFD/NFKC. Por tanto, la puntuación y las distintas representaciones Unicode pueden producir IDs distintos. No cambiar este algoritmo sin una migración coordinada de manifiesto, archivos y reproductor.
-- El reproductor crea `new Audio('./audio/id/' + id + '.mp3')`. No utiliza Opus ni `canPlayType()` en la ruta principal actual.
-- Si el MP3 no se reproduce, se conserva el fallback TTS del dispositivo; solo una voz indonesia instalada puede proporcionar ese respaldo.
+- La normalización actual es exactamente: quitar espacios al inicio/final (`trim()`), colapsar secuencias de espacios (`/\\s+/g`) a un espacio y convertir a minúsculas (`toLowerCase()`).
+- No elimina puntuación final ni aplica normalización Unicode NFC/NFD/NFKC. No cambiar este algoritmo sin una migración coordinada de manifiestos, archivos y reproductor.
+- Para EN/IT/FR, `audio/manifest-multilingual.json` es la fuente de rutas y `entry.file` indica el archivo real. El reproductor no debe reconstruir la extensión por su cuenta.
+- El respaldo legado de Indonesia sigue siendo `./audio/id/{id}.mp3`; si falta una grabación, se conserva el fallback TTS del dispositivo.
 
 ## Manifiesto e identidad de los textos
 
@@ -25,18 +25,23 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 
 ## Formatos
 
-La biblioteca publicada utiliza exclusivamente MP3. La búsqueda del árbol Git y del código confirmó que los 2.268 archivos `.opus` existentes estaban únicamente en `audio/id/` y no tenían consumidores de reproducción; solo quedaban dependencias en scripts antiguos de generación y revisión. Esta PR elimina esos 2.268 archivos (10.950.730 bytes; 10,44 MiB) y adapta esos scripts para producir, comprobar y registrar únicamente MP3. Los manifiestos y metadata ya declaraban `formats: ["mp3"]`.
+- La biblioteca indonesia existente permanece en MP3 y no se modifica.
+- El piloto multilingüe EN/IT/FR genera **Ogg Opus mono a 24 kbps y 24 kHz** mediante FFmpeg `libopus`; el contenedor es Ogg y el manifiesto registra el archivo `.opus` real.
+- SHA-256 se calcula sobre los bytes finales del archivo y se conserva en el metadata de cada idioma.
+- El Service Worker reconoce MP3 y Opus, asigna `audio/mpeg` o `audio/ogg; codecs=opus`, y mantiene la respuesta Range desde copias completas.
+- El gestor offline utiliza `entry.file`, verifica SHA-256 antes de guardar y conserva el MIME correcto en Cache Storage. El MP3 sigue siendo el fallback de manifiestos antiguos y de Indonesia.
+- No se han generado todavía los audios finales EN/IT/FR ni se ha fusionado la PR #1192.
 
 ## Caché y uso offline: límites conocidos
 
 - El Service Worker actual precarga `audio/index.json` y `audio/metadata.json`.
-- Los MP3 se descargan y se guardan bajo demanda cuando se reproducen; la biblioteca completa no se precarga.
-- La caché de recursos de la app usa un nombre versionado (`bahasa-studio-v3.8.104`). Los MP3 pasan a una caché persistente separada `guardi-audio-v2`, que no se elimina al actualizar la versión de la app.
-- En la activación, el Service Worker copia MP3 completos (200 y cuerpo no vacío) desde todas las cachés antiguas `bahasa-studio-*` a `guardi-audio-v2`. Solo elimina las cachés antiguas después de completar todas las copias; si falla una copia, conserva las fuentes y sigue sirviendo desde ellas mientras reintenta en la siguiente activación.
+- Los clips MP3/Opus se descargan y guardan bajo demanda cuando se reproducen; la biblioteca completa no se precarga.
+- La caché de recursos de la app usa un nombre versionado (`bahasa-studio-v3.8.104`). Los clips de audio pasan a cachés persistentes separadas por idioma (`guardi-audio-v2` y sufijos de idioma), que no se eliminan al actualizar la versión de la app.
+- En la activación, el Service Worker copia clips completos (200 y cuerpo no vacío) desde todas las cachés antiguas `bahasa-studio-*` a sus cachés de idioma `guardi-audio-v2`. Solo elimina las cachés antiguas después de completar todas las copias; si falla una copia, conserva las fuentes y sigue sirviendo desde ellas mientras reintenta en la siguiente activación.
 - La migración es idempotente y no sobrescribe clips que ya están en la caché persistente. La nueva caché no incluye recursos generales de la aplicación.
-- `audio/metadata.json` incorpora SHA-256 de cada MP3 cuando se ejecuta una generación completa. En la siguiente activación, el Service Worker comprueba los bytes de los clips persistidos y elimina solo los que cambiaron o ya no pertenecen al índice; los clips intactos sobreviven aunque se añadan IDs nuevos. La generación incrementa automáticamente la versión de caché de la app para activar esta comprobación.
+- Los archivos metadata por idioma incorporan SHA-256 de cada clip cuando se ejecuta una generación. En la siguiente activación, el Service Worker comprueba los bytes de los clips persistidos y elimina solo los que cambiaron o ya no pertenecen al índice; los clips intactos sobreviven aunque se añadan IDs nuevos. La generación incrementa automáticamente la versión de caché de la app para activar esta comprobación.
 - PR #585 registra `waitUntil()` sincrónicamente durante el evento fetch y trata los errores de `cache.put()` como fail-open. Solo guarda respuestas HTTP 200 completas; no almacena respuestas 206 parciales.
-- La caché independiente mantiene la separación entre clips y recursos de la aplicación. PR #588 implementa Range 206/416 desde MP3 completos cacheados, sin almacenar respuestas parciales.
+- La caché independiente mantiene la separación entre clips y recursos de la aplicación. PR #588 implementa Range 206/416 desde MP3 completos cacheados; PR #1192 extiende la misma ruta a Ogg Opus, sin almacenar respuestas parciales.
 - Una prueba física en Tecno Pova 4 confirmó que un clip reproducido primero con conexión volvió a sonar en modo avión, sin voz indonesia instalada. Esto valida ese clip ya almacenado, no que toda la biblioteca esté disponible offline.
 - No se ha probado Safari/iOS. No afirmar compatibilidad de reproducción Range en esos entornos.
 
@@ -48,7 +53,7 @@ La biblioteca publicada utiliza exclusivamente MP3. La búsqueda del árbol Git 
 - La documentación oficial de Piper aclara que el campo `License` de un `MODEL_CARD` describe solo el dataset de esa voz, no los datasets de la voz base de la que se hizo fine-tuning. Piper no concede licencia propia sobre los modelos de voz y considera no resuelta la cuestión jurídica de si un modelo entrenado es obra derivada de sus corpus.
 - La ficha histórica del checkpoint `id_ID-news_tts-medium` identifica `s-sakti/data_indsp_news_tts` con CC BY-NC-SA 4.0 y declara fine-tuning desde `en_US-lessac-medium`. La ficha actual de `rhasspy/piper-voices` muestra `See URL` para el dataset y mantiene el origen Lessac; la propia guía Piper dice que las fichas `See URL` aún no han sido revisadas.
 - La guía oficial de Piper indica que `en_US-lessac-medium` procede del corpus Lessac Blizzard 2013, cuya licencia limita el uso a investigación/exploración de tecnologías de voz y excluye el uso comercial de la síntesis resultante. Piper declara que no tiene permiso de Lessac Technologies/CSTR ni representa que existan derechos downstream. Esto no determina por sí solo si un uso personal/no comercial de los audios generados está permitido: la condición de obra derivada y el alcance de la licencia sobre outputs siguen sin resolverse.
-- La app incluye MP3 generados, no los pesos `.onnx`. Eso evita redistribuir directamente el modelo, pero no resuelve la situación jurídica de los audios generados. Si se fusiona la biblioteca B2, esos MP3 quedarían servidos públicamente por GitHub Pages.
+- La biblioteca indonesia incluye MP3 generados, no los pesos `.onnx`. Eso evita redistribuir directamente el modelo, pero no resuelve la situación jurídica de esos audios. Si se fusiona la biblioteca B2, esos MP3 quedarían servidos públicamente por GitHub Pages.
 - La PR [#625](https://github.com/luisequeira612-commits/bahasa-studio/pull/625) se cerró como supersedida el 28 nov 2026, sin fusionarse. Su rama `audio/library-B2` sigue perteneciendo al repositorio público: cerrar la PR no oculta la rama ni sus archivos.
 - Decisión conservadora: mantener B2 U6–U7 ocultas y no fusionar ni publicar esa biblioteca hasta obtener permiso/documentación suficiente o adoptar una voz alternativa con cadena compatible. No es asesoría legal ni una conclusión de infracción.
 
@@ -72,10 +77,10 @@ Fuentes oficiales consultadas el 15 nov 2026:
 
 El workflow manual `.github/workflows/audio-range-probe.yml` confirmó que GitHub Pages admite Range para los MP3 publicados. En la muestra del 14 nov 2026, GET normal devolvió 200 y `Range: bytes=0-1` devolvió 206 con `Content-Range: bytes 0-1/6765` y `Content-Length: 2`. El resultado se limita a ese endpoint de prueba.
 
-La implementación integrada mediante PR #588 sigue esta estrategia:
+La implementación integrada mediante PR #588 aplica esta estrategia a MP3; PR #1192 la amplía a Ogg Opus:
 
-- Quita el encabezado Range de la petición al origen y obtiene el archivo completo 200; solo ese archivo completo se guarda en `guardi-audio-v2`.
-- Construye la respuesta 206 desde los bytes del MP3 completo, tanto si procede de red como de caché. Así Cache API nunca recibe una respuesta parcial.
+- Quita el encabezado Range de la petición al origen y obtiene el archivo completo 200; solo ese archivo completo se guarda en la caché de idioma.
+- Construye la respuesta 206 desde los bytes del clip completo, tanto si procede de red como de caché. Así Cache API nunca recibe una respuesta parcial.
 - Admite un único rango `bytes=a-b`, abierto `bytes=a-` y sufijo `bytes=-n`; limita el final al tamaño real.
 - Los rangos múltiples o mal formados se ignoran y reciben el archivo completo 200. Los rangos válidos pero no satisfacibles (inicio fuera del archivo o sufijo cero) reciben 416 con `Content-Range: bytes */size`.
 - En 206 define `Content-Range`, `Content-Length`, `Content-Type` y `Accept-Ranges: bytes`; elimina metadatos de compresión/longitud de la respuesta completa al construir el fragmento.
@@ -121,11 +126,11 @@ Esta ampliación no precarga toda la biblioteca en el teléfono ni modifica la e
 
 La pantalla Perfil ofrece preparación explícita por nivel (A1, A2 o B1) y una opción para toda la biblioteca. No hay descargas automáticas. Se recomienda Wi-Fi porque la operación usa conexión y almacenamiento del dispositivo.
 
-El gestor consulta `audio/manifest.json` y `audio/metadata.json`, deduplica los IDs compartidos entre niveles y reutiliza los MP3 ya presentes en `guardi-audio-v2`. Descarga de uno en uno, verifica el SHA-256 del archivo contra metadata y solo entonces lo guarda en la caché persistente. La petición de descarga verificada omite el guardado automático del Service Worker para evitar almacenar una respuesta antes de comprobar su integridad.
+El gestor consulta el inventario del idioma activo: Indonesia usa `audio/manifest.json` y `audio/metadata.json`; los idiomas nuevos usan `audio/{idioma}/manifest.json` y `audio/{idioma}/metadata.json`. Usa `entry.file` para resolver la extensión, deduplica IDs compartidos, verifica SHA-256 y solo entonces guarda el clip en la caché persistente con el MIME correcto. La petición de descarga verificada omite el guardado automático del Service Worker para evitar almacenar una respuesta antes de comprobar su integridad.
 
 El progreso se basa en los audios ya guardados, permite cancelar y reanudar (los clips completos permanecen), y ofrece reintento de los fallidos. Si el navegador informa menos de 1 MB disponible o la escritura alcanza la cuota, la operación se detiene sin borrar los clips que ya se guardaron. La estimación de almacenamiento del navegador no predice el tamaño exacto restante de la biblioteca.
 
-La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. La biblioteca tampoco incluye Opus: el reproductor y la descarga offline utilizan MP3. No se alteran el texto curricular, `audio-engine.js`, SHA-1 de texto, rutas, normalización, IndexedDB v1 ni backup JSON v3.
+La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. Indonesia sigue utilizando MP3; el piloto EN/IT/FR utiliza Ogg Opus a 24 kbps. No se alteran el texto curricular, el SHA-1 de texto, la normalización, IndexedDB v1 ni backup JSON v3.
 
 
 ## Migración a MMS-TTS — 17 nov 2026
@@ -151,3 +156,53 @@ La migración conserva el SHA-1 existente que determina cada ID, los mismos nomb
 - Los estados automáticos son \`auto_whisper\`, nunca verificados por una persona; los dudosos se anotan en \`pronunciation_unresolved.txt\`.
 - Producción solo se procesa tras aprobación explícita, en lotes configurables de 150–200 y con reanudación por hashes en \`audio_progress.json\`.
 - Cada lote regenera solo textos/overrides nuevos o cambiados, refresca SHA-256 y abre una PR; IndexedDB y backup JSON v3 no se modifican.
+
+
+## Decisión de voces EN/IT/FR — 1 dic 2026
+
+Selección aprobada por el dueño según la escucha del piloto:
+- Inglés: **Kokoro-82M / af_heart**.
+- Italiano: **Piper / it_IT-paola-medium** (Paola, femenina).
+- Francés: **Kokoro-82M / ff_siwis**.
+
+Motor y voz por idioma: `audio/tts-config.json`. Un solo script genera audio y permite ejecutar un idioma sin regenerar los demás. Plan B Piper: inglés `en_US-kristin-medium` y francés `fr_FR-siwis-medium`. Italiano usa Piper como motor principal, sin fallback italiano adicional.
+
+### Tabla de procedencia y licencias
+
+| Voz | Idioma | Procedencia documentada | Licencia | ¿Atribución? | Vacío o incertidumbre |
+|---|---|---|---|---|---|
+| Kokoro `af_heart` | Inglés | VOICES.md: grado A; sin corpus ni duración individual | Pesos Apache 2.0; licencia individual de datos no especificada | No determinable | Alta: falta trazabilidad por voz |
+| Piper `it_IT-paola-medium` | Italiano | OHF-Voice/voice-datasets; fine-tuned desde Hi-Fi TTS reader 92 (Cori Samuel) | Dataset Paola CC0; base Hi-Fi TTS CC BY 4.0 | **Sí**, por la base; citar también OHF-Voice/voice-datasets | Baja: cadena descrita en MODEL_CARD y guía oficial; debate general sobre modelos entrenados no resuelto |
+| Kokoro `ff_siwis` | Francés | VOICES.md la vincula a SIWIS; <11 h; grado B- | Pesos Apache 2.0; SIWIS CC BY 4.0 | **Sí**, atribución SIWIS | Parcial: SIWIS identificada, pero no hay mapa completo de todas las fuentes |
+
+### Italiano — Piper Paola
+
+La revisión fijada es el commit inmutable `6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3` de `rhasspy/piper-voices`. Su MODEL_CARD identifica `OHF-Voice/voice-datasets`, licencia CC0, y declara fine-tuning desde `hifi_tts_92`, la voz de Cori Samuel (reader 92). El commit fija el SHA-256 del ONNX: `f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20`.
+
+La guía oficial confirma que Paola es CC0 en sus grabaciones propias y que, por derivar de `hifi_tts_92`, requiere atribución CC BY 4.0 de Hi-Fi TTS. La guía oficial de Piper incluye Paola en su lista de cadenas de entrenamiento que permiten uso comercial; no aparece una condición NC ni prohibición de uso personal. Queda una incertidumbre jurídica general que Piper declara expresamente: Piper no concede una licencia separada sobre los modelos de voz y no toma posición sobre si un modelo entrenado es una obra derivada de sus grabaciones. Para Paola, la cadena de datasets está identificada y no contiene una licencia no comercial; esa cuestión general no se considera un bloqueo para el uso personal del proyecto, pero se deja documentada.
+
+**Atribución CC BY 4.0:** Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, [SLR109](https://www.openslr.org/109/), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Paola está fine-tuned desde reader 92 (Cori Samuel). El proyecto OHF Voice Datasets publica las grabaciones Paola bajo CC0 y solicita citar su repositorio: [OHF-Voice/voice-datasets](https://github.com/OHF-Voice/voice-datasets). CC0 no exige atribución, pero conservamos ese reconocimiento solicitado.
+
+### Inglés — Kokoro af_heart
+
+Los pesos de `hexgrad/Kokoro-82M` se publican bajo Apache 2.0. La model card declara una mezcla de audio de dominio público, licencias permisivas y audio sintético de sistemas TTS comerciales cerrados. VOICES.md da a `af_heart` grado A, pero no identifica corpus, duración ni licencia de datos individual. El riesgo residual se acepta para Guardi personal, gratuito y no comercial; esto no se presenta como autorización legal.
+
+### Francés — Kokoro ff_siwis
+
+Los pesos de `hexgrad/Kokoro-82M` se publican bajo Apache 2.0. VOICES.md vincula `ff_siwis` a SIWIS (<11 horas; grado B-), corpus bajo CC BY 4.0. No hay un mapa completo de todas las fuentes por voicepack.
+
+**Atribución SIWIS CC BY 4.0:** Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). *The SIWIS French Speech Synthesis Database, 2016* [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. [DOI 10.7488/ds/1705](https://doi.org/10.7488/ds/1705). [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Esta atribución reconoce la fuente de entrenamiento; no afirma que los outputs sean el corpus ni que hereden automáticamente CC BY.
+
+### Revisión automática con Whisper
+
+Tras generar audio, el workflow manual ejecuta Whisper en CPU para los idiomas seleccionados. Revisa los clips nuevos o regenerados en esa ejecución (no vuelve a transcribir toda la biblioteca sin necesidad). Produce un CSV y un resumen independiente por idioma (`en`, `it`, `fr`) con texto esperado, transcripción, puntuación y estado (`coincide`, `revisar`, `falló`). Whisper es un filtro, no una certificación de pronunciación; no cambia automáticamente el texto curricular.
+
+### Límites
+
+Los pesos Kokoro se descargan temporalmente en GitHub Actions y no se incluyen en la PWA. La incertidumbre residual de `af_heart` y la trazabilidad parcial de `ff_siwis` quedan declaradas. Ninguna nota constituye asesoría legal ni garantía sobre todos los audios generados.
+
+Fuentes primarias consultadas el 1 dic 2026:
+- [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) y [VOICES.md](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
+- [Paola MODEL_CARD en commit fijado](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/paola/medium/MODEL_CARD) y [commit oficial](https://huggingface.co/rhasspy/piper-voices/commit/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3).
+- [Piper commercial-use guide](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) y [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets).
+- [SIWIS dataset](https://datashare.ed.ac.uk/handle/10283/2353) y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

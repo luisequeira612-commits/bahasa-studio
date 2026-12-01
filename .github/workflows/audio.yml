@@ -1,19 +1,32 @@
-name: Generate multilingual Piper audio
+name: Generate multilingual Guardi audio
 
 on:
   workflow_dispatch:
+    inputs:
+      language:
+        description: Idioma a regenerar (solo afecta ese idioma; motor y voz se leen de audio/tts-config.json)
+        type: choice
+        options: [all, en, it, fr]
+        default: all
+        required: true
+      batch_size:
+        description: Máximo de clips nuevos por ejecución (lote equilibrado entre idiomas)
+        type: choice
+        options: ['10', '50', '150', '200']
+        default: '150'
+        required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: guardi-piper-audio-v2
+  group: guardi-configurable-audio-v3
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,14 +37,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Piper and ffmpeg
+      - name: Install CPU-only TTS engines and ffmpeg
         run: |
           python -m pip install --no-cache-dir --upgrade pip
-          python -m pip install --no-cache-dir piper-tts==1.8.0
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --no-cache-dir \
+            "piper-tts==1.8.0" \
+            "kokoro==0.9.4" \
+            "misaki==0.9.4" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4" \
+            "openai-whisper==20250625"
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
+      - name: Validate per-language TTS configuration
+        run: node --test tests/tts-config.test.cjs
+      - name: Validate generator syntax
+        run: python -m py_compile tools/generar_audio.py
+      - name: Test bounded multilingual audio batches
+        run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
       - name: Generate missing multilingual audio
-        run: python tools/generar_audio.py
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+        run: |
+          echo "Límite de este lote: $BATCH_SIZE clips nuevos."
+          if [[ "$LANGUAGE" == "all" ]]; then
+            python tools/generar_audio.py --batch-size "$BATCH_SIZE"
+          else
+            python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
+          fi
+      - name: Test multilingual Whisper review
+        run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
+      - name: Review generated audio with Whisper (separate report per language)
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
+        run: |
+          if [[ "$LANGUAGE" == "all" ]]; then
+            python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base --manifest artifacts/whisper/review-manifest.json
+          else
+            python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base --manifest artifacts/whisper/review-manifest.json
+          fi
+      - name: Upload per-language Whisper reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-whisper-reports-${{ github.run_number }}
+          path: artifacts/whisper/
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate GitHub size limits
         run: |
           total=$(du -sb audio | cut -f1)
@@ -48,7 +104,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add audio
           git diff --cached --quiet && exit 0
-          git commit -m "audio: generate multilingual Piper library"
+          git commit -m "audio: generate multilingual library from per-language TTS config"
           branch="$GITHUB_REF_NAME"
           for attempt in 1 2 3 4 5; do
             git fetch origin "$branch"

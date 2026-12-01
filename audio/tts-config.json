@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "model": {
+    "repository": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "license": "Apache-2.0",
+    "model_card_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "provenance_note": "Los pesos se publican bajo Apache 2.0. La ficha declara datos de dominio público, licencias permisivas y audio sintético de sistemas TTS comerciales cerrados; no ofrece un mapa completo de fuentes por voicepack."
+  },
+  "languages": {
+    "en": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "lang_code": "a",
+      "voice_sha256_prefix": "0ab5709b",
+      "provenance": "VOICES.md asigna grado A, pero no identifica corpus ni duración de entrenamiento para esta voz.",
+      "dataset_license": "not_specified_per_voice",
+      "attribution": "unknown",
+      "piper": {
+        "model": "en_US-kristin-medium",
+        "repository": "rhasspy/piper-voices",
+        "model_path": "en/en_US/kristin/medium",
+        "revision": "bae641dcb5a608cff81ccaf7ff018baaca1a33e1",
+        "attribution": "LibriVox recordings; public domain; trained from scratch."
+      }
+    },
+    "it": {
+      "engine": "piper",
+      "model": "it_IT-paola-medium",
+      "repository": "rhasspy/piper-voices",
+      "model_path": "it/it_IT/paola/medium",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "dataset": "OHF-Voice/voice-datasets (Paola, it_IT)",
+      "dataset_license": "CC0",
+      "base_model": "en_US-hifi_tts_92-medium",
+      "base_dataset": "Hi-Fi Multi-Speaker English TTS Dataset, reader 92 (Cori Samuel)",
+      "base_license": "CC BY 4.0",
+      "model_license": "Datos de voz Paola CC0; dataset base Hi-Fi TTS CC BY 4.0 (atribución obligatoria). Piper no concede una licencia separada al modelo entrenado.",
+      "model_license_url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
+      "attribution": "Atribución requerida por el modelo base CC BY 4.0: Hi-Fi TTS / reader 92 / Cori Samuel. Citar también OHF-Voice/voice-datasets.",
+      "attribution_text": "Base: Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, CC BY 4.0 (https://www.openslr.org/109/). Paola is fine-tuned from reader 92 (Cori Samuel). Paola recordings: OHF-Voice/voice-datasets, CC0 (https://github.com/OHF-Voice/voice-datasets; repository citation requested). Piper model revision: 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3.",
+      "provenance": "La MODEL_CARD de la revisión fijada indica dataset OHF-Voice/voice-datasets CC0 y fine-tuning desde hifi_tts_92 (Cori Samuel, reader 92).",
+      "piper_voice_license": "CC0",
+      "base_voice_license": "CC BY 4.0",
+      "onnx_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20",
+      "voice": "it_IT-paola-medium",
+      "model_rights_note": "La guía oficial de Piper dice que los derechos del modelo provienen de los datos y del entrenador, y que no está resuelto si un modelo entrenado es una obra derivada. Paola figura en la lista de cadenas de entrenamiento que permiten uso comercial; no hay restricción NC en su cadena."
+    },
+    "fr": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "lang_code": "f",
+      "voice_sha256_prefix": "8073bf2d",
+      "provenance": "VOICES.md vincula ff_siwis con SIWIS; menos de 11 horas; calidad B, grado global B-.",
+      "dataset": "The SIWIS French Speech Synthesis Database (2016)",
+      "dataset_license": "CC BY 4.0",
+      "attribution": "required",
+      "attribution_text": "Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros. (2017). The SIWIS French Speech Synthesis Database, 2016 [dataset]. University of Edinburgh, School of Informatics, Centre for Speech Technology Research. https://doi.org/10.7488/ds/1705. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ .",
+      "piper": {
+        "model": "fr_FR-siwis-medium",
+        "repository": "rhasspy/piper-voices",
+        "model_path": "fr/fr_FR/siwis/medium",
+        "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+        "attribution": "SIWIS CC BY 4.0 and hifi_tts_92 base CC BY 4.0; preserve attribution."
+      }
+    }
+  }
+}

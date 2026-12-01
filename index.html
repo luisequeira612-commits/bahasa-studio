@@ -366,6 +366,13 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             </select>
             <button class="btn btn-outline" style="margin-top:10px;" onclick="AudioEngine.testVoice()">Probar audio incluido</button>
             <p id="voiceTestStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Prueba una grabación incluida; no hace falta instalar una voz indonesia.</p>
+            <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <summary style="cursor:pointer;font-weight:600;">Créditos y procedencia de las voces</summary>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0 6px;">Inglés: Kokoro-82M, voz af_heart. Los pesos usan Apache 2.0; la documentación oficial no identifica con precisión el corpus ni la licencia individual de esta voz.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0;">Italiano: Piper, voz it_IT-paola-medium. Grabaciones Paola CC0; base Hi-Fi TTS reader 92 (Cori Samuel) CC BY 4.0. Atribución CC BY 4.0: Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Lavrukhin, Ginsburg y Zhang (2021), OpenSLR; Paola se fine-tuneó desde reader 92 (Cori Samuel). <a href="https://www.openslr.org/109/" target="_blank" rel="noopener">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Grabaciones Paola CC0; <a href="https://github.com/OHF-Voice/voice-datasets" target="_blank" rel="noopener">OHF-Voice/voice-datasets</a> solicita citar su repositorio. La guía Piper no concede una licencia separada al modelo entrenado y dice que su condición de obra derivada sigue sin resolverse; Paola sí aparece en su lista de cadenas aptas para uso comercial.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0;">Francés: Kokoro-82M, voz ff_siwis. Incluye datos SIWIS bajo CC BY 4.0. Atribución: Yamagishi, Honnet, Garner y Lazaridis (2017), <em>The SIWIS French Speech Synthesis Database, 2016</em>, University of Edinburgh, CSTR. <a href="https://doi.org/10.7488/ds/1705" target="_blank" rel="noopener">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0 0;">Los pesos Kokoro Apache 2.0 no resuelven por sí solos la procedencia de cada voz. Detalles e incertidumbres: <a href="./docs/AUDIO.md">documentación de audio</a>.</p>
+            </details>
             <div id="offlineAudioPreparation" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
                 <h4 style="margin:0 0 6px;">Preparar audio para usar sin conexión</h4>
                 <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 10px;">Guarda los MP3 en este dispositivo. Puedes preparar un nivel o toda la biblioteca. Se recomienda Wi-Fi; no se descargan automáticamente.</p>
@@ -382,6 +389,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <p id="offlineAudioStatus" role="status" aria-live="polite" aria-atomic="true" style="font-size:0.85rem;color:var(--text-muted);margin:10px 0 0;">Consultando audios guardados…</p>
                 <progress id="offlineAudioProgress" max="1" value="0" style="display:block;width:100%;height:10px;margin-top:8px;"></progress>
             </div>
+            <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <summary style="cursor:pointer;font-weight:600;">Créditos y procedencia del audio</summary>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0 6px;">Inglés (af_heart) e italiano (if_sara): Kokoro-82M. Sus pesos usan Apache 2.0; la documentación oficial no identifica con precisión el corpus ni la licencia individual de estas dos voces. La ficha del modelo describe una mezcla de audio público, permisivo y sintético, sin desglose completo por voz.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0;">Francés (ff_siwis): incluye datos de SIWIS, CC BY 4.0. Atribución SIWIS: Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros (2017), <em>The SIWIS French Speech Synthesis Database, 2016</em>, University of Edinburgh, CSTR. <a href="https://doi.org/10.7488/ds/1705" target="_blank" rel="noopener">DOI 10.7488/ds/1705</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Esta mención reconoce la fuente de entrenamiento; no implica respaldo institucional ni afirma que el audio generado sea el corpus original.</p>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0 0;">Los pesos Apache 2.0 no determinan por sí solos los derechos sobre los datos de entrenamiento ni sobre los audios generados. Plan B por idioma: Piper. Más detalles en <a href="./docs/AUDIO.md">documentación de audio</a>.</p>
+            </details>
         </div>
 
         <div class="card">

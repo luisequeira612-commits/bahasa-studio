@@ -93,20 +93,37 @@
         return { manifest: config.path + 'manifest.json', metadata: config.path + 'metadata.json' };
     }
 
-    function audioUrl(id, language = activeLanguage) {
+    function audioUrl(entryOrId, language = activeLanguage) {
         const config = languageConfig(language);
-        return new URL(config.path + id + '.mp3', document.baseURI).href;
+        const id = typeof entryOrId === 'string' ? entryOrId : entryOrId && entryOrId.id;
+        const file = entryOrId && typeof entryOrId === 'object' ? entryOrId.file : null;
+        const expectedMp3 = './audio/' + config.code + '/' + id + '.mp3';
+        const expectedOpus = './audio/' + config.code + '/' + id + '.opus';
+        const relative = file === expectedMp3 || file === expectedOpus
+            ? file.slice(2)
+            : config.path + id + '.mp3';
+        return new URL(relative, document.baseURI).href;
+    }
+
+    function audioContentType(url) {
+        return new URL(url, document.baseURI).pathname.toLowerCase().endsWith('.opus')
+            ? 'audio/ogg; codecs=opus'
+            : 'audio/mpeg';
     }
 
     function idsFromCacheKeys(keys, language = activeLanguage) {
         const config = languageConfig(language);
         const expectedPrefix = '/audio/' + config.code + '/';
+        const allowsOpus = ['en', 'it', 'fr'].includes(config.code);
+        const filenamePattern = allowsOpus
+            ? /^[a-f0-9]{12}\.(?:mp3|opus)$/i
+            : /^[a-f0-9]{12}\.mp3$/i;
         const ids = new Set();
         for (const request of keys || []) {
             try {
                 const pathname = new URL(request.url || request, document.baseURI).pathname;
                 const filename = pathname.slice(pathname.lastIndexOf('/') + 1);
-                if (!pathname.includes(expectedPrefix) || !/^[a-f0-9]{12}\.mp3$/i.test(filename)) continue;
+                if (!pathname.includes(expectedPrefix) || !filenamePattern.test(filename)) continue;
                 ids.add(filename.slice(0, 12).toLowerCase());
             } catch (_) {}
         }
@@ -132,7 +149,7 @@
     async function verifiedCachedIds(targetCache, entries, hashes) {
         const verified = new Set();
         for (const entry of selectEntries(entries, 'all')) {
-            const url = audioUrl(entry.id);
+            const url = audioUrl(entry);
             const response = await targetCache.match(url);
             if (!response) continue;
             let valid = false;
@@ -260,14 +277,14 @@
         for (let index = 0; index < pending.length; index++) {
             const entry = pending[index];
             if (activeController.signal.aborted) break;
-            const url = audioUrl(entry.id);
+            const url = audioUrl(entry);
             try {
                 const response = await fetch(url, { cache: 'no-store', signal: activeController.signal, headers: { 'X-Offline-Audio-Preparation': '1' } });
                 if (!response || response.status !== 200) throw new Error('Respuesta HTTP ' + (response ? response.status : 'sin respuesta'));
                 const blob = await response.blob();
                 if (!blob.size) throw new Error('El archivo de audio está vacío.');
                 await verifyAudio(blob, audioHashes[entry.id]);
-                await cache.put(url, new Response(blob, { status: 200, headers: { 'Content-Type': 'audio/mpeg' } }));
+                await cache.put(url, new Response(blob, { status: 200, headers: { 'Content-Type': audioContentType(url) } }));
                 cachedIds.add(entry.id);
                 completed++;
             } catch (error) {
@@ -362,6 +379,7 @@
         idsFromCacheKeys,
         verifiedCachedIds,
         audioUrl,
+        audioContentType,
         cacheNameForLanguage,
         inventoryUrlsForLanguage,
         formatBytes

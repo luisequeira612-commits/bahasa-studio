@@ -11,7 +11,7 @@ const LANGUAGE_AUDIO_INVENTORY_ASSETS = LanguageManager.list()
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return null;
-    const match = /\/audio\/([a-z]{2}(?:-[A-Z]{2})?)\/[^/]+\.mp3$/i.exec(url.pathname);
+    const match = /\/audio\/([a-z]{2}(?:-[A-Z]{2})?)\/[^/]+\.(?:mp3|opus)$/i.exec(url.pathname);
     if (!match) return null;
     const requestedLanguage = match[1];
     // URL matching is case-insensitive; resolve to the canonical catalog code
@@ -148,12 +148,12 @@ function rangeNotSatisfiable(size, contentType) {
     return new Response(null, { status: 416, statusText: 'Range Not Satisfiable', headers });
 }
 
-async function createRangeResponse(response, rangeHeader) {
+async function createRangeResponse(response, rangeHeader, request) {
     if (!rangeHeader || !response || response.status !== 200) return response;
     const bytes = await response.clone().arrayBuffer();
     const parsed = parseByteRange(rangeHeader, bytes.byteLength);
     if (parsed.type === 'ignore') return response;
-    const contentType = response.headers.get('Content-Type') || 'audio/mpeg';
+    const contentType = audioContentType(request);
     if (parsed.type === 'unsatisfiable') return rangeNotSatisfiable(bytes.byteLength, contentType);
 
     const partial = bytes.slice(parsed.start, parsed.end + 1);
@@ -195,8 +195,25 @@ async function sha256Hex(bytes) {
 }
 
 function audioClipIdFromRequest(request) {
-    const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.mp3$/i);
+    const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
     return match ? match[1].toLowerCase() : null;
+}
+
+function audioContentType(request) {
+    return new URL(request.url).pathname.toLowerCase().endsWith('.opus')
+        ? 'audio/ogg; codecs=opus'
+        : 'audio/mpeg';
+}
+
+async function normalizeAudioResponse(response, request) {
+    if (!response || response.status !== 200) return response;
+    const headers = Object.fromEntries(response.headers.entries());
+    headers['Content-Type'] = audioContentType(request);
+    return new Response(response.clone().body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+    });
 }
 
 async function hasValidAudioHash(response, expectedHash) {
@@ -256,7 +273,7 @@ async function migrateLegacyAudioCache() {
         for (const request of cachedRequests) {
             const requestLanguage = audioLanguageFromRequest(request);
             if (requestLanguage !== language) continue;
-            const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.mp3$/i);
+            const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
             if (!match) continue;
             const id = match[1].toLowerCase();
             try {
@@ -316,7 +333,7 @@ async function migrateLegacyAudioCache() {
                     migrationComplete = false;
                     continue;
                 }
-                const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.mp3$/i);
+                const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
                 const expectedHash = match ? currentHashes[match[1].toLowerCase()] : null;
                 if (!isValidAudioHash(expectedHash)) {
                     // Missing or malformed fingerprints cannot verify the legacy copy.
@@ -377,7 +394,7 @@ self.addEventListener('activate', (e) => {
     })());
 });
 
-// Stale-while-revalidate. MP3 use a persistent cache and support single byte ranges.
+// Stale-while-revalidate. MP3 and Ogg Opus use persistent caches and byte ranges.
 self.addEventListener('fetch', (e) => {
     const req = e.request;
     const requestUrl = new URL(req.url);
@@ -428,6 +445,7 @@ self.addEventListener('fetch', (e) => {
             if (cached && audioRequest) {
                 if (await hasValidAudioHash(cached, expectedHash)) {
                     // A cache hit is trusted only when its bytes match the active inventory.
+                    cached = await normalizeAudioResponse(cached, cacheRequest);
                 } else {
                     if (isValidAudioHash(expectedHash)) {
                         try { await cache.delete(cacheRequest); } catch (_) {}
@@ -444,7 +462,7 @@ self.addEventListener('fetch', (e) => {
                         const legacy = await caches.open(name);
                         const candidate = await legacy.match(cacheRequest);
                         if (candidate && await hasValidAudioHash(candidate, expectedHash)) {
-                            cached = candidate;
+                            cached = await normalizeAudioResponse(candidate, cacheRequest);
                             break;
                         }
                     }
@@ -458,6 +476,7 @@ self.addEventListener('fetch', (e) => {
                 : fetch(cacheRequest, { cache: 'no-cache' });
             const network = fetchFresh.then(async (res) => {
                 if (audioRequest) {
+                    res = await normalizeAudioResponse(res, cacheRequest);
                     if (res && res.status === 200 && isValidAudioHash(expectedHash)) {
                         const verified = await hasValidAudioHash(res, expectedHash);
                         if (!verified) {
@@ -500,13 +519,13 @@ self.addEventListener('fetch', (e) => {
             });
 
             if (cached) {
-                if (rangeHeader) return createRangeResponse(cached, rangeHeader);
+                if (rangeHeader) return createRangeResponse(cached, rangeHeader, cacheRequest);
                 return cached;
             }
 
             const res = await network;
             if (res) {
-                if (rangeHeader) return createRangeResponse(res, rangeHeader);
+                if (rangeHeader) return createRangeResponse(res, rangeHeader, cacheRequest);
                 return res;
             }
             if (req.mode === 'navigate') return cache.match('./index.html');

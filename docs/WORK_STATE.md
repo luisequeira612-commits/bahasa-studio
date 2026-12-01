@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U17–U18 preparados
+
+- U17 ambiente, clima y transición ecológica; U18 derecho, instituciones y ciudadanía.
+- Manifiesto acumulado U1–U18/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 18 unidades. Las 216 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U19–U20.
+
 ## 2026-12-01 — Italiano B2 U15–U16 preparados
 
 - U15 economía, trabajo y transformaciones del mercado; U16 salud pública, bienestar y servicios.

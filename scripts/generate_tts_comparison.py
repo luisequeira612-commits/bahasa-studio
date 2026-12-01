@@ -115,11 +115,11 @@ def encode_variants(wav: Path, base: Path) -> list[dict]:
     base.parent.mkdir(parents=True, exist_ok=True)
     variants = [
         ("mp3", 64, base.with_suffix(".mp3"), ["-c:a", "libmp3lame", "-b:a", "64k"], "24000"),
-        ("opus", 24, base.with_name(base.stem + "-opus-24").with_suffix(".opus"),
+        ("opus", 24, base.with_name(base.stem + "-opus-24").with_suffix(".ogg"),
          ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "24k"], "48000"),
-        ("opus", 32, base.with_name(base.stem + "-opus-32").with_suffix(".opus"),
+        ("opus", 32, base.with_name(base.stem + "-opus-32").with_suffix(".ogg"),
          ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "32k"], "48000"),
-        ("opus", 48, base.with_name(base.stem + "-opus-48").with_suffix(".opus"),
+        ("opus", 48, base.with_name(base.stem + "-opus-48").with_suffix(".ogg"),
          ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "48k"], "48000"),
     ]
     results = []
@@ -227,7 +227,7 @@ def main() -> None:
         "count": len(records),
         "records": records
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    total = sum(p.stat().st_size for p in (OUT / "audio").rglob("*") if p.suffix in {".mp3", ".opus"})
+    total = sum(p.stat().st_size for p in (OUT / "audio").rglob("*") if p.suffix in {".mp3", ".ogg"})
     print(f"Generated {len(records)} encoded sample files; combined audio total {total} bytes; "
           f"elapsed {time.monotonic() - started:.1f}s")
 

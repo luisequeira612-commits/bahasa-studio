@@ -32,12 +32,22 @@ const REQUIRED_EXERCISE_CATEGORIES = Object.freeze({
   order: "ordering",
 });
 
-function collectUnitExercises(unit) {
-  const exercises = Array.isArray(unit.exercises) ? [...unit.exercises] : [];
-  for (const lesson of Array.isArray(unit.lessons) ? unit.lessons : []) {
-    if (isRecord(lesson) && Array.isArray(lesson.exercises)) exercises.push(...lesson.exercises);
+function collectUnitExerciseEntries(unit) {
+  const entries = [];
+  for (const [index, exercise] of (Array.isArray(unit.exercises) ? unit.exercises : []).entries()) {
+    entries.push({ exercise, path: `unit.exercises[${index}]` });
   }
-  return exercises;
+  for (const [lessonIndex, lesson] of (Array.isArray(unit.lessons) ? unit.lessons : []).entries()) {
+    if (!isRecord(lesson) || !Array.isArray(lesson.exercises)) continue;
+    for (const [exerciseIndex, exercise] of lesson.exercises.entries()) {
+      entries.push({ exercise, path: `unit.lessons[${lessonIndex}].exercises[${exerciseIndex}]` });
+    }
+  }
+  return entries;
+}
+
+function collectUnitExercises(unit) {
+  return collectUnitExerciseEntries(unit).map(({ exercise }) => exercise);
 }
 
 function exerciseCategory(exercise) {
@@ -191,12 +201,12 @@ export function validateUnitContract(proposal) {
     addIssue(issues, "error", "UNIT_EXERCISE_COUNT_OUT_OF_RANGE", "unit.exercises",
       "Cada unidad nueva debe contener entre 14 y 22 ejercicios sumando los ejercicios de unidad y de lección; se encontraron " + unitExercises.length + ".");
   }
-  for (const [index, exercise] of unitExercises.entries()) {
+  for (const { exercise, path } of collectUnitExerciseEntries(unit)) {
     if (isRecord(exercise) && exercise.type === "listen") {
       const hasAudioText = typeof exercise.audioText === "string" && exercise.audioText.trim();
       const hasAnswer = typeof exercise.answer === "string" && exercise.answer.trim();
       if (!hasAudioText || !hasAnswer) {
-        addIssue(issues, "error", "UNIT_LISTEN_EXERCISE_AUDIO_INVALID", "unit.exercises[" + index + "]",
+        addIssue(issues, "error", "UNIT_LISTEN_EXERCISE_AUDIO_INVALID", path,
           "Cada ejercicio listen debe incluir audioText y answer no vacíos para que pueda reproducirse y evaluarse.");
       }
     }

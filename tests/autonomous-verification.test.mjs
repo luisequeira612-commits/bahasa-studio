@@ -206,6 +206,19 @@ test("unit-contract counts listening only when playable text and transcript answ
   }
 });
 
+test("unit-contract reports the exact location of invalid listen exercises in lessons", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.exercises = candidate.exercises.filter(exercise => exercise.type !== "listen");
+  candidate.lessons[2].exercises.push({
+    type: "listen", prompt: "Escucha y transcribe", audioText: " ", answer: ""
+  });
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const issue = report.issues.find(item => item.code === "UNIT_LISTEN_EXERCISE_AUDIO_INVALID");
+  assert.ok(issue);
+  assert.equal(issue.path, "unit.lessons[2].exercises[1]");
+});
+
 test("unit-contract flags uncertain sentence-count and guided-production heuristics as warnings", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();

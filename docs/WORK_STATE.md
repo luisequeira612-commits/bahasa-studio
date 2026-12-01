@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U15–U16 preparados
+
+- U15 economía, trabajo y transformaciones del mercado; U16 salud pública, bienestar y servicios.
+- Manifiesto acumulado U1–U16/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad, cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 16 unidades. Las 192 entradas candidatas siguen `not_checked`; requieren revisión lingüística independiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U17–U18.
+
 ## 2026-12-01 — Italiano B2 U13–U14 preparados
 
 - U13 tecnología e innovación; U14 medios, información y opinión pública. Manifiesto acumulado U1–U14/50.

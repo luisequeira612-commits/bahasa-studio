@@ -1,3 +1,10 @@
+## 2026-11-30 — BS-ADS: PR #1136 integrada; contexto léxico del lote en refuerzo
+
+- PR [#1136](https://github.com/luisequeira612-commits/bahasa-studio/pull/1136) sincronizó MEMORY.md y docs/WORK_STATE.md con #1127–#1135. Merge squash: `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`.
+- La regresión completa de #1136 pasó antes del merge: 110 pasos success, incluidos E2E de navegador real y evaluación; Offline quality reports 10/10 y TypeScript 8/8. Sin revisiones ni hilos pendientes.
+- No hubo workflows post-merge asociados al commit documental; la regresión y typecheck del HEAD de PR sí quedaron verdes.
+- Nueva mejora en preparación: el validador por lotes rechazará IDs de vocabulario introducidos en la misma unidad cuando se declaren en previousVocabIds o knownVocabIds, además de seguir rechazando referencias a unidades futuras. Solo validación y pruebas; sin cambios curriculares ni runtime.
+
 ## 2026-11-30 — BS-ADS: PR #1127–#1135 integradas; contratos curriculares reforzados
 
 - PR [#1127](https://github.com/luisequeira612-commits/bahasa-studio/pull/1127): validador de lotes de 1–20 unidades; comprueba identidad, scope, orden, vocabulario y referencias a vocabulario futuro. Advierte lemmas repetidos normalizados; no repara ni escribe currículo.

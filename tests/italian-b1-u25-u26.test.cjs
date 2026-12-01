@@ -50,6 +50,6 @@ test('Italian B1 manifest registers U1-U26 of a planned 50-unit draft',()=>{
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:26},(_,i)=>i+1));
+ assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:28},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='25-26'&&b.path.endsWith('units-25-26.js')));
 });

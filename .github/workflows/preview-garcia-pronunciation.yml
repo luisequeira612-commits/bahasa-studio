@@ -1,0 +1,53 @@
+name: Preview García pronunciation (Kokoro)
+
+on:
+  push:
+    branches:
+      - preview/garcia-kokoro
+    paths:
+      - ".github/workflows/preview-garcia-pronunciation.yml"
+      - "tools/preview_garcia_pronunciation.py"
+      - "tools/generar_audio.py"
+      - "audio/tts-config.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guardi-garcia-pronunciation-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU-only Kokoro and ffmpeg
+        run: |
+          python -m pip install --no-cache-dir --upgrade pip
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --no-cache-dir \
+            "kokoro==0.9.4" \
+            "misaki==0.9.4" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+      - name: Validate preview script
+        run: python -m py_compile tools/generar_audio.py tools/preview_garcia_pronunciation.py
+      - name: Synthesize isolated pronunciation variants
+        run: python tools/preview_garcia_pronunciation.py
+      - name: Upload temporary listening samples
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-garcia-kokoro-preview
+          path: pronunciation-preview/
+          if-no-files-found: error
+          retention-days: 7

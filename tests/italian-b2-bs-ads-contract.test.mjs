@@ -10,7 +10,7 @@ test("BS-ADS validates Italian B2 U1-U2 as one ordered batch", () => {
     language: "it",
     level: "B2",
     unit,
-    context: { previousVocabIds: [], knownVocabIds: [] }
+    context: { previousVocabIds: units.slice(0, units.indexOf(unit)).flatMap(previous => previous.vocab.map(word => word.id)), knownVocabIds: units.slice(0, units.indexOf(unit)).flatMap(previous => previous.vocab.map(word => word.id)) }
   }));
   const report = validateCurriculumBatch({
     kind: "bs_ads_curriculum_batch",

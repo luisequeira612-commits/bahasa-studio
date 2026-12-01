@@ -48,7 +48,7 @@
 | 23 | Eventos culturales y actividades públicas | Informar sobre eventos; describir experiencias y recomendar actividades. |
 | 24 | Libros, películas y espectáculos | Reseñas breves, opinión y justificación; comparación. |
 | 25 | Tradiciones y vida cultural | Describir costumbres, explicar diferencias y narrar experiencias culturales. |
-| 26 | Salud y bienestar | Describir síntomas y cambios; consejos y recomendaciones. |
+| 26 | Salud y bienestar | Describir hábitos y molestias cotidianas; solicitar una cita e información y pedir aclaraciones sin formular diagnósticos. |
 | 27 | Estilos de vida y hábitos | Comparar rutinas y explicar ventajas/desventajas. |
 | 28 | Medioambiente y sostenibilidad | Expresar causas, consecuencias y propuestas sencillas. |
 | 29 | Ciudad, movilidad y servicios | Describir problemas urbanos y valorar soluciones. |

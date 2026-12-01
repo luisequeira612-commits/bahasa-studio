@@ -27,7 +27,7 @@ v('fr_b1_u49_v06','une autorisation préalable','una autorización previa','Il f
 v('fr_b1_u49_v07','un lieu d’accueil','un lugar de recepción','Le lieu d’accueil doit être facile à trouver pour les visiteurs.','El lugar de recepción debe ser fácil de encontrar para los visitantes.'),
 v('fr_b1_u49_v08','un imprévu logistique','un imprevisto logístico','Un imprévu logistique oblige l’équipe à modifier le programme.','Un imprevisto logístico obliga al equipo a modificar el programa.'),
 v('fr_b1_u49_v09','une solution de remplacement','una solución alternativa','Les organisateurs prévoient une solution de remplacement en cas de pluie.','Los organizadores prevén una solución alternativa en caso de lluvia.'),
-v('fr_b1_u49_v10','un budget participatif','un presupuesto participativo','Le budget participatif permet aux habitants de soutenir une initiative locale.','La recaudación de fondos ayuda a financiar el material necesario.'),
+v('fr_b1_u49_v10','un budget participatif','un presupuesto participativo','Le budget participatif permet aux habitants de soutenir une initiative locale.','El presupuesto participativo permite a los habitantes apoyar una iniciativa local.'),
 v('fr_b1_u49_v11','un retour des participants','una opinión de los participantes','Le retour des participants permet d’améliorer la prochaine édition.','La opinión de los participantes permite mejorar la próxima edición.'),
 v('fr_b1_u49_v12','un compte rendu final','un informe final','Le compte rendu final résume les résultats et les points à améliorer.','El informe final resume los resultados y los aspectos que se deben mejorar.')
 ];

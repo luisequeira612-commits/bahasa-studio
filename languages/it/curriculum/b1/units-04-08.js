@@ -26,23 +26,23 @@ const u4=makeUnit(4,'Decisiones y resultados','Explica decisiones tomadas ante u
 ['tenere conto di','tener en cuenta','Nella decisione abbiamo tenuto conto dei costi e dei tempi.','En la decisión tuvimos en cuenta los costos y los plazos.'],
 ['una conseguenza concreta','una consecuencia concreta','Ogni scelta può avere una conseguenza concreta.','Cada decisión puede tener una consecuencia concreta.'],
 ['un margine di errore','un margen de error','Il piano prevede un piccolo margine di errore.','El plan prevé un pequeño margen de error.'],
-['rinunciare a','renunciar a','Abbiamo deciso di rinunciare a un’opzione troppo costosa.','Decidimos renunciar a una opción demasiado costosa.'],
+['scartare una proposta','descartar una propuesta','Abbiamo deciso di scartare una proposta troppo costosa.','Decidimos descartar una propuesta demasiado costosa.'],
 ['puntare su','apostar por','Il gruppo ha scelto di puntare su una soluzione semplice.','El grupo decidió apostar por una solución sencilla.'],
 ['a causa di','a causa de','A causa del traffico, siamo arrivati in ritardo.','A causa del tráfico, llegamos tarde.'],
 ['per questo motivo','por este motivo','Il documento era incompleto; per questo motivo abbiamo aspettato.','El documento estaba incompleto; por este motivo esperamos.'],
-['di conseguenza','en consecuencia','Le condizioni sono cambiate e, di conseguenza, il piano è stato rivisto.','Las condiciones cambiaron y, en consecuencia, se revisó el plan.'],
+['determinare un esito','determinar un resultado','La scelta ha determinato un esito positivo.','La elección produjo un resultado positivo.'],
 ['ottenere un risultato','obtener un resultado','Con una buona organizzazione possiamo ottenere un risultato migliore.','Con una buena organización podemos obtener un resultado mejor.'],
 ['a lungo termine','a largo plazo','A lungo termine, la scelta si è rivelata vantaggiosa.','A largo plazo, la elección resultó ventajosa.'],
 ['fare una valutazione','hacer una evaluación','Prima di procedere, dobbiamo fare una valutazione completa.','Antes de proceder, debemos hacer una evaluación completa.']
 ],[
 {title:'Lección 1: Elegir con criterio',objective:'Explica una elección y los factores que se tuvieron en cuenta.',grammar:'Una scelta ponderata expresa una decisión reflexionada; tenere conto di introduce los factores considerados.',fresh:[0,1],review:[]},
 {title:'Lección 2: Valorar las consecuencias',objective:'Identifica posibles consecuencias y límites de una decisión.',grammar:'Una conseguenza concreta nombra un efecto; un margine di errore expresa el límite de imprecisión aceptado.',fresh:[2,3],review:[0]},
-{title:'Lección 3: Descartar o apoyar una opción',objective:'Justifica por qué se abandona una opción y se elige otra.',grammar:'Rinunciare a presenta aquello que se deja; puntare su indica la opción en la que se deposita confianza.',fresh:[4,5],review:[1,2]},
+{title:'Lección 3: Descartar o apoyar una opción',objective:'Justifica por qué se abandona una opción y se elige otra.',grammar:'Scartare una proposta expresa descartar una alternativa; puntare su indica la opción en la que se deposita confianza.',fresh:[4,5],review:[1,2]},
 {title:'Lección 4: Explicar causas',objective:'Relaciona las causas de un problema con la decisión tomada.',grammar:'A causa di introduce el motivo; per questo motivo conecta ese motivo con una respuesta.',fresh:[6,7],review:[3,4]},
-{title:'Lección 5: Evaluar resultados',objective:'Describe el resultado inmediato y su posible efecto a largo plazo.',grammar:'Di conseguenza introduce un resultado; a lungo termine sitúa la evaluación en un horizonte amplio.',fresh:[8,9,10,11],review:[5,6,7]}
+{title:'Lección 5: Evaluar resultados',objective:'Describe el resultado inmediato y su posible efecto a largo plazo.',grammar:'Determinare un esito expresa el resultado producido por una decisión; a lungo termine sitúa la evaluación en un horizonte amplio.',fresh:[8,9,10,11],review:[5,6,7]}
 ],[
 [1,'Explica qué factores tuviste en cuenta antes de decidir.','Incluye una elección meditada y dos factores.','Prima di scegliere abbiamo tenuto conto dei costi e dei tempi e abbiamo fatto una scelta ponderata.'],
-[4,'Describe una opción a la que decidiste renunciar.','Usa rinunciare a y explica el motivo.','Abbiamo deciso di rinunciare a quella proposta perché richiedeva troppo tempo e risorse.'],
+[4,'Describe una opción a la que decidiste renunciar.','Usa scartare una proposta y explica el motivo.','Abbiamo deciso di scartare quella proposta perché richiedeva troppo tempo e risorse.'],
 [7,'Explica una causa y la decisión que provocó.','Usa a causa di y per questo motivo.','A causa di un problema tecnico, per questo motivo abbiamo deciso di rimandare la presentazione.'],
 [10,'Valora una decisión a largo plazo.','Incluye resultado y evaluación.','A lungo termine la scelta si è rivelata utile e abbiamo ottenuto un risultato migliore.']
 ]);

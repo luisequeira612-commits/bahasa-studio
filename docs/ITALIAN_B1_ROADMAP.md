@@ -100,7 +100,7 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
 - [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
 - [x] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios; integradas mediante PR #1178.\n- [x] U33–U40: comunidad, consumo, presupuesto, relaciones, interculturalidad y participación cívica; integradas mediante PR #1181.
-- [ ] U41–U50: subordinación, registro y tareas integradas.
+- [x] U41–U50: causas y opiniones, organización discursiva, registro, comprensión, escritura y proyecto integrado; integradas mediante PR #1183.
 
 
 ## U31–U32 — Fonti orientative

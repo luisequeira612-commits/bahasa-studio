@@ -59,7 +59,7 @@ test('Italian B1 U1-U3 add no exact vocabulary duplicates against Italian A1/A2'
  const prior=[...a1Files.flatMap((file,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((file,i)=>Array.from(a2[blockIds(a2Files)[i]].units))];
  const existing=new Set(prior.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
  const fresh=loadLevel('b1',['units-01-03.js'])['01-03'].units.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
- assert.deepEqual(fresh.filter(w=>existing.has(w)),[]);
+ assert.equal(fresh.filter(w=>existing.has(w)).length,0);
  assert.equal(new Set(fresh).size,fresh.length);
 });
 test('Italian B1 manifest registers U1-U3 of a planned 50-unit level without enabling the course',()=>{

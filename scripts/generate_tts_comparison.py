@@ -110,13 +110,38 @@ def slug(value: str) -> str:
 def mp3_path(language: str, engine: str, voice: str, index: int) -> Path:
     return OUT / "audio" / language / engine / slug(voice) / f"{index:02d}.mp3"
 
-def encode(wav: Path, mp3: Path) -> None:
-    mp3.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-i", str(wav), "-ac", "1", "-ar", "24000",
-        "-c:a", "libmp3lame", "-b:a", "48k", str(mp3)
-    ], check=True)
+def encode_variants(wav: Path, base: Path) -> list[dict]:
+    """Create a fixed-bitrate Ogg Opus ladder plus an MP3 fallback and hash each file."""
+    base.parent.mkdir(parents=True, exist_ok=True)
+    variants = [
+        ("mp3", 64, base.with_suffix(".mp3"), ["-c:a", "libmp3lame", "-b:a", "64k"], "24000"),
+        ("opus", 24, base.with_name(base.stem + "-opus-24").with_suffix(".opus"),
+         ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "24k"], "48000"),
+        ("opus", 32, base.with_name(base.stem + "-opus-32").with_suffix(".opus"),
+         ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "32k"], "48000"),
+        ("opus", 48, base.with_name(base.stem + "-opus-48").with_suffix(".opus"),
+         ["-c:a", "libopus", "-application", "voip", "-vbr", "on", "-b:a", "48k"], "48000"),
+    ]
+    results = []
+    for format_name, bitrate, target, codec_args, sample_rate in variants:
+        subprocess.run([
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(wav), "-ac", "1", "-ar", sample_rate,
+            *codec_args, str(target)
+        ], check=True)
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        results.append({
+            "file": target.relative_to(OUT).as_posix(),
+            "format": format_name,
+            "bitrate_kbps": bitrate,
+            "sha256": digest,
+        })
+    return results
+
+
+def append_variants(records: list[dict], wav: Path, base: Path, metadata: dict) -> None:
+    for variant in encode_variants(wav, base):
+        records.append({**metadata, **variant})
 
 def generate_kokoro(records: list[dict]) -> None:
     from kokoro import KPipeline
@@ -137,12 +162,12 @@ def generate_kokoro(records: list[dict]) -> None:
                     raise RuntimeError(f"Kokoro returned empty audio: {language}/{voice}/{index}")
                 wav = target.with_suffix(".wav")
                 sf.write(wav, np.concatenate(chunks), 24000)
-                encode(wav, target)
+                append_variants(records, wav, target, {
+                    "language": language, "phrase": index, "text": text,
+                    "engine": "Kokoro-82M", "voice": label,
+                    "license": KOKORO_LICENSES[voice],
+                })
                 wav.unlink(missing_ok=True)
-                records.append({"language": language, "phrase": index, "text": text,
-                                "engine": "Kokoro-82M", "voice": label,
-                                "file": target.relative_to(OUT).as_posix(),
-                                "license": KOKORO_LICENSES[voice]})
 
 def generate_piper(records: list[dict]) -> None:
     from huggingface_hub import hf_hub_download
@@ -156,12 +181,12 @@ def generate_piper(records: list[dict]) -> None:
                 wav = target.with_suffix(".wav")
                 subprocess.run(["piper", "--model", model_file, "--output_file", str(wav)],
                                input=text, text=True, check=True)
-                encode(wav, target)
+                append_variants(records, wav, target, {
+                    "language": language, "phrase": index, "text": text,
+                    "engine": "Piper", "voice": label,
+                    "license": PIPER_LICENSES[model],
+                })
                 wav.unlink(missing_ok=True)
-                records.append({"language": language, "phrase": index, "text": text,
-                                "engine": "Piper", "voice": label,
-                                "file": target.relative_to(OUT).as_posix(),
-                                "license": PIPER_LICENSES[model]})
 
 def generate_mms(records: list[dict]) -> None:
     import torch
@@ -179,12 +204,12 @@ def generate_mms(records: list[dict]) -> None:
                 audio = model(**inputs).waveform[0].cpu().numpy()
             wav = target.with_suffix(".wav")
             sf.write(wav, audio, rate)
-            encode(wav, target)
+            append_variants(records, wav, target, {
+                "language": language, "phrase": index, "text": text,
+                "engine": "MMS-TTS", "voice": model_id,
+                "license": "CC BY-NC 4.0",
+            })
             wav.unlink(missing_ok=True)
-            records.append({"language": language, "phrase": index, "text": text,
-                            "engine": "MMS-TTS", "voice": model_id,
-                            "file": target.relative_to(OUT).as_posix(),
-                            "license": "CC BY-NC 4.0"})
 
 def main() -> None:
     started = time.monotonic()
@@ -193,17 +218,17 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
-    if len(records) != 180:
-        raise RuntimeError(f"Expected 180 samples (12 verified voice combinations x 15 phrases), got {len(records)}")
-    records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"]))
+    if len(records) != 720:
+        raise RuntimeError(f"Expected 720 encoded files (12 voices x 15 phrases x 4 formats), got {len(records)}")
+    records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"], r["format"], r["bitrate_kbps"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "elapsed_seconds": round(time.monotonic() - started, 1),
         "count": len(records),
         "records": records
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    total = sum(p.stat().st_size for p in (OUT / "audio").rglob("*.mp3"))
-    print(f"Generated {len(records)} sample records; MP3 total {total} bytes; "
+    total = sum(p.stat().st_size for p in (OUT / "audio").rglob("*") if p.suffix in {".mp3", ".opus"})
+    print(f"Generated {len(records)} encoded sample files; combined audio total {total} bytes; "
           f"elapsed {time.monotonic() - started:.1f}s")
 
 if __name__ == "__main__":

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0067c6">
+<title>Guardi · Comparación de voces</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#16283b;background:#f3f7fb}
+*{box-sizing:border-box}body{max-width:860px;margin:auto;padding:18px}
+header{background:#0067c6;color:white;padding:22px;border-radius:18px}
+h1{font-size:1.55rem;margin:0 0 8px}header p{margin:0;line-height:1.5}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+nav a{background:white;border:1px solid #c8d8e8;border-radius:999px;padding:10px 15px;color:#0057a8;text-decoration:none;font-weight:650}
+section.language{margin:22px 0}h2{font-size:1.3rem}
+.phrase{background:white;border:1px solid #d9e4ef;border-radius:14px;padding:14px;margin:12px 0}
+.phrase h3{font-size:1rem;margin:0 0 12px}
+.sample{border-top:1px solid #edf1f5;padding:12px 0}
+.sample:first-of-type{border-top:0}
+summary{cursor:pointer;padding:8px 0}
+.format{padding:8px 0;border-top:1px solid #f1f4f7}
+.label{font-size:.9rem;font-weight:700;display:block;margin-bottom:7px}
+audio{display:block;width:100%;height:46px}
+small{color:#52677d;display:block;margin-top:6px}
+#status{padding:12px;background:white;border-radius:10px}
+footer{font-size:.85rem;color:#52677d;padding:20px 2px}
+</style>
+</head>
+<body>
+<header>
+<h1>Guardi · Comparación de voces</h1>
+<p>Compara la misma voz y frase en Ogg Opus (24, 32 y 48 kbps) y MP3 (64 kbps). Usa los controles del teléfono para valorar claridad y tamaño.</p>
+</header>
+<nav aria-label="Idiomas">
+<a href="#en">🇬🇧 Inglés</a><a href="#it">🇮🇹 Italiano</a><a href="#fr">🇫🇷 Francés</a>
+</nav>
+<p id="status" role="status">Cargando muestras…</p>
+<main id="content"></main>
+<footer>Material experimental para evaluación personal. La transcripción automática y la escucha no certifican por sí solas una pronunciación nativa. Los modelos se ejecutan en GitHub Actions; esta página solo reproduce archivos MP3 y no pertenece al caché offline de Guardi.</footer>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),root=document.getElementById('content');
+ const names={en:'🇬🇧 Inglés',it:'🇮🇹 Italiano',fr:'🇫🇷 Francés'};
+ try{
+  const response=await fetch('./samples.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('No se pudo cargar el índice ('+response.status+').');
+  const data=await response.json();
+  const records=data.records||[];
+  const byLanguage={en:[],it:[],fr:[]};
+  records.forEach(item=>{if(byLanguage[item.language])byLanguage[item.language].push(item)});
+  for(const code of ['en','it','fr']){
+   const section=document.createElement('section');section.className='language';section.id=code;
+   const title=document.createElement('h2');title.textContent=names[code];section.append(title);
+   if(code==='it'){
+    const notice=document.createElement('p');notice.className='phrase';
+    notice.textContent='MMS-TTS: no se ha confirmado un checkpoint oficial italiano de síntesis; por eso no hay audio MMS para este idioma.';
+    section.append(notice);
+   }
+   const grouped=new Map();
+   byLanguage[code].forEach(item=>{if(!grouped.has(item.phrase))grouped.set(item.phrase,[]);grouped.get(item.phrase).push(item)});
+   for(const [number,items] of grouped){
+    const card=document.createElement('article');card.className='phrase';
+    const heading=document.createElement('h3');heading.textContent=number+'. '+items[0].text;card.append(heading);
+    const voices=new Map();
+    items.forEach(item=>{
+     const key=item.engine+'|'+item.voice;
+     if(!voices.has(key))voices.set(key,[]);
+     voices.get(key).push(item);
+    });
+    voices.forEach(variants=>{
+     const sample=document.createElement('details');sample.className='sample';
+     const summary=document.createElement('summary');summary.className='label';
+     summary.textContent=variants[0].engine+' · '+variants[0].voice+' · 4 formatos';
+     sample.append(summary);
+     variants.forEach(item=>{
+      const format=document.createElement('div');format.className='format';
+      const label=document.createElement('span');label.className='label';
+      label.textContent=item.format.toUpperCase()+' · '+item.bitrate_kbps+' kbps';
+      const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src='./'+item.file;
+      audio.setAttribute('aria-label',item.engine+' '+item.voice+' '+item.format+' '+items[0].text);
+      const note=document.createElement('small');note.textContent='Tamaño: '+(item.size_bytes/1024).toFixed(1)+' KB · Licencia: '+item.license+' · SHA-256: '+item.sha256;
+      format.append(label,audio,note);sample.append(format);
+     });
+     card.append(sample);
+    });
+    section.append(card);
+   }
+   root.append(section);
+  }
+  const size=(records.length||0);
+  status.textContent=size+' archivos de audio disponibles · '+(data.elapsed_seconds||0)+' segundos de generación · MP3 y Ogg Opus';
+ }catch(error){status.textContent=error.message||'Error al cargar las muestras.'}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+name: Compare English Italian French TTS voices
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tts-comparison-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_HOME: ${{ runner.temp }}/guardi-tts-cache
+      TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PIP_NO_CACHE_DIR: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start timer
+        id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install CPU-only TTS engines
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install \
+            "kokoro==0.9.4" \
+            "piper-tts==1.8.0" \
+            "transformers==4.57.1" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4"
+
+      - name: Validate generator syntax
+        run: python -m py_compile scripts/generate_tts_comparison.py
+
+      - name: Generate all comparison samples
+        run: python scripts/generate_tts_comparison.py
+
+      - name: Validate complete sample set
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("audio-samples/multilingual/samples.json").read_text(encoding="utf-8"))
+          records = data["records"]
+          assert len(records) == 720, f"Expected 720 encoded files, got {len(records)}"
+          combos = {}
+          formats = {}
+          for item in records:
+              key = (item["language"], item["engine"], item["voice"], item["format"], item["bitrate_kbps"])
+              combos[key] = combos.get(key, 0) + 1
+              formats[item["format"]] = formats.get(item["format"], 0) + 1
+              path = Path("audio-samples/multilingual") / item["file"]
+              assert path.is_file() and path.stat().st_size > 1000, f"Missing or empty audio: {path}"
+              assert item["size_bytes"] == path.stat().st_size, f"File size mismatch: {path}"
+              assert len(item["sha256"]) == 64, f"Missing SHA-256: {path}"
+              import hashlib
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], f"SHA-256 mismatch: {path}"
+          assert len(combos) == 48, f"Expected 48 voice/format combinations, got {len(combos)}"
+          assert set(combos.values()) == {15}, f"Each voice/format combination must contain 15 phrases: {combos}"
+          assert formats == {"mp3": 180, "opus": 540}, f"Unexpected format totals: {formats}"
+          print(f"Validated {len(records)} audio files, 12 voices, and format totals {formats}.")
+          PY
+
+      - name: Create a temporary samples branch and pull request
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          BRANCH="audio/tts-comparison-samples-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add audio-samples/multilingual/audio audio-samples/multilingual/samples.json
+          git commit -m "Add multilingual TTS comparison samples"
+          git push origin "$BRANCH"
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$BRANCH" \
+            --title "Audio samples: English, Italian and French TTS comparison" \
+            --body "Temporary comparison set generated in GitHub Actions. Contains 15 identical phrases per voice across Kokoro-82M, Piper and MMS-TTS. Review the mobile player at /audio-samples/multilingual/ after merging this PR and the Pages deployment. No production audio, Indonesian audio, app runtime, Service Worker, IndexedDB or backup format was changed. This PR must be removed after voice selection."
+
+      - name: Report runtime and output size
+        if: always()
+        env:
+          STARTED: ${{ steps.clock.outputs.started }}
+        run: |
+          ELAPSED=$(( $(date +%s) - STARTED ))
+          echo "Runtime: ${ELAPSED}s" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -d audio-samples/multilingual/audio ]; then
+            du -sh audio-samples/multilingual/audio | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.mp3' | wc -l | awk '{print "MP3 files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.ogg' | wc -l | awk '{print "Ogg Opus files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "The samples PR must be merged before the GitHub Pages URL is publicly updated." | tee -a "$GITHUB_STEP_SUMMARY"

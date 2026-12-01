@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U28
+
+- U27 empresa/ética/responsabilidad social; U28 conflictos/mediación. Borrador U1–U28 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 336 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U29–U30. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U26
 
 - U25 arte/estética/interpretación; U26 literatura/narración/crítica. Borrador U1–U26 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

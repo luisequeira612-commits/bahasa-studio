@@ -84,8 +84,9 @@ Las fuentes orientan competencias, estructuras y géneros textuales. No se copia
 
 ## Estado de implementación
 
-- [x] U1–U3: primera tanda authored; pendiente de validación CI y merge.
-- [ ] U4–U10: narración, descripción, comparación, relativos e indefinidos.
+- [x] U1–U3: primera tanda authored e integrada mediante PR #1145.
+- [ ] U4–U8: segunda tanda authored; pendiente de validación CI y merge.
+- [ ] U9–U10: relativos e indefinidos.
 - [ ] U11–U20: pronombres, cortesía, estudios y trabajo.
 - [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.

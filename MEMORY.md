@@ -1,3 +1,13 @@
+## 2026-12-01 — Italiano B1 U19–U20 integradas; U21–U22 en preparación
+
+- PR [#1152](https://github.com/luisequeira612-commits/bahasa-studio/pull/1152) fusionada por squash: merge commit `8b7463cb0b3ac053b22afe19426d8878f58a40b4`; `main` verificado en ese SHA. U19 entrevistas y conversaciones de trabajo; U20 correos y comunicaciones profesionales.
+- CI pre-merge del HEAD `9df8b12e7b0c40cb933362f5f1b96287bd2b582a`: Regression [#46566563314](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46566563314) success (113/113), Offline quality 10/10 y TypeScript [#46566563397](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46566563397) success (8/8). La regresión E2E completó; no hubo reviews ni hilos. No se encontraron workflows post-merge asociados.
+- Manifiesto B1 registra U1–U20 de 50 y mantiene `draft:true`; italiano sigue `available:false`. U19–U20 tienen cinco lecciones, 12 entradas y 16 ejercicios por unidad; sus 24 entradas siguen `not_checked`, pendientes de revisión lingüística humana.
+- Rama activa: `curriculum/italian-b1-u21-u22-20261201`, basada en el merge #1152. U21 organiza itinerarios complejos y conexiones; U22 resuelve incidencias, retrasos, equipaje y reclamaciones. Cada unidad incluye cinco lecciones, 12 entradas candidatas y 16 ejercicios; test específico de cobertura, progresión y duplicados frente a A1/A2 y B1 U1–U20. Las entradas nuevas permanecen `not_checked`.
+- Fuentes U21–U22: Treccani, *Itinerario* y *Reclamo*; Italo, información pública sobre gestión de reclamaciones. Orientan el uso y el contexto, no certifican cada entrada ni el nivel MCER; ejemplos redactados de forma original.
+- BS-ADS se utiliza para contratos y controles estructurales; revisión lingüística humana sigue obligatoria. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+- Prioridad: completar italiano B1 y B2; después francés A1–B2; solo entonces audio offline para inglés, italiano y francés. No iniciar alemán.
+
 ## 2026-12-01 — Italiano B1 U17–U18 integradas; U19–U20 en preparación
 
 - PR [#1151](https://github.com/luisequeira612-commits/bahasa-studio/pull/1151) fusionada por squash: merge commit `2976aec8ff5f13369865c9ef3fa60fc47c5a95da`; `main` verificado en ese SHA. U17 experiencia y responsabilidades profesionales; U18 CV, competencias y candidatura.

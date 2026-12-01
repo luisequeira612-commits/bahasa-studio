@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Italiano B1 comienza sin unidades authored; B2 también está vacío.
+- En el estado base de main, italiano B1 no tenía unidades authored; esta primera tanda incorpora U1–U3. Italiano B2 continúa vacío.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -84,7 +84,7 @@ Las fuentes orientan competencias, estructuras y géneros textuales. No se copia
 
 ## Estado de implementación
 
-- [x] U1–U3: primera tanda en preparación.
+- [x] U1–U3: primera tanda authored; pendiente de validación CI y merge.
 - [ ] U4–U10: narración, descripción, comparación, relativos e indefinidos.
 - [ ] U11–U20: pronombres, cortesía, estudios y trabajo.
 - [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.

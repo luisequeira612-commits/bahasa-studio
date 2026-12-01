@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U10
+
+- U9 cohesión/arquitectura textual; U10 colocaciones/precisión léxica. Borrador acumulado U1–U10, cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- BS-ADS y tests verifican cobertura, modalidades, progresión y repaso secuencial; las 120 entradas candidatas siguen `not_checked`, sin certificación lingüística.
+- Manifiesto B2 10/50, `draft:true`; italiano `available:false`. Sin cambios de runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U11–U12.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U8
 
 - U7 condiciones/hipótesis; U8 registro/cortesía. El borrador acumula U1–U8 con cinco lecciones, 12 términos candidatos y 22 ejercicios por unidad.

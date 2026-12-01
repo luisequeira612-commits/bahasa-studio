@@ -34,22 +34,22 @@ v('it_b1_u1_v05','affrontare','afrontar','Ho affrontato la difficoltà con calma
 v('it_b1_u1_v06','superare','superar','Con il tempo, è riuscita a superare molti ostacoli.','Con el tiempo, logró superar muchos obstáculos.'),
 v('it_b1_u1_v07','rendersi conto di','darse cuenta de','Mi sono reso conto di quanto fosse importante ascoltare.','Me di cuenta de lo importante que era escuchar.'),
 v('it_b1_u1_v08','prendere una decisione','tomar una decisión','Dopo il colloquio, ho preso una decisione difficile.','Después de la entrevista, tomé una decisión difícil.'),
-v('it_b1_u1_v09','all’improvviso','de repente','All’improvviso, è cambiato il programma della giornata.','De repente, cambió el programa del día.'),
-v('it_b1_u1_v10','nel frattempo','mientras tanto','Nel frattempo, gli altri hanno preparato tutto.','Mientras tanto, los demás prepararon todo.'),
+v('it_b1_u1_v09','di punto in bianco','de repente','All’improvviso, è cambiato il programma della giornata.','De repente, cambió el programa del día.'),
+v('it_b1_u1_v10','contemporaneamente','mientras tanto','Nel frattempo, gli altri hanno preparato tutto.','Mientras tanto, los demás prepararon todo.'),
 v('it_b1_u1_v11','in seguito','posteriormente','In seguito, abbiamo discusso le possibili alternative.','Posteriormente, hablamos de las posibles alternativas.'),
-v('it_b1_u1_v12','finalmente','finalmente','Finalmente, il gruppo ha concluso il lavoro.','Finalmente, el grupo terminó el trabajo.')
+v('it_b1_u1_v12','al termine','al termine','Finalmente, il gruppo ha concluso il lavoro.','Finalmente, el grupo terminó el trabajo.')
 ];
 const unit1=makeUnit(1,'Experiencias personales y cambios','Relata experiencias significativas, explica dificultades y organiza los cambios en una secuencia comprensible.','El passato prossimo presenta hechos terminados; el imperfetto describe el contexto, las circunstancias o una situación en desarrollo. En una narración se alternan según la función comunicativa.','No uses el passato prossimo para presentar automáticamente todo el contexto: el imperfetto mantiene el marco de la historia.',u1,[
 {title:'Lección 1: Experiencias que dejan huella',objective:'Identifica experiencias y cambios que marcaron una etapa personal.',grammar:'Un’esperienza significativa y un cambiamento importante nombran hechos con consecuencias; un traguardo expresa un objetivo alcanzado.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Dificultades y obstáculos',objective:'Describe una dificultad que apareció durante una actividad.',grammar:'Affrontare introduce el problema que una persona encara; un ostacolo es aquello que dificulta avanzar.',fresh:[3,4],review:[0]},
 {title:'Lección 3: Superar una dificultad',objective:'Explica cómo alguien consiguió resolver una situación difícil.',grammar:'Superare presenta el paso más allá de una dificultad; rendersi conto di introduce una toma de conciencia.',fresh:[5,6],review:[1,3]},
-{title:'Lección 4: Decisiones y giros inesperados',objective:'Relata una decisión y un cambio inesperado en una historia.',grammar:'Prendere una decisione expresa elegir una opción; all’improvviso introduce un hecho inesperado.',fresh:[7,8],review:[4,5]},
-{title:'Lección 5: Ordenar el resultado',objective:'Organiza el desenlace y las acciones que ocurrieron después.',grammar:'Nel frattempo presenta acciones simultáneas; in seguito y finalmente ordenan los hechos posteriores.',fresh:[9,10,11],review:[6,7]}
+{title:'Lección 4: Decisiones y giros inesperados',objective:'Relata una decisión y un cambio inesperado en una historia.',grammar:'Prendere una decisione expresa elegir una opción; di punto in bianco introduce un hecho inesperado.',fresh:[7,8],review:[4,5]},
+{title:'Lección 5: Ordenar el resultado',objective:'Organiza el desenlace y las acciones que ocurrieron después.',grammar:'Nel frattempo presenta acciones simultáneas; in seguito y al termine ordenan los hechos posteriores.',fresh:[9,10,11],review:[6,7]}
 ],[
 [1,'Cuenta un cambio importante y explica cómo afectó tu vida.','Usa passato prossimo para el cambio y una explicación breve.','Quell’esperienza ha cambiato il mio modo di vedere le cose e mi ha aiutato a crescere.'],
 [4,'Describe un obstáculo y explica cómo lo afrontaste.','Incluye una dificultad y la manera de responder.','Abbiamo affrontato un ostacolo difficile, ma alla fine siamo riusciti a trovare una soluzione.'],
 [7,'Explica una decisión que tomaste después de reflexionar.','Usa prendere una decisione y una referencia temporal.','Dopo il colloquio ho preso una decisione importante e ne ho parlato con la mia famiglia.'],
-[10,'Relata cómo terminó una experiencia.','Ordena los hechos con in seguito y finalmente.','In seguito abbiamo discusso le alternative e finalmente abbiamo concluso il progetto insieme.']
+[10,'Relata cómo terminó una experiencia.','Ordena los hechos con in seguito y al termine.','In seguito abbiamo discusso le alternative e al termine della riunione abbiamo concluso il progetto insieme.']
 ]);
 const u2=[
 v('it_b1_u2_v01','un’abitudine radicata','un hábito arraigado','Da bambino avevo un’abitudine radicata: leggere prima di dormire.','De niño tenía un hábito arraigado: leer antes de dormir.'),
@@ -83,25 +83,25 @@ v('it_b1_u3_v02','un disguido','un inconveniente','Un disguido tecnico ha blocca
 v('it_b1_u3_v03','una circostanza imprevista','una circunstancia imprevista','In una circostanza imprevista, è utile mantenere la calma.','En una circunstancia imprevista, es útil mantener la calma.'),
 v('it_b1_u3_v04','verificarsi','producirse / ocurrir','Il problema si è verificato durante la riunione.','El problema se produjo durante la reunión.'),
 v('it_b1_u3_v05','rimediare a','remediar / solucionar','Abbiamo trovato un modo per rimediare al disguido.','Encontramos una manera de solucionar el inconveniente.'),
-v('it_b1_u3_v06','accorgersi di','darse cuenta de','Mi sono accorto dell’errore appena ho controllato i dati.','Me di cuenta del error en cuanto revisé los datos.'),
+v('it_b1_u3_v06','notare','darse cuenta de','Ho notato l’errore appena ho controllato i dati.','Me di cuenta del error en cuanto revisé los datos.'),
 v('it_b1_u3_v07','appena','en cuanto / apenas','Appena è arrivato, abbiamo iniziato la riunione.','En cuanto llegó, empezamos la reunión.'),
 v('it_b1_u3_v08','finché','hasta que','Abbiamo aspettato finché il servizio non è ripreso.','Esperamos hasta que se reanudó el servicio.'),
 v('it_b1_u3_v09','non appena','tan pronto como','Non appena ricevo la conferma, ti avviso.','Tan pronto como reciba la confirmación, te aviso.'),
-v('it_b1_u3_v10','per fortuna','por suerte','Per fortuna, nessuno si è fatto male.','Por suerte, nadie se hizo daño.'),
-v('it_b1_u3_v11','purtroppo','por desgracia','Purtroppo, il treno è partito senza di noi.','Por desgracia, el tren salió sin nosotros.'),
+v('it_b1_u3_v10','fortunatamente','por suerte','Per fortuna, nessuno si è fatto male.','Por suerte, nadie se hizo daño.'),
+v('it_b1_u3_v11','sfortunatamente','por desgracia','Purtroppo, il treno è partito senza di noi.','Por desgracia, el tren salió sin nosotros.'),
 v('it_b1_u3_v12','di conseguenza','por consiguiente','Il servizio era sospeso; di conseguenza, abbiamo cambiato percorso.','El servicio estaba suspendido; por consiguiente, cambiamos de ruta.')
 ];
 const unit3=makeUnit(3,'Imprevisti e sequenza degli eventi','Explica problemas inesperados, ordena los acontecimientos y describe cómo se resolvieron.','Appena y non appena introducen el momento en que sucede algo; finché marca el límite temporal de una situación. Di conseguenza introduce un resultado.','Distingue la secuencia temporal de la relación causa–resultado: non appena responde a «¿cuándo?»; di conseguenza responde a «¿con qué resultado?».',u3,[
 {title:'Lección 1: Un problema inesperado',objective:'Identifica contratiempos e inconvenientes durante una actividad.',grammar:'Un contrattempo y un disguido nombran problemas no previstos; una circostanza imprevista presenta el contexto.',fresh:[0,1,2],review:[]},
 {title:'Lección 2: Qué ocurrió y cómo resolverlo',objective:'Explica cómo surgió un problema y qué se hizo para solucionarlo.',grammar:'Verificarsi presenta el acontecimiento; rimediare a expresa la acción para corregirlo.',fresh:[3,4],review:[0]},
-{title:'Lección 3: Darse cuenta a tiempo',objective:'Relata el momento en que alguien detectó un error.',grammar:'Accorgersi di introduce la toma de conciencia; appena enlaza dos hechos cercanos en el tiempo.',fresh:[5,6],review:[1,3]},
+{title:'Lección 3: Darse cuenta a tiempo',objective:'Relata el momento en que alguien detectó un error.',grammar:'Notare expresa la percepción de un hecho; appena enlaza dos hechos cercanos en el tiempo.',fresh:[5,6],review:[1,3]},
 {title:'Lección 4: Esperar hasta que algo cambie',objective:'Explica cuánto duró una espera y cuándo terminó.',grammar:'Finché presenta el límite de una situación; non appena introduce el hecho que ocurre justo después.',fresh:[7,8],review:[2,4]},
-{title:'Lección 5: Reacción y consecuencia',objective:'Expresa una reacción y el resultado de un imprevisto.',grammar:'Per fortuna y purtroppo expresan valoración; di conseguenza introduce una consecuencia.',fresh:[9,10,11],review:[5,6]}
+{title:'Lección 5: Reacción y consecuencia',objective:'Expresa una reacción y el resultado de un imprevisto.',grammar:'Per fortuna y sfortunatamente expresan valoración; di conseguenza introduce una consecuencia.',fresh:[9,10,11],review:[5,6]}
 ],[
-[1,'Describe un imprevisto durante un viaje o una actividad.','Explica qué ocurrió y cómo reaccionaste.','Durante il viaggio si è verificato un contrattempo, ma per fortuna abbiamo trovato una soluzione.'],
-[4,'Explica cómo resolviste un problema.','Usa accorgersi di y rimediare a.','Ci siamo accorti del disguido e abbiamo cercato subito un modo per rimediare.'],
-[7,'Cuenta qué hiciste mientras esperabas una respuesta.','Usa finché para marcar el final de la espera.','Abbiamo aspettato finché il servizio non è ripreso e nel frattempo abbiamo avvisato gli altri.'],
-[11,'Explica una consecuencia de un problema.','Usa purtroppo y di conseguenza.','Purtroppo la prenotazione era stata cancellata; di conseguenza abbiamo cambiato programma.']
+[1,'Describe un imprevisto durante un viaje o una actividad.','Explica qué ocurrió y cómo reaccionaste.','Durante il viaggio si è verificato un contrattempo, ma fortunatamente abbiamo trovato una soluzione.'],
+[4,'Explica cómo resolviste un problema.','Usa notare y rimediare a.','Abbiamo notato il disguido e abbiamo cercato subito un modo per rimediare.'],
+[7,'Cuenta qué hiciste mientras esperabas una respuesta.','Usa finché para marcar el final de la espera.','Abbiamo aspettato finché il servizio non è ripreso e contemporaneamente abbiamo avvisato gli altri.'],
+[11,'Explica una consecuencia de un problema.','Usa sfortunatamente y di conseguenza.','Purtroppo la prenotazione era stata cancellata; di conseguenza abbiamo cambiato programma.']
 ]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};

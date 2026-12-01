@@ -1,3 +1,158 @@
+## 2026-12-01 — Italiano B2 completado en borrador (U1–U50)
+
+- 50/50 unidades estructuradas; cinco lecciones secuenciales por unidad, 12 candidatos léxicos y 22 ejercicios por unidad.
+- BS-ADS y CI de regresión, calidad offline y TypeScript en verde en el HEAD final de PR #1187. Las 600 entradas siguen `not_checked`; no se declara validación nativa ni certificación MCER.
+- Manifiesto `draft:true`; italiano `available:false`. No se modificaron runtime, UI, audio, almacenamiento, dependencias ni servicios externos.
+- Siguiente: francés A1–B2; después generar audio offline para inglés, italiano y francés.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U48
+
+- U47 comunicación organizativa/cambio; U48 diseño/innovación/gestión de proyectos. Borrador U1–U48 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 576 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U49–U50, repaso integrado y desempeño B2. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U46
+
+- U45 variación lingüística/identidad; U46 cine/medios audiovisuales. Borrador U1–U46 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 552 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U47–U48. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U44
+
+- U43 economía circular/recursos; U44 derechos de consumidores/protección del mercado. Borrador U1–U44 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 528 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U45–U46. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U42
+
+- U41 agricultura/alimentación; U42 transporte/infraestructuras/logística. Borrador U1–U42 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 504 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U43–U44. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U40
+
+- U39 ética/filosofía/dilemas; U40 traducción/mediación intercultural. Borrador U1–U40 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 480 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U41–U42. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U38
+
+- U37 emergencias/comunicación pública; U38 demografía/welfare. Borrador U1–U38 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 456 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U39–U40. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U36
+
+- U35 IA/automatización; U36 ciberseguridad/privacidad. Borrador U1–U36 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 432 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U37–U38. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U34
+
+- U33 política/gobernanza/participación; U34 cooperación internacional. Borrador U1–U34 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 408 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U35–U36. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U32
+
+- U31 energía/seguridad del suministro; U32 globalización/comercio/cadenas de valor. Borrador U1–U32 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 384 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U33–U34. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U30
+
+- U29 finanzas personales; U30 administración pública y servicios ciudadanos. Borrador U1–U30 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 360 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U31–U32. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U28
+
+- U27 empresa/ética/responsabilidad social; U28 conflictos/mediación. Borrador U1–U28 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 336 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U29–U30. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U26
+
+- U25 arte/estética/interpretación; U26 literatura/narración/crítica. Borrador U1–U26 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 312 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U27–U28. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U24
+
+- U23 ciudad/planificación urbana; U24 desigualdades/inclusión/políticas sociales. Borrador U1–U24 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 288 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U25–U26. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U22
+
+- U21 migración/movilidad; U22 turismo/territorio/desarrollo local. Borrador U1–U22 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 264 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U23–U24. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U20
+
+- U19 investigación/datos/método científico; U20 cultura/patrimonio/identidad. Borrador U1–U20 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 240 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U21–U22. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U18
+
+- U17 ambiente/clima/transición ecológica; U18 derecho/instituciones/ciudadanía. Borrador U1–U18, cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 216 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U19–U20. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U16
+
+- U15 economía/trabajo; U16 salud pública/bienestar/servicios. Borrador U1–U16, cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 192 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U17–U18. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U14
+
+- U13 tecnología/innovación; U14 medios/información. Borrador U1–U14 con cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- 168 entradas `not_checked`; BS-ADS no equivale a certificación lingüística. Manifiesto `draft:true`, italiano `available:false`.
+- Siguiente: U15–U16. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U12
+
+- U11 comunicación profesional/negociación; U12 educación/aprendizaje/conocimiento. Borrador acumulado U1–U12 con cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- BS-ADS valida la secuencia de doce unidades y el repaso acumulativo; 144 entradas candidatas `not_checked`, sin certificación lingüística humana.
+- Manifiesto B2 12/50, `draft:true`; italiano `available:false`. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U13–U14.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U10
+
+- U9 cohesión/arquitectura textual; U10 colocaciones/precisión léxica. Borrador acumulado U1–U10, cinco lecciones, 12 términos y 22 ejercicios por unidad.
+- BS-ADS y tests verifican cobertura, modalidades, progresión y repaso secuencial; las 120 entradas candidatas siguen `not_checked`, sin certificación lingüística.
+- Manifiesto B2 10/50, `draft:true`; italiano `available:false`. Sin cambios de runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U11–U12.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U8
+
+- U7 condiciones/hipótesis; U8 registro/cortesía. El borrador acumula U1–U8 con cinco lecciones, 12 términos candidatos y 22 ejercicios por unidad.
+- BS-ADS valida progresión y repaso entre unidades en un lote de ocho; vocabulario nuevo `not_checked`, sin certificación humana.
+- Manifiesto B2 8/50, `draft:true`; italiano `available:false`. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U9–U10.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U6
+
+- Rama `curriculum/italian-b2-u3-u4-20261201` contiene U1 argumentación, U2 reformulación, U3 discurso referido, U4 certeza/evidencia, U5 causalidad y U6 concesión/contraargumentación.
+- Cada unidad tiene cinco lecciones, 12 términos candidatos y 22 ejercicios de cuatro modalidades. BS-ADS valida el lote acumulativo de seis unidades y el repaso entre unidades.
+- Manifiesto B2 6/50, `draft:true`; italiano `available:false`. 72 entradas candidatas `not_checked`; no equivale a certificación lingüística.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U7–U8.
+
+## 2026-12-01 — Italiano B2 ampliado a U1–U4 en rama apilada
+
+- Rama `curriculum/italian-b2-u3-u4-20261201` añade U3 discurso referido/perspectiva y U4 certeza/duda/evidencia sobre la PR U1–U2.
+- U1–U4 mantienen cinco lecciones explícitas, 12 candidatos léxicos y 22 ejercicios por unidad. Repaso de vocabulario solo desde unidades previas; BS-ADS se ejecuta acumulativamente.
+- Manifiesto B2 4/50, `draft:true`; italiano sigue `available:false`. 48 entradas candidatas nuevas/total permanecen `not_checked`; sin certificación lingüística humana.
+- CI inicial U1–U2 detectó y se corrigió una referencia de repaso a vocabulario de la misma unidad; nueva ejecución CI pendiente.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
+## 2026-11-30 — Italiano B2 iniciado: U1–U2 en rama
+
+- Rama `curriculum/italian-b2-u1-u2-20261130`: U1 argumentación/tesis y U2 reformulación/cohesión; cinco lecciones, 12 términos y 22 ejercicios por unidad. Manifiesto B2 2/50, `draft:true`; italiano `available:false`.
+- 24 entradas nuevas `not_checked`; BS-ADS y pruebas estructurales incluidas; no equivalen a revisión lingüística. Sin cambios a runtime, audio, almacenamiento, dependencias o servicios externos. Siguiente: U3–U4 después de CI verde.
+
 ## 2026-12-01 — Italiano B1 U1–U50 integrado; B2 como siguiente objetivo
 
 - PR [#1181](https://github.com/luisequeira612-commits/bahasa-studio/pull/1181) integró U33–U40 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`); PR [#1183](https://github.com/luisequeira612-commits/bahasa-studio/pull/1183) integró U41–U50 (merge commit `d4ed37bbfe6632748f4203d3e41bfd806ee33194`). `main` verificado en este último SHA.

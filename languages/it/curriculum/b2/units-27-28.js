@@ -1,0 +1,60 @@
+(function(root){
+'use strict';
+const make=(n,title,desc,grammar,trap,rows,defs,writes)=>{
+ const vocab=rows.map((r,i)=>({id:'it_b2_u'+n+'_v'+String(i+1).padStart(2,'0'),target:r[0],esp:r[1],verification:{status:'not_checked',sources:[]}}));
+ const ex=(i,type,p)=>{const r=rows[i],v=vocab[i];if(type==='translate_es_target')return {vocabId:v.id,type,prompt:p+' Traduce al italiano: «'+r[3]+'».',answer:r[2],answerLanguage:'it',explanation:'Conserva el significado y el registro.'};if(type==='mc')return {vocabId:v.id,type,prompt:p+' ¿Qué significa «'+v.target+'»?',options:[v.esp,vocab[(i+1)%12].esp,vocab[(i+2)%12].esp],answer:0,explanation:'El sentido se determina por el contexto.'};if(type==='order'){const correctOrder=r[2].replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:v.id,type,prompt:p+' Ordena las palabras para expresar «'+v.esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Reconstruye la frase italiana.'};}return {vocabId:v.id,type:'write',prompt:p+' '+writes[i-10][0],hint:writes[i-10][1],modelAnswer:writes[i-10][2],explanation:'Se aceptan respuestas equivalentes y bien justificadas.'};};
+ const lessons=defs.map(d=>({title:d.t,objective:d.o,grammar:d.g,vocabIds:d.f.map(i=>vocab[i].id),reviewVocabIds:d.r,exercises:[ex(d.f[0],'translate_es_target','Práctica de lección.'),ex(d.f[1]??d.f[0],'mc','Comprueba la comprensión.').type==='mc'?ex(d.f[1]??d.f[0],'mc','Comprueba la comprensión.'):ex(d.f[0],'mc','Comprueba la comprensión.')]}));
+ const exercises=[...[0,1,2,3].map(i=>ex(i,'translate_es_target','Ejercicio de unidad.')),...[4,5,6].map(i=>ex(i,'mc','Selecciona la interpretación.')),...[7,8,9].map(i=>ex(i,'order','Reconstruye la frase.')),...[10,11].map(i=>ex(i,'write','Producción escrita.'))];
+ return {unitNumber:n,id:'it_b2_u'+n,title,desc,grammar,trap,vocab,lessons,exercises};
+};
+const u27=make(27,'Impresa, etica e responsabilità sociale','Valuta responsabilità d’impresa, condizioni di lavoro e impatto delle decisioni aziendali su persone e comunità.','Per l’impresa: rendicontazione, catena di fornitura, codice etico. Per la responsabilità: prevenire abusi, garantire tracciabilità, assumersi impegni verificabili. Le forme passive e impersonali descrivono procedure e controlli; il condizionale attenua proposte.','Non confondere una dichiarazione di principio con una pratica dimostrata. Distingui impegni pubblici, controlli indipendenti, risultati e rimedi in caso di violazione.',[
+['adottare un codice etico aziendale','adoptar un código ético empresarial','L’azienda ha deciso di adottare un codice etico aziendale.','La empresa decidió adoptar un código ético empresarial.'],
+['garantire la tracciabilità della filiera','garantizar la trazabilidad de la cadena de suministro','Il sistema permette di garantire la tracciabilità della filiera.','El sistema permite garantizar la trazabilidad de la cadena de suministro.'],
+['assumersi la responsabilità delle proprie decisioni','asumir la responsabilidad de las propias decisiones','Il consiglio deve assumersi la responsabilità delle proprie decisioni.','El consejo debe asumir la responsabilidad de sus decisiones.'],
+['prevenire lo sfruttamento della manodopera','prevenir la explotación laboral','Le verifiche mirano a prevenire lo sfruttamento della manodopera.','Las inspecciones pretenden prevenir la explotación laboral.'],
+['pubblicare una rendicontazione trasparente','publicar una rendición de cuentas transparente','Il gruppo pubblica una rendicontazione trasparente dei risultati.','El grupo publica una rendición de cuentas transparente de los resultados.'],
+['sottoporre le pratiche a un controllo indipendente','someter las prácticas a un control independiente','L’impresa ha sottoposto le pratiche a un controllo indipendente.','La empresa sometió las prácticas a un control independiente.'],
+['rispettare gli standard di sicurezza sul lavoro','respetar los estándares de seguridad laboral','Ogni stabilimento deve rispettare gli standard di sicurezza sul lavoro.','Cada planta debe respetar los estándares de seguridad laboral.'],
+['coinvolgere i portatori di interesse','involucrar a las partes interesadas','La consultazione coinvolge i portatori di interesse.','La consulta involucra a las partes interesadas.'],
+['rimediare a una violazione accertata','remediar una infracción comprobada','L’organizzazione deve rimediare a una violazione accertata.','La organización debe remediar una infracción comprobada.'],
+['valutare i rischi lungo la catena di fornitura','evaluar los riesgos a lo largo de la cadena de suministro','Il rapporto valuta i rischi lungo la catena di fornitura.','El informe evalúa los riesgos a lo largo de la cadena de suministro.'],
+['assicurare condizioni contrattuali eque','asegurar condiciones contractuales justas','L’accordo mira ad assicurare condizioni contrattuali eque.','El acuerdo pretende asegurar condiciones contractuales justas.'],
+['verificare l’attuazione degli impegni dichiarati','comprobar la aplicación de los compromisos declarados','Un organismo esterno verifica l’attuazione degli impegni dichiarati.','Un organismo externo comprueba la aplicación de los compromisos declarados.']
+],[
+{t:'Lección 1: Ética empresarial',o:'Describir códigos de conducta y responsabilidad por decisiones.',g:'Adottare un codice y assumersi la responsabilità expresan compromiso y rendición de cuentas.',f:[0,1],r:['it_b2_u26_v01']},
+{t:'Lección 2: Cadena de suministro',o:'Explicar trazabilidad y prevención de explotación laboral.',g:'Tracciabilità della filiera y prevenire lo sfruttamento nombran controles preventivos.',f:[2,3],r:['it_b2_u26_v03']},
+{t:'Lección 3: Transparencia y auditoría',o:'Describir informes transparentes y controles independientes.',g:'Sottoporre a un controllo y rendicontazione transparente distinguen verificación y divulgación.',f:[4,5],r:['it_b2_u26_v05']},
+{t:'Lección 4: Seguridad y participación',o:'Hablar de estándares laborales y participación de partes interesadas.',g:'Rispettare gli standard y coinvolgere i portatori describen deberes y consulta.',f:[6,7],r:['it_b2_u26_v07']},
+{t:'Lección 5: Reparación y seguimiento',o:'Evaluar riesgos, reparar incumplimientos y verificar compromisos.',g:'Rimediare a y verificare l’attuazione describen respuesta y seguimiento.',f:[8,9,10,11],r:['it_b2_u26_v09','it_b2_u26_v10']}
+],[
+['Explica cómo comprobarías si una empresa cumple sus compromisos públicos.','Usa verificare l’attuazione degli impegni dichiarati.','Per verificare l’attuazione degli impegni dichiarati, confronterei i rapporti pubblici con controlli indipendenti e risultati misurabili.'],
+['Describe cómo debería responder una organización ante una infracción comprobada.','Usa rimediare a una violazione accertata.','Dopo aver accertato una violazione, l’organizzazione dovrebbe rimediare al danno, informare le persone coinvolte e prevenire il ripetersi del problema.']
+]);
+const u28=make(28,'Conflitti, mediazione e risoluzione dei problemi','Gestisci disaccordi complessi attraverso ascolto, negoziazione e mediazione, distinguendo posizioni dichiarate e interessi sottostanti.','Per il conflitto: divergenza, punto di vista, interesse comune. Per la mediazione: facilitare il dialogo, individuare un terreno comune, formulare proposte conciliative. Le concessive e il condizionale aiutano a riconoscere obiezioni senza rinunciare alla propria posizione.','La mediazione non consiste nel cancellare le differenze. Rendi espliciti i punti non negoziabili, le alternative praticabili e i criteri per valutare un accordo.',[
+['riconoscere la legittimità di un’obiezione','reconocer la legitimidad de una objeción','È utile riconoscere la legittimità di un’obiezione prima di rispondere.','Es útil reconocer la legitimidad de una objeción antes de responder.'],
+['facilitare il dialogo tra le parti','facilitar el diálogo entre las partes','Il mediatore cerca di facilitare il dialogo tra le parti.','El mediador intenta facilitar el diálogo entre las partes.'],
+['individuare un terreno comune','identificar un terreno común','Le delegazioni hanno individuato un terreno comune.','Las delegaciones identificaron un terreno común.'],
+['chiarire i punti non negoziabili','aclarar los puntos no negociables','Prima del confronto occorre chiarire i punti non negoziabili.','Antes del diálogo hay que aclarar los puntos no negociables.'],
+['formulare una proposta conciliativa','formular una propuesta conciliadora','La mediatrice ha formulato una proposta conciliativa.','La mediadora formuló una propuesta conciliadora.'],
+['distinguere le posizioni dagli interessi sottostanti','distinguir las posiciones de los intereses subyacentes','La negoziazione distingue le posizioni dagli interessi sottostanti.','La negociación distingue las posiciones de los intereses subyacentes.'],
+['gestire una divergenza senza personalizzare il conflitto','gestionar un desacuerdo sin personalizar el conflicto','È possibile gestire una divergenza senza personalizzare il conflitto.','Es posible gestionar un desacuerdo sin personalizar el conflicto.'],
+['valutare le alternative disponibili','evaluar las alternativas disponibles','Le parti valutano le alternative disponibili prima di decidere.','Las partes evalúan las alternativas disponibles antes de decidir.'],
+['raggiungere un’intesa graduale','alcanzar un entendimiento gradual','Le parti potrebbero raggiungere un’intesa graduale.','Las partes podrían alcanzar un entendimiento gradual.'],
+['prevedere una procedura di revisione','prever un procedimiento de revisión','L’accordo dovrebbe prevedere una procedura di revisione.','El acuerdo debería prever un procedimiento de revisión.'],
+['dare spazio a tutte le voci coinvolte','dar espacio a todas las voces implicadas','La riunione deve dare spazio a tutte le voci coinvolte.','La reunión debe dar espacio a todas las voces implicadas.'],
+['verificare che gli impegni siano rispettati','comprobar que se cumplan los compromisos','Un gruppo di lavoro verificherà che gli impegni siano rispettati.','Un grupo de trabajo comprobará que se cumplan los compromisos.']
+],[
+{t:'Lección 1: Objeciones y diálogo',o:'Reconocer objeciones legítimas y facilitar una conversación productiva.',g:'Riconoscere la legittimità y facilitare il dialogo expresan escucha activa.',f:[0,1],r:['it_b2_u27_v01']},
+{t:'Lección 2: Puntos comunes y límites',o:'Identificar intereses comunes y aclarar límites de negociación.',g:'Terreno comune y punti non negoziabili delimitan el espacio de acuerdo.',f:[2,3],r:['it_b2_u27_v03']},
+{t:'Lección 3: Propuestas conciliadoras',o:'Formular propuestas y separar posiciones de intereses.',g:'Proposta conciliativa y interessi sottostanti ayudan a reformular el conflicto.',f:[4,5],r:['it_b2_u27_v05']},
+{t:'Lección 4: Gestionar divergencias',o:'Evitar ataques personales y comparar alternativas viables.',g:'Senza + infinitivo indica prevención; valutare le alternative organiza decisiones.',f:[6,7],r:['it_b2_u27_v07']},
+{t:'Lección 5: Acuerdos y seguimiento',o:'Construir acuerdos graduales y comprobar compromisos.',g:'Intesa graduale y procedura di revisione prevén adaptación y seguimiento.',f:[8,9,10,11],r:['it_b2_u27_v09','it_b2_u27_v10']}
+],[
+['Describe cómo construirías un acuerdo que pueda adaptarse a cambios.','Usa prevedere una procedura di revisione.','Per rendere l’accordo adattabile, prevederei una procedura di revisione con criteri condivisi e scadenze definite.'],
+['Explica cómo evitarías que un desacuerdo se convierta en un conflicto personal.','Usa gestire una divergenza senza personalizzare il conflitto.','Per gestire una divergenza senza personalizzare il conflitto, concentrerei la discussione sui fatti, sugli interessi e sulle possibili soluzioni.']
+]);
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
+root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B2=root.GUARDI_CURRICULUM_BLOCKS.it.B2||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B2['27-28']={units:[u27,u28]};
+})(typeof window!=='undefined'?window:globalThis);

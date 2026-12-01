@@ -32,7 +32,7 @@ test("BS-ADS validates Italian B1 U41-U50 as one ordered batch", () => {
   assert.ok(report.summary.warnings > 0,
     "not_checked vocabulary should remain visible for human review");
   for (const unitReport of report.unitReports) {
-    const unit = unitReport.proposal.unit;
+    const unit = units[unitReport.index];
     assert.equal(unitReport.summary.errors, 0, JSON.stringify(unitReport.issues, null, 2));
     assert.equal(unit.lessons.length, 5);
     assert.equal(unit.exercises.length, 12);

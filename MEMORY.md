@@ -1,6 +1,8 @@
-## 2026-12-01 — BS-ADS: exigir actividades por lección en preparación
-- Nueva regla `LESSON_EXERCISES_MISSING`: cada lección explícita debe tener al menos un ejercicio propio, incluso si la unidad cumple el total global de 14–22. Pruebas para array vacío/ausente; rama `fix/bs-ads-empty-lesson-exercises-20261201`, CI pendiente.
-- Sin cambios de runtime/currículo/almacenamiento/dependencias.
+## 2026-12-01 — BS-ADS: PR #1140 integrada; ejercicios propios por lección
+- [PR #1140](https://github.com/luisequeira612-commits/bahasa-studio/pull/1140) fusionada por squash; merge `75b93e67a2e05364153eb0ec1456e39e06f23754`.
+- El contrato `LESSON_EXERCISES_MISSING` exige al menos un ejercicio propio en cada lección explícita; rechaza `lesson.exercises` ausente o vacío aunque el total global alcance 14–22. Se corrigieron fixtures de reparación/loop para cumplir el nuevo contrato sin debilitar el validador.
+- CI del HEAD `380104d1ba1859242f8d395b054aa94ddb536245`: regresión 113/113, calidad offline 10/10 y TypeScript 8/8. Sin revisiones ni hilos pendientes. Verificación post-merge de `main`: TypeScript 8/8, calidad 10/10 y Pages success; regresión completa en ejecución al actualizar esta nota.
+- Sin cambios de runtime, currículo existente, IndexedDB, backup JSON v3, dependencias ni publicación automática.
 
 ## 2026-12-01 — BS-ADS: duplicados de ejercicios entre ámbitos en preparación
 - Nueva mejora en `unit-contract-validator.mjs`: advertir ejercicios idénticos dentro de `unit.exercises` y entre la lista de unidad y las lecciones, sin penalizar repetición entre lecciones distintas. Añadida prueba; rama `fix/bs-ads-exercise-duplicate-scope-20261201`, pendiente CI/PR.

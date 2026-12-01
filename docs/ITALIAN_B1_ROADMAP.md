@@ -1,0 +1,92 @@
+# Italiano B1 — hoja de ruta curricular
+
+**Estado:** mapa de diseño; borrador, no certificado ni habilitado. Objetivo: 50 unidades, cinco lecciones explícitas por unidad y 14–22 ejercicios por unidad. Se desarrolla por bloques revisables; no se activa el curso hasta completar B1 y B2 y superar las puertas del repositorio.
+
+## Punto de partida
+
+- Italiano A1: U1–U24 integradas en manifiesto.
+- Italiano A2: U1–U24 integradas en manifiesto.
+- A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
+- Italiano B1 comienza sin unidades authored; B2 también está vacío.
+- No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
+
+## Principios de progresión
+
+1. Usar descriptores B1 como objetivos de desempeño: comprender los puntos esenciales de textos claros sobre asuntos familiares, narrar experiencias, expresar opiniones y justificarlas brevemente, comparar opciones y desenvolverse con autonomía en situaciones habituales.
+2. Distribuir las estructuras del nivel de forma funcional, no como listas aisladas: contraste passato prossimo/imperfetto, condizionale presente, comparativos/superlativos, pronombres tónicos y átonos, reflexivos, relativos, indefinidos y subordinación temporal, causal, declarativa y relativa.
+3. Integrar comprensión lectora y auditiva, interacción, narración y producción escrita. La unidad no se reduce a traducción de vocabulario.
+4. Cada unidad nueva: 12 entradas léxicas candidatas, cinco lecciones explícitas, 16 ejercicios iniciales de cuatro tipos y recuperación de vocabulario previo. Ajustar sin forzar vocabulario si la calidad lo exige.
+5. Mantener los estados léxicos honestos. Las entradas nuevas comienzan en \`not_checked\`; nunca marcar \`verified_primary\` por automatización.
+6. No afirmar que el curso está certificado, calibrado oficialmente o validado por hablantes nativos. CILS/PLIDA son referencias de alcance y destrezas, no una certificación del producto.
+
+## Mapa de 50 unidades
+
+| Unidad | Eje comunicativo | Foco lingüístico y didáctico |
+|---:|---|---|
+| 1 | Experiencias personales y cambios | Narración de hechos; passato prossimo frente a imperfetto para evento y contexto. |
+| 2 | Recuerdos, hábitos y etapas de la vida | Imperfetto para hábitos y descripciones; contraste con hechos terminados. |
+| 3 | Imprevistos y secuencia de acontecimientos | Subordinadas temporales con appena, non appena y finché; conectores de consecuencia. |
+| 4 | Decisiones y resultados | Explicar decisiones, obstáculos y resultados; conectores temporales y causales. |
+| 5 | Sentimientos e impresiones | Narrar reacciones y explicar por qué una experiencia fue importante. |
+| 6 | Descripciones detalladas | Posición y matiz de adjetivos; descripción de personas, lugares y situaciones. |
+| 7 | Comparar opciones | Comparativo de maggioranza/minoranza/uguaglianza y estructuras con di/che. |
+| 8 | Elegir y valorar | Superlativo relativo y assoluto; justificar preferencias. |
+| 9 | Personas, lugares y objetos relacionados | Pronombres relativos che y cui en frases de uso frecuente. |
+| 10 | Cantidad, identidad y ausencia | Indefinidos ogni, ciascuno, qualche y nessuno; concordancia y alcance. |
+| 11 | Contar una experiencia a otra persona | Pronombres personales tónicos y átonos; objeto directo en contexto. |
+| 12 | Dar y recibir información | Pronombres indirectos y verbos frecuentes de comunicación; evitar ambigüedad referencial. |
+| 13 | Pedir ayuda con cortesía | Condizionale presente para peticiones y atenuación. |
+| 14 | Consejos y sugerencias | Condizionale presente para consejos, propuestas y deseos. |
+| 15 | Planes, previsiones y posibilidades | Futuro semplice y expresiones de probabilidad en contextos cotidianos. |
+| 16 | Formación y aprendizaje continuo | Explicar objetivos, dificultades y métodos; infinitivo y complementos verbales. |
+| 17 | Experiencia y responsabilidades laborales | Describir tareas y responsabilidades; narrar experiencias profesionales. |
+| 18 | CV y búsqueda de empleo | Presentar trayectoria, habilidades y motivaciones; registro formal. |
+| 19 | Entrevistas y conversaciones de trabajo | Responder, aclarar y justificar; interacción y turnos de palabra. |
+| 20 | Correos y comunicaciones formales | Fórmulas de apertura/cierre, registro y organización de mensajes. |
+| 21 | Organizar un viaje complejo | Itinerarios, alternativas y coordinación; secuenciación narrativa. |
+| 22 | Resolver problemas durante un viaje | Quejas y reclamaciones; explicar hechos, causas y solución. |
+| 23 | Eventos culturales y actividades públicas | Informar sobre eventos; describir experiencias y recomendar actividades. |
+| 24 | Libros, películas y espectáculos | Reseñas breves, opinión y justificación; comparación. |
+| 25 | Tradiciones y vida cultural | Describir costumbres, explicar diferencias y narrar experiencias culturales. |
+| 26 | Salud y bienestar | Describir síntomas y cambios; consejos y recomendaciones. |
+| 27 | Estilos de vida y hábitos | Comparar rutinas y explicar ventajas/desventajas. |
+| 28 | Medioambiente y sostenibilidad | Expresar causas, consecuencias y propuestas sencillas. |
+| 29 | Ciudad, movilidad y servicios | Describir problemas urbanos y valorar soluciones. |
+| 30 | Comunidad y voluntariado | Explicar participación, objetivos y resultados. |
+| 31 | Tecnología en la vida diaria | Explicar usos, ventajas y dificultades; instrucciones claras. |
+| 32 | Noticias e información | Identificar información relevante y resumir hechos. |
+| 33 | Redes y comunicación digital | Expresar opiniones, acuerdo y desacuerdo con razones. |
+| 34 | Consumo y publicidad | Comparar productos y valorar información; lenguaje de opinión. |
+| 35 | Presupuesto y servicios | Explicar decisiones económicas cotidianas y condiciones de un servicio. |
+| 36 | Relaciones personales y convivencia | Expresar necesidades, acuerdos y desacuerdos de manera adecuada. |
+| 37 | Emociones y resolución de conflictos | Explicar reacciones y proponer soluciones; pronombres reflexivos. |
+| 38 | Familia y generaciones | Comparar experiencias y hábitos entre generaciones. |
+| 39 | Viajes, migración e interculturalidad | Relatar adaptación y diferencias culturales sin generalizaciones. |
+| 40 | Participación ciudadana | Comprender avisos y normas; expresar propuestas y opiniones. |
+| 41 | Explicar motivos y causas | Subordinadas causales y conectores; distinguir causa de consecuencia. |
+| 42 | Expresar ideas, deseos y opiniones | Subordinadas declarativas/objetivas y complementos con infinitivo. |
+| 43 | Describir relaciones entre hechos | Integración de relativas y temporales en narraciones más largas. |
+| 44 | Organizar una explicación | Conectores de orden, contraste, ejemplificación y conclusión. |
+| 45 | Registro y cortesía | Elegir formas adecuadas en situaciones formales e informales; imperativo y condizionale en contexto. |
+| 46 | Comprender conversaciones y mensajes | Escucha de diálogos, entrevistas breves e instrucciones; captar idea global y datos clave. |
+| 47 | Leer textos cotidianos y divulgativos | Cartas, artículos informativos, narraciones e instrucciones; localizar información. |
+| 48 | Escribir narraciones y cartas | Relato coherente, descripción y carta informal con puntos principales. |
+| 49 | Presentar y debatir una propuesta | Monólogo breve, interacción, razones, comparaciones y respuesta al interlocutor. |
+| 50 | Proyecto integrado y repaso B1 | Recuperación acumulativa y tareas integradas de lectura, escucha, escritura e interacción. |
+
+## Fuentes de diseño
+
+- Centro CILS, Università per Stranieri di Siena, *Linee guida CILS*, secciones 2.2 (UNO–B1) y 2.4 (DUE–B2): https://cils.unistrasi.it/public/articoli/74/linee_guida_cils.pdf
+- Società Dante Alighieri, *Sillabo della certificazione PLIDA*, secciones B1 y B2: https://cms.plida.dante.global/wp-content/uploads/2022/11/Sillabo_della_certificazione_PLIDA-1.pdf
+- Società Dante Alighieri, descripción de niveles PLIDA: https://societadantealighieri.org/plida/contenuto_livelli/
+
+Las fuentes orientan competencias, estructuras y géneros textuales. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
+
+## Estado de implementación
+
+- [x] U1–U3: primera tanda en preparación.
+- [ ] U4–U10: narración, descripción, comparación, relativos e indefinidos.
+- [ ] U11–U20: pronombres, cortesía, estudios y trabajo.
+- [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
+- [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.
+- [ ] U41–U50: subordinación, registro y tareas integradas.

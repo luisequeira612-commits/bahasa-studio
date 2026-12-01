@@ -3,7 +3,8 @@
 - PR [#1136](https://github.com/luisequeira612-commits/bahasa-studio/pull/1136) sincronizó MEMORY.md y docs/WORK_STATE.md con #1127–#1135. Merge squash: `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`.
 - La regresión completa de #1136 pasó antes del merge: 110 pasos success, incluidos E2E de navegador real y evaluación; Offline quality reports 10/10 y TypeScript 8/8. Sin revisiones ni hilos pendientes.
 - No hubo workflows post-merge asociados al commit documental; la regresión y typecheck del HEAD de PR sí quedaron verdes.
-- Nueva mejora en preparación: el validador por lotes rechazará IDs de vocabulario introducidos en la misma unidad cuando se declaren en previousVocabIds o knownVocabIds, además de seguir rechazando referencias a unidades futuras. Solo validación y pruebas; sin cambios curriculares ni runtime.
+- PR [#1137](https://github.com/luisequeira612-commits/bahasa-studio/pull/1137) integrada por squash: `eb745a83f562c60d902284672ea5c66e67a0309c`. El validador por lotes rechaza ahora vocabulario de la misma unidad declarado como previo/conocido (`BATCH_CURRENT_VOCAB_CONTEXT`) y conserva el bloqueo de referencias futuras. Añade prueba para ambos campos; solo validador y tests, sin cambios curriculares ni runtime.
+- CI del HEAD de #1137: Regression 113/113, Offline quality reports 10/10 y TypeScript 8/8, todos success. Sin revisiones ni hilos pendientes. No se encontraron workflows asociados al commit de merge en la consulta post-merge.
 
 ## 2026-11-30 — BS-ADS: PR #1127–#1135 integradas; contratos curriculares reforzados
 

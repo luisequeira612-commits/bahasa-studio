@@ -24,9 +24,10 @@ import "../languages/it/curriculum/b2/units-41-42.js";
 import "../languages/it/curriculum/b2/units-43-44.js";
 import "../languages/it/curriculum/b2/units-45-46.js";
 import "../languages/it/curriculum/b2/units-47-48.js";
+import "../languages/it/curriculum/b2/units-49-50.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U48 in bounded ordered batches with cumulative context", () => {
+test("BS-ADS validates Italian B2 U1-U50 in bounded ordered batches with cumulative context", () => {
   const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
   const units = [
     ...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units,
@@ -35,7 +36,7 @@ test("BS-ADS validates Italian B2 U1-U48 in bounded ordered batches with cumulat
     ...blocks["19-20"].units, ...blocks["21-22"].units, ...blocks["23-24"].units,
     ...blocks["25-26"].units, ...blocks["27-28"].units, ...blocks["29-30"].units,
     ...blocks["31-32"].units, ...blocks["33-34"].units, ...blocks["35-36"].units,
-    ...blocks["37-38"].units, ...blocks["39-40"].units, ...blocks["41-42"].units, ...blocks["43-44"].units, ...blocks["45-46"].units, ...blocks["47-48"].units
+    ...blocks["37-38"].units, ...blocks["39-40"].units, ...blocks["41-42"].units, ...blocks["43-44"].units, ...blocks["45-46"].units, ...blocks["47-48"].units, ...blocks["49-50"].units
   ];
   const previous = [];
   let validated = 0;
@@ -73,5 +74,5 @@ test("BS-ADS validates Italian B2 U1-U48 in bounded ordered batches with cumulat
     previous.push(...batchUnits.flatMap(unit => unit.vocab));
     validated += batchUnits.length;
   }
-  assert.equal(validated, 48);
+  assert.equal(validated, 50);
 });

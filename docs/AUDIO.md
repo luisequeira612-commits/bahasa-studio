@@ -176,7 +176,7 @@ La revisión fijada es el commit inmutable `6b9cfaacb4fb2e02a9621227e3c1a48bec97
 
 La guía oficial confirma que Paola es CC0 en sus grabaciones propias y que, por derivar de `hifi_tts_92`, requiere atribución CC BY 4.0 de Hi-Fi TTS. No encontré una condición no comercial ni prohibición de uso personal en esa cadena.
 
-**Atribución:** “Hi-Fi Multi-Speaker English TTS dataset, reader 92 (Cori Samuel), CC BY 4.0.” El proyecto OHF Voice Datasets solicita citar su repositorio: [OHF-Voice/voice-datasets](https://github.com/OHF-Voice/voice-datasets). CC0 no exige atribución, pero conservamos ese reconocimiento solicitado.
+**Atribución CC BY 4.0:** Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, [SLR109](https://www.openslr.org/109/), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Paola está fine-tuned desde reader 92 (Cori Samuel). El proyecto OHF Voice Datasets publica las grabaciones Paola bajo CC0 y solicita citar su repositorio: [OHF-Voice/voice-datasets](https://github.com/OHF-Voice/voice-datasets). CC0 no exige atribución, pero conservamos ese reconocimiento solicitado.
 
 ### Inglés — Kokoro af_heart
 
@@ -190,7 +190,7 @@ Los pesos de `hexgrad/Kokoro-82M` se publican bajo Apache 2.0. VOICES.md vincula
 
 ### Revisión automática con Whisper
 
-Tras generar audio, el workflow manual ejecuta Whisper en CPU para los idiomas seleccionados. Produce un CSV y un resumen independiente por idioma (`en`, `it`, `fr`) con texto esperado, transcripción, puntuación y estado (`coincide`, `revisar`, `falló`). Whisper es un filtro, no una certificación de pronunciación; no cambia automáticamente el texto curricular.
+Tras generar audio, el workflow manual ejecuta Whisper en CPU para los idiomas seleccionados. Revisa los clips nuevos o regenerados en esa ejecución (no vuelve a transcribir toda la biblioteca sin necesidad). Produce un CSV y un resumen independiente por idioma (`en`, `it`, `fr`) con texto esperado, transcripción, puntuación y estado (`coincide`, `revisar`, `falló`). Whisper es un filtro, no una certificación de pronunciación; no cambia automáticamente el texto curricular.
 
 ### Límites
 

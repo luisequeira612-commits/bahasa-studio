@@ -67,9 +67,9 @@ jobs:
           WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
         run: |
           if [[ "$LANGUAGE" == "all" ]]; then
-            python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base
+            python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base --manifest artifacts/whisper/review-manifest.json
           else
-            python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base
+            python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base --manifest artifacts/whisper/review-manifest.json
           fi
       - name: Upload per-language Whisper reports
         uses: actions/upload-artifact@v4

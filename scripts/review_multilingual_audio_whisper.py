@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a conservative Whisper transcription screen with one report per language."""
 from __future__ import annotations
-import argparse, csv, hashlib, json
+import argparse, csv, hashlib, json, os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGE_NAMES = {"en": "en", "it": "it", "fr": "fr"}
@@ -36,14 +36,14 @@ def main() -> None:
     languages = [x.strip() for x in args.languages.split(",") if x.strip()]
     if not languages or set(languages) - set(LANGUAGE_NAMES): raise SystemExit("Idiomas permitidos: en,it,fr")
     entries = json.loads(args.manifest.read_text(encoding="utf-8"))
+    selected_by_language = {code: [e for e in entries if e.get("language") == code] for code in languages}
     import torch, whisper
     torch.set_num_threads(min(4, max(1, torch.get_num_threads())))
-    model = whisper.load_model(args.model, device="cpu", download_root=__import__("os").environ.get("WHISPER_CACHE_DIR"))
+    model = whisper.load_model(args.model, device="cpu", download_root=os.environ.get("WHISPER_CACHE_DIR")) if any(selected_by_language.values()) else None
     args.report_dir.mkdir(parents=True, exist_ok=True)
     totals = {}
     for code in languages:
-        selected = [e for e in entries if e.get("language") == code]
-        if not selected: raise SystemExit(f"No hay entradas en el manifiesto para {code}")
+        selected = selected_by_language[code]
         rows = []
         for index, entry in enumerate(selected, 1):
             relative = str(entry.get("file") or f"audio/{code}/{entry['id']}.mp3").removeprefix("./")

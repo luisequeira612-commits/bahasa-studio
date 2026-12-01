@@ -38,7 +38,7 @@
       "model_license": "CC0 (voz propia) + CC BY 4.0 (modelo base)",
       "model_license_url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
       "attribution": "Atribución requerida por el modelo base CC BY 4.0: Hi-Fi TTS / reader 92 / Cori Samuel. Citar también OHF-Voice/voice-datasets.",
-      "attribution_text": "Base: Hi-Fi Multi-Speaker English TTS dataset, reader 92 (Cori Samuel), CC BY 4.0. Voz Paola: OHF-Voice/voice-datasets, CC0; el repositorio pide citarlo. Modelo: rhasspy/piper-voices/it/it_IT/paola/medium, revisión 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3.",
+      "attribution_text": "Base: Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, CC BY 4.0 (https://www.openslr.org/109/). Paola is fine-tuned from reader 92 (Cori Samuel). Paola recordings: OHF-Voice/voice-datasets, CC0 (https://github.com/OHF-Voice/voice-datasets; repository citation requested). Piper model revision: 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3.",
       "provenance": "La MODEL_CARD de la revisión fijada indica dataset OHF-Voice/voice-datasets CC0 y fine-tuning desde hifi_tts_92 (Cori Samuel, reader 92).",
       "piper_voice_license": "CC0",
       "base_voice_license": "CC BY 4.0",

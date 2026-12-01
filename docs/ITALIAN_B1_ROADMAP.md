@@ -51,8 +51,8 @@
 | 26 | Salud y bienestar | Describir hábitos y molestias cotidianas; solicitar una cita e información y pedir aclaraciones sin formular diagnósticos. |
 | 27 | Estilos de vida y hábitos | Comparar rutinas y explicar ventajas/desventajas. |
 | 28 | Medioambiente y sostenibilidad | Expresar causas, consecuencias y propuestas sencillas. |
-| 29 | Noticias e información | Identificar fuentes, distinguir hechos de opiniones, contrastar versiones y explicar el contexto. |
-| 30 | Comunicación digital responsable | Proteger datos personales, compartir contenidos con criterio y participar con respeto. |
+| 29 | Noticias e información | Identificar fuentes, distinguir hechos de opiniones y contrastar versiones; introducir cautela con *sembra che* y *non si può escludere che* + congiuntivo. |
+| 30 | Comunicación digital responsable | Proteger datos personales, compartir contenidos con criterio y participar con respeto; expresar condiciones con *nel caso in cui* y *a patto che* + congiuntivo. |
 | 31 | Tecnología en la vida diaria | Explicar usos, ventajas y dificultades; instrucciones claras. |
 | 32 | Ciudad, movilidad y servicios | Describir problemas urbanos y valorar soluciones de movilidad y servicios. |
 | 33 | Comunidad y voluntariado | Explicar participación, objetivos y resultados de iniciativas comunitarias. |

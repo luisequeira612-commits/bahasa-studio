@@ -1,3 +1,12 @@
+## 2026-12-01 — Italiano B1 U41–U50 preparate; manifesto completo in bozza
+
+- Rama `curriculum/italian-b1-u41-u50-main6-20261201`, apilada sobre U33–U40. Completa U41–U50: causas/opiniones; relaciones temporales/organización discursiva; registro/cortesía/estrategias de comprensión oral; lectura/escritura; presentación/debate/proyecto integrado.
+- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada unidad añade cinco lecciones secuenciales, 12 candidatos, 12 ejercicios de unidad y 2 por lección (22 totales) en cuatro modalidades.
+- Se ejecuta `validateCurriculumBatch` de BS-ADS en CI sobre U29–U50; pruebas específicas comprueban el lote completo y los bloques U41–U50. Las 120 entradas U41–U50 siguen `not_checked`.
+- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel; revisión lingüística independiente pendiente.
+- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse después de completar italiano B2 y francés B2.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI y revisión independiente pendientes.
+
 ## 2026-12-01 — Italiano B1 U33–U40 preparate; U31–U32 integrate
 
 - PR #1178 ha integrato U31–U32 in `main`. CI pre-merge verificata: Regression [run #46575134506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134506) success, Offline quality reports success; TypeScript [run #46575134438](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46575134438) success. Nessuna affermazione di CI post-merge.

@@ -1,6 +1,6 @@
 # Italiano B2 — hoja de ruta curricular
 
-**Estado:** en desarrollo · **Unidades estructuradas:** 48/50 · **Manifiesto:** borrador · **Disponibilidad:** desactivada  
+**Estado:** currículo estructurado U1–U50/50 · **Manifiesto:** borrador · **Disponibilidad:** desactivada  
 **Alcance de planificación:** 50 unidades; cinco lecciones explícitas por unidad.  
 **Contrato de cada unidad:** 12 candidatos léxicos, 12 ejercicios de unidad y dos por lección (22 en total), al menos cuatro modalidades y recuperación acumulativa. El vocabulario nuevo comienza en `not_checked`.
 
@@ -66,8 +66,8 @@
 | 46 | Escucha avanzada | Habla espontánea, intención, inferencias y puntos de vista |
 | 47 | Producción oral | Fluidez, reformulación, autocorrección e interacción |
 | 48 | Escritura argumentativa | Ensayo, evidencia, contraargumento y revisión |
-| 49 | Simulación integrada B2 | Comprensión, mediación, interacción y producción |
-| 50 | Proyecto final y consolidación | Recuperación acumulativa y tareas integradas; no es certificación |
+| 49 | Argumentación avanzada y síntesis de perspectivas | Tesis complejas, premisas, objeciones, certeza y síntesis de fuentes |
+| 50 | Desempeño integrado B2 y autonomía comunicativa | Comprensión, interacción, mediación, reformulación, registro y autoevaluación; no es certificación |
 
 ## Fuentes orientativas
 
@@ -75,4 +75,4 @@
 - Council of Europe, *CEFR Descriptors* y *Mediation*: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors y https://www.coe.int/en/web/common-european-framework-reference-languages/mediation
 - Treccani, *Scrivere per ragionare: riflessioni e spunti didattici sul testo argomentativo*: https://www.treccani.it/magazine/lingua_italiana/articoli/scritto_e_parlato/Cignetti3.html
 
-Estas fuentes orientan el alcance comunicativo y los recursos discursivos; no validan individualmente cada palabra, ejemplo, respuesta o unidad. Los ejemplos del currículo son originales y las entradas siguen pendientes de revisión lingüística independiente.
+Estas fuentes orientan el alcance comunicativo y los recursos discursivos; no validan individualmente cada palabra, ejemplo, respuesta o unidad. Los ejemplos del currículo son originales. Las 600 entradas léxicas permanecen `not_checked` y requieren revisión lingüística independiente; la estructura y progresión superaron las pruebas BS-ADS, pero esto no equivale a certificación MCER ni revisión nativa.

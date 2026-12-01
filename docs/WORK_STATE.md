@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U17–U18 integradas; U19–U20 en preparación
+
+- PR [#1151](https://github.com/luisequeira612-commits/bahasa-studio/pull/1151) fusionada por squash: merge commit `2976aec8ff5f13369865c9ef3fa60fc47c5a95da`; `main` verificado en ese SHA. U17 experiencia y responsabilidades profesionales; U18 CV, competencias y candidatura.
+- CI pre-merge sobre HEAD `edb385e7952d0ce3c22260b5d8417c824a5ef1c7`: Regression [#46565313549](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46565313549) success (113/113), Offline quality 10/10 y TypeScript [#46565313507](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46565313507) success (8/8). No reviews ni hilos pendientes.
+- U17–U18 suman cinco lecciones, 12 entradas candidatas y 16 ejercicios por unidad. Las 24 entradas permanecen `not_checked`; requieren revisión lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente bloque: italiano B1 U19–U20, entrevistas y conversaciones de trabajo y correos/comunicaciones formales. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B1 U13–U16 integradas; U17–U18 en preparación
 
 - PR [#1149](https://github.com/luisequeira612-commits/bahasa-studio/pull/1149) fusionada por squash: merge commit `96be8ceb501a4994d8a6a4a7f881a3046df3e664`. U13 peticiones corteses y U14 consejos/sugerencias con condizionale presente.

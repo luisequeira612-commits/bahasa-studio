@@ -78,7 +78,7 @@ footer{font-size:.85rem;color:#52677d;padding:20px 2px}
       label.textContent=item.format.toUpperCase()+' · '+item.bitrate_kbps+' kbps';
       const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src='./'+item.file;
       audio.setAttribute('aria-label',item.engine+' '+item.voice+' '+item.format+' '+items[0].text);
-      const note=document.createElement('small');note.textContent='Licencia: '+item.license+' · SHA-256: '+item.sha256;
+      const note=document.createElement('small');note.textContent='Tamaño: '+(item.size_bytes/1024).toFixed(1)+' KB · Licencia: '+item.license+' · SHA-256: '+item.sha256;
       format.append(label,audio,note);sample.append(format);
      });
      card.append(sample);

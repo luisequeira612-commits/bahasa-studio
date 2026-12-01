@@ -38,6 +38,7 @@ test('Italian B2 U1-U2 have five sequential lessons, twelve new words and twenty
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId),u.id+' unknown exercise vocabulary '+e.vocabId);
   for(const e of u.exercises.filter(e=>e.type==='order')){assert.notDeepEqual([...e.words],[...e.correctOrder],u.id+' order is not shuffled');assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort(),u.id+' order tokens differ');}
   for(const e of u.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer&&e.modelAnswer.split(/\s+/).length>=6,u.id+' incomplete writing model');
+  for(const word of u.vocab)previousUnits.add(word.id);
  }
 });
 test('Italian B2 U1-U2 vocabulary has no exact duplicates against A1, A2 or B1',()=>{

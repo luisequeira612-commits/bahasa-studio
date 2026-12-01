@@ -1,3 +1,12 @@
+## 2026-12-01 — Italiano B1 U41–U50 preparate; manifesto completo in bozza
+
+- Rama `curriculum/italian-b1-u41-u50-main4-20261201`, apilada sobre U39–U40. Añade los bloques U41–U42 (causas, deseos y opiniones), U43–U44 (relaciones temporales y organización del discurso), U45–U46 (registro/cortesía y estrategias de comprensión oral), U47–U48 (lectura y escritura), U49–U50 (presentación, debate y proyecto integrado).
+- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada nueva unidad mantiene 5 lecciones, 12 candidatos y 16 ejercicios; pruebas estructurales cubren secuencia, recuperación, cobertura, cuatro modalidades, ordenación y duplicados frente a A1/A2 y bloques anteriores.
+- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel. Las 120 entradas U41–U50 siguen `not_checked`.
+- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse en la fase de audio prevista después de italiano B2 y francés B2.
+- El trabajo sigue el contrato estructural BS-ADS (brief de unidad, lecciones secuenciales, evidencia y controles deterministas); no se afirma que la cadena autónoma completa de investigación/revisión haya sido ejecutada ni que exista validación lingüística humana.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. Pendientes CI, revisión lingüística independiente y revisión final antes de integrar.
+
 ## 2026-12-01 — Italiano B1 U39–U40 in preparazione
 
 - Rama `curriculum/italian-b1-u39-u40-main4-20261201`, apilada sobre U37–U38, U35–U36, U33–U34 y U31–U32; U29–U30 ya están en `main` mediante PR #1165.

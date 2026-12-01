@@ -68,16 +68,22 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("audio-samples/multilingual/samples.json").read_text(encoding="utf-8"))
           records = data["records"]
-          assert len(records) == 180, f"Expected 180 samples, got {len(records)}"
+          assert len(records) == 720, f"Expected 720 encoded files, got {len(records)}"
           combos = {}
+          formats = {}
           for item in records:
-              key = (item["language"], item["engine"], item["voice"])
+              key = (item["language"], item["engine"], item["voice"], item["format"], item["bitrate_kbps"])
               combos[key] = combos.get(key, 0) + 1
+              formats[item["format"]] = formats.get(item["format"], 0) + 1
               path = Path("audio-samples/multilingual") / item["file"]
               assert path.is_file() and path.stat().st_size > 1000, f"Missing or empty audio: {path}"
-          assert len(combos) == 12, f"Expected 12 verified engine/voice combinations, got {len(combos)}"
-          assert set(combos.values()) == {15}, f"Each combination must contain 15 phrases: {combos}"
-          print(f"Validated {len(records)} MP3 files across {len(combos)} voice combinations.")
+              assert len(item["sha256"]) == 64, f"Missing SHA-256: {path}"
+              import hashlib
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], f"SHA-256 mismatch: {path}"
+          assert len(combos) == 48, f"Expected 48 voice/format combinations, got {len(combos)}"
+          assert set(combos.values()) == {15}, f"Each voice/format combination must contain 15 phrases: {combos}"
+          assert formats == {"mp3": 180, "opus": 540}, f"Unexpected format totals: {formats}"
+          print(f"Validated {len(records)} audio files, 12 voices, and format totals {formats}.")
           PY
 
       - name: Create a temporary samples branch and pull request
@@ -108,5 +114,6 @@ jobs:
           if [ -d audio-samples/multilingual/audio ]; then
             du -sh audio-samples/multilingual/audio | tee -a "$GITHUB_STEP_SUMMARY"
             find audio-samples/multilingual/audio -name '*.mp3' | wc -l | awk '{print "MP3 files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
+            find audio-samples/multilingual/audio -name '*.opus' | wc -l | awk '{print "Ogg Opus files: " $1}' | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           echo "The samples PR must be merged before the GitHub Pages URL is publicly updated." | tee -a "$GITHUB_STEP_SUMMARY"

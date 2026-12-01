@@ -163,6 +163,14 @@ def take_round_robin_batch(pending: dict, batch_size: int) -> tuple[dict, dict]:
     return selected, remaining
 
 
+def select_review_entries(entries: list[dict], pending_keys: set[tuple[str, str]]) -> list[dict]:
+    """Keep Whisper review scoped to exact language + text-hash pairs."""
+    return [
+        entry for entry in entries
+        if (entry.get("language"), entry.get("id")) in pending_keys
+    ]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
@@ -271,11 +279,15 @@ def main() -> None:
         entry for entry in entries
         if entry["id"] in available_ids.get(entry["language"], set())
     ]
-    pending_ids = {job["destination"].stem for batch in pending.values() for job in batch}
+    pending_keys = {
+        (code, job["destination"].stem)
+        for code, batch in pending.items()
+        for job in batch
+    }
     remaining_count = sum(len(batch) for batch in remaining_pending.values())
     review_dir = ROOT / "artifacts" / "whisper"
     review_dir.mkdir(parents=True, exist_ok=True)
-    review_manifest = [entry for entry in entries if entry["id"] in pending_ids and entry["language"] in active_codes]
+    review_manifest = select_review_entries(entries, pending_keys)
     (review_dir / "review-manifest.json").write_text(json.dumps(review_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     entries.sort(key=lambda x: (x["language"], x["id"]))

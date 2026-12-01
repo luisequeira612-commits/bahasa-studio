@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U27–U28 preparados
+
+- U27 empresa, ética y responsabilidad social; U28 conflictos, mediación y resolución de problemas.
+- Manifiesto acumulado U1–U28/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 28 unidades. Las 336 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U29–U30.
+
 ## 2026-12-01 — Italiano B2 U25–U26 preparados
 
 - U25 arte, estética e interpretación; U26 literatura, narración y crítica.

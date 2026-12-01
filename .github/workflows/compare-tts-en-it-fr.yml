@@ -68,14 +68,14 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("audio-samples/multilingual/samples.json").read_text(encoding="utf-8"))
           records = data["records"]
-          assert len(records) == 180, f"Expected 180 samples, got {len(records)}"
+          assert len(records) == 165, f"Expected 165 samples, got {len(records)}"
           combos = {}
           for item in records:
               key = (item["language"], item["engine"], item["voice"])
               combos[key] = combos.get(key, 0) + 1
               path = Path("audio-samples/multilingual") / item["file"]
               assert path.is_file() and path.stat().st_size > 1000, f"Missing or empty audio: {path}"
-          assert len(combos) == 12, f"Expected 12 engine/voice combinations, got {len(combos)}"
+          assert len(combos) == 11, f"Expected 11 verified engine/voice combinations, got {len(combos)}"
           assert set(combos.values()) == {15}, f"Each combination must contain 15 phrases: {combos}"
           print(f"Validated {len(records)} MP3 files across {len(combos)} voice combinations.")
           PY

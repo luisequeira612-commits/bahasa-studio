@@ -1,4 +1,12 @@
-## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en preparación
+## 2026-12-01 — Italiano B1 U29–U30 en implementación
+
+- Rama `curriculum/italian-b1-u29-u30-20261201`, basada en `main` tras la integración de PR #1157. U29 noticias e información; U30 comunicación digital responsable.
+- Cada unidad incorpora cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios de cuatro modalidades. Se amplían el manifiesto B1 a U1–U30/50 y la suite `quality:tests` con contrato específico de cobertura, secuencia, variedad, ordenación y duplicados frente a A1/A2 y B1 U1–U28.
+- Las 24 entradas nuevas permanecen `not_checked`; las unidades siguen como borrador. Sin habilitar runtime ni cambiar UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+- Fuentes ya registradas en la hoja de ruta: Treccani, *Notizia*, *Informazione* y *Comunicare*; AgID, *DigComp 2.2* y *Guida dei diritti di cittadinanza digitali*. Orientan los temas y el léxico, no certifican las entradas ni el nivel MCER; ejemplos originales.
+- CI y revisión de PR pendientes. Continuar sin fusionar hasta que regresión, calidad offline y TypeScript estén en verde.
+
+## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en implementación
 
 - PR [#1157](https://github.com/luisequeira612-commits/bahasa-studio/pull/1157) fusionada por squash en `main`: merge commit `f31be6d75689a04288640631deaa377b5c1cf9f2`. Main verificado en el mismo SHA.
 - CI pre-merge del HEAD `e80573f2628f1f5be25ec9a97eca5b060fe76bf2`: Regression [#46571362582](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46571362582) success (113/113), Offline quality success (10/10) y TypeScript [#46571362375](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46571362375) success (8/8). Sin reviews ni hilos pendientes. No se afirma CI post-merge.

@@ -95,11 +95,11 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - [x] U21–U22: organizar un viaje complejo y resolver problemas durante un viaje; integradas mediante PR #1153.
 - [x] U23–U24: eventos culturales y actividades públicas; libros, películas y espectáculos; PR #1154 fusionada.
 - [x] U27–U28: estilos de vida y hábitos; medioambiente y sostenibilidad; PR #1157 fusionada.
-- [ ] U29–U30: noticias e información; comunicación digital responsable; en revisión.
+- [x] U29–U30: noticias e información; comunicación digital responsable; integradas mediante PR #1165.
 - [x] U25–U26: tradiciones y vida comunitaria; salud cotidiana y bienestar; integradas mediante PR #1156.
 - [x] U13–U20: cortesía, planes, estudios y trabajo.
-- [ ] U21–U30: viajes, cultura, salud, entorno y comunidad; pendientes de integración de U29–U30.
-- [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.
+- [x] U21–U30: viajes, cultura, salud, entorno, información y comunicación digital.
+- [ ] U31–U32: tecnología cotidiana; ciudad, movilidad y servicios (en revisión).\n- [ ] U33–U40: medios, consumo y relaciones sociales.
 - [ ] U41–U50: subordinación, registro y tareas integradas.
 
 

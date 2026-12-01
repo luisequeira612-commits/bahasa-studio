@@ -7,7 +7,7 @@
 - Italiano A1: U1–U24 integradas en manifiesto.
 - Italiano A2: U1–U24 integradas en manifiesto.
 - A1/A2 tienen pruebas automatizadas para sus bloques; el vocabulario permanece mayoritariamente \`not_checked\`. La aprobación estructural no sustituye una revisión lingüística.
-- Antes del inicio de B1 no había unidades authored. Actualmente U1–U10 están integradas en tres tandas; U11–U12 están en preparación. Italiano B2 continúa sin unidades authored.
+- Antes del inicio de B1 no había unidades authored. Actualmente U1–U12 están integradas en cuatro tandas; U13–U14 están en preparación. Italiano B2 continúa sin unidades authored.
 - No repetir como contenido nuevo lo ya introducido en A1/A2: presentaciones, familia, casa, compras, ciudad, transporte, trabajo básico, estudios, ocio, tiempo, ropa, salud, viajes, alojamiento, gestiones, rutinas, infancia, recuerdos, invitaciones, normas, mensajes, opiniones y posibilidades. B1 amplía estos ámbitos con narración sostenida, explicación, interacción y textos más desarrollados.
 
 ## Principios de progresión
@@ -80,14 +80,15 @@
 - Società Dante Alighieri, *Sillabo della certificazione PLIDA*, secciones B1 y B2: https://cms.plida.dante.global/wp-content/uploads/2022/11/Sillabo_della_certificazione_PLIDA-1.pdf
 - Società Dante Alighieri, descripción de niveles PLIDA: https://societadantealighieri.org/plida/contenuto_livelli/
 
-Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–U12 se consultaron además Treccani, *Pronomi personali* (https://www.treccani.it/enciclopedia/pronomi-personali_%28La-grammatica-italiana%29/) y VIVIT, *I pronomi personali oggetto diretto* (https://www.viv-it.org/percorsi-linguistico-didattici/pronomi-personali-oggetto-diretto), consultadas el 1 dic 2026. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
+Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–U12 se consultaron además Treccani, *Pronomi personali* (https://www.treccani.it/enciclopedia/pronomi-personali_%28La-grammatica-italiana%29/) y VIVIT, *I pronomi personali oggetto diretto* (https://www.viv-it.org/percorsi-linguistico-didattici/pronomi-personali-oggetto-diretto). Para U13–U14 se consultó Treccani, *Condizionale* (https://www.treccani.it/enciclopedia/condizionale_%28La-grammatica-italiana%29/) y *Interrogative dirette* (https://www.treccani.it/enciclopedia/interrogative-dirette_%28Enciclopedia-dell%27Italiano%29/), que describen el condicional de cortesía y la atenuación de peticiones. Consultadas el 1 dic 2026. No se copian definiciones, ejemplos, pruebas ni fragmentos protegidos; las frases didácticas se redactan de forma original. El mapa es una propuesta curricular propia, no un programa oficial CILS/PLIDA.
 
 ## Estado de implementación
 
 - [x] U1–U3: primera tanda authored e integrada mediante PR #1145.
 - [x] U4–U8: segunda tanda authored e integrada mediante PR #1146.
 - [x] U9–U10: pronombres relativos e indefinidos; integradas mediante PR #1147.
-- [ ] U11–U12: pronombres personales de objeto directo e indirecto; en preparación en `curriculum/italian-b1-u11-u12-20261201`.
+- [x] U11–U12: pronombres personales de objeto directo e indirecto; integradas mediante PR #1148.
+- [ ] U13–U14: peticiones corteses, consejos y sugerencias con condizionale presente; en preparación en `curriculum/italian-b1-u13-u14-20261201`.
 - [ ] U13–U20: cortesía, planes, estudios y trabajo.
 - [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.

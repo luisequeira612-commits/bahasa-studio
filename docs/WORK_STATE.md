@@ -4,7 +4,7 @@
 - Cada unidad incorpora cinco lecciones secuenciales, 12 términos candidatos y 16 ejercicios de cuatro modalidades. Se amplían el manifiesto B1 a U1–U30/50 y la suite `quality:tests` con contrato específico de cobertura, secuencia, variedad, ordenación y duplicados frente a A1/A2 y B1 U1–U28.
 - Las 24 entradas nuevas permanecen `not_checked`; las unidades siguen como borrador. Sin habilitar runtime ni cambiar UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
 - Fuentes ya registradas en la hoja de ruta: Treccani, *Notizia*, *Informazione* y *Comunicare*; AgID, *DigComp 2.2* y *Guida dei diritti di cittadinanza digitali*. Orientan los temas y el léxico, no certifican las entradas ni el nivel MCER; ejemplos originales.
-- CI y revisión de PR pendientes. Continuar sin fusionar hasta que regresión, calidad offline y TypeScript estén en verde.
+- La primera regresión encontró expectativas antiguas de manifiesto U1–U28 en 12 pruebas B1; se actualizaron todas a U1–U30, sin relajar validadores. La revisión de gramática añadió notas explícitas de congiuntivo para *sembra che*, *non si può escludere che*, *nel caso in cui* y *a patto che*, con una prueba específica. CI del nuevo HEAD y revisión de PR pendientes; no fusionar hasta que regresión, calidad offline y TypeScript estén en verde.
 
 ## 2026-12-01 — Italiano B1 U27–U28 integradas; U29–U30 en implementación
 

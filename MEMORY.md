@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U4 en rama apilada
+
+- Rama `curriculum/italian-b2-u3-u4-20261201` añade U3 discurso referido/perspectiva y U4 certeza/duda/evidencia sobre la PR U1–U2.
+- U1–U4 mantienen cinco lecciones explícitas, 12 candidatos léxicos y 22 ejercicios por unidad. Repaso de vocabulario solo desde unidades previas; BS-ADS se ejecuta acumulativamente.
+- Manifiesto B2 4/50, `draft:true`; italiano sigue `available:false`. 48 entradas candidatas nuevas/total permanecen `not_checked`; sin certificación lingüística humana.
+- CI inicial U1–U2 detectó y se corrigió una referencia de repaso a vocabulario de la misma unidad; nueva ejecución CI pendiente.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos.
 ## 2026-11-30 — Italiano B2 iniciado: U1–U2 en rama
 
 - Rama `curriculum/italian-b2-u1-u2-20261130`: U1 argumentación/tesis y U2 reformulación/cohesión; cinco lecciones, 12 términos y 22 ejercicios por unidad. Manifiesto B2 2/50, `draft:true`; italiano `available:false`.

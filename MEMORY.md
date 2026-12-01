@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U8
+
+- U7 condiciones/hipótesis; U8 registro/cortesía. El borrador acumula U1–U8 con cinco lecciones, 12 términos candidatos y 22 ejercicios por unidad.
+- BS-ADS valida progresión y repaso entre unidades en un lote de ocho; vocabulario nuevo `not_checked`, sin certificación humana.
+- Manifiesto B2 8/50, `draft:true`; italiano `available:false`. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+- Siguiente: U9–U10.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U6
 
 - Rama `curriculum/italian-b2-u3-u4-20261201` contiene U1 argumentación, U2 reformulación, U3 discurso referido, U4 certeza/evidencia, U5 causalidad y U6 concesión/contraargumentación.

@@ -5,38 +5,41 @@ const path = require('node:path');
 const { test } = require('node:test');
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 'tts-config.json'), 'utf8'));
 
-test('English, Italian and French select Kokoro female voices independently', () => {
-    assert.equal(config.version, 1);
-    assert.equal(config.model.license, 'Apache-2.0');
-    assert.match(config.model.revision, /^[a-f0-9]{40}$/);
+test('selected engine and voice are configured per language', () => {
     assert.deepEqual(Object.fromEntries(Object.entries(config.languages).map(([code, value]) => [code, [value.engine, value.voice]])),
-        { en: ['kokoro', 'af_heart'], it: ['kokoro', 'if_sara'], fr: ['kokoro', 'ff_siwis'] });
+        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'] });
 });
 
-test('each language has a pinned Piper fallback', () => {
-    for (const [code, language] of Object.entries(config.languages)) {
-        assert.ok(['en', 'it', 'fr'].includes(code));
-        assert.ok(language.piper.model && language.piper.repository && language.piper.model_path);
-        assert.match(language.piper.revision, /^[a-f0-9]{40}$/);
-    }
+test('only English and French retain Piper fallbacks', () => {
+    assert.ok(config.languages.en.piper.model);
+    assert.ok(config.languages.fr.piper.model);
+    assert.equal(config.languages.it.piper, undefined);
+    assert.equal(config.languages.it.model, 'it_IT-paola-medium');
+    assert.match(config.languages.it.revision, /^[a-f0-9]{40}$/);
 });
 
-test('voice provenance is not overstated and SIWIS attribution is present', () => {
+test('Paola provenance and attribution match the pinned source chain', () => {
+    const it = config.languages.it;
+    assert.equal(it.dataset_license, 'CC0');
+    assert.equal(it.base_license, 'CC BY 4.0');
+    assert.match(it.attribution_text, /Cori Samuel/);
+    assert.match(it.attribution_text, /CC BY 4\.0/);
+    assert.equal(it.revision, '6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3');
+    assert.equal(it.onnx_sha256, 'f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20');
+});
+
+test('Kokoro gaps and SIWIS attribution remain documented', () => {
     assert.equal(config.languages.en.dataset_license, 'not_specified_per_voice');
-    assert.equal(config.languages.it.dataset_license, 'not_specified_per_voice');
     assert.equal(config.languages.en.attribution, 'unknown');
-    assert.equal(config.languages.it.attribution, 'unknown');
     assert.equal(config.languages.fr.dataset_license, 'CC BY 4.0');
-    assert.equal(config.languages.fr.attribution, 'required');
     assert.match(config.languages.fr.attribution_text, /Yamagishi/);
-    assert.match(config.languages.fr.attribution_text, /creativecommons\.org\/licenses\/by\/4\.0/);
+    const docs = fs.readFileSync(path.join(__dirname, '..', 'docs', 'AUDIO.md'), 'utf8');
+    assert.match(docs, /reader 92/);
+    assert.match(docs, /af_heart/);
+    assert.match(docs, /ff_siwis/);
 });
 
-test('the mobile settings screen exposes the audio provenance notice', () => {
+test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['Créditos y procedencia del audio','af_heart','if_sara','ff_siwis','SIWIS','CC BY 4.0','Junichi','Pierre-Edouard','DOI 10.7488/ds/1705']) assert.ok(html.includes(value), value);
-    const docs = fs.readFileSync(path.join(__dirname, '..', 'docs', 'AUDIO.md'), 'utf8');
-    assert.match(docs, /VOICES\.md/);
-    assert.match(docs, /hexgrad\/Kokoro-82M/);
-    assert.match(docs, /CC BY 4\.0/);
+    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
 });

@@ -25,20 +25,24 @@
       }
     },
     "it": {
-      "engine": "kokoro",
-      "voice": "if_sara",
-      "lang_code": "i",
-      "voice_sha256_prefix": "6c0b253b",
-      "provenance": "VOICES.md indica calidad objetivo B, duración MM minutes y grado C; no identifica corpus ni licencia de los datos de esta voz.",
-      "dataset_license": "not_specified_per_voice",
-      "attribution": "unknown",
-      "piper": {
-        "model": "it_IT-paola-medium",
-        "repository": "rhasspy/piper-voices",
-        "model_path": "it/it_IT/paola/medium",
-        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
-        "attribution": "OHF-Voice voice-datasets CC0; fine-tuned from hifi_tts_92 (CC BY 4.0); attribute Hi-Fi TTS / Reader 92 / Cori Samuel."
-      }
+      "engine": "piper",
+      "model": "it_IT-paola-medium",
+      "repository": "rhasspy/piper-voices",
+      "model_path": "it/it_IT/paola/medium",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "dataset": "OHF-Voice/voice-datasets (Paola, it_IT)",
+      "dataset_license": "CC0",
+      "base_model": "en_US-hifi_tts_92-medium",
+      "base_dataset": "Hi-Fi Multi-Speaker English TTS Dataset, reader 92 (Cori Samuel)",
+      "base_license": "CC BY 4.0",
+      "model_license": "CC0 (voz propia) + CC BY 4.0 (modelo base)",
+      "model_license_url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
+      "attribution": "Atribución requerida por el modelo base CC BY 4.0: Hi-Fi TTS / reader 92 / Cori Samuel. Citar también OHF-Voice/voice-datasets.",
+      "attribution_text": "Base: Hi-Fi Multi-Speaker English TTS dataset, reader 92 (Cori Samuel), CC BY 4.0. Voz Paola: OHF-Voice/voice-datasets, CC0; el repositorio pide citarlo. Modelo: rhasspy/piper-voices/it/it_IT/paola/medium, revisión 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3.",
+      "provenance": "La MODEL_CARD de la revisión fijada indica dataset OHF-Voice/voice-datasets CC0 y fine-tuning desde hifi_tts_92 (Cori Samuel, reader 92).",
+      "piper_voice_license": "CC0",
+      "base_voice_license": "CC BY 4.0",
+      "onnx_sha256": "f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20"
     },
     "fr": {
       "engine": "kokoro",

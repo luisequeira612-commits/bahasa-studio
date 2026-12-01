@@ -2041,3 +2041,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La generación selectiva --language preserva manifiestos y audios de idiomas no seleccionados; motor/voz/revisión se registran por idioma. Workflow manual permite seleccionar all/en/it/fr desde GitHub Actions móvil. La generación final aún no se ha ejecutado.
 - Se mantiene intacto runtime de reproducción, Service Worker, IndexedDB v1 y backup JSON v3. No se añaden dependencias al runtime PWA; dependencias TTS solo en runner GitHub Actions. No merge sin aprobación.
 - Fuente: decisión explícita del dueño y auditoría de fuentes oficiales; 1 dic 2026.
+
+
+## 2026-12-01 — Decisión de voces EN/IT/FR actualizada
+
+- Selección del dueño: EN Kokoro af_heart; IT Piper it_IT-paola-medium (Paola femenina); FR Kokoro ff_siwis. Paola es la voz italiana que el dueño seleccionó al escuchar el piloto.
+- Paola está fijada al commit rhasspy/piper-voices 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3. MODEL_CARD: OHF-Voice/voice-datasets CC0 y fine-tuning desde Hi-Fi TTS hifi_tts_92 (reader 92, Cori Samuel) CC BY 4.0. La atribución Hi-Fi TTS es obligatoria; citar también el repositorio OHF Voice Datasets como pide su README. SHA256 ONNX fijado: f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20. No se encontró una restricción no comercial ni una prohibición de uso personal.
+- EN/FR Kokoro conservan los huecos ya documentados: af_heart sin corpus/licencia individual; ff_siwis vinculada a SIWIS CC BY 4.0 con atribución, aunque sin mapa completo de todos los datos de entrenamiento.
+- Configuración por idioma en audio/tts-config.json; Piper fallback solo EN/FR. Italiano usa Piper como motor principal sin fallback Piper adicional. Un solo generador selecciona motor/voz desde esa configuración y permite regenerar por idioma.
+- Se añade revisión Whisper CPU posterior a la generación, con CSV y summary separados por idioma; artefacto GitHub Actions temporal. Whisper es filtro, no certificación; no modifica texto ni corrige automáticamente.
+- Sin generación final todavía, sin merge y sin cambios de IndexedDB v1, backup JSON v3 o runtime PWA. Fuente: decisión del dueño y auditoría primaria del commit Piper/guía OHF; 1 dic 2026.

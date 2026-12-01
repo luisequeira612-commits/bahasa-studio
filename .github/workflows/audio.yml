@@ -1,4 +1,4 @@
-name: Generate multilingual Piper audio
+name: Generate multilingual Guardi audio
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +42,8 @@ jobs:
             "huggingface_hub>=0.26,<2" \
             "soundfile>=0.12" \
             "scipy>=1.11" \
-            "safetensors>=0.4"
+            "safetensors>=0.4" \\
+            "openai-whisper==20250625"
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng
       - name: Validate per-language TTS configuration
@@ -58,6 +59,25 @@ jobs:
           else
             python tools/generar_audio.py --language "$LANGUAGE"
           fi
+      - name: Test multilingual Whisper review
+        run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
+      - name: Review generated audio with Whisper (separate report per language)
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
+        run: |
+          if [[ "$LANGUAGE" == "all" ]]; then
+            python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base
+          else
+            python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base
+          fi
+      - name: Upload per-language Whisper reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-whisper-reports-${{ github.run_number }}
+          path: artifacts/whisper/
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate GitHub size limits
         run: |
           total=$(du -sb audio | cut -f1)

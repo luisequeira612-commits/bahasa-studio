@@ -132,8 +132,9 @@ def encode(raw: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-        "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "32k",
-        str(destination)
+        "-ac", "1", "-ar", "24000", "-c:a", "libopus", "-b:a", "24k",
+        "-vbr", "on", "-application", "audio", "-frame_duration", "20",
+        "-f", "ogg", str(destination)
     ], check=True)
 
 def sha256_file(path: Path) -> str:
@@ -195,7 +196,7 @@ def main() -> None:
             code = item["language"]
             cfg = config[code]
             digest = text_hash(item["text"])
-            relative = f"audio/{code}/{digest}.mp3"
+            relative = f"audio/{code}/{digest}.opus"
             destination = ROOT / relative
             can_reuse_voice = previous_voice_configs.get(code) == voice_signatures[code]
             if destination.exists() and not args.force and can_reuse_version and can_reuse_voice:
@@ -261,19 +262,20 @@ def main() -> None:
         language_entries = [entry for entry in entries if entry["language"] == code]
         if not language_entries:
             continue
-        # Keep the generated MP3 directory exactly aligned with the current
-        # language manifest. This removes clips for curriculum text that was
-        # deleted or changed, preventing stale/orphaned audio from shipping.
-        expected_ids = {entry["id"] for entry in language_entries}
+        # Keep selected language directories aligned with the Opus manifest.
+        # Remove previous MP3 encodings and orphaned Opus files; Indonesian is
+        # never selected by this generator and remains untouched.
+        expected_files = {entry["id"] + ".opus" for entry in language_entries}
         language_dir = ROOT / "audio" / code
-        for candidate in language_dir.glob("*.mp3"):
-            if candidate.stem not in expected_ids:
-                candidate.unlink()
+        for pattern in ("*.mp3", "*.opus"):
+            for candidate in language_dir.glob(pattern):
+                if candidate.name not in expected_files:
+                    candidate.unlink()
         audio_hashes = {}
         for entry in language_entries:
             audio_file = ROOT / entry["file"].removeprefix("./")
             if not audio_file.is_file():
-                raise RuntimeError(f"Falta el MP3 generado: {audio_file}")
+                raise RuntimeError(f"Falta el audio Opus generado: {audio_file}")
             audio_hashes[entry["id"]] = sha256_file(audio_file)
 
         if code == "id":
@@ -312,7 +314,7 @@ def main() -> None:
             model_license_url = "./audio/voices/" + code + "/MODEL_CARD"
             model_card = model_license_url
             model_attribution = selected_voice.get("attribution", "Piper voice model; consult MODEL_CARD for dataset attribution")
-        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":["mp3"],"audio_hashes":audio_hashes})
+        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":["opus"],"audio_hashes":audio_hashes})
         metadata_path.write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"
@@ -338,9 +340,9 @@ def main() -> None:
     attribution_lines.append("Los metadatos de procedencia no equivalen a asesoría legal ni a una garantía sobre derechos de todos los audios generados.")
     (ROOT / "audio" / "VOICE_ATTRIBUTION.md").write_text("\n".join(attribution_lines) + "\n", encoding="utf-8")
     (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
-    total = sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.mp3"))
-    print(f"Piper: {generated} nuevos, {reused} reutilizados, {len(entries)} textos.")
-    print(f"Tamaño total MP3: {total / 1024 / 1024:.2f} MiB.")
+    total = sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.mp3")) + sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.opus"))
+    print(f"Audio Opus: {generated} nuevos, {reused} reutilizados, {len(entries)} textos.")
+    print(f"Tamaño total de audio: {total / 1024 / 1024:.2f} MiB.")
     for code in sorted(selected):
         print(f"{code}: {sum(e['language'] == code for e in entries)} textos")
 

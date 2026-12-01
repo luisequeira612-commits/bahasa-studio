@@ -177,3 +177,23 @@ test("requires batch proposals to remain in strictly increasing unit-number orde
   assert.equal(result.status, "needs_repair");
   assert.ok(result.issues.some(item => item.code === "BATCH_UNIT_ORDER_INVALID"));
 });
+
+test("rejects vocabulary introduced by the same unit when declared as prior or known context", () => {
+  const current = proposal(41);
+  const currentId = current.unit.vocab[0].id;
+  current.context.previousVocabIds = [currentId];
+  current.context.knownVocabIds = [currentId];
+  const result = validateCurriculumBatch({
+    kind: "bs_ads_curriculum_batch", language: "it", level: "A1",
+    proposals: [current]
+  });
+  assert.equal(result.status, "needs_repair");
+  assert.ok(result.issues.some(item =>
+    item.code === "BATCH_CURRENT_VOCAB_CONTEXT" &&
+    item.path === "proposals[0].context.previousVocabIds[0]"
+  ));
+  assert.ok(result.issues.some(item =>
+    item.code === "BATCH_CURRENT_VOCAB_CONTEXT" &&
+    item.path === "proposals[0].context.knownVocabIds[0]"
+  ));
+});

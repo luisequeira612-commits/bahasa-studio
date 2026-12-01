@@ -1,3 +1,11 @@
+## 2026-12-01 — Italiano B2 U5–U6 preparados en secuencia
+
+- Rama `curriculum/italian-b2-u3-u4-20261201` amplía el lote acumulativo a U1–U6: U5 causa, consecuencia y explicación; U6 concesión y contraargumentación.
+- Cada unidad mantiene cinco lecciones, 12 candidatos léxicos y 22 ejercicios, con cuatro modalidades y recuperación de vocabulario anterior.
+- Pruebas estructurales comparan el léxico de U1–U6 contra A1/A2/B1; BS-ADS valida el lote de seis unidades en orden. Manifiesto B2 6/50, `draft:true`; italiano `available:false`.
+- Las 72 entradas nuevas U1–U6 siguen `not_checked`; revisión lingüística independiente pendiente. Sin cambios a runtime, UI, audio, Service Worker, IndexedDB v1, backup JSON v3, dependencias ni servicios externos.
+- Siguiente lote: U7–U8.
+
 ## 2026-12-01 — Italiano B2 U3–U4 preparados en lote acumulativo
 
 - Rama `curriculum/italian-b2-u3-u4-20261201`, apilada sobre la PR inicial U1–U2. U3 discurso referido y perspectiva; U4 certeza, duda y evidencia.

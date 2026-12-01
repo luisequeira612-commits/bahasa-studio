@@ -158,16 +158,29 @@ def append_variants(records: list[dict], wav: Path, base: Path, metadata: dict) 
         records.append({**metadata, **variant})
 
 def generate_kokoro(records: list[dict]) -> None:
+    import torch
     from huggingface_hub import snapshot_download
     from kokoro import KModel, KPipeline
-    kokoro_repo = snapshot_download("hexgrad/Kokoro-82M", revision="f3ff3571791e39611d31c381e3a41a3af07b4987")
-    model = KModel(repo_id=kokoro_repo).to("cpu").eval()
+    kokoro_repo = Path(snapshot_download(
+        "hexgrad/Kokoro-82M", revision="f3ff3571791e39611d31c381e3a41a3af07b4987"
+    ))
+    # KModel expects a Hub repo ID plus explicit local config/weights paths;
+    # passing snapshot_download's local directory as repo_id is invalid.
+    model = KModel(
+        repo_id="hexgrad/Kokoro-82M",
+        config=str(kokoro_repo / "config.json"),
+        model=str(kokoro_repo / "kokoro-v1_0.pth"),
+    ).to("cpu").eval()
     pipelines = {}
     for language, voices in KOKORO.items():
         for voice, label, lang_code in voices:
             if lang_code not in pipelines:
-                pipelines[lang_code] = KPipeline(lang_code=lang_code, repo_id=kokoro_repo, model=model)
+                pipelines[lang_code] = KPipeline(lang_code=lang_code, repo_id="hexgrad/Kokoro-82M", model=model)
             pipeline = pipelines[lang_code]
+            # Load the voice embedding from the same pinned snapshot, not mutable main.
+            if voice not in pipeline.voices:
+                voice_path = kokoro_repo / "voices" / f"{voice}.pt"
+                pipeline.voices[voice] = torch.load(voice_path, map_location="cpu", weights_only=True)
             for index, text in enumerate(PHRASES[language], 1):
                 target = mp3_path(language, "kokoro", voice, index)
                 if target.exists():

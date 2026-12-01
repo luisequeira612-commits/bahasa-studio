@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Guardi's pre-generated multilingual Piper audio library."""
+"""Generate Guardi audio with a per-language, configurable TTS engine."""
 from __future__ import annotations
 import argparse, hashlib, json, os, re, shutil, subprocess, tempfile, wave
 from pathlib import Path
@@ -229,7 +229,12 @@ def main() -> None:
     preserved_entries = [entry for entry in previous_manifest.get("entries", []) if entry.get("language") not in active_codes]
     entries = preserved_entries + entries
     entries.sort(key=lambda x: (x.get("language", ""), x.get("id", "")))
-    voice_configs = dict(previous_manifest.get("voice_configs", {}))
+    default_voice_configs = {
+        code: {key: cfg.get(key) for key in ("engine", "voice", "repository", "revision", "model_path", "lang_code")}
+        for code, cfg in ((code, resolve_voice_config(code, config, tts_config)) for code in config)
+    }
+    voice_configs = default_voice_configs
+    voice_configs.update(previous_manifest.get("voice_configs", {}))
     voice_configs.update(voice_signatures)
     voice_revisions = dict(previous_manifest.get("voice_revisions", {}))
     for code in active_codes:

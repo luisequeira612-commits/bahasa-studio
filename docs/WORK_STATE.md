@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U37–U38 in preparazione
+
+- Rama `curriculum/italian-b1-u37-u38-main4-20261201`, apilada sobre U35–U36, U33–U34, U31–U32 y U29–U30 ya integradas en `main` mediante PR #1165.
+- U37 emociones y gestión de situaciones difíciles; U38 familia y generaciones. Cada unidad: 12 términos candidatos, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades. Pruebas de secuencia, recuperación, cobertura, modalidades, ordenación, duplicados y manifiesto U1–U38/50.
+- Fuentes orientativas: ISTAT, *Chi trova un amico…*, *Famiglie e soggetti sociali* e *Indicatori demografici — Anno 2025*. No certifican naturalidad ni nivel MCER; 24 entradas `not_checked`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. PR y CI pendientes.
+
 ## 2026-12-01 — Italiano B1 U35–U36 in preparazione
 
 - Rama `curriculum/italian-b1-u35-u36-main4-20261201`, apilada sobre U33–U34, U31–U32 y U29–U30 ya integradas en `main` mediante PR #1165.

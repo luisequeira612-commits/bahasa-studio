@@ -114,12 +114,16 @@
     function idsFromCacheKeys(keys, language = activeLanguage) {
         const config = languageConfig(language);
         const expectedPrefix = '/audio/' + config.code + '/';
+        const allowsOpus = ['en', 'it', 'fr'].includes(config.code);
+        const filenamePattern = allowsOpus
+            ? /^[a-f0-9]{12}\.(?:mp3|opus)$/i
+            : /^[a-f0-9]{12}\.mp3$/i;
         const ids = new Set();
         for (const request of keys || []) {
             try {
                 const pathname = new URL(request.url || request, document.baseURI).pathname;
                 const filename = pathname.slice(pathname.lastIndexOf('/') + 1);
-                if (!pathname.includes(expectedPrefix) || !/^[a-f0-9]{12}\.(?:mp3|opus)$/i.test(filename)) continue;
+                if (!pathname.includes(expectedPrefix) || !filenamePattern.test(filename)) continue;
                 ids.add(filename.slice(0, 12).toLowerCase());
             } catch (_) {}
         }

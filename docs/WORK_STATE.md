@@ -1,3 +1,10 @@
+## 2026-12-01 — BS-ADS: PR #1142 integrada; diversidad por lección
+
+- PR [#1142](https://github.com/luisequeira612-commits/bahasa-studio/pull/1142) fusionada por squash en `main`: `7b6541b18ee31fdfa33ba850486454daa7f6a23d`.
+- Añade `LESSON_EXERCISE_TYPE_DIVERSITY_LOW` como advertencia cuando una lección contiene al menos dos ejercicios de una sola modalidad reconocida. Es orientativa; no penaliza lecciones con un solo ejercicio ni bloquea propuestas.
+- CI del HEAD `4a0304c311d1a2eba87cbd8192cb095b7488b14d`: regresión 113/113, Offline quality 10/10 y TypeScript 8/8; sin revisiones ni hilos pendientes. No se encontraron workflows asociados al commit squash post-merge.
+- Siguiente mejora en rama `fix/bs-ads-single-exercise-lesson-warning-20261201`: warning `LESSON_EXERCISE_COUNT_LOW` para lecciones con exactamente un ejercicio propio. No es bloqueante y no cambia el mínimo obligatorio de un ejercicio por lección. Pendiente CI/PR.
+
 ## 2026-12-01 — BS-ADS: continuidad corregida tras PR #1141
 
 - PR [#1141](https://github.com/luisequeira612-commits/bahasa-studio/pull/1141) fusionada por squash en `main`: `1dbf597528ee1a87940c4a1465cef0aae99e6b8f`.

@@ -23,6 +23,8 @@ test('Paola provenance and attribution match the pinned source chain', () => {
     assert.equal(it.dataset_license, 'CC0');
     assert.equal(it.base_license, 'CC BY 4.0');
     assert.match(it.attribution_text, /Cori Samuel/);
+    assert.match(it.attribution_text, /Bakhturina/);
+    assert.match(it.attribution_text, /openslr.org\/109/);
     assert.match(it.attribution_text, /CC BY 4\.0/);
     assert.equal(it.revision, '6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3');
     assert.equal(it.onnx_sha256, 'f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20');

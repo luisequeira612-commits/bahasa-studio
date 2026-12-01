@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U29–U30 preparados
+
+- U29 finanzas personales y decisiones económicas; U30 administración pública y servicios a la ciudadanía.
+- Manifiesto acumulado U1–U30/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 30 unidades. Las 360 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U31–U32.
+
 ## 2026-12-01 — Italiano B2 U27–U28 preparados
 
 - U27 empresa, ética y responsabilidad social; U28 conflictos, mediación y resolución de problemas.

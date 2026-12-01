@@ -38,18 +38,18 @@ test('Italian B1 U31-U32 have five sequential lessons, twelve new words and sixt
   for(const e of u.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer&&e.modelAnswer.split(/\s+/).length>=6,u.id+' incomplete writing model');
  }
 });
-test('Italian B1 U31-U32 vocabulary has no exact duplicates against A1, A2 or B1 U1-U40',()=>{
+test('Italian B1 U31-U32 vocabulary has no exact duplicates against A1, A2 or B1 U1-U50',()=>{
  const a1=loadLevel('a1',a1Files),a2=loadLevel('a2',a2Files),b1=loadLevel('b1',b1Files);
  const prior=[...a1Files.flatMap((f,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((f,i)=>Array.from(a2[blockIds(a2Files)[i]].units)),...['01-03','04-08','09-10','11-12','13-14','15-16','17-18','19-20','21-22','23-24','25-26','27-28','29-30'].flatMap(id=>Array.from(b1[id].units))];
  const existing=new Set(prior.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
  const fresh=Array.from(b1['31-32'].units).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers U1-U40 of a planned 50-unit draft',()=>{
+test('Italian B1 manifest registers U1-U50 of a planned 50-unit draft',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:40},(_,i)=>i+1));
+ assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:50},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='31-32'&&b.path.endsWith('units-31-32.js')));
 });

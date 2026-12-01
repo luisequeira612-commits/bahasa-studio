@@ -144,11 +144,34 @@ def sha256_file(path: Path) -> str:
             digest.update(chunk)
     return digest.hexdigest()
 
+def take_round_robin_batch(pending: dict, batch_size: int) -> tuple[dict, dict]:
+    """Select a bounded, language-balanced batch and retain the remaining jobs."""
+    if not isinstance(batch_size, int) or not 1 <= batch_size <= 200:
+        raise ValueError("batch_size must be an integer between 1 and 200")
+    remaining = {code: list(jobs) for code, jobs in pending.items()}
+    selected = {code: [] for code in remaining}
+    count = 0
+    while count < batch_size:
+        progressed = False
+        for code in sorted(remaining):
+            if remaining[code] and count < batch_size:
+                selected[code].append(remaining[code].pop(0))
+                count += 1
+                progressed = True
+        if not progressed:
+            break
+    return selected, remaining
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--language", action="append")
+    parser.add_argument("--batch-size", type=int, default=150,
+                        help="máximo de clips nuevos por ejecución (1–200)")
     args = parser.parse_args()
+    if not 1 <= args.batch_size <= 200:
+        parser.error("--batch-size debe estar entre 1 y 200")
     config = load_config()
     tts_config = load_tts_config()
     selected = set(args.language or ["en", "it", "fr"])
@@ -173,6 +196,11 @@ def main() -> None:
             previous_manifest = {}
     resolved = {code: resolve_voice_config(code, config, tts_config) for code in active_codes}
     previous_voice_configs = previous_manifest.get("voice_configs", {})
+    previous_entries = {
+        (entry.get("language"), entry.get("id")): entry
+        for entry in previous_manifest.get("entries", [])
+        if isinstance(entry, dict)
+    }
     can_reuse_version = previous_manifest.get("version") == 2
     voice_signatures = {code:{key:cfg.get(key) for key in ("engine","voice","repository","revision","model_path","lang_code")} for code,cfg in resolved.items()}
     models = {}
@@ -189,6 +217,7 @@ def main() -> None:
 
     generated = reused = 0
     entries = []
+    available_ids = {code: set() for code in active_codes}
     pending = {code: [] for code in active_codes}
     with tempfile.TemporaryDirectory() as tmp:
         tmpdir = Path(tmp)
@@ -198,9 +227,19 @@ def main() -> None:
             digest = text_hash(item["text"])
             relative = f"audio/{code}/{digest}.opus"
             destination = ROOT / relative
-            can_reuse_voice = previous_voice_configs.get(code) == voice_signatures[code]
-            if destination.exists() and not args.force and can_reuse_version and can_reuse_voice:
+            previous_entry = previous_entries.get((code, digest), {})
+            previous_entry_signature = previous_entry.get("voice_signature")
+            if (previous_entry_signature is None and can_reuse_version
+                    and previous_voice_configs.get(code) == voice_signatures[code]):
+                previous_entry_signature = voice_signatures[code]
+            can_reuse = (
+                destination.is_file()
+                and not args.force
+                and previous_entry_signature == voice_signatures[code]
+            )
+            if can_reuse:
                 reused += 1
+                available_ids[code].add(digest)
             else:
                 pending[code].append({
                     "text": item["text"],
@@ -210,9 +249,11 @@ def main() -> None:
             entries.append({
                 "id": digest, "language": code, "locale": cfg["locale"],
                 "text": item["text"], "file": "./" + relative,
-                "sources": item.get("sources", [])
+                "sources": item.get("sources", []),
+                "voice_signature": voice_signatures[code]
             })
 
+        pending, remaining_pending = take_round_robin_batch(pending, args.batch_size)
         for code in active_codes:
             jobs = pending[code]
             if not jobs:
@@ -223,9 +264,15 @@ def main() -> None:
                 render_kokoro_batch(kokoro_pipelines[code], resolved[code]["voice"], jobs)
             for job in jobs:
                 encode(job["raw"], job["destination"])
+                available_ids[code].add(job["destination"].stem)
                 generated += 1
 
+    entries = [
+        entry for entry in entries
+        if entry["id"] in available_ids.get(entry["language"], set())
+    ]
     pending_ids = {job["destination"].stem for batch in pending.values() for job in batch}
+    remaining_count = sum(len(batch) for batch in remaining_pending.values())
     review_dir = ROOT / "artifacts" / "whisper"
     review_dir.mkdir(parents=True, exist_ok=True)
     review_manifest = [entry for entry in entries if entry["id"] in pending_ids and entry["language"] in active_codes]
@@ -341,7 +388,8 @@ def main() -> None:
     (ROOT / "audio" / "VOICE_ATTRIBUTION.md").write_text("\n".join(attribution_lines) + "\n", encoding="utf-8")
     (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
     total = sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.mp3")) + sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.opus"))
-    print(f"Audio Opus: {generated} nuevos, {reused} reutilizados, {len(entries)} textos.")
+    print(f"Audio Opus: {generated} nuevos, {reused} reutilizados, {len(entries)} disponibles en manifiesto.")
+    print(f"Pendientes para siguientes lotes: {remaining_count}.")
     print(f"Tamaño total de audio: {total / 1024 / 1024:.2f} MiB.")
     for code in sorted(selected):
         print(f"{code}: {sum(e['language'] == code for e in entries)} textos")

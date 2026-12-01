@@ -17,6 +17,7 @@ const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>St
 test('Italian B2 U1-U2 have five sequential lessons, twelve new words and twenty-two exercises each',()=>{
  const b2=loadLevel('b2',['units-01-02.js']),units=Array.from(b2['01-02'].units);
  assert.deepEqual(units.map(u=>u.unitNumber),[1,2]);
+ const previousUnits=new Set();
  for(const u of units){
   assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);
   assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),22,u.id+' BS-ADS exercise contract');
@@ -25,7 +26,7 @@ test('Italian B2 U1-U2 have five sequential lessons, twelve new words and twenty
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();
   for(const l of u.lessons){
    assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.equal(l.exercises.length,2,u.id+' '+l.title);
-   for(const id of l.reviewVocabIds)assert.ok(introduced.has(id),u.id+' reviews before introduction: '+id);
+   for(const id of l.reviewVocabIds)assert.ok(previousUnits.has(id),u.id+' reviews before prior-unit introduction: '+id);
    const available=new Set([...introduced,...l.vocabIds]),exercised=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId),u.id+' exercises before introduction: '+e.vocabId);
    assert.ok(l.vocabIds.some(id=>exercised.has(id)),u.id+' does not practice new vocabulary');

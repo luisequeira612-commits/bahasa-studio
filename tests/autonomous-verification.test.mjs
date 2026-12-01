@@ -784,6 +784,7 @@ test("unit-contract warns when a multi-exercise lesson uses only one recognized 
 test("unit-contract warns when a lesson contains only one exercise", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const candidate = authoringUnit();
+  candidate.exercises = candidate.exercises.slice(0, 10);
   for (const [index, lesson] of candidate.lessons.entries()) {
     if (index !== 2) {
       lesson.exercises.push({

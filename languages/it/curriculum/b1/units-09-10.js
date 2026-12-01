@@ -35,11 +35,11 @@ const unit9=makeUnit(9,'Personas, lugares y objetos relacionados','Relaciona per
 ['la persona a cui','la persona a la que','La persona a cui ho scritto non ha ancora risposto.','La persona a la que escribí todavía no ha respondido.'],
 ['il quartiere in cui','el barrio en el que','Il quartiere in cui abito è tranquillo e ben collegato.','El barrio en el que vivo es tranquilo y está bien comunicado.']
 ],[
-{title:'Lección 1: Identificar personas y cosas',objective:'Une una persona o una cosa con la información que la describe.',grammar:'Che introduce la relativa y puede funcionar como sujeto u objeto: la persona che lavora, la cosa che preferisco.',fresh:[0,7,3],review:[]},
-{title:'Lección 2: Relacionar lugares y motivos',objective:'Explica dónde ocurre algo y por qué sucede.',grammar:'In cui expresa lugar o tiempo; per cui introduce el motivo o la razón.',fresh:[1,2,4],review:[0]},
+{title:'Lección 1: Identificar personas y cosas',objective:'Une una persona o una cosa con la información que la describe.',grammar:'Che introduce la relativa y puede funcionar como sujeto u objeto: la persona che lavora, la cosa che preferisco.',fresh:[0,1,2],review:[]},
+{title:'Lección 2: Relacionar lugares y motivos',objective:'Explica dónde ocurre algo y por qué sucede.',grammar:'In cui expresa lugar o tiempo; per cui introduce el motivo o la razón.',fresh:[3,4],review:[0]},
 {title:'Lección 3: Hablar de ciudades y proyectos',objective:'Describe una ciudad o un proyecto mediante una relativa.',grammar:'La preposición depende de la relación: la città in cui, il progetto a cui; conserva la preposición necesaria.',fresh:[5,6],review:[1,2,3]},
-{title:'Lección 4: Recordar hechos y temas',objective:'Identifica un momento y desarrolla el tema de una conversación.',grammar:'Il momento in cui sitúa un hecho; il tema di cui presenta aquello de lo que se habla.',fresh:[8,9],review:[4,5,6]},
-{title:'Lección 5: Integrar personas y lugares',objective:'Combina información sobre personas, lugares y relaciones en una explicación breve.',grammar:'La persona a cui requiere la preposición a; il quartiere in cui conserva in para indicar el lugar.',fresh:[10,11],review:[7,8,9]}
+{title:'Lección 4: Recordar hechos y temas',objective:'Identifica un momento y desarrolla el tema de una conversación.',grammar:'Il momento in cui sitúa un hecho; il tema di cui presenta aquello de lo que se habla.',fresh:[7,8],review:[3,4,5,6]},
+{title:'Lección 5: Integrar personas y lugares',objective:'Combina información sobre personas, lugares y relaciones en una explicación breve.',grammar:'La persona a cui requiere la preposición a; il quartiere in cui conserva in para indicar el lugar.',fresh:[9,10,11],review:[6,7,8]}
 ],[
 [1,'Describe un lugar importante y explica qué ocurre allí.','Usa il luogo in cui y añade dos detalles concretos.','Il luogo in cui sono cresciuto è piccolo, ma offre molte opportunità.'],
 [4,'Habla de un libro del que alguien te habló.','Incluye il libro di cui y explica por qué te interesa.','Il libro di cui mi hai parlato sembra interessante e vorrei leggerlo presto.'],

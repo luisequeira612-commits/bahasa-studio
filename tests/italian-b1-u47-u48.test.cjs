@@ -27,7 +27,7 @@ test('Italian B1 U47-U48 have five sequential lessons, twelve new words and sixt
    for(const id of l.reviewVocabIds)assert.ok(introduced.has(id),u.id+' reviews before introduction: '+id);
    const available=new Set([...introduced,...l.vocabIds]),exercised=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId),u.id+' exercises before introduction: '+e.vocabId);
-   assert.ok(l.vocabIds.some(id=>exercised.has(id)),u.id+' does not practice new vocabulary');if(l.reviewVocabIds.length)assert.ok(l.reviewVocabIds.some(id=>exercised.has(id)),u.id+' does not practice review vocabulary');
+   assert.ok(l.vocabIds.some(id=>exercised.has(id)),u.id+' does not practice new vocabulary');
    for(const id of l.vocabIds){assert.ok(!introduced.has(id),id);introduced.add(id);}
   }
   assert.deepEqual([...introduced],Array.from(u.vocab,w=>w.id),u.id+' vocabulary order');

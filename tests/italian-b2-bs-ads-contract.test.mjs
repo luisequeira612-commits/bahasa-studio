@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../languages/it/curriculum/b2/units-01-02.js";
 import "../languages/it/curriculum/b2/units-03-04.js";
+import "../languages/it/curriculum/b2/units-05-06.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U4 as one ordered cumulative batch", () => {
+test("BS-ADS validates Italian B2 U1-U6 as one ordered cumulative batch", () => {
   const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
-  const units = [...blocks["01-02"].units, ...blocks["03-04"].units];
+  const units = [...blocks["01-02"].units, ...blocks["03-04"].units, ...blocks["05-06"].units];
   const previous = [];
   const proposals = units.map(unit => {
     const context = {
@@ -21,8 +22,8 @@ test("BS-ADS validates Italian B2 U1-U4 as one ordered cumulative batch", () => 
   });
   assert.equal(report.status, "valid",
     JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
-  assert.equal(report.subject.proposalCount, 4);
-  assert.equal(report.unitReports.length, 4);
+  assert.equal(report.subject.proposalCount, 6);
+  assert.equal(report.unitReports.length, 6);
   assert.equal(report.summary.errors, 0);
   assert.ok(report.summary.warnings > 0,
     "not_checked vocabulary should remain visible for human review");

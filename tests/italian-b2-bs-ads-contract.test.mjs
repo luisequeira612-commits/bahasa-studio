@@ -1,27 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../languages/it/curriculum/b2/units-01-02.js";
+import "../languages/it/curriculum/b2/units-03-04.js";
 import { validateCurriculumBatch } from "../autonomous/verification/curriculum-batch-validator.mjs";
 
-test("BS-ADS validates Italian B2 U1-U2 as one ordered batch", () => {
-  const units = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2["01-02"].units;
-  const proposals = units.map(unit => ({
-    kind: "curriculum_unit",
-    language: "it",
-    level: "B2",
-    unit,
-    context: { previousVocabIds: units.slice(0, units.indexOf(unit)).flatMap(previous => previous.vocab.map(word => word.id)), knownVocabIds: units.slice(0, units.indexOf(unit)).flatMap(previous => previous.vocab.map(word => word.id)) }
-  }));
+test("BS-ADS validates Italian B2 U1-U4 as one ordered cumulative batch", () => {
+  const blocks = globalThis.GUARDI_CURRICULUM_BLOCKS.it.B2;
+  const units = [...blocks["01-02"].units, ...blocks["03-04"].units];
+  const previous = [];
+  const proposals = units.map(unit => {
+    const context = {
+      previousVocabIds: previous.map(word => word.id),
+      knownVocabIds: previous.map(word => word.id)
+    };
+    previous.push(...unit.vocab);
+    return { kind: "curriculum_unit", language: "it", level: "B2", unit, context };
+  });
   const report = validateCurriculumBatch({
-    kind: "bs_ads_curriculum_batch",
-    language: "it",
-    level: "B2",
-    proposals
+    kind: "bs_ads_curriculum_batch", language: "it", level: "B2", proposals
   });
   assert.equal(report.status, "valid",
     JSON.stringify(report.issues.concat(...report.unitReports.map(x => x.issues)), null, 2));
-  assert.equal(report.subject.proposalCount, 2);
-  assert.equal(report.unitReports.length, 2);
+  assert.equal(report.subject.proposalCount, 4);
+  assert.equal(report.unitReports.length, 4);
   assert.equal(report.summary.errors, 0);
   assert.ok(report.summary.warnings > 0,
     "not_checked vocabulary should remain visible for human review");

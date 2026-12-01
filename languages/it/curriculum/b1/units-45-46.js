@@ -23,7 +23,7 @@ const unit45=make(45,'Registro e cortesia','Scegli forme di cortesia adeguate a 
 ['declinare un invito con garbo','rechazar una invitación con amabilidad','Purtroppo devo declinare un invito con garbo perché ho già un impegno.','Lamentablemente tengo que rechazar una invitación con amabilidad porque ya tengo un compromiso.'],
 ['scusarsi per il disturbo','disculparse por la molestia','Mi scuso per il disturbo e La ringrazio per il tempo.','Me disculpo por la molestia y le agradezco su tiempo.'],
 ['ringraziare per la disponibilità','agradecer la disponibilidad','Desidero ringraziare per la disponibilità dimostrata.','Deseo agradecer la disponibilidad demostrada.'],
-['mantenere un tono professionale','mantener un tono profesional','Anche in una situazione difficile, è importante mantenere un tono professionale.','Incluso en una situación difícil, es importante mantener un tono profesional.']
+['adeguare il registro al contesto','adaptar el registro al contexto','È importante adeguare il registro al contesto e alla persona con cui si parla.','Es importante adaptar el registro al contexto y a la persona con la que se habla.']
 ],[
 {t:'Lección 1: Elegir el tratamiento',o:'Distinguir cuándo utilizar Lei y cuándo utilizar tu.',g:'Lei requiere formas verbales de tercera persona; tu utiliza la segunda persona singular.',f:[0,1],r:[]},
 {t:'Lección 2: Formular peticiones',o:'Expresar una solicitud con fórmulas corteses y el condicional.',g:'Vorrei y potrebbe attenúan la petición; il condizionale presenta una posibilidad de manera menos directa.',f:[2,3],r:[0,1]},

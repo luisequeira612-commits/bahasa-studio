@@ -100,7 +100,11 @@ export function validateCurriculumBatch(batch) {
       if (!Array.isArray(values)) continue;
       for (const [valueIndex, id] of values.entries()) {
         const introducedAt = vocabUnitIndexes.get(id);
-        if (introducedAt !== undefined && introducedAt > index) {
+        if (introducedAt !== undefined && introducedAt === index) {
+          issues.push(issue("error", "BATCH_CURRENT_VOCAB_CONTEXT",
+            "proposals[" + index + "].context." + field + "[" + valueIndex + "]",
+            "El vocabulario " + id + " se introduce en esta misma unidad y no puede figurar como conocimiento previo."));
+        } else if (introducedAt !== undefined && introducedAt > index) {
           issues.push(issue("error", "BATCH_FUTURE_VOCAB_CONTEXT",
             "proposals[" + index + "].context." + field + "[" + valueIndex + "]",
             "El vocabulario " + id + " se introduce en una unidad posterior del lote y no puede figurar como conocido aquí."));

@@ -108,3 +108,13 @@ Para U19–U20 se consultaron además EURES, *Come affrontare un colloquio facen
 - U31 tecnologia nella vita quotidiana: AgID, *DigComp 2.2* (aree di sicurezza, risoluzione dei problemi, aggiornamento di dispositivi e applicazioni, accessibilità e gestione dei dati): https://www.agid.gov.it/sites/agid/files/2024-05/digcomp_2.2_italiano.pdf
 - U32 città, mobilità e servizi: ISTAT, *Ambiente urbano — Anno 2024* (trasporto pubblico locale, rete ciclabile, mobilità condivisa e accessibilità delle infrastrutture): https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/; ISTAT, *Incidenti stradali in Italia — 2025* (tendenze degli spostamenti e mobilità attiva): https://www.istat.it/comunicato-stampa/incidenti-stradali-in-italia-2025/
 - Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza delle frasi o il livello MCER. Gli esempi didattici sono originali; le voci restano `not_checked`.
+
+
+- [x] U33–U34: comunità e volontariato; consumo e pubblicità (in preparazione, PR impilata successiva).
+
+
+## U33–U34 — Fonti orientative
+
+- U33 comunità e volontariato: ISTAT, [Il volontariato in Italia — Anno 2023](https://www.istat.it/comunicato-stampa/il-volontariato-in-italia-anno-2023/) e [Giornata della solidarietà 2025](https://www.istat.it/infografiche/giornata-della-solidarieta/), per partecipazione organizzata, aiuto diretto e contributo alle comunità.
+- U34 consumo e pubblicità: AGCM, [Per i consumatori](https://agcm.it/per-i-consumatori/index) e [Diritto alla trasparenza](https://convienesaperlo.agcm.it/diritto/diritto-alla-trasparenza/), per informazioni complete, pubblicità ingannevole e scelte consapevoli.
+- Le fonti orientano i domini comunicativi, non certificano ogni lemma, la naturalezza o il livello MCER. Le voci restano `not_checked`.

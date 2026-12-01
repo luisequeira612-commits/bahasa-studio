@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U26
+
+- U25 arte/estética/interpretación; U26 literatura/narración/crítica. Borrador U1–U26 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 312 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U27–U28. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U24
 
 - U23 ciudad/planificación urbana; U24 desigualdades/inclusión/políticas sociales. Borrador U1–U24 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

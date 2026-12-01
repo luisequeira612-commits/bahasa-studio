@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 completado en borrador (U1–U50)
+
+- 50/50 unidades estructuradas; cinco lecciones secuenciales por unidad, 12 candidatos léxicos y 22 ejercicios por unidad.
+- BS-ADS y CI de regresión, calidad offline y TypeScript en verde en el HEAD final de PR #1187. Las 600 entradas siguen `not_checked`; no se declara validación nativa ni certificación MCER.
+- Manifiesto `draft:true`; italiano `available:false`. No se modificaron runtime, UI, audio, almacenamiento, dependencias ni servicios externos.
+- Siguiente: francés A1–B2; después generar audio offline para inglés, italiano y francés.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U48
 
 - U47 comunicación organizativa/cambio; U48 diseño/innovación/gestión de proyectos. Borrador U1–U48 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

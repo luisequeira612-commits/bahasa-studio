@@ -1,6 +1,6 @@
 ## 2026-11-30 — BS-ADS: PR #1136 integrada; siguiente control léxico en preparación
 - #1136 fusionada: sincroniza el historial #1127–#1135 en MEMORY.md y docs/WORK_STATE.md. Merge `0bb2d5a98e6842176c2bce0e199c3b561a60bfb8`; regresión PR 110 pasos success, calidad 10/10 y TypeScript 8/8.
-- Siguiente guardrail: bloquear vocabulario de la misma unidad declarado como previo/conocido en el contexto del lote; no modifica cursos ni runtime. Revisión humana y not_certified se mantienen.
+- #1137 integrada por squash (`eb745a83f562c60d902284672ea5c66e67a0309c`): `BATCH_CURRENT_VOCAB_CONTEXT` bloquea vocabulario introducido por la propia unidad cuando se declara previo/conocido. CI del HEAD: Regression 113/113, calidad 10/10 y TypeScript 8/8; sin revisiones/hilos. No se encontraron workflows post-merge asociados al commit.
 
 ## 2026-11-30 — BS-ADS: contratos curriculares #1127–#1135 integrados
 - #1127–#1135 refuerzan validación de lotes/briefs, duplicados normalizados, requisitos didácticos (5–6 lecciones, 14–22 ejercicios, 4 modalidades), contratos listen y rutas diagnósticas. Detalle y CI: `docs/WORK_STATE.md`.

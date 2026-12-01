@@ -72,11 +72,11 @@ PHRASES = {
 }
 
 KOKORO = {
-    "en": [("af_bella", "English US · af_bella", "a"),
-           ("bf_emma", "English UK · bf_emma", "b")],
-    "it": [("if_sara", "Italiano · if_sara", "i"),
-           ("im_nicola", "Italiano · im_nicola", "i")],
-    "fr": [("ff_siwis", "Français · ff_siwis", "f")],
+    "en": [("af_bella", "English US · af_bella (A-)", "a"),
+           ("bf_emma", "English UK · bf_emma (B-)", "b")],
+    "it": [("if_sara", "Italiano · if_sara (C)", "i"),
+           ("im_nicola", "Italiano · im_nicola (C)", "i")],
+    "fr": [("ff_siwis", "Français · ff_siwis (B-)", "f")],
 }
 PIPER = {
     "en": [("en_US-joe-medium", "English US · joe", "en/en_US/joe/medium"),
@@ -96,10 +96,10 @@ KOKORO_LICENSES = {
     "ff_siwis": "Kokoro model Apache-2.0; SIWIS voice dataset CC BY 4.0",
 }
 PIPER_LICENSES = {
-    "en_US-joe-medium": "Voice dataset CC0; rdh base CC0",
-    "en_GB-alba-medium": "Voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
-    "it_IT-paola-medium": "Voice dataset CC0; hifi_tts_92 base CC BY 4.0",
-    "fr_FR-siwis-medium": "Voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
+    "en_US-joe-medium": "Piper engine GPL-3.0-or-later; voice dataset CC0; rdh base CC0",
+    "en_GB-alba-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
+    "it_IT-paola-medium": "Piper engine GPL-3.0-or-later; voice dataset CC0; hifi_tts_92 base CC BY 4.0",
+    "fr_FR-siwis-medium": "Piper engine GPL-3.0-or-later; voice dataset CC BY 4.0; hifi_tts_92 base CC BY 4.0",
 }
 
 def slug(value: str) -> str:

@@ -231,7 +231,7 @@ test('las muestras TTS temporales evitan todas las cachés offline de la aplicac
     }
 
     assert.deepEqual(cacheOpens, [], 'ningún recurso temporal debe abrir cachés de la aplicación');
-    assert.equal(fetchCalls.length, 3);
+    assert.equal(fetchCalls.length, 4);
     assert.ok(fetchCalls.every(call => call.cache === 'no-store'),
         'las muestras deben consultarse online sin entrar en la caché HTTP del Service Worker');
 });

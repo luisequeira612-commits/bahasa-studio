@@ -758,3 +758,24 @@ test("vocabulary contract surfaces same-host independence concerns as non-blocki
   ));
   assert.ok(!issues.some(item => item.code === "VOCAB_SOURCE_INDEPENDENCE_UNPROVEN" && item.severity === "error"));
 });
+
+
+test("unit-contract warns when a multi-exercise lesson uses only one recognized modality", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[0].exercises = [
+    { type: "mc", prompt: "Pregunta A", options: ["sí", "no"], answer: 0, vocabId: "v1" },
+    { type: "mc", prompt: "Pregunta B", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }
+  ];
+  candidate.lessons[1].exercises = [
+    { type: "mc", prompt: "Pregunta C", options: ["uno", "dos"], answer: 0, vocabId: "v1" },
+    { type: "translate_es_target", prompt: "Traduce", answer: "Eu moro aqui", vocabId: "v1" }
+  ];
+
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const diversity = report.issues.filter(item => item.code === "LESSON_EXERCISE_TYPE_DIVERSITY_LOW");
+  assert.equal(report.status, "valid");
+  assert.equal(diversity.length, 1);
+  assert.equal(diversity[0].severity, "warning");
+  assert.equal(diversity[0].path, "unit.lessons[0].exercises");
+});

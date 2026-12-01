@@ -1,0 +1,60 @@
+(function(root){
+'use strict';
+const build=(n,title,desc,grammar,trap,rows,defs,writes)=>{
+ const vocab=rows.map((r,i)=>({id:'it_b2_u'+n+'_v'+String(i+1).padStart(2,'0'),target:r[0],esp:r[1],verification:{status:'not_checked',sources:[]}}));
+ const ex=(i,type,p)=>{const r=rows[i],v=vocab[i];if(type==='translate_es_target')return {vocabId:v.id,type,prompt:p+' Traduce al italiano: «'+r[3]+'».',answer:r[2],answerLanguage:'it',explanation:'Conserva el significado y la relación lógica.'};if(type==='mc')return {vocabId:v.id,type,prompt:p+' ¿Qué significa «'+v.target+'»?',options:[v.esp,vocab[(i+1)%12].esp,vocab[(i+2)%12].esp],answer:0,explanation:'La respuesta depende del uso contextual.'};if(type==='order'){const correctOrder=r[2].replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:v.id,type,prompt:p+' Ordena las palabras para expresar «'+v.esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Reconstruye la frase italiana.'};}return {vocabId:v.id,type:'write',prompt:p+' '+writes[i-10][0],hint:writes[i-10][1],modelAnswer:writes[i-10][2],explanation:'Se admiten alternativas bien construidas.'};};
+ const lessons=defs.map(d=>({title:d.t,objective:d.o,grammar:d.g,vocabIds:d.f.map(i=>vocab[i].id),reviewVocabIds:d.r,exercises:[ex(d.f[0],'translate_es_target','Práctica de lección.'),ex(d.f[1]??d.f[0],'mc','Comprueba la comprensión.').type==='mc'?ex(d.f[1]??d.f[0],'mc','Comprueba la comprensión.'):ex(d.f[0],'mc','Comprueba la comprensión.')]}));
+ const exercises=[...[0,1,2,3].map(i=>ex(i,'translate_es_target','Ejercicio de unidad.')),...[4,5,6].map(i=>ex(i,'mc','Selecciona la interpretación.')),...[7,8,9].map(i=>ex(i,'order','Reconstruye la frase.')),...[10,11].map(i=>ex(i,'write','Producción escrita.'))];
+ return {unitNumber:n,id:'it_b2_u'+n,title,desc,grammar,trap,vocab,lessons,exercises};
+};
+const u23=build(23,'Città, pianificazione e trasformazioni urbane','Valuta politiche urbane, rigenerazione degli spazi e accessibilità dei servizi considerando bisogni diversi e conseguenze territoriali.','Per pianificare: riqualificare un quartiere, recuperare uno spazio, pianificazione partecipata. Per l’accessibilità: servizi di prossimità, mobilità sostenibile, barriere architettoniche. Le strutture finali come affinché e in modo da esprimono scopo.','Non ridurre la rigenerazione urbana al solo rinnovamento edilizio: considera abitanti, accessibilità, costi, spazi pubblici e rischio di espulsione dei residenti.',[
+['riqualificare un quartiere periferico','rehabilitar un barrio periférico','Il comune intende riqualificare un quartiere periferico.','El municipio pretende rehabilitar un barrio periférico.'],
+['recuperare uno spazio pubblico abbandonato','recuperar un espacio público abandonado','Il progetto mira a recuperare uno spazio pubblico abbandonato.','El proyecto pretende recuperar un espacio público abandonado.'],
+['garantire servizi di prossimità','garantizar servicios de proximidad','La pianificazione deve garantire servizi di prossimità.','La planificación debe garantizar servicios de proximidad.'],
+['eliminare le barriere architettoniche','eliminar las barreras arquitectónicas','I lavori servono a eliminare le barriere architettoniche.','Las obras sirven para eliminar las barreras arquitectónicas.'],
+['promuovere una mobilità sostenibile','promover una movilidad sostenible','La città promuove una mobilità sostenibile.','La ciudad promueve una movilidad sostenible.'],
+['coinvolgere i residenti nella pianificazione','involucrar a los residentes en la planificación','Il municipio vuole coinvolgere i residenti nella pianificazione.','El municipio quiere involucrar a los residentes en la planificación.'],
+['contrastare la segregazione abitativa','combatir la segregación residencial','Le politiche cercano di contrastare la segregazione abitativa.','Las políticas intentan combatir la segregación residencial.'],
+['migliorare la qualità dello spazio urbano','mejorar la calidad del espacio urbano','Il piano migliora la qualità dello spazio urbano.','El plan mejora la calidad del espacio urbano.'],
+['conciliare densità abitativa e verde pubblico','conciliar la densidad residencial y las zonas verdes','Il progetto cerca di conciliare densità abitativa e verde pubblico.','El proyecto intenta conciliar la densidad residencial y las zonas verdes.'],
+['limitare l’aumento dei costi abitativi','limitar el aumento de los costes de vivienda','Le misure mirano a limitare l’aumento dei costi abitativi.','Las medidas pretenden limitar el aumento de los costes de vivienda.'],
+['favorire l’uso condiviso degli spazi','favorecer el uso compartido de los espacios','Le iniziative favoriscono l’uso condiviso degli spazi.','Las iniciativas favorecen el uso compartido de los espacios.'],
+['valutare gli effetti di un intervento urbanistico','evaluar los efectos de una intervención urbanística','La ricerca valuta gli effetti dell’intervento urbanistico.','La investigación evalúa los efectos de la intervención urbanística.']
+],[
+{t:'Lección 1: Regeneración urbana',o:'Describir la rehabilitación de barrios y la recuperación de espacios públicos.',g:'Riqualificare y recuperare expresan mejora funcional y reutilización.',f:[0,1],r:['it_b2_u22_v01']},
+{t:'Lección 2: Servicios y accesibilidad',o:'Explicar la importancia de servicios cercanos y eliminación de barreras.',g:'Garantire servizi y eliminare barriere expresan objetivos de accesibilidad.',f:[2,3],r:['it_b2_u22_v03']},
+{t:'Lección 3: Movilidad y participación',o:'Hablar de movilidad sostenible y participación de residentes.',g:'Coinvolgere qualcuno nella pianificazione especifica participación en decisiones.',f:[4,5],r:['it_b2_u22_v05']},
+{t:'Lección 4: Segregación y espacio',o:'Analizar segregación residencial y calidad del espacio urbano.',g:'Contrastare un fenomeno expresa respuesta activa; qualità dello spazio define el ámbito.',f:[6,7],r:['it_b2_u22_v07']},
+{t:'Lección 5: Vivienda y evaluación',o:'Equilibrar densidad, zonas verdes, costes y efectos de las intervenciones.',g:'Conciliare A e B expresa equilibrio; valutare gli effetti introduce evaluación.',f:[8,9,10,11],r:['it_b2_u22_v09','it_b2_u22_v10']}
+],[
+['Describe cómo harías que una intervención urbana respondiera a los residentes.','Usa coinvolgere i residenti nella pianificazione.','Per coinvolgere i residenti nella pianificazione, organizzerei consultazioni accessibili e renderei pubbliche le decisioni e i criteri adottati.'],
+['Explica cómo evaluarías una política de renovación urbana.','Usa valutare gli effetti di un intervento urbanistico.','Per valutare gli effetti di un intervento urbanistico, confronterei l’accessibilità dei servizi, i costi abitativi e la qualità degli spazi pubblici prima e dopo i lavori.']
+]);
+const u24=build(24,'Disuguaglianze, inclusione e politiche sociali','Analizza disuguaglianze economiche e sociali, misure di inclusione e valutazione delle politiche pubbliche con argomentazioni equilibrate.','Per le disparità: divario socioeconomico, esclusione, vulnerabilità. Per le misure: accesso alle opportunità, sostegno mirato, protezione sociale. Per valutare: efficacia distributiva, effetti indiretti, indicatori comparabili.','Non confondere uguaglianza formale con equità dei risultati. Distingui accesso, trattamento, risorse disponibili e condizioni di partenza.',[
+['ridurre il divario socioeconomico','reducir la brecha socioeconómica','La misura intende ridurre il divario socioeconomico tra le famiglie.','La medida pretende reducir la brecha socioeconómica entre las familias.'],
+['contrastare l’esclusione sociale','combatir la exclusión social','Il programma cerca di contrastare l’esclusione sociale.','El programa intenta combatir la exclusión social.'],
+['tutelare le persone in condizioni di vulnerabilità','proteger a las personas en situación de vulnerabilidad','I servizi devono tutelare le persone in condizioni di vulnerabilità.','Los servicios deben proteger a las personas en situación de vulnerabilidad.'],
+['garantire pari opportunità di accesso','garantizar igualdad de oportunidades de acceso','La riforma vuole garantire pari opportunità di accesso.','La reforma quiere garantizar igualdad de oportunidades de acceso.'],
+['offrire un sostegno mirato alle famiglie','ofrecer apoyo específico a las familias','L’intervento offre un sostegno mirato alle famiglie con maggiori difficoltà.','La intervención ofrece apoyo específico a las familias con mayores dificultades.'],
+['rafforzare la protezione sociale','reforzar la protección social','La proposta mira a rafforzare la protezione sociale.','La propuesta pretende reforzar la protección social.'],
+['valutare l’efficacia distributiva di una misura','evaluar la eficacia distributiva de una medida','Lo studio valuta l’efficacia distributiva della misura.','El estudio evalúa la eficacia distributiva de la medida.'],
+['considerare le condizioni di partenza','tener en cuenta las condiciones iniciales','Per giudicare i risultati bisogna considerare le condizioni di partenza.','Para juzgar los resultados hay que tener en cuenta las condiciones iniciales.'],
+['favorire l’autonomia economica','favorecer la autonomía económica','Il progetto favorisce l’autonomia economica delle partecipanti.','El proyecto favorece la autonomía económica de las participantes.'],
+['individuare i gruppi maggiormente esposti','identificar los grupos más expuestos','L’analisi individua i gruppi maggiormente esposti al rischio di povertà.','El análisis identifica los grupos más expuestos al riesgo de pobreza.'],
+['misurare gli effetti indiretti di una politica','medir los efectos indirectos de una política','La valutazione misura gli effetti indiretti della politica.','La evaluación mide los efectos indirectos de la política.'],
+['conciliare equità e sostenibilità finanziaria','conciliar equidad y sostenibilidad financiera','Il governo cerca di conciliare equità e sostenibilità finanziaria.','El gobierno intenta conciliar equidad y sostenibilidad financiera.']
+],[
+{t:'Lección 1: Brechas y exclusión',o:'Describir desigualdades y medidas contra la exclusión social.',g:'Ridurre un divario y contrastare l’esclusione nombran problemas y objetivos.',f:[0,1],r:['it_b2_u23_v01']},
+{t:'Lección 2: Vulnerabilidad y oportunidades',o:'Explicar protección de personas vulnerables y acceso equitativo.',g:'In condizioni di vulnerabilità y pari opportunità precisan población y criterio.',f:[2,3],r:['it_b2_u23_v03']},
+{t:'Lección 3: Apoyo y protección',o:'Describir ayudas focalizadas y mecanismos de protección social.',g:'Sostegno mirato indica apoyo dirigido; rafforzare la protezione expresa ampliación.',f:[4,5],r:['it_b2_u23_v05']},
+{t:'Lección 4: Evaluación y condiciones',o:'Evaluar medidas teniendo en cuenta condiciones iniciales y efectos distributivos.',g:'Efficacia distributiva y condizioni di partenza evitan medir solo promedios.',f:[6,7],r:['it_b2_u23_v07']},
+{t:'Lección 5: Autonomía y equilibrio',o:'Analizar autonomía económica, grupos expuestos y sostenibilidad financiera.',g:'Favorire l’autonomia y conciliare equità e sostenibilità articulan resultados y restricciones.',f:[8,9,10,11],r:['it_b2_u23_v09','it_b2_u23_v10']}
+],[
+['Explica por qué una política social debe considerar las condiciones iniciales.','Usa considerare le condizioni di partenza.','Per valutare una politica sociale, bisogna considerare le condizioni di partenza e verificare se le opportunità diventano davvero più accessibili.'],
+['Describe cómo equilibrarías equidad y recursos públicos limitados.','Usa conciliare equità e sostenibilità finanziaria.','Per conciliare equità e sostenibilità finanziaria, definirei priorità trasparenti e misurerei gli effetti delle misure nel tempo.']
+]);
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
+root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B2=root.GUARDI_CURRICULUM_BLOCKS.it.B2||{};
+root.GUARDI_CURRICULUM_BLOCKS.it.B2['23-24']={units:[u23,u24]};
+})(typeof window!=='undefined'?window:globalThis);

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U35–U36 preparados
+
+- U35 inteligencia artificial, automatización y sociedad; U36 ciberseguridad, privacidad y confianza digital.
+- Manifiesto acumulado U1–U36/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 36 unidades. Las 432 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U37–U38.
+
 ## 2026-12-01 — Italiano B2 U33–U34 preparados
 
 - U33 política, gobernanza y participación democrática; U34 cooperación internacional y organizaciones multilaterales.

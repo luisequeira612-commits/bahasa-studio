@@ -1,11 +1,12 @@
-## 2026-12-01 — Italiano B1 U41–U50 en revisión; manifiesto completo en borrador
+## 2026-12-01 — Italiano B1 U1–U50 integradas; B2 siguiente objetivo
 
-- Rama `curriculum/italian-b1-u41-u50-main6-20261201`, PR #1183 sobre `main` después de integrar U33–U40 mediante PR #1181 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`). U41–U50 están authored: causas/opiniones; relaciones temporales/organización discursiva; registro/cortesía/estrategias de comprensión oral; lectura/escritura; presentación/debate/proyecto integrado.
-- El manifiesto llega a U1–U50/50 y permanece `draft:true`, italiano `available:false`; no se habilita el curso. Cada unidad añade cinco lecciones secuenciales, 12 candidatos, 12 ejercicios de unidad y 2 por lección (22 totales) en cuatro modalidades.
-- Se ejecuta `validateCurriculumBatch` de BS-ADS en CI sobre U29–U50; pruebas específicas comprueban el lote completo y los bloques U41–U50. Las 120 entradas U41–U50 siguen `not_checked`.
-- Fuentes orientativas: Treccani sobre congiuntivo y Council of Europe, CEFR Companion Volume 2020, para recepción, producción, interacción y mediación. No certifican el nivel; revisión lingüística independiente pendiente.
-- U46 prepara estrategias de comprensión con transcripciones; los archivos de audio aún no existen y deberán generarse después de completar italiano B2 y francés B2.
-- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. CI de PR #1183 y revisión lingüística independiente pendientes.
+- PR [#1181](https://github.com/luisequeira612-commits/bahasa-studio/pull/1181) ha integrato U33–U40 (merge commit `76baa885c6fcd2148b2943961d9ee8345ff5c89d`); PR [#1183](https://github.com/luisequeira612-commits/bahasa-studio/pull/1183) ha integrato U41–U50 (merge commit `d4ed37bbfe6632748f4203d3e41bfd806ee33194`). `main` verificato su quest’ultimo SHA.
+- CI pre-merge di #1183: Regression [run #46578396326](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578396326) success; TypeScript [run #46578396339](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578396339) success; offline quality, BS-ADS batch U29–U50 (due lotti entro il limite di 20), readiness B1, browser accessibility ed E2E success. CI post-merge su `main`: Regression [run #46578706506](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578706506), TypeScript [run #46578706461](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578706461) e Pages [run #46578704792](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46578704792) tutti success.
+- Italiano B1 ora registra U1–U50/50: cinque lezioni esplicite per unità, 12 termini candidati, 12 esercizi di unità più due per lezione (22 totali) in quattro modalità. Manifeste `draft:true`; il corso resta non disponibile e non viene abilitato.
+- Le 216 voci nuove U33–U50 restano `not_checked`; BS-ADS verifica struttura, progressione, copertura, modalità e duplicati, ma non certifica la correttezza linguistica. Revisione indipendente da parte di un revisore competente ancora necessaria.
+- U46 prepara strategie di comprensione tramite trascrizioni, ma non contiene file audio. L’audio offline resta pianificato dopo italiano B2 e francese B2.
+- Sequenza confermata: completare italiano B2; poi francese A1–B2; infine generare audio offline per inglese, italiano e francese.
+- Nessuna modifica a runtime, UI, Service Worker, IndexedDB, backup JSON, dipendenze o servizi esterni.
 
 ## 2026-12-01 — Italiano B1 U33–U40 integradas; U31–U32 integradas
 

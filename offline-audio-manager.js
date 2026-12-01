@@ -375,6 +375,7 @@
         idsFromCacheKeys,
         verifiedCachedIds,
         audioUrl,
+        audioContentType,
         cacheNameForLanguage,
         inventoryUrlsForLanguage,
         formatBytes

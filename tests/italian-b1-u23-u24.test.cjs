@@ -40,7 +40,7 @@ test('Italian B1 U23-U24 have five sequential lessons, twelve new words and sixt
 });
 test('Italian B1 U23-U24 vocabulary has no exact duplicates against A1, A2 or B1 U1-U22',()=>{
  const a1=loadLevel('a1',a1Files),a2=loadLevel('a2',a2Files),b1=loadLevel('b1',b1Files);
- const prior=[...a1Files.flatMap((f,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((f,i)=>Array.from(a2[blockIds(a2Files)[i]].units)),...['01-03','04-08','09-10','11-12','13-14','15-16','17-18','19-20','21-22','23-24'].flatMap(id=>Array.from(b1[id].units))];
+ const prior=[...a1Files.flatMap((f,i)=>Array.from(a1[blockIds(a1Files)[i]].units)),...a2Files.flatMap((f,i)=>Array.from(a2[blockIds(a2Files)[i]].units)),...['01-03','04-08','09-10','11-12','13-14','15-16','17-18','19-20','21-22'].flatMap(id=>Array.from(b1[id].units))];
  const existing=new Set(prior.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
  const fresh=Array.from(b1['23-24'].units).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);assert.equal(new Set(fresh).size,fresh.length);

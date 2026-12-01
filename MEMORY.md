@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U46
+
+- U45 variación lingüística/identidad; U46 cine/medios audiovisuales. Borrador U1–U46 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida en lotes de máximo 20 con contexto acumulativo; 552 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U47–U48. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U44
 
 - U43 economía circular/recursos; U44 derechos de consumidores/protección del mercado. Borrador U1–U44 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

@@ -151,6 +151,23 @@ test("unit-contract accepts five or six lessons and rejects out-of-range lesson 
   }
 });
 
+test("unit-contract rejects lessons without their own exercises even when the unit total is sufficient", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  candidate.lessons[2].exercises = [];
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  const missing = report.issues.filter(item => item.code === "LESSON_EXERCISES_MISSING");
+  assert.equal(report.status, "needs_repair");
+  assert.equal(missing.length, 1);
+  assert.equal(missing[0].path, "unit.lessons[2].exercises");
+
+  const missingArray = authoringUnit();
+  delete missingArray.lessons[1].exercises;
+  const missingArrayReport = validateUnitContract(authoringProposal({ unit: missingArray }));
+  assert.equal(missingArrayReport.issues.some(item => item.code === "LESSON_EXERCISES_MISSING" &&
+    item.path === "unit.lessons[1].exercises"), true);
+});
+
 test("unit-contract enforces 14-22 exercises across unit and lesson activities", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const tooFew = authoringUnit();
@@ -402,7 +419,8 @@ test("repair engine creates targeted issue requests and accepts a corrected unit
 
   const corrected = JSON.parse(JSON.stringify(request.currentProposal));
   corrected.unit.lessons.push({
-    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5", exercises: []
+    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5",
+    exercises: [{ type: "mc", prompt: "¿Qué significa olá?", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }]
   });
   const result = session.submitRepair({ proposal: corrected });
   assert.equal(result.status, "valid");

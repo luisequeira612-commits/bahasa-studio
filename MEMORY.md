@@ -1,3 +1,7 @@
+## 2026-12-01 — BS-ADS: exigir actividades por lección en preparación
+- Nueva regla `LESSON_EXERCISES_MISSING`: cada lección explícita debe tener al menos un ejercicio propio, incluso si la unidad cumple el total global de 14–22. Pruebas para array vacío/ausente; rama `fix/bs-ads-empty-lesson-exercises-20261201`, CI pendiente.
+- Sin cambios de runtime/currículo/almacenamiento/dependencias.
+
 ## 2026-12-01 — BS-ADS: duplicados de ejercicios entre ámbitos en preparación
 - Nueva mejora en `unit-contract-validator.mjs`: advertir ejercicios idénticos dentro de `unit.exercises` y entre la lista de unidad y las lecciones, sin penalizar repetición entre lecciones distintas. Añadida prueba; rama `fix/bs-ads-exercise-duplicate-scope-20261201`, pendiente CI/PR.
 - Sin cambios curriculares/runtime/almacenamiento/dependencias; warnings no bloqueantes.

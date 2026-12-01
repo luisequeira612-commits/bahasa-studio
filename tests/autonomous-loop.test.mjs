@@ -391,7 +391,8 @@ test("passes failed validation evidence and the previous structured proposal to 
       id: "a1_u1", unitNumber: 1,
       vocab: [{ id: "ciao", target: "ciao", esp: "hola" }],
       lessons: Array.from({ length: lessonCount }, (_, index) => ({
-        title: "Lezione " + (index + 1), objective: "Saludar", grammar: "Uso básico", exercises: []
+        title: "Lezione " + (index + 1), objective: "Saludar", grammar: "Uso básico",
+        exercises: [unitExerciseFixture("ciao")[0]]
       })),
       exercises: unitExerciseFixture("ciao")
     },

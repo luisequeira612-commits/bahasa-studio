@@ -1,3 +1,10 @@
+## 2026-12-01 — BS-ADS: cobertura mínima por lección en preparación
+
+- Rama `fix/bs-ads-empty-lesson-exercises-20261201`, basada en `main` tras PR #1139 (`ff05ea6f291930ce61b46ff38db9d9b2b5174a10`).
+- El contrato de unidad ahora exige al menos un ejercicio propio en cada lección explícita; las unidades con 5–6 lecciones ya no pueden concentrar los 14–22 ejercicios únicamente en el nivel superior dejando lecciones vacías.
+- Error `LESSON_EXERCISES_MISSING` para arrays ausentes o vacíos; prueba ambas variantes. Pendiente CI/PR.
+- Sin cambios curriculares, runtime, almacenamiento, dependencias ni publicación.
+
 ## 2026-12-01 — BS-ADS: detección de ejercicios duplicados entre ámbitos en preparación
 
 - Rama `fix/bs-ads-exercise-duplicate-scope-20261201`, basada en `main` tras PR #1138 (`b3b3856c73d9349e22d5f82b40e314099f04c310`).

@@ -269,6 +269,11 @@ export function validateUnitContract(proposal) {
       lessonObjectives.add(objective);
     }
 
+    if (!Array.isArray(lesson.exercises) || lesson.exercises.length === 0) {
+      addIssue(issues, "error", "LESSON_EXERCISES_MISSING", "unit.lessons[" + index + "].exercises",
+        "Cada lección debe incluir al menos un ejercicio propio; no basta con alcanzar el total de ejercicios a nivel de unidad.");
+    }
+
     const lessonExerciseFingerprints = new Set();
     for (const [exerciseIndex, exercise] of (Array.isArray(lesson.exercises) ? lesson.exercises : []).entries()) {
       if (!isRecord(exercise)) continue;

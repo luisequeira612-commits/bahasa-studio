@@ -1,6 +1,6 @@
 # Italiano B2 — hoja de ruta curricular
 
-**Estado:** en desarrollo · **Unidades estructuradas:** 36/50 · **Manifiesto:** borrador · **Disponibilidad:** desactivada  
+**Estado:** en desarrollo · **Unidades estructuradas:** 38/50 · **Manifiesto:** borrador · **Disponibilidad:** desactivada  
 **Alcance de planificación:** 50 unidades; cinco lecciones explícitas por unidad.  
 **Contrato de cada unidad:** 12 candidatos léxicos, 12 ejercicios de unidad y dos por lección (22 en total), al menos cuatro modalidades y recuperación acumulativa. El vocabulario nuevo comienza en `not_checked`.
 

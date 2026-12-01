@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U35–U36 in preparazione
+
+- Rama `curriculum/italian-b1-u35-u36-main4-20261201`, apilada sobre U33–U34, U31–U32 y U29–U30 ya integradas en `main` mediante PR #1165.
+- U35 presupuesto y servicios; U36 relaciones personales y convivencia. Cada unidad: 12 términos candidatos, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades. Pruebas de secuencia, recuperación, cobertura, modalidades, ordenación, duplicados y manifiesto U1–U36/50.
+- Fuentes orientativas: Dipartimento per l’educazione finanziaria, *Linee guida di educazione finanziaria per gli adulti*; ISTAT, *Chi trova un amico…* y *Relazioni sociali*. No certifican naturalidad ni nivel MCER; 24 entradas `not_checked`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos. PR y CI pendientes.
+
 ## 2026-12-01 — Italiano B1 U33–U34 in preparazione
 
 - Rama `curriculum/italian-b1-u33-u34-main4-20261201`, apilada sobre U31–U32 y sobre U29–U30 ya integradas en `main` mediante PR #1165.

@@ -86,8 +86,9 @@ Las fuentes orientan competencias, estructuras y géneros textuales. Para U11–
 
 - [x] U1–U3: primera tanda authored e integrada mediante PR #1145.
 - [x] U4–U8: segunda tanda authored e integrada mediante PR #1146.
-- [ ] U9–U10: pronombres relativos e indefinidos; en preparación en la rama `curriculum/italian-b1-u9-u10-20261201`.
-- [ ] U11–U20: pronombres, cortesía, estudios y trabajo.
+- [x] U9–U10: pronombres relativos e indefinidos; integradas mediante PR #1147.
+- [ ] U11–U12: pronombres personales de objeto directo e indirecto; en preparación en `curriculum/italian-b1-u11-u12-20261201`.
+- [ ] U13–U20: cortesía, planes, estudios y trabajo.
 - [ ] U21–U30: viajes, cultura, salud, entorno y comunidad.
 - [ ] U31–U40: tecnología, medios, consumo y relaciones sociales.
 - [ ] U41–U50: subordinación, registro y tareas integradas.

@@ -1,3 +1,17 @@
+## 2026-12-01 — BS-ADS: continuidad corregida tras PR #1141
+
+- PR [#1141](https://github.com/luisequeira612-commits/bahasa-studio/pull/1141) fusionada por squash en `main`: `1dbf597528ee1a87940c4a1465cef0aae99e6b8f`.
+- La PR sincronizó la documentación con #1140. Verificación final del HEAD de #1141: Regression run [#46550363823](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46550363823) success (113/113), Offline quality reports 10/10 y TypeScript 8/8; sin revisiones ni hilos pendientes.
+- La regresión post-merge de #1140 terminó success; Pages y TypeScript post-merge también success. No se encontraron workflows asociados al commit squash de #1141.
+- Esta entrada corrige la continuidad documental y no cambia el estado de certificación ni habilita publicación automática.
+
+## 2026-12-01 — BS-ADS: diversidad de modalidades por lección en preparación
+
+- Rama `fix/bs-ads-lesson-modality-diversity-20261201`, basada en `main` tras #1141.
+- Añade la advertencia `LESSON_EXERCISE_TYPE_DIVERSITY_LOW` cuando una lección contiene dos o más ejercicios y todos pertenecen a una única modalidad reconocida.
+- Es una señal orientativa, no un error: no penaliza lecciones con un solo ejercicio ni bloquea propuestas; la diversidad global de cuatro modalidades sigue siendo el contrato bloqueante.
+- Prueba que distingue una lección monomodal de otra que combina modalidades. No modifica contenido curricular, runtime, almacenamiento, dependencias ni publicación. Pendiente CI y PR.
+
 ## 2026-12-01 — BS-ADS: PR #1140 integrada; cobertura mínima por lección
 
 - PR [#1140](https://github.com/luisequeira612-commits/bahasa-studio/pull/1140) fusionada por squash en `75b93e67a2e05364153eb0ec1456e39e06f23754`.

@@ -1,3 +1,10 @@
+## 2026-12-01 — BS-ADS: continuidad de PR #1141 y diversidad por lección
+
+- PR [#1141](https://github.com/luisequeira612-commits/bahasa-studio/pull/1141) integrada por squash en `main`: `1dbf597528ee1a87940c4a1465cef0aae99e6b8f`. CI final del HEAD: Regression 113/113, Offline quality 10/10 y TypeScript 8/8; sin revisiones ni hilos. No se encontraron workflows post-merge para el commit documental.
+- La regresión post-merge de #1140 finalizó correctamente; TypeScript y Pages también quedaron success.
+- Rama `fix/bs-ads-lesson-modality-diversity-20261201`: añade warning `LESSON_EXERCISE_TYPE_DIVERSITY_LOW` si una lección tiene al menos dos ejercicios y todos usan una única modalidad reconocida. Es orientativo, no bloqueante; una lección con un solo ejercicio no genera esta advertencia. La diversidad global de cuatro modalidades sigue siendo el requisito bloqueante.
+- Pendiente CI/PR. Sin cambios a contenido curricular, runtime, IndexedDB, backup JSON v3, dependencias ni publicación automática.
+
 ## 2026-12-01 — BS-ADS: PR #1140 integrada; ejercicios propios por lección
 - [PR #1140](https://github.com/luisequeira612-commits/bahasa-studio/pull/1140) fusionada por squash; merge `75b93e67a2e05364153eb0ec1456e39e06f23754`.
 - El contrato `LESSON_EXERCISES_MISSING` exige al menos un ejercicio propio en cada lección explícita; rechaza `lesson.exercises` ausente o vacío aunque el total global alcance 14–22. Se corrigieron fixtures de reparación/loop para cumplir el nuevo contrato sin debilitar el validador.

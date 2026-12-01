@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
+const vm = require('node:vm');
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 'tts-config.json'), 'utf8'));
 
 test('selected engine and voice are configured per language', () => {
@@ -44,4 +45,21 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
 test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+});
+
+
+test('Italian and French draft curricula are exported for audio without enabling either course', () => {
+    const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(source, sandbox);
+    const manager = sandbox.window.LanguageManager;
+    for (const code of ['it', 'fr']) {
+        const language = manager.getLanguage(code);
+        assert.equal(language.available, false, code + ' must remain unavailable in the app');
+        assert.deepEqual(Object.keys(language.curriculum).sort(), ['A1', 'A2', 'B1', 'B2']);
+        for (const relativePath of Object.values(language.curriculum)) {
+            const absolutePath = path.join(__dirname, '..', relativePath.replace(/^\.\//, ''));
+            assert.ok(fs.existsSync(absolutePath), relativePath + ' must exist for audio export');
+        }
+    }
 });

@@ -1,3 +1,13 @@
+## 2026-12-01 — Italiano B1 U25–U26 integradas; U27–U28 en revisión
+
+- PR [#1156](https://github.com/luisequeira612-commits/bahasa-studio/pull/1156) fusionada por squash en `main`: merge commit `aba26e2f09027d524c4959f5989c2ae1e04567fe`. U25 tradiciones y vida comunitaria; U26 bienestar cotidiano y comunicación para pedir citas/aclaraciones.
+- CI pre-merge del HEAD `9677665bc474c8c443975d3bc3aee26375adb9e4`: Regression [#46569058748](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46569058748) success, Offline quality 10/10 y TypeScript [#46569058675](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/46569058675) success. Sin reviews ni hilos pendientes. No se afirma CI post-merge.
+- Manifiesto italiano B1 integrado U1–U26/50; `draft:true`; italiano `available:false`. U25–U26: cinco lecciones, 12 términos y 16 ejercicios por unidad; 24 términos siguen `not_checked` y requieren revisión lingüística humana.
+- Rama `curriculum/italian-b1-u27-u28-20261201`, basada en el merge #1156: U27 estilos de vida y hábitos; U28 medioambiente y sostenibilidad. Cada unidad tiene cinco lecciones, 12 entradas candidatas y 16 ejercicios de cuatro modalidades. Manifiesto actualizado a U1–U28; test específico cubre progresión, cobertura, modalidades, ordenación, duplicados y manifiesto.
+- Fuentes U27–U28: Treccani, *Abitudine*, *Inquinamento*, *Ambiente* y *Sostenibilità*; ISTAT, *Trenta anni di vita quotidiana: tendenze e trasformazioni nella società italiana* (2026). Orientan vocabulario y temas, no certifican las entradas ni el nivel MCER; ejemplos originales.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. BS-ADS y las pruebas verifican estructura; la revisión lingüística humana sigue siendo obligatoria.
+- Orden vigente: completar italiano B1 y B2; después francés A1–B2; finalmente audio offline para inglés, italiano y francés.
+
 ## 2026-11-30 — Italiano B1 U23–U24 integradas; U25–U26 en preparación
 
 - PR [#1154](https://github.com/luisequeira612-commits/bahasa-studio/pull/1154) fusionada por squash en `main`: merge commit `6ca5f9b8f06517ce8a02abe761c480ae5efb6496`. U23 eventos culturales/actividades públicas; U24 reseñas de libros, películas y espectáculos.

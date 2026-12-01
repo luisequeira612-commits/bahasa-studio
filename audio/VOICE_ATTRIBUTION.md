@@ -28,6 +28,7 @@ Repositorio Piper: https://huggingface.co/rhasspy/piper-voices
 Revisión fijada: 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3
 Atribución: Base: Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, CC BY 4.0 (https://www.openslr.org/109/). Paola is fine-tuned from reader 92 (Cori Samuel). Paola recordings: OHF-Voice/voice-datasets, CC0 (https://github.com/OHF-Voice/voice-datasets; repository citation requested). Piper model revision: 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3.
 Nota de derechos: La guía oficial de Piper dice que los derechos del modelo provienen de los datos y del entrenador, y que no está resuelto si un modelo entrenado es una obra derivada. Paola figura en la lista de cadenas de entrenamiento que permiten uso comercial; no hay restricción NC en su cadena.
+MODEL_CARD: ./voices/it/MODEL_CARD
 
 ## ja: piper / ja_JP-hi_fi_captain-medium
 Repositorio Piper: https://huggingface.co/rhasspy/piper-voices

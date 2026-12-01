@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "1bfbdf35b135",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "salut",
+    "file": "./audio/fr/1bfbdf35b135.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1f71e0f4ac9b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "bonjour",
+    "file": "./audio/fr/1f71e0f4ac9b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "ac0c3547a54f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Bonjour, Marie !",
+    "file": "./audio/fr/ac0c3547a54f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  }
+]

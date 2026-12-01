@@ -1,4 +1,24 @@
 {
-  "formats": [],
-  "audio_hashes": {}
+  "formats": [
+    "opus"
+  ],
+  "audio_hashes": {
+    "1bfbdf35b135": "feae0e9bef61c145c1747621e37d96ade4fc1174bdcbb506bc365e010f641d08",
+    "1f71e0f4ac9b": "a8792566e2020ecb9281bfe404ec51b7520c19975f8876402e0b1ea2301874ff",
+    "ac0c3547a54f": "86b987be44c3e175fc326fba9507b02964466703910aea959544b1d1f422247c"
+  },
+  "engine": "kokoro",
+  "voice": "Kokoro / ff_siwis",
+  "model": "hexgrad/Kokoro-82M",
+  "repository": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "model_card": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "model_license": "Apache-2.0 (pesos del modelo únicamente; no asigna licencia individual a los datos de entrenamiento ni a los audios generados)",
+  "model_license_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+  "model_attribution": "hexgrad/Kokoro-82M; revisar docs/AUDIO.md para procedencia específica y atribución SIWIS.",
+  "voice_provenance": "VOICES.md vincula ff_siwis con SIWIS; menos de 11 horas; calidad B, grado global B-.",
+  "voice_dataset": "The SIWIS French Speech Synthesis Database (2016)",
+  "voice_dataset_license": "CC BY 4.0",
+  "voice_attribution": "required",
+  "voice_rights_note": ""
 }

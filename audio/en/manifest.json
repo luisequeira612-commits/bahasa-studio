@@ -100,6 +100,56 @@
     ]
   },
   {
+    "id": "5f0b3108257e",
+    "language": "en",
+    "locale": "en-US",
+    "text": "The word is in lowercase letters.",
+    "file": "./audio/en/5f0b3108257e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "72e47f8daf4e",
+    "language": "en",
+    "locale": "en-US",
+    "text": "lowercase letter",
+    "file": "./audio/en/72e47f8daf4e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "7398f3488d11",
     "language": "en",
     "locale": "en-US",
@@ -150,11 +200,61 @@
     ]
   },
   {
+    "id": "9e8fbda8d5ff",
+    "language": "en",
+    "locale": "en-US",
+    "text": "spell",
+    "file": "./audio/en/9e8fbda8d5ff.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "b1e11da2fe27",
     "language": "en",
     "locale": "en-US",
     "text": "A is a vowel.",
     "file": "./audio/en/b1e11da2fe27.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "en_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "a"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c4d2a2cec764",
+    "language": "en",
+    "locale": "en-US",
+    "text": "Can you spell your name?",
+    "file": "./audio/en/c4d2a2cec764.opus",
     "sources": [
       {
         "level": "A1",

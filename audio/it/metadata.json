@@ -1,4 +1,24 @@
 {
-  "formats": [],
-  "audio_hashes": {}
+  "formats": [
+    "opus"
+  ],
+  "audio_hashes": {
+    "1e4e888ac66f": "b526fa2862c212d2499536be5378e641b9b592bd5d934fb7ea447411fff91a26",
+    "8529d87ab64a": "df2aee4832918c11363578fe91e4e4b0675b788cd7ef1a4de6d6bbadfdfc6887",
+    "f0fa9097a41d": "b7e37ace18f8cd22a476dff0525363b43e4cd0de0b0775b0539f17c6a710a97b"
+  },
+  "engine": "piper",
+  "voice": "Piper / it_IT-paola-medium",
+  "model": "it_IT-paola-medium",
+  "repository": "rhasspy/piper-voices",
+  "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+  "model_card": "./audio/voices/it/MODEL_CARD",
+  "model_license": "Consultar MODEL_CARD para dataset y cadena de entrenamiento",
+  "model_license_url": "./audio/voices/it/MODEL_CARD",
+  "model_attribution": "Atribución requerida por el modelo base CC BY 4.0: Hi-Fi TTS / reader 92 / Cori Samuel. Citar también OHF-Voice/voice-datasets.",
+  "voice_provenance": "La MODEL_CARD de la revisión fijada indica dataset OHF-Voice/voice-datasets CC0 y fine-tuning desde hifi_tts_92 (Cori Samuel, reader 92).",
+  "voice_dataset": "OHF-Voice/voice-datasets (Paola, it_IT)",
+  "voice_dataset_license": "CC0",
+  "voice_attribution": "Atribución requerida por el modelo base CC BY 4.0: Hi-Fi TTS / reader 92 / Cori Samuel. Citar también OHF-Voice/voice-datasets.",
+  "voice_rights_note": "La guía oficial de Piper dice que los derechos del modelo provienen de los datos y del entrenador, y que no está resuelto si un modelo entrenado es una obra derivada. Paola figura en la lista de cadenas de entrenamiento que permiten uso comercial; no hay restricción NC en su cadena."
 }

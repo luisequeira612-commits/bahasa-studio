@@ -1,1 +1,87 @@
-[]
+[
+  {
+    "id": "1e4e888ac66f",
+    "language": "it",
+    "locale": "it-IT",
+    "text": "ciao",
+    "file": "./audio/it/1e4e888ac66f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "it_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "it_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "it_IT-paola-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "model_path": "it/it_IT/paola/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "8529d87ab64a",
+    "language": "it",
+    "locale": "it-IT",
+    "text": "Ciao, Marco!",
+    "file": "./audio/it/8529d87ab64a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "it_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "it_IT-paola-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "model_path": "it/it_IT/paola/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f0fa9097a41d",
+    "language": "it",
+    "locale": "it-IT",
+    "text": "buongiorno",
+    "file": "./audio/it/f0fa9097a41d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "it_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "it_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "it_IT-paola-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "model_path": "it/it_IT/paola/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  }
+]

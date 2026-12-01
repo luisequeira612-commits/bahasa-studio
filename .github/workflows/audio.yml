@@ -9,6 +9,12 @@ on:
         options: [all, en, it, fr]
         default: all
         required: true
+      batch_size:
+        description: Máximo de clips nuevos por ejecución (lote equilibrado entre idiomas)
+        type: choice
+        options: ['10', '50', '150', '200']
+        default: '150'
+        required: true
 
 permissions:
   contents: write
@@ -20,7 +26,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,11 +59,13 @@ jobs:
       - name: Generate missing multilingual audio
         env:
           LANGUAGE: ${{ inputs.language }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
         run: |
+          echo "Límite de este lote: $BATCH_SIZE clips nuevos."
           if [[ "$LANGUAGE" == "all" ]]; then
-            python tools/generar_audio.py
+            python tools/generar_audio.py --batch-size "$BATCH_SIZE"
           else
-            python tools/generar_audio.py --language "$LANGUAGE"
+            python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
           fi
       - name: Test multilingual Whisper review
         run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'

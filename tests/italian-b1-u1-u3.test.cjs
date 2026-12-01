@@ -40,7 +40,7 @@ test('Italian B1 U1-U3 have five sequential lessons, twelve new words and sixtee
    for(const id of l.reviewVocabIds)assert.ok(exercised.has(id),u.id+' does not retrieve '+id);
    for(const id of l.vocabIds){assert.ok(!introduced.has(id),id);introduced.add(id);}
   }
-  assert.deepEqual([...introduced],u.vocab.map(w=>w.id),u.id+' vocabulary order');
+  assert.deepEqual([...introduced],Array.from(u.vocab,w=>w.id),u.id+' vocabulary order');
   assert.deepEqual([...new Set(u.exercises.map(e=>e.type))].sort(),['mc','order','translate_es_target','write'],u.id);
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId),u.id+' unknown exercise vocabulary '+e.vocabId);
   for(const e of u.exercises.filter(e=>e.type==='order')){

@@ -86,7 +86,6 @@ PIPER = {
 }
 MMS = {
     "en": "facebook/mms-tts-eng",
-    "it": "facebook/mms-tts-ita",
     "fr": "facebook/mms-tts-fra",
 }
 KOKORO_LICENSES = {
@@ -192,8 +191,8 @@ def main() -> None:
     generate_kokoro(records)
     generate_piper(records)
     generate_mms(records)
-    if len(records) != 180:
-        raise RuntimeError(f"Expected 180 samples (12 voice combinations x 15 phrases), got {len(records)}")
+    if len(records) != 165:
+        raise RuntimeError(f"Expected 165 samples (11 verified voice combinations x 15 phrases), got {len(records)}")
     records.sort(key=lambda r: (r["language"], r["phrase"], r["engine"], r["voice"]))
     (OUT / "samples.json").write_text(json.dumps({
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

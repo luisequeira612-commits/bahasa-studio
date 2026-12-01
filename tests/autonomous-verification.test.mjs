@@ -419,7 +419,8 @@ test("repair engine creates targeted issue requests and accepts a corrected unit
 
   const corrected = JSON.parse(JSON.stringify(request.currentProposal));
   corrected.unit.lessons.push({
-    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5", exercises: []
+    title: "Lección 5", objective: "Objetivo 5", grammar: "Explicación 5",
+    exercises: [{ type: "mc", prompt: "¿Qué significa olá?", options: ["hola", "adiós"], answer: 0, vocabId: "v1" }]
   });
   const result = session.submitRepair({ proposal: corrected });
   assert.equal(result.status, "valid");

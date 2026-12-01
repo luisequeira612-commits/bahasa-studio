@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U45–U46 preparados
+
+- U45 lengua, variación e identidad social; U46 cine, audiovisual y lenguajes narrativos.
+- Manifiesto acumulado U1–U46/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS trabaja en lotes de máximo 20 propuestas con contexto acumulativo. Las 552 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U47–U48.
+
 ## 2026-12-01 — Italiano B2 U43–U44 preparados
 
 - U43 economía circular, residuos y uso de recursos; U44 derechos de consumidores y protección del mercado.

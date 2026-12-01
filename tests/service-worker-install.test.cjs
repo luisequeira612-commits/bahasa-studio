@@ -217,6 +217,7 @@ test('las muestras TTS temporales evitan todas las cachés offline de la aplicac
     for (const path of [
         '/bahasa-studio/audio-samples/multilingual/index.html',
         '/bahasa-studio/audio-samples/multilingual/audio/en/kokoro/af-bella/01.mp3',
+        '/bahasa-studio/audio-samples/multilingual/audio/en/kokoro/af-bella/01-opus-32.ogg',
         '/bahasa-studio/audio-samples/multilingual/samples.json'
     ]) {
         const event = {

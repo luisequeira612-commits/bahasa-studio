@@ -1,3 +1,11 @@
+## 2026-12-01 — Italiano B2 U1–U50 completado en borrador
+
+- U49 argumentación avanzada y síntesis de perspectivas; U50 desempeño integrado B2, autonomía comunicativa y autoevaluación.
+- Manifiesto acumulado U1–U50/50. Cada unidad contiene cinco lecciones secuenciales, 12 candidatos léxicos, 12 ejercicios de unidad y dos por lección (22 en total), con cuatro modalidades.
+- BS-ADS valida las 50 unidades en lotes acotados de máximo 20 propuestas y contexto acumulativo. Las 600 entradas siguen `not_checked`; revisión lingüística independiente pendiente. Manifiesto `draft:true`; italiano `available:false`.
+- CI final del HEAD de PR #1187: regresión #46590521993, informes de calidad offline #46590521993 y TypeScript #46590522099, todos `success`. No se activó el curso.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Próxima fase acordada: francés A1–B2; audio offline para inglés, italiano y francés solo después de completar francés.
+
 ## 2026-12-01 — Italiano B2 U47–U48 preparados
 
 - U47 comunicación organizativa y gestión del cambio; U48 diseño, innovación y evaluación de proyectos.

@@ -23,8 +23,8 @@ const u49=make(49,'Argomentazione avanzata e sintesi delle prospettive','Costrui
 ],[
 {t:'Lección 1: Tesis y premisas',o:'Formular tesis complejas y hacer explícitos los supuestos.',g:'Tesi articolata y premessa implicita permiten separar afirmación y fundamento.',f:[0,1],r:['it_b2_u48_v01','it_b2_u39_v09']},
 {t:'Lección 2: Perspectivas y pruebas',o:'Integrar perspectivas distintas y distinguir pruebas de indicios.',g:'Tra loro divergenti precisa relación; prova e indizio no son equivalentes.',f:[2,3],r:['it_b2_u19_v10','it_b2_u26_v10']},
-{t:'Lección 3: Objeciones y certeza',o:'Reconocer objeciones y graduar la certeza de las afirmaciones.',g:'Portata di un’obiezione y livello di certezza permiten matizar el argumento.',f:[4,5],r:['it_b2_u39_v09','it_b2_u07_v06']},
-{t:'Lección 4: Coherencia y contradicción',o:'Integrar elementos y detectar contradicciones internas.',g:'Ricondurre a un quadro y mettere in evidenza expresan síntesis y análisis crítico.',f:[6,7],r:['it_b2_u09_v06','it_b2_u26_v11']},
+{t:'Lección 3: Objeciones y certeza',o:'Reconocer objeciones y graduar la certeza de las afirmaciones.',g:'Portata di un’obiezione y livello di certezza permiten matizar el argumento.',f:[4,5],r:['it_b2_u39_v09','it_b2_u7_v06']},
+{t:'Lección 4: Coherencia y contradicción',o:'Integrar elementos y detectar contradicciones internas.',g:'Ricondurre a un quadro y mettere in evidenza expresan síntesis y análisis crítico.',f:[6,7],r:['it_b2_u9_v06','it_b2_u26_v11']},
 {t:'Lección 5: Fuentes y síntesis',o:'Evaluar fuentes, limitar conclusiones y sintetizar posiciones.',g:'Senza generalizzare limita el alcance; punti di convergenza organizan la síntesis.',f:[8,9,10,11],r:['it_b2_u19_v12','it_b2_u20_v12']}
 ],[
 ['Explica cómo integrarías fuentes que llegan a conclusiones distintas.','Usa sintetizzare i punti di convergenza e divergenza.','Per sintetizzare i punti di convergenza e divergenza, confronterei i metodi, i dati e i limiti delle fonti.'],
@@ -45,10 +45,10 @@ const u50=make(50,'Prestazione integrata B2 e autonomia comunicativa','Consolida
 ['valutare la propria efficacia comunicativa','evaluar la propia eficacia comunicativa','Al termine del compito, il candidato valuta la propria efficacia comunicativa.','Al terminar la tarea, el candidato evalúa su propia eficacia comunicativa.']
 ],[
 {t:'Lección 1: Interacción compleja',o:'Gestionar intercambios complejos y defender posturas con ejemplos.',g:'Gestire uno scambio y sostenere una posizione integran interacción y argumentación.',f:[0,1],r:['it_b2_u49_v01','it_b2_u49_v05']},
-{t:'Lección 2: Reformulación y destinatario',o:'Reformular conceptos y adaptar mensajes a interlocutores concretos.',g:'Riformulare per chiarire y adattare a un destinatario describen mediación.',f:[2,3],r:['it_b2_u40_v11','it_b2_u08_v12']},
-{t:'Lección 3: Coherencia e inferencias',o:'Conectar información y reconocer implicaciones implícitas.',g:'In modo coerente y non esplicitate evalúan cohesión e inferencia.',f:[4,5],r:['it_b2_u09_v01','it_b2_u14_v03']},
-{t:'Lección 4: Objeciones y síntesis',o:'Responder a objeciones y jerarquizar información.',g:'Senza perdere il filo y informazioni centrali sintetizan interacción y selección.',f:[6,7],r:['it_b2_u28_v01','it_b2_u09_v11']},
-{t:'Lección 5: Registro y autoevaluación',o:'Mantener registro, revisar cohesión y evaluar eficacia comunicativa.',g:'Per tutta la comunicazione y per migliorarne conectan continuidad y finalidad.',f:[8,9,10,11],r:['it_b2_u08_v10','it_b2_u09_v12']}
+{t:'Lección 2: Reformulación y destinatario',o:'Reformular conceptos y adaptar mensajes a interlocutores concretos.',g:'Riformulare per chiarire y adattare a un destinatario describen mediación.',f:[2,3],r:['it_b2_u40_v11','it_b2_u8_v12']},
+{t:'Lección 3: Coherencia e inferencias',o:'Conectar información y reconocer implicaciones implícitas.',g:'In modo coerente y non esplicitate evalúan cohesión e inferencia.',f:[4,5],r:['it_b2_u9_v01','it_b2_u14_v03']},
+{t:'Lección 4: Objeciones y síntesis',o:'Responder a objeciones y jerarquizar información.',g:'Senza perdere il filo y informazioni centrali sintetizan interacción y selección.',f:[6,7],r:['it_b2_u28_v01','it_b2_u9_v11']},
+{t:'Lección 5: Registro y autoevaluación',o:'Mantener registro, revisar cohesión y evaluar eficacia comunicativa.',g:'Per tutta la comunicazione y per migliorarne conectan continuidad y finalidad.',f:[8,9,10,11],r:['it_b2_u8_v10','it_b2_u9_v12']}
 ],[
 ['Explica cómo organizarías una intervención oral sobre un tema complejo.','Usa sostenere una posizione con esempi pertinenti.','Per organizzare un intervento su un tema complesso, formulerei una tesi chiara, la sosterrei con esempi pertinenti e risponderei alle obiezioni principali.'],
 ['Describe cómo revisarías un texto antes de entregarlo.','Usa rivedere un testo per migliorarne la coesione.','Prima di consegnare un testo, lo rivedrei per migliorarne la coesione, verificare il registro e controllare che le conclusioni siano sostenute dagli argomenti.']

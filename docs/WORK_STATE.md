@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B1 U31–U32 in preparazione
+
+- Rama `curriculum/italian-b1-u31-u32-20261201`, basada en la rama de U29–U30 `curriculum/italian-b1-u29-u30-main-20261201`.
+- U31 tecnología en la vida cotidiana; U32 ciudad, movilidad y servicios. Propuesta de 12 términos por unidad, cinco lecciones secuenciales y 16 ejercicios de cuatro modalidades.
+- Referencias orientativas: AgID, *DigComp 2.2*; ISTAT, *Ambiente urbano — Anno 2024* e *Incidenti stradali in Italia — 2025*. No certifican vocabulario ni MCER; entradas `not_checked`.
+- Pendiente integrar en manifiesto B1 hasta U32/50, pruebas y CI. Mantener `draft:true` y `available:false`; sin cambios de runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B1 U29–U30: rama sincronizada con main
 
 - La rama anterior `curriculum/italian-b1-u29-u30-20261201` estaba divergida y no era integrable de forma segura; se conservó para trazabilidad y se recreó el bloque sobre `main` en `curriculum/italian-b1-u29-u30-main-20261201`.

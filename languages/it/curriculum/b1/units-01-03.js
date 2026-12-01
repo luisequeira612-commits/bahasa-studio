@@ -32,7 +32,7 @@ v('it_b1_u1_v03','un traguardo','un logro','Con impegno, ha raggiunto un traguar
 v('it_b1_u1_v04','un ostacolo','un obstáculo','Abbiamo affrontato un ostacolo durante il progetto.','Afrontamos un obstáculo durante el proyecto.'),
 v('it_b1_u1_v05','affrontare','afrontar','Ho affrontato la difficoltà con calma e pazienza.','Afronté la dificultad con calma y paciencia.'),
 v('it_b1_u1_v06','superare','superar','Con il tempo, è riuscita a superare molti ostacoli.','Con el tiempo, logró superar muchos obstáculos.'),
-v('it_b1_u1_v07','rendersi conto di','darse cuenta de','Mi sono reso conto di quanto fosse importante ascoltare.','Me di cuenta de lo importante que era escuchar.'),
+v('it_b1_u1_v07','rendersi conto di','darse cuenta de','La squadra si è resa conto di quanto fosse importante ascoltare.','Me di cuenta de lo importante que era escuchar.'),
 v('it_b1_u1_v08','prendere una decisione','tomar una decisión','Dopo il colloquio, ho preso una decisione difficile.','Después de la entrevista, tomé una decisión difícil.'),
 v('it_b1_u1_v09','di punto in bianco','de repente','Di punto in bianco, è cambiato il programma della giornata.','De repente, cambió el programa del día.'),
 v('it_b1_u1_v10','contemporaneamente','simultáneamente','Contemporaneamente, gli altri hanno preparato tutto.','Simultáneamente, los demás prepararon todo.'),
@@ -52,7 +52,7 @@ const unit1=makeUnit(1,'Experiencias personales y cambios','Relata experiencias 
 [10,'Relata cómo terminó una experiencia.','Ordena los hechos con in seguito y al termine.','In seguito abbiamo discusso le alternative e al termine della riunione abbiamo concluso il progetto insieme.']
 ]);
 const u2=[
-v('it_b1_u2_v01','un’abitudine radicata','un hábito arraigado','Da bambino avevo un’abitudine radicata: leggere prima di dormire.','De niño tenía un hábito arraigado: leer antes de dormir.'),
+v('it_b1_u2_v01','un’abitudine radicata','un hábito arraigado','Durante l’infanzia avevo un’abitudine radicata: leggere prima di dormire.','De niño tenía un hábito arraigado: leer antes de dormir.'),
 v('it_b1_u2_v02','una fase della vita','una etapa de la vida','Quella fase della vita mi ha insegnato molto.','Esa etapa de la vida me enseñó mucho.'),
 v('it_b1_u2_v03','un ricordo d’infanzia','un recuerdo de infancia','Conservo un ricordo d’infanzia molto vivido.','Conservo un recuerdo de infancia muy vívido.'),
 v('it_b1_u2_v04','all’epoca','en aquella época','All’epoca abitavamo vicino alla scuola.','En aquella época vivíamos cerca de la escuela.'),
@@ -72,7 +72,7 @@ const unit2=makeUnit(2,'Ricordi, abitudini e fasi della vita','Descrive abitudin
 {title:'Lección 4: Volver a un recuerdo',objective:'Expresa cómo recuerda hoy una etapa pasada.',grammar:'Ripensare a introduce una evocación; da allora conecta el pasado con una situación que continúa hasta el presente.',fresh:[8,9],review:[4,5]},
 {title:'Lección 5: Cambios con el tiempo',objective:'Explica qué ha cambiado y qué se ha conservado.',grammar:'Col passare del tempo señala una transformación gradual; conservare expresa mantener algo a lo largo de los años.',fresh:[10,11],review:[6,8]}
 ],[
-[2,'Describe una costumbre que tenías en otra etapa de tu vida.','Usa imperfetto para la costumbre y un marco temporal.','Da bambino avevo l’abitudine di leggere ogni sera prima di andare a dormire.'],
+[2,'Describe una costumbre que tenías en otra etapa de tu vida.','Usa imperfetto para la costumbre y un marco temporal.','Durante l’infanzia avevo l’abitudine di leggere ogni sera prima di andare a dormire.'],
 [5,'Cuenta cómo era un día habitual en el pasado.','Combina all’epoca, frequentare y trascorrere.','All’epoca frequentavo la scuola vicino a casa e trascorrevo il pomeriggio con gli amici.'],
 [8,'Explica cómo ha cambiado un recuerdo con el tiempo.','Incluye ripensare a y col passare del tempo.','Col passare del tempo ho conservato alcuni ricordi e ho cambiato il modo di interpretarli.'],
 [11,'Describe una costumbre que mantienes desde entonces.','Usa da allora y conservare.','Da allora ho conservato questa abitudine perché mi aiuta a organizzare meglio la giornata.']

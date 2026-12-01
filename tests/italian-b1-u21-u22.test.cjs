@@ -12,7 +12,7 @@ function loadLevel(level,files){
 }
 const a1Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
 const a2Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
-const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js'];
+const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js','units-23-24.js','units-25-26.js'];
 const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>String(Number(m[1])).padStart(2,'0')+'-'+String(Number(m[2])).padStart(2,'0'));
 test('Italian B1 U21-U22 have five sequential lessons, twelve new words and sixteen varied unit exercises',()=>{
  const b1=loadLevel('b1',b1Files),units=Array.from(b1['21-22'].units);
@@ -50,7 +50,8 @@ test('Italian B1 manifest registers U1-U22 of a planned 50-unit draft',()=>{
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
- assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:24},(_,i)=>i+1));
+ assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:26},(_,i)=>i+1));
  assert.ok(m.blocks.some(b=>b.id==='21-22'&&b.path.endsWith('units-21-22.js')));
  assert.ok(m.blocks.some(b=>b.id==='23-24'&&b.path.endsWith('units-23-24.js')));
+ assert.ok(m.blocks.some(b=>b.id==='25-26'&&b.path.endsWith('units-25-26.js')));
 });

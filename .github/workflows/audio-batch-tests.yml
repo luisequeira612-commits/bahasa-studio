@@ -1,0 +1,34 @@
+name: Audio batch safety tests
+
+on:
+  pull_request:
+    paths:
+      - "tools/generar_audio.py"
+      - "tests/test_multilingual_audio_batching.py"
+      - ".github/workflows/audio-batch-tests.yml"
+  push:
+    branches: ["audio/tts-pilot-small-batch"]
+    paths:
+      - "tools/generar_audio.py"
+      - "tests/test_multilingual_audio_batching.py"
+      - ".github/workflows/audio-batch-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  batch-safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check generator syntax
+        run: python -m py_compile tools/generar_audio.py
+      - name: Test bounded batch selection and progress safety
+        run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py' -v

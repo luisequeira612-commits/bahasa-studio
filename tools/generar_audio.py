@@ -228,7 +228,7 @@ def main() -> None:
     review_dir = ROOT / "artifacts" / "whisper"
     review_dir.mkdir(parents=True, exist_ok=True)
     review_manifest = [entry for entry in entries if entry["id"] in pending_ids and entry["language"] in active_codes]
-    (review_dir / "review-manifest.json").write_text(json.dumps(review_manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (review_dir / "review-manifest.json").write_text(json.dumps(review_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     entries.sort(key=lambda x: (x["language"], x["id"]))
     for entry in entries:

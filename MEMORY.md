@@ -1,3 +1,9 @@
+## 2026-12-01 — Italiano B2 ampliado a U1–U34
+
+- U33 política/gobernanza/participación; U34 cooperación internacional. Borrador U1–U34 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.
+- BS-ADS valida estructura y progresión acumulativa; 408 entradas `not_checked`, sin certificación lingüística humana. Manifiesto `draft:true`; italiano `available:false`.
+- Siguiente: U35–U36. Sin cambios a runtime, UI, audio, almacenamiento, dependencias o servicios externos.
+
 ## 2026-12-01 — Italiano B2 ampliado a U1–U32
 
 - U31 energía/seguridad del suministro; U32 globalización/comercio/cadenas de valor. Borrador U1–U32 con cinco lecciones, 12 candidatos y 22 ejercicios por unidad.

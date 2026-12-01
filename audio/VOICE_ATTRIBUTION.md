@@ -29,6 +29,7 @@ Conservar estas fichas al redistribuir los clips generados.
 - Modelo base: Hi-Fi Multi-Speaker English TTS Dataset (SLR109), Bakhturina, Evelina; Lavrukhin, Vitaly; Ginsburg, Boris; Zhang, Yang (2021), OpenSLR, CC BY 4.0: https://www.openslr.org/109/ ; https://creativecommons.org/licenses/by/4.0/
 - La voz se fine-tuneó desde reader 92 (Cori Samuel). Esta cadena requiere atribución CC BY 4.0.
 - SHA-256 ONNX: f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20
+- Nota de derechos: Piper no concede una licencia separada al modelo entrenado; su guía indica que el carácter de obra derivada de los datos de entrenamiento sigue sin resolverse. Paola aparece en la lista oficial de cadenas de entrenamiento aptas para uso comercial; no se identifica restricción NC en su cadena.
 
 ### Francés — Kokoro-82M / ff_siwis
 - Pesos del modelo: Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M

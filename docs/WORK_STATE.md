@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U37–U38 preparados
+
+- U37 crisis, emergencias y comunicación pública; U38 demografía, envejecimiento y sistemas de bienestar.
+- Manifiesto acumulado U1–U38/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 38 unidades. Las 456 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U39–U40.
+
 ## 2026-12-01 — Italiano B2 U35–U36 preparados
 
 - U35 inteligencia artificial, automatización y sociedad; U36 ciberseguridad, privacidad y confianza digital.

@@ -1,3 +1,10 @@
+## 2026-12-01 — Italiano B2 U31–U32 preparados
+
+- U31 energía, recursos y seguridad del suministro; U32 globalización, comercio y cadenas de valor.
+- Manifiesto acumulado U1–U32/50. Cinco lecciones, 12 candidatos léxicos y 22 ejercicios por unidad; cuatro modalidades y repaso acumulativo.
+- BS-ADS y pruebas estructurales ampliadas a 32 unidades. Las 384 entradas candidatas siguen `not_checked`; revisión lingüística independiente pendiente. Italiano `available:false`, manifiesto `draft:true`.
+- Sin cambios a runtime, UI, audio, Service Worker, IndexedDB, backup JSON, dependencias ni servicios externos. Siguiente: U33–U34.
+
 ## 2026-12-01 — Italiano B2 U29–U30 preparados
 
 - U29 finanzas personales y decisiones económicas; U30 administración pública y servicios a la ciudadanía.

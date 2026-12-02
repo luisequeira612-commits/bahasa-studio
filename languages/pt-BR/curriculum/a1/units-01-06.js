@@ -181,8 +181,8 @@ mc(u3[7].id,'¿Qué palabra significa embarazada?',['grávida','embaraçada','tr
 
 const completeLessonExercises = unit => {
  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
- const allParts=unit.vocab.flatMap(word=>word.target.split(/\\s*\\/\\s*/));
- const allSpanishParts=unit.vocab.flatMap(word=>word.esp.split(/\\s*\\/\\s*/));
+ const allParts=unit.vocab.flatMap(word=>word.target.split(/\s*\/\s*/));
+ const allSpanishParts=unit.vocab.flatMap(word=>word.esp.split(/\s*\/\s*/));
  const choices=(correct,pool)=>[correct,...Array.from(new Set(pool.filter(value=>value && value!==correct))).slice(0,2)];
  for(const lesson of unit.lessons||[]){
   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
@@ -190,8 +190,8 @@ const completeLessonExercises = unit => {
   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
   const prompts=new Set(exercises.map(exercise=>exercise.prompt));
   const variantsFor=word=>{
-   const targetParts=word.target.split(/\\s*\\/\\s*/);
-   const spanishParts=word.esp.split(/\\s*\\/\\s*/);
+   const targetParts=word.target.split(/\s*\/\s*/);
+   const spanishParts=word.esp.split(/\s*\/\s*/);
    if(targetParts.length>1 && spanishParts.length===targetParts.length){
     const labels=['masculino singular','femenino singular','masculino plural','femenino plural'];
     const tasks=[];

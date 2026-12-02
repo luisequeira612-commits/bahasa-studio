@@ -45,7 +45,7 @@ test('pt-BR A1 U22-U24 load as a non-selectable offline pilot with complete less
    assert.equal(lesson.vocabIds.length>=2,true,unit.id);
    for(const id of lesson.vocabIds) assert.ok(localIds.has(id),unit.id+' invalid lesson vocabulary '+id);
    for(const id of lesson.reviewVocabIds) assert.match(id,/^ptbr_a1_u\d+_/,unit.id+' invalid review reference '+id);
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,unit.id+' lesson exercise count');
   }
   for(const exercise of [...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)]){
    assert.ok(['mc','order'].includes(exercise.type),unit.id+' unsupported exercise type');

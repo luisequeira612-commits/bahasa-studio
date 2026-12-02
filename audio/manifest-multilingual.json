@@ -303,6 +303,31 @@
       ]
     },
     {
+      "id": "00f74c9df553",
+      "language": "en",
+      "locale": "en-US",
+      "text": "carefully",
+      "file": "./audio/en/00f74c9df553.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "0115f083eb5a",
       "language": "en",
       "locale": "en-US",
@@ -578,6 +603,31 @@
       ]
     },
     {
+      "id": "038b2cd42110",
+      "language": "en",
+      "locale": "en-US",
+      "text": "teenage",
+      "file": "./audio/en/038b2cd42110.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "039794a643ef",
       "language": "en",
       "locale": "en-US",
@@ -600,6 +650,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "03b0579ba45f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "upbringing",
+      "file": "./audio/en/03b0579ba45f.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -928,6 +1003,37 @@
       ]
     },
     {
+      "id": "0555f6fff19a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "all of a sudden",
+      "file": "./audio/en/0555f6fff19a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "B2",
+          "unit": "en_b2_u3",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
       "id": "05b18c056c6f",
       "language": "en",
       "locale": "en-US",
@@ -1053,6 +1159,31 @@
       ]
     },
     {
+      "id": "07f221281261",
+      "language": "en",
+      "locale": "en-US",
+      "text": "It was a memorable evening.",
+      "file": "./audio/en/07f221281261.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "080e7da7e66a",
       "language": "en",
       "locale": "en-US",
@@ -1100,6 +1231,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "08a16594983d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Our destination was a small coastal town.",
+      "file": "./audio/en/08a16594983d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -1703,6 +1859,31 @@
       ]
     },
     {
+      "id": "0cf1bc84bb8b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "destination",
+      "file": "./audio/en/0cf1bc84bb8b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "0cfff351f747",
       "language": "en",
       "locale": "en-US",
@@ -1850,6 +2031,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "0e2e4c66bad5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Later on, we walked along the river.",
+      "file": "./audio/en/0e2e4c66bad5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -2553,6 +2759,56 @@
       ]
     },
     {
+      "id": "130793a49e1a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The film received an award.",
+      "file": "./audio/en/130793a49e1a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "136803b5f092",
+      "language": "en",
+      "locale": "en-US",
+      "text": "grow up",
+      "file": "./audio/en/136803b5f092.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "136d33a81968",
       "language": "en",
       "locale": "en-US",
@@ -2975,6 +3231,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "15edd9f59f49",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The whole area had a blackout.",
+      "file": "./audio/en/15edd9f59f49.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -3403,6 +3684,31 @@
       ]
     },
     {
+      "id": "187770cf5af2",
+      "language": "en",
+      "locale": "en-US",
+      "text": "fair",
+      "file": "./audio/en/187770cf5af2.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "18c0f103187c",
       "language": "en",
       "locale": "en-US",
@@ -3475,6 +3781,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "18f5a708c137",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Our arrival was later than expected.",
+      "file": "./audio/en/18f5a708c137.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "191c1609d7f3",
+      "language": "en",
+      "locale": "en-US",
+      "text": "slip",
+      "file": "./audio/en/191c1609d7f3.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -3603,6 +3959,31 @@
       ]
     },
     {
+      "id": "1a229d021031",
+      "language": "en",
+      "locale": "en-US",
+      "text": "His upbringing was very strict.",
+      "file": "./audio/en/1a229d021031.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "1a2e3052acf2",
       "language": "en",
       "locale": "en-US",
@@ -3625,6 +4006,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "1a2e564b4d67",
+      "language": "en",
+      "locale": "en-US",
+      "text": "ankle",
+      "file": "./audio/en/1a2e564b4d67.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -4028,6 +4434,31 @@
       ]
     },
     {
+      "id": "1d79f9c0fdda",
+      "language": "en",
+      "locale": "en-US",
+      "text": "There was an accident near the bridge.",
+      "file": "./audio/en/1d79f9c0fdda.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "1da090a2d173",
       "language": "en",
       "locale": "en-US",
@@ -4253,6 +4684,31 @@
       ]
     },
     {
+      "id": "1eb0b8dc987b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "discover",
+      "file": "./audio/en/1eb0b8dc987b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "1f0160076c9f",
       "language": "en",
       "locale": "en-US",
@@ -4328,6 +4784,37 @@
       ]
     },
     {
+      "id": "1f22a5de5983",
+      "language": "en",
+      "locale": "en-US",
+      "text": "All of a sudden, the lights went out.",
+      "file": "./audio/en/1f22a5de5983.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        },
+        {
+          "level": "B2",
+          "unit": "en_b2_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
       "id": "2012b675ad92",
       "language": "en",
       "locale": "en-US",
@@ -4400,6 +4887,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "2065075fd5e6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "booking",
+      "file": "./audio/en/2065075fd5e6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -4525,6 +5037,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "210ff2774250",
+      "language": "en",
+      "locale": "en-US",
+      "text": "bandage",
+      "file": "./audio/en/210ff2774250.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -4953,6 +5490,31 @@
       ]
     },
     {
+      "id": "23daae86b9e2",
+      "language": "en",
+      "locale": "en-US",
+      "text": "at that moment",
+      "file": "./audio/en/23daae86b9e2.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "23fc1637e79e",
       "language": "en",
       "locale": "en-US",
@@ -4975,6 +5537,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "242063509e9e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "overnight",
+      "file": "./audio/en/242063509e9e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -5175,6 +5762,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "252c6c77b2d7",
+      "language": "en",
+      "locale": "en-US",
+      "text": "rescue",
+      "file": "./audio/en/252c6c77b2d7.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -5703,6 +6315,31 @@
       ]
     },
     {
+      "id": "28d904c6b5a6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The car crashed into a tree.",
+      "file": "./audio/en/28d904c6b5a6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "28d92c505730",
       "language": "en",
       "locale": "en-US",
@@ -5725,6 +6362,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "28e532d56b18",
+      "language": "en",
+      "locale": "en-US",
+      "text": "parade",
+      "file": "./audio/en/28e532d56b18.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -6162,6 +6824,31 @@
         {
           "level": "A2",
           "unit": "en_a2_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "2c8bbd4eba3b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "tour",
+      "file": "./audio/en/2c8bbd4eba3b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
           "kind": "vocabulary"
         }
       ],
@@ -6678,6 +7365,31 @@
       ]
     },
     {
+      "id": "2fc7f1452374",
+      "language": "en",
+      "locale": "en-US",
+      "text": "crash",
+      "file": "./audio/en/2fc7f1452374.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "300394d50e46",
       "language": "en",
       "locale": "en-US",
@@ -6953,6 +7665,31 @@
       ]
     },
     {
+      "id": "3115689bff9a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "tour guide",
+      "file": "./audio/en/3115689bff9a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "316be803af63",
       "language": "en",
       "locale": "en-US",
@@ -7203,6 +7940,56 @@
       ]
     },
     {
+      "id": "3288a2ff2326",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I prepared dinner before the guests arrived.",
+      "file": "./audio/en/3288a2ff2326.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "3289a00f0765",
+      "language": "en",
+      "locale": "en-US",
+      "text": "trip over",
+      "file": "./audio/en/3289a00f0765.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "32ac991d88d6",
       "language": "en",
       "locale": "en-US",
@@ -7300,6 +8087,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "33375351bc25",
+      "language": "en",
+      "locale": "en-US",
+      "text": "successful",
+      "file": "./audio/en/33375351bc25.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -7678,6 +8490,31 @@
       ]
     },
     {
+      "id": "34c5beaad20e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "relieved",
+      "file": "./audio/en/34c5beaad20e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "34dc8d3ec152",
       "language": "en",
       "locale": "en-US",
@@ -7800,6 +8637,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "356f66ee8092",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My sister invited us to her graduation.",
+      "file": "./audio/en/356f66ee8092.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -8403,6 +9265,31 @@
       ]
     },
     {
+      "id": "3928ff28ce5d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Before long, the weather changed.",
+      "file": "./audio/en/3928ff28ce5d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "392d7871944a",
       "language": "en",
       "locale": "en-US",
@@ -8625,6 +9512,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "3b1028122b8e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "elbow",
+      "file": "./audio/en/3b1028122b8e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -9278,6 +10190,31 @@
       ]
     },
     {
+      "id": "3f2c9248ee95",
+      "language": "en",
+      "locale": "en-US",
+      "text": "tourist",
+      "file": "./audio/en/3f2c9248ee95.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "3f2d515e5af8",
       "language": "en",
       "locale": "en-US",
@@ -9325,6 +10262,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "3fa307aef5aa",
+      "language": "en",
+      "locale": "en-US",
+      "text": "break down",
+      "file": "./audio/en/3fa307aef5aa.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -9628,6 +10590,31 @@
       ]
     },
     {
+      "id": "42708511a978",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Our itinerary included three cities.",
+      "file": "./audio/en/42708511a978.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "42972d771548",
       "language": "en",
       "locale": "en-US",
@@ -9663,6 +10650,31 @@
           "level": "A2",
           "unit": "en_a2_u3",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "43b56c61600c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I checked the hotel booking.",
+      "file": "./audio/en/43b56c61600c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -9975,6 +10987,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "4586c712f983",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My arm was sore after the fall.",
+      "file": "./audio/en/4586c712f983.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -10428,6 +11465,31 @@
       ]
     },
     {
+      "id": "47bfc0cb0719",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The party was a complete surprise.",
+      "file": "./audio/en/47bfc0cb0719.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "47c4766f1cba",
       "language": "en",
       "locale": "en-US",
@@ -10803,6 +11865,31 @@
       ]
     },
     {
+      "id": "498cc7bb49a1",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The firefighters rescued the driver.",
+      "file": "./audio/en/498cc7bb49a1.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "49a33751546b",
       "language": "en",
       "locale": "en-US",
@@ -10850,6 +11937,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "49ba6d780677",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I slipped on the wet floor.",
+      "file": "./audio/en/49ba6d780677.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -11178,6 +12290,31 @@
       ]
     },
     {
+      "id": "4c2d5a2cfc55",
+      "language": "en",
+      "locale": "en-US",
+      "text": "fall over",
+      "file": "./audio/en/4c2d5a2cfc55.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "4c9a82ce72ca",
       "language": "en",
       "locale": "en-US",
@@ -11413,6 +12550,31 @@
           "level": "A2",
           "unit": "en_a2_u2",
           "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "4e675f7ff22c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "guidebook",
+      "file": "./audio/en/4e675f7ff22c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -11903,6 +13065,31 @@
       ]
     },
     {
+      "id": "5085631f3de5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He missed the bus yesterday.",
+      "file": "./audio/en/5085631f3de5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "50b14c17adf6",
       "language": "en",
       "locale": "en-US",
@@ -12230,6 +13417,31 @@
       },
       "levels": [
         "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "52691b555c4c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Lightning lit up the sky.",
+      "file": "./audio/en/52691b555c4c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
         "A2"
       ]
     },
@@ -12609,6 +13821,31 @@
       ]
     },
     {
+      "id": "54198309009a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "damage",
+      "file": "./audio/en/54198309009a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "54477fefad88",
       "language": "en",
       "locale": "en-US",
@@ -12909,6 +14146,31 @@
       ]
     },
     {
+      "id": "55bc5de4ad73",
+      "language": "en",
+      "locale": "en-US",
+      "text": "recover",
+      "file": "./audio/en/55bc5de4ad73.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "55fabb0d5914",
       "language": "en",
       "locale": "en-US",
@@ -13031,6 +14293,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "56c9957fa1f6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "teenager",
+      "file": "./audio/en/56c9957fa1f6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -13390,6 +14677,31 @@
       ]
     },
     {
+      "id": "589ceff369dc",
+      "language": "en",
+      "locale": "en-US",
+      "text": "upset",
+      "file": "./audio/en/589ceff369dc.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "58d67c9d43cf",
       "language": "en",
       "locale": "en-US",
@@ -13462,6 +14774,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "595805438903",
+      "language": "en",
+      "locale": "en-US",
+      "text": "memorable",
+      "file": "./audio/en/595805438903.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "596c20af850d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I was carrying a box when I hurt my wrist.",
+      "file": "./audio/en/596c20af850d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -13865,6 +15227,31 @@
       ]
     },
     {
+      "id": "5cc53fdedee0",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I received your message last night.",
+      "file": "./audio/en/5cc53fdedee0.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "5cd7e5eb4ee4",
       "language": "en",
       "locale": "en-US",
@@ -13937,6 +15324,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "5d0cdb7b4ed6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The power went out in the middle of the movie.",
+      "file": "./audio/en/5d0cdb7b4ed6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -14140,6 +15552,31 @@
       ]
     },
     {
+      "id": "5e5343a8dfa8",
+      "language": "en",
+      "locale": "en-US",
+      "text": "heavy rain",
+      "file": "./audio/en/5e5343a8dfa8.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "5e853b25af98",
       "language": "en",
       "locale": "en-US",
@@ -14287,6 +15724,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "5fdf0a12f572",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I used a guidebook to find the museum.",
+      "file": "./audio/en/5fdf0a12f572.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "600f311cf31f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "attend",
+      "file": "./audio/en/600f311cf31f.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -14515,6 +16002,31 @@
       ]
     },
     {
+      "id": "6259ae6c9e4b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "itinerary",
+      "file": "./audio/en/6259ae6c9e4b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "62815e0a2e41",
       "language": "en",
       "locale": "en-US",
@@ -14537,6 +16049,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "631002f66a8b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Fortunately, nobody was hurt.",
+      "file": "./audio/en/631002f66a8b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "63143b6f8007",
+      "language": "en",
+      "locale": "en-US",
+      "text": "return",
+      "file": "./audio/en/63143b6f8007.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -14637,6 +16199,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "63e76d7b9e50",
+      "language": "en",
+      "locale": "en-US",
+      "text": "surprise",
+      "file": "./audio/en/63e76d7b9e50.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -14865,6 +16452,56 @@
       ]
     },
     {
+      "id": "6598b3fa9cdd",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He hurt his ankle during the game.",
+      "file": "./audio/en/6598b3fa9cdd.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "65b0cfa2ea6d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "accommodation",
+      "file": "./audio/en/65b0cfa2ea6d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "65dbd39965f8",
       "language": "en",
       "locale": "en-US",
@@ -14887,6 +16524,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "6638745f6766",
+      "language": "en",
+      "locale": "en-US",
+      "text": "An ambulance arrived quickly.",
+      "file": "./audio/en/6638745f6766.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -15137,6 +16799,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "67c21a248041",
+      "language": "en",
+      "locale": "en-US",
+      "text": "stumble",
+      "file": "./audio/en/67c21a248041.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -15465,6 +17152,31 @@
       ]
     },
     {
+      "id": "69737f292f7a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We checked in at the hotel at noon.",
+      "file": "./audio/en/69737f292f7a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "69a42959af3e",
       "language": "en",
       "locale": "en-US",
@@ -15565,6 +17277,31 @@
       ]
     },
     {
+      "id": "6aac2a0a151d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She was pleased with her gift.",
+      "file": "./audio/en/6aac2a0a151d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "6ac8c09b23df",
       "language": "en",
       "locale": "en-US",
@@ -15587,6 +17324,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "6ad3a9478f1c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "storm",
+      "file": "./audio/en/6ad3a9478f1c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -15715,6 +17477,31 @@
       ]
     },
     {
+      "id": "6bb94a6b356c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The town fair was crowded.",
+      "file": "./audio/en/6bb94a6b356c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "6bbcd860e680",
       "language": "en",
       "locale": "en-US",
@@ -15742,6 +17529,37 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "6c246f4b3e99",
+      "language": "en",
+      "locale": "en-US",
+      "text": "meanwhile",
+      "file": "./audio/en/6c246f4b3e99.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "B2",
+          "unit": "en_b2_u3",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2",
+        "B2"
       ]
     },
     {
@@ -15995,6 +17813,56 @@
       ]
     },
     {
+      "id": "6e18f949e4e4",
+      "language": "en",
+      "locale": "en-US",
+      "text": "blackout",
+      "file": "./audio/en/6e18f949e4e4.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "6e20dd96bf82",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The incident happened during the trip.",
+      "file": "./audio/en/6e20dd96bf82.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "6e292893d6bf",
       "language": "en",
       "locale": "en-US",
@@ -16145,6 +18013,31 @@
       ]
     },
     {
+      "id": "6ee602dd33dc",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He was upset because he missed the ceremony.",
+      "file": "./audio/en/6ee602dd33dc.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "6f2b83563239",
       "language": "en",
       "locale": "en-US",
@@ -16167,6 +18060,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "6f593f7bfbcf",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The host welcomed every guest.",
+      "file": "./audio/en/6f593f7bfbcf.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "6f9b32c9d499",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We stayed overnight near the airport.",
+      "file": "./audio/en/6f9b32c9d499.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -16345,6 +18288,31 @@
       ]
     },
     {
+      "id": "713436f5cd43",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We had a family reunion last year.",
+      "file": "./audio/en/713436f5cd43.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "7134c80b9391",
       "language": "en",
       "locale": "en-US",
@@ -16442,6 +18410,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "71f497789120",
+      "language": "en",
+      "locale": "en-US",
+      "text": "lightning",
+      "file": "./audio/en/71f497789120.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -16645,6 +18638,31 @@
       ]
     },
     {
+      "id": "732cadf53fb2",
+      "language": "en",
+      "locale": "en-US",
+      "text": "preparation",
+      "file": "./audio/en/732cadf53fb2.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "733e0dca13b9",
       "language": "en",
       "locale": "en-US",
@@ -16770,6 +18788,31 @@
       ]
     },
     {
+      "id": "74699616123f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "disappointed",
+      "file": "./audio/en/74699616123f.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "7495c410248c",
       "language": "en",
       "locale": "en-US",
@@ -16795,6 +18838,31 @@
       ]
     },
     {
+      "id": "749a99285f36",
+      "language": "en",
+      "locale": "en-US",
+      "text": "nearly",
+      "file": "./audio/en/749a99285f36.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "74a763b4af0b",
       "language": "en",
       "locale": "en-US",
@@ -16804,6 +18872,31 @@
         {
           "level": "A2",
           "unit": "en_a2_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "74a8ae4f4ea1",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Congratulations on your graduation!",
+      "file": "./audio/en/74a8ae4f4ea1.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
           "kind": "example"
         }
       ],
@@ -16997,6 +19090,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "75d812e30333",
+      "language": "en",
+      "locale": "en-US",
+      "text": "They discovered a small café near the station.",
+      "file": "./audio/en/75d812e30333.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -17500,6 +19618,31 @@
       ]
     },
     {
+      "id": "79064f266ab5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Did your team win a prize?",
+      "file": "./audio/en/79064f266ab5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "790b0d26ec2e",
       "language": "en",
       "locale": "en-US",
@@ -17522,6 +19665,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "7933e585a909",
+      "language": "en",
+      "locale": "en-US",
+      "text": "arrival",
+      "file": "./audio/en/7933e585a909.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "793ff57f8279",
+      "language": "en",
+      "locale": "en-US",
+      "text": "disappointing",
+      "file": "./audio/en/793ff57f8279.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -17578,6 +19771,56 @@
       "levels": [
         "A2",
         "B2"
+      ]
+    },
+    {
+      "id": "79ab81416703",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We visited the museum and afterwards had lunch.",
+      "file": "./audio/en/79ab81416703.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "79eeb296f75d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He learned basic first aid at school.",
+      "file": "./audio/en/79eeb296f75d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -17781,6 +20024,31 @@
       ]
     },
     {
+      "id": "7b6bea33acda",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I nearly fell when the bus stopped.",
+      "file": "./audio/en/7b6bea33acda.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "7b81d38e8ab7",
       "language": "en",
       "locale": "en-US",
@@ -17853,6 +20121,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "7bfe64ddbce9",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He fell over while he was running.",
+      "file": "./audio/en/7bfe64ddbce9.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -18034,6 +20327,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "7da33f497407",
+      "language": "en",
+      "locale": "en-US",
+      "text": "journey",
+      "file": "./audio/en/7da33f497407.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -18284,6 +20602,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "7ef172de58ba",
+      "language": "en",
+      "locale": "en-US",
+      "text": "fortunately",
+      "file": "./audio/en/7ef172de58ba.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -18812,6 +21155,31 @@
       ]
     },
     {
+      "id": "82cfa0d9823f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He fell and hurt his knee.",
+      "file": "./audio/en/82cfa0d9823f.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "83574a8f54e7",
       "language": "en",
       "locale": "en-US",
@@ -18859,6 +21227,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "83ea81129cf4",
+      "language": "en",
+      "locale": "en-US",
+      "text": "incident",
+      "file": "./audio/en/83ea81129cf4.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -18934,6 +21327,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "84556d7bb66a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We went sightseeing every morning.",
+      "file": "./audio/en/84556d7bb66a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -19212,6 +21630,31 @@
       ]
     },
     {
+      "id": "8601dbe86572",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She has many teenage memories.",
+      "file": "./audio/en/8601dbe86572.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "86036faf5d70",
       "language": "en",
       "locale": "en-US",
@@ -19309,6 +21752,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "86dd1cf45142",
+      "language": "en",
+      "locale": "en-US",
+      "text": "host",
+      "file": "./audio/en/86dd1cf45142.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -19622,6 +22090,56 @@
           "level": "A2",
           "unit": "en_a2_u3",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "88cced6e7f25",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We were waiting in a traffic jam.",
+      "file": "./audio/en/88cced6e7f25.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "88eb0e2d7b68",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She almost dropped the glass.",
+      "file": "./audio/en/88eb0e2d7b68.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -20162,6 +22680,31 @@
       ]
     },
     {
+      "id": "8be4f9c809a4",
+      "language": "en",
+      "locale": "en-US",
+      "text": "before long",
+      "file": "./audio/en/8be4f9c809a4.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "8be7374f058a",
       "language": "en",
       "locale": "en-US",
@@ -20462,6 +23005,31 @@
       ]
     },
     {
+      "id": "8e09c6db5f7e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The power cut lasted an hour.",
+      "file": "./audio/en/8e09c6db5f7e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "8e1d0d8ceee8",
       "language": "en",
       "locale": "en-US",
@@ -20612,6 +23180,31 @@
       ]
     },
     {
+      "id": "8eb9612e70b5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "departure",
+      "file": "./audio/en/8eb9612e70b5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "8ef1db5abc32",
       "language": "en",
       "locale": "en-US",
@@ -20637,6 +23230,31 @@
       ]
     },
     {
+      "id": "8f80614ea75d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "interruption",
+      "file": "./audio/en/8f80614ea75d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "8fa8a3c2de61",
       "language": "en",
       "locale": "en-US",
@@ -20659,6 +23277,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "8fc33842a545",
+      "language": "en",
+      "locale": "en-US",
+      "text": "As a teenager, I loved music.",
+      "file": "./audio/en/8fc33842a545.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21162,6 +23805,31 @@
       ]
     },
     {
+      "id": "9280ae13a255",
+      "language": "en",
+      "locale": "en-US",
+      "text": "anniversary",
+      "file": "./audio/en/9280ae13a255.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "92920ac21499",
       "language": "en",
       "locale": "en-US",
@@ -21212,6 +23880,31 @@
       ]
     },
     {
+      "id": "92969bb9ea65",
+      "language": "en",
+      "locale": "en-US",
+      "text": "prize",
+      "file": "./audio/en/92969bb9ea65.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "92993985c5ed",
       "language": "en",
       "locale": "en-US",
@@ -21234,6 +23927,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "92efd0d199f5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "ceremony",
+      "file": "./audio/en/92efd0d199f5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21312,6 +24030,31 @@
       ]
     },
     {
+      "id": "942f27b56101",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Our car broke down on the highway.",
+      "file": "./audio/en/942f27b56101.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "94543ff5063c",
       "language": "en",
       "locale": "en-US",
@@ -21334,6 +24077,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "946baed561d5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The preparation took two hours.",
+      "file": "./audio/en/946baed561d5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21387,6 +24155,31 @@
       ]
     },
     {
+      "id": "959a5e55861e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The accommodation was clean and quiet.",
+      "file": "./audio/en/959a5e55861e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "95c4bea12e4e",
       "language": "en",
       "locale": "en-US",
@@ -21412,6 +24205,31 @@
       ]
     },
     {
+      "id": "95c91e92cdc6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "At last, the bus arrived.",
+      "file": "./audio/en/95c91e92cdc6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "95ded6837156",
       "language": "en",
       "locale": "en-US",
@@ -21434,6 +24252,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "95ec49c5df4a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "reunion",
+      "file": "./audio/en/95ec49c5df4a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "95fe2b668689",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The final score was disappointing.",
+      "file": "./audio/en/95fe2b668689.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21484,6 +24352,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "96a3bc9abf51",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I stumbled but did not fall.",
+      "file": "./audio/en/96a3bc9abf51.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21584,6 +24477,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "974146f05c72",
+      "language": "en",
+      "locale": "en-US",
+      "text": "later on",
+      "file": "./audio/en/974146f05c72.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -21737,6 +24655,31 @@
       ]
     },
     {
+      "id": "9854f12a6185",
+      "language": "en",
+      "locale": "en-US",
+      "text": "At that moment, the storm began.",
+      "file": "./audio/en/9854f12a6185.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "98aadb37083e",
       "language": "en",
       "locale": "en-US",
@@ -21797,6 +24740,31 @@
           "level": "A2",
           "unit": "en_a2_u4",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "99444c47023f",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The shop delivered the package on Monday.",
+      "file": "./audio/en/99444c47023f.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -21984,6 +24952,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "9abb7b27ed91",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I bumped into a chair in the dark.",
+      "file": "./audio/en/9abb7b27ed91.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -22612,6 +25605,31 @@
       ]
     },
     {
+      "id": "9f02c10ca0c8",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The departure time changed.",
+      "file": "./audio/en/9f02c10ca0c8.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "9f6b7dbb735c",
       "language": "en",
       "locale": "en-US",
@@ -22759,6 +25777,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "9fd28914ecc6",
+      "language": "en",
+      "locale": "en-US",
+      "text": "bump into",
+      "file": "./audio/en/9fd28914ecc6.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -22912,6 +25955,31 @@
       ]
     },
     {
+      "id": "a02e72063cd0",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The storm damaged the roof.",
+      "file": "./audio/en/a02e72063cd0.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "a05d478d6e09",
       "language": "en",
       "locale": "en-US",
@@ -22984,6 +26052,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "a0ba606b6028",
+      "language": "en",
+      "locale": "en-US",
+      "text": "check in",
+      "file": "./audio/en/a0ba606b6028.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -23187,6 +26280,81 @@
       ]
     },
     {
+      "id": "a2d8c9e0b1c2",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We heard thunder while we were walking.",
+      "file": "./audio/en/a2d8c9e0b1c2.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "a2e1fd20b139",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Towards the end, we visited the old market.",
+      "file": "./audio/en/a2e1fd20b139.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "a2e22f92130d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "My childhood was very happy.",
+      "file": "./audio/en/a2e22f92130d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "a2ea07451f79",
       "language": "en",
       "locale": "en-US",
@@ -23309,6 +26477,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "a381259a256c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We attended a music festival last summer.",
+      "file": "./audio/en/a381259a256c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -23437,6 +26630,31 @@
       ]
     },
     {
+      "id": "a4b7517fba78",
+      "language": "en",
+      "locale": "en-US",
+      "text": "emergency",
+      "file": "./audio/en/a4b7517fba78.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "a514a4250b80",
       "language": "en",
       "locale": "en-US",
@@ -23459,6 +26677,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "a56160931185",
+      "language": "en",
+      "locale": "en-US",
+      "text": "graduation",
+      "file": "./audio/en/a56160931185.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -24412,6 +27655,31 @@
       ]
     },
     {
+      "id": "ad61e7ac284e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "afterwards",
+      "file": "./audio/en/ad61e7ac284e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "ad708aa8b429",
       "language": "en",
       "locale": "en-US",
@@ -24487,6 +27755,31 @@
       ]
     },
     {
+      "id": "ad99e17922e1",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I was relieved when the ceremony ended.",
+      "file": "./audio/en/ad99e17922e1.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "adfa59cc50d2",
       "language": "en",
       "locale": "en-US",
@@ -24509,6 +27802,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "adfcb7beca12",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The event was successful.",
+      "file": "./audio/en/adfcb7beca12.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -25237,6 +28555,31 @@
       ]
     },
     {
+      "id": "b28206465e3d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "pleased",
+      "file": "./audio/en/b28206465e3d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "b295d117135a",
       "language": "en",
       "locale": "en-US",
@@ -25337,6 +28680,31 @@
       ]
     },
     {
+      "id": "b34152bca6c3",
+      "language": "en",
+      "locale": "en-US",
+      "text": "first of all",
+      "file": "./audio/en/b34152bca6c3.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "b346d834116b",
       "language": "en",
       "locale": "en-US",
@@ -25384,6 +28752,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "b36d7876d998",
+      "language": "en",
+      "locale": "en-US",
+      "text": "in the middle of",
+      "file": "./audio/en/b36d7876d998.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -26112,6 +29505,31 @@
       ]
     },
     {
+      "id": "b7b2fb7443bc",
+      "language": "en",
+      "locale": "en-US",
+      "text": "gift",
+      "file": "./audio/en/b7b2fb7443bc.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "b7bdf51b880e",
       "language": "en",
       "locale": "en-US",
@@ -26512,6 +29930,31 @@
       ]
     },
     {
+      "id": "ba19cc7b2184",
+      "language": "en",
+      "locale": "en-US",
+      "text": "award",
+      "file": "./audio/en/ba19cc7b2184.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "ba22ef34f8bf",
       "language": "en",
       "locale": "en-US",
@@ -26559,6 +30002,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "bada59fe6d26",
+      "language": "en",
+      "locale": "en-US",
+      "text": "congratulations",
+      "file": "./audio/en/bada59fe6d26.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "badcfa3c6274",
+      "language": "en",
+      "locale": "en-US",
+      "text": "thunder",
+      "file": "./audio/en/badcfa3c6274.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -26659,6 +30152,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "bbf613630cb9",
+      "language": "en",
+      "locale": "en-US",
+      "text": "towards the end",
+      "file": "./audio/en/bbf613630cb9.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "bc2b786705f1",
+      "language": "en",
+      "locale": "en-US",
+      "text": "bruise",
+      "file": "./audio/en/bc2b786705f1.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -27087,6 +30630,56 @@
       ]
     },
     {
+      "id": "be38b7aba23d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She received a special gift.",
+      "file": "./audio/en/be38b7aba23d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "be7f05fa7af3",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We attended a short course in June.",
+      "file": "./audio/en/be7f05fa7af3.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "be908a0ac863",
       "language": "en",
       "locale": "en-US",
@@ -27212,6 +30805,31 @@
       ]
     },
     {
+      "id": "bf9d6230aaaf",
+      "language": "en",
+      "locale": "en-US",
+      "text": "unfortunately",
+      "file": "./audio/en/bf9d6230aaaf.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "bfc95e50f828",
       "language": "en",
       "locale": "en-US",
@@ -27309,6 +30927,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c0a5e3fc4e2e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "first aid",
+      "file": "./audio/en/c0a5e3fc4e2e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -27537,6 +31180,56 @@
       ]
     },
     {
+      "id": "c26ff05188c8",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We were disappointed with the result.",
+      "file": "./audio/en/c26ff05188c8.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "c27fc159d31c",
+      "language": "en",
+      "locale": "en-US",
+      "text": "wedding",
+      "file": "./audio/en/c27fc159d31c.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "c29b311fbdec",
       "language": "en",
       "locale": "en-US",
@@ -27709,6 +31402,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c3a71b151887",
+      "language": "en",
+      "locale": "en-US",
+      "text": "deliver",
+      "file": "./audio/en/c3a71b151887.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -28162,6 +31880,31 @@
       ]
     },
     {
+      "id": "c5b0c16a71e8",
+      "language": "en",
+      "locale": "en-US",
+      "text": "injury",
+      "file": "./audio/en/c5b0c16a71e8.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "c5b47b2db8a0",
       "language": "en",
       "locale": "en-US",
@@ -28284,6 +32027,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c66b08898140",
+      "language": "en",
+      "locale": "en-US",
+      "text": "His finger started to bleed.",
+      "file": "./audio/en/c66b08898140.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -28612,6 +32380,31 @@
       ]
     },
     {
+      "id": "c93ecf1a226b",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The cut was painful.",
+      "file": "./audio/en/c93ecf1a226b.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "c95259de1fd7",
       "language": "en",
       "locale": "en-US",
@@ -28634,6 +32427,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c96f7807d4cd",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Meanwhile, we were waiting outside.",
+      "file": "./audio/en/c96f7807d4cd.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "c9b5855298fe",
+      "language": "en",
+      "locale": "en-US",
+      "text": "power cut",
+      "file": "./audio/en/c9b5855298fe.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -28937,6 +32780,31 @@
       ]
     },
     {
+      "id": "cc8cfd66cd5d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Unfortunately, the road was closed.",
+      "file": "./audio/en/cc8cfd66cd5d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "cce55e4309a7",
       "language": "en",
       "locale": "en-US",
@@ -29012,6 +32880,31 @@
       ]
     },
     {
+      "id": "cd4215358688",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The injury was not serious.",
+      "file": "./audio/en/cd4215358688.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "cd42169de3fa",
       "language": "en",
       "locale": "en-US",
@@ -29084,6 +32977,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "cdb580e20d56",
+      "language": "en",
+      "locale": "en-US",
+      "text": "check out",
+      "file": "./audio/en/cdb580e20d56.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -29237,6 +33155,56 @@
       ]
     },
     {
+      "id": "ce4fef46d0aa",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Our tour guide spoke clearly.",
+      "file": "./audio/en/ce4fef46d0aa.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "ce6dd8203465",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The journey took five hours.",
+      "file": "./audio/en/ce6dd8203465.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "cea2df1efde4",
       "language": "en",
       "locale": "en-US",
@@ -29362,6 +33330,31 @@
       ]
     },
     {
+      "id": "cf7d26f35a3a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She returned home after the concert.",
+      "file": "./audio/en/cf7d26f35a3a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "cfa64ba95aa5",
       "language": "en",
       "locale": "en-US",
@@ -29409,6 +33402,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d036c1331f70",
+      "language": "en",
+      "locale": "en-US",
+      "text": "ambulance",
+      "file": "./audio/en/d036c1331f70.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -29612,6 +33630,31 @@
       ]
     },
     {
+      "id": "d14dc06d6eb2",
+      "language": "en",
+      "locale": "en-US",
+      "text": "painful",
+      "file": "./audio/en/d14dc06d6eb2.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "d16d74303205",
       "language": "en",
       "locale": "en-US",
@@ -29787,6 +33830,56 @@
       ]
     },
     {
+      "id": "d22301597964",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The heavy rain was flooding the street.",
+      "file": "./audio/en/d22301597964.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "d22dda44c8bc",
+      "language": "en",
+      "locale": "en-US",
+      "text": "knee",
+      "file": "./audio/en/d22dda44c8bc.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "d25187dc137f",
       "language": "en",
       "locale": "en-US",
@@ -29809,6 +33902,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d26dc0dbc4bc",
+      "language": "en",
+      "locale": "en-US",
+      "text": "childhood",
+      "file": "./audio/en/d26dc0dbc4bc.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -29959,6 +34077,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d305dc433413",
+      "language": "en",
+      "locale": "en-US",
+      "text": "at last",
+      "file": "./audio/en/d305dc433413.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -30162,6 +34305,31 @@
       ]
     },
     {
+      "id": "d46f1fd11534",
+      "language": "en",
+      "locale": "en-US",
+      "text": "A tourist asked us for directions.",
+      "file": "./audio/en/d46f1fd11534.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "d479fa0ef925",
       "language": "en",
       "locale": "en-US",
@@ -30284,6 +34452,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d5549810e638",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She put a bandage on the cut.",
+      "file": "./audio/en/d5549810e638.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -30434,6 +34627,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d61b1dbaf342",
+      "language": "en",
+      "locale": "en-US",
+      "text": "At the beginning, the town was quiet.",
+      "file": "./audio/en/d61b1dbaf342.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -30712,6 +34930,31 @@
       ]
     },
     {
+      "id": "d740ea12e1a4",
+      "language": "en",
+      "locale": "en-US",
+      "text": "congratulate",
+      "file": "./audio/en/d740ea12e1a4.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "d7ce74466d54",
       "language": "en",
       "locale": "en-US",
@@ -30784,6 +35027,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d8c3c5956205",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The storm started while we were driving.",
+      "file": "./audio/en/d8c3c5956205.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -30887,6 +35155,31 @@
       ]
     },
     {
+      "id": "d92894b7fbeb",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Just as I was leaving, the phone rang.",
+      "file": "./audio/en/d92894b7fbeb.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "d935e6dde388",
       "language": "en",
       "locale": "en-US",
@@ -30984,6 +35277,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "da2b3cbb1a0a",
+      "language": "en",
+      "locale": "en-US",
+      "text": "They celebrated their tenth anniversary.",
+      "file": "./audio/en/da2b3cbb1a0a.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -31159,6 +35477,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "daec36993d87",
+      "language": "en",
+      "locale": "en-US",
+      "text": "traffic jam",
+      "file": "./audio/en/daec36993d87.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -31437,6 +35780,31 @@
       ]
     },
     {
+      "id": "dce199e9df92",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She had a bruise on her arm.",
+      "file": "./audio/en/dce199e9df92.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "dd0274793f68",
       "language": "en",
       "locale": "en-US",
@@ -31612,6 +35980,31 @@
       ]
     },
     {
+      "id": "dd8920bb1e24",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She hit her elbow on the door.",
+      "file": "./audio/en/dd8920bb1e24.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "ddcb4be46283",
       "language": "en",
       "locale": "en-US",
@@ -31759,6 +36152,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "de4b87d30b23",
+      "language": "en",
+      "locale": "en-US",
+      "text": "bleed",
+      "file": "./audio/en/de4b87d30b23.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -31912,6 +36330,31 @@
       ]
     },
     {
+      "id": "deda4dd7d327",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The interruption stopped the meeting.",
+      "file": "./audio/en/deda4dd7d327.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "df055c669423",
       "language": "en",
       "locale": "en-US",
@@ -32034,6 +36477,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "dfe9c83c7307",
+      "language": "en",
+      "locale": "en-US",
+      "text": "He recovered quickly from the injury.",
+      "file": "./audio/en/dfe9c83c7307.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "dff8d82611f9",
+      "language": "en",
+      "locale": "en-US",
+      "text": "just as",
+      "file": "./audio/en/dff8d82611f9.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -32717,6 +37210,31 @@
       ]
     },
     {
+      "id": "e368e2961047",
+      "language": "en",
+      "locale": "en-US",
+      "text": "We checked out early on Sunday.",
+      "file": "./audio/en/e368e2961047.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "e49512524f47",
       "language": "en",
       "locale": "en-US",
@@ -33089,6 +37607,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "e7f98738123e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I called to congratulate him.",
+      "file": "./audio/en/e7f98738123e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -33492,6 +38035,31 @@
       ]
     },
     {
+      "id": "ec8a69631ce9",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Did you watch the parade?",
+      "file": "./audio/en/ec8a69631ce9.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "ecf3e8526f0b",
       "language": "en",
       "locale": "en-US",
@@ -33664,6 +38232,56 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "ee6463745e72",
+      "language": "en",
+      "locale": "en-US",
+      "text": "at the beginning",
+      "file": "./audio/en/ee6463745e72.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "ee669eba0190",
+      "language": "en",
+      "locale": "en-US",
+      "text": "She tripped over a small stone.",
+      "file": "./audio/en/ee669eba0190.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -34092,6 +38710,31 @@
       ]
     },
     {
+      "id": "f114308994e5",
+      "language": "en",
+      "locale": "en-US",
+      "text": "festival",
+      "file": "./audio/en/f114308994e5.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f1172be4da1f",
       "language": "en",
       "locale": "en-US",
@@ -34164,6 +38807,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f1655af96894",
+      "language": "en",
+      "locale": "en-US",
+      "text": "receive",
+      "file": "./audio/en/f1655af96894.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -34267,6 +38935,31 @@
       ]
     },
     {
+      "id": "f21312f93738",
+      "language": "en",
+      "locale": "en-US",
+      "text": "I was walking carefully on the wet path.",
+      "file": "./audio/en/f21312f93738.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f25470201a13",
       "language": "en",
       "locale": "en-US",
@@ -34314,6 +39007,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f2b195dcacba",
+      "language": "en",
+      "locale": "en-US",
+      "text": "accident",
+      "file": "./audio/en/f2b195dcacba.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -34567,6 +39285,56 @@
       ]
     },
     {
+      "id": "f3f3cc072a15",
+      "language": "en",
+      "locale": "en-US",
+      "text": "Their wedding was beautiful.",
+      "file": "./audio/en/f3f3cc072a15.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
+      "id": "f40fe3eaf380",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The driver called for help in an emergency.",
+      "file": "./audio/en/f40fe3eaf380.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f41c041baa45",
       "language": "en",
       "locale": "en-US",
@@ -34642,6 +39410,31 @@
       ]
     },
     {
+      "id": "f4c0053901c7",
+      "language": "en",
+      "locale": "en-US",
+      "text": "sightseeing",
+      "file": "./audio/en/f4c0053901c7.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f5194be92b9a",
       "language": "en",
       "locale": "en-US",
@@ -34664,6 +39457,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f53009e093fd",
+      "language": "en",
+      "locale": "en-US",
+      "text": "First of all, we bought the tickets.",
+      "file": "./audio/en/f53009e093fd.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -34867,6 +39685,31 @@
       ]
     },
     {
+      "id": "f65c1f7d6d97",
+      "language": "en",
+      "locale": "en-US",
+      "text": "wrist",
+      "file": "./audio/en/f65c1f7d6d97.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f666f82a7b3e",
       "language": "en",
       "locale": "en-US",
@@ -34914,6 +39757,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f749d76f48b9",
+      "language": "en",
+      "locale": "en-US",
+      "text": "miss",
+      "file": "./audio/en/f749d76f48b9.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u4",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -35042,6 +39910,31 @@
       ]
     },
     {
+      "id": "f7db00c28237",
+      "language": "en",
+      "locale": "en-US",
+      "text": "sore",
+      "file": "./audio/en/f7db00c28237.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f803b2638836",
       "language": "en",
       "locale": "en-US",
@@ -35064,6 +39957,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f88f9bfbea4d",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The ceremony started at noon.",
+      "file": "./audio/en/f88f9bfbea4d.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u5",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -35217,6 +40135,31 @@
       ]
     },
     {
+      "id": "f9b96f55802e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "As soon as the rain stopped, we went home.",
+      "file": "./audio/en/f9b96f55802e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "f9bef9c232ce",
       "language": "en",
       "locale": "en-US",
@@ -35314,6 +40257,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f9e2ef61def8",
+      "language": "en",
+      "locale": "en-US",
+      "text": "almost",
+      "file": "./audio/en/f9e2ef61def8.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u7",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
       ]
     },
     {
@@ -35417,6 +40385,31 @@
       ]
     },
     {
+      "id": "fb178eb4245e",
+      "language": "en",
+      "locale": "en-US",
+      "text": "The guided tour lasted two hours.",
+      "file": "./audio/en/fb178eb4245e.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u8",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2"
+      ]
+    },
+    {
       "id": "fb3742d06358",
       "language": "en",
       "locale": "en-US",
@@ -35489,6 +40482,37 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "fb7b429e7204",
+      "language": "en",
+      "locale": "en-US",
+      "text": "as soon as",
+      "file": "./audio/en/fb7b429e7204.opus",
+      "sources": [
+        {
+          "level": "A2",
+          "unit": "en_a2_u6",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "B2",
+          "unit": "en_b2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "af_heart",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "a"
+      },
+      "levels": [
+        "A2",
+        "B2"
       ]
     },
     {

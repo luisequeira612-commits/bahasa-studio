@@ -10,9 +10,9 @@ on:
         default: all
         required: true
       batch_size:
-        description: Máximo de 300 clips nuevos por ejecución (lote equilibrado entre idiomas)
+        description: Máximo de 600 clips nuevos por ejecución; procesa tandas internas de 300
         type: choice
-        options: ['10', '50', '150', '200', '250', '300']
+        options: ['10', '50', '150', '200', '250', '300', '450', '600']
         default: '150'
         required: true
 

@@ -163,6 +163,29 @@ def take_round_robin_batch(pending: dict, batch_size: int) -> tuple[dict, dict]:
     return selected, remaining
 
 
+def take_round_robin_batches(
+    pending: dict, batch_size: int, chunk_size: int = 300
+) -> tuple[list[dict], dict]:
+    """Split one activation into bounded, balanced chunks without reloading TTS models."""
+    if not isinstance(batch_size, int) or not 1 <= batch_size <= 600:
+        raise ValueError("batch_size must be an integer between 1 and 600")
+    if not isinstance(chunk_size, int) or not 1 <= chunk_size <= 300:
+        raise ValueError("chunk_size must be an integer between 1 and 300")
+
+    remaining = {code: list(jobs) for code, jobs in pending.items()}
+    batches = []
+    selected_count = 0
+    while selected_count < batch_size:
+        chunk_limit = min(chunk_size, batch_size - selected_count)
+        batch, remaining = take_round_robin_batch(remaining, chunk_limit)
+        chunk_count = sum(len(jobs) for jobs in batch.values())
+        if chunk_count == 0:
+            break
+        batches.append(batch)
+        selected_count += chunk_count
+    return batches, remaining
+
+
 def select_review_entries(entries: list[dict], pending_keys: set[tuple[str, str]]) -> list[dict]:
     """Keep Whisper review scoped to exact language + text-hash pairs."""
     return [
@@ -176,10 +199,10 @@ def main() -> None:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--language", action="append")
     parser.add_argument("--batch-size", type=int, default=150,
-                        help="máximo de clips nuevos por ejecución (1–300)")
+                        help="máximo de clips nuevos por activación (1–600; tandas internas de hasta 300)")
     args = parser.parse_args()
-    if not 1 <= args.batch_size <= 300:
-        parser.error("--batch-size debe estar entre 1 y 300")
+    if not 1 <= args.batch_size <= 600:
+        parser.error("--batch-size debe estar entre 1 y 600")
     config = load_config()
     tts_config = load_tts_config()
     selected = set(args.language or ["en", "it", "fr"])
@@ -261,29 +284,29 @@ def main() -> None:
                 "voice_signature": voice_signatures[code]
             })
 
-        pending, remaining_pending = take_round_robin_batch(pending, args.batch_size)
-        for code in active_codes:
-            jobs = pending[code]
-            if not jobs:
-                continue
-            if resolved[code]["engine"] == "piper":
-                render_batch(models[code], jobs)
-            else:
-                render_kokoro_batch(kokoro_pipelines[code], resolved[code]["voice"], jobs)
-            for job in jobs:
-                encode(job["raw"], job["destination"])
-                available_ids[code].add(job["destination"].stem)
-                generated += 1
+        batches, remaining_pending = take_round_robin_batches(pending, args.batch_size)
+        generated_keys = set()
+        for batch_number, batch in enumerate(batches, start=1):
+            print(f"Tanda interna {batch_number}/{len(batches)} (máximo 300 clips).")
+            for code in active_codes:
+                jobs = batch[code]
+                if not jobs:
+                    continue
+                if resolved[code]["engine"] == "piper":
+                    render_batch(models[code], jobs)
+                else:
+                    render_kokoro_batch(kokoro_pipelines[code], resolved[code]["voice"], jobs)
+                for job in jobs:
+                    encode(job["raw"], job["destination"])
+                    available_ids[code].add(job["destination"].stem)
+                    generated_keys.add((code, job["destination"].stem))
+                    generated += 1
 
     entries = [
         entry for entry in entries
         if entry["id"] in available_ids.get(entry["language"], set())
     ]
-    pending_keys = {
-        (code, job["destination"].stem)
-        for code, batch in pending.items()
-        for job in batch
-    }
+    pending_keys = generated_keys
     remaining_count = sum(len(batch) for batch in remaining_pending.values())
     review_dir = ROOT / "artifacts" / "whisper"
     review_dir.mkdir(parents=True, exist_ok=True)
@@ -401,7 +424,8 @@ def main() -> None:
     (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
     total = sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.mp3")) + sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.opus"))
     print(f"Audio Opus: {generated} nuevos, {reused} reutilizados, {len(entries)} disponibles en manifiesto.")
-    print(f"Pendientes para siguientes lotes: {remaining_count}.")
+    print(f"Tandas internas procesadas: {len(batches)}.")
+    print(f"Pendientes para siguientes activaciones: {remaining_count}.")
     print(f"Tamaño total de audio: {total / 1024 / 1024:.2f} MiB.")
     for code in sorted(selected):
         print(f"{code}: {sum(e['language'] == code for e in entries)} textos")

@@ -74,6 +74,58 @@ const unit15={unitNumber:15,id:'ptbr_a1_u15',title:'Unidad 15: Cine, salidas e i
 mc(u15[0].id,'¿Qué significa cinema?',['cine','película','parque'],0),mc(u15[1].id,'¿Qué significa filme?',['entrada','película','playa'],1),mc(u15[2].id,'¿Qué significa assistir en este contexto?',['invitar','ver una película','pasear'],1),mc(u15[3].id,'¿Qué significa parque?',['playa','parque','cine'],1),mc(u15[4].id,'¿Qué significa praia?',['parque','cine','playa'],2),mc(u15[5].id,'¿Qué significa passear?',['pasear','invitar','correr'],0),mc(u15[6].id,'¿Qué significa amigo?',['entrada','amigo','película'],1),mc(u15[7].id,'¿Qué significa convidar?',['invitar','pasear','ver'],0),mc(u15[8].id,'¿Qué significa ingresso?',['parque','entrada','película'],1),mc(u15[9].id,'¿Qué significa divertido?',['aburrido','divertido','caro'],1)
 ]};
 
+
+
+const completeLessonExercises = unit => {
+ const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+ for(const lesson of unit.lessons||[]){
+  const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+  if(!ids.length) continue;
+  const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+  const prompts=new Set(exercises.map(exercise=>exercise.prompt));
+  const optionsFor=(word,key)=>{
+   const correct=word[key];
+   const distractors=[];
+   for(const candidate of unit.vocab){
+    const value=candidate[key];
+    if(value && value!==correct && !distractors.includes(value)) distractors.push(value);
+    if(distractors.length===2) break;
+   }
+   return [correct,...distractors];
+  };
+  const variants=[
+   word=>mc(word.id,'¿Qué significa «'+word.target+'»?',optionsFor(word,'esp'),0),
+   word=>mc(word.id,'¿Cómo se dice «'+word.esp+'» en portugués?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué comunica la frase «'+word.ex+'»?',optionsFor(word,'exEsp'),0),
+   word=>mc(word.id,'¿Qué palabra del vocabulario aparece en «'+word.ex+'»?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué frase contiene «'+word.target+'»?',optionsFor(word,'ex'),0),
+   word=>{
+    const lower=word.ex.toLocaleLowerCase('pt-BR');
+    const target=word.target.toLocaleLowerCase('pt-BR');
+    const position=lower.indexOf(target);
+    const cloze=position<0 ? word.ex : word.ex.slice(0,position)+'____'+word.ex.slice(position+word.target.length);
+    const prompt=position<0 ? '¿Qué término se relaciona con «'+word.esp+'»?' : 'Completa la frase: «'+cloze+'»';
+    return mc(word.id,prompt,optionsFor(word,'target'),0);
+   }
+  ];
+  let cursor=0;
+  while(exercises.length<12 && cursor<ids.length*24){
+   const word=byId.get(ids[cursor%ids.length]);
+   const variant=variants[Math.floor(cursor/ids.length)%variants.length];
+   const exercise=variant(word);
+   if(!prompts.has(exercise.prompt)){
+    exercises.push(exercise);
+    prompts.add(exercise.prompt);
+   }
+   cursor++;
+  }
+  if(exercises.length<12) throw new Error('No se pudieron completar los ejercicios de '+unit.id+' / '+lesson.title);
+  lesson.exercises=exercises;
+ }
+};
+
+const PTBR_A1_UNITS=[unit13,unit14,unit15,unit16,unit17,unit18];
+PTBR_A1_UNITS.forEach(completeLessonExercises);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1||{};

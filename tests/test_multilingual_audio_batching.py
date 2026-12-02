@@ -31,10 +31,14 @@ class BoundedAudioBatchTests(unittest.TestCase):
         self.assertEqual([x["id"] for x in selected["it"]], ["it-1"])
         self.assertEqual(sum(map(len, remaining.values())), 0)
 
-    def test_batch_size_must_be_between_one_and_two_hundred(self):
-        for size in (0, -1, 201):
+    def test_batch_size_accepts_two_hundred_fifty_and_rejects_out_of_range(self):
+        pending = {"en": [{"id": f"en-{i}"} for i in range(250)]}
+        selected, remaining = MODULE.take_round_robin_batch(pending, 250)
+        self.assertEqual(sum(map(len, selected.values())), 250)
+        self.assertEqual(sum(map(len, remaining.values())), 0)
+        for size in (0, -1, 251):
             with self.subTest(size=size):
-                with self.assertRaisesRegex(ValueError, "between 1 and 200"):
+                with self.assertRaisesRegex(ValueError, "between 1 and 250"):
                     MODULE.take_round_robin_batch({"en": [{"id": "x"}]}, size)
 
 

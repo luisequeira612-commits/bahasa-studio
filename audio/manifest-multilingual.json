@@ -1,7 +1,7 @@
 {
   "version": 2,
   "engine": "per-language",
-  "piper_version": "1.8.0",
+  "piper_version": null,
   "voice_revisions": {
     "id": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
     "pt-BR": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
@@ -180065,6 +180065,146 @@
       ]
     },
     {
+      "id": "094b0fe0e302",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "en",
+      "file": "./audio/fr/094b0fe0e302.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "099ba39e1996",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "d’où",
+      "file": "./audio/fr/099ba39e1996.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "1073b958f108",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "prénom",
+      "file": "./audio/fr/1073b958f108.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "118a99898154",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "comment",
+      "file": "./audio/fr/118a99898154.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "1382244e1784",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "ma",
+      "file": "./audio/fr/1382244e1784.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "1bfbdf35b135",
       "language": "fr",
       "locale": "fr-FR",
@@ -180075,6 +180215,31 @@
           "level": "A1",
           "unit": "fr_a1_u1",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "1f5725aedd41",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "m’appelle",
+      "file": "./audio/fr/1f5725aedd41.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -180120,6 +180285,56 @@
       ]
     },
     {
+      "id": "27ab542b412a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "J’habite à Managua.",
+      "file": "./audio/fr/27ab542b412a.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "2b89b8860027",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "venir",
+      "file": "./audio/fr/2b89b8860027.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "2c86539b937b",
       "language": "fr",
       "locale": "fr-FR",
@@ -180130,6 +180345,356 @@
           "level": "A1",
           "unit": "fr_a1_u1",
           "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "2cd54dbc332e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon prénom est Luis.",
+      "file": "./audio/fr/2cd54dbc332e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "33febd43e85e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "mon",
+      "file": "./audio/fr/33febd43e85e.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "34e63cfa23b8",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon enfant a cinq ans.",
+      "file": "./audio/fr/34e63cfa23b8.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "3577beb23456",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon frère habite à Managua.",
+      "file": "./audio/fr/3577beb23456.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "37f0831615a4",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Ma fille a cinq ans.",
+      "file": "./audio/fr/37f0831615a4.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "3aec34bd6898",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Ma sœur est étudiante.",
+      "file": "./audio/fr/3aec34bd6898.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "44091d8b7c05",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Je m’appelle Luis.",
+      "file": "./audio/fr/44091d8b7c05.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "4643f5ef6824",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "habiter",
+      "file": "./audio/fr/4643f5ef6824.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u15",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "479471ad0508",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "frère",
+      "file": "./audio/fr/479471ad0508.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "4d0f28ee4696",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon nom est Luis.",
+      "file": "./audio/fr/4d0f28ee4696.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "4ffe5e37381d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le Nicaragua est un pays.",
+      "file": "./audio/fr/4ffe5e37381d.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "56d28bf3be9a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Je viens du Nicaragua.",
+      "file": "./audio/fr/56d28bf3be9a.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "56df0332d1cf",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "viens",
+      "file": "./audio/fr/56df0332d1cf.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -180175,6 +180740,131 @@
       ]
     },
     {
+      "id": "5f49e229d856",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "sœur",
+      "file": "./audio/fr/5f49e229d856.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "61709eaf29ad",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "suis",
+      "file": "./audio/fr/61709eaf29ad.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6478d3b7c879",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "famille",
+      "file": "./audio/fr/6478d3b7c879.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "665a4dc918dd",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "va",
+      "file": "./audio/fr/665a4dc918dd.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "68d2ad23b5e1",
       "language": "fr",
       "locale": "fr-FR",
@@ -180185,6 +180875,106 @@
           "level": "A1",
           "unit": "fr_a1_u1",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6b230159f222",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "être",
+      "file": "./audio/fr/6b230159f222.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6c5411ada510",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Ma famille est grande.",
+      "file": "./audio/fr/6c5411ada510.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "6e730542a7ac",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "s’appeler",
+      "file": "./audio/fr/6e730542a7ac.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "70d4d51563fe",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "D’où viens-tu ?",
+      "file": "./audio/fr/70d4d51563fe.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -180215,6 +181005,136 @@
           "level": "A1",
           "unit": "fr_a1_u1",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "8c4f8326970a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "ça va",
+      "file": "./audio/fr/8c4f8326970a.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "8d406e3d12cd",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "nom",
+      "file": "./audio/fr/8d406e3d12cd.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "8dc89de63505",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Ma mère s’appelle Ana.",
+      "file": "./audio/fr/8dc89de63505.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "8e775477055f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon père s’appelle Luis.",
+      "file": "./audio/fr/8e775477055f.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "949e33412baa",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Je m’appelle Ana.",
+      "file": "./audio/fr/949e33412baa.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -180264,6 +181184,41 @@
         {
           "level": "A1",
           "unit": "fr_a1_u1",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "9f9aa0e0ef83",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "fils",
+      "file": "./audio/fr/9f9aa0e0ef83.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
           "kind": "vocabulary"
         }
       ],
@@ -180405,6 +181360,211 @@
       ]
     },
     {
+      "id": "ae096cbf1478",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Je vis en France.",
+      "file": "./audio/fr/ae096cbf1478.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "ae31f93bc10b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "enfant",
+      "file": "./audio/fr/ae31f93bc10b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "b4a8b794582c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Comment tu t’appelles ?",
+      "file": "./audio/fr/b4a8b794582c.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "b714ebb17d95",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "fille",
+      "file": "./audio/fr/b714ebb17d95.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "bb971166041b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Ça va ? — Ça va bien.",
+      "file": "./audio/fr/bb971166041b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "bedf80b3acdc",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "je m’appelle",
+      "file": "./audio/fr/bedf80b3acdc.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "c34f17a35b85",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "à",
+      "file": "./audio/fr/c34f17a35b85.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "c52892095b5f",
       "language": "fr",
       "locale": "fr-FR",
@@ -180435,6 +181595,56 @@
       ]
     },
     {
+      "id": "c9d51aa79532",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "habite",
+      "file": "./audio/fr/c9d51aa79532.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "d07b45f0e48c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "pays",
+      "file": "./audio/fr/d07b45f0e48c.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "d11cf0eee258",
       "language": "fr",
       "locale": "fr-FR",
@@ -180444,6 +181654,56 @@
         {
           "level": "A1",
           "unit": "fr_a1_u1",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "d8838a6aa705",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon frère est ici.",
+      "file": "./audio/fr/d8838a6aa705.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "e50ad861d3c9",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Managua est une ville.",
+      "file": "./audio/fr/e50ad861d3c9.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
           "kind": "example"
         }
       ],
@@ -180485,6 +181745,46 @@
       ]
     },
     {
+      "id": "eba473780603",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "mère",
+      "file": "./audio/fr/eba473780603.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "f24d0288ee65",
       "language": "fr",
       "locale": "fr-FR",
@@ -180510,6 +181810,46 @@
       ]
     },
     {
+      "id": "f7cb1f68a4d9",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "père",
+      "file": "./audio/fr/f7cb1f68a4d9.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
       "id": "f85f2d50a61d",
       "language": "fr",
       "locale": "fr-FR",
@@ -180520,6 +181860,76 @@
           "level": "A1",
           "unit": "fr_a1_u1",
           "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "fb2061d28aed",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Mon fils a cinq ans.",
+      "file": "./audio/fr/fb2061d28aed.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u3",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "A1"
+      ]
+    },
+    {
+      "id": "fc5c457b1c4b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "ville",
+      "file": "./audio/fr/fc5c457b1c4b.opus",
+      "sources": [
+        {
+          "level": "A1",
+          "unit": "fr_a1_u2",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u8",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u8",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u21",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "fr_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {

@@ -42,6 +42,30 @@ class BoundedAudioBatchTests(unittest.TestCase):
                     MODULE.take_round_robin_batch({"en": [{"id": "x"}]}, size)
 
 
+    def test_one_activation_of_six_hundred_is_split_into_two_balanced_chunks(self):
+        pending = {
+            code: [{"id": f"{code}-{i}"} for i in range(400)]
+            for code in ("en", "fr", "it")
+        }
+        batches, remaining = MODULE.take_round_robin_batches(pending, 600)
+        self.assertEqual([sum(map(len, batch.values())) for batch in batches], [300, 300])
+        for batch in batches:
+            self.assertEqual(
+                {code: len(batch[code]) for code in ("en", "fr", "it")},
+                {"en": 100, "fr": 100, "it": 100},
+            )
+        self.assertEqual(
+            {code: len(remaining[code]) for code in ("en", "fr", "it")},
+            {"en": 200, "fr": 200, "it": 200},
+        )
+        self.assertEqual(sum(len(items) for items in pending.values()), 1200)
+
+    def test_multi_batch_limit_rejects_values_above_six_hundred(self):
+        for size in (0, -1, 601):
+            with self.subTest(size=size):
+                with self.assertRaisesRegex(ValueError, "between 1 and 600"):
+                    MODULE.take_round_robin_batches({"en": [{"id": "x"}]}, size)
+
     def test_whisper_review_uses_language_and_hash_pair(self):
         entries = [
             {"language": "en", "id": "same", "text": "same"},

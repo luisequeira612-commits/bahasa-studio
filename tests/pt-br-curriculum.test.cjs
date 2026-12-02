@@ -11,13 +11,17 @@ const manifestSource=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/
 const blockSource1=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/a1/units-01-06.js'),'utf8');
 const blockSource2=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/a1/units-07-12.js'),'utf8');
 const blockSource3=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/a1/units-13-18.js'),'utf8');
+const blockSource4=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/a1/units-19-21.js'),'utf8');
+const blockSource5=fs.readFileSync(path.join(repo,'languages/pt-BR/curriculum/a1/units-22-24.js'),'utf8');
 
 function createPilot(){
  const sources={
   './languages/pt-BR/curriculum/a1/index.js':manifestSource,
   './languages/pt-BR/curriculum/a1/units-01-06.js':blockSource1,
   './languages/pt-BR/curriculum/a1/units-07-12.js':blockSource2,
-  './languages/pt-BR/curriculum/a1/units-13-18.js':blockSource3
+  './languages/pt-BR/curriculum/a1/units-13-18.js':blockSource3,
+  './languages/pt-BR/curriculum/a1/units-19-21.js':blockSource4,
+  './languages/pt-BR/curriculum/a1/units-22-24.js':blockSource5
  };
  const window={localStorage:{getItem(){return 'id';},setItem(){}},document:{createElement(){return {};},head:{appendChild(script){
   const source=sources[script.src];
@@ -39,7 +43,9 @@ test('PT-BR A1 pilot remains loadable after the complete curriculum is enabled',
  assert.equal(curriculum.language,'pt-BR');
  assert.equal(curriculum.totalUnits,24);
  assert.deepEqual(Array.from(curriculum.units,u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]);
- await assert.rejects(loader.load('pt-BR','A1'),/No se pudo cargar el currículo/);
+ const complete=await loader.load('pt-BR','A1');
+ assert.equal(complete.units.length,24);
+ assert.deepEqual(Array.from(complete.units,unit=>unit.unitNumber),Array.from({length:24},(_,index)=>index+1));
 });
 
 test('each pilot unit has five explicit lessons and valid vocabulary references',async()=>{
@@ -179,6 +185,39 @@ test('PT-BR remains selectable after publishing the complete B2 curriculum',()=>
  assert.equal(window.LanguageManager.isAvailable('pt-BR'),true);
 });
 
+
+test('all 24 Portuguese A1 units provide 12–14 distinct exercises in every lesson',async()=>{
+ const {loader}=createPilot();
+ const requested=Array.from({length:24},(_,index)=>index+1);
+ const {units,totalUnits}=await loader.loadUnits('pt-BR','A1',requested);
+ assert.equal(totalUnits,24);
+ assert.deepEqual(Array.from(units,unit=>unit.unitNumber),requested);
+ const allVocabularyIds=new Set(units.flatMap(unit=>unit.vocab.map(word=>word.id)));
+ let lessonCount=0;
+ for(const unit of units){
+  assert.equal(unit.lessons.length,5,unit.id);
+  for(const lesson of unit.lessons){
+   lessonCount++;
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,unit.id+' '+lesson.title+' must have 12–14 exercises');
+   const prompts=lesson.exercises.map(exercise=>exercise.prompt);
+   assert.equal(new Set(prompts).size,prompts.length,unit.id+' '+lesson.title+' has duplicate exercise prompts');
+   for(const exercise of lesson.exercises){
+    assert.ok(['mc','order'].includes(exercise.type),unit.id+' unsupported lesson exercise type');
+    if(exercise.vocabId) assert.ok(allVocabularyIds.has(exercise.vocabId),unit.id+' missing exercise vocabulary '+exercise.vocabId);
+    if(exercise.type==='mc'){
+     assert.ok(Array.isArray(exercise.options) && exercise.options.length>=2,unit.id+' malformed multiple-choice exercise');
+     assert.ok(Number.isInteger(exercise.answer) && exercise.answer>=0 && exercise.answer<exercise.options.length,unit.id+' invalid answer index');
+    }
+    if(exercise.type==='order'){
+     assert.ok(Array.isArray(exercise.words) && Array.isArray(exercise.correctOrder),unit.id+' malformed ordering exercise');
+     assert.equal(exercise.words.length,exercise.correctOrder.length,unit.id+' ordering exercise length mismatch');
+    }
+   }
+  }
+ }
+ assert.equal(lessonCount,120);
+});
+
 test('pilot exercises remain text-only and do not request or reference Portuguese audio',async()=>{
  const {loader}=createPilot();
  const {units}=await loader.loadUnits('pt-BR','A1',[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]);
@@ -204,4 +243,6 @@ test('service worker precaches the Portuguese manifest and A1 pilot blocks',()=>
  assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-01-06.js'));
  assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-07-12.js'));
  assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-13-18.js'));
+ assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-19-21.js'));
+ assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-22-24.js'));
 });

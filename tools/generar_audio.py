@@ -146,8 +146,8 @@ def sha256_file(path: Path) -> str:
 
 def take_round_robin_batch(pending: dict, batch_size: int) -> tuple[dict, dict]:
     """Select a bounded, language-balanced batch and retain the remaining jobs."""
-    if not isinstance(batch_size, int) or not 1 <= batch_size <= 250:
-        raise ValueError("batch_size must be an integer between 1 and 250")
+    if not isinstance(batch_size, int) or not 1 <= batch_size <= 300:
+        raise ValueError("batch_size must be an integer between 1 and 300")
     remaining = {code: list(jobs) for code, jobs in pending.items()}
     selected = {code: [] for code in remaining}
     count = 0
@@ -176,10 +176,10 @@ def main() -> None:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--language", action="append")
     parser.add_argument("--batch-size", type=int, default=150,
-                        help="máximo de clips nuevos por ejecución (1–250)")
+                        help="máximo de clips nuevos por ejecución (1–300)")
     args = parser.parse_args()
-    if not 1 <= args.batch_size <= 250:
-        parser.error("--batch-size debe estar entre 1 y 250")
+    if not 1 <= args.batch_size <= 300:
+        parser.error("--batch-size debe estar entre 1 y 300")
     config = load_config()
     tts_config = load_tts_config()
     selected = set(args.language or ["en", "it", "fr"])

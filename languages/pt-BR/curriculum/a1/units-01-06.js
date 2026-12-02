@@ -175,6 +175,58 @@ mc(u3[5].id,'¿Qué significa embaraçada?',['embarazada','avergonzada','mexican
 mc(u3[7].id,'¿Qué palabra significa embarazada?',['grávida','embaraçada','trabalhar'],0)
 ]
 };
+
+
+const completeLessonExercises = unit => {
+ const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+ for(const lesson of unit.lessons||[]){
+  const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+  if(!ids.length) continue;
+  const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+  const prompts=new Set(exercises.map(exercise=>exercise.prompt));
+  const optionsFor=(word,key)=>{
+   const correct=word[key];
+   const distractors=[];
+   for(const candidate of unit.vocab){
+    const value=candidate[key];
+    if(value && value!==correct && !distractors.includes(value)) distractors.push(value);
+    if(distractors.length===2) break;
+   }
+   return [correct,...distractors];
+  };
+  const variants=[
+   word=>mc(word.id,'¿Qué significa «'+word.target+'»?',optionsFor(word,'esp'),0),
+   word=>mc(word.id,'¿Cómo se dice «'+word.esp+'» en portugués?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué comunica la frase «'+word.ex+'»?',optionsFor(word,'exEsp'),0),
+   word=>mc(word.id,'¿Qué palabra del vocabulario aparece en «'+word.ex+'»?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué frase contiene «'+word.target+'»?',optionsFor(word,'ex'),0),
+   word=>{
+    const lower=word.ex.toLocaleLowerCase('pt-BR');
+    const target=word.target.toLocaleLowerCase('pt-BR');
+    const position=lower.indexOf(target);
+    const cloze=position<0 ? word.ex : word.ex.slice(0,position)+'____'+word.ex.slice(position+word.target.length);
+    const prompt=position<0 ? '¿Qué término se relaciona con «'+word.esp+'»?' : 'Completa la frase: «'+cloze+'»';
+    return mc(word.id,prompt,optionsFor(word,'target'),0);
+   }
+  ];
+  let cursor=0;
+  while(exercises.length<12 && cursor<ids.length*24){
+   const word=byId.get(ids[cursor%ids.length]);
+   const variant=variants[Math.floor(cursor/ids.length)%variants.length];
+   const exercise=variant(word);
+   if(!prompts.has(exercise.prompt)){
+    exercises.push(exercise);
+    prompts.add(exercise.prompt);
+   }
+   cursor++;
+  }
+  if(exercises.length<12) throw new Error('No se pudieron completar los ejercicios de '+unit.id+' / '+lesson.title);
+  lesson.exercises=exercises;
+ }
+};
+
+const PTBR_A1_UNITS=[unit1,unit2,unit3];
+PTBR_A1_UNITS.forEach(completeLessonExercises);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1||{};

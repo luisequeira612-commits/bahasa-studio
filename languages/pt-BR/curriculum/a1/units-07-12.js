@@ -393,6 +393,58 @@ const unit12={unitNumber:12,id:'ptbr_a1_u12',title:'Unidad 12: Días de la seman
 mc(u12[0].id,'¿Qué día significa segunda-feira?',['lunes','martes','miércoles'],0),mc(u12[1].id,'¿Qué día significa terça-feira?',['lunes','martes','jueves'],1),mc(u12[2].id,'¿Qué día significa quarta-feira?',['viernes','miércoles','jueves'],1),mc(u12[3].id,'¿Qué día significa quinta-feira?',['jueves','martes','sábado'],0),mc(u12[4].id,'¿Qué día significa sexta-feira?',['miércoles','viernes','domingo'],1),mc(u12[5].id,'¿Qué significa sábado?',['domingo','sábado','viernes'],1),mc(u12[6].id,'¿Qué significa domingo?',['lunes','sábado','domingo'],2),mc(u12[7].id,'¿Qué significa semana?',['mes','semana','año'],1),mc(u12[8].id,'¿Qué significa amanhã?',['ayer','mañana (día siguiente)','hoy'],1),mc(u12[9].id,'¿Qué significa ontem?',['ayer','mañana','hoy'],0)
 ]};
 
+
+
+const completeLessonExercises = unit => {
+ const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+ for(const lesson of unit.lessons||[]){
+  const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+  if(!ids.length) continue;
+  const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+  const prompts=new Set(exercises.map(exercise=>exercise.prompt));
+  const optionsFor=(word,key)=>{
+   const correct=word[key];
+   const distractors=[];
+   for(const candidate of unit.vocab){
+    const value=candidate[key];
+    if(value && value!==correct && !distractors.includes(value)) distractors.push(value);
+    if(distractors.length===2) break;
+   }
+   return [correct,...distractors];
+  };
+  const variants=[
+   word=>mc(word.id,'¿Qué significa «'+word.target+'»?',optionsFor(word,'esp'),0),
+   word=>mc(word.id,'¿Cómo se dice «'+word.esp+'» en portugués?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué comunica la frase «'+word.ex+'»?',optionsFor(word,'exEsp'),0),
+   word=>mc(word.id,'¿Qué palabra del vocabulario aparece en «'+word.ex+'»?',optionsFor(word,'target'),0),
+   word=>mc(word.id,'¿Qué frase contiene «'+word.target+'»?',optionsFor(word,'ex'),0),
+   word=>{
+    const lower=word.ex.toLocaleLowerCase('pt-BR');
+    const target=word.target.toLocaleLowerCase('pt-BR');
+    const position=lower.indexOf(target);
+    const cloze=position<0 ? word.ex : word.ex.slice(0,position)+'____'+word.ex.slice(position+word.target.length);
+    const prompt=position<0 ? '¿Qué término se relaciona con «'+word.esp+'»?' : 'Completa la frase: «'+cloze+'»';
+    return mc(word.id,prompt,optionsFor(word,'target'),0);
+   }
+  ];
+  let cursor=0;
+  while(exercises.length<12 && cursor<ids.length*24){
+   const word=byId.get(ids[cursor%ids.length]);
+   const variant=variants[Math.floor(cursor/ids.length)%variants.length];
+   const exercise=variant(word);
+   if(!prompts.has(exercise.prompt)){
+    exercises.push(exercise);
+    prompts.add(exercise.prompt);
+   }
+   cursor++;
+  }
+  if(exercises.length<12) throw new Error('No se pudieron completar los ejercicios de '+unit.id+' / '+lesson.title);
+  lesson.exercises=exercises;
+ }
+};
+
+const PTBR_A1_UNITS=[unit4,unit5,unit6,unit7,unit8,unit9,unit10,unit11,unit12];
+PTBR_A1_UNITS.forEach(completeLessonExercises);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1||{};

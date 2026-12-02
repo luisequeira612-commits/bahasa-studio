@@ -177,43 +177,56 @@ mc(u3[7].id,'¿Qué palabra significa embarazada?',['grávida','embaraçada','tr
 };
 
 
+
+
 const completeLessonExercises = unit => {
  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+ const allParts=unit.vocab.flatMap(word=>word.target.split(/\\s*\\/\\s*/));
+ const allSpanishParts=unit.vocab.flatMap(word=>word.esp.split(/\\s*\\/\\s*/));
+ const choices=(correct,pool)=>[correct,...Array.from(new Set(pool.filter(value=>value && value!==correct))).slice(0,2)];
  for(const lesson of unit.lessons||[]){
   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
   if(!ids.length) continue;
   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
   const prompts=new Set(exercises.map(exercise=>exercise.prompt));
-  const optionsFor=(word,key)=>{
-   const correct=word[key];
-   const distractors=[];
-   for(const candidate of unit.vocab){
-    const value=candidate[key];
-    if(value && value!==correct && !distractors.includes(value)) distractors.push(value);
-    if(distractors.length===2) break;
+  const variantsFor=word=>{
+   const targetParts=word.target.split(/\\s*\\/\\s*/);
+   const spanishParts=word.esp.split(/\\s*\\/\\s*/);
+   if(targetParts.length>1 && spanishParts.length===targetParts.length){
+    const labels=['masculino singular','femenino singular','masculino plural','femenino plural'];
+    const tasks=[];
+    targetParts.forEach((part,index)=>{
+     tasks.push(mc(word.id,'¿Qué significa el artículo «'+part+'»?',choices(spanishParts[index],allSpanishParts),0));
+     tasks.push(mc(word.id,'¿Cómo se dice «'+spanishParts[index]+'» en portugués?',choices(part,allParts),0));
+     tasks.push(mc(word.id,'Selecciona el artículo '+(labels[index]||'correcto')+'.',choices(part,allParts),0));
+    });
+    return tasks;
    }
-   return [correct,...distractors];
+   const optionsFor=(key)=>choices(word[key],unit.vocab.map(candidate=>candidate[key]));
+   const lower=word.ex.toLocaleLowerCase('pt-BR');
+   const target=word.target.toLocaleLowerCase('pt-BR');
+   const position=lower.indexOf(target);
+   const cloze=position<0 ? word.ex : word.ex.slice(0,position)+'____'+word.ex.slice(position+word.target.length);
+   return [
+    mc(word.id,'¿Qué significa «'+word.target+'»?',optionsFor('esp'),0),
+    mc(word.id,'¿Cómo se dice «'+word.esp+'» en portugués?',optionsFor('target'),0),
+    mc(word.id,'¿Qué comunica la frase «'+word.ex+'»?',optionsFor('exEsp'),0),
+    mc(word.id,'¿Qué palabra del vocabulario aparece en «'+word.ex+'»?',optionsFor('target'),0),
+    mc(word.id,'¿Qué frase contiene «'+word.target+'»?',optionsFor('ex'),0),
+    mc(word.id,position<0?'¿Qué término se relaciona con «'+word.esp+'»?':'Completa la frase: «'+cloze+'»',optionsFor('target'),0),
+    mc(word.id,'¿Cuál es la traducción al español de «'+word.target+'»?',optionsFor('esp'),0),
+    mc(word.id,'¿Qué término portugués corresponde a «'+word.esp+'»?',optionsFor('target'),0),
+    mc(word.id,'Identifica el vocabulario principal de «'+word.ex+'».',optionsFor('target'),0),
+    mc(word.id,'Elige el significado correcto de «'+word.target+'» en este contexto.',optionsFor('esp'),0),
+    mc(word.id,'¿Qué expresión se practica con «'+word.ex+'»?',optionsFor('target'),0),
+    mc(word.id,'Selecciona la equivalencia de «'+word.esp+'».',optionsFor('target'),0)
+   ];
   };
-  const variants=[
-   word=>mc(word.id,'¿Qué significa «'+word.target+'»?',optionsFor(word,'esp'),0),
-   word=>mc(word.id,'¿Cómo se dice «'+word.esp+'» en portugués?',optionsFor(word,'target'),0),
-   word=>mc(word.id,'¿Qué comunica la frase «'+word.ex+'»?',optionsFor(word,'exEsp'),0),
-   word=>mc(word.id,'¿Qué palabra del vocabulario aparece en «'+word.ex+'»?',optionsFor(word,'target'),0),
-   word=>mc(word.id,'¿Qué frase contiene «'+word.target+'»?',optionsFor(word,'ex'),0),
-   word=>{
-    const lower=word.ex.toLocaleLowerCase('pt-BR');
-    const target=word.target.toLocaleLowerCase('pt-BR');
-    const position=lower.indexOf(target);
-    const cloze=position<0 ? word.ex : word.ex.slice(0,position)+'____'+word.ex.slice(position+word.target.length);
-    const prompt=position<0 ? '¿Qué término se relaciona con «'+word.esp+'»?' : 'Completa la frase: «'+cloze+'»';
-    return mc(word.id,prompt,optionsFor(word,'target'),0);
-   }
-  ];
   let cursor=0;
   while(exercises.length<12 && cursor<ids.length*24){
    const word=byId.get(ids[cursor%ids.length]);
-   const variant=variants[Math.floor(cursor/ids.length)%variants.length];
-   const exercise=variant(word);
+   const tasks=variantsFor(word);
+   const exercise=tasks[Math.floor(cursor/ids.length)%tasks.length];
    if(!prompts.has(exercise.prompt)){
     exercises.push(exercise);
     prompts.add(exercise.prompt);

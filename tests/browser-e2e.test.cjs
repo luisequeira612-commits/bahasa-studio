@@ -601,6 +601,32 @@ test('service worker serves the app after the network is disconnected', async ()
       'the body font rule from styles.css must be applied offline');
     assert.equal(offlineStyles.backgroundColor, 'rgb(255, 255, 255)',
       'the active red-and-white theme background from styles.css must be applied offline');
+
+    const offlineCurricula = await page.evaluate(async () => {
+      const courses = [
+        ['it', 'A1', 24], ['it', 'A2', 24], ['it', 'B1', 50], ['it', 'B2', 50],
+        ['fr', 'A1', 24], ['fr', 'A2', 40], ['fr', 'B1', 50], ['fr', 'B2', 50]
+      ];
+      const loaded = [];
+      for (const [language, level, unitCount] of courses) {
+        const curriculum = await CurriculumLoader.loadUnits(
+          language,
+          level,
+          Array.from({ length: unitCount }, (_, index) => index + 1)
+        );
+        loaded.push({
+          language,
+          level,
+          units: curriculum.units.length,
+          lessons: curriculum.units.reduce((count, unit) => count + (unit.lessons || []).length, 0)
+        });
+      }
+      return loaded;
+    });
+    assert.deepEqual(offlineCurricula.map(course => course.units), [24, 24, 50, 50, 24, 40, 50, 50],
+      'all Italian and French A1-B2 units must load from the service-worker cache offline');
+    assert.deepEqual(offlineCurricula.map(course => course.lessons), [120, 120, 250, 250, 120, 200, 250, 250],
+      'all Italian and French lessons must be reachable offline');
   } finally {
     await context.setOffline(false);
     await context.close();

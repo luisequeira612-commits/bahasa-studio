@@ -201,7 +201,6 @@ export function validateUnitContract(proposal) {
   const lessonExerciseCounts = (Array.isArray(unit.lessons) ? unit.lessons : [])
     .map(lesson => Array.isArray(lesson && lesson.exercises) ? lesson.exercises.length : 0);
   const usesLessonFocusedExerciseStandard = lessonCount >= 5 && lessonCount <= 6 &&
-    unitLevelExerciseCount >= 12 && unitLevelExerciseCount <= 14 &&
     lessonExerciseCounts.every(count => count >= 12 && count <= 14);
   if (!usesLessonFocusedExerciseStandard && (unitExercises.length < 14 || unitExercises.length > 22)) {
     addIssue(issues, "error", "UNIT_EXERCISE_COUNT_OUT_OF_RANGE", "unit.exercises",

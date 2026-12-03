@@ -14,16 +14,16 @@ const a1Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.j
 const a2Files=['units-01-03.js','units-04-06.js','units-07-09.js','units-10-12.js','units-13-15.js','units-16-18.js','units-19-21.js','units-22-24.js'];
 const b1Files=['units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js','units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js','units-23-24.js','units-25-26.js','units-27-28.js','units-29-30.js','units-31-32.js','units-33-34.js','units-35-36.js'];
 const blockIds=files=>files.map(file=>file.match(/units-(\d+)-(\d+)/)).map(m=>String(Number(m[1])).padStart(2,'0')+'-'+String(Number(m[2])).padStart(2,'0'));
-test('Italian B1 U35-U36 have five sequential lessons, twelve new words and sixteen varied unit exercises',()=>{
+test('Italian B1 U35-U36 have five sequential lessons, twelve new words and twelve unit exercises and twelve per lesson',()=>{
  const b1=loadLevel('b1',b1Files),units=Array.from(b1['35-36'].units);
  assert.deepEqual(units.map(u=>u.unitNumber),[35,36]);
  for(const u of units){
-  assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),22,u.id+' BS-ADS exercise contract');
+  assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),72,u.id+' BS-ADS exercise contract');
   assert.equal(new Set(u.vocab.map(w=>w.id)).size,12,u.id);
   assert.ok(u.vocab.every(w=>w.verification.status==='not_checked'&&Object.keys(w).sort().join(',')==='esp,id,target,verification'),u.id);
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();
   for(const l of u.lessons){
-   assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.ok(l.exercises.length===2,u.id+' '+l.title);
+   assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.ok(l.exercises.length===12,u.id+' '+l.title);
    for(const id of l.reviewVocabIds)assert.ok(introduced.has(id),u.id+' reviews before introduction: '+id);
    const available=new Set([...introduced,...l.vocabIds]),exercised=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId),u.id+' exercises before introduction: '+e.vocabId);

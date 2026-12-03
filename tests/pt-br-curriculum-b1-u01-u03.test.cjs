@@ -39,7 +39,7 @@ test('PT-BR B1 U1-U3 load as content while the course is selectable',async()=>{
    assert.equal(lesson.vocabIds.length,2,unit.id);
    const grammar=lesson.grammar.toLocaleLowerCase('pt-BR');
    for(const id of lesson.vocabIds){const word=unit.vocab.find(item=>item.id===id);assert.ok(word,id);assert.ok(grammar.includes(word.target.toLocaleLowerCase('pt-BR')),unit.id+' '+lesson.title+' must explain '+word.target);}
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.equal(lesson.exercises.length,12,unit.id);
   }
   for(const ex of [...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)]){
    assert.equal(ex.type,'mc',unit.id);const word=unit.vocab.find(item=>item.id===ex.vocabId);assert.ok(word,ex.vocabId);

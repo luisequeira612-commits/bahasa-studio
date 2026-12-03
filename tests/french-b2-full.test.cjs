@@ -63,13 +63,12 @@ test('French B2 U1-U50 have no exact vocabulary duplicates against A1, A2, B1 or
  assert.equal(repeated.length,0,'B2 repeats exact targets from A1/A2/B1: '+repeated.join(' | '));
  assert.equal(new Set(fresh).size,fresh.length,'French B2 U1-U50 contain exact duplicates');
 });
-test('French B2 manifest registers all fifty units in a draft without enabling the language',()=>{
+test('French B2 manifest registers all fifty units and retains its draft marker',()=>{
  const source=fs.readFileSync(path.join(root,'b2','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.fr.B2;
  assert.equal(m.totalUnits,50);
  assert.equal(m.draft,true);
  assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:50},(_,i)=>i+1));
- assert.notEqual(m.available,true);
  assert.deepEqual(Array.from(m.blocks,b=>b.id),b2Files);
 });

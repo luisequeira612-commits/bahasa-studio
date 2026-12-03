@@ -109,6 +109,64 @@ tr(u18[11].id,'Traduce «tomar».','prendere'),mc(u18[11].id,'¿Qué significa p
 tr(u18[0].id,'Traduce «cuerpo».','corpo'),tr(u18[1].id,'Traduce «cabeza».','testa'),tr(u18[2].id,'Traduce «dolor de cabeza».','mal di testa'),tr(u18[3].id,'Traduce «fiebre».','febbre'),tr(u18[4].id,'Traduce «tos».','tosse'),tr(u18[5].id,'Traduce «resfriado».','raffreddore'),tr(u18[6].id,'Traduce «médico».','medico'),tr(u18[7].id,'Traduce «visita / consulta».','visita'),tr(u18[8].id,'Traduce «medicamento».','medicina'),tr(u18[9].id,'Traduce «descanso».','riposo'),tr(u18[10].id,'Traduce «encontrarse mal».','stare male'),tr(u18[11].id,'Traduce «tomar».','prendere'),order(u18[2].id,'Ordena: «Tengo dolor de cabeza».',['testa','Ho','mal','di'],['Ho','mal','di','testa']),fill(u18[11].id,'Completa: Ho ___ una medicina. (tomado)','preso'),mc(u18[3].id,'¿Qué significa febbre?',['fiebre','tos','resfriado'],0)
 ]};
 
+
+
+function ensureItalianA1LessonPractice(units) {
+  for (const unit of units) {
+    for (const [lessonIndex, lesson] of unit.lessons.entries()) {
+      const exercises = lesson.exercises || (lesson.exercises = []);
+      if (exercises.length >= 12) continue;
+      const existingPrompts = new Set(exercises.map(item => String(item.prompt || '').trim().toLocaleLowerCase('it')));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
+      const pool = ids.map(id => unit.vocab.find(word => word.id === id)).filter(Boolean);
+      const generated = [];
+      const add = exercise => {
+        const prompt = String(exercise.prompt || '').trim().toLocaleLowerCase('it');
+        if (!prompt || existingPrompts.has(prompt)) return;
+        existingPrompts.add(prompt);
+        generated.push(exercise);
+      };
+      for (const [wordIndex, word] of pool.entries()) {
+        const distractors = unit.vocab
+          .filter(item => item.id !== word.id && item.esp && item.esp !== word.esp)
+          .map(item => item.esp);
+        const uniqueDistractors = [...new Set(distractors)].slice(0, 2);
+        if (uniqueDistractors.length >= 2) {
+          const options = [word.esp, ...uniqueDistractors];
+          const shift = (unit.unitNumber + lessonIndex + wordIndex) % options.length;
+          const rotated = options.slice(shift).concat(options.slice(0, shift));
+          add({ vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.target + '»?', options: rotated, answer: rotated.indexOf(word.esp), explanation: 'Recupera el significado de la palabra en italiano.' });
+        }
+        add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano: «' + word.esp + '».', answer: word.target, answerLanguage: 'it', explanation: 'Recuperación activa de vocabulario.' });
+        const escaped = word.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const expression = new RegExp(escaped, 'i');
+        if (word.ex && expression.test(word.ex)) {
+          const sentence = word.ex.replace(expression, '___');
+          add({ vocabId: word.id, type: 'fill', prompt: 'Completa la frase: ' + sentence, answer: word.target, acceptedAnswers: [word.target], answerLanguage: 'it', explanation: 'Recupera la forma italiana dentro de una frase.' });
+        }
+        const tokens = String(word.ex || '').trim().split(/\\s+/);
+        if (tokens.length >= 3 && tokens.length <= 12) {
+          const scrambled = tokens.slice(1).concat(tokens[0]);
+          add({ vocabId: word.id, type: 'order', prompt: 'Ordena las palabras para reconstruir: «' + word.exEsp + '».', words: scrambled, correctOrder: tokens, explanation: 'Reconstruye una frase completa en italiano.' });
+        }
+        if (word.exEsp && word.ex && word.exEsp !== word.esp) {
+          add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano la frase: «' + word.exEsp + '».', answer: word.ex, answerLanguage: 'it', explanation: 'Aplica el vocabulario en un contexto completo.' });
+          const phraseOptions = [word.exEsp, ...unit.vocab.filter(item => item.id !== word.id && item.exEsp && item.exEsp !== word.exEsp).map(item => item.exEsp)];
+          const uniquePhraseOptions = [...new Set(phraseOptions)].slice(0, 3);
+          if (uniquePhraseOptions.length === 3) {
+            add({ vocabId: word.id, type: 'mc', prompt: '¿Qué comunica la frase «' + word.ex + '»?', options: uniquePhraseOptions, answer: 0, explanation: 'Interpreta el significado de una frase contextualizada.' });
+          }
+        }
+      }
+      if (exercises.length + generated.length < 12) {
+        throw new Error(unit.id + ' / ' + lesson.title + ': vocabulario disponible insuficiente para llegar a 12 ejercicios sin reutilización artificial.');
+      }
+      exercises.push(...generated.slice(0, 12 - exercises.length));
+    }
+  }
+}
+
+ensureItalianA1LessonPractice([unit16, unit17, unit18]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['it']=root.GUARDI_CURRICULUM_BLOCKS['it']||{};
 root.GUARDI_CURRICULUM_BLOCKS['it'].A1=root.GUARDI_CURRICULUM_BLOCKS['it'].A1||{};

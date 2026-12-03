@@ -209,10 +209,41 @@
                     if (exercise.type !== 'mc' || !Array.isArray(exercise.options) ||
                         !Number.isInteger(exercise.answer) || exercise.answer < 0 ||
                         exercise.answer >= exercise.options.length) return exercise;
-                    const options = exercise.options.slice();
-                    const correct = options.splice(exercise.answer, 1)[0];
-                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % exercise.options.length;
-                    options.splice(targetIndex, 0, correct);
+                    let options = exercise.options.slice();
+                    const correct = options[exercise.answer];
+                    const normalize = value => String(value ?? '').normalize('NFD').replace(/\\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim().replace(/\\s+/g, ' ');
+                    const classify = word => {
+                        const target = normalize(word.target);
+                        const spanish = normalize(word.esp);
+                        if (/\\b(ontem|anteontem|hoje|amanha|ontem|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\\b/.test(target) ||
+                            /\\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\\b/.test(spanish)) return 'temporal';
+                        if (/\\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|embora|por isso)\\b/.test(target)) return 'connector';
+                        if (/(ar|er|ir)$/.test(target) || /(aba|avam|ava|iam|ia|ei|ou|aram|eram|iram|ando|endo|indo|asse|esse|isse)$/.test(target) ||
+                            /(ar|er|ir)$/.test(spanish) || /(aba|avam|ava|ia|ia|aron|ieron|ando|iendo)$/.test(spanish)) return 'verb';
+                        if (/(avel|ivel|oso|osa|ante|ente|ico|ica|vel)$/.test(target) ||
+                            /(able|ible|oso|osa|ante|ente|ico|ica)$/.test(spanish)) return 'adjective';
+                        return 'noun';
+                    };
+                    const correctWord = (unit.vocab || []).find(word => word.id === exercise.vocabId);
+                    if (correctWord) {
+                        const group = classify(correctWord);
+                        const candidates = (unit.vocab || []).filter(word => word.id !== correctWord.id &&
+                            classify(word) === group && normalize(word.esp) !== normalize(correct));
+                        if (candidates.length >= 2) {
+                            const seed = unit.unitNumber * 19 + lessonIndex * 7 + exerciseIndex * 5;
+                            const first = candidates[seed % candidates.length].esp;
+                            let second = candidates[(seed + 1) % candidates.length].esp;
+                            if (normalize(first) === normalize(second)) {
+                                second = candidates.find(word => normalize(word.esp) !== normalize(first)).esp;
+                            }
+                            options = [correct, first, second];
+                        }
+                    }
+                    const correctIndex = options.findIndex(option => normalize(option) === normalize(correct));
+                    if (correctIndex < 0 || new Set(options.map(normalize)).size !== options.length) return exercise;
+                    const answerValue = options.splice(correctIndex, 1)[0];
+                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % options.length;
+                    options.splice(targetIndex, 0, answerValue);
                     return { ...exercise, options, answer: targetIndex };
                 })
             }))

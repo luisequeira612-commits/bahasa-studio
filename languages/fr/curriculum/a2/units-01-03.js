@@ -51,5 +51,68 @@ v('fr_a2_u3_v11','à côté de','al lado de','La pharmacie est à côté de la b
 v('fr_a2_u3_v12','au bout de','al final de','Le café est au bout de la rue.','El café está al final de la calle.')
 ];
 const unit3={unitNumber:3,id:'fr_a2_u3',title:'Servicios del barrio y citas',desc:'Localiza servicios, consulta horarios y organiza una cita.',grammar:'On puede expresar una acción general: ici, on peut prendre rendez-vous. Prendre rendez-vous es concertar una cita; déplacer un rendez-vous cambia su hora o fecha y annuler un rendez-vous lo cancela. Près de, à côté de y au bout de sitúan lugares.',trap:'No confundas déplacer (cambiar de lugar/fecha) con annuler (cancelar); être ouvert y être fermé concuerdan con el lugar.',vocab:u3,lessons:[lesson('Lección 1: Los servicios del barrio','Identifica servicios públicos y lugares cercanos.','Le es artículo masculino; la es femenino; l\' aparece ante vocal o h muda.',[u3[0].id,u3[1].id,u3[2].id],[],[tr(u3[0],'Traduce «el barrio».',u3[0].target),mc(u3[1],u3[2].esp,u3[3].esp),fill(u3[2])]),lesson('Lección 2: Localizar un servicio','Indica dónde se encuentra un lugar.','Près de, à proximité de, à côté de y au bout de expresan relaciones espaciales.',[u3[3].id,u3[4].id],[u3[0].id,u3[2].id],[tr(u3[0],'Repasa «el barrio».',u3[0].target),tr(u3[2],'Repasa «la oficina de correos».',u3[2].target),tr(u3[3],'Traduce «la parada de autobús».',u3[3].target),mc(u3[4],u3[5].esp,u3[6].esp)]),lesson('Lección 3: Concertar una cita','Pide una cita de forma sencilla y cortés.','Prendre rendez-vous se usa para concertar; je voudrais suaviza la petición.',[u3[5].id,u3[6].id,u3[7].id],[u3[3].id,u3[4].id],[tr(u3[3],'Repasa «la parada de autobús».',u3[3].target),tr(u3[4],'Repasa «concertar una cita».',u3[4].target),tr(u3[5],'Traduce «cancelar».',u3[5].target),mc(u3[6],u3[7].esp,u3[8].esp),fill(u3[7])]),lesson('Lección 4: Cambiar o cancelar una cita','Explica que debes cambiar o cancelar una cita.','Annuler elimina la cita; déplacer cambia su fecha u hora.',[u3[8].id,u3[9].id],[u3[5].id,u3[7].id],[tr(u3[5],'Repasa «cancelar».',u3[5].target),tr(u3[7],'Repasa «estar abierto».',u3[7].target),tr(u3[8],'Traduce «estar cerrado».',u3[8].target),mc(u3[9],u3[10].esp,u3[11].esp)]),lesson('Lección 5: Horarios y disponibilidad','Pregunta si un servicio está abierto o cerrado.','Être ouvert y être fermé concuerdan con el sujeto; on peut expresa posibilidad general.',[u3[10].id,u3[11].id],[u3[8].id,u3[9].id],[tr(u3[8],'Repasa «estar cerrado».',u3[8].target),tr(u3[9],'Repasa «cerca de».',u3[9].target),tr(u3[10],'Traduce «al lado de».',u3[10].target),mc(u3[11],u3[0].esp,u3[1].esp)])],exercises:[tr(u3[0],'Traduce «el barrio».',u3[0].target),tr(u3[1],'Traduce «el ayuntamiento».',u3[1].target),tr(u3[2],'Traduce «la oficina de correos».',u3[2].target),tr(u3[3],'Traduce «la parada de autobús».',u3[3].target),mc(u3[4],u3[5].esp,u3[6].esp),mc(u3[5],u3[6].esp,u3[7].esp),mc(u3[6],u3[7].esp,u3[8].esp),fill(u3[5]),fill(u3[6]),fill(u3[9]),fill(u3[11]),order(u3[0]),order(u3[3]),order(u3[6]),order(u3[9])]};
-root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2['01-03']={units:[unit1,unit2,unit3]};
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};
+function completeFrenchA2LessonExercises(units) {
+  const types = ['mc', 'translate_es_target', 'fill', 'order'];
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
+      const words = ids.map(id => byId.get(id)).filter(Boolean);
+      for (const word of unit.vocab) {
+        if (words.length >= 4) break;
+        if (!words.some(item => item.id === word.id)) words.push(word);
+      }
+      if (!words.length) throw new Error(unit.id + ' ' + lesson.title + ': no vocabulary for lesson exercises');
+      const counts = Object.fromEntries(types.map(type => [type, exercises.filter(item => item.type === type).length]));
+      let added = 0;
+      while (exercises.length < 12 && added < 12) {
+        const type = types.slice().sort((a, b) => counts[a] - counts[b] || types.indexOf(a) - types.indexOf(b))[0];
+        const candidates = words.filter(word => !exercises.some(item => item.type === type && item.vocabId === word.id));
+        if (!candidates.length) {
+          counts[type] = 999;
+          if (types.every(item => counts[item] === 999)) break;
+          continue;
+        }
+        const word = candidates[0];
+        const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+        const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+        const sentence = word.ex || word.target;
+        const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+        const promptsByType = {
+          mc: 'Práctica A2: ¿qué significa «' + word.target + '»?',
+          translate_es_target: 'Traduce al francés la expresión «' + word.esp + '» en contexto.',
+          fill: 'Completa la expresión francesa correspondiente a «' + word.esp + '»: ___',
+          order: 'Reconstruye el ejemplo francés que expresa «' + word.esp + '».'
+        };
+        let prompt = promptsByType[type];
+        if (prompts.has(prompt)) prompt += ' (repaso de esta lección)';
+        if (prompts.has(prompt)) prompt += ' ' + word.id;
+        let exercise;
+        if (type === 'mc') {
+          exercise = {vocabId:word.id,type,prompt,options,answer:0,explanation:'Comprueba el significado del vocabulario trabajado en esta lección.'};
+        } else if (type === 'translate_es_target') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,answerLanguage:'fr',explanation:'Recupera la expresión francesa a partir de su significado en español.'};
+        } else if (type === 'fill') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con la forma francesa estudiada.'};
+        } else {
+          exercise = {vocabId:word.id,type,prompt,words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de esta lección.'};
+        }
+        exercises.push(exercise);
+        prompts.add(prompt);
+        counts[type]++;
+        added++;
+      }
+      if (exercises.length !== 12) {
+        throw new Error(unit.id + ' ' + lesson.title + ': expected 12 lesson exercises, got ' + exercises.length);
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA2LessonExercises([unit1,unit2,unit3]);
+root.GUARDI_CURRICULUM_BLOCKS.fr.A2['01-03']={units:[unit1,unit2,unit3]};
 })(typeof window!=='undefined'?window:globalThis);

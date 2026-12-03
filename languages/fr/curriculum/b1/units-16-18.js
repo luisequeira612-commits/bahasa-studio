@@ -15,7 +15,7 @@ const makeUnit=(number,title,desc,grammar,trap,vocab,defs,writing)=>{
   const orderPrompts=['Ordena las palabras para expresar ','Reconstruye una frase francesa con ','Reorganiza los elementos para expresar '];
   const writePrompts=['Redacta una frase francesa con ','Formula una frase contextualizada con ','Emplea '];
   for(let i=0;i<12;i++){
-   const mode=i%4,variation=Math.floor(i/4),vocabIndex=pool[variation%pool.length],w=vocab[vocabIndex];
+   const mode=i%4,variation=Math.floor(i/4),vocabIndex=pool[i%pool.length],w=vocab[vocabIndex];
    if(mode===0) exercises.push({vocabId:w.id,type:'translate_es_target',prompt:translatePrompts[variation]+'«'+w.esp+'».',answer:w.target,answerLanguage:'fr',explanation:'Traduce la expresión atendiendo al contexto de la lección.'});
    else if(mode===1){
     const distractors=[...new Set(vocab.filter((candidate,index)=>index!==vocabIndex&&candidate.esp!==w.esp).map(candidate=>candidate.esp))].slice(0,2);

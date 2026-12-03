@@ -180,6 +180,9 @@ jobs:
       - name: Run shared quality tests (94 files)
         if: ${{ !cancelled() }}
         run: timeout 45m npm run quality:tests:core
+      - name: Run multilingual audio integrity tests (isolated)
+        if: ${{ !cancelled() }}
+        run: timeout 15m npm run quality:tests:audio-integrity
       - name: Run Italian quality tests (38 files)
         if: ${{ !cancelled() }}
         run: timeout 45m npm run quality:tests:italian

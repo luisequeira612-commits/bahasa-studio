@@ -72,6 +72,7 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
         }
       }
 
+      // French B1: enforce 12 distinct, vocabulary-linked exercises per authored lesson.
       if (language.code === 'fr' && level === 'B1') {
         for (const unit of units) {
           const availableVocab = new Set(unit.vocab.map(word => word.id));

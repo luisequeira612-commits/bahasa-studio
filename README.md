@@ -13,11 +13,11 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
 | Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
-| Francés | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |
-| Italiano | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |
+| Francés | En preparación: audio Opus verificado; ejercicios por lección pendientes |
+| Italiano | En preparación: audio Opus verificado; ejercicios por lección pendientes |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
-Italiano y francés tienen sus cuatro niveles completos en estructura y audio. Su vocabulario continúa `not_checked`: no se ha certificado por hablantes nativos ni se afirma una certificación MCER/DELF. El audio es sintético, no una grabación de hablantes nativos.
+Italiano y francés ya tienen sus cuatro niveles estructurados y sus inventarios de audio Opus técnicamente verificados, pero todavía no se publican: falta cumplir el estándar de 12–14 ejercicios efectivos por lección. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
 
 ## Qué ofrece la aplicación
 
@@ -25,7 +25,7 @@ Italiano y francés tienen sus cuatro niveles completos en estructura y audio. S
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio sintético pregenerado para indonesio, portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés usan clips Ogg Opus descargables por nivel para estudiar sin conexión.
+- Audio sintético pregenerado para indonesio y portugués brasileño; el audio Opus de italiano y francés está técnicamente listo, pendiente de publicar los cursos cuando cumplan el estándar de ejercicios.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

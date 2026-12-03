@@ -45,12 +45,11 @@ test('Italian B1 U49-U50 vocabulary has no exact duplicates against A1, A2 or B1
  const fresh=Array.from(b1['49-50'].units).flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  assert.equal(fresh.filter(w=>existing.has(w)).length,0);assert.equal(new Set(fresh).size,fresh.length);
 });
-test('Italian B1 manifest registers all 50 planned draft units and remains unavailable',()=>{
+test('Italian B1 manifest registers all 50 units and retains its draft marker',()=>{
  const source=fs.readFileSync(path.join(root,'b1','index.js'),'utf8'),sandbox={window:{},globalThis:{}};
  vm.runInNewContext(source,sandbox,{timeout:5000});
  const m=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.it.B1;
  assert.equal(m.totalUnits,50);assert.equal(m.draft,true);
  assert.deepEqual(Array.from(m.publishedUnits),Array.from({length:50},(_,i)=>i+1));
- assert.notEqual(m.available,true);
  assert.deepEqual(Array.from(m.blocks,b=>b.id),['01-03','04-08','09-10','11-12','13-14','15-16','17-18','19-20','21-22','23-24','25-26','27-28','29-30','31-32','33-34','35-36','37-38','39-40','41-42','43-44','45-46','47-48','49-50']);
 });

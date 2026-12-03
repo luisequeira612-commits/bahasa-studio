@@ -97,7 +97,7 @@ test('reproduce el MP3 incluido aunque el dispositivo no tenga voz indonesia', (
     assert.equal(setup.createdAudio[0].playCalls, 1);
     assert.equal(setup.createdAudio[0].playbackRate, 1);
     assert.equal(setup.spoken.length, 0);
-    assert.match(setup.statuses.audioVoiceStatus.textContent, /grabaciones Piper/i);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /grabaciones incluidas/i);
 });
 
 test('si falta el MP3 y no hay voz enumerada, solicita al navegador la voz del locale activo', () => {
@@ -149,7 +149,7 @@ test('el botón de prueba reproduce una frase incluida sin exigir voces del disp
     assert.equal(setup.createdAudio.length, 1);
     assert.equal(setup.createdAudio[0].src, './audio/id/' +
         crypto.createHash('sha1').update('terima kasih', 'utf8').digest('hex').slice(0, 12) + '.mp3');
-    assert.match(setup.statuses.voiceTestStatus.textContent, /grabación Piper incluida/i);
+    assert.match(setup.statuses.voiceTestStatus.textContent, /grabación incluida/i);
 });
 
 
@@ -274,7 +274,7 @@ test('el estado de voz reconoce la biblioteca Piper del manifiesto portugués', 
     setup.engine.audioManifestLoaded = true;
     setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('olá'), { file: './audio/pt-BR/olá.mp3' });
     setup.engine.updateVoiceStatus();
-    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones Piper para portugués/i);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones incluidas para portugués/i);
 });
 
 test('el botón de prueba usa la frase portuguesa y su clip del manifiesto', () => {
@@ -354,4 +354,32 @@ test('PT-BR puede usar el locale solicitado mientras el navegador todavía no en
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].lang, 'pt-BR');
     assert.equal(setup.spoken[0].voice, null);
+});
+
+test('Italiano y francés reproducen sus clips Opus y recurren a la voz del dispositivo si falla el archivo', () => {
+    for (const item of [
+        { code: 'it', locale: 'it-IT', name: 'Italiano', phrase: 'ciao' },
+        { code: 'fr', locale: 'fr-FR', name: 'Francés', phrase: 'bonjour' }
+    ]) {
+        const voice = { name: item.name + ' device voice', lang: item.locale };
+        const language = {
+            code: item.code, locale: item.locale, name: item.name,
+            audioPath: './audio/' + item.code + '/', audioMode: 'recorded',
+            audioPolicy: 'recorded', voiceStatus: 'configured', testPhrase: item.phrase
+        };
+        const setup = createEngine({ language, voices: [voice] });
+        const id = setup.engine.hashText(item.phrase);
+        setup.engine.audioManifestLoaded = true;
+        setup.engine.audioManifest.set(item.code + ':' + id, {
+            file: './audio/' + item.code + '/' + id + '.opus'
+        });
+        assert.equal(setup.engine.speak(item.phrase), true);
+        assert.equal(setup.createdAudio.length, 1);
+        assert.equal(setup.createdAudio[0].src, './audio/' + item.code + '/' + id + '.opus');
+        assert.equal(setup.spoken.length, 0);
+        setup.createdAudio[0].fail();
+        assert.equal(setup.spoken.length, 1);
+        assert.equal(setup.spoken[0].lang, item.locale);
+        assert.equal(setup.spoken[0].voice, voice);
+    }
 });

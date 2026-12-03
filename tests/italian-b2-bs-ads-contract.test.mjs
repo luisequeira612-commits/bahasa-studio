@@ -70,9 +70,9 @@ test("BS-ADS validates Italian B2 U1-U50 in bounded ordered batches with cumulat
       assert.equal(unitReport.summary.errors, 0, JSON.stringify(unitReport.issues, null, 2));
       assert.equal(unit.lessons.length, 5);
       assert.equal(unit.exercises.length, 12);
-      assert.ok(unit.lessons.every(lesson => lesson.exercises.length === 2));
+      assert.ok(unit.lessons.every(lesson => lesson.exercises.length === 12));
       assert.equal(unit.exercises.length +
-        unit.lessons.reduce((n, lesson) => n + lesson.exercises.length, 0), 22);
+        unit.lessons.reduce((n, lesson) => n + lesson.exercises.length, 0), 72);
     }
     previous.push(...batchUnits.flatMap(unit => unit.vocab));
     validated += batchUnits.length;

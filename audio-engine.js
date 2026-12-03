@@ -144,7 +144,7 @@ window.AudioEngine = {
             Array.from(this.audioManifest.keys()).some(key => key.startsWith(manifestPrefix));
         if (language.voiceStatus === 'configured' || hasManifestAudio) {
             const active = this.selectedVoice || this.activeLanguageVoice;
-            status.textContent = 'La app incluye grabaciones para ' + languageName +
+            status.textContent = 'La app incluye grabaciones pregrabadas para ' + languageName +
                 '. Voz del dispositivo disponible como respaldo' + (active ? ': ' + active.name : '') + '.';
         } else {
             status.textContent = 'Si falta una grabación, el navegador intentará reproducir la frase en ' +

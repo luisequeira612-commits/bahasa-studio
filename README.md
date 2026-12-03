@@ -13,11 +13,11 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
 | Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
-| Francés | En desarrollo; el currículo B1 sigue en borrador y el idioma no está habilitado |
-| Italiano | En preparación; no habilitado como curso publicado |
+| Francés | Disponible: A1, A2, B1 y B2 (audio offline Opus) |
+| Italiano | Disponible: A1, A2, B1 y B2 (audio offline Opus) |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
-La lista anterior describe el estado del proyecto, no una promesa de fecha de publicación. No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
+Italiano y francés tienen sus cuatro niveles completos en estructura y audio. Su vocabulario continúa `not_checked`: no se ha certificado por hablantes nativos ni se afirma una certificación MCER/DELF. El audio es sintético, no una grabación de hablantes nativos.
 
 ## Qué ofrece la aplicación
 
@@ -25,7 +25,7 @@ La lista anterior describe el estado del proyecto, no una promesa de fecha de pu
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio sintético pregenerado para indonesio y portugués brasileño; inglés estadounidense se ofrece sin audio.
+- Audio sintético pregenerado para indonesio, portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés usan clips Ogg Opus descargables por nivel para estudiar sin conexión.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

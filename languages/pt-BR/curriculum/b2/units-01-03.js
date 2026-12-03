@@ -75,6 +75,49 @@ const unit3=makeUnit(3,'Concesión y refutación matizada','Reconoce una objeci�
 ['Lección 4: Cuestionar una interpretación','Distingue entre refutar una tesis y cuestionar sus fundamentos.','Refutar es mostrar que una afirmación no se sostiene; contestar cuestiona o impugna una decisión, criterio o argumento. La fuerza de la conclusión depende de la evidencia.',[5,6],['ptbr_a2_u10_v06']],
 ['Lección 5: Contraponer perspectivas','Organiza dos interpretaciones y delimita el alcance de cada una.','Contrapor presenta perspectivas en contraste. Ressalvado introduce una excepción o condición que debe quedar explícita para no generalizar la conclusión.',[7,8],['ptbr_a2_u27_v02','ptbr_b1_u2_v03']]
 ]);
+
+const completeLessonPractice = units => {
+ for (const unit of units) {
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  for (const lesson of unit.lessons||[]) {
+   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+   if (!ids.length) throw new Error('Lección sin vocabulario válido: '+unit.id+' / '+lesson.title);
+   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+   const prompts=new Set(exercises.map(item=>item.prompt));
+   let cursor=0;
+   while(exercises.length<12 && cursor<ids.length*10) {
+    const word=byId.get(ids[cursor%ids.length]);
+    const targetAt=word.ex.toLocaleLowerCase('pt-BR').indexOf(word.target.toLocaleLowerCase('pt-BR'));
+    const cloze=targetAt<0?null:word.ex.slice(0,targetAt)+'____'+word.ex.slice(targetAt+word.target.length);
+    const tasks=[
+     ['¿Qué significa «'+word.target+'»?','esp'],
+     ['¿Cómo se dice «'+word.esp+'» en portugués brasileño?','target'],
+     ['¿Qué comunica el ejemplo «'+word.ex+'»?','exEsp'],
+     ['¿Qué frase ilustra el uso de «'+word.target+'»?','ex'],
+     ['¿Cuál es la traducción al español de «'+word.ex+'»?','exEsp'],
+     ['¿Qué término aparece en «'+word.ex+'»?','target'],
+     [cloze?'Completa la frase: «'+cloze+'»':'¿Qué expresión se relaciona con «'+word.esp+'»?','target'],
+     ['¿Qué equivalencia en español corresponde a «'+word.target+'» en este contexto?','esp'],
+     ['Selecciona el ejemplo correcto para «'+word.target+'».','ex'],
+     ['¿Qué expresión portuguesa corresponde a «'+word.esp+'»?','target']
+    ];
+    const [prompt,key]=tasks[Math.floor(cursor/ids.length)];
+    const correct=word[key];
+    const options=[correct,...unit.vocab.map(item=>item[key]).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
+    if(!prompts.has(prompt)) {
+     exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Aplica el vocabulario y el contexto de esta lección.'});
+     prompts.add(prompt);
+    }
+    cursor++;
+   }
+   if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);
+   lesson.exercises=exercises;
+  }
+ }
+};
+
+completeLessonPractice([unit1,unit2,unit3]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2||{};

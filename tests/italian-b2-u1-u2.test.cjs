@@ -48,7 +48,7 @@ test('Italian B2 U1-U50 vocabulary has no exact duplicates against A1, A2 or B1'
  const priorTargets=new Set(previous.flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it'))));
  const fresh=allB2().flatMap(u=>u.vocab.map(w=>w.target.trim().toLocaleLowerCase('it')));
  const repeated=fresh.filter(w=>priorTargets.has(w));assert.equal(repeated.length,0,'B2 repeats exact targets from A1/A2/B1: '+repeated.join(' | '));
- assert.equal(new Set(fresh).size,fresh.length,'B2 U1-U38 contain exact duplicates');
+ assert.equal(new Set(fresh).size,fresh.length,'B2 U1-U50 contain exact duplicates');
 });
 test('Italian B2 manifest registers U1-U50 and retains its draft marker',()=>{
  const source=fs.readFileSync(path.join(root,'b2','index.js'),'utf8'),sandbox={window:{},globalThis:{}};

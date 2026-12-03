@@ -87,6 +87,10 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
   assert.equal(report.it.B1.lessonsWithin12to14, 250);
   assert.equal(report.it.B1.lessonsBelow12, 0);
   assert.equal(report.it.B1.lessonsAbove14, 0);
+  assert.equal(report.it.B2.lessons, 250);
+  assert.equal(report.it.B2.lessonsWithin12to14, 250);
+  assert.equal(report.it.B2.lessonsBelow12, 0);
+  assert.equal(report.it.B2.lessonsAbove14, 0);
   report.totals = { units: totalUnits, lessons: totalLessons, lessonsBelow12: belowStandard };
   console.log('ITALIAN_FRENCH_LESSON_EXERCISE_AUDIT=' + JSON.stringify(report));
   assert.equal(totalUnits, 312, 'Italian and French A1-B2 should contain 312 units');

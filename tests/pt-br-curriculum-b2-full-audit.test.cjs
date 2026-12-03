@@ -264,12 +264,12 @@ test('PT-BR A2-B2 lesson multiple-choice keys are evenly distributed',async()=>{
 
 test('PT-BR A2-B2 uses same-class distractors whenever a class has enough alternatives',async()=>{
  const {loader}=createPilot();
- const normalize=value=>String(value??'').normalize('NFD').replace(/\\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\\s+/g,' ');
+ const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g,' ');
  const classify=word=>{
   const target=normalize(word.target),spanish=normalize(word.esp);
-  if(/\\b(ontem|anteontem|hoje|amanha|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\\b/.test(target)||
-     /\\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\\b/.test(spanish))return 'temporal';
-  if(/\\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|por isso)\\b/.test(target))return 'connector';
+  if(/\b(ontem|anteontem|hoje|amanha|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\b/.test(target)||
+     /\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\b/.test(spanish))return 'temporal';
+  if(/\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|por isso)\b/.test(target))return 'connector';
   if(/(ar|er|ir)$/.test(target)||/(aba|avam|ava|iam|ia|ei|ou|aram|eram|iram|ando|endo|indo|asse|esse|isse)$/.test(target)||
      /(ar|er|ir)$/.test(spanish)||/(aba|avam|ava|ia|aron|ieron|ando|iendo)$/.test(spanish))return 'verb';
   if(/(avel|ivel|oso|osa|ante|ente|ico|ica|vel)$/.test(target)||/(able|ible|oso|osa|ante|ente|ico|ica)$/.test(spanish))return 'adjective';

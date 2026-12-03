@@ -173,14 +173,14 @@ test('all 40 PT-BR B2 units have complete structure, lesson coverage and valid e
     assertExercise(exercise,unit,wordById,lessonPath+'.exercises['+j+']');
     lessonExerciseIds.push(exercise.vocabId);exerciseCount++;
    }
-   assert.deepEqual([...lessonExerciseIds].sort(),[...lesson.vocabIds].sort(),lessonPath+' exercises match its two new terms');
+   assert.deepEqual([...lessonExerciseIds].sort(),[...lesson.vocabIds.flatMap(id=>Array(6).fill(id))].sort(),lessonPath+' exercises distribute six practice items across its two new terms');
    lessonCount++;
   }
   assert.deepEqual([...lessonCoverage].sort(),[...wordById.keys()].sort(),unitPath+' five lessons cover all ten new terms exactly once');
  }
  assert.equal(lessonCount,200);
  assert.equal(vocabCount,400);
- assert.equal(exerciseCount,800);
+ assert.equal(exerciseCount,2800);
  assert.equal(globalIds.size,400);
  assert.equal(globalTargets.size,400);
  assert.equal(globalExamples.size,400);

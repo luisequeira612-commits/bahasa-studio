@@ -190,9 +190,9 @@ const completeLessonExercises = unit => {
  const allSpanishParts=unit.vocab.flatMap(word=>word.esp.split(/\s*\/\s*/));
  const choices=(correct,pool)=>{
   const result=[correct];
-  const seen=new Set([normalize(correct)]);
+  const seen=new Set([normalizeOption(correct)]);
   for(const value of pool){
-   const key=normalize(value);
+   const key=normalizeOption(value);
    if(!key||seen.has(key)) continue;
    seen.add(key);
    result.push(value);

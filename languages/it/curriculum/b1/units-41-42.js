@@ -68,21 +68,26 @@ root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B1=root.GUARDI_CURRICULUM_BLOCKS.it.B1||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B1['41-42']={units:[unit41,unit42]};
 
+
 function ensureItalianB1LessonPractice(units){
  for(const unit of units){
-  const byId=new Map(unit.vocab.map(word=>[word.id,word]));const introduced=new Set();
+  const byId=new Map(unit.vocab.map(word=>[word.id,word])),vocabIndex=new Map(unit.vocab.map((word,index)=>[word.id,index]));
+  const examples=(root.GUARDI_CURRICULUM_B1_EXAMPLES||{})[unit.id]||[];
+  const contextFor=word=>{const example=examples[vocabIndex.get(word.id)]||{};return {it:word.ex||example.it||word.target,es:word.exEsp||example.es||word.esp};};
+  const introduced=new Set();
   for(const [lessonIndex,lesson] of unit.lessons.entries()){
    const exercises=lesson.exercises||(lesson.exercises=[]);if(exercises.length>12)throw new Error(unit.id+' / '+lesson.title+': more than 12 authored lesson exercises.');
-   const seen=new Set(exercises.map(item=>String(item.prompt||'').trim().toLocaleLowerCase('it'))),ids=[...new Set([...introduced,...(lesson.reviewVocabIds||[]),...(lesson.vocabIds||[])])],pool=ids.map(id=>byId.get(id)).filter(word=>word&&word.target&&word.esp&&word.ex&&word.exEsp),generated=[];
+   const seen=new Set(exercises.map(item=>String(item.prompt||'').trim().toLocaleLowerCase('it'))),ids=[...new Set([...introduced,...(lesson.reviewVocabIds||[]),...(lesson.vocabIds||[])])],pool=ids.map(id=>byId.get(id)).filter(word=>word&&word.target&&word.esp),generated=[];
    const add=item=>{const key=String(item.prompt||'').trim().toLocaleLowerCase('it');if(!key||seen.has(key))return;seen.add(key);generated.push(item);};
-   for(const [wordIndex,word] of pool.entries()){
-    const distractors=unit.vocab.filter(other=>other.id!==word.id).map(other=>other.esp),offset=(unit.unitNumber+lessonIndex+wordIndex)%Math.max(1,distractors.length),options=[word.esp,...distractors.slice(offset,offset+2)];while(options.length<3)options.push('otra expresión');
-    add({vocabId:word.id,type:'mc',prompt:'¿Qué significa «'+word.target+'» en este contexto?',options:options.slice(0,3),answer:0,explanation:'Relaciona la expresión italiana con su significado.'});
+   for(const word of pool){
+    const example=contextFor(word),distractors=unit.vocab.filter(other=>other.id!==word.id).map(other=>other.esp),options=[...new Set([word.esp,...distractors])].slice(0,3);while(options.length<3)options.push('otra expresión '+options.length);
+    add({vocabId:word.id,type:'mc',prompt:'¿Qué significa «'+word.target+'» en este contexto?',options,answer:0,explanation:'Relaciona la expresión italiana con su significado.'});
     add({vocabId:word.id,type:'translate_es_target',prompt:'Traduce al italiano: «'+word.esp+'».',answer:word.target,answerLanguage:'it',explanation:'Recuperación activa del vocabulario de la lección.'});
-    const correct=word.ex.replace(/[.!?,;:]/g,'').split(/\s+/);if(correct.length>1){let scrambled=correct.slice().reverse();if(scrambled.join(' ')===correct.join(' '))scrambled=correct.slice(1).concat(correct[0]);add({vocabId:word.id,type:'order',prompt:'Ordena la frase italiana: «'+word.exEsp+'».',words:scrambled,correctOrder:correct,explanation:'Reconstruye una frase completa con el vocabulario aprendido.'});}
-    add({vocabId:word.id,type:'write',prompt:'Escribe una frase propia con «'+word.target+'».',hint:'Usa la expresión con este significado: '+word.esp+'.',modelAnswer:word.ex,explanation:'Producción escrita guiada; el modelo es una respuesta posible.'});
-    add({vocabId:word.id,type:'translate_es_target',prompt:'Traduce al italiano la frase: «'+word.exEsp+'».',answer:word.ex,answerLanguage:'it',explanation:'Aplica el vocabulario en un contexto completo.'});
-    add({vocabId:word.id,type:'mc',prompt:'¿Qué comunica esta frase: «'+word.ex+'»?',options:[word.exEsp,...unit.vocab.filter(other=>other.id!==word.id).map(other=>other.exEsp).filter(Boolean).slice(0,2)],answer:0,explanation:'Interpreta el sentido de la frase en contexto.'});
+    const correct=String(example.it).replace(/[.!?,;:]/g,'').split(/\s+/);if(correct.length>1){let scrambled=correct.slice().reverse();if(scrambled.join(' ')===correct.join(' '))scrambled=correct.slice(1).concat(correct[0]);add({vocabId:word.id,type:'order',prompt:'Ordena la frase italiana: «'+example.es+'».',words:scrambled,correctOrder:correct,explanation:'Reconstruye una frase completa con el vocabulario aprendido.'});}
+    add({vocabId:word.id,type:'write',prompt:'Escribe una frase propia con «'+word.target+'».',hint:'Usa la expresión con este significado: '+word.esp+'.',modelAnswer:example.it,explanation:'Producción escrita guiada; el modelo es una respuesta posible.'});
+    add({vocabId:word.id,type:'translate_es_target',prompt:'Traduce al italiano la frase: «'+example.es+'».',answer:example.it,answerLanguage:'it',explanation:'Aplica el vocabulario en un contexto completo.'});
+    const contextOptions=[example.es,...unit.vocab.filter(other=>other.id!==word.id).map(other=>contextFor(other).es)].slice(0,3);
+    add({vocabId:word.id,type:'mc',prompt:'¿Qué comunica esta frase: «'+example.it+'»?',options:contextOptions,answer:0,explanation:'Interpreta el sentido de la frase en contexto.'});
    }
    if(exercises.length+generated.length<12)throw new Error(unit.id+' / '+lesson.title+': insufficient distinct practice ('+exercises.length+' existing, '+generated.length+' generated).');
    const selected=[];for(const type of ['mc','order','translate_es_target','write'])if(!exercises.some(item=>item.type===type)){const index=generated.findIndex(item=>item.type===type);if(index>=0)selected.push(generated.splice(index,1)[0]);}
@@ -95,4 +100,5 @@ function ensureItalianB1LessonPractice(units){
 
 const currentB1Block=root.GUARDI_CURRICULUM_BLOCKS.it.B1['41-42'];
 ensureItalianB1LessonPractice(currentB1Block.units);
+
 })(typeof window!=='undefined'?window:globalThis);

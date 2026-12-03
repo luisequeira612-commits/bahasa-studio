@@ -30,7 +30,7 @@ test('pt-BR A2 U28-U30 load offline with ten vocabulary entries, five lessons an
   for(const word of unit.vocab){assert.equal(word.verification.status,'not_checked',word.id);assert.ok(word.ex&&word.exEsp,word.id);}
   for(const lesson of unit.lessons){
    assert.equal(lesson.vocabIds.length,2,unit.id);for(const id of lesson.vocabIds)assert.ok(localIds.has(id),id);
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,unit.id);
    const explanation=lesson.grammar.toLocaleLowerCase('pt-BR');
    for(const id of lesson.vocabIds){const word=unit.vocab.find(item=>item.id===id);assert.ok(explanation.includes(word.target.toLocaleLowerCase('pt-BR')),unit.id+' '+lesson.title+' must explain '+word.target);}
   }

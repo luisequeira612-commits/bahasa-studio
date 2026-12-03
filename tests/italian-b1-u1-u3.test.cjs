@@ -83,7 +83,7 @@ const allB1Files=[
 test('Italian B1 has exactly twelve unique, varied exercises in all 250 lessons',()=>{
  const blocks=loadLevel('b1',allB1Files);
  const units=allB1Files.flatMap(file=>{
-  const match=file.match(/units-(\\d+)-(\\d+)/);
+  const match=file.match(/units-(\d+)-(\d+)/);
   const id=String(Number(match[1])).padStart(2,'0')+'-'+String(Number(match[2])).padStart(2,'0');
   return Array.from(blocks[id].units);
  });

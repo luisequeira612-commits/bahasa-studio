@@ -66,6 +66,7 @@ const unit33=makeUnit(33,'Privacidad y gobernanza digital','Explica mecanismos d
 ['Lección 5: Supervisar sistemas automatizados','Describe la gobernanza algorítmica y la auditoría de algoritmos.','A governança algorítmica define responsabilidades; a auditoria de algoritmos examina critérios e consequências. Ainda que um sistema automatizado seja eficiente, seus resultados precisam ser avaliados e contestáveis.',[8,9],['ptbr_a2_u28_v03','ptbr_a2_u28_v10']]
 ]);
 
+
 const completeLessonPractice = units => {
  for (const unit of units) {
   const byId=new Map(unit.vocab.map(word=>[word.id,word]));
@@ -77,28 +78,22 @@ const completeLessonPractice = units => {
    let cursor=0;
    while(exercises.length<12 && cursor<ids.length*10) {
     const word=byId.get(ids[cursor%ids.length]);
-    const targetAt=word.ex.toLocaleLowerCase('pt-BR').indexOf(word.target.toLocaleLowerCase('pt-BR'));
-    const cloze=targetAt<0?null:word.ex.slice(0,targetAt)+'____'+word.ex.slice(targetAt+word.target.length);
     const tasks=[
-     ['¿Qué significa «'+word.target+'»?','esp'],
-     ['¿Cómo se dice «'+word.esp+'» en portugués brasileño?','target'],
-     ['¿Qué comunica el ejemplo «'+word.ex+'»?','exEsp'],
-     ['¿Qué frase ilustra el uso de «'+word.target+'»?','ex'],
-     ['¿Cuál es la traducción al español de «'+word.ex+'»?','exEsp'],
-     ['¿Qué término aparece en «'+word.ex+'»?','target'],
-     [cloze?'Completa la frase: «'+cloze+'»':'¿Qué expresión se relaciona con «'+word.esp+'»?','target'],
-     ['¿Qué equivalencia en español corresponde a «'+word.target+'» en este contexto?','esp'],
-     ['Selecciona el ejemplo correcto para «'+word.target+'».','ex'],
-     ['¿Qué expresión portuguesa corresponde a «'+word.esp+'»?','target']
+     '¿Qué significa «'+word.target+'»?',
+     '¿Cuál es la equivalencia en español de «'+word.target+'»?',
+     'En este contexto, ¿qué significa «'+word.target+'»?',
+     '¿Qué interpretación en español corresponde a «'+word.target+'»?',
+     'Selecciona el significado correcto de «'+word.target+'».',
+     '¿Cómo interpretarías «'+word.target+'» en español?',
+     'En «'+word.ex+'», ¿qué sentido tiene «'+word.target+'»?',
+     '¿Qué traducción al español corresponde a «'+word.target+'» en el ejemplo?',
+     'Identifica el significado de «'+word.target+'» en esta frase: «'+word.ex+'»',
+     '¿Cuál opción resume el significado de «'+word.target+'»?'
     ];
-    const [prompt,key]=tasks[Math.floor(cursor/ids.length)];
-    const correct=word[key];
-    const options=[correct,...unit.vocab.map(item=>item[key]).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    const prompt=tasks[Math.floor(cursor/ids.length)],correct=word.esp;
+    const options=[correct,...unit.vocab.map(item=>item.esp).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
     if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
-    if(!prompts.has(prompt)) {
-     exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Aplica el vocabulario y el contexto de esta lección.'});
-     prompts.add(prompt);
-    }
+    if(!prompts.has(prompt)) {exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Interpreta el significado del término portugués dentro de su contexto.'});prompts.add(prompt);}
     cursor++;
    }
    if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);

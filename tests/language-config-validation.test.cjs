@@ -92,3 +92,17 @@ test('Brazilian Portuguese declares recorded Piper audio and a validated pt-PT f
     assert.ok(invalid.errors.includes('audioMode_invalid'));
     assert.ok(invalid.errors.includes('voiceFallbackLocales_invalid'));
 });
+
+test('Italiano y francés están disponibles con audio Opus grabado y frase de prueba', () => {
+    const manager = createManager();
+    for (const [code, phrase] of [['it', 'ciao'], ['fr', 'bonjour']]) {
+        const language = manager.getLanguage(code);
+        assert.equal(language.available, true, code);
+        assert.equal(manager.isAvailable(code), true, code);
+        assert.equal(language.audioPolicy, 'recorded', code);
+        assert.equal(language.audioMode, 'recorded', code);
+        assert.equal(language.voiceStatus, 'configured', code);
+        assert.equal(language.testPhrase, phrase, code);
+        assert.equal(language.audioPath, './audio/' + code + '/', code);
+    }
+});

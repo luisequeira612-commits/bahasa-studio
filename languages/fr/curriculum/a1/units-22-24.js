@@ -4,7 +4,7 @@ const v=(id,target,esp,ex)=>({id,target,esp,ex,verification:{status:'not_checked
 const tr=(w,prompt,answer)=>({vocabId:w.id,type:'translate_es_target',prompt,answer,answerLanguage:'fr',explanation:'Traduce al francés.'});
 const mc=(w)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa '+w.target+'?',options:[w.esp,'casa','agua'],answer:0,explanation:'Práctica de vocabulario.'});
 const fill=(w,prompt)=>({vocabId:w.id,type:'fill',prompt,answer:w.target,acceptedAnswers:[w.target],answerLanguage:'fr',explanation:'Completa con el término adecuado.'});
-const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?,;:]/g,'').split(' ');return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
+const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?,;:]/g,'').trim().split(/\s+/).filter(Boolean);return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 function buildLessons(u,t,fillPrompt){return [
 lesson('Lección 1: '+t[0][0],t[0][1],t[0][2],u.slice(0,3).map(w=>w.id),[],[tr(u[0],'Traduce «'+u[0].esp+'».',u[0].target),mc(u[1]),tr(u[2],'Traduce «'+u[2].esp+'».',u[2].target)]),

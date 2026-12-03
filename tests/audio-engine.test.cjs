@@ -292,20 +292,23 @@ test('el botón de prueba usa la frase portuguesa y su clip del manifiesto', () 
 });
 
 
-test('PT-BR con audioMode speechSynthesis prioriza pt-BR y no intenta MP3', () => {
+test('PT-BR con audioMode recorded prioriza el MP3 y conserva la voz del dispositivo como respaldo', () => {
     const preferred = { name: 'Brazilian Portuguese', lang: 'pt-BR' };
     const fallback = { name: 'European Portuguese', lang: 'pt-PT' };
     const language = {
         code: 'pt-BR', locale: 'pt-BR', name: 'Portugués de Brasil',
-        audioPath: './audio/pt-BR/', audioMode: 'speechSynthesis',
-        voiceFallbackLocales: ['pt-PT'], testPhrase: 'olá'
+        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioPolicy: 'recorded',
+        voiceStatus: 'configured', voiceFallbackLocales: ['pt-PT'], testPhrase: 'olá'
     };
     const setup = createEngine({ language, voices: [fallback, preferred] });
+    setup.engine.audioManifestLoaded = true;
+    setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('bom dia'), {
+        file: './audio/pt-BR/manifest-bom-dia.mp3'
+    });
     assert.equal(setup.engine.speak('bom dia'), true);
-    assert.equal(setup.createdAudio.length, 0);
-    assert.equal(setup.spoken.length, 1);
-    assert.equal(setup.spoken[0].lang, 'pt-BR');
-    assert.equal(setup.spoken[0].voice, preferred);
+    assert.equal(setup.createdAudio.length, 1);
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/manifest-bom-dia.mp3');
+    assert.equal(setup.spoken.length, 0);
     assert.equal(setup.engine.activeLanguageVoice, preferred);
 });
 

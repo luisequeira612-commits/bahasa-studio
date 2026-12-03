@@ -28,7 +28,9 @@ test('Italian A1 U22-U24 contain five explicit lessons and 12 new unverified voc
   const introduced=new Set();
   for(const [i,lesson] of unit.lessons.entries()){
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar);
-   assert.ok(lesson.exercises.length>=3,unit.id+' lesson '+(i+1));
+   assert.ok(lesson.exercises.length>=12&&lesson.exercises.length<=14,unit.id+' lesson '+(i+1)+' must have 12-14 exercises');
+   assert.equal(new Set(lesson.exercises.map(x=>String(x.prompt||'').trim().toLocaleLowerCase('it'))).size,lesson.exercises.length,unit.id+' lesson '+(i+1)+' must not repeat prompts');
+   assert.deepEqual([...new Set(lesson.exercises.map(x=>x.type))].sort(),['fill','mc','order','translate_es_target'],unit.id+' lesson '+(i+1)+' must use four practice types');
    for(const id of lesson.vocabIds)assert.ok(unit.vocab.some(x=>x.id===id),id);
    for(const id of lesson.reviewVocabIds||[]){const match=id.match(/^it_a1_u(\d+)_v\d{2}$/);assert.ok(match,'review ID must use the Italian A1 vocabulary format: '+id);assert.ok(Number(match[1])<unit.unitNumber,'review must come from an earlier unit: '+id);assert.ok(!id.startsWith(unit.id+'_v'),'review cannot reuse current-unit vocabulary: '+id);}
    const available=new Set([...introduced,...lesson.vocabIds,...(lesson.reviewVocabIds||[])]);

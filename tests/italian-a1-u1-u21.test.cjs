@@ -27,7 +27,9 @@ test('Italian A1 U1-U21 have five explicit lessons, ordered vocabulary and four 
   const introduced=new Set();
   for(const [i,lesson] of unit.lessons.entries()){
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar);
-   assert.ok(lesson.exercises.length>=3,unit.id+' lesson '+(i+1));
+   assert.ok(lesson.exercises.length>=12&&lesson.exercises.length<=14,unit.id+' lesson '+(i+1)+' must have 12-14 exercises');
+   assert.equal(new Set(lesson.exercises.map(x=>String(x.prompt||'').trim().toLocaleLowerCase('it'))).size,lesson.exercises.length,unit.id+' lesson '+(i+1)+' must not repeat prompts');
+   assert.deepEqual([...new Set(lesson.exercises.map(x=>x.type))].sort(),['fill','mc','order','translate_es_target'],unit.id+' lesson '+(i+1)+' must use four practice types');
    for(const id of lesson.vocabIds||[]){assert.ok(ids.has(id),id);assert.ok(!introduced.has(id),id);}
    for(const id of lesson.reviewVocabIds||[])assert.ok(previous.has(id)||introduced.has(id),unit.id+' premature review '+id);
    const available=new Set([...previous,...introduced,...(lesson.vocabIds||[])]);

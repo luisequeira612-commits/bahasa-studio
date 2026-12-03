@@ -37,7 +37,7 @@ async function loadLevel(language, level) {
 
 function normalizeOrderToken(value) {
   return typeof value === 'string'
-    ? value.normalize('NFC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase()
+    ? value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase()
     : '';
 }
 

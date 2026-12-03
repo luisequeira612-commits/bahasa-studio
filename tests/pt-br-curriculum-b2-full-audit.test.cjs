@@ -260,3 +260,40 @@ test('PT-BR A2-B2 lesson multiple-choice keys are evenly distributed',async()=>{
   }
  }
 });
+
+
+test('PT-BR A2-B2 uses same-class distractors whenever a class has enough alternatives',async()=>{
+ const {loader}=createPilot();
+ const normalize=value=>String(value??'').normalize('NFD').replace(/\\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim().replace(/\\s+/g,' ');
+ const classify=word=>{
+  const target=normalize(word.target),spanish=normalize(word.esp);
+  if(/\\b(ontem|anteontem|hoje|amanha|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\\b/.test(target)||
+     /\\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\\b/.test(spanish))return 'temporal';
+  if(/\\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|por isso)\\b/.test(target))return 'connector';
+  if(/(ar|er|ir)$/.test(target)||/(aba|avam|ava|iam|ia|ei|ou|aram|eram|iram|ando|endo|indo|asse|esse|isse)$/.test(target)||
+     /(ar|er|ir)$/.test(spanish)||/(aba|avam|ava|ia|aron|ieron|ando|iendo)$/.test(spanish))return 'verb';
+  if(/(avel|ivel|oso|osa|ante|ente|ico|ica|vel)$/.test(target)||/(able|ible|oso|osa|ante|ente|ico|ica)$/.test(spanish))return 'adjective';
+  return 'noun';
+ };
+ let eligible=0,matched=0;
+ for(const [level,count] of [['A2',30],['B1',36],['B2',40]]){
+  const {units}=await loader.loadUnits('pt-BR',level,Array.from({length:count},(_,i)=>i+1));
+  for(const unit of units)for(const lesson of unit.lessons)for(const exercise of lesson.exercises){
+   if(exercise.type!=='mc')continue;
+   const correctWord=unit.vocab.find(word=>word.id===exercise.vocabId);
+   assert.ok(correctWord,level+'.U'+unit.unitNumber+' MC must reference vocabulary');
+   assert.equal(exercise.options.length,3);
+   assert.equal(new Set(exercise.options.map(normalize)).size,3);
+   const group=classify(correctWord);
+   const candidates=new Set(unit.vocab.filter(word=>word.id!==correctWord.id&&classify(word)===group&&normalize(word.esp)!==normalize(correctWord.esp)).map(word=>normalize(word.esp)));
+   if(candidates.size>=2){
+    eligible++;
+    const distractors=exercise.options.filter((option,index)=>index!==exercise.answer).map(normalize);
+    assert.ok(distractors.every(option=>candidates.has(option)),level+'.U'+unit.unitNumber+' '+lesson.title+' should use same-class distractors for '+correctWord.target);
+    matched++;
+   }
+  }
+ }
+ assert.ok(eligible>0,'The curriculum should include cases with at least two same-class distractors');
+ assert.equal(matched,eligible,'Every eligible MC question should use same-class distractors');
+});

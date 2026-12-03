@@ -75,6 +75,44 @@ const unit12=makeUnit(12,'Comparación matizada','Expresa diferencias de grado, 
 ['Lección 4: Evitar clasificaciones exageradas','Matiza una descripción y niega que una solución alcance el grado esperado.','Mais do que propriamente corrige una clasificación demasiado fuerte; longe de ser niega que el elemento cumpla una expectativa o categoría.',[5,6],['ptbr_a2_u23_v07','ptbr_a2_u23_v08']],
 ['Lección 5: Comparar distribución y proporción','Describe una distribución desigual y distingue crecimiento absoluto de crecimiento proporcional.','De forma desigual señala una distribución no uniforme; não na mesma proporção indica que dos variaciones no mantienen una relación cuantitativa equivalente.',[7,9],['ptbr_a2_u23_v09','ptbr_a2_u23_v10']]
 ]);
+
+
+const completeLessonPractice = units => {
+ for (const unit of units) {
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  for (const lesson of unit.lessons||[]) {
+   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+   if (!ids.length) throw new Error('Lección sin vocabulario válido: '+unit.id+' / '+lesson.title);
+   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+   const prompts=new Set(exercises.map(item=>item.prompt));
+   let cursor=0;
+   while(exercises.length<12 && cursor<ids.length*10) {
+    const word=byId.get(ids[cursor%ids.length]);
+    const tasks=[
+     '¿Qué significa «'+word.target+'»?',
+     '¿Cuál es la equivalencia en español de «'+word.target+'»?',
+     'En este contexto, ¿qué significa «'+word.target+'»?',
+     '¿Qué interpretación en español corresponde a «'+word.target+'»?',
+     'Selecciona el significado correcto de «'+word.target+'».',
+     '¿Cómo interpretarías «'+word.target+'» en español?',
+     'En «'+word.ex+'», ¿qué sentido tiene «'+word.target+'»?',
+     '¿Qué traducción al español corresponde a «'+word.target+'» en el ejemplo?',
+     'Identifica el significado de «'+word.target+'» en esta frase: «'+word.ex+'»',
+     '¿Cuál opción resume el significado de «'+word.target+'»?'
+    ];
+    const prompt=tasks[Math.floor(cursor/ids.length)],correct=word.esp;
+    const options=[correct,...unit.vocab.map(item=>item.esp).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
+    if(!prompts.has(prompt)) {exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Interpreta el significado del término portugués dentro de su contexto.'});prompts.add(prompt);}
+    cursor++;
+   }
+   if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);
+   lesson.exercises=exercises;
+  }
+ }
+};
+
+completeLessonPractice([unit10,unit11,unit12]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2||{};

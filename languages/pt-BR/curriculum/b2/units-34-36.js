@@ -76,6 +76,44 @@ const unit36=makeUnit(36,'Consumo, finanzas y decisiones','Compara decisiones ec
 ['Inversiones y riesgo','Explicar la diversificación y el riesgo de impago.','A diversificação de carteira distribuye recursos entre activos distintos; o risco de inadimplência estima la posibilidad de que una obligación no sea pagada.',[4,9],review],
 ['Ingresos y capacidad de pago','Relacionar poder adquisitivo y compromisos financieros.','O poder de compra cambia cuando los precios crecen más que los ingresos; a taxa de comprometimento da renda muestra qué parte del presupuesto ya está comprometida.',[6,8],review]
 ]);
+
+
+const completeLessonPractice = units => {
+ for (const unit of units) {
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  for (const lesson of unit.lessons||[]) {
+   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+   if (!ids.length) throw new Error('Lección sin vocabulario válido: '+unit.id+' / '+lesson.title);
+   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+   const prompts=new Set(exercises.map(item=>item.prompt));
+   let cursor=0;
+   while(exercises.length<12 && cursor<ids.length*10) {
+    const word=byId.get(ids[cursor%ids.length]);
+    const tasks=[
+     '¿Qué significa «'+word.target+'»?',
+     '¿Cuál es la equivalencia en español de «'+word.target+'»?',
+     'En este contexto, ¿qué significa «'+word.target+'»?',
+     '¿Qué interpretación en español corresponde a «'+word.target+'»?',
+     'Selecciona el significado correcto de «'+word.target+'».',
+     '¿Cómo interpretarías «'+word.target+'» en español?',
+     'En «'+word.ex+'», ¿qué sentido tiene «'+word.target+'»?',
+     '¿Qué traducción al español corresponde a «'+word.target+'» en el ejemplo?',
+     'Identifica el significado de «'+word.target+'» en esta frase: «'+word.ex+'»',
+     '¿Cuál opción resume el significado de «'+word.target+'»?'
+    ];
+    const prompt=tasks[Math.floor(cursor/ids.length)],correct=word.esp;
+    const options=[correct,...unit.vocab.map(item=>item.esp).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
+    if(!prompts.has(prompt)) {exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Interpreta el significado del término portugués dentro de su contexto.'});prompts.add(prompt);}
+    cursor++;
+   }
+   if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);
+   lesson.exercises=exercises;
+  }
+ }
+};
+
+completeLessonPractice([unit34,unit35,unit36]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2||{};

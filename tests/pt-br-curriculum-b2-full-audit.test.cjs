@@ -155,7 +155,7 @@ test('all 40 PT-BR B2 units have complete structure, lesson coverage and valid e
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar,lessonPath+' metadata');
    assert.equal(lesson.vocabIds.length,2,lessonPath+' new vocabulary count');
    assert.equal(new Set(lesson.vocabIds).size,2,lessonPath+' distinct new vocabulary');
-   assert.equal(lesson.exercises.length,2,lessonPath+' exercise count');
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,lessonPath+' exercise count');
    for(const id of lesson.vocabIds){
     const word=wordById.get(id);
     assert.ok(word,lessonPath+' missing new vocabulary '+id);
@@ -173,14 +173,14 @@ test('all 40 PT-BR B2 units have complete structure, lesson coverage and valid e
     assertExercise(exercise,unit,wordById,lessonPath+'.exercises['+j+']');
     lessonExerciseIds.push(exercise.vocabId);exerciseCount++;
    }
-   assert.deepEqual([...lessonExerciseIds].sort(),[...lesson.vocabIds].sort(),lessonPath+' exercises match its two new terms');
+   assert.deepEqual([...lessonExerciseIds].sort(),[...lesson.vocabIds.flatMap(id=>Array(6).fill(id))].sort(),lessonPath+' exercises distribute six practice items across its two new terms');
    lessonCount++;
   }
   assert.deepEqual([...lessonCoverage].sort(),[...wordById.keys()].sort(),unitPath+' five lessons cover all ten new terms exactly once');
  }
  assert.equal(lessonCount,200);
  assert.equal(vocabCount,400);
- assert.equal(exerciseCount,800);
+ assert.equal(exerciseCount,2800);
  assert.equal(globalIds.size,400);
  assert.equal(globalTargets.size,400);
  assert.equal(globalExamples.size,400);

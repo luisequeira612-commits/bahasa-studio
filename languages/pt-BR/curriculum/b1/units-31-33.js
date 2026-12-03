@@ -65,6 +65,44 @@ const unit33=makeUnit(33,'Privacidad y gobernanza digital','Explica mecanismos d
 ['Lección 4: Definir límites de almacenamiento y seguimiento','Explica la retención de datos y el seguimiento del comportamiento.','A retenção de dados estabelece um prazo de armazenamento; o rastreamento comportamental registra padrões de atividade. Para evitar usos excessivos, as organizações precisam justificar a finalidade e o período de conservação.',[7,6],['ptbr_a2_u28_v02','ptbr_a2_u28_v09']],
 ['Lección 5: Supervisar sistemas automatizados','Describe la gobernanza algorítmica y la auditoría de algoritmos.','A governança algorítmica define responsabilidades; a auditoria de algoritmos examina critérios e consequências. Ainda que um sistema automatizado seja eficiente, seus resultados precisam ser avaliados e contestáveis.',[8,9],['ptbr_a2_u28_v03','ptbr_a2_u28_v10']]
 ]);
+
+
+const completeLessonPractice = units => {
+ for (const unit of units) {
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  for (const lesson of unit.lessons||[]) {
+   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+   if (!ids.length) throw new Error('Lección sin vocabulario válido: '+unit.id+' / '+lesson.title);
+   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+   const prompts=new Set(exercises.map(item=>item.prompt));
+   let cursor=0;
+   while(exercises.length<12 && cursor<ids.length*10) {
+    const word=byId.get(ids[cursor%ids.length]);
+    const tasks=[
+     '¿Qué significa «'+word.target+'»?',
+     '¿Cuál es la equivalencia en español de «'+word.target+'»?',
+     'En este contexto, ¿qué significa «'+word.target+'»?',
+     '¿Qué interpretación en español corresponde a «'+word.target+'»?',
+     'Selecciona el significado correcto de «'+word.target+'».',
+     '¿Cómo interpretarías «'+word.target+'» en español?',
+     'En «'+word.ex+'», ¿qué sentido tiene «'+word.target+'»?',
+     '¿Qué traducción al español corresponde a «'+word.target+'» en el ejemplo?',
+     'Identifica el significado de «'+word.target+'» en esta frase: «'+word.ex+'»',
+     '¿Cuál opción resume el significado de «'+word.target+'»?'
+    ];
+    const prompt=tasks[Math.floor(cursor/ids.length)],correct=word.esp;
+    const options=[correct,...unit.vocab.map(item=>item.esp).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
+    if(!prompts.has(prompt)) {exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Interpreta el significado del término portugués dentro de su contexto.'});prompts.add(prompt);}
+    cursor++;
+   }
+   if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);
+   lesson.exercises=exercises;
+  }
+ }
+};
+
+completeLessonPractice([unit31,unit32,unit33]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B1=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B1||{};

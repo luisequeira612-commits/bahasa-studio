@@ -30,7 +30,7 @@ test('Italian B1 U4-U8 contain five lessons, twelve new vocabulary entries and s
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();
   for(const l of u.lessons){
    assert.ok(l.title&&l.objective&&l.grammar,u.id);
-   assert.ok(l.exercises.length>=3,u.id+' '+l.title);
+   assert.equal(l.exercises.length,12,u.id+' '+l.title);
    for(const id of l.vocabIds)assert.ok(ids.has(id),id);
    for(const id of l.reviewVocabIds)assert.ok(introduced.has(id),u.id+' reviews before introduction: '+id);
    const available=new Set([...introduced,...l.vocabIds]);

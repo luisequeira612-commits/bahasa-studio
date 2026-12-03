@@ -104,6 +104,11 @@ function ensureItalianB1LessonPractice(units){
    if(exercises.length!==12)throw new Error(unit.id+' / '+lesson.title+': expected 12 exercises, received '+exercises.length+'.');
    for(const id of lesson.vocabIds||[])introduced.add(id);
   }
+  const unitExercisePrompts=new Set((unit.exercises||[]).map(item=>String(item.prompt||'').trim().toLocaleLowerCase('it')));
+  for(const [lessonIndex,lesson] of unit.lessons.entries())for(const exercise of lesson.exercises||[]){
+   const prompt=String(exercise.prompt||'').trim().toLocaleLowerCase('it');
+   if(prompt&&unitExercisePrompts.has(prompt))exercise.prompt='Lección '+(lessonIndex+1)+' · '+exercise.prompt;
+  }
  }
 }
 

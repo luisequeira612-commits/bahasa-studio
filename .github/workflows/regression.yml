@@ -9,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -176,9 +177,15 @@ jobs:
             docs/CURRICULUM_LINT_SUPPRESSIONS.md
           if-no-files-found: ignore
           retention-days: 14
-      - name: Run local quality tests
+      - name: Run shared quality tests (94 files)
         if: ${{ !cancelled() }}
-        run: npm run quality:tests
+        run: timeout 45m npm run quality:tests:core
+      - name: Run Italian quality tests (38 files)
+        if: ${{ !cancelled() }}
+        run: timeout 45m npm run quality:tests:italian
+      - name: Run French quality tests (39 files)
+        if: ${{ !cancelled() }}
+        run: timeout 45m npm run quality:tests:french
       - name: Run BS-ADS autonomous loop and GitHub snapshot tests
         if: ${{ !cancelled() }}
         run: node --test tests/autonomous-loop.test.mjs tests/autonomous-github-snapshot.test.mjs

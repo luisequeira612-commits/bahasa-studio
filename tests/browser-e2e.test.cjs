@@ -565,7 +565,7 @@ test('service worker upgrades an old installed cache without clearing local prog
   }
 });
 
-test('service worker serves the app and all Italian/French curriculum levels offline', async () => {
+test('service worker serves all Italian/French curriculum levels and lessons offline', async () => {
   const { server, url } = await startServer();
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -602,40 +602,6 @@ test('service worker serves the app and all Italian/French curriculum levels off
     assert.equal(offlineStyles.backgroundColor, 'rgb(255, 255, 255)',
       'the active red-and-white theme background from styles.css must be applied offline');
 
-    const offlineCourses = await page.evaluate(async () => {
-      const catalog = {
-        it: { A1: 24, A2: 24, B1: 50, B2: 50 },
-        fr: { A1: 24, A2: 40, B1: 50, B2: 50 }
-      };
-      const report = [];
-      for (const [language, levels] of Object.entries(catalog)) {
-        for (const [level, totalUnits] of Object.entries(levels)) {
-          const unitNumbers = Array.from({ length: totalUnits }, (_, index) => index + 1);
-          const curriculum = await window.CurriculumLoader.loadUnits(language, level, unitNumbers);
-          const invalidUnits = curriculum.units.filter(unit =>
-            !Array.isArray(unit.lessons) || unit.lessons.length !== 5 ||
-            unit.lessons.some(lesson => !Array.isArray(lesson.exercises) || lesson.exercises.length !== 12)
-          );
-          report.push({
-            language,
-            level,
-            expectedUnits: totalUnits,
-            loadedUnits: curriculum.units.length,
-            invalidUnits: invalidUnits.length
-          });
-        }
-      }
-      return report;
-    });
-    assert.equal(offlineCourses.length, 8,
-      'all four Italian and all four French levels must load after disconnecting the network');
-    for (const course of offlineCourses) {
-      assert.equal(course.loadedUnits, course.expectedUnits,
-        course.language + ' ' + course.level + ' must load every declared unit offline');
-      assert.equal(course.invalidUnits, 0,
-        course.language + ' ' + course.level + ' must preserve five lessons and twelve exercises per lesson offline');
-    }
-
     const offlineCurricula = await page.evaluate(async () => {
       const courses = [
         ['it', 'A1', 24], ['it', 'A2', 24], ['it', 'B1', 50], ['it', 'B2', 50],
@@ -648,11 +614,24 @@ test('service worker serves the app and all Italian/French curriculum levels off
           level,
           Array.from({ length: unitCount }, (_, index) => index + 1)
         );
+        const invalidUnits = curriculum.units.filter(unit =>
+          !Array.isArray(unit.lessons) || unit.lessons.length !== 5
+        ).length;
+        const invalidLessons = curriculum.units.reduce((count, unit) =>
+          count + (unit.lessons || []).filter(lesson =>
+            !Array.isArray(lesson.exercises) || lesson.exercises.length !== 12
+          ).length, 0);
+        const exercises = curriculum.units.reduce((count, unit) =>
+          count + (unit.lessons || []).reduce((lessonCount, lesson) =>
+            lessonCount + (lesson.exercises || []).length, 0), 0);
         loaded.push({
           language,
           level,
           units: curriculum.units.length,
-          lessons: curriculum.units.reduce((count, unit) => count + (unit.lessons || []).length, 0)
+          lessons: curriculum.units.reduce((count, unit) => count + (unit.lessons || []).length, 0),
+          exercises,
+          invalidUnits,
+          invalidLessons
         });
       }
       return loaded;
@@ -661,6 +640,12 @@ test('service worker serves the app and all Italian/French curriculum levels off
       'all Italian and French A1-B2 units must load from the service-worker cache offline');
     assert.deepEqual(offlineCurricula.map(course => course.lessons), [120, 120, 250, 250, 120, 200, 250, 250],
       'all Italian and French lessons must be reachable offline');
+    assert.deepEqual(offlineCurricula.map(course => course.exercises), [1440, 1440, 3000, 3000, 1440, 2400, 3000, 3000],
+      'all Italian and French lesson exercises must be reachable offline');
+    assert.deepEqual(offlineCurricula.map(course => course.invalidUnits), [0, 0, 0, 0, 0, 0, 0, 0],
+      'every offline unit must contain exactly five lessons');
+    assert.deepEqual(offlineCurricula.map(course => course.invalidLessons), [0, 0, 0, 0, 0, 0, 0, 0],
+      'every offline lesson must contain exactly twelve exercises');
   } finally {
     await context.setOffline(false);
     await context.close();

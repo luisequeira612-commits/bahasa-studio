@@ -474,17 +474,17 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.ok(currentProgress.includes('A1 · ' + levelChipPercent + ' completado'),
       'language sheet and level chip must use the same active-course progress');
     assert.deepEqual(await page.locator('#studyLanguageUpcomingList .language-picker-name strong').allTextContents(),
-      ['Italiano', 'Francés', 'Alemán', 'Neerlandés', 'Ruso', 'Japonés', 'Coreano']);
+      ['Alemán', 'Neerlandés', 'Ruso', 'Japonés', 'Coreano']);
     assert.equal(await page.locator('#studyLanguageAvailableSection').isHidden(), false,
-      'Disponibles appears when English, Indonesian and Brazilian Portuguese are ready');
+      'Disponibles appears when the published language catalog is ready');
     assert.deepEqual(await page.locator('#studyLanguageAvailableList .language-picker-name strong').allTextContents(),
-      ['Portugués', 'Inglés', 'Indonesio']);
-    assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-row').count(), 7);
+      ['Portugués', 'Inglés', 'Italiano', 'Francés', 'Indonesio']);
+    assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-row').count(), 5);
     assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-row button').count(), 0,
       'upcoming languages must not be interactive buttons');
     assert.equal(await page.locator('#studyLanguageUpcomingList input[type=radio]').count(), 0,
       'upcoming languages must not look like radio options');
-    assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-soon').count(), 7);
+    assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-soon').count(), 5);
     assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-soon').first().innerText(), 'Pronto');
 
     await page.locator('.learning-sheet-close[aria-label="Cerrar selector de idioma"]').click();

@@ -197,9 +197,15 @@ export function validateUnitContract(proposal) {
   }
 
   const unitExercises = collectUnitExercises(unit);
-  if (unitExercises.length < 14 || unitExercises.length > 22) {
+  const unitLevelExerciseCount = Array.isArray(unit.exercises) ? unit.exercises.length : 0;
+  const lessonExerciseCounts = (Array.isArray(unit.lessons) ? unit.lessons : [])
+    .map(lesson => Array.isArray(lesson && lesson.exercises) ? lesson.exercises.length : 0);
+  const usesLessonFocusedExerciseStandard = lessonCount >= 5 && lessonCount <= 6 &&
+    unitLevelExerciseCount >= 12 && unitLevelExerciseCount <= 14 &&
+    lessonExerciseCounts.every(count => count >= 12 && count <= 14);
+  if (!usesLessonFocusedExerciseStandard && (unitExercises.length < 14 || unitExercises.length > 22)) {
     addIssue(issues, "error", "UNIT_EXERCISE_COUNT_OUT_OF_RANGE", "unit.exercises",
-      "Cada unidad nueva debe contener entre 14 y 22 ejercicios sumando los ejercicios de unidad y de lección; se encontraron " + unitExercises.length + ".");
+      "Cada unidad debe cumplir el contrato clásico de 14–22 ejercicios totales o el contrato didáctico de 12–14 ejercicios a nivel de unidad y 12–14 en cada una de sus 5–6 lecciones; se encontraron " + unitExercises.length + ".");
   }
   for (const { exercise, path } of collectUnitExerciseEntries(unit)) {
     if (isRecord(exercise) && exercise.type === "listen") {

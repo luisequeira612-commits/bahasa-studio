@@ -50,6 +50,61 @@
     ]
   },
   {
+    "id": "069826617420",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Aujourd’hui, je travaille.",
+    "file": "./audio/fr/069826617420.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "084c402a1ca4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "ici",
+    "file": "./audio/fr/084c402a1ca4.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "094b0fe0e302",
     "language": "fr",
     "locale": "fr-FR",
@@ -80,6 +135,36 @@
     ]
   },
   {
+    "id": "09969c5a0ec6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je mange du pain.",
+    "file": "./audio/fr/09969c5a0ec6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "099ba39e1996",
     "language": "fr",
     "locale": "fr-FR",
@@ -94,6 +179,66 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "0d4da47fa26b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "heure",
+    "file": "./audio/fr/0d4da47fa26b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "0f6878f15aa4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "petit",
+    "file": "./audio/fr/0f6878f15aa4.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
         "kind": "exercise-answer"
       }
     ],
@@ -190,6 +335,226 @@
     ]
   },
   {
+    "id": "148a844964e5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "thé",
+    "file": "./audio/fr/148a844964e5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "15740bfbf176",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je paie par carte.",
+    "file": "./audio/fr/15740bfbf176.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "160499bc55c6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je travaille à Managua.",
+    "file": "./audio/fr/160499bc55c6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1623eb89b057",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "vouloir",
+    "file": "./audio/fr/1623eb89b057.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "176b9e6cfb84",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "billet",
+    "file": "./audio/fr/176b9e6cfb84.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "178912eff087",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "À demain !",
+    "file": "./audio/fr/178912eff087.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1a7d2888b4c5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Tournez à droite.",
+    "file": "./audio/fr/1a7d2888b4c5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1b781e4fc5db",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’habite dans une ville.",
+    "file": "./audio/fr/1b781e4fc5db.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "1bfbdf35b135",
     "language": "fr",
     "locale": "fr-FR",
@@ -200,6 +565,61 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1e4b08f18094",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La place est grande.",
+    "file": "./audio/fr/1e4b08f18094.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "1e8a3e948ce8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "délicieux",
+    "file": "./audio/fr/1e8a3e948ce8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -270,6 +690,156 @@
     ]
   },
   {
+    "id": "1fd9a1721275",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Cette robe est jolie.",
+    "file": "./audio/fr/1fd9a1721275.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "230e32d86641",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Mes parents sont à la maison.",
+    "file": "./audio/fr/230e32d86641.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u10",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "247ea0eef7f0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Il faut tourner ici.",
+    "file": "./audio/fr/247ea0eef7f0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "252a25667dc7",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "menu",
+    "file": "./audio/fr/252a25667dc7.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "275006186105",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "chaud",
+    "file": "./audio/fr/275006186105.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u16",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u16",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "27ab542b412a",
     "language": "fr",
     "locale": "fr-FR",
@@ -295,6 +865,36 @@
     ]
   },
   {
+    "id": "292c1dc60458",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "soir",
+    "file": "./audio/fr/292c1dc60458.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "2b89b8860027",
     "language": "fr",
     "locale": "fr-FR",
@@ -305,6 +905,36 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "2c487c11e6fc",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Mon appartement est grand.",
+    "file": "./audio/fr/2c487c11e6fc.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -370,6 +1000,126 @@
     ]
   },
   {
+    "id": "2cdb9b7358f9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "chaussures",
+    "file": "./audio/fr/2cdb9b7358f9.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "2d678adb0d1d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Quelle est ta saison préférée ?",
+    "file": "./audio/fr/2d678adb0d1d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "32ac991d88d6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "restaurant",
+    "file": "./audio/fr/32ac991d88d6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "32c70cebf110",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "bus",
+    "file": "./audio/fr/32c70cebf110.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "33febd43e85e",
     "language": "fr",
     "locale": "fr-FR",
@@ -395,6 +1145,31 @@
     ]
   },
   {
+    "id": "341b3b3bddab",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "robe",
+    "file": "./audio/fr/341b3b3bddab.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "34e63cfa23b8",
     "language": "fr",
     "locale": "fr-FR",
@@ -404,6 +1179,31 @@
       {
         "level": "A1",
         "unit": "fr_a1_u3",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "35246c2db357",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Tournez à gauche.",
+    "file": "./audio/fr/35246c2db357.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
         "kind": "example"
       }
     ],
@@ -470,6 +1270,81 @@
     ]
   },
   {
+    "id": "38f5e2ad1297",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "automne",
+    "file": "./audio/fr/38f5e2ad1297.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "39be0f22b65b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "saison",
+    "file": "./audio/fr/39be0f22b65b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "3aec34bd6898",
     "language": "fr",
     "locale": "fr-FR",
@@ -479,6 +1354,191 @@
       {
         "level": "A1",
         "unit": "fr_a1_u3",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "3ccd884f6251",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Il y a du soleil.",
+    "file": "./audio/fr/3ccd884f6251.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "3f7a5e618586",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "aller",
+    "file": "./audio/fr/3f7a5e618586.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "42128ad92cb0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Mes chaussures sont neuves.",
+    "file": "./audio/fr/42128ad92cb0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "42ac6cdb47ac",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La table est dans la cuisine.",
+    "file": "./audio/fr/42ac6cdb47ac.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "42b333ad9039",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "près",
+    "file": "./audio/fr/42b333ad9039.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "43655a56df3d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je vais à la gare.",
+    "file": "./audio/fr/43655a56df3d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "43d8d4c17d35",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La pluie commence.",
+    "file": "./audio/fr/43d8d4c17d35.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
         "kind": "example"
       }
     ],
@@ -505,6 +1565,151 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "453f8c1af773",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’ai de l’argent.",
+    "file": "./audio/fr/453f8c1af773.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "4582cd02ee9f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "pain",
+    "file": "./audio/fr/4582cd02ee9f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "45aedc471267",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "salle de bains",
+    "file": "./audio/fr/45aedc471267.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "45c8586a626d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "soleil",
+    "file": "./audio/fr/45c8586a626d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -620,6 +1825,31 @@
     ]
   },
   {
+    "id": "4ef839ac2b26",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "C’est délicieux.",
+    "file": "./audio/fr/4ef839ac2b26.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "4ffe5e37381d",
     "language": "fr",
     "locale": "fr-FR",
@@ -629,6 +1859,101 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "50217d4d94a2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "taille",
+    "file": "./audio/fr/50217d4d94a2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5207bccad280",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "rue",
+    "file": "./audio/fr/5207bccad280.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "53b5e52c07c6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je suis au restaurant.",
+    "file": "./audio/fr/53b5e52c07c6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
         "kind": "example"
       }
     ],
@@ -679,6 +2004,101 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5d615639e84e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "appartement",
+    "file": "./audio/fr/5d615639e84e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5d980d5c1fad",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je mange maintenant.",
+    "file": "./audio/fr/5d980d5c1fad.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5d999367c4b2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "argent",
+    "file": "./audio/fr/5d999367c4b2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
         "kind": "exercise-answer"
       }
     ],
@@ -765,6 +2185,56 @@
     ]
   },
   {
+    "id": "5fc0da790b9e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’étudie le français.",
+    "file": "./audio/fr/5fc0da790b9e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5ff6bf4469d1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "droite",
+    "file": "./audio/fr/5ff6bf4469d1.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "61709eaf29ad",
     "language": "fr",
     "locale": "fr-FR",
@@ -775,6 +2245,151 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "622c995322e7",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "pluie",
+    "file": "./audio/fr/622c995322e7.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "631ab1e9c6a8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "prends",
+    "file": "./audio/fr/631ab1e9c6a8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "639cb145f813",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "tourner",
+    "file": "./audio/fr/639cb145f813.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "63ef7a06389e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "payer",
+    "file": "./audio/fr/63ef7a06389e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "64268667066f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La chaise est dans la cuisine.",
+    "file": "./audio/fr/64268667066f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -825,6 +2440,86 @@
     ]
   },
   {
+    "id": "64be944d6e0c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "lire",
+    "file": "./audio/fr/64be944d6e0c.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u17",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u17",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "64d0cbc5f02c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "été",
+    "file": "./audio/fr/64d0cbc5f02c.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "665a4dc918dd",
     "language": "fr",
     "locale": "fr-FR",
@@ -850,6 +2545,31 @@
     ]
   },
   {
+    "id": "681354b06a8b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "En automne, il y a du vent.",
+    "file": "./audio/fr/681354b06a8b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "68d2ad23b5e1",
     "language": "fr",
     "locale": "fr-FR",
@@ -860,6 +2580,71 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6a3aec982109",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "boire",
+    "file": "./audio/fr/6a3aec982109.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6a7d17c8588e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "demain",
+    "file": "./audio/fr/6a7d17c8588e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -925,6 +2710,161 @@
     ]
   },
   {
+    "id": "6cd16355cdb1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je peux payer ici.",
+    "file": "./audio/fr/6cd16355cdb1.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6d22906ec23d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "grand",
+    "file": "./audio/fr/6d22906ec23d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6d6a61056b4d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je suis ici.",
+    "file": "./audio/fr/6d6a61056b4d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6d6f356650ba",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "étudier",
+    "file": "./audio/fr/6d6f356650ba.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6de535fecbba",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "gare",
+    "file": "./audio/fr/6de535fecbba.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "6e730542a7ac",
     "language": "fr",
     "locale": "fr-FR",
@@ -950,6 +2890,71 @@
     ]
   },
   {
+    "id": "6ef3c4d5c9da",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La salle de bains est là.",
+    "file": "./audio/fr/6ef3c4d5c9da.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "707a62b12254",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "manger",
+    "file": "./audio/fr/707a62b12254.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "70d4d51563fe",
     "language": "fr",
     "locale": "fr-FR",
@@ -959,6 +2964,171 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "72988ef4dc0d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "tôt",
+    "file": "./audio/fr/72988ef4dc0d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "74647e8e742b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Au printemps, il fait doux.",
+    "file": "./audio/fr/74647e8e742b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "75078ae0d965",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Le soir, je lis.",
+    "file": "./audio/fr/75078ae0d965.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "757e11c02247",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "hiver",
+    "file": "./audio/fr/757e11c02247.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "75d1dedf307b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Ma chambre est petite.",
+    "file": "./audio/fr/75d1dedf307b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "75efcb2d230b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La gare est près d’ici.",
+    "file": "./audio/fr/75efcb2d230b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
         "kind": "example"
       }
     ],
@@ -1005,6 +3175,266 @@
     ]
   },
   {
+    "id": "7aad0350801a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je prends un thé.",
+    "file": "./audio/fr/7aad0350801a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7c1f9b67e190",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Il fait froid.",
+    "file": "./audio/fr/7c1f9b67e190.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7c4a4892e62b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Quelle heure est-il ?",
+    "file": "./audio/fr/7c4a4892e62b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7dc883748bb4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je veux dormir.",
+    "file": "./audio/fr/7dc883748bb4.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "80a7c4208518",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Il y a du vent.",
+    "file": "./audio/fr/80a7c4208518.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "81e73ed8c5b2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Ma sœur est ici.",
+    "file": "./audio/fr/81e73ed8c5b2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "849ddd456f56",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "eau",
+    "file": "./audio/fr/849ddd456f56.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "85deba92b887",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "aujourd’hui",
+    "file": "./audio/fr/85deba92b887.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "889d38e3a06d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "froid",
+    "file": "./audio/fr/889d38e3a06d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u16",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u16",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "8c4f8326970a",
     "language": "fr",
     "locale": "fr-FR",
@@ -1015,6 +3445,31 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "8c6a3f1878f6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Ma maison est grande.",
+    "file": "./audio/fr/8c6a3f1878f6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -1110,6 +3565,191 @@
     ]
   },
   {
+    "id": "908f19ea7749",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "chambre",
+    "file": "./audio/fr/908f19ea7749.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "910d54d448a1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "En hiver, il fait froid.",
+    "file": "./audio/fr/910d54d448a1.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "91f9d523cfb9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "gauche",
+    "file": "./audio/fr/91f9d523cfb9.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9295ea4ccdca",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "métro",
+    "file": "./audio/fr/9295ea4ccdca.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9352ee4da552",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "prix",
+    "file": "./audio/fr/9352ee4da552.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9473d93666ab",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "tard",
+    "file": "./audio/fr/9473d93666ab.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "949e33412baa",
     "language": "fr",
     "locale": "fr-FR",
@@ -1135,6 +3775,246 @@
     ]
   },
   {
+    "id": "96f90d872950",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Il fait chaud.",
+    "file": "./audio/fr/96f90d872950.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "985ac3146ca2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "magasin",
+    "file": "./audio/fr/985ac3146ca2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "989190ed01bb",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "là",
+    "file": "./audio/fr/989190ed01bb.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "989f3945ec7d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "En été, il fait chaud.",
+    "file": "./audio/fr/989f3945ec7d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "996c8da3ca1c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "maison",
+    "file": "./audio/fr/996c8da3ca1c.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9a3416dacc47",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je travaille tard.",
+    "file": "./audio/fr/9a3416dacc47.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9a9d59f28156",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je me lève tôt.",
+    "file": "./audio/fr/9a9d59f28156.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9c2cef27efb6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "mes",
+    "file": "./audio/fr/9c2cef27efb6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "9d35d673548f",
     "language": "fr",
     "locale": "fr-FR",
@@ -1145,6 +4025,46 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9da8f1fa7d3a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "place",
+    "file": "./audio/fr/9da8f1fa7d3a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1220,6 +4140,46 @@
     ]
   },
   {
+    "id": "a00d35d67f39",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "salon",
+    "file": "./audio/fr/a00d35d67f39.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "a3da4c6307d2",
     "language": "fr",
     "locale": "fr-FR",
@@ -1230,6 +4190,81 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a3dec62b1e8e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je prends un café.",
+    "file": "./audio/fr/a3dec62b1e8e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a42541fdd850",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Le matin, je travaille.",
+    "file": "./audio/fr/a42541fdd850.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a47a004a891e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La cuisine est ici.",
+    "file": "./audio/fr/a47a004a891e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -1270,6 +4305,86 @@
     ]
   },
   {
+    "id": "a664f10b5e58",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "parents",
+    "file": "./audio/fr/a664f10b5e58.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u10",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u10",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a791b41bda44",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "cuisine",
+    "file": "./audio/fr/a791b41bda44.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "a86a058f8be5",
     "language": "fr",
     "locale": "fr-FR",
@@ -1280,6 +4395,71 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a93ab3534ed6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "marché",
+    "file": "./audio/fr/a93ab3534ed6.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "ab2ed225f866",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "travaille",
+    "file": "./audio/fr/ab2ed225f866.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1405,6 +4585,96 @@
     ]
   },
   {
+    "id": "af60460f7e73",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je vais au marché.",
+    "file": "./audio/fr/af60460f7e73.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "b0160aeebc2b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je veux un café.",
+    "file": "./audio/fr/b0160aeebc2b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "b3fb555e1b27",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "matin",
+    "file": "./audio/fr/b3fb555e1b27.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "b4a8b794582c",
     "language": "fr",
     "locale": "fr-FR",
@@ -1414,6 +4684,56 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "b583f2cbe2dd",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Le livre est là.",
+    "file": "./audio/fr/b583f2cbe2dd.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "b5f65417f503",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "C’est trop cher.",
+    "file": "./audio/fr/b5f65417f503.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
         "kind": "example"
       }
     ],
@@ -1470,6 +4790,36 @@
     ]
   },
   {
+    "id": "b80e574f0e35",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je prends le bus.",
+    "file": "./audio/fr/b80e574f0e35.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "bb971166041b",
     "language": "fr",
     "locale": "fr-FR",
@@ -1480,6 +4830,36 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "beb2029cbbb5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "acheter",
+    "file": "./audio/fr/beb2029cbbb5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1520,6 +4900,86 @@
     ]
   },
   {
+    "id": "bfd4775957b0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La gare est ici.",
+    "file": "./audio/fr/bfd4775957b0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c22ff3406c19",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’habite dans un appartement.",
+    "file": "./audio/fr/c22ff3406c19.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c34ad7cbd6a5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "parapluie",
+    "file": "./audio/fr/c34ad7cbd6a5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "c34f17a35b85",
     "language": "fr",
     "locale": "fr-FR",
@@ -1534,6 +4994,76 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c3805175370d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "addition",
+    "file": "./audio/fr/c3805175370d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c3ee137d4f22",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "table",
+    "file": "./audio/fr/c3ee137d4f22.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
         "kind": "exercise-answer"
       }
     ],
@@ -1580,6 +5110,136 @@
     ]
   },
   {
+    "id": "c64ae5ee3944",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "chaise",
+    "file": "./audio/fr/c64ae5ee3944.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c80bcf897010",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Combien ça coûte ?",
+    "file": "./audio/fr/c80bcf897010.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c8c22879f7bf",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Mon appartement est petit.",
+    "file": "./audio/fr/c8c22879f7bf.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c916d4f70745",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "vent",
+    "file": "./audio/fr/c916d4f70745.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "c9d51aa79532",
     "language": "fr",
     "locale": "fr-FR",
@@ -1590,6 +5250,81 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "cab5b214ab7c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "L’addition, s’il vous plaît.",
+    "file": "./audio/fr/cab5b214ab7c.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "cdb57612f83e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Mes parents sont ici.",
+    "file": "./audio/fr/cdb57612f83e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "ce3f7a3762e0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je veux acheter du pain.",
+    "file": "./audio/fr/ce3f7a3762e0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -1630,6 +5365,61 @@
     ]
   },
   {
+    "id": "d0ae245e3113",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Quel est le prix ?",
+    "file": "./audio/fr/d0ae245e3113.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d0bc4c9328ce",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je veux boire de l’eau.",
+    "file": "./audio/fr/d0bc4c9328ce.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "d11cf0eee258",
     "language": "fr",
     "locale": "fr-FR",
@@ -1639,6 +5429,116 @@
       {
         "level": "A1",
         "unit": "fr_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d2f22b9d1d9f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "étudie",
+    "file": "./audio/fr/d2f22b9d1d9f.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d355e387b19a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La rue est longue.",
+    "file": "./audio/fr/d355e387b19a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d45c144a22ce",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je suis dans le salon.",
+    "file": "./audio/fr/d45c144a22ce.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "d6e403dc25eb",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "La météo est bonne.",
+    "file": "./audio/fr/d6e403dc25eb.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
         "kind": "example"
       }
     ],
@@ -1680,6 +5580,106 @@
     ]
   },
   {
+    "id": "d95101d581a8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je bois de l’eau.",
+    "file": "./audio/fr/d95101d581a8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "de7c8861538e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’aime manger.",
+    "file": "./audio/fr/de7c8861538e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e2ac42cf6f46",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "printemps",
+    "file": "./audio/fr/e2ac42cf6f46.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "e50ad861d3c9",
     "language": "fr",
     "locale": "fr-FR",
@@ -1689,6 +5689,36 @@
       {
         "level": "A1",
         "unit": "fr_a1_u2",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e630204056ff",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’ai un billet.",
+    "file": "./audio/fr/e630204056ff.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
         "kind": "example"
       }
     ],
@@ -1715,6 +5745,86 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e925fcaa4cc4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "cher",
+    "file": "./audio/fr/e925fcaa4cc4.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e9f4baba044e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "J’aime lire.",
+    "file": "./audio/fr/e9f4baba044e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "ea447f485d94",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Le métro est rapide.",
+    "file": "./audio/fr/ea447f485d94.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "example"
       }
     ],
     "voice_signature": {
@@ -1770,6 +5880,31 @@
     ]
   },
   {
+    "id": "ef5cf8da8127",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "dors",
+    "file": "./audio/fr/ef5cf8da8127.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "f24d0288ee65",
     "language": "fr",
     "locale": "fr-FR",
@@ -1780,6 +5915,156 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f3704ac51ff2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Quelle taille ?",
+    "file": "./audio/fr/f3704ac51ff2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f3f28a3bd5f3",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "combien",
+    "file": "./audio/fr/f3f28a3bd5f3.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f424452a9673",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "café",
+    "file": "./audio/fr/f424452a9673.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f5cf5e12c1ad",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "prendre",
+    "file": "./audio/fr/f5cf5e12c1ad.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f709c8dc636b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "maintenant",
+    "file": "./audio/fr/f709c8dc636b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1860,6 +6145,116 @@
     ]
   },
   {
+    "id": "f87a3f68bce0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Le menu, s’il vous plaît.",
+    "file": "./audio/fr/f87a3f68bce0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "f9ae2b3b7be7",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Je vais au magasin.",
+    "file": "./audio/fr/f9ae2b3b7be7.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "fa7b875b0c26",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "carte",
+    "file": "./audio/fr/fa7b875b0c26.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "faa00b144e19",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "travailler",
+    "file": "./audio/fr/faa00b144e19.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
     "id": "fb2061d28aed",
     "language": "fr",
     "locale": "fr-FR",
@@ -1870,6 +6265,46 @@
         "level": "A1",
         "unit": "fr_a1_u3",
         "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "fbbd2a52f35d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "météo",
+    "file": "./audio/fr/fbbd2a52f35d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1914,6 +6349,46 @@
       {
         "level": "A1",
         "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "fc5ed9f5c6ff",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "dormir",
+    "file": "./audio/fr/fc5ed9f5c6ff.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u5",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
         "kind": "exercise-answer"
       }
     ],

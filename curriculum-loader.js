@@ -197,8 +197,26 @@
                 if (Number.isInteger(unit.unitNumber)) unitsByNumber.set(unit.unitNumber, unit);
             }
         }
-        const units = unitNumbers.map(number => unitsByNumber.get(number));
-        if (units.some(unit => !unit)) throw new Error('El bloque no contiene todas las unidades declaradas.');
+        const sourceUnits = unitNumbers.map(number => unitsByNumber.get(number));
+        if (sourceUnits.some(unit => !unit)) throw new Error('El bloque no contiene todas las unidades declaradas.');
+        // PT-BR A2-B2 lesson quizzes must not reveal the key through a fixed answer position.
+        // Clone lesson data so repeated loads never rotate the authored source in place.
+        const units = language === 'pt-BR' && descriptor.level !== 'A1' ? sourceUnits.map(unit => ({
+            ...unit,
+            lessons: (unit.lessons || []).map((lesson, lessonIndex) => ({
+                ...lesson,
+                exercises: (lesson.exercises || []).map((exercise, exerciseIndex) => {
+                    if (exercise.type !== 'mc' || !Array.isArray(exercise.options) ||
+                        !Number.isInteger(exercise.answer) || exercise.answer < 0 ||
+                        exercise.answer >= exercise.options.length) return exercise;
+                    const options = exercise.options.slice();
+                    const correct = options.splice(exercise.answer, 1)[0];
+                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % exercise.options.length;
+                    options.splice(targetIndex, 0, correct);
+                    return { ...exercise, options, answer: targetIndex };
+                })
+            }))
+        })) : sourceUnits;
         return Object.freeze({
             id: descriptor.level,
             title: manifest.title,

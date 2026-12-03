@@ -76,10 +76,12 @@ test('language validation rejects missing required metadata and malformed catalo
     assert.equal(manager.validateLanguageCatalog(null).valid, false);
 });
 
-test('Brazilian Portuguese declares speech synthesis and a validated pt-PT fallback', () => {
+test('Brazilian Portuguese declares recorded Piper audio and a validated pt-PT fallback', () => {
     const manager = createManager();
     const portuguese = manager.getLanguage('pt-BR');
-    assert.equal(portuguese.audioMode, 'speechSynthesis');
+    assert.equal(portuguese.audioPolicy, 'recorded');
+    assert.equal(portuguese.audioMode, 'recorded');
+    assert.equal(portuguese.voiceStatus, 'configured');
     assert.deepEqual(Array.from(portuguese.voiceFallbackLocales), ['pt-PT']);
     assert.equal(portuguese.testPhrase, 'olá');
     const invalid = manager.validateLanguageConfig({

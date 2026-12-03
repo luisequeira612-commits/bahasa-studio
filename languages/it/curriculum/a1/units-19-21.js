@@ -55,13 +55,15 @@ const u21=makeUnit(21,'Unidad 21: Invitaciones y citas','Invita a alguien, acept
 
 
 function ensureItalianA1LessonPractice(units) {
+  const vocabById = new Map(units.flatMap(item => item.vocab.map(word => [word.id, word])));
+  const previouslyIntroduced = new Set();
   for (const unit of units) {
     for (const [lessonIndex, lesson] of unit.lessons.entries()) {
       const exercises = lesson.exercises || (lesson.exercises = []);
       if (exercises.length >= 12) continue;
       const existingPrompts = new Set(exercises.map(item => String(item.prompt || '').trim().toLocaleLowerCase('it')));
-      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
-      const pool = ids.map(id => unit.vocab.find(word => word.id === id)).filter(Boolean);
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || []), ...previouslyIntroduced])];
+      const pool = ids.map(id => vocabById.get(id)).filter(Boolean);
       const generated = [];
       const add = exercise => {
         const prompt = String(exercise.prompt || '').trim().toLocaleLowerCase('it');
@@ -105,6 +107,7 @@ function ensureItalianA1LessonPractice(units) {
         throw new Error(unit.id + ' / ' + lesson.title + ': vocabulario disponible insuficiente para llegar a 12 ejercicios sin reutilización artificial.');
       }
       exercises.push(...generated.slice(0, 12 - exercises.length));
+      for (const id of lesson.vocabIds || []) previouslyIntroduced.add(id);
     }
   }
 }

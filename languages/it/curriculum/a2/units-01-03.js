@@ -258,7 +258,7 @@ function ensureItalianA2LessonPractice(units, previousUnits) {
             break;
           }
         }
-        if (found) add({ vocabId: word.id, type: 'fill', prompt: 'Completa la frase: ' + masked, answer, acceptedAnswers: [answer], answerLanguage: 'it', explanation: 'Recupera la expresión dentro de un contexto.' });
+        add({ vocabId: word.id, type: 'fill', prompt: found ? 'Completa la frase: ' + masked : 'Completa la expresión italiana: «___» (pista: ' + word.esp + ').', answer, acceptedAnswers: [answer], answerLanguage: 'it', explanation: found ? 'Recupera la expresión dentro de un contexto.' : 'Recupera la expresión italiana a partir de su significado.' });
         const tokens = String(word.ex).trim().split(/\s+/);
         if (tokens.length >= 2 && tokens.length <= 12) {
           const scrambled = tokens.slice(1).concat(tokens[0]);

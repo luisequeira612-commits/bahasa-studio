@@ -1323,7 +1323,7 @@ test('voice selector remains optional when no Indonesian device voice exists', a
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
     assert.equal(await page.locator('#audioVoiceSelect option').count(), 1);
     assert.equal(await page.locator('#audioVoiceSelect').inputValue(), 'auto');
-    assert.ok((await page.locator('#audioVoiceStatus').innerText()).includes('La app incluye grabaciones Piper para indonesio'));
+    assert.ok((await page.locator('#audioVoiceStatus').innerText()).includes('La app incluye grabaciones pregrabadas para indonesio'));
     await page.evaluate(() => AudioEngine.speak('frase sin grabación disponible'));
     await page.waitForFunction(() => document.getElementById('audioVoiceStatus').textContent.includes('El navegador intentará reproducir esta frase en indonesio'));
     assert.equal(await page.evaluate(() => AudioEngine.selectedVoice === null), true);

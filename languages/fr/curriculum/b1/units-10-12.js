@@ -11,10 +11,10 @@ const makeUnit=(number,title,desc,grammar,trap,vocab,defs,writing)=>{
   const vocabIds=d.fresh.map(i=>vocab[i].id),reviewVocabIds=d.review.map(i=>vocab[i].id);
   const pool=[...d.fresh,...d.review];
   const exercises=[];
-  const translatePrompts=['Traduce al francés «','Recupera la expresión francesa para «','¿Cómo expresarías en francés «'];
-  const mcPrompts=['¿Qué significa «','En el contexto de esta lección, ¿qué expresa «','Selecciona la glosa correcta de «'];
-  const orderPrompts=['Ordena las palabras para expresar «','Reconstruye una frase francesa con «','Reorganiza los elementos para expresar «'];
-  const writePrompts=['Redacta una frase francesa con «','Formula una frase contextualizada con «','Emplea «'];
+  const translatePrompts=['Traduce al francés ','Recupera la expresión francesa para ','¿Cómo expresarías en francés '];
+  const mcPrompts=['¿Qué significa ','En el contexto de esta lección, ¿qué expresa ','Selecciona la glosa correcta de '];
+  const orderPrompts=['Ordena las palabras para expresar ','Reconstruye una frase francesa con ','Reorganiza los elementos para expresar '];
+  const writePrompts=['Redacta una frase francesa con ','Formula una frase contextualizada con ','Emplea ';
   for(let i=0;i<12;i++){
    const mode=i%4,variation=Math.floor(i/4),vocabIndex=pool[variation%pool.length],w=vocab[vocabIndex];
    if(mode===0){

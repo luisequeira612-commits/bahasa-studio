@@ -155,7 +155,7 @@ test('all 40 PT-BR B2 units have complete structure, lesson coverage and valid e
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar,lessonPath+' metadata');
    assert.equal(lesson.vocabIds.length,2,lessonPath+' new vocabulary count');
    assert.equal(new Set(lesson.vocabIds).size,2,lessonPath+' distinct new vocabulary');
-   assert.equal(lesson.exercises.length,2,lessonPath+' exercise count');
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,lessonPath+' exercise count');
    for(const id of lesson.vocabIds){
     const word=wordById.get(id);
     assert.ok(word,lessonPath+' missing new vocabulary '+id);

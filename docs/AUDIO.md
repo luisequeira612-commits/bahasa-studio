@@ -30,7 +30,7 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 - SHA-256 se calcula sobre los bytes finales del archivo y se conserva en el metadata de cada idioma.
 - El Service Worker reconoce MP3 y Opus, asigna `audio/mpeg` o `audio/ogg; codecs=opus`, y mantiene la respuesta Range desde copias completas.
 - El gestor offline utiliza `entry.file`, verifica SHA-256 antes de guardar y conserva el MIME correcto en Cache Storage. El MP3 sigue siendo el fallback de manifiestos antiguos y de Indonesia.
-- PR #1192 está fusionada y las bibliotecas EN/IT/FR están publicadas en Opus. El manifiesto central registra EN 7.175, IT 3.195 y FR 3.520 clips. La auditoría curricular del 3 dic detectó 75 clips franceses pendientes en B2 U47–U50 (U47 parcial; U48–U50 ausentes); no regenerar los clips ya existentes.
+- PR #1192 está fusionada y las bibliotecas EN/IT/FR usan Opus. En la rama de preparación de italiano/francés, el manifiesto central registra EN 7.175, IT 3.195 y FR 3.595 clips; los inventarios por idioma contienen 3.195 entradas italianas y 3.595 francesas, con cobertura de las 148 unidades italianas y 164 francesas A1–B2. Los metadatos incluyen una huella SHA-256 por entrada. Estos inventarios de audio no publican por sí solos los cursos: italiano y francés siguen `available:false` hasta superar la revisión de publicación. La prueba automatizada de archivos Ogg y hashes debe quedar verde en el HEAD final antes de declarar la integridad técnica verificada.
 
 ## Caché y uso offline: límites conocidos
 

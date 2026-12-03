@@ -207,7 +207,7 @@ test('all 24 Portuguese A1 units provide 12–14 distinct exercises in every les
     if(exercise.type==='mc'){
      assert.ok(Array.isArray(exercise.options) && exercise.options.length>=2,unit.id+' malformed multiple-choice exercise');
      assert.ok(Number.isInteger(exercise.answer) && exercise.answer>=0 && exercise.answer<exercise.options.length,unit.id+' invalid answer index');
-     const normalizedOptions=exercise.options.map(value=>String(value).normalize('NFD').replace(/\\p{M}/gu,'').toLocaleLowerCase('es').trim().replace(/\\s+/g,' '));
+     const normalizedOptions=exercise.options.map(value=>String(value).normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es').trim().replace(/\s+/g,' '));
      assert.equal(new Set(normalizedOptions).size,normalizedOptions.length,unit.id+' '+lesson.title+' has duplicate multiple-choice options');
     }
     if(exercise.type==='order'){

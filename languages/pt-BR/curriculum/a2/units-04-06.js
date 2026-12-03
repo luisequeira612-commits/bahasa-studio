@@ -83,6 +83,49 @@ u6,[
 ['Lección 4: Reparar e intentar de nuevo','Habla de acciones para solucionar el fallo.','Consertar y tentar van seguidos de un objeto o de una acción.',[6,7],[]],
 ['Lección 5: Buscar una solución','Pregunta si un cambio es posible y propone resolverlo.','É possível + infinitivo formula una petición; resolver indica encontrar una solución.',[8,9],['ptbr_a2_u3_v06']]
 ]);
+
+const completeLessonPractice = units => {
+ for (const unit of units) {
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  for (const lesson of unit.lessons||[]) {
+   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
+   if (!ids.length) throw new Error('Lección sin vocabulario válido: '+unit.id+' / '+lesson.title);
+   const exercises=Array.isArray(lesson.exercises)?lesson.exercises.slice():[];
+   const prompts=new Set(exercises.map(item=>item.prompt));
+   let cursor=0;
+   while(exercises.length<12 && cursor<ids.length*10) {
+    const word=byId.get(ids[cursor%ids.length]);
+    const targetAt=word.ex.toLocaleLowerCase('pt-BR').indexOf(word.target.toLocaleLowerCase('pt-BR'));
+    const cloze=targetAt<0?null:word.ex.slice(0,targetAt)+'____'+word.ex.slice(targetAt+word.target.length);
+    const tasks=[
+     ['¿Qué significa «'+word.target+'»?','esp'],
+     ['¿Cómo se dice «'+word.esp+'» en portugués brasileño?','target'],
+     ['¿Qué comunica el ejemplo «'+word.ex+'»?','exEsp'],
+     ['¿Qué frase ilustra el uso de «'+word.target+'»?','ex'],
+     ['¿Cuál es la traducción al español de «'+word.ex+'»?','exEsp'],
+     ['¿Qué término aparece en «'+word.ex+'»?','target'],
+     [cloze?'Completa la frase: «'+cloze+'»':'¿Qué expresión se relaciona con «'+word.esp+'»?','target'],
+     ['¿Qué equivalencia en español corresponde a «'+word.target+'» en este contexto?','esp'],
+     ['Selecciona el ejemplo correcto para «'+word.target+'».','ex'],
+     ['¿Qué expresión portuguesa corresponde a «'+word.esp+'»?','target']
+    ];
+    const [prompt,key]=tasks[Math.floor(cursor/ids.length)];
+    const correct=word[key];
+    const options=[correct,...unit.vocab.map(item=>item[key]).filter(value=>value&&value!==correct)].filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
+    if(options.length<3) throw new Error('Opciones insuficientes: '+unit.id+' / '+word.id);
+    if(!prompts.has(prompt)) {
+     exercises.push({vocabId:word.id,type:'mc',prompt,options,answer:0,explanation:'Aplica el vocabulario y el contexto de esta lección.'});
+     prompts.add(prompt);
+    }
+    cursor++;
+   }
+   if(exercises.length<12) throw new Error('No se alcanzaron 12 ejercicios: '+unit.id+' / '+lesson.title);
+   lesson.exercises=exercises;
+  }
+ }
+};
+
+completeLessonPractice([unit4,unit5,unit6]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A2||{};

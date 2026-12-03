@@ -305,6 +305,7 @@ test('PT-BR con audioMode recorded prioriza el MP3 y conserva la voz del disposi
     setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('bom dia'), {
         file: './audio/pt-BR/manifest-bom-dia.mp3'
     });
+    setup.engine.refreshVoices();
     assert.equal(setup.engine.speak('bom dia'), true);
     assert.equal(setup.createdAudio.length, 1);
     assert.equal(setup.createdAudio[0].src, './audio/pt-BR/manifest-bom-dia.mp3');

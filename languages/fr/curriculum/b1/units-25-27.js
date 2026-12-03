@@ -43,7 +43,7 @@ const makeUnit=(number,title,desc,grammar,trap,vocab,defs,writing)=>{
     const distractors=[...new Set(vocab.filter((candidate,index)=>index!==vocabIndex&&candidate.esp!==w.esp).map(candidate=>candidate.esp))].slice(0,2);
     exercises.push({vocabId:w.id,type:'mc',prompt:mcPrompts[variation]+'«'+w.target+'»?',options:[w.esp,...distractors],answer:0,explanation:'Relaciona la expresión con su significado en español.'});
    }else if(mode===2){
-    const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\\s+/);
+    const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\s+/);
     exercises.push({vocabId:w.id,type:'order',prompt:orderPrompts[variation]+'«'+w.esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Reconstruye la frase francesa con los tokens disponibles.'});
    }else{
     const prompt=variation===2?writePrompts[variation]+'«'+w.target+'» dans une phrase complète.':writePrompts[variation]+'«'+w.target+'».';

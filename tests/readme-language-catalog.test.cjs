@@ -30,5 +30,5 @@ test('README lists the four Indonesian levels that are actually present in Cours
   assert.ok(readme.includes('| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |'));
 });
 
-assert.ok(readme.includes('| Francés | Disponible: A1, A2, B1 y B2 (audio offline Opus) |'));
-assert.ok(readme.includes('| Italiano | Disponible: A1, A2, B1 y B2 (audio offline Opus) |'));
+assert.ok(readme.includes('| Francés | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |'));
+assert.ok(readme.includes('| Italiano | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |'));

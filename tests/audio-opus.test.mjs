@@ -35,6 +35,10 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
     'https://guardi.example/app/audio/it/' + id + '.opus'
   );
   assert.equal(
+    manager.audioUrl({ id, file: './audio/fr/' + id + '.opus' }, 'fr'),
+    'https://guardi.example/app/audio/fr/' + id + '.opus'
+  );
+  assert.equal(
     manager.audioUrl(id, 'id'),
     'https://guardi.example/app/audio/id/' + id + '.mp3'
   );

@@ -75,6 +75,36 @@ const unit15=makeUnit(15,'Gerundio y relaciones entre acciones','Expresa simulta
 ['Lección 4: Expresar consecuencias y simultaneidad','Conecta una interrupción con su efecto y dos acciones que ocurren en paralelo.','Fazendo com que presenta una consecuencia; ao mesmo tempo em que expresa simultaneidad o contraste entre dos acciones.',[6,7],['ptbr_a2_u22_v07','ptbr_a2_u22_v08']],
 ['Lección 5: Mantener condiciones durante un proceso','Recupera transparência en un ejemplo de continuidad de condiciones.','Mantendo-se expresa continuidad de una condición; en el ejemplo, transparência es un sustantivo ya estudiado en B1 U11. Estando sujeito a añade una condición que afecta al elemento descrito.',[8,9],['ptbr_a2_u22_v09','ptbr_a2_u22_v10','ptbr_b1_u11_v06']]
 ]);
+const completePortugueseLessonExercises = (unit, level) => {
+ if (!Array.isArray(unit.lessons) || unit.lessons.length < 5 || unit.lessons.length > 6) throw new Error('Cantidad de lecciones inválida en ' + unit.id);
+ const wordsById = new Map(unit.vocab.map(word => [word.id, word]));
+ const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g, ' ');
+ const buildMc = (word, variant, unitWords, seed) => {
+  const prompts = ['En «' + word.ex + '», ¿qué significa «' + word.target + '»?','¿Qué sentido aporta «' + word.target + '» a la oración «' + word.ex + '»?','En el contexto «' + word.ex + '», ¿cómo se interpreta «' + word.target + '»?','¿Qué significado en español corresponde a «' + word.target + '» en «' + word.ex + '»?','Al leer «' + word.ex + '», ¿qué expresa «' + word.target + '»?'];
+  const unique = new Map(); unitWords.map(candidate => candidate.esp).filter(Boolean).forEach(value => { if (!unique.has(normalize(value))) unique.set(normalize(value), value); });
+  const distractors = Array.from(unique.values()).filter(value => normalize(value) !== normalize(word.esp));
+  if (distractors.length < 2) throw new Error('No hay distractores españoles suficientes en ' + unit.id + ' para ' + word.id);
+  const options = [word.esp, distractors[seed % distractors.length], distractors[(seed + 1) % distractors.length]];
+  if (new Set(options.map(normalize)).size !== 3) throw new Error('Opciones duplicadas en ' + unit.id + ' para ' + word.id);
+  const shift = seed % 3, rotated = options.slice(shift).concat(options.slice(0, shift));
+  return { vocabId: word.id, type: 'mc', prompt: prompts[variant], options: rotated, answer: rotated.indexOf(word.esp), explanation: 'Interpreta el término dentro de la oración completa y distingue su significado de las alternativas.' };
+ };
+ for (let lessonIndex = 0; lessonIndex < unit.lessons.length; lessonIndex++) {
+  const lesson = unit.lessons[lessonIndex], lessonWords = (lesson.vocabIds || []).map(id => wordsById.get(id)).filter(Boolean);
+  if (lessonWords.length < 2) throw new Error('La lección necesita al menos dos términos propios: ' + unit.id + ' / ' + lesson.title);
+  const exercises = Array.isArray(lesson.exercises) ? lesson.exercises.slice() : [];
+  if (exercises.length > 12) throw new Error('La lección ya supera 12 ejercicios: ' + unit.id + ' / ' + lesson.title);
+  const prompts = new Set(exercises.map(exercise => exercise.prompt));
+  if (prompts.size !== exercises.length) throw new Error('La lección ya contiene enunciados duplicados: ' + unit.id + ' / ' + lesson.title);
+  const taskSets = lessonWords.map((word, wordIndex) => Array.from({length: 5}, (_, variant) => buildMc(word, variant, unit.vocab, unit.unitNumber * 19 + lessonIndex * 7 + wordIndex * 5 + variant)));
+  let cursor = 0, attempts = 0;
+  while (exercises.length < 12 && attempts < 100) { const wordIndex = cursor % taskSets.length, taskIndex = Math.floor(cursor / taskSets.length), exercise = taskSets[wordIndex][taskIndex]; cursor++; attempts++; if (!exercise) continue; if (!prompts.has(exercise.prompt)) { exercises.push(exercise); prompts.add(exercise.prompt); } }
+  if (exercises.length !== 12) throw new Error('No se alcanzaron exactamente 12 ejercicios en ' + unit.id + ' / ' + lesson.title + ': ' + exercises.length);
+  lesson.exercises = exercises;
+ }
+};
+const PTBR_B2_BLOCK_UNITS=[unit13,unit14,unit15];
+PTBR_B2_BLOCK_UNITS.forEach(unit => completePortugueseLessonExercises(unit, 'B2'));
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].B2||{};

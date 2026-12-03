@@ -1,6 +1,6 @@
 # Biblioteca de audio de Guardi
 
-Última revisión: 1 dic 2026. Esta nota describe la biblioteca indonesia vigente y el piloto EN/IT/FR de la PR #1192, que sigue abierto y aún no contiene audios finales.
+Última revisión: 3 dic 2026. Esta nota describe la biblioteca de audio publicada de Guardi. La PR #1192 ya está fusionada; EN/IT/FR usan bibliotecas Opus generadas desde la configuración TTS por idioma.
 
 ## Reproducción actual
 
@@ -30,7 +30,7 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 - SHA-256 se calcula sobre los bytes finales del archivo y se conserva en el metadata de cada idioma.
 - El Service Worker reconoce MP3 y Opus, asigna `audio/mpeg` o `audio/ogg; codecs=opus`, y mantiene la respuesta Range desde copias completas.
 - El gestor offline utiliza `entry.file`, verifica SHA-256 antes de guardar y conserva el MIME correcto en Cache Storage. El MP3 sigue siendo el fallback de manifiestos antiguos y de Indonesia.
-- No se han generado todavía los audios finales EN/IT/FR ni se ha fusionado la PR #1192.
+- PR #1192 está fusionada y las bibliotecas EN/IT/FR están publicadas en Opus. El manifiesto central registra EN 7.175, IT 3.195 y FR 3.520 clips. La auditoría curricular del 3 dic detectó 75 clips franceses pendientes en B2 U47–U50 (U47 parcial; U48–U50 ausentes); no regenerar los clips ya existentes.
 
 ## Caché y uso offline: límites conocidos
 
@@ -130,7 +130,7 @@ El gestor consulta el inventario del idioma activo: Indonesia usa `audio/manifes
 
 El progreso se basa en los audios ya guardados, permite cancelar y reanudar (los clips completos permanecen), y ofrece reintento de los fallidos. Si el navegador informa menos de 1 MB disponible o la escritura alcanza la cuota, la operación se detiene sin borrar los clips que ya se guardaron. La estimación de almacenamiento del navegador no predice el tamaño exacto restante de la biblioteca.
 
-La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. Indonesia sigue utilizando MP3; el piloto EN/IT/FR utiliza Ogg Opus a 24 kbps. No se alteran el texto curricular, el SHA-1 de texto, la normalización, IndexedDB v1 ni backup JSON v3.
+La preparación completa no incluye respuestas libres dinámicas del Tutor, porque no existen como archivos estáticos. Indonesia sigue utilizando MP3; las bibliotecas EN/IT/FR utilizan Ogg Opus a 24 kbps. No se alteran el texto curricular, el SHA-1 de texto, la normalización, IndexedDB v1 ni backup JSON v3.
 
 
 ## Migración a MMS-TTS — 17 nov 2026

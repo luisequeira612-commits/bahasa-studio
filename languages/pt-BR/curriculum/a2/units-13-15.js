@@ -83,6 +83,67 @@ u15,[
 ['Lección 4: Citas y registros','Programa una cita y actualiza los datos.','Agendamento organiza una cita; cadastro reúne datos registrados de una persona.',[6,7],['ptbr_a2_u3_v06']],
 ['Lección 5: Autorizaciones y renovaciones','Comprende permisos y renovaciones de documentos.','Autorização expresa permiso; renovação indica que un documento o registro se actualiza para un nuevo período.',[8,9],['ptbr_a2_u7_v01']]
 ]);
+const completePortugueseLessonExercises = (unit, level) => {
+ if (!Array.isArray(unit.lessons) || unit.lessons.length < 5 || unit.lessons.length > 6) throw new Error('Cantidad de lecciones inválida en ' + unit.id);
+ const wordsById = new Map(unit.vocab.map(word => [word.id, word]));
+ const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g, ' ');
+ const buildMc = (word, variant, unitWords, seed) => {
+  const prompts = [
+   'En «' + word.ex + '», ¿qué significa «' + word.target + '»?',
+   '¿Qué sentido aporta «' + word.target + '» a la oración «' + word.ex + '»?',
+   'En el contexto «' + word.ex + '», ¿cómo se interpreta «' + word.target + '»?',
+   '¿Qué significado en español corresponde a «' + word.target + '» en «' + word.ex + '»?',
+   'Al leer «' + word.ex + '», ¿qué expresa «' + word.target + '»?'
+  ];
+  const unique = new Map();
+  unitWords.map(candidate => candidate.esp).filter(Boolean).forEach(value => { if (!unique.has(normalize(value))) unique.set(normalize(value), value); });
+  const distractors = Array.from(unique.values()).filter(value => normalize(value) !== normalize(word.esp));
+  if (distractors.length < 2) throw new Error('No hay distractores españoles suficientes en ' + unit.id + ' para ' + word.id);
+  const options = [word.esp, distractors[seed % distractors.length], distractors[(seed + 1) % distractors.length]];
+  if (new Set(options.map(normalize)).size !== 3) throw new Error('Opciones duplicadas en ' + unit.id + ' para ' + word.id);
+  const shift = seed % 3;
+  const rotated = options.slice(shift).concat(options.slice(0, shift));
+  return { vocabId: word.id, type: 'mc', prompt: prompts[variant], options: rotated, answer: rotated.indexOf(word.esp), explanation: 'Interpreta el término dentro de la oración completa y distingue su significado de las alternativas.' };
+ };
+ const buildOrder = (word, seed) => {
+  const correctOrder = word.ex.replace(/[.,!?;:]/g, '').trim().split(/\s+/).filter(Boolean);
+  if (correctOrder.length < 3) return null;
+  const offset = (seed % (correctOrder.length - 1)) + 1;
+  const shuffled = correctOrder.slice(offset).concat(correctOrder.slice(0, offset));
+  if (shuffled.join(' ') === correctOrder.join(' ')) return null;
+  return { vocabId: word.id, type: 'order', prompt: 'Ordena la frase para reconstruir el ejemplo que contiene «' + word.target + '».', words: shuffled, correctOrder, explanation: 'Reconstruye la oración y comprueba cómo funciona la expresión en contexto.' };
+ };
+ for (let lessonIndex = 0; lessonIndex < unit.lessons.length; lessonIndex++) {
+  const lesson = unit.lessons[lessonIndex];
+  const lessonWords = (lesson.vocabIds || []).map(id => wordsById.get(id)).filter(Boolean);
+  if (lessonWords.length < 2) throw new Error('La lección necesita al menos dos términos propios: ' + unit.id + ' / ' + lesson.title);
+  const exercises = Array.isArray(lesson.exercises) ? lesson.exercises.slice() : [];
+  if (exercises.length > 12) throw new Error('La lección ya supera 12 ejercicios: ' + unit.id + ' / ' + lesson.title);
+  const prompts = new Set(exercises.map(exercise => exercise.prompt));
+  if (prompts.size !== exercises.length) throw new Error('La lección ya contiene enunciados duplicados: ' + unit.id + ' / ' + lesson.title);
+  const taskSets = lessonWords.map((word, wordIndex) => Array.from({length: 5}, (_, variant) => {
+   const seed = unit.unitNumber * 19 + lessonIndex * 7 + wordIndex * 5 + variant;
+   if (level !== 'B2' || unit.unitNumber < 28 || variant !== 4) return buildMc(word, variant, unit.vocab, seed);
+   return buildOrder(word, seed) || buildMc(word, variant, unit.vocab, seed);
+  }));
+  let cursor = 0, attempts = 0;
+  while (exercises.length < 12 && attempts < 100) {
+   const wordIndex = cursor % taskSets.length;
+   const taskIndex = Math.floor(cursor / taskSets.length);
+   const exercise = taskSets[wordIndex][taskIndex];
+   cursor++; attempts++;
+   if (!exercise) continue;
+   if (!prompts.has(exercise.prompt)) {
+    exercises.push(exercise);
+    prompts.add(exercise.prompt);
+   }
+  }
+  if (exercises.length !== 12) throw new Error('No se alcanzaron exactamente 12 ejercicios en ' + unit.id + ' / ' + lesson.title + ': ' + exercises.length);
+  lesson.exercises = exercises;
+ }
+};
+const PTBR_A2_BLOCK_UNITS=[unit13,unit14,unit15];
+PTBR_A2_BLOCK_UNITS.forEach(unit => completePortugueseLessonExercises(unit, 'A2'));
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{};
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A2=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A2||{};

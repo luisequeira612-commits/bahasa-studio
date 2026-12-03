@@ -34,7 +34,7 @@ test('pt-BR B2 U34-U36 load as a partial internal block while the course is sele
   assert.equal(new Set(unit.vocab.map(word=>word.id)).size,10,unit.id);
   for(const word of unit.vocab){assert.equal(word.verification.status,'not_checked',word.id);assert.ok(word.ex&&word.exEsp,word.id);}
   for(const lesson of unit.lessons){
-   assert.equal(lesson.vocabIds.length,2,unit.id);assert.equal(lesson.exercises.length,2,unit.id);
+   assert.equal(lesson.vocabIds.length,2,unit.id);assert.equal(lesson.exercises.length,12,unit.id);
    const grammar=lesson.grammar.toLocaleLowerCase('pt-BR');
    for(const id of lesson.vocabIds){const word=unit.vocab.find(item=>item.id===id);assert.ok(word,id);assert.ok(grammar.includes(word.target.toLocaleLowerCase('pt-BR')),unit.id+' '+lesson.title+' must explain '+word.target);}
   }

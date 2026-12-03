@@ -37,7 +37,7 @@ test('pt-BR A2 U16-U18 load through the offline loader while the language is sel
   assert.equal(new Set(unit.vocab.map(w=>w.id)).size,10,unit.id);
   for(const word of unit.vocab)assert.equal(word.verification.status,'not_checked',word.id);
   const localIds=new Set(unit.vocab.map(w=>w.id));
-  for(const lesson of unit.lessons){assert.equal(lesson.vocabIds.length,2,unit.id);for(const id of lesson.vocabIds)assert.ok(localIds.has(id),id);assert.equal(lesson.exercises.length,2,unit.id);}
+  for(const lesson of unit.lessons){assert.equal(lesson.vocabIds.length,2,unit.id);for(const id of lesson.vocabIds)assert.ok(localIds.has(id),id);assert.equal(lesson.exercises.length,12,unit.id);}
   for(const ex of [...unit.exercises,...unit.lessons.flatMap(l=>l.exercises)]){assert.equal(ex.type,'mc',unit.id);const word=unit.vocab.find(w=>w.id===ex.vocabId);assert.ok(word,ex.vocabId);assert.equal(ex.options[ex.answer],word.esp,ex.vocabId);}
  }
 });

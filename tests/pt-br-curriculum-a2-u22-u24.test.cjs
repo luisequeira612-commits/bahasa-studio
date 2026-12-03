@@ -30,7 +30,7 @@ test('pt-BR A2 U22-U24 load offline with ten vocabulary entries, five lessons an
   for(const word of unit.vocab){assert.equal(word.verification.status,'not_checked',word.id);assert.ok(word.ex&&word.exEsp,word.id);}
   for(const lesson of unit.lessons){
    assert.equal(lesson.vocabIds.length,2,unit.id);for(const id of lesson.vocabIds)assert.ok(localIds.has(id),id);
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.equal(lesson.exercises.length,12,unit.id);
   }
   for(const ex of [...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)]){
    assert.equal(ex.type,'mc',unit.id);const word=unit.vocab.find(item=>item.id===ex.vocabId);assert.ok(word,ex.vocabId);

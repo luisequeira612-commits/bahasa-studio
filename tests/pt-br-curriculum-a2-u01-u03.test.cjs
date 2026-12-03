@@ -42,7 +42,7 @@ test('pt-BR A2 U1-U3 load through the offline content loader but are selectable'
   for(const lesson of unit.lessons){
    assert.ok(lesson.vocabIds.length>=2,unit.id);
    for(const id of lesson.vocabIds) assert.ok(localIds.has(id),unit.id+' invalid lesson vocabulary '+id);
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.equal(lesson.exercises.length,12,unit.id);
   }
   for(const exercise of [...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)]){
    assert.equal(exercise.type,'mc',unit.id);

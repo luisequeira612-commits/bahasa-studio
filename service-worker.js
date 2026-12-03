@@ -208,7 +208,7 @@ function audioContentType(request) {
 async function normalizeAudioResponse(response, request) {
     if (!response || response.status !== 200) return response;
     const headers = Object.fromEntries(response.headers.entries());
-    headers['Content-Type'] = audioContentType(request);
+    headers['content-type'] = audioContentType(request);
     return new Response(response.clone().body, {
         status: response.status,
         statusText: response.statusText,

@@ -244,7 +244,7 @@
                     const correctIndex = options.findIndex(option => normalize(option) === normalize(correct));
                     if (correctIndex < 0 || new Set(options.map(normalize)).size !== options.length) return exercise;
                     const answerValue = options.splice(correctIndex, 1)[0];
-                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % options.length;
+                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % (options.length + 1);
                     options.splice(targetIndex, 0, answerValue);
                     return { ...exercise, options, answer: targetIndex };
                 })

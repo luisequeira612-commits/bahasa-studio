@@ -97,7 +97,7 @@ test('reproduce el MP3 incluido aunque el dispositivo no tenga voz indonesia', (
     assert.equal(setup.createdAudio[0].playCalls, 1);
     assert.equal(setup.createdAudio[0].playbackRate, 1);
     assert.equal(setup.spoken.length, 0);
-    assert.match(setup.statuses.audioVoiceStatus.textContent, /grabaciones incluidas/i);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /grabaciones pregrabadas/i);
 });
 
 test('si falta el MP3 y no hay voz enumerada, solicita al navegador la voz del locale activo', () => {
@@ -274,7 +274,7 @@ test('el estado de voz reconoce la biblioteca Piper del manifiesto portugués', 
     setup.engine.audioManifestLoaded = true;
     setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('olá'), { file: './audio/pt-BR/olá.mp3' });
     setup.engine.updateVoiceStatus();
-    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones incluidas para portugués/i);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones pregrabadas para portugués/i);
 });
 
 test('el botón de prueba usa la frase portuguesa y su clip del manifiesto', () => {

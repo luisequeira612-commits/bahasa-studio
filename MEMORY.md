@@ -1,7 +1,7 @@
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.
-- PR de preparación: audio configurado (Italia Piper Paola; Francia Kokoro SIWIS), pero ambos idiomas siguen `available:false`. El estándar global exige 12–14 ejercicios efectivos por lección; B2 aún tiene 2 por lección. Se conservan `draft:true` y vocabulario `not_checked`; no hay certificación nativa/MCER.
+- PR de preparación: audio configurado (Italia Piper Paola; Francia Kokoro SIWIS), pero ambos idiomas siguen `available:false`. La auditoría automatizada cargó 312 unidades y 1.560 lecciones: las 1.560 están por debajo de 12; ninguna llega a 12–14. Rangos: italiano A1 3–10, A2 3–6, B1 2–9, B2 2; francés A1 3–6, A2 3–5, B1 3–7, B2 2. Se conservan `available:false`, `draft:true` y vocabulario `not_checked`; no hay certificación nativa/MCER.
 
 ## 2026-12-01 — Italiano B2 completado en borrador (U1–U50)
 

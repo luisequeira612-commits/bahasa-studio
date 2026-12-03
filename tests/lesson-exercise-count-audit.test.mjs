@@ -79,6 +79,10 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
     }
   }
 
+  assert.equal(report.fr.A1.lessons, 120);
+  assert.equal(report.fr.A1.lessonsWithin12to14, 120);
+  assert.equal(report.fr.A1.lessonsBelow12, 0);
+  assert.equal(report.fr.A1.lessonsAbove14, 0);
   assert.equal(report.it.A1.lessonsWithin12to14, 120);
   assert.equal(report.it.A1.lessonsBelow12, 0);
   assert.equal(report.it.A2.lessonsWithin12to14, 120);

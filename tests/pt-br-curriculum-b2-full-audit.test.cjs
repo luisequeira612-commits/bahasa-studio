@@ -241,3 +241,22 @@ test('PT-BR A1-B2 global lexical progression documents every exact repeated targ
  const b2u28Source=fs.readFileSync(path.join(__dirname,'../languages/pt-BR/curriculum/b2/units-28-30.js'),'utf8');
  assert.ok(b2u28Source.includes('cada fila representa un caso')&&b2u28Source.includes('cada columna una variable'));
 });
+
+
+test('PT-BR A2-B2 lesson multiple-choice keys are evenly distributed',async()=>{
+ const {loader}=createPilot();
+ for(const [level,count] of [['A2',30],['B1',36],['B2',40]]){
+  const {units}=await loader.loadUnits('pt-BR',level,Array.from({length:count},(_,i)=>i+1));
+  for(const unit of units)for(let lessonIndex=0;lessonIndex<unit.lessons.length;lessonIndex++){
+   const lesson=unit.lessons[lessonIndex];
+   const multipleChoice=lesson.exercises.filter(exercise=>exercise.type==='mc');
+   assert.equal(multipleChoice.length,12,level+'.U'+unit.unitNumber+' '+lesson.title+' MC count');
+   const positions=[0,0,0];
+   for(const exercise of multipleChoice){
+    assert.equal(exercise.options[exercise.answer],unit.vocab.find(word=>word.id===exercise.vocabId).esp,level+'.U'+unit.unitNumber+' keyed answer');
+    positions[exercise.answer]++;
+   }
+   assert.deepEqual(positions,[4,4,4],level+'.U'+unit.unitNumber+' '+lesson.title+' answer-position balance');
+  }
+ }
+});

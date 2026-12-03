@@ -107,7 +107,11 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without cha
 });
 
 test('Italian and French Opus manifests match every non-empty file and SHA-256 fingerprint', async () => {
-  for (const language of ['it', 'fr']) {
+  const multilingual = JSON.parse(await read('audio/manifest-multilingual.json'));
+  for (const [language, phrase] of [['it', 'ciao'], ['fr', 'bonjour']]) {
+    assert.ok(multilingual.entries.some(entry =>
+      entry.language === language && entry.text.trim().toLocaleLowerCase(language) === phrase
+    ), language + ' test phrase must be present in the runtime playback manifest');
     const manifest = JSON.parse(await read('audio/' + language + '/manifest.json'));
     const metadata = JSON.parse(await read('audio/' + language + '/metadata.json'));
     const ids = manifest.map(entry => entry.id);

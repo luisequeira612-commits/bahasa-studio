@@ -105,7 +105,15 @@ function ensureItalianA1LessonPractice(units) {
       if (exercises.length + generated.length < 12) {
         throw new Error(unit.id + ' / ' + lesson.title + ': vocabulario disponible insuficiente para llegar a 12 ejercicios sin reutilización artificial.');
       }
-      exercises.push(...generated.slice(0, 12 - exercises.length));
+      const selected = [];
+      for (const type of ['mc', 'order', 'translate_es_target', 'fill']) {
+        if (!exercises.some(item => item.type === type)) {
+          const index = generated.findIndex(item => item.type === type);
+          if (index >= 0) selected.push(generated.splice(index, 1)[0]);
+        }
+      }
+      exercises.push(...selected, ...generated.slice(0, Math.max(0, 12 - exercises.length - selected.length)));
+      if (exercises.length < 12) throw new Error(unit.id + ' / ' + lesson.title + ': could not reach 12 distinct exercises.');
       for (const id of lesson.vocabIds || []) previouslyIntroduced.add(id);
     }
   }

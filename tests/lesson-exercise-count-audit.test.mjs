@@ -52,6 +52,26 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
     for (const level of language.levels) {
       const { manifest, units } = await loadLevel(language.code, level);
       assert.equal(units.length, manifest.totalUnits, language.code + ' ' + level + ' unit count');
+      if (language.code === 'fr' && level === 'A1') {
+        for (const unit of units) {
+          const availableVocab = new Set(unit.vocab.map(word => word.id));
+          for (const lesson of unit.lessons) {
+            assert.equal(lesson.exercises.length, 12, unit.id + ' ' + lesson.title + ' lesson exercise count');
+            assert.equal(new Set(lesson.exercises.map(exercise => exercise.prompt)).size, 12,
+              unit.id + ' ' + lesson.title + ' unique prompts');
+            assert.deepEqual(
+              [...new Set(lesson.exercises.map(exercise => exercise.type))].sort(),
+              ['fill', 'mc', 'order', 'translate_es_target'],
+              unit.id + ' ' + lesson.title + ' exercise modalities'
+            );
+            for (const exercise of lesson.exercises) {
+              assert.ok(availableVocab.has(exercise.vocabId),
+                unit.id + ' ' + lesson.title + ' exercise references unknown vocabulary: ' + exercise.vocabId);
+            }
+          }
+        }
+      }
+
       const lessonCounts = units.flatMap(unit =>
         (Array.isArray(unit.lessons) ? unit.lessons : [])
           .map(lesson => Array.isArray(lesson.exercises) ? lesson.exercises.length : 0)

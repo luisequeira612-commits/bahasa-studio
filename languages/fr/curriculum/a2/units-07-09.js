@@ -4,7 +4,7 @@ const v=(id,target,esp,ex,exEsp)=>({id,target,esp,ex,exEsp,verification:{status:
 const tr=(w,prompt,answer)=>({vocabId:w.id,type:'translate_es_target',prompt,answer,answerLanguage:'fr',explanation:'Traduce al francés.'});
 const mc=(w,d1,d2)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa «'+w.target+'»?',options:[w.esp,d1,d2],answer:0,explanation:'Práctica de vocabulario pendiente de revisión.'});
 const fill=(w)=>({vocabId:w.id,type:'fill',prompt:'Completa con la expresión francesa para «'+w.esp+'»: ___',answer:w.target,acceptedAnswers:[w.target],answerLanguage:'fr',explanation:'Completa con la expresión francesa adecuada.'});
-const order=(w)=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:w.id,type:'order',prompt:'Ordena: «'+w.ex+'»',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye la frase con los tokens disponibles.'};};
+const order=(w)=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').trim().split(/\s+/).filter(Boolean);return {vocabId:w.id,type:'order',prompt:'Ordena: «'+w.ex+'»',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye la frase con los tokens disponibles.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 const u7=[
 v('fr_a2_u7_v01','la correspondance','la conexión / el transbordo','J\'ai une correspondance à Lyon.','Tengo una conexión en Lyon.'),

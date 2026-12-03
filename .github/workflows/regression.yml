@@ -377,7 +377,7 @@ jobs:
   audio-integrity:
     name: Audio integrity (isolated runner)
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -388,7 +388,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Verify multilingual Opus inventory, files, hashes and curriculum coverage
-        run: timeout 50m npm run quality:tests:audio-integrity
+        run: timeout 15m npm run quality:tests:audio-integrity
 
   italian-quality:
     name: Italian quality tests (38 files)

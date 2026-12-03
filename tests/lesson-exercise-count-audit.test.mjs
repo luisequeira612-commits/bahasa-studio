@@ -35,6 +35,12 @@ async function loadLevel(language, level) {
   return { manifest, units };
 }
 
+function normalizeOrderToken(value) {
+  return typeof value === 'string'
+    ? value.normalize('NFC').trim().replace(/\\s+/g, ' ').toLocaleLowerCase()
+    : '';
+}
+
 function distribution(values) {
   const result = {};
   for (const value of values) result[value] = (result[value] || 0) + 1;
@@ -56,6 +62,24 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
         assert.ok(Array.isArray(unit.lessons), language.code + ' ' + level + ' ' + unit.id + ' must define explicit lessons');
         assert.ok(unit.lessons.length >= 5 && unit.lessons.length <= 6,
           language.code + ' ' + level + ' ' + unit.id + ' must have 5–6 explicit lessons; got ' + unit.lessons.length);
+        const orderExercises = [
+          ...(Array.isArray(unit.exercises) ? unit.exercises : []),
+          ...unit.lessons.flatMap(lesson => Array.isArray(lesson.exercises) ? lesson.exercises : [])
+        ].filter(exercise => exercise.type === 'order');
+        for (const exercise of orderExercises) {
+          const available = new Map();
+          for (const token of Array.isArray(exercise.words) ? exercise.words : []) {
+            const key = normalizeOrderToken(token);
+            if (key) available.set(key, (available.get(key) || 0) + 1);
+          }
+          for (const token of Array.isArray(exercise.correctOrder) ? exercise.correctOrder : []) {
+            const key = normalizeOrderToken(token);
+            const count = available.get(key) || 0;
+            assert.ok(key && count > 0,
+              language.code + ' ' + level + ' ' + unit.id + ' order exercise has an unavailable or empty answer token: ' + String(token));
+            available.set(key, count - 1);
+          }
+        }
       }
       if (language.code === 'fr' && level === 'A1') {
         for (const unit of units) {

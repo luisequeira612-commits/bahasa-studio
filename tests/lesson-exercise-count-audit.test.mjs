@@ -52,6 +52,11 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
     for (const level of language.levels) {
       const { manifest, units } = await loadLevel(language.code, level);
       assert.equal(units.length, manifest.totalUnits, language.code + ' ' + level + ' unit count');
+      for (const unit of units) {
+        assert.ok(Array.isArray(unit.lessons), language.code + ' ' + level + ' ' + unit.id + ' must define explicit lessons');
+        assert.ok(unit.lessons.length >= 5 && unit.lessons.length <= 6,
+          language.code + ' ' + level + ' ' + unit.id + ' must have 5–6 explicit lessons; got ' + unit.lessons.length);
+      }
       if (language.code === 'fr' && level === 'A1') {
         for (const unit of units) {
           const availableVocab = new Set(unit.vocab.map(word => word.id));

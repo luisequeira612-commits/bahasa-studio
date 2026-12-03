@@ -181130,6 +181130,31 @@
       ]
     },
     {
+      "id": "02ad0dfca60e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les participants doivent prendre en compte une référence partagée.",
+      "file": "./audio/fr/02ad0dfca60e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "02c9336a5af3",
       "language": "fr",
       "locale": "fr-FR",
@@ -184445,6 +184470,31 @@
       ]
     },
     {
+      "id": "0bbd41a190bd",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une précision terminologique",
+      "file": "./audio/fr/0bbd41a190bd.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0bcc46505070",
       "language": "fr",
       "locale": "fr-FR",
@@ -184607,6 +184657,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "0c2df66e323e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un code de politesse",
+      "file": "./audio/fr/0c2df66e323e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -185120,6 +185195,31 @@
       ]
     },
     {
+      "id": "0d627dce5a7e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une incompatibilité déontologique",
+      "file": "./audio/fr/0d627dce5a7e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0d7029306741",
       "language": "fr",
       "locale": "fr-FR",
@@ -185545,6 +185645,31 @@
       ]
     },
     {
+      "id": "0e2606d86e31",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une mesure compensatoire",
+      "file": "./audio/fr/0e2606d86e31.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0e3defa7d2e0",
       "language": "fr",
       "locale": "fr-FR",
@@ -185812,6 +185937,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "0f13241c01f8",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une autonomie discursive.",
+      "file": "./audio/fr/0f13241c01f8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -186715,6 +186865,31 @@
           "level": "B2",
           "unit": "fr_b2_u42",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "114ca27b200a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une reformulation stratégique.",
+      "file": "./audio/fr/114ca27b200a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -188560,6 +188735,31 @@
       ]
     },
     {
+      "id": "160fb7b392e1",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une compétence de médiation",
+      "file": "./audio/fr/160fb7b392e1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1623eb89b057",
       "language": "fr",
       "locale": "fr-FR",
@@ -189230,6 +189430,31 @@
       ]
     },
     {
+      "id": "17e4cbc572d1",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un scénario de référence",
+      "file": "./audio/fr/17e4cbc572d1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "17f4379eb66d",
       "language": "fr",
       "locale": "fr-FR",
@@ -189302,6 +189527,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "182609a1fc4d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les chercheurs examinent un préenregistrement.",
+      "file": "./audio/fr/182609a1fc4d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -190422,6 +190672,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "1b277fdd9401",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une donnée ouverte",
+      "file": "./audio/fr/1b277fdd9401.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -198165,6 +198440,31 @@
       ]
     },
     {
+      "id": "310373232bc8",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une limite de généralisation.",
+      "file": "./audio/fr/310373232bc8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "314eb7080650",
       "language": "fr",
       "locale": "fr-FR",
@@ -198905,6 +199205,31 @@
       ]
     },
     {
+      "id": "330a7c08a2e3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une théorie du changement",
+      "file": "./audio/fr/330a7c08a2e3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "33145854ed37",
       "language": "fr",
       "locale": "fr-FR",
@@ -199320,6 +199645,31 @@
           "level": "B2",
           "unit": "fr_b2_u9",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "33ec46acc4b1",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une progression autonome",
+      "file": "./audio/fr/33ec46acc4b1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -199862,6 +200212,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "35206fb080f8",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une distance relationnelle",
+      "file": "./audio/fr/35206fb080f8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -200692,6 +201067,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "372794d93820",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une reproductibilité analytique",
+      "file": "./audio/fr/372794d93820.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -201642,6 +202042,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "39907dd0eef1",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une évaluation ex ante",
+      "file": "./audio/fr/39907dd0eef1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -205120,6 +205545,31 @@
       ]
     },
     {
+      "id": "42da7aebb8fd",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les participants doivent prendre en compte une prise de parole spontanée.",
+      "file": "./audio/fr/42da7aebb8fd.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "42edded9477c",
       "language": "fr",
       "locale": "fr-FR",
@@ -206055,6 +206505,31 @@
       ]
     },
     {
+      "id": "44e7bf623d20",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une évaluation par les pairs.",
+      "file": "./audio/fr/44e7bf623d20.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "44eda6632438",
       "language": "fr",
       "locale": "fr-FR",
@@ -206822,6 +207297,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "4715814ff3f9",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une reconnaissance mutuelle",
+      "file": "./audio/fr/4715814ff3f9.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -207700,6 +208200,31 @@
           "level": "B2",
           "unit": "fr_b2_u26",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "4a31e3089850",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une négociation du sens.",
+      "file": "./audio/fr/4a31e3089850.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -208610,6 +209135,31 @@
       ]
     },
     {
+      "id": "4ce1df4e29ae",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une cible mesurable",
+      "file": "./audio/fr/4ce1df4e29ae.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "4cf4adf01023",
       "language": "fr",
       "locale": "fr-FR",
@@ -208779,6 +209329,31 @@
         {
           "level": "B2",
           "unit": "fr_b2_u18",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "4d5081133856",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une stratégie d’auto-correction",
+      "file": "./audio/fr/4d5081133856.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
           "kind": "vocabulary"
         }
       ],
@@ -211780,6 +212355,31 @@
       ]
     },
     {
+      "id": "55d9740d5894",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un effet d’aubaine",
+      "file": "./audio/fr/55d9740d5894.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "55dc8c3da5a4",
       "language": "fr",
       "locale": "fr-FR",
@@ -212860,6 +213460,31 @@
       ]
     },
     {
+      "id": "59fbc3612190",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une analyse coûts-avantages",
+      "file": "./audio/fr/59fbc3612190.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "5a0064a4950e",
       "language": "fr",
       "locale": "fr-FR",
@@ -213415,6 +214040,31 @@
       ]
     },
     {
+      "id": "5c0de661209c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence un effet d’aubaine.",
+      "file": "./audio/fr/5c0de661209c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "5c21a2aa375c",
       "language": "fr",
       "locale": "fr-FR",
@@ -213450,6 +214100,31 @@
           "level": "B2",
           "unit": "fr_b2_u43",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "5c2ef3bb29d3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une révision périodique",
+      "file": "./audio/fr/5c2ef3bb29d3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -214845,6 +215520,31 @@
       ]
     },
     {
+      "id": "5f9cf953a2a6",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une médiation interprétative",
+      "file": "./audio/fr/5f9cf953a2a6.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "5fb2ef9a54af",
       "language": "fr",
       "locale": "fr-FR",
@@ -215717,6 +216417,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "620dd720e794",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une évaluation ex post",
+      "file": "./audio/fr/620dd720e794.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -217225,6 +217950,31 @@
       ]
     },
     {
+      "id": "655619ad2883",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un résultat non significatif",
+      "file": "./audio/fr/655619ad2883.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "6569e07654ae",
       "language": "fr",
       "locale": "fr-FR",
@@ -217442,6 +218192,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "6609856c91b8",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une évaluation par les pairs",
+      "file": "./audio/fr/6609856c91b8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -218034,6 +218809,31 @@
         {
           "level": "B2",
           "unit": "fr_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "677f33bb680d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les chercheurs examinent une argumentation soutenue.",
+      "file": "./audio/fr/677f33bb680d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
           "kind": "exercise-answer"
         }
       ],
@@ -220652,6 +221452,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "6e0820dc7c94",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une publication sélective",
+      "file": "./audio/fr/6e0820dc7c94.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -224895,6 +225720,31 @@
       ]
     },
     {
+      "id": "797545652970",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un préenregistrement",
+      "file": "./audio/fr/797545652970.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "797605f4948e",
       "language": "fr",
       "locale": "fr-FR",
@@ -224930,6 +225780,31 @@
           "level": "B2",
           "unit": "fr_b2_u8",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "799a356ae106",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les chercheurs examinent une théorie du changement.",
+      "file": "./audio/fr/799a356ae106.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -225820,6 +226695,31 @@
           "level": "B2",
           "unit": "fr_b2_u5",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "7cc8300e61ca",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une cohérence argumentative",
+      "file": "./audio/fr/7cc8300e61ca.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -226757,6 +227657,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "7f401ebcecdc",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une identité plurielle",
+      "file": "./audio/fr/7f401ebcecdc.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -227890,6 +228815,31 @@
       ]
     },
     {
+      "id": "827e71189b7c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une référence partagée",
+      "file": "./audio/fr/827e71189b7c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "828483886d48",
       "language": "fr",
       "locale": "fr-FR",
@@ -228130,6 +229080,31 @@
           "level": "B2",
           "unit": "fr_b2_u7",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "83557dc6eb50",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne un coût d’opportunité.",
+      "file": "./audio/fr/83557dc6eb50.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -232965,6 +233940,31 @@
       ]
     },
     {
+      "id": "8eaaab9bb6e4",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une synthèse comparative",
+      "file": "./audio/fr/8eaaab9bb6e4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "8eaeba8cb7b9",
       "language": "fr",
       "locale": "fr-FR",
@@ -233210,6 +234210,31 @@
           "level": "B2",
           "unit": "fr_b2_u7",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "8f5f67cf21fb",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une reformulation stratégique",
+      "file": "./audio/fr/8f5f67cf21fb.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -233782,6 +234807,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "9163eff6c56a",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une incompatibilité déontologique.",
+      "file": "./audio/fr/9163eff6c56a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -235095,6 +236145,31 @@
       ]
     },
     {
+      "id": "949c47386c6e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une réplication indépendante.",
+      "file": "./audio/fr/949c47386c6e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "949cb5ba6bef",
       "language": "fr",
       "locale": "fr-FR",
@@ -235620,6 +236695,31 @@
       ]
     },
     {
+      "id": "9608df727cd5",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une norme interactionnelle",
+      "file": "./audio/fr/9608df727cd5.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "9615df34406d",
       "language": "fr",
       "locale": "fr-FR",
@@ -235722,6 +236822,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "9685fe511b8c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une réplication indépendante",
+      "file": "./audio/fr/9685fe511b8c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -241260,6 +242385,31 @@
       ]
     },
     {
+      "id": "a5722e7df0aa",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une asymétrie de statut.",
+      "file": "./audio/fr/a5722e7df0aa.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "a578447db5a7",
       "language": "fr",
       "locale": "fr-FR",
@@ -245230,6 +246380,31 @@
       ]
     },
     {
+      "id": "b02016f06319",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence un résultat non significatif.",
+      "file": "./audio/fr/b02016f06319.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "b02abb810fbd",
       "language": "fr",
       "locale": "fr-FR",
@@ -245392,6 +246567,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "b09afcb37df3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une transparence des méthodes",
+      "file": "./audio/fr/b09afcb37df3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -247495,6 +248695,31 @@
       ]
     },
     {
+      "id": "b58ad25103ab",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une limite de généralisation",
+      "file": "./audio/fr/b58ad25103ab.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "b58e823c437b",
       "language": "fr",
       "locale": "fr-FR",
@@ -249160,6 +250385,31 @@
       ]
     },
     {
+      "id": "ba23b0eea2d3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une synthèse comparative.",
+      "file": "./audio/fr/ba23b0eea2d3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ba378b7c7a4a",
       "language": "fr",
       "locale": "fr-FR",
@@ -249987,6 +251237,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "bcae81814e4e",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une autonomie discursive",
+      "file": "./audio/fr/bcae81814e4e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -251150,6 +252425,31 @@
       ]
     },
     {
+      "id": "bf47b8a66382",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les chercheurs examinent une norme interactionnelle.",
+      "file": "./audio/fr/bf47b8a66382.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "bf540471df8c",
       "language": "fr",
       "locale": "fr-FR",
@@ -251227,6 +252527,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "bf6d93b8de17",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une distance relationnelle.",
+      "file": "./audio/fr/bf6d93b8de17.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -251504,6 +252829,31 @@
         {
           "level": "B2",
           "unit": "fr_b2_u3",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "c02d1c87c483",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une robustesse méthodologique",
+      "file": "./audio/fr/c02d1c87c483.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
           "kind": "vocabulary"
         }
       ],
@@ -252315,6 +253665,31 @@
       ]
     },
     {
+      "id": "c297c7128760",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence un indicateur composite.",
+      "file": "./audio/fr/c297c7128760.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "c2b5f197cc75",
       "language": "fr",
       "locale": "fr-FR",
@@ -252997,6 +254372,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "c46dc87b8b12",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les participants doivent prendre en compte une donnée ouverte.",
+      "file": "./audio/fr/c46dc87b8b12.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -254695,6 +256095,31 @@
       ]
     },
     {
+      "id": "c92219ee3e1b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une externalité négative",
+      "file": "./audio/fr/c92219ee3e1b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "c9380961d652",
       "language": "fr",
       "locale": "fr-FR",
@@ -255090,6 +256515,31 @@
       ]
     },
     {
+      "id": "ca356ae98399",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une maîtrise du registre",
+      "file": "./audio/fr/ca356ae98399.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ca4474210f9a",
       "language": "fr",
       "locale": "fr-FR",
@@ -255227,6 +256677,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "ca8165201490",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un consensus provisoire",
+      "file": "./audio/fr/ca8165201490.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u48",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -255690,6 +257165,31 @@
       ]
     },
     {
+      "id": "cb89543d3ada",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence une évaluation réflexive.",
+      "file": "./audio/fr/cb89543d3ada.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "cb89acecfd38",
       "language": "fr",
       "locale": "fr-FR",
@@ -256089,6 +257589,31 @@
         {
           "level": "B2",
           "unit": "fr_b2_u15",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "ccd42b5b9238",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une négociation du sens",
+      "file": "./audio/fr/ccd42b5b9238.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
           "kind": "vocabulary"
         }
       ],
@@ -257140,6 +258665,31 @@
       ]
     },
     {
+      "id": "d06b5f9f9c92",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une cohérence argumentative.",
+      "file": "./audio/fr/d06b5f9f9c92.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d06f2e1624b6",
       "language": "fr",
       "locale": "fr-FR",
@@ -257557,6 +259107,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "d10a2c3a164c",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Les participants doivent prendre en compte une évaluation ex post.",
+      "file": "./audio/fr/d10a2c3a164c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -258770,6 +260345,31 @@
       ]
     },
     {
+      "id": "d46cffa5002f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une asymétrie de statut",
+      "file": "./audio/fr/d46cffa5002f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d4af5febfbf8",
       "language": "fr",
       "locale": "fr-FR",
@@ -259477,6 +261077,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "d7353016d0a2",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un malentendu pragmatique",
+      "file": "./audio/fr/d7353016d0a2.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -260600,6 +262225,31 @@
       ]
     },
     {
+      "id": "db32d66a0ca5",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une médiation interprétative.",
+      "file": "./audio/fr/db32d66a0ca5.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "db3de3b59b14",
       "language": "fr",
       "locale": "fr-FR",
@@ -261342,6 +262992,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "dd167b7ce012",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une adaptation discursive",
+      "file": "./audio/fr/dd167b7ce012.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -263445,6 +265120,31 @@
       ]
     },
     {
+      "id": "e2b99765d379",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une prise de parole spontanée",
+      "file": "./audio/fr/e2b99765d379.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "e2bd2bebce81",
       "language": "fr",
       "locale": "fr-FR",
@@ -264060,6 +265760,31 @@
       ]
     },
     {
+      "id": "e3ec3519f111",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "un coût d’opportunité",
+      "file": "./audio/fr/e3ec3519f111.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "e42ee14e3fdc",
       "language": "fr",
       "locale": "fr-FR",
@@ -264415,6 +266140,31 @@
           "level": "B2",
           "unit": "fr_b2_u30",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "e56021673f9f",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une évaluation réflexive",
+      "file": "./audio/fr/e56021673f9f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
         }
       ],
       "voice_signature": {
@@ -266530,6 +268280,31 @@
       ]
     },
     {
+      "id": "ea4e876f1f8d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une argumentation soutenue",
+      "file": "./audio/fr/ea4e876f1f8d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u50",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ea5f2d2fe2ba",
       "language": "fr",
       "locale": "fr-FR",
@@ -268610,6 +270385,31 @@
           "level": "B2",
           "unit": "fr_b2_u11",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "f0116a86c42b",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "Le rapport souligne une évaluation ex ante.",
+      "file": "./audio/fr/f0116a86c42b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -274770,6 +276570,31 @@
       ]
     },
     {
+      "id": "ff299a6d29eb",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence un malentendu pragmatique.",
+      "file": "./audio/fr/ff299a6d29eb.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ff3463e30213",
       "language": "fr",
       "locale": "fr-FR",
@@ -274875,6 +276700,31 @@
       ]
     },
     {
+      "id": "ff9a4889bbc3",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "une compétence interculturelle",
+      "file": "./audio/fr/ff9a4889bbc3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u49",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ffc3e26dd099",
       "language": "fr",
       "locale": "fr-FR",
@@ -274885,6 +276735,31 @@
           "level": "B2",
           "unit": "fr_b2_u24",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "kokoro",
+        "voice": "ff_siwis",
+        "repository": "hexgrad/Kokoro-82M",
+        "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+        "model_path": null,
+        "lang_code": "f"
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "ffdca63b347d",
+      "language": "fr",
+      "locale": "fr-FR",
+      "text": "L’analyse met en évidence un scénario de référence.",
+      "file": "./audio/fr/ffdca63b347d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "fr_b2_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {

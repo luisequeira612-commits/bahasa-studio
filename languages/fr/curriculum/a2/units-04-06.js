@@ -51,5 +51,68 @@ v('fr_a2_u6_v11','avoir des vertiges','tener mareos','J\'ai des vertiges quand j
 v('fr_a2_u6_v12','une consultation','una consulta','La consultation dure quinze minutes.','La consulta dura quince minutos.')
 ];
 const unit6={unitNumber:6,id:'fr_a2_u6',title:'Síntomas y necesidades en una consulta',desc:'Describe molestias y comprende indicaciones sencillas durante una consulta.',grammar:'Avoir mal à + parte del cuerpo expresa dolor: j\'ai mal à la gorge, elle a mal au ventre. La contracción à + le produce au. Se sentir se conjuga como verbo pronominal y el adjetivo concuerda con la persona. Devoir + infinitivo expresa obligación o recomendación general.',trap:'Usa à la, au o aux según el género y número del sustantivo; se sentir exige pronombre reflexivo.',vocab:u6,lessons:[lesson('Lección 1: Describir molestias','Expresa dónde sientes dolor.','Avoir mal à se combina con à la, au o aux según el sustantivo.',[u6[0].id,u6[1].id,u6[2].id],[],[tr(u6[0],'Traduce «tener dolor de garganta».',u6[0].target),mc(u6[1],u6[2].esp,u6[3].esp),fill(u6[2])]),lesson('Lección 2: Síntomas frecuentes','Nombra síntomas sencillos y un resfriado.','Un symptôme es masculino; le rhume también es masculino.',[u6[3].id,u6[4].id],[u6[0].id,u6[2].id],[tr(u6[0],'Repasa «tener dolor de garganta».',u6[0].target),tr(u6[2],'Repasa «tener dolor de espalda».',u6[2].target),tr(u6[3],'Traduce «estornudar».',u6[3].target),mc(u6[4],u6[5].esp,u6[6].esp)]),lesson('Lección 3: Cómo te sientes','Describe tu estado después de una actividad.','Se sentir es pronominal; épuisé concuerda con quien habla.',[u6[5].id,u6[6].id,u6[7].id],[u6[3].id,u6[4].id],[tr(u6[3],'Repasa «estornudar».',u6[3].target),tr(u6[4],'Repasa «el resfriado».',u6[4].target),tr(u6[5],'Traduce «un síntoma».',u6[5].target),mc(u6[6],u6[7].esp,u6[8].esp),fill(u6[7])]),lesson('Lección 4: Indicaciones y cuidados','Comprende instrucciones sencillas durante una consulta.','Devoir + infinitivo expresa obligación; se reposer y prendre sa température son expresiones verbales.',[u6[8].id,u6[9].id],[u6[5].id,u6[7].id],[tr(u6[5],'Repasa «un síntoma».',u6[5].target),tr(u6[7],'Repasa «descansar».',u6[7].target),tr(u6[8],'Traduce «tomarse la temperatura».',u6[8].target),mc(u6[9],u6[10].esp,u6[11].esp)]),lesson('Lección 5: La consulta','Describe acciones sencillas en una consulta.','Respirer profondément es una instrucción; une consultation es femenino.',[u6[10].id,u6[11].id],[u6[8].id,u6[9].id],[tr(u6[8],'Repasa «tomarse la temperatura».',u6[8].target),tr(u6[9],'Repasa «respirar profundamente».',u6[9].target),tr(u6[10],'Traduce «tener mareos».',u6[10].target),mc(u6[11],u6[0].esp,u6[1].esp)])],exercises:[tr(u6[0],'Traduce «tener dolor de garganta».',u6[0].target),tr(u6[1],'Traduce «tener dolor de estómago».',u6[1].target),tr(u6[2],'Traduce «tener dolor de espalda».',u6[2].target),tr(u6[3],'Traduce «estornudar».',u6[3].target),mc(u6[4],u6[5].esp,u6[6].esp),mc(u6[5],u6[6].esp,u6[7].esp),mc(u6[6],u6[7].esp,u6[8].esp),fill(u6[0]),fill(u6[1]),fill(u6[8]),fill(u6[10]),order(u6[0]),order(u6[3]),order(u6[6]),order(u6[9])]};
-root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2['04-06']={units:[unit4,unit5,unit6]};
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};
+function completeFrenchA2LessonExercises(units) {
+  const types = ['mc', 'translate_es_target', 'fill', 'order'];
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
+      const words = ids.map(id => byId.get(id)).filter(Boolean);
+      for (const word of unit.vocab) {
+        if (words.length >= 4) break;
+        if (!words.some(item => item.id === word.id)) words.push(word);
+      }
+      if (!words.length) throw new Error(unit.id + ' ' + lesson.title + ': no vocabulary for lesson exercises');
+      const counts = Object.fromEntries(types.map(type => [type, exercises.filter(item => item.type === type).length]));
+      let added = 0;
+      while (exercises.length < 12 && added < 12) {
+        const type = types.slice().sort((a, b) => counts[a] - counts[b] || types.indexOf(a) - types.indexOf(b))[0];
+        const candidates = words.filter(word => !exercises.some(item => item.type === type && item.vocabId === word.id));
+        if (!candidates.length) {
+          counts[type] = 999;
+          if (types.every(item => counts[item] === 999)) break;
+          continue;
+        }
+        const word = candidates[0];
+        const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+        const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+        const sentence = word.ex || word.target;
+        const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+        const promptsByType = {
+          mc: 'Práctica A2: ¿qué significa «' + word.target + '»?',
+          translate_es_target: 'Traduce al francés la expresión «' + word.esp + '» en contexto.',
+          fill: 'Completa la expresión francesa correspondiente a «' + word.esp + '»: ___',
+          order: 'Reconstruye el ejemplo francés que expresa «' + word.esp + '».'
+        };
+        let prompt = promptsByType[type];
+        if (prompts.has(prompt)) prompt += ' (repaso de esta lección)';
+        if (prompts.has(prompt)) prompt += ' ' + word.id;
+        let exercise;
+        if (type === 'mc') {
+          exercise = {vocabId:word.id,type,prompt,options,answer:0,explanation:'Comprueba el significado del vocabulario trabajado en esta lección.'};
+        } else if (type === 'translate_es_target') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,answerLanguage:'fr',explanation:'Recupera la expresión francesa a partir de su significado en español.'};
+        } else if (type === 'fill') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con la forma francesa estudiada.'};
+        } else {
+          exercise = {vocabId:word.id,type,prompt,words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de esta lección.'};
+        }
+        exercises.push(exercise);
+        prompts.add(prompt);
+        counts[type]++;
+        added++;
+      }
+      if (exercises.length !== 12) {
+        throw new Error(unit.id + ' ' + lesson.title + ': expected 12 lesson exercises, got ' + exercises.length);
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA2LessonExercises([unit4,unit5,unit6]);
+root.GUARDI_CURRICULUM_BLOCKS.fr.A2['04-06']={units:[unit4,unit5,unit6]};
 })(typeof window!=='undefined'?window:globalThis);

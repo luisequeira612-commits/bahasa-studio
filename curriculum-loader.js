@@ -227,15 +227,17 @@
                     const correctWord = (unit.vocab || []).find(word => word.id === exercise.vocabId);
                     if (correctWord) {
                         const group = classify(correctWord);
-                        const candidates = (unit.vocab || []).filter(word => word.id !== correctWord.id &&
-                            classify(word) === group && normalize(word.esp) !== normalize(correct));
+                        const candidatesByMeaning = new Map();
+                        (unit.vocab || []).filter(word => word.id !== correctWord.id &&
+                            classify(word) === group && normalize(word.esp) !== normalize(correct))
+                            .forEach(word => {
+                                if (!candidatesByMeaning.has(normalize(word.esp))) candidatesByMeaning.set(normalize(word.esp), word);
+                            });
+                        const candidates = Array.from(candidatesByMeaning.values());
                         if (candidates.length >= 2) {
                             const seed = unit.unitNumber * 19 + lessonIndex * 7 + exerciseIndex * 5;
                             const first = candidates[seed % candidates.length].esp;
-                            let second = candidates[(seed + 1) % candidates.length].esp;
-                            if (normalize(first) === normalize(second)) {
-                                second = candidates.find(word => normalize(word.esp) !== normalize(first)).esp;
-                            }
+                            const second = candidates[(seed + 1) % candidates.length].esp;
                             options = [correct, first, second];
                         }
                     }

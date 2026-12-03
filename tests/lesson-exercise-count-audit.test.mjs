@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const languages = [
+  { code: 'it', levels: ['A1', 'A2', 'B1', 'B2'] },
+  { code: 'fr', levels: ['A1', 'A2', 'B1', 'B2'] }
+];
+
+async function readSource(relativePath) {
+  return readFile(path.join(root, relativePath), 'utf8');
+}
+
+async function loadLevel(language, level) {
+  const context = { window: {}, globalThis: {} };
+  const indexPath = `languages/${language}/curriculum/${level.toLowerCase()}/index.js`;
+  vm.runInNewContext(await readSource(indexPath), context, { timeout: 10000, filename: indexPath });
+  const manifest = context.window.GUARDI_CURRICULUM_MANIFESTS?.[language]?.[level];
+  assert.ok(manifest, language + ' ' + level + ' manifest must load');
+  for (const block of manifest.blocks) {
+    const relativePath = block.path.replace(/^\.\//, '');
+    vm.runInNewContext(await readSource(relativePath), context, { timeout: 10000, filename: relativePath });
+  }
+  const blocks = context.window.GUARDI_CURRICULUM_BLOCKS?.[language]?.[level];
+  assert.ok(blocks, language + ' ' + level + ' blocks must load');
+  const units = manifest.blocks.flatMap(block => {
+    const loaded = blocks[block.id]?.units;
+    assert.ok(Array.isArray(loaded), language + ' ' + level + ' block ' + block.id + ' must load');
+    return Array.from(loaded);
+  });
+  return { manifest, units };
+}
+
+function distribution(values) {
+  const result = {};
+  for (const value of values) result[value] = (result[value] || 0) + 1;
+  return Object.fromEntries(Object.entries(result).sort((a, b) => Number(a[0]) - Number(b[0])));
+}
+
+test('audits effective authored lesson exercises across Italian and French A1-B2', async () => {
+  const report = {};
+  let totalUnits = 0;
+  let totalLessons = 0;
+  let belowStandard = 0;
+
+  for (const language of languages) {
+    report[language.code] = {};
+    for (const level of language.levels) {
+      const { manifest, units } = await loadLevel(language.code, level);
+      assert.equal(units.length, manifest.totalUnits, language.code + ' ' + level + ' unit count');
+      const lessonCounts = units.flatMap(unit =>
+        (Array.isArray(unit.lessons) ? unit.lessons : [])
+          .map(lesson => Array.isArray(lesson.exercises) ? lesson.exercises.length : 0)
+      );
+      const unitExerciseCounts = units.map(unit =>
+        Array.isArray(unit.exercises) ? unit.exercises.length : 0
+      );
+      const missingLessons = units.filter(unit => !Array.isArray(unit.lessons) || unit.lessons.length === 0).length;
+      const under12 = lessonCounts.filter(count => count < 12).length;
+      const within12to14 = lessonCounts.filter(count => count >= 12 && count <= 14).length;
+      const over14 = lessonCounts.filter(count => count > 14).length;
+      report[language.code][level] = {
+        units: units.length,
+        lessons: lessonCounts.length,
+        lessonExerciseCounts: distribution(lessonCounts),
+        lessonsBelow12: under12,
+        lessonsWithin12to14: within12to14,
+        lessonsAbove14: over14,
+        unitExerciseCounts: distribution(unitExerciseCounts),
+        unitsMissingLessons: missingLessons
+      };
+      totalUnits += units.length;
+      totalLessons += lessonCounts.length;
+      belowStandard += under12;
+    }
+  }
+
+  report.totals = { units: totalUnits, lessons: totalLessons, lessonsBelow12: belowStandard };
+  console.log('ITALIAN_FRENCH_LESSON_EXERCISE_AUDIT=' + JSON.stringify(report));
+  assert.equal(totalUnits, 312, 'Italian and French A1-B2 should contain 312 units');
+  assert.equal(totalLessons, 1560, 'Italian and French A1-B2 should contain 1,560 lessons');
+});

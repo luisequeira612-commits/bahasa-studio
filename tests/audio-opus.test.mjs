@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readdir, stat } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, readdir, rm, stat } from 'node:fs/promises';
+import os from 'node:os';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -132,5 +134,39 @@ test('Italian and French Opus manifests match every non-empty file and SHA-256 f
       const digest = createHash('sha256').update(bytes).digest('hex');
       assert.equal(digest, metadata.audio_hashes[entry.id], language + '/' + filename + ' SHA-256 mismatch');
     }
+  }
+});
+
+
+test('multilingual audio manifest exactly covers every current curriculum text', async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-coverage-'));
+  const output = path.join(temp, 'manifest.json');
+  try {
+    const result = spawnSync(process.execPath, [
+      path.join(root, 'scripts', 'export-audio-manifest.mjs'),
+      '--all-languages',
+      '--output',
+      output
+    ], { cwd: root, encoding: 'utf8', timeout: 120000 });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+
+    const generated = JSON.parse(await readFile(output, 'utf8'));
+    const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;
+    const project = (entries) => entries.map((entry) => ({
+      key: entry.language + ':' + entry.id,
+      locale: entry.locale,
+      text: entry.text,
+      levels: entry.levels,
+      sources: entry.sources
+    })).sort((a, b) => a.key.localeCompare(b.key));
+
+    assert.deepEqual(project(committed), project(generated),
+      'the committed multilingual manifest must cover every vocabulary, example and exercise answer in every published curriculum');
+    for (const language of ['id', 'pt-BR', 'en', 'it', 'fr']) {
+      assert.ok(generated.some((entry) => entry.language === language),
+        language + ' curriculum texts must be present in the multilingual audio manifest');
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true });
   }
 });

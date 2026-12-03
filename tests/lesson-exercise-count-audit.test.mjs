@@ -98,6 +98,31 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
         }
       }
 
+      if (language.code === 'fr' && level === 'B2') {
+        for (const unit of units) {
+          const availableVocab = new Set(unit.vocab.map(word => word.id));
+          for (const lesson of unit.lessons) {
+            assert.equal(lesson.exercises.length, 12, unit.id + ' ' + lesson.title + ' lesson exercise count');
+            assert.equal(new Set(lesson.exercises.map(exercise => exercise.prompt)).size, 12,
+              unit.id + ' ' + lesson.title + ' unique prompts');
+            assert.deepEqual(
+              [...new Set(lesson.exercises.map(exercise => exercise.type))].sort(),
+              ['mc', 'order', 'translate_es_target', 'write'],
+              unit.id + ' ' + lesson.title + ' exercise modalities'
+            );
+            for (const exercise of lesson.exercises) {
+              assert.ok(availableVocab.has(exercise.vocabId),
+                unit.id + ' ' + lesson.title + ' exercise references unknown vocabulary: ' + exercise.vocabId);
+            }
+            const exercisedVocab = new Set(lesson.exercises.map(exercise => exercise.vocabId));
+            for (const vocabId of [...lesson.vocabIds, ...lesson.reviewVocabIds]) {
+              assert.ok(exercisedVocab.has(vocabId),
+                unit.id + ' ' + lesson.title + ' does not actively practice vocabulary: ' + vocabId);
+            }
+          }
+        }
+      }
+
       if (language.code === 'fr' && level === 'A2') {
         for (const unit of units) {
           const availableVocab = new Set(unit.vocab.map(word => word.id));
@@ -157,6 +182,10 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
   assert.equal(report.fr.B1.lessonsWithin12to14, 250);
   assert.equal(report.fr.B1.lessonsBelow12, 0);
   assert.equal(report.fr.B1.lessonsAbove14, 0);
+  assert.equal(report.fr.B2.lessons, 250);
+  assert.equal(report.fr.B2.lessonsWithin12to14, 250);
+  assert.equal(report.fr.B2.lessonsBelow12, 0);
+  assert.equal(report.fr.B2.lessonsAbove14, 0);
   assert.equal(report.it.A1.lessonsWithin12to14, 120);
   assert.equal(report.it.A1.lessonsBelow12, 0);
   assert.equal(report.it.A2.lessonsWithin12to14, 120);

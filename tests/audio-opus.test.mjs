@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readdir, stat } from 'node:fs/promises';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -98,4 +100,28 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without cha
   assert.match(generator, /args\.language or \["en", "it", "fr"\]/);
   assert.match(generator, /never selected by this generator and remains untouched/);
   assert.match(whisper, /entry\.get\("file"\) or f"audio\/\{code\}\/\{entry\['id'\]\}\.opus"/);
+});
+
+test('Italian and French Opus manifests match every non-empty file and SHA-256 fingerprint', async () => {
+  for (const language of ['it', 'fr']) {
+    const manifest = JSON.parse(await read('audio/' + language + '/manifest.json'));
+    const metadata = JSON.parse(await read('audio/' + language + '/metadata.json'));
+    const ids = manifest.map(entry => entry.id);
+    assert.equal(new Set(ids).size, ids.length, language + ' manifest IDs must be unique');
+    assert.deepEqual(Object.keys(metadata.audio_hashes).sort(), [...ids].sort(),
+      language + ' metadata hashes must match the manifest exactly');
+    const names = (await readdir(path.join(root, 'audio', language)))
+      .filter(name => name.endsWith('.opus')).sort();
+    assert.deepEqual(names, ids.map(id => id + '.opus').sort(),
+      language + ' must have exactly one Opus file per manifest entry');
+    for (const entry of manifest) {
+      const filename = entry.id + '.opus';
+      assert.equal(entry.file, './audio/' + language + '/' + filename);
+      const filePath = path.join(root, 'audio', language, filename);
+      assert.ok((await stat(filePath)).size > 0, language + '/' + filename + ' must not be empty');
+      const bytes = await readFile(filePath);
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      assert.equal(digest, metadata.audio_hashes[entry.id], language + '/' + filename + ' SHA-256 mismatch');
+    }
+  }
 });

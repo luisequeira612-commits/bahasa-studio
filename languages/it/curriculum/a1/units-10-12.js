@@ -64,7 +64,7 @@ lesson('Lección 2: Estación y parada','Identifica lugares para tomar transport
 tr(u11[3].id,'Traduce «estación».','stazione'),mc(u11[4].id,'¿Qué significa fermata?',['parada','calle','hospital'],0),fill(u11[5].id,'Completa: L’___ è grande.','ospedale'),tr('it_a1_u7_v09','Traduce «día».','giorno')
 ]),
 lesson('Lección 3: Servicios de la ciudad','Localiza una farmacia y un supermercado.','Farmacia y banca son sustantivos femeninos; supermercato es masculino. L’apostrofo aparece en l’ospedale por elisión del artículo.',u11.slice(6,8).map(x=>x.id),[],[
-mc(u11[6].id,'¿Qué significa farmacia?',['farmacia','estación','parque'],0),tr(u11[7].id,'Traduce «supermercado».','supermercato'),fill(u11[6].id,'Completa: La ___ è aperta.','farmacia'),tr(u11[7].id,'Traduce «supermercado».','supermercato')
+mc(u11[6].id,'¿Qué significa farmacia?',['farmacia','estación','parque'],0),tr(u11[7].id,'Traduce «supermercado».','supermercato'),fill(u11[6].id,'Completa: La ___ è aperta.','farmacia'),mc(u11[7].id,'¿Qué palabra corresponde a «supermercado»?',['supermercato','farmacia','stazione'],0)
 ]),
 lesson('Lección 4: Lugares para visitar','Nombra un banco y espacios de ocio.','Banca significa banco; parco es parque y museo es museo. Il centro indica la zona central de una ciudad.',u11.slice(8,10).map(x=>x.id),['it_a1_u11_v01'],[
 tr(u11[8].id,'Traduce «banco».','banca'),mc(u11[9].id,'¿Qué significa parco?',['parque','museo','centro'],0),fill(u11[9].id,'Completa: Il ___ è bello.','parco'),tr(u11[0].id,'Traduce «ciudad».','città')

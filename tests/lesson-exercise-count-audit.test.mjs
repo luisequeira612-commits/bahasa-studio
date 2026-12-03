@@ -89,6 +89,11 @@ test('audits effective authored lesson exercises across Italian and French A1-B2
               assert.ok(availableVocab.has(exercise.vocabId),
                 unit.id + ' ' + lesson.title + ' exercise references unknown vocabulary: ' + exercise.vocabId);
             }
+            const exercisedVocab = new Set(lesson.exercises.map(exercise => exercise.vocabId));
+            for (const vocabId of [...lesson.vocabIds, ...lesson.reviewVocabIds]) {
+              assert.ok(exercisedVocab.has(vocabId),
+                unit.id + ' ' + lesson.title + ' does not actively practice vocabulary: ' + vocabId);
+            }
           }
         }
       }

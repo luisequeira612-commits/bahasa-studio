@@ -75,4 +75,44 @@ root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B1=root.GUARDI_CURRICULUM_BLOCKS.it.B1||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.B1['19-20']={units:[unit19,unit20]};
+
+function ensureItalianB1LessonPractice(units){
+ for(const unit of units){
+  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
+  const introduced=new Set();
+  for(const [lessonIndex,lesson] of unit.lessons.entries()){
+   const exercises=lesson.exercises||(lesson.exercises=[]);
+   if(exercises.length>12)throw new Error(unit.id+' / '+lesson.title+': more than 12 authored lesson exercises.');
+   const seen=new Set(exercises.map(item=>String(item.prompt||'').trim().toLocaleLowerCase('it')));
+   const ids=[...new Set([...introduced,...(lesson.reviewVocabIds||[]),...(lesson.vocabIds||[])])];
+   const pool=ids.map(id=>byId.get(id)).filter(word=>word&&word.target&&word.esp&&word.ex&&word.exEsp);
+   const generated=[];
+   const add=item=>{const key=String(item.prompt||'').trim().toLocaleLowerCase('it');if(!key||seen.has(key))return;seen.add(key);generated.push(item);};
+   for(const [wordIndex,word] of pool.entries()){
+    const distractors=unit.vocab.filter(other=>other.id!==word.id).map(other=>other.esp);
+    const options=[word.esp,...distractors.slice((unit.unitNumber+lessonIndex+wordIndex)%Math.max(1,distractors.length),((unit.unitNumber+lessonIndex+wordIndex)%Math.max(1,distractors.length))+2)];
+    while(options.length<3)options.push('otra expresión');
+    add({vocabId:word.id,type:'mc',prompt:'¿Qué significa «'+word.target+'» en este contexto?',options:options.slice(0,3),answer:0,explanation:'Relaciona la expresión italiana con su significado.'});
+    add({vocabId:word.id,type:'translate_es_target',prompt:'Traduce al italiano: «'+word.esp+'».',answer:word.target,answerLanguage:'it',explanation:'Recuperación activa del vocabulario de la lección.'});
+    const correct=word.ex.replace(/[.!?,;:]/g,'').split(/\s+/);
+    if(correct.length>1){let scrambled=correct.slice().reverse();if(scrambled.join(' ')===correct.join(' '))scrambled=correct.slice(1).concat(correct[0]);add({vocabId:word.id,type:'order',prompt:'Ordena la frase italiana: «'+word.exEsp+'».',words:scrambled,correctOrder:correct,explanation:'Reconstruye una frase completa con el vocabulario aprendido.'});}
+    add({vocabId:word.id,type:'write',prompt:'Escribe una frase propia con «'+word.target+'».',hint:'Usa la expresión con este significado: '+word.esp+'.',modelAnswer:word.ex,explanation:'Producción escrita guiada; el modelo es una respuesta posible.'});
+    add({vocabId:word.id,type:'translate_es_target',prompt:'Traduce al italiano la frase: «'+word.exEsp+'».',answer:word.ex,answerLanguage:'it',explanation:'Aplica el vocabulario en un contexto completo.'});
+    const contextOptions=[word.exEsp,...unit.vocab.filter(other=>other.id!==word.id).map(other=>other.exEsp).filter(Boolean).slice(0,2)];
+    add({vocabId:word.id,type:'mc',prompt:'¿Qué comunica esta frase: «'+word.ex+'»?',options:contextOptions,answer:0,explanation:'Interpreta el sentido de la frase en contexto.'});
+   }
+   if(exercises.length+generated.length<12)throw new Error(unit.id+' / '+lesson.title+': insufficient distinct practice ('+exercises.length+' existing, '+generated.length+' generated).');
+   const selected=[];
+   for(const type of ['mc','order','translate_es_target','write']){
+    if(!exercises.some(item=>item.type===type)){const index=generated.findIndex(item=>item.type===type);if(index>=0)selected.push(generated.splice(index,1)[0]);}
+   }
+   exercises.push(...selected,...generated.slice(0,Math.max(0,12-exercises.length-selected.length)));
+   if(exercises.length!==12)throw new Error(unit.id+' / '+lesson.title+': expected 12 exercises, received '+exercises.length+'.');
+   for(const id of lesson.vocabIds||[])introduced.add(id);
+  }
+ }
+}
+
+const currentB1Block=root.GUARDI_CURRICULUM_BLOCKS.it.B1['19-20'];
+ensureItalianB1LessonPractice(currentB1Block.units);
 })(typeof window!=='undefined'?window:globalThis);

@@ -128,6 +128,7 @@ test('Italian and French Opus manifests match every non-empty file and SHA-256 f
       const filePath = path.join(root, 'audio', language, filename);
       assert.ok((await stat(filePath)).size > 0, language + '/' + filename + ' must not be empty');
       const bytes = await readFile(filePath);
+      assert.equal(bytes.subarray(0, 4).toString('ascii'), 'OggS', language + '/' + filename + ' must be an Ogg container');
       const digest = createHash('sha256').update(bytes).digest('hex');
       assert.equal(digest, metadata.audio_hashes[entry.id], language + '/' + filename + ' SHA-256 mismatch');
     }

@@ -45,6 +45,8 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
 test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+    assert.ok(!html.includes('Italiano (if_sara)'), 'stale Italian Kokoro voice credit must not return');
+    assert.ok(html.includes('Italiano (it_IT-paola-medium)'), 'Italian credit must match the configured Piper voice');
 });
 
 

@@ -1119,7 +1119,7 @@ test('voice test plays a bundled recording when no Indonesian voice is installed
     const hash = crypto.createHash('sha1').update('terima kasih', 'utf8').digest('hex').slice(0, 12);
     assert.equal(result.utterances.length, 0);
     assert.deepEqual(result.played, ['./audio/id/' + hash + '.mp3']);
-    assert.match(result.status, /Probando una grabación Piper incluida/i);
+    assert.match(result.status, /Probando una grabación incluida/i);
   } finally {
     await context.close();
     await new Promise(resolve => server.close(resolve));

@@ -28,7 +28,6 @@ test('README lists the four Indonesian levels that are actually present in Cours
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   assert.ok(readme.includes('| Indonesio (id) | Disponible: A1, A2, B1 y B2 |'));
   assert.ok(readme.includes('| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |'));
+  assert.ok(readme.includes('| Francés | En preparación: audio Opus verificado; ejercicios por lección pendientes |'));
+  assert.ok(readme.includes('| Italiano | En preparación: audio Opus verificado; ejercicios por lección pendientes |'));
 });
-
-assert.ok(readme.includes('| Francés | En preparación: audio Opus verificado; ejercicios por lección pendientes |'));
-assert.ok(readme.includes('| Italiano | En preparación: audio Opus verificado; ejercicios por lección pendientes |'));

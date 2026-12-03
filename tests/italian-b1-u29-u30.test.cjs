@@ -18,7 +18,7 @@ test('Italian B1 U29-U30 have five sequential lessons, twelve new words and sixt
  const b1=loadLevel('b1',b1Files),units=Array.from(b1['29-30'].units);
  assert.deepEqual(units.map(u=>u.unitNumber),[29,30]);
  for(const u of units){
-  assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),22,u.id+' BS-ADS exercise contract');
+  assert.equal(u.vocab.length,12,u.id);assert.equal(u.lessons.length,5,u.id);assert.equal(u.exercises.length,12,u.id);assert.equal(u.exercises.length+u.lessons.reduce((n,l)=>n+l.exercises.length,0),72,u.id+' BS-ADS exercise contract');
   assert.equal(new Set(u.vocab.map(w=>w.id)).size,12,u.id);
   assert.ok(u.vocab.every(w=>w.verification.status==='not_checked'&&Object.keys(w).sort().join(',')==='esp,id,target,verification'),u.id);
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();

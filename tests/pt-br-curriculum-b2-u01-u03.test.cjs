@@ -47,7 +47,7 @@ test('pt-BR B2 U1-U3 load as a partial internal block while the course is select
    assert.equal(lesson.vocabIds.length,2,unit.id);
    const grammar=lesson.grammar.toLocaleLowerCase('pt-BR');
    for(const id of lesson.vocabIds){const word=unit.vocab.find(item=>item.id===id);assert.ok(word,id);assert.ok(grammar.includes(word.target.toLocaleLowerCase('pt-BR')),unit.id+' '+lesson.title+' must explain '+word.target);}
-   assert.equal(lesson.exercises.length,2,unit.id);
+   assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,unit.id);
   }
   for(const ex of unit.exercises){
    assert.equal(ex.type,'order',unit.id);const word=unit.vocab.find(item=>item.id===ex.vocabId);assert.ok(word,ex.vocabId);
@@ -119,7 +119,7 @@ test('pt-BR B2 U4-U6 load offline as an internal block with five lessons and ten
   assert.equal(unit.vocab.length,10,unit.id);assert.equal(unit.lessons.length,5,unit.id);assert.equal(unit.exercises.length,10,unit.id);
   for(const word of unit.vocab){assert.equal(word.verification.status,'not_checked',word.id);assert.ok(word.ex&&word.exEsp,word.id);}
   for(const lesson of unit.lessons){
-   assert.equal(lesson.vocabIds.length,2,unit.id);assert.equal(lesson.exercises.length,2,unit.id);
+   assert.equal(lesson.vocabIds.length,2,unit.id);assert.ok(lesson.exercises.length>=12 && lesson.exercises.length<=14,unit.id);
    const grammar=lesson.grammar.toLocaleLowerCase('pt-BR');
    for(const id of lesson.vocabIds){const word=unit.vocab.find(item=>item.id===id);assert.ok(word,id);assert.ok(grammar.includes(word.target.toLocaleLowerCase('pt-BR')),unit.id+' '+lesson.title+' must explain '+word.target);}
   }

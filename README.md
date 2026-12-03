@@ -13,11 +13,11 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
 | Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
-| Francés | En preparación: audio Opus verificado; ejercicios por lección pendientes |
-| Italiano | En preparación: audio Opus verificado; ejercicios por lección pendientes |
+| Francés | En preparación: currículo A1–B2 y audio Opus; revisión de publicación pendiente |
+| Italiano | En preparación: currículo A1–B2 y audio Opus; revisión de publicación pendiente |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
-Italiano y francés ya tienen sus cuatro niveles estructurados y sus inventarios de audio Opus técnicamente verificados, pero todavía no se publican: falta cumplir el estándar de 12–14 ejercicios efectivos por lección. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
+Italiano y francés ya tienen sus cuatro niveles estructurados, cinco lecciones por unidad y exactamente 12 ejercicios por lección. Sus inventarios Opus tienen archivos y hashes SHA-256 comprobados automáticamente. Aún no se publican: falta completar la revisión de publicación, incluida la precarga y prueba offline de todos los bloques curriculares. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
 
 ## Qué ofrece la aplicación
 
@@ -25,7 +25,7 @@ Italiano y francés ya tienen sus cuatro niveles estructurados y sus inventarios
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio sintético pregenerado para indonesio y portugués brasileño; el audio Opus de italiano y francés está técnicamente listo, pendiente de publicar los cursos cuando cumplan el estándar de ejercicios.
+- Audio sintético pregenerado para indonesio y portugués brasileño; los inventarios Opus de italiano y francés están técnicamente verificados, pero sus cursos siguen sin publicarse.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

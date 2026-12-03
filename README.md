@@ -17,7 +17,7 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Italiano | En preparación: currículo A1–B2 y audio Opus; revisión de publicación pendiente |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
-Italiano y francés ya tienen sus cuatro niveles estructurados, cinco lecciones por unidad y exactamente 12 ejercicios por lección. Sus inventarios Opus tienen archivos y hashes SHA-256 comprobados automáticamente. Aún no se publican: falta completar la revisión de publicación, incluida la precarga y prueba offline de todos los bloques curriculares. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
+Italiano y francés ya tienen sus cuatro niveles estructurados, cinco lecciones por unidad y exactamente 12 ejercicios por lección. Sus inventarios Opus tienen archivos y hashes SHA-256 comprobados automáticamente. Aún no se publican: falta completar la revisión lingüística/editorial y la validación final de descarga y uso offline en navegador móvil. El service worker ya precarga los índices y todos los bloques de italiano y francés; la suite de regresión comprueba que no falte ninguno. La prueba de audio compara el inventario con todos los textos de los currículos y verifica los archivos Opus y sus hashes. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
 
 ## Qué ofrece la aplicación
 

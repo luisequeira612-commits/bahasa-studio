@@ -211,7 +211,7 @@
                         exercise.answer >= exercise.options.length) return exercise;
                     const options = exercise.options.slice();
                     const correct = options.splice(exercise.answer, 1)[0];
-                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % options.length;
+                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % exercise.options.length;
                     options.splice(targetIndex, 0, correct);
                     return { ...exercise, options, answer: targetIndex };
                 })

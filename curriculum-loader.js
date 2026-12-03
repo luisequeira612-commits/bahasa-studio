@@ -197,8 +197,59 @@
                 if (Number.isInteger(unit.unitNumber)) unitsByNumber.set(unit.unitNumber, unit);
             }
         }
-        const units = unitNumbers.map(number => unitsByNumber.get(number));
-        if (units.some(unit => !unit)) throw new Error('El bloque no contiene todas las unidades declaradas.');
+        const sourceUnits = unitNumbers.map(number => unitsByNumber.get(number));
+        if (sourceUnits.some(unit => !unit)) throw new Error('El bloque no contiene todas las unidades declaradas.');
+        // PT-BR A2-B2 lesson quizzes must not reveal the key through a fixed answer position.
+        // Clone lesson data so repeated loads never rotate the authored source in place.
+        const units = language === 'pt-BR' && descriptor.level !== 'A1' ? sourceUnits.map(unit => ({
+            ...unit,
+            lessons: (unit.lessons || []).map((lesson, lessonIndex) => ({
+                ...lesson,
+                exercises: (lesson.exercises || []).map((exercise, exerciseIndex) => {
+                    if (exercise.type !== 'mc' || !Array.isArray(exercise.options) ||
+                        !Number.isInteger(exercise.answer) || exercise.answer < 0 ||
+                        exercise.answer >= exercise.options.length) return exercise;
+                    let options = exercise.options.slice();
+                    const correct = options[exercise.answer];
+                    const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g, ' ');
+                    const classify = word => {
+                        const target = normalize(word.target);
+                        const spanish = normalize(word.esp);
+                        if (/\b(ontem|anteontem|hoje|amanha|ontem|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\b/.test(target) ||
+                            /\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\b/.test(spanish)) return 'temporal';
+                        if (/\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|embora|por isso)\b/.test(target)) return 'connector';
+                        if (/(ar|er|ir)$/.test(target) || /(aba|avam|ava|iam|ia|ei|ou|aram|eram|iram|ando|endo|indo|asse|esse|isse)$/.test(target) ||
+                            /(ar|er|ir)$/.test(spanish) || /(aba|avam|ava|ia|ia|aron|ieron|ando|iendo)$/.test(spanish)) return 'verb';
+                        if (/(avel|ivel|oso|osa|ante|ente|ico|ica|vel)$/.test(target) ||
+                            /(able|ible|oso|osa|ante|ente|ico|ica)$/.test(spanish)) return 'adjective';
+                        return 'noun';
+                    };
+                    const correctWord = (unit.vocab || []).find(word => word.id === exercise.vocabId);
+                    if (correctWord) {
+                        const group = classify(correctWord);
+                        const candidatesByMeaning = new Map();
+                        (unit.vocab || []).filter(word => word.id !== correctWord.id &&
+                            classify(word) === group && normalize(word.esp) !== normalize(correct))
+                            .forEach(word => {
+                                if (!candidatesByMeaning.has(normalize(word.esp))) candidatesByMeaning.set(normalize(word.esp), word);
+                            });
+                        const candidates = Array.from(candidatesByMeaning.values());
+                        if (candidates.length >= 2) {
+                            const seed = unit.unitNumber * 19 + lessonIndex * 7 + exerciseIndex * 5;
+                            const first = candidates[seed % candidates.length].esp;
+                            const second = candidates[(seed + 1) % candidates.length].esp;
+                            options = [correct, first, second];
+                        }
+                    }
+                    const correctIndex = options.findIndex(option => normalize(option) === normalize(correct));
+                    if (correctIndex < 0 || new Set(options.map(normalize)).size !== options.length) return exercise;
+                    const answerValue = options.splice(correctIndex, 1)[0];
+                    const targetIndex = (unit.unitNumber + lessonIndex + exerciseIndex) % (options.length + 1);
+                    options.splice(targetIndex, 0, answerValue);
+                    return { ...exercise, options, answer: targetIndex };
+                })
+            }))
+        })) : sourceUnits;
         return Object.freeze({
             id: descriptor.level,
             title: manifest.title,

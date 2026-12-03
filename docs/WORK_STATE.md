@@ -1,3 +1,10 @@
+## 2026-12-03 — Publicación de italiano y francés preparada
+
+- Auditoría de audio en `main`: italiano 3.195/3.195 clips Ogg Opus y francés 3.595/3.595; todos los nombres del manifiesto existen, no hay archivos vacíos ni huérfanos y las claves SHA-256 coinciden con los manifiestos. La rama añade una prueba que calcula el SHA-256 de cada archivo.
+- Cobertura curricular comprobada en los manifiestos y pruebas existentes: italiano A1/A2/B1/B2 = 24/24/50/50 unidades (148); francés = 24/40/50/50 (164). Las pruebas de nivel cubren los bloques completos y el contrato de cinco lecciones explícitas por unidad. Los contratos de ejercicios varían por nivel; no se ha impuesto una cifra uniforme de 12 por lección.
+- Rama `release/italian-french-courses-20261203`: configura ambos idiomas como disponibles con audio grabado, frases de prueba y respaldo de voz del dispositivo; corrige la descripción del motor para no llamar Piper al audio francés Kokoro SIWIS. Mantiene `draft:true` y vocabulario `not_checked`: disponibilidad no equivale a revisión nativa ni certificación MCER/DELF.
+- Service Worker y OfflineAudioManager ya admiten Opus, hashes y cachés por idioma. La PR añade pruebas de reproducción Opus, fallback, inventarios completos y disponibilidad; pendiente CI antes de fusionar. No cambia IndexedDB v1, backup JSON v3, dependencias ni backend.
+
 ## 2026-12-01 — Italiano B2 U1–U50 completado en borrador
 
 - U49 argumentación avanzada y síntesis de perspectivas; U50 desempeño integrado B2, autonomía comunicativa y autoevaluación.

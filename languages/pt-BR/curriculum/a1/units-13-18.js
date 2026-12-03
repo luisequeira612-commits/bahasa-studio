@@ -82,10 +82,23 @@ root.GUARDI_CURRICULUM_BLOCKS['pt-BR']=root.GUARDI_CURRICULUM_BLOCKS['pt-BR']||{
 root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1=root.GUARDI_CURRICULUM_BLOCKS['pt-BR'].A1||{};
 
 
+const normalizeOption=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es').trim().replace(/\s+/g,' ');
 const exerciseFor=(vocab,index,all)=> {
- const options=[vocab.esp,all[(index+1)%all.length].esp,all[(index+2)%all.length].esp];
+ const correctKey=normalizeOption(vocab.esp);
+ const distractors=[];
+ const seen=new Set([correctKey]);
+ for(let offset=1;offset<all.length;offset++){
+  const candidate=all[(index+offset)%all.length].esp;
+  const key=normalizeOption(candidate);
+  if(!key||seen.has(key)) continue;
+  seen.add(key);
+  distractors.push(candidate);
+  if(distractors.length===2) break;
+ }
+ if(distractors.length!==2) throw new Error('No hay dos opciones distintas para '+vocab.id);
  const answer=index%3;
- [options[0],options[answer]]=[options[answer],options[0]];
+ const options=distractors.slice();
+ options.splice(answer,0,vocab.esp);
  return mc(vocab.id,'¿Qué significa '+vocab.target+'?',options,answer);
 };
 const addUnit=(number,title,desc,grammar,trapTitle,trapDetail,vocab,lessonSpecs)=>{
@@ -175,7 +188,19 @@ const completeLessonExercises = unit => {
  const byId=new Map(unit.vocab.map(word=>[word.id,word]));
  const allParts=unit.vocab.flatMap(word=>word.target.split(/\s*\/\s*/));
  const allSpanishParts=unit.vocab.flatMap(word=>word.esp.split(/\s*\/\s*/));
- const choices=(correct,pool)=>[correct,...Array.from(new Set(pool.filter(value=>value && value!==correct))).slice(0,2)];
+ const choices=(correct,pool)=>{
+  const result=[correct];
+  const seen=new Set([normalize(correct)]);
+  for(const value of pool){
+   const key=normalize(value);
+   if(!key||seen.has(key)) continue;
+   seen.add(key);
+   result.push(value);
+   if(result.length===3) break;
+  }
+  if(result.length<3) throw new Error('No hay tres opciones distintas para '+unit.id);
+  return result;
+ };
  for(const lesson of unit.lessons||[]){
   const ids=(lesson.vocabIds||[]).filter(id=>byId.has(id));
   if(!ids.length) continue;

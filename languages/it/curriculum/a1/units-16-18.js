@@ -144,7 +144,7 @@ function ensureItalianA1LessonPractice(units) {
           const sentence = word.ex.replace(expression, '___');
           add({ vocabId: word.id, type: 'fill', prompt: 'Completa la frase: ' + sentence, answer: word.target, acceptedAnswers: [word.target], answerLanguage: 'it', explanation: 'Recupera la forma italiana dentro de una frase.' });
         }
-        const tokens = String(word.ex || '').trim().split(/\\s+/);
+        const tokens = String(word.ex || '').trim().split(/\s+/);
         if (tokens.length >= 3 && tokens.length <= 12) {
           const scrambled = tokens.slice(1).concat(tokens[0]);
           add({ vocabId: word.id, type: 'order', prompt: 'Ordena las palabras para reconstruir: «' + word.exEsp + '».', words: scrambled, correctOrder: tokens, explanation: 'Reconstruye una frase completa en italiano.' });

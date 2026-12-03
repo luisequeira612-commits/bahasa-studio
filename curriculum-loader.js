@@ -215,9 +215,9 @@
                     const classify = word => {
                         const target = normalize(word.target);
                         const spanish = normalize(word.esp);
-                        if (/\b(ontem|anteontem|hoje|amanha|ontem|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\\b/.test(target) ||
-                            /\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\\b/.test(spanish)) return 'temporal';
-                        if (/\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|embora|por isso)\\b/.test(target)) return 'connector';
+                        if (/\b(ontem|anteontem|hoje|amanha|ontem|depois|antes|sempre|nunca|talvez|enquanto|logo|ainda|recentemente|atualmente|antigamente|semana|mes|ano|fim de semana|proximo|passado|quando eu era)\b/.test(target) ||
+                            /\b(ayer|anteayer|hoy|manana|despues|antes|siempre|nunca|quiza|mientras|luego|todavia|recientemente|actualmente|semana|mes|ano|fin de semana|proximo|pasado|cuando era)\b/.test(spanish)) return 'temporal';
+                        if (/\b(porque|embora|portanto|contudo|entretanto|apesar|caso|conforme|embora|por isso)\b/.test(target)) return 'connector';
                         if (/(ar|er|ir)$/.test(target) || /(aba|avam|ava|iam|ia|ei|ou|aram|eram|iram|ando|endo|indo|asse|esse|isse)$/.test(target) ||
                             /(ar|er|ir)$/.test(spanish) || /(aba|avam|ava|ia|ia|aron|ieron|ando|iendo)$/.test(spanish)) return 'verb';
                         if (/(avel|ivel|oso|osa|ante|ente|ico|ica|vel)$/.test(target) ||

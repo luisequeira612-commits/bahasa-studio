@@ -23,7 +23,7 @@ test('Italian B1 U29-U30 have five sequential lessons, twelve new words and sixt
   assert.ok(u.vocab.every(w=>w.verification.status==='not_checked'&&Object.keys(w).sort().join(',')==='esp,id,target,verification'),u.id);
   const ids=new Set(u.vocab.map(w=>w.id)),introduced=new Set();
   for(const l of u.lessons){
-   assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.ok(l.exercises.length===2,u.id+' '+l.title);
+   assert.ok(l.title&&l.objective&&l.grammar,u.id);assert.ok(l.exercises.length===12,u.id+' '+l.title);
    for(const id of l.reviewVocabIds)assert.ok(introduced.has(id),u.id+' reviews before introduction: '+id);
    const available=new Set([...introduced,...l.vocabIds]),exercised=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId),u.id+' exercises before introduction: '+e.vocabId);

@@ -168,6 +168,32 @@ test("unit-contract rejects lessons without their own exercises even when the un
     item.path === "unit.lessons[1].exercises"), true);
 });
 
+test("unit-contract accepts twelve to fourteen exercises at unit and lesson level", async () => {
+  const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
+  const candidate = authoringUnit();
+  const exercise = (index, scope) => {
+    const common = { prompt: scope + " " + index, vocabId: "v1" };
+    switch (index % 4) {
+      case 0:
+        return { ...common, type: "mc", options: ["Eu moro em Managua", "Outra resposta"], answer: 0 };
+      case 1:
+        return { ...common, type: "translate_es_target", answer: "Eu moro em Managua" };
+      case 2:
+        return { ...common, type: "order", words: ["Eu", "moro", "em", "Managua"], correctOrder: ["Eu", "moro", "em", "Managua"] };
+      default:
+        return { ...common, type: "write", modelAnswer: "Eu moro em Managua", hint: "Escreve uma frase sobre onde moras." };
+    }
+  };
+  candidate.exercises = Array.from({ length: 12 }, (_, index) => exercise(index, "Unidad"));
+  candidate.lessons = candidate.lessons.map((lesson, lessonIndex) => ({
+    ...lesson,
+    exercises: Array.from({ length: 12 }, (_, index) => exercise(index, "Lección " + (lessonIndex + 1)))
+  }));
+  const report = validateUnitContract(authoringProposal({ unit: candidate }));
+  assert.equal(report.status, "valid", JSON.stringify(report.issues, null, 2));
+  assert.equal(report.issues.some(item => item.code === "UNIT_EXERCISE_COUNT_OUT_OF_RANGE"), false);
+});
+
 test("unit-contract enforces 14-22 exercises across unit and lesson activities", async () => {
   const { validateUnitContract } = await import("../autonomous/verification/unit-contract-validator.mjs");
   const tooFew = authoringUnit();

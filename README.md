@@ -13,8 +13,8 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
 | Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
-| Francés | Disponible: A1, A2, B1 y B2 (audio offline Opus) |
-| Italiano | Disponible: A1, A2, B1 y B2 (audio offline Opus) |
+| Francés | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |
+| Italiano | Disponible: A1, A2, B1 y B2 (audio Opus descargable) |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
 Italiano y francés tienen sus cuatro niveles completos en estructura y audio. Su vocabulario continúa `not_checked`: no se ha certificado por hablantes nativos ni se afirma una certificación MCER/DELF. El audio es sintético, no una grabación de hablantes nativos.

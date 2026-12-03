@@ -177,18 +177,9 @@ jobs:
             docs/CURRICULUM_LINT_SUPPRESSIONS.md
           if-no-files-found: ignore
           retention-days: 14
-      - name: Run shared quality tests (94 files)
+      - name: Run shared quality tests (93 files)
         if: ${{ !cancelled() }}
         run: timeout 45m npm run quality:tests:core
-      - name: Run multilingual audio integrity tests (isolated)
-        if: ${{ !cancelled() }}
-        run: timeout 15m npm run quality:tests:audio-integrity
-      - name: Run Italian quality tests (38 files)
-        if: ${{ !cancelled() }}
-        run: timeout 45m npm run quality:tests:italian
-      - name: Run French quality tests (39 files)
-        if: ${{ !cancelled() }}
-        run: timeout 45m npm run quality:tests:french
       - name: Run BS-ADS autonomous loop and GitHub snapshot tests
         if: ${{ !cancelled() }}
         run: node --test tests/autonomous-loop.test.mjs tests/autonomous-github-snapshot.test.mjs
@@ -382,6 +373,54 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+
+  audio-integrity:
+    name: Audio integrity (isolated runner)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Verify multilingual Opus inventory, files, hashes and curriculum coverage
+        run: timeout 50m npm run quality:tests:audio-integrity
+
+  italian-quality:
+    name: Italian quality tests (38 files)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Run Italian quality tests
+        run: timeout 50m npm run quality:tests:italian
+
+  french-quality:
+    name: French quality tests (39 files)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Run French quality tests
+        run: timeout 50m npm run quality:tests:french
 
   quality-reports:
     name: Offline quality reports

@@ -565,7 +565,7 @@ test('service worker upgrades an old installed cache without clearing local prog
   }
 });
 
-test('service worker serves the app after the network is disconnected', async () => {
+test('service worker serves the app and all Italian/French curriculum levels offline', async () => {
   const { server, url } = await startServer();
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -601,6 +601,40 @@ test('service worker serves the app after the network is disconnected', async ()
       'the body font rule from styles.css must be applied offline');
     assert.equal(offlineStyles.backgroundColor, 'rgb(255, 255, 255)',
       'the active red-and-white theme background from styles.css must be applied offline');
+
+    const offlineCourses = await page.evaluate(async () => {
+      const catalog = {
+        it: { A1: 24, A2: 24, B1: 50, B2: 50 },
+        fr: { A1: 24, A2: 40, B1: 50, B2: 50 }
+      };
+      const report = [];
+      for (const [language, levels] of Object.entries(catalog)) {
+        for (const [level, totalUnits] of Object.entries(levels)) {
+          const unitNumbers = Array.from({ length: totalUnits }, (_, index) => index + 1);
+          const curriculum = await window.CurriculumLoader.loadUnits(language, level, unitNumbers);
+          const invalidUnits = curriculum.units.filter(unit =>
+            !Array.isArray(unit.lessons) || unit.lessons.length !== 5 ||
+            unit.lessons.some(lesson => !Array.isArray(lesson.exercises) || lesson.exercises.length !== 12)
+          );
+          report.push({
+            language,
+            level,
+            expectedUnits: totalUnits,
+            loadedUnits: curriculum.units.length,
+            invalidUnits: invalidUnits.length
+          });
+        }
+      }
+      return report;
+    });
+    assert.equal(offlineCourses.length, 8,
+      'all four Italian and all four French levels must load after disconnecting the network');
+    for (const course of offlineCourses) {
+      assert.equal(course.loadedUnits, course.expectedUnits,
+        course.language + ' ' + course.level + ' must load every declared unit offline');
+      assert.equal(course.invalidUnits, 0,
+        course.language + ' ' + course.level + ' must preserve five lessons and twelve exercises per lesson offline');
+    }
 
     const offlineCurricula = await page.evaluate(async () => {
       const courses = [

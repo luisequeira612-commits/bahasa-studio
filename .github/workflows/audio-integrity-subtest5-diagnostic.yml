@@ -124,6 +124,62 @@ jobs:
           echo "finished_at=$(date -u --iso-8601=seconds)"
           ls -lh "$RUNNER_TEMP/manifest-diagnostic.json"
 
+      - name: Report missing curriculum audio entries
+        if: success()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile, access } from 'node:fs/promises';
+          import path from 'node:path';
+          const generated = JSON.parse(await readFile(process.env.RUNNER_TEMP + '/manifest-diagnostic.json', 'utf8'));
+          const committed = JSON.parse(await readFile('audio/manifest-multilingual.json', 'utf8')).entries;
+          const key = (entry) => entry.language + ':' + entry.id;
+          const committedByKey = new Map(committed.map((entry) => [key(entry), entry]));
+          const extensions = { 'pt-BR': 'mp3', it: 'opus', fr: 'opus', id: 'mp3', en: 'mp3' };
+          const missing = generated.filter((entry) => !committedByKey.has(key(entry)));
+          const fileMissing = [];
+          for (const entry of generated) {
+            const extension = extensions[entry.language];
+            if (!extension) continue;
+            const file = path.join('audio', entry.language, entry.id + '.' + extension);
+            try { await access(file); }
+            catch { fileMissing.push({ ...entry, expectedFile: file, inCommittedManifest: committedByKey.has(key(entry)) }); }
+          }
+          const summary = {};
+          for (const language of [...new Set(generated.map((entry) => entry.language))]) {
+            const expected = generated.filter((entry) => entry.language === language);
+            const listed = committed.filter((entry) => entry.language === language);
+            const absent = missing.filter((entry) => entry.language === language);
+            const absentFiles = fileMissing.filter((entry) => entry.language === language);
+            const byLevel = {};
+            for (const entry of absent) for (const source of entry.sources || []) {
+              byLevel[source.level] ||= { entries: 0, units: {} };
+              byLevel[source.level].entries++;
+              byLevel[source.level].units[source.unit] = (byLevel[source.level].units[source.unit] || 0) + 1;
+            }
+            summary[language] = {
+              curriculumTexts: expected.length,
+              committedEntries: listed.length,
+              missingManifestEntries: absent.length,
+              missingPhysicalAudioFiles: absentFiles.length,
+              missingByLevelAndUnit: byLevel
+            };
+          }
+          const report = {
+            generatedAt: new Date().toISOString(),
+            generatedTotal: generated.length,
+            committedTotal: committed.length,
+            missingManifestTotal: missing.length,
+            missingPhysicalAudioTotal: fileMissing.length,
+            summary,
+            missingManifestEntries: missing,
+            missingPhysicalAudioFiles: fileMissing
+          };
+          await writeFile('artifacts/audio-manifest-stage-diagnostic/missing-audio-report.json', JSON.stringify(report, null, 2) + '\n');
+          console.log(JSON.stringify({ generatedTotal: report.generatedTotal, committedTotal: report.committedTotal, missingManifestTotal: report.missingManifestTotal, missingPhysicalAudioTotal: report.missingPhysicalAudioTotal, summary }, null, 2));
+          NODE
+
       - name: Profile the exact subtest 5 phases
         if: always()
         shell: bash

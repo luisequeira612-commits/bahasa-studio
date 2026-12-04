@@ -8,7 +8,7 @@ const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 't
 
 test('selected engine and voice are configured per language', () => {
     assert.deepEqual(Object.fromEntries(Object.entries(config.languages).map(([code, value]) => [code, [value.engine, value.voice]])),
-        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'] });
+        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'], de: ['piper', 'de_DE-thorsten-medium'] });
 });
 
 test('only English and French retain Piper fallbacks', () => {
@@ -29,6 +29,21 @@ test('Paola provenance and attribution match the pinned source chain', () => {
     assert.match(it.attribution_text, /CC BY 4\.0/);
     assert.equal(it.revision, '6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3');
     assert.equal(it.onnx_sha256, 'f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20');
+});
+
+test('German Thorsten is pinned to the CC0 dataset and CC0 rdh base', () => {
+    const de = config.languages.de;
+    assert.equal(de.engine, 'piper');
+    assert.equal(de.model, 'de_DE-thorsten-medium');
+    assert.equal(de.dataset_license, 'CC0');
+    assert.equal(de.base_license, 'CC0');
+    assert.equal(de.revision, 'cf910fb59f1d79ab3b625a63993a108751c6c25d');
+    assert.match(de.attribution_text, /Thorsten-Voice/);
+    assert.match(de.attribution_text, /nl_BE-rdh-medium/);
+    assert.match(de.attribution_text, /CC0/);
+    const credits = fs.readFileSync(path.join(__dirname, '..', 'CREDITS.md'), 'utf8');
+    assert.match(credits, /Thorsten-Voice/);
+    assert.match(credits, /CC0/);
 });
 
 test('Kokoro gaps and SIWIS attribution remain documented', () => {

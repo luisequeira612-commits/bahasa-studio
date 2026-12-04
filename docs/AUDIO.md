@@ -206,3 +206,8 @@ Fuentes primarias consultadas el 1 dic 2026:
 - [Paola MODEL_CARD en commit fijado](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/paola/medium/MODEL_CARD) y [commit oficial](https://huggingface.co/rhasspy/piper-voices/commit/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3).
 - [Piper commercial-use guide](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) y [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets).
 - [SIWIS dataset](https://datashare.ed.ac.uk/handle/10283/2353) y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+
+## Alemán — Thorsten (de_DE-thorsten-medium)
+
+La voz alemana usa la revisión inmutable `cf910fb59f1d79ab3b625a63993a108751c6c25d` de `rhasspy/piper-voices`. Su ficha identifica el dataset Thorsten-Voice (Thorsten Müller, CC0) y la base `nl_BE-rdh-medium` (CC0). La ficha de modelo incluida junto a los audios es la referencia para comprobar la cadena de entrenamiento. No se utiliza la revisión antigua `5ec43b186ef915a195d3ddbcfd9916e76c503c3f`, cuya ficha anterior indicaba una base Lessac.

@@ -9,7 +9,7 @@ Revisión fijada: 9beb8542b91ec176ad58adbf9f6085f96b6caa17
 Licencia: CC0 1.0 Universal (modelo, checkpoints, configuración y muestras); no exige atribución.
 Dataset: Thorsten-Voice/TV-44kHz-Full (2022.10-Neutral), CC0 1.0.
 Procedencia: Piper-Scratch → Piper-Base → Piper-Thorsten-CC0; grabaciones propias de Thorsten Müller, sin Lessac ni checkpoints de terceros.
-Archivo ONNX SHA-256: 3fb6d89734bba7b995e3989557221a1aae8ccd237bf64ed67f5256f79300fb62f
+Archivo ONNX SHA-256: 3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f
 Ficha del modelo: https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md
 Crédito recomendado: Thorsten Müller / Thorsten-Voice. Piper por Michael Hansen y Open Home Foundation.
 Runtime: piper-tts GPL-3.0-or-later, usado solo en GitHub Actions; no se distribuye dentro de la PWA.

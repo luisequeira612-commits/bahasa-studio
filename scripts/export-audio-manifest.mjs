@@ -200,7 +200,7 @@ function collectLocalizedLevel(level, language, entries) {
   }
 }
 
-async function buildAllLanguageManifest(selectedCodes = null) {
+async function buildAllLanguageManifest(selectedCodes = null, includePlanned = false) {
   const entries = new Map();
   const languages = await loadLanguageRegistry();
   const knownCodes = new Set(languages.map((language) => language.code));
@@ -219,6 +219,16 @@ async function buildAllLanguageManifest(selectedCodes = null) {
   }
   for (const language of selectedLanguages) {
     if (language.code === 'id' || !language.curriculum || !Object.keys(language.curriculum).length) continue;
+    if (!includePlanned && language.audioPolicy === 'planned') {
+      let hasAudio = false;
+      try {
+        const audioManifest = JSON.parse(await readFile(path.join(ROOT, 'audio', language.code, 'manifest.json'), 'utf8'));
+        hasAudio = Array.isArray(audioManifest) && audioManifest.length > 0;
+      } catch (error) {
+        if (error?.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+      }
+      if (!hasAudio) continue;
+    }
     const levels = await loadLocalizedLevels(language.code, language.curriculum);
     process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) {
@@ -243,6 +253,7 @@ async function main() {
   for (let i = 0; i < process.argv.length; i += 1) {
     if (process.argv[i] === '--language' && process.argv[i + 1]) selectedLanguages.push(process.argv[++i]);
   }
+  const includePlanned = process.argv.includes('--include-planned');
   let includeB2 = process.argv.includes('--include-b2');
   if (!includeB2 && (!allLanguages || selectedLanguages.length === 0 || selectedLanguages.includes('id'))) {
     try {
@@ -260,7 +271,7 @@ async function main() {
       if (error?.code !== 'ENOENT') throw error;
     }
   }
-  const manifest = allLanguages ? await buildAllLanguageManifest(selectedLanguages.length ? new Set(selectedLanguages) : null) : await buildManifest({ includeInteractive, includeB2 });
+  const manifest = allLanguages ? await buildAllLanguageManifest(selectedLanguages.length ? new Set(selectedLanguages) : null, includePlanned) : await buildManifest({ includeInteractive, includeB2 });
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   const counts = allLanguages ? Object.fromEntries([...new Set(manifest.map((entry) => entry.language))].map((language) => [language, manifest.filter((entry) => entry.language === language).length])) : Object.fromEntries(['A1', 'A2', 'B1', 'B2'].map((level) => [level, manifest.filter((entry) => entry.levels.includes(level)).length]));

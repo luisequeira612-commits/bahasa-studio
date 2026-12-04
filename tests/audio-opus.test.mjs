@@ -184,6 +184,30 @@ test('Italian and French Opus manifests match every non-empty file and SHA-256 f
 });
 
 
+
+test('Brazilian Portuguese MP3 inventory matches every current curriculum text and SHA-256 fingerprint', async () => {
+  const multilingual = JSON.parse(await read('audio/manifest-multilingual.json'));
+  const manifest = JSON.parse(await read('audio/pt-BR/manifest.json'));
+  const metadata = JSON.parse(await read('audio/pt-BR/metadata.json'));
+  const expected = multilingual.filter(entry => entry.language === 'pt-BR');
+  const ids = manifest.map(entry => entry.id);
+  assert.equal(new Set(ids).size, ids.length, 'pt-BR manifest IDs must be unique');
+  assert.deepEqual(Object.keys(metadata.audio_hashes).sort(), [...ids].sort(),
+    'pt-BR metadata hashes must match the manifest exactly');
+  assert.equal(manifest.length, expected.length,
+    'pt-BR MP3 manifest must cover every current Portuguese curriculum text');
+  const names = (await readdir(path.join(root, 'audio', 'pt-BR')))
+    .filter(name => name.endsWith('.mp3')).sort();
+  assert.deepEqual(names, ids.map(id => id + '.mp3').sort(),
+    'pt-BR must have exactly one MP3 file per manifest entry');
+  for (const entry of manifest) {
+    const filePath = path.join(root, 'audio', 'pt-BR', entry.id + '.mp3');
+    assert.ok((await stat(filePath)).size > 0, entry.id + ' MP3 must not be empty');
+    const digest = createHash('sha256').update(await readFile(filePath)).digest('hex');
+    assert.equal(digest, metadata.audio_hashes[entry.id], entry.id + ' SHA-256 mismatch');
+  }
+});
+
 test('multilingual audio manifest exactly covers every current curriculum text', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-coverage-'));
   const output = path.join(temp, 'manifest.json');

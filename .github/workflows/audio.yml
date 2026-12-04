@@ -64,7 +64,10 @@ jobs:
           BATCH_SIZE: ${{ inputs.batch_size }}
         run: |
           echo "Límite de este lote: $BATCH_SIZE clips nuevos."
-          if [[ "$LANGUAGE" == "all" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "curriculum/german-a1-unit-01" && "$LANGUAGE" == "all" ]]; then
+            echo "Rama de trabajo U1 alemán: se limita la generación exclusivamente a de."
+            python tools/generar_audio.py --language de --batch-size "$BATCH_SIZE"
+          elif [[ "$LANGUAGE" == "all" ]]; then
             python tools/generar_audio.py --batch-size "$BATCH_SIZE"
           else
             python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"

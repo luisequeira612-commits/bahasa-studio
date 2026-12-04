@@ -206,3 +206,12 @@ Fuentes primarias consultadas el 1 dic 2026:
 - [Paola MODEL_CARD en commit fijado](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/paola/medium/MODEL_CARD) y [commit oficial](https://huggingface.co/rhasspy/piper-voices/commit/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3).
 - [Piper commercial-use guide](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) y [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets).
 - [SIWIS dataset](https://datashare.ed.ac.uk/handle/10283/2353) y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+
+## Migración controlada de portugués brasileño a Opus — 4 dic 2026
+
+- El generador permite fijar el formato de salida por idioma mediante `audio/tts-config.json` (`output_formats`), sin cambiar la voz Piper ni el contenido curricular. pt-BR queda configurado para generar Ogg Opus a 24 kbps/24 kHz.
+- Durante la migración, `preserve_legacy_formats` mantiene en el repositorio los archivos MP3 referenciados por el manifiesto previo, aunque el nuevo manifiesto apunte a Opus. Esto permite comparar y revertir sin regenerar los clips originales.
+- La metadata SHA-256 se calcula sobre el formato principal referenciado por el manifiesto (Opus). El reproductor y el gestor offline consumen `entry.file`, y el Service Worker reconoce MP3 y Ogg Opus.
+- El log del generador informa el formato real por idioma; ya no etiqueta todos los lotes como Opus.
+- El cambio de configuración no genera archivos por sí mismo. La regeneración completa de pt-BR debe ejecutarse en lotes, comprobar manifiesto y hashes, escuchar muestras y verificar reproducción offline antes de retirar MP3. No se deben eliminar los MP3 durante esta fase.

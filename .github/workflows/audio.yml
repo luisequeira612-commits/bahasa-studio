@@ -72,6 +72,9 @@ jobs:
           else
             python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
           fi
+      - name: Verify German U1 Opus files and SHA-256
+        if: inputs.language == 'de' || (inputs.language == 'all' && github.ref_name == 'curriculum/german-a1-unit-01')
+        run: node --test tests/german-audio-integrity.test.cjs
       - name: Test multilingual Whisper review
         run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
       - name: Review generated audio with Whisper (separate report per language)
@@ -79,7 +82,9 @@ jobs:
           LANGUAGE: ${{ inputs.language }}
           WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
         run: |
-          if [[ "$LANGUAGE" == "all" ]]; then
+          if [[ "$GITHUB_REF_NAME" == "curriculum/german-a1-unit-01" && "$LANGUAGE" == "all" ]]; then
+            python scripts/review_multilingual_audio_whisper.py --languages de --model base --manifest artifacts/whisper/review-manifest.json
+          elif [[ "$LANGUAGE" == "all" ]]; then
             python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base --manifest artifacts/whisper/review-manifest.json
           else
             python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base --manifest artifacts/whisper/review-manifest.json

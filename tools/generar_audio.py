@@ -62,6 +62,7 @@ def export_texts(language_codes: set[str] | None = None) -> list[dict]:
     if language_codes is not None:
         for code in sorted(language_codes):
             command.extend(["--language", code])
+        command.append("--include-planned")
     command.extend(["--output", str(output)])
     subprocess.run(command, cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))

@@ -123,6 +123,49 @@ jobs:
           timeout --signal=TERM --kill-after=20s 5m node scripts/.audio-manifest-stage-diagnostic.mjs --all-languages --output "$RUNNER_TEMP/manifest-diagnostic.json"
           echo "finished_at=$(date -u --iso-8601=seconds)"
           ls -lh "$RUNNER_TEMP/manifest-diagnostic.json"
+          cp "$RUNNER_TEMP/manifest-diagnostic.json" artifacts/audio-manifest-stage-diagnostic/generated-manifest.json
+
+      - name: Compare exact generated and committed inventory
+        if: always()
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [ ! -s artifacts/audio-manifest-stage-diagnostic/generated-manifest.json ]; then
+            echo "Generated manifest unavailable; export stage did not produce it."
+            exit 0
+          fi
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          const generated = JSON.parse(await readFile('artifacts/audio-manifest-stage-diagnostic/generated-manifest.json', 'utf8'));
+          const committed = JSON.parse(await readFile('audio/manifest-multilingual.json', 'utf8')).entries;
+          const key = (entry) => entry.language + ':' + entry.id;
+          const generatedByKey = new Map(generated.map((entry) => [key(entry), entry]));
+          const committedByKey = new Map(committed.map((entry) => [key(entry), entry]));
+          const added = [...generatedByKey].filter(([k]) => !committedByKey.has(k)).map(([, entry]) => entry);
+          const removed = [...committedByKey].filter(([k]) => !generatedByKey.has(k)).map(([, entry]) => entry);
+          const changed = [];
+          for (const [k, actual] of generatedByKey) {
+            const previous = committedByKey.get(k);
+            if (!previous) continue;
+            const fields = ['locale', 'text', 'levels', 'sources'].filter((field) => JSON.stringify(actual[field]) !== JSON.stringify(previous[field]));
+            if (fields.length) changed.push({ key: k, fields, committed: previous, generated: actual });
+          }
+          const languages = [...new Set([...generated, ...committed].map((entry) => entry.language))].sort();
+          const byLanguage = Object.fromEntries(languages.map((language) => [language, {
+            generated: generated.filter((entry) => entry.language === language).length,
+            committed: committed.filter((entry) => entry.language === language).length,
+            added: added.filter((entry) => entry.language === language).length,
+            removed: removed.filter((entry) => entry.language === language).length,
+            changed: changed.filter((item) => item.generated.language === language).length
+          }]));
+          const summary = { generated_total: generated.length, committed_total: committed.length, added_total: added.length, removed_total: removed.length, changed_total: changed.length, net_difference: generated.length - committed.length, by_language: byLanguage };
+          const dir = 'artifacts/audio-manifest-stage-diagnostic/';
+          await writeFile(dir + 'inventory-diff-summary.json', JSON.stringify(summary, null, 2) + '\n');
+          await writeFile(dir + 'inventory-added.json', JSON.stringify(added, null, 2) + '\n');
+          await writeFile(dir + 'inventory-removed.json', JSON.stringify(removed, null, 2) + '\n');
+          await writeFile(dir + 'inventory-changed.json', JSON.stringify(changed, null, 2) + '\n');
+          console.log(JSON.stringify(summary, null, 2));
+          NODE
 
       - name: Report missing curriculum audio entries
         if: success()

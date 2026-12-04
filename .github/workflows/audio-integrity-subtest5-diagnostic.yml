@@ -75,7 +75,7 @@ jobs:
           );
           inject(
             '      collectLocalizedLevel(level, language.code, entries);',
-            "    for (const level of levels) { memoryMark(language.code + '/' + level.id + ':before-collect', String(entries.size)); collectLocalizedLevel(level, language.code, entries); memoryMark(language.code + '/' + level.id + ':after-collect', String(entries.size)); }",
+            "      memoryMark(language.code + '/' + level.id + ':before-collect', String(entries.size));\\n      collectLocalizedLevel(level, language.code, entries);\\n      memoryMark(language.code + '/' + level.id + ':after-collect', String(entries.size));",
             'localized collect'
           );
           inject(

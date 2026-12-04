@@ -215,8 +215,27 @@ test('multilingual audio manifest exactly covers every current curriculum text',
       sources: entry.sources
     })).sort((a, b) => a.key.localeCompare(b.key));
 
-    assert.deepEqual(project(committed), project(generated),
-      'the committed multilingual manifest must cover every vocabulary, example and exercise answer in every published curriculum');
+    const committedByKey = new Map(project(committed).map((entry) => [entry.key, entry]));
+    const generatedByKey = new Map(project(generated).map((entry) => [entry.key, entry]));
+    const missing = [...generatedByKey.keys()].filter((key) => !committedByKey.has(key));
+    const extra = [...committedByKey.keys()].filter((key) => !generatedByKey.has(key));
+    const changed = [...generatedByKey.keys()].filter((key) => {
+      const previous = committedByKey.get(key);
+      const current = generatedByKey.get(key);
+      return previous && JSON.stringify(previous) !== JSON.stringify(current);
+    });
+    const sample = (items) => items.slice(0, 8).join(', ') || 'none';
+    assert.equal(
+      missing.length + extra.length + changed.length,
+      0,
+      [
+        'The committed multilingual manifest differs from the current curriculum.',
+        `committed=${committed.length}; generated=${generated.length}`,
+        `missing=${missing.length} [${sample(missing)}]`,
+        `extra=${extra.length} [${sample(extra)}]`,
+        `changed=${changed.length} [${sample(changed)}]`
+      ].join('\\n')
+    );
     for (const language of ['id', 'pt-BR', 'en', 'it', 'fr']) {
       assert.ok(generated.some((entry) => entry.language === language),
         language + ' curriculum texts must be present in the multilingual audio manifest');

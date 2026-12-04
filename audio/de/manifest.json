@@ -1,1 +1,897 @@
-[]
+[
+  {
+    "id": "032b7fcc66db",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "danke",
+    "file": "./audio/de/032b7fcc66db.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "06c02630a153",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Abend",
+    "file": "./audio/de/06c02630a153.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "0cc795801c8a",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "schön",
+    "file": "./audio/de/0cc795801c8a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "21165ff52ad2",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Gute Nacht",
+    "file": "./audio/de/21165ff52ad2.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "23e56e671fdf",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Danke schön!",
+    "file": "./audio/de/23e56e671fdf.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "25d5ad9ad92a",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Abend!",
+    "file": "./audio/de/25d5ad9ad92a.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "318a46068a7e",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "die Nacht, die Nächte",
+    "file": "./audio/de/318a46068a7e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "3c893321c57e",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "der Morgen, die Morgen",
+    "file": "./audio/de/3c893321c57e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "3e3a2bd4c146",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "nein",
+    "file": "./audio/de/3e3a2bd4c146.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "4462f2eb5bca",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "bitte",
+    "file": "./audio/de/4462f2eb5bca.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "586c3ffb5a28",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Gute Nacht!",
+    "file": "./audio/de/586c3ffb5a28.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "59ac7ddf10b8",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Nacht",
+    "file": "./audio/de/59ac7ddf10b8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "5e9b60f69165",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Tag",
+    "file": "./audio/de/5e9b60f69165.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "6fd2e433a862",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Ja.",
+    "file": "./audio/de/6fd2e433a862.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "720e46a9b49b",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Nein.",
+    "file": "./audio/de/720e46a9b49b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7932b3d2c99d",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Bitte!",
+    "file": "./audio/de/7932b3d2c99d.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "7d6f0cbbf6d5",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Auf Wiedersehen",
+    "file": "./audio/de/7d6f0cbbf6d5.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "84572ef2253e",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "ja",
+    "file": "./audio/de/84572ef2253e.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "8ab22b5843f7",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Morgen",
+    "file": "./audio/de/8ab22b5843f7.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9331c12ff412",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Tag!",
+    "file": "./audio/de/9331c12ff412.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9556682e2399",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "der Abend, die Abende",
+    "file": "./audio/de/9556682e2399.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9865a52043da",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Tschüss, bis morgen!",
+    "file": "./audio/de/9865a52043da.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "9a48bc57a047",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Tag",
+    "file": "./audio/de/9a48bc57a047.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "a3a9ba933aaf",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "der Tag, die Tage",
+    "file": "./audio/de/a3a9ba933aaf.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "abaa8ef00ce0",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Auf Wiedersehen!",
+    "file": "./audio/de/abaa8ef00ce0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "c7ccf64ff11b",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Abende",
+    "file": "./audio/de/c7ccf64ff11b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "cc3f8f0269d0",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Hallo, Anna!",
+    "file": "./audio/de/cc3f8f0269d0.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "cd21f1542c7b",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "tschüss",
+    "file": "./audio/de/cd21f1542c7b.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "dd44bcc18dfb",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Guten Morgen!",
+    "file": "./audio/de/dd44bcc18dfb.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "e9f6b2a4a6c8",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "Morgen",
+    "file": "./audio/de/e9f6b2a4a6c8.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  },
+  {
+    "id": "fd4cef7a4e60",
+    "language": "de",
+    "locale": "de-DE",
+    "text": "hallo",
+    "file": "./audio/de/fd4cef7a4e60.opus",
+    "sources": [
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "piper",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "model_path": "de/de_DE/thorsten/medium",
+      "lang_code": null
+    },
+    "levels": [
+      "A1"
+    ]
+  }
+]

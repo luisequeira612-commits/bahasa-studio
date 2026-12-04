@@ -6,8 +6,8 @@ Los pesos Kokoro se descargan solo en GitHub Actions; no se incluyen en la PWA.
 ## de: piper / de_DE-thorsten-medium
 Repositorio Piper: https://huggingface.co/rhasspy/piper-voices
 Revisión fijada: cf910fb59f1d79ab3b625a63993a108751c6c25d
-Dataset Thorsten-Voice (Thorsten Müller): CC0. Base de entrenamiento nl_BE-rdh-medium: CC0.
-MODEL_CARD fijada: https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium/MODEL_CARD
+Atribución: German Thorsten voice: dataset Thorsten-Voice by Thorsten Müller, CC0; fine-tuned from nl_BE-rdh-medium (CC0). Piper voices repository revision cf910fb59f1d79ab3b625a63993a108751c6c25d.
+MODEL_CARD: ./voices/de/MODEL_CARD
 
 ## en: kokoro / af_heart
 Pesos: Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M

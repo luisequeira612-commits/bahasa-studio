@@ -1,4 +1,4 @@
-name: Audio coverage delta diagnostic
+name: Audio coverage delta diagnostic and repair
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - .github/workflows/audio-coverage-diagnostic.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   audit:
@@ -29,3 +29,93 @@ jobs:
           path: artifacts/audio-coverage-diagnostic.json
           if-no-files-found: error
           retention-days: 14
+
+  generate-missing:
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out the release branch that owns PR #1204
+        uses: actions/checkout@v4
+        with:
+          ref: release/italian-french-courses-20261203
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the exact coverage audit
+        uses: actions/download-artifact@v4
+        with:
+          name: guardi-audio-coverage-delta
+          path: ${{ runner.temp }}/audio-coverage-audit
+      - name: Require the verified 362 missing records and 7 stale Portuguese entries
+        env:
+          AUDIT_FILE: ${{ runner.temp }}/audio-coverage-audit/audio-coverage-diagnostic.json
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync(process.env.AUDIT_FILE, 'utf8'));
+          const expected = { it: 200, fr: 150, 'pt-BR': 12 };
+          if (report.missing_total !== 362 || report.extras_total !== 7) {
+            throw new Error('Audio inventory changed since audit; refusing automatic repair.');
+          }
+          for (const [language, count] of Object.entries(expected)) {
+            const actual = report.missing.filter(item => item.language === language).length;
+            if (actual !== count) throw new Error(language + ': expected ' + count + ' missing records, found ' + actual);
+          }
+          if (report.missing.some(item => !item.reasons.includes('audio_file'))) {
+            throw new Error('Some missing entries do not have a verified missing audio file.');
+          }
+          console.log('Verified 200 IT + 150 FR + 12 PT-BR missing audio files; 7 obsolete PT-BR entries will be pruned.');
+          NODE
+      - name: Install CPU-only TTS engines and ffmpeg
+        run: |
+          python -m pip install --no-cache-dir --upgrade pip
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --no-cache-dir \
+            "piper-tts==1.8.0" \
+            "kokoro==0.9.4" \
+            "misaki==0.9.4" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4" \
+            "openai-whisper==20250625"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+      - name: Validate audio format preservation and Portuguese Whisper support
+        run: |
+          python -m py_compile tools/generar_audio.py scripts/review_multilingual_audio_whisper.py
+          python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py' -v
+          python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py' -v
+          node --test tests/tts-config.test.cjs
+      - name: Generate only the missing 362 recordings
+        run: python tools/generar_audio.py --language it --language fr --language pt-BR --batch-size 362
+      - name: Review the 362 new recordings with Whisper
+        env:
+          WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
+        run: |
+          python scripts/review_multilingual_audio_whisper.py \
+            --languages it,fr,pt-BR \
+            --model base \
+            --manifest artifacts/whisper/review-manifest.json
+      - name: Upload per-language Whisper review reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-whisper-reports-coverage-repair
+          path: artifacts/whisper/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify exact manifests, file formats and SHA-256 hashes
+        run: node --test --test-concurrency=1 tests/audio-opus.test.mjs
+      - name: Commit generated audio and manifests to the release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet && { echo "No audio changes were generated."; exit 1; }
+          git commit -m "audio: complete Italian French and Portuguese coverage"
+          git push origin HEAD:release/italian-french-courses-20261203

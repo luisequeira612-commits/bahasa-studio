@@ -246,8 +246,8 @@ test('multilingual audio manifest exactly covers every current curriculum text',
       [
         'The committed multilingual manifest differs from the current curriculum.',
         `committed=${committed.length}; generated=${generated.length}`,
-        `missing=${missing.length} by language ${JSON.stringify(countsByLanguage(missing)}; sample: ${sample(missing)}`,
-        `extra=${extra.length} by language ${JSON.stringify(countsByLanguage(extra)}; sample: ${sample(extra)}`,
+        `missing=${missing.length} by language ${JSON.stringify(countsByLanguage(missing))}; sample: ${sample(missing)}`,
+        `extra=${extra.length} by language ${JSON.stringify(countsByLanguage(extra))}; sample: ${sample(extra)}`,
         `changed=${changed.length} by language ${JSON.stringify(countsByLanguage(changed.map((entry) => entry.key)))}`,
         `changed fields=${JSON.stringify(changedByField)}; sample: ${sample(changed.slice(0, 8).map((entry) => entry.key + '[' + entry.fields.join('+') + ']'))}`
       ].join('\\n')

@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const {test}=require('node:test');
+test('German-only audio export does not traverse other language curricula',()=>{
+ const root=path.join(__dirname,'..');
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'guardi-de-audio-'));
+ try{
+  const output=path.join(temp,'manifest.json');
+  const result=spawnSync(process.execPath,[path.join(root,'scripts/export-audio-manifest.mjs'),'--all-languages','--language','de','--output',output],{cwd:root,encoding:'utf8',timeout:30000});
+  assert.equal(result.status,0,result.stderr||result.stdout);
+  const entries=JSON.parse(fs.readFileSync(output,'utf8'));
+  assert.ok(entries.length>0);
+  assert.ok(entries.every(entry=>entry.language==='de'));
+  assert.ok(entries.some(entry=>entry.text==='Guten Morgen'));
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+});

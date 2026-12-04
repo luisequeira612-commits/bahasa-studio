@@ -51,8 +51,8 @@
     "repository": "rhasspy/piper-voices",
     "model_path": "de/de_DE/thorsten/medium",
     "audio_path": "./audio/de/",
-    "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-    "attribution": "Piper German Thorsten voice"
+    "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+    "attribution": "Thorsten-Voice dataset CC0; retrained from nl_BE-rdh-medium CC0; pinned Piper revision cf910fb59f1d79ab3b625a63993a108751c6c25d"
   },
   "nl": {
     "locale": "nl-NL",

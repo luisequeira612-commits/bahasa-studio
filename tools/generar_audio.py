@@ -56,12 +56,14 @@ def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
     model = tts_config["model"]
     return {**selected,"engine":"kokoro","model":model["repository"],"repository":model["repository"],"revision":model["revision"],"model_license":model["license"],"model_card_url":model["model_card_url"],"provenance_note":model["provenance_note"]}
 
-def export_texts() -> list[dict]:
+def export_texts(language_codes: set[str] | None = None) -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
-    subprocess.run([
-        "node", "scripts/export-audio-manifest.mjs", "--all-languages",
-        "--output", str(output)
-    ], cwd=ROOT, check=True)
+    command = ["node", "scripts/export-audio-manifest.mjs", "--all-languages"]
+    if language_codes is not None:
+        for code in sorted(language_codes):
+            command.extend(["--language", code])
+    command.extend(["--output", str(output)])
+    subprocess.run(command, cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))
 
 def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None) -> tuple[Path, Path]:
@@ -222,7 +224,7 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")
 
-    texts = [item for item in export_texts() if item.get("language") in selected]
+    texts = [item for item in export_texts(selected if args.language else None) if item.get("language") in selected]
     if not texts:
         raise SystemExit("No se exportaron textos de los cursos seleccionados.")
 

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { mkdtemp, readdir, rm, stat } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { mkdtemp, open, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
@@ -11,6 +11,67 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFile(path.join(root, file), 'utf8');
+
+async function runManifestExport(output, temp, timeoutMs = 120000) {
+  const stdoutPath = path.join(temp, 'manifest-export.stdout.log');
+  const stderrPath = path.join(temp, 'manifest-export.stderr.log');
+  const stdout = await open(stdoutPath, 'w');
+  const stderr = await open(stderrPath, 'w');
+  let timedOut = false;
+  let timer;
+
+  try {
+    const child = spawn(process.execPath, [
+      path.join(root, 'scripts', 'export-audio-manifest.mjs'),
+      '--all-languages',
+      '--output',
+      output
+    ], {
+      cwd: root,
+      detached: true,
+      stdio: ['ignore', stdout.fd, stderr.fd]
+    });
+
+    const result = await new Promise((resolve, reject) => {
+      child.once('error', (error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+      child.once('close', (code, signal) => {
+        clearTimeout(timer);
+        resolve({ code, signal });
+      });
+      timer = setTimeout(() => {
+        timedOut = true;
+        try {
+          process.kill(-child.pid, 'SIGKILL');
+        } catch (error) {
+          if (error.code !== 'ESRCH') child.kill('SIGKILL');
+        }
+      }, timeoutMs);
+    });
+
+    await stdout.close();
+    await stderr.close();
+    const [stdoutText, stderrText] = await Promise.all([
+      readFile(stdoutPath, 'utf8'),
+      readFile(stderrPath, 'utf8')
+    ]);
+    const tail = (value) => value.split(/\\r?\\n/).slice(-50).join('\\n').trim();
+    if (timedOut || result.code !== 0) {
+      throw new Error([
+        timedOut ? `Manifest export timed out after ${timeoutMs} ms; process group was killed.` : `Manifest export exited with code ${result.code} (signal: ${result.signal || 'none'}).`,
+        'Last 50 stdout lines:',
+        tail(stdoutText) || '(empty)',
+        'Last 50 stderr lines:',
+        tail(stderrText) || '(empty)'
+      ].join('\\n'));
+    }
+  } finally {
+    await stdout.close().catch(() => {});
+    await stderr.close().catch(() => {});
+  }
+}
 
 test('offline audio manager resolves manifest Opus files and keeps MP3 fallback', async () => {
   const source = await read('offline-audio-manager.js');
@@ -142,13 +203,7 @@ test('multilingual audio manifest exactly covers every current curriculum text',
   const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-coverage-'));
   const output = path.join(temp, 'manifest.json');
   try {
-    const result = spawnSync(process.execPath, [
-      path.join(root, 'scripts', 'export-audio-manifest.mjs'),
-      '--all-languages',
-      '--output',
-      output
-    ], { cwd: root, encoding: 'utf8', timeout: 120000 });
-    assert.equal(result.status, 0, result.stderr || result.stdout);
+    await runManifestExport(output, temp);
 
     const generated = JSON.parse(await readFile(output, 'utf8'));
     const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;

@@ -403,10 +403,17 @@ jobs:
             fi
           done
       - name: Measure multilingual manifest export
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
-          /usr/bin/time -v node scripts/export-audio-manifest.mjs --all-languages --output "$RUNNER_TEMP/audio-manifest-measurement.json"
+          /usr/bin/time -v timeout -s KILL 240 node scripts/export-audio-manifest.mjs --all-languages --output "$RUNNER_TEMP/audio-manifest-measurement.json"
           echo "=== Generated manifest size ==="
           wc -c "$RUNNER_TEMP/audio-manifest-measurement.json"
+      - name: Probe manifest export
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          /usr/bin/time -v timeout -s KILL 240 node scripts/export-audio-manifest.mjs --all-languages --output /tmp/m.json; echo "exit=$?"; ls -la /tmp/m.json || true
       - name: Verify multilingual Opus inventory, files, hashes and curriculum coverage
         run: /usr/bin/time -v timeout 15m npm run quality:tests:audio-integrity
       - name: Capture post-test runner diagnostics

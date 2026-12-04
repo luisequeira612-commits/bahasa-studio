@@ -40,17 +40,17 @@ jobs:
           inject(
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');",
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\n" +
-            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\\n'); }",
+            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\n'); }",
             'memory helper'
           );
           inject(
             '  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);',
-            "  memoryMark('indonesian:b1-before');\\n  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);\\n  memoryMark('indonesian:b1-after', String(b1.units.length));",
+            "  memoryMark('indonesian:b1-before');\n  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);\n  memoryMark('indonesian:b1-after', String(b1.units.length));",
             'Indonesian B1 extraction'
           );
           inject(
             '  const b2 = includeB2 ? loadInlineB2Curriculum(indexSource, a1, a2) : null;',
-            "  memoryMark('indonesian:b2-before');\\n  const b2 = includeB2 ? loadInlineB2Curriculum(indexSource, a1, a2) : null;\\n  memoryMark('indonesian:b2-after', String(b2?.units.length || 0));",
+            "  memoryMark('indonesian:b2-before');\n  const b2 = includeB2 ? loadInlineB2Curriculum(indexSource, a1, a2) : null;\n  memoryMark('indonesian:b2-after', String(b2?.units.length || 0));",
             'Indonesian B2 extraction'
           );
           inject(

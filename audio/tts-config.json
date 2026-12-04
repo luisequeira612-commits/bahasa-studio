@@ -63,6 +63,23 @@
         "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
         "attribution": "SIWIS CC BY 4.0 and hifi_tts_92 base CC BY 4.0; preserve attribution."
       }
+    },
+    "de": {
+      "engine": "piper",
+      "model": "de_DE-thorsten-medium",
+      "voice": "de_DE-thorsten-medium",
+      "repository": "rhasspy/piper-voices",
+      "model_path": "de/de_DE/thorsten/medium",
+      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "dataset": "Thorsten-Voice (Thorsten Müller)",
+      "dataset_license": "CC0",
+      "base_model": "nl_BE-rdh-medium",
+      "base_license": "CC0",
+      "model_license": "CC0 (dataset Thorsten-Voice; retrained from rdh base, both CC0; verify the pinned MODEL_CARD)",
+      "model_license_url": "https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium/MODEL_CARD",
+      "provenance": "Medium Thorsten voice retrained from the rdh base (nl_BE, CC0) in the pinned Piper voices revision.",
+      "attribution": "Thorsten-Voice by Thorsten Müller (CC0); rdh base voice (CC0); Piper model revision cf910fb59f1d79ab3b625a63993a108751c6c25d.",
+      "attribution_text": "German Thorsten voice: dataset Thorsten-Voice by Thorsten Müller, CC0; fine-tuned from nl_BE-rdh-medium (CC0). Piper voices repository revision cf910fb59f1d79ab3b625a63993a108751c6c25d."
     }
   }
 }

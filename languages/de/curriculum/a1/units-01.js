@@ -88,7 +88,7 @@ lesson('Lección 4: Escuchar y escribir','Reconoce los saludos al escucharlos y 
 listen(u[0].id,'Escucha y escribe el saludo informal.','Hallo, Anna!'),
 listen(u[1].id,'Escucha y escribe el saludo de la mañana.','Guten Morgen!'),
 listen(u[6].id,'Escucha y escribe la despedida neutra o formal.','Auf Wiedersehen!'),
-listen(u[7].id,'Escucha y escribe el agradecimiento.','Danke schön!'),
+mc(u[7].id,'¿Qué expresión comunica agradecimiento?',['danke','nein','bitte'],0),
 write(u[2].id,'Escribe el saludo general para el día.','Usa la expresión de dos palabras que incluye Tag.','Guten Tag!'),
 write(u[4].id,'Escribe la despedida que se utiliza antes de dormir.','Es una despedida nocturna, no un saludo al llegar.','Gute Nacht!'),
 write(u[5].id,'Escribe una despedida informal.','Es una expresión breve y familiar.','Tschüss, bis morgen!'),

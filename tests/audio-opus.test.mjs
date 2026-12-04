@@ -189,7 +189,7 @@ test('Brazilian Portuguese MP3 inventory matches every current curriculum text a
   const multilingual = JSON.parse(await read('audio/manifest-multilingual.json'));
   const manifest = JSON.parse(await read('audio/pt-BR/manifest.json'));
   const metadata = JSON.parse(await read('audio/pt-BR/metadata.json'));
-  const expected = multilingual.filter(entry => entry.language === 'pt-BR');
+  const expected = multilingual.entries.filter(entry => entry.language === 'pt-BR');
   const ids = manifest.map(entry => entry.id);
   assert.equal(new Set(ids).size, ids.length, 'pt-BR manifest IDs must be unique');
   assert.deepEqual(Object.keys(metadata.audio_hashes).sort(), [...ids].sort(),

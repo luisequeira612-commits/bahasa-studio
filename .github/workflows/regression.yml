@@ -49,6 +49,8 @@ jobs:
         run: node --test tests/regression.test.cjs
       - name: Validate German A1 unit 01 curriculum and scoped audio export
         run: node --test tests/german-a1-u1.test.cjs tests/german-audio-export.test.cjs
+      - name: Validate German A1 Unit 1 generated audio
+        run: node --test tests/german-audio-integrity.test.cjs
 
       - name: Study hint remains language-neutral
         run: node --test tests/study-language-neutral-hint.test.cjs

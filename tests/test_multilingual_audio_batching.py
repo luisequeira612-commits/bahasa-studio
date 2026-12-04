@@ -66,6 +66,12 @@ class BoundedAudioBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "between 1 and 600"):
                     MODULE.take_round_robin_batches({"en": [{"id": "x"}]}, size)
 
+
+    def test_audio_format_preserves_existing_mp3_and_opus_libraries(self):
+        self.assertEqual(MODULE.audio_format_for_metadata({"formats": ["mp3"]}), "mp3")
+        self.assertEqual(MODULE.audio_format_for_metadata({"formats": ["opus"]}), "opus")
+        self.assertEqual(MODULE.audio_format_for_metadata({}), "opus")
+
     def test_whisper_review_uses_language_and_hash_pair(self):
         entries = [
             {"language": "en", "id": "same", "text": "same"},

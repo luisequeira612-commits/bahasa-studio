@@ -148,8 +148,8 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without cha
   assert.match(generator, /"-c:a", "libopus", "-b:a", "24k"/);
   assert.match(generator, /"-f", "ogg"/);
   assert.match(generator, /\*codec_args, str\(destination\)/);
-  assert.match(generator, /relative = f"audio\\/\\{code\\}\\/\\{digest\\}\\.\\{extension\\}"/);
-  assert.match(generator, /"formats":\\[output_formats\\[code\\]\\]/);
+  assert.ok(generator.includes('relative = f"audio/{code}/{digest}.{extension}"'));
+  assert.ok(generator.includes('"formats":[output_formats[code]]'));
   assert.match(generator, /args\.language or \["en", "it", "fr"\]/);
   assert.match(generator, /Preserve every non-selected language/);
   assert.match(whisper, /entry\.get\("file"\) or f"audio\/\{code\}\/\{entry\['id'\]\}\.opus"/);

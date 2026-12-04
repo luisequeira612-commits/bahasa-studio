@@ -1,7 +1,7 @@
 {
   "version": 2,
   "engine": "per-language",
-  "piper_version": null,
+  "piper_version": "1.8.0",
   "voice_revisions": {
     "id": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
     "pt-BR": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
@@ -116,12 +116,12 @@
       "locale": "it-IT",
       "name": "Italiano",
       "engine": "piper",
-      "model": "it_IT-riccardo-x_low",
+      "model": "it_IT-paola-medium",
       "repository": "rhasspy/piper-voices",
-      "model_path": "it/it_IT/riccardo/x_low",
+      "model_path": "it/it_IT/paola/medium",
       "audio_path": "./audio/it/",
-      "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-      "attribution": "Piper Italian Riccardo voice"
+      "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+      "attribution": "Piper Italian Paola voice"
     },
     "fr": {
       "locale": "fr-FR",
@@ -132,7 +132,7 @@
       "model_path": "fr/fr_FR/upmc/medium",
       "audio_path": "./audio/fr/",
       "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-      "attribution": "Piper French UPMC voice"
+      "attribution": "Piper French UPMC voice candidate; bundled audio uses Kokoro SIWIS"
     },
     "de": {
       "locale": "de-DE",
@@ -324079,6 +324079,31 @@
       ]
     },
     {
+      "id": "00146c3222f0",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La relazione distingue gli effetti diretti da quelli indiretti.",
+      "file": "./audio/it/00146c3222f0.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u5",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "001ac35e3313",
       "language": "it",
       "locale": "it-IT",
@@ -324139,6 +324164,11 @@
           "level": "A1",
           "unit": "it_a1_u16",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -324264,6 +324294,11 @@
           "level": "A1",
           "unit": "it_a1_u10",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -324289,6 +324324,31 @@
           "level": "B2",
           "unit": "it_b2_u1",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "00b89c4183df",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I tecnici valutano i danni prima di ripristinare i servizi.",
+      "file": "./audio/it/00b89c4183df.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u37",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -324674,6 +324734,56 @@
       ]
     },
     {
+      "id": "0197cd9e8874",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La mail segnala un problema con tatto e precisione.",
+      "file": "./audio/it/0197cd9e8874.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u8",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "01ac5fbeb37e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il comitato cerca di mediare tra interessi divergenti.",
+      "file": "./audio/it/01ac5fbeb37e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u33",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "01b9a24bdb9c",
       "language": "it",
       "locale": "it-IT",
@@ -324774,6 +324884,31 @@
       ]
     },
     {
+      "id": "02312014e64e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano mira a garantire la disponibilità dei servizi essenziali.",
+      "file": "./audio/it/02312014e64e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u36",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0242b8817814",
       "language": "it",
       "locale": "it-IT",
@@ -324809,6 +324944,11 @@
           "level": "A1",
           "unit": "it_a1_u19",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -324904,6 +325044,31 @@
       ]
     },
     {
+      "id": "02d42aa6c885",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il regolamento attribuisce chiaramente la responsabilità dell’esito.",
+      "file": "./audio/it/02d42aa6c885.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u35",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "02d992ca0109",
       "language": "it",
       "locale": "it-IT",
@@ -324976,6 +325141,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "032316b74f46",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli uffici devono rendere comprensibili le istruzioni operative.",
+      "file": "./audio/it/032316b74f46.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u30",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -325469,6 +325659,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -325494,6 +325689,11 @@
           "level": "A1",
           "unit": "it_a1_u17",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -325571,6 +325771,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "047e16e46619",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I dati servono a ridimensionare la portata di una critica.",
+      "file": "./audio/it/047e16e46619.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u6",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -325654,6 +325879,31 @@
       ]
     },
     {
+      "id": "048ca8071814",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano prevede di riqualificare il personale coinvolto nella transizione.",
+      "file": "./audio/it/048ca8071814.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u35",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0498334e948c",
       "language": "it",
       "locale": "it-IT",
@@ -325714,6 +325964,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -326439,6 +326694,11 @@
           "level": "B1",
           "unit": "it_b1_u40",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u40",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -326559,6 +326819,31 @@
       ]
     },
     {
+      "id": "08011be2fad7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La nota chiarisce il rapporto tra un esempio e la tesi.",
+      "file": "./audio/it/08011be2fad7.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u9",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "080c2dce9a56",
       "language": "it",
       "locale": "it-IT",
@@ -326599,6 +326884,11 @@
           "level": "B1",
           "unit": "it_b1_u45",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u45",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -326816,6 +327106,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "086caa150cb3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’avvocata ha segnalato una riserva rispetto alla testimonianza.",
+      "file": "./audio/it/086caa150cb3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u3",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -327129,6 +327444,31 @@
       ]
     },
     {
+      "id": "09adefb93ad0",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il contratto dovrebbe prevedere una clausola di salvaguardia.",
+      "file": "./audio/it/09adefb93ad0.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u7",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "09f4146b459f",
       "language": "it",
       "locale": "it-IT",
@@ -327409,6 +327749,31 @@
       ]
     },
     {
+      "id": "0aa652b74e0a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il personale fornisce assistenza a chi incontra difficoltà.",
+      "file": "./audio/it/0aa652b74e0a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u30",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0abe33c4d3e8",
       "language": "it",
       "locale": "it-IT",
@@ -327609,6 +327974,11 @@
           "level": "B1",
           "unit": "it_b1_u27",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u27",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -327676,6 +328046,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "0b810eb32392",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’impresa valuta se riportare una produzione sul territorio nazionale.",
+      "file": "./audio/it/0b810eb32392.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u32",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -328194,6 +328589,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -328239,6 +328639,31 @@
       ]
     },
     {
+      "id": "0d1a09ffa9b2",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La parafrasi deve preservare il significato di fondo del messaggio.",
+      "file": "./audio/it/0d1a09ffa9b2.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0d1c38f53a20",
       "language": "it",
       "locale": "it-IT",
@@ -328274,6 +328699,11 @@
           "level": "A1",
           "unit": "it_a1_u15",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -328324,6 +328754,11 @@
           "level": "A1",
           "unit": "it_a1_u18",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -328374,6 +328809,11 @@
           "level": "A1",
           "unit": "it_a1_u15",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -328504,6 +328944,11 @@
           "level": "A1",
           "unit": "it_a1_u24",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -328626,6 +329071,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "0e387e877c68",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il servizio mira a garantire la continuità assistenziale.",
+      "file": "./audio/it/0e387e877c68.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u16",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -328899,6 +329369,31 @@
       ]
     },
     {
+      "id": "0f6d309e233e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le iniziative favoriscono l’uso condiviso degli spazi.",
+      "file": "./audio/it/0f6d309e233e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u23",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0f6e2d83797e",
       "language": "it",
       "locale": "it-IT",
@@ -329004,6 +329499,31 @@
       ]
     },
     {
+      "id": "0fbb370fa24c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le parti hanno deciso di formalizzare l’intesa per iscritto.",
+      "file": "./audio/it/0fbb370fa24c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u11",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "0fd32ba65c5e",
       "language": "it",
       "locale": "it-IT",
@@ -329014,6 +329534,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -329093,6 +329618,56 @@
         {
           "level": "B2",
           "unit": "it_b2_u26",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "101f10681746",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le misure mirano a limitare l’aumento dei costi abitativi.",
+      "file": "./audio/it/101f10681746.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u23",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "102a00cd1da3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il riassunto separa le informazioni principali da quelle accessorie.",
+      "file": "./audio/it/102a00cd1da3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u9",
           "kind": "exercise-answer"
         }
       ],
@@ -329299,6 +329874,31 @@
       ]
     },
     {
+      "id": "108593184497",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La ricerca documenta il patrimonio immateriale della comunità.",
+      "file": "./audio/it/108593184497.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u20",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1099a2a3b7c6",
       "language": "it",
       "locale": "it-IT",
@@ -329371,6 +329971,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "10ccdfafd9b4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano consente di stimare le spese nel medio periodo.",
+      "file": "./audio/it/10ccdfafd9b4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u29",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -329914,6 +330539,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330074,6 +330704,11 @@
           "level": "B1",
           "unit": "it_b1_u25",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u25",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330239,6 +330874,31 @@
       ]
     },
     {
+      "id": "13458e8200de",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli incentivi favoriscono l’efficienza energetica degli edifici.",
+      "file": "./audio/it/13458e8200de.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u17",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "13727c9bccd7",
       "language": "it",
       "locale": "it-IT",
@@ -330334,6 +330994,11 @@
           "level": "B1",
           "unit": "it_b1_u43",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u43",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330414,6 +331079,11 @@
           "level": "A1",
           "unit": "it_a1_u20",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330494,6 +331164,11 @@
           "level": "A2",
           "unit": "it_a2_u16",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330519,6 +331194,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -330769,6 +331449,31 @@
       ]
     },
     {
+      "id": "142ce5be4406",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il consiglio può rivedere una decisione in caso di necessità.",
+      "file": "./audio/it/142ce5be4406.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u7",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "143d28b5982c",
       "language": "it",
       "locale": "it-IT",
@@ -330934,6 +331639,11 @@
           "level": "B1",
           "unit": "it_b1_u43",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u43",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -331369,6 +332079,11 @@
           "level": "B1",
           "unit": "it_b1_u21",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -331419,6 +332134,11 @@
           "level": "A2",
           "unit": "it_a2_u20",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -332629,6 +333349,31 @@
       ]
     },
     {
+      "id": "1866a54bccbd",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le regole assicurano la trasparenza delle procedure.",
+      "file": "./audio/it/1866a54bccbd.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u33",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "187bdca09b06",
       "language": "it",
       "locale": "it-IT",
@@ -332799,6 +333544,31 @@
       ]
     },
     {
+      "id": "18ccb9be1950",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La consultazione coinvolge i portatori di interesse.",
+      "file": "./audio/it/18ccb9be1950.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u27",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "18d845dd319f",
       "language": "it",
       "locale": "it-IT",
@@ -332964,6 +333734,11 @@
           "level": "A1",
           "unit": "it_a1_u19",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -333484,6 +334259,31 @@
       ]
     },
     {
+      "id": "1aaf5eac4858",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli Stati sono chiamati a rispettare gli impegni assunti in sede internazionale.",
+      "file": "./audio/it/1aaf5eac4858.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u34",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1ab263e3ef25",
       "language": "it",
       "locale": "it-IT",
@@ -333679,6 +334479,56 @@
       ]
     },
     {
+      "id": "1b5b4d8f5651",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’impresa ha sottoposto le pratiche a un controllo indipendente.",
+      "file": "./audio/it/1b5b4d8f5651.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u27",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "1b6d9a00ea11",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’artista ricorre a una tecnica non convenzionale.",
+      "file": "./audio/it/1b6d9a00ea11.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u25",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1b76ddc9ab88",
       "language": "it",
       "locale": "it-IT",
@@ -333794,6 +334644,11 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -333914,6 +334769,31 @@
       ]
     },
     {
+      "id": "1bf8e81abaa7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Per giudicare i risultati bisogna considerare le condizioni di partenza.",
+      "file": "./audio/it/1bf8e81abaa7.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u24",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1bfbe2f24ab6",
       "language": "it",
       "locale": "it-IT",
@@ -333941,6 +334821,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "1c0be1a0607b",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano cerca di conservare un equilibrio tra tutela e fruizione.",
+      "file": "./audio/it/1c0be1a0607b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u20",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -334219,6 +335124,11 @@
           "level": "A2",
           "unit": "it_a2_u10",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -334789,6 +335699,31 @@
       ]
     },
     {
+      "id": "1e6ec6d2e034",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La commissione valuta l’impatto della decisione pubblica.",
+      "file": "./audio/it/1e6ec6d2e034.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u33",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "1e98b6403ef5",
       "language": "it",
       "locale": "it-IT",
@@ -334824,6 +335759,11 @@
           "level": "B1",
           "unit": "it_b1_u42",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u42",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -335064,6 +336004,11 @@
           "level": "A1",
           "unit": "it_a1_u21",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -335101,6 +336046,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "1f694c2418a9",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "È fondamentale interpretare una testimonianza nel suo contesto.",
+      "file": "./audio/it/1f694c2418a9.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u20",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -335284,6 +336254,11 @@
           "level": "A1",
           "unit": "it_a1_u16",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -335371,6 +336346,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "203ba1f3c445",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il risultato è suffragato da riscontri indipendenti.",
+      "file": "./audio/it/203ba1f3c445.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u4",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -335514,6 +336514,11 @@
           "level": "B1",
           "unit": "it_b1_u1",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -335526,6 +336531,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "20e207a40697",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il saggio affronta la questione da una prospettiva diversa.",
+      "file": "./audio/it/20e207a40697.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -335904,6 +336934,11 @@
           "level": "B1",
           "unit": "it_b1_u41",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u41",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -336119,6 +337154,11 @@
           "level": "A1",
           "unit": "it_a1_u13",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -337099,6 +338139,31 @@
       ]
     },
     {
+      "id": "2415da4eb46b",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’amministrazione deve assumere una decisione motivata.",
+      "file": "./audio/it/2415da4eb46b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "241e638cd1ef",
       "language": "it",
       "locale": "it-IT",
@@ -337154,6 +338219,31 @@
       ]
     },
     {
+      "id": "244cecaeba0b",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La redattrice ha chiarito a chi si riferiva il pronome.",
+      "file": "./audio/it/244cecaeba0b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u3",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "24504c2d19fc",
       "language": "it",
       "locale": "it-IT",
@@ -337189,6 +338279,11 @@
           "level": "B1",
           "unit": "it_b1_u23",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -337239,6 +338334,11 @@
           "level": "B1",
           "unit": "it_b1_u40",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u40",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -337369,6 +338469,11 @@
           "level": "A1",
           "unit": "it_a1_u23",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -337674,6 +338779,11 @@
           "level": "A1",
           "unit": "it_a1_u17",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -337879,6 +338989,11 @@
           "level": "A1",
           "unit": "it_a1_u22",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -338596,6 +339711,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "27a2a33320b4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano rafforza i servizi di assistenza domiciliare.",
+      "file": "./audio/it/27a2a33320b4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u38",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -339409,6 +340549,11 @@
           "level": "A2",
           "unit": "it_a2_u24",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -340024,6 +341169,31 @@
       ]
     },
     {
+      "id": "2cd090aa270f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano garantisce la continuità dei servizi essenziali.",
+      "file": "./audio/it/2cd090aa270f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u30",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "2cd85a81d673",
       "language": "it",
       "locale": "it-IT",
@@ -340099,6 +341269,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -340366,6 +341541,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "2e4b8372148c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "A posteriori, possiamo ipotizzare ciò che sarebbe potuto accadere.",
+      "file": "./audio/it/2e4b8372148c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u7",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -340959,6 +342159,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -340984,6 +342189,11 @@
           "level": "A1",
           "unit": "it_a1_u16",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -341501,6 +342711,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "31d8b63d3fb8",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La nuova normativa ha innescato un processo di trasformazione.",
+      "file": "./audio/it/31d8b63d3fb8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u5",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -342269,6 +343504,11 @@
           "level": "A1",
           "unit": "it_a1_u11",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u11",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -342409,6 +343649,11 @@
           "level": "A1",
           "unit": "it_a1_u12",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -343145,6 +344390,11 @@
           "level": "A2",
           "unit": "it_a2_u8",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -343875,6 +345125,31 @@
       ]
     },
     {
+      "id": "394a024b87bc",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Un titolo ambiguo può diffondere un’informazione fuorviante.",
+      "file": "./audio/it/394a024b87bc.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u14",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "3962aca733a4",
       "language": "it",
       "locale": "it-IT",
@@ -344060,6 +345335,11 @@
           "level": "A1",
           "unit": "it_a1_u6",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -344212,6 +345492,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "3af882418643",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il regolamento riconosce la competenza dell’autorità locale.",
+      "file": "./audio/it/3af882418643.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -344575,6 +345880,16 @@
           "level": "A2",
           "unit": "it_a2_u1",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u1",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -344760,6 +346075,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -345015,6 +346335,11 @@
           "level": "B1",
           "unit": "it_b1_u37",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u37",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -345225,6 +346550,11 @@
           "level": "A1",
           "unit": "it_a1_u24",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -345725,6 +347055,11 @@
           "level": "A1",
           "unit": "it_a1_u6",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -345985,6 +347320,31 @@
       ]
     },
     {
+      "id": "402ddd890472",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La mancanza di coordinamento rischia di aggravare una situazione già complessa.",
+      "file": "./audio/it/402ddd890472.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u5",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "40334a8715cc",
       "language": "it",
       "locale": "it-IT",
@@ -346080,6 +347440,11 @@
           "level": "A2",
           "unit": "it_a2_u5",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346205,6 +347570,11 @@
           "level": "A1",
           "unit": "it_a1_u19",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346255,6 +347625,11 @@
           "level": "B1",
           "unit": "it_b1_u8",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346295,6 +347670,31 @@
       ]
     },
     {
+      "id": "40e941bc7a2d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli operatori devono verificare i risultati prima di utilizzarli.",
+      "file": "./audio/it/40e941bc7a2d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u35",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "40eac254c71b",
       "language": "it",
       "locale": "it-IT",
@@ -346305,6 +347705,11 @@
           "level": "B1",
           "unit": "it_b1_u17",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346408,6 +347813,16 @@
         },
         {
           "level": "A2",
+          "unit": "it_a2_u1",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u2",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A2",
           "unit": "it_a2_u13",
           "kind": "exercise-answer"
         },
@@ -346450,6 +347865,11 @@
           "level": "B1",
           "unit": "it_b1_u14",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346515,6 +347935,11 @@
           "level": "A1",
           "unit": "it_a1_u20",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346590,6 +348015,11 @@
           "level": "A1",
           "unit": "it_a1_u19",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346605,6 +348035,31 @@
       ]
     },
     {
+      "id": "41c997b3b675",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La diversificazione aiuta a evitare la dipendenza da un’unica attività economica.",
+      "file": "./audio/it/41c997b3b675.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u22",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "41d10d0bd6ef",
       "language": "it",
       "locale": "it-IT",
@@ -346615,6 +348070,11 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -346820,6 +348280,16 @@
           "level": "A2",
           "unit": "it_a2_u19",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u19",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -347785,6 +349255,56 @@
       ]
     },
     {
+      "id": "454ad3a78782",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La valutazione misura gli effetti indiretti della politica.",
+      "file": "./audio/it/454ad3a78782.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u24",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "454dac197220",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano prevede di potenziare i servizi territoriali.",
+      "file": "./audio/it/454dac197220.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u16",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "4559257f513f",
       "language": "it",
       "locale": "it-IT",
@@ -347825,6 +349345,11 @@
           "level": "B1",
           "unit": "it_b1_u24",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -347850,6 +349375,11 @@
           "level": "B1",
           "unit": "it_b1_u50",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u50",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -348385,6 +349915,11 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -348975,6 +350510,11 @@
           "level": "A2",
           "unit": "it_a2_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -349185,6 +350725,11 @@
           "level": "A2",
           "unit": "it_a2_u8",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -349297,6 +350842,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "4a515dad5182",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’articolo attribuisce correttamente la dichiarazione al suo autore.",
+      "file": "./audio/it/4a515dad5182.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u14",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -349540,6 +351110,31 @@
       ]
     },
     {
+      "id": "4b8e0799fc5d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le regole servono a prevenire un uso improprio dei dati.",
+      "file": "./audio/it/4b8e0799fc5d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u13",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "4baca4ff5cd7",
       "language": "it",
       "locale": "it-IT",
@@ -349625,6 +351220,11 @@
           "level": "A1",
           "unit": "it_a1_u16",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -350090,6 +351690,31 @@
       ]
     },
     {
+      "id": "4ce273a5f30f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La ricerca individua i fattori che ostacolano il progresso.",
+      "file": "./audio/it/4ce273a5f30f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u12",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "4cea275e3ace",
       "language": "it",
       "locale": "it-IT",
@@ -350220,6 +351845,11 @@
           "level": "A1",
           "unit": "it_a1_u20",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -350780,6 +352410,11 @@
           "level": "B1",
           "unit": "it_b1_u32",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u32",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -351255,6 +352890,11 @@
           "level": "A1",
           "unit": "it_a1_u19",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -351447,6 +353087,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "517f95591924",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’analisi individua i gruppi maggiormente esposti al rischio di povertà.",
+      "file": "./audio/it/517f95591924.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u24",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -351720,6 +353385,11 @@
           "level": "A1",
           "unit": "it_a1_u6",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -351787,6 +353457,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "527ce8d43cc4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il governo ha deciso di adottare una linea prudente.",
+      "file": "./audio/it/527ce8d43cc4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -351885,6 +353580,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -352175,6 +353875,11 @@
           "level": "A1",
           "unit": "it_a1_u14",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -352520,6 +354225,11 @@
           "level": "B1",
           "unit": "it_b1_u25",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u25",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -353010,6 +354720,31 @@
       ]
     },
     {
+      "id": "5735e9525a79",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le autorità aggiornano le informazioni man mano che emergono nuovi dati.",
+      "file": "./audio/it/5735e9525a79.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u37",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "5743a6658c09",
       "language": "it",
       "locale": "it-IT",
@@ -353425,6 +355160,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -353755,6 +355495,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -353780,6 +355525,11 @@
           "level": "A1",
           "unit": "it_a1_u10",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -354065,6 +355815,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -354077,6 +355832,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "5a3e434a49e1",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’ente vuole ridurre la dipendenza da un fornitore unico.",
+      "file": "./audio/it/5a3e434a49e1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u13",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -354230,6 +356010,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -354360,6 +356145,11 @@
           "level": "B1",
           "unit": "it_b1_u30",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u30",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -354580,6 +356370,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -354945,6 +356740,11 @@
           "level": "B1",
           "unit": "it_b1_u33",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u33",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355005,6 +356805,11 @@
           "level": "A2",
           "unit": "it_a2_u1",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355073,6 +356878,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "5d29825fb379",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La proposta mira a rafforzare la protezione sociale.",
+      "file": "./audio/it/5d29825fb379.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u24",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -355201,6 +357031,11 @@
           "level": "A1",
           "unit": "it_a1_u24",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355251,6 +357086,11 @@
           "level": "B1",
           "unit": "it_b1_u27",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u27",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355686,6 +357526,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355866,6 +357711,11 @@
           "level": "B1",
           "unit": "it_b1_u34",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u34",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355941,6 +357791,11 @@
           "level": "A1",
           "unit": "it_a1_u18",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -355966,6 +357821,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -356066,6 +357926,11 @@
           "level": "B1",
           "unit": "it_b1_u28",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u28",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -356121,6 +357986,11 @@
           "level": "A1",
           "unit": "it_a1_u21",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -356306,6 +358176,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -356378,6 +358253,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "60bb7d6dfbb7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La commissione valuta l’efficacia della missione congiunta.",
+      "file": "./audio/it/60bb7d6dfbb7.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u34",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -356711,6 +358611,31 @@
       ]
     },
     {
+      "id": "6176f8c0c453",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le istituzioni devono affrontare la discriminazione sul lavoro.",
+      "file": "./audio/it/6176f8c0c453.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u21",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "6191d7aae0bf",
       "language": "it",
       "locale": "it-IT",
@@ -356938,6 +358863,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "62250d459806",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La conclusione deve basarsi su una documentazione verificabile.",
+      "file": "./audio/it/62250d459806.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u4",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -357206,6 +359156,11 @@
           "level": "A1",
           "unit": "it_a1_u9",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -357448,6 +359403,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "63795812e2c8",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il negoziato cerca di conciliare interessi nazionali e obiettivi condivisi.",
+      "file": "./audio/it/63795812e2c8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u34",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -357766,6 +359746,31 @@
       ]
     },
     {
+      "id": "6455d54169ab",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La decisione ha suscitato un dibattito acceso.",
+      "file": "./audio/it/6455d54169ab.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "646dae668b2a",
       "language": "it",
       "locale": "it-IT",
@@ -358036,6 +360041,11 @@
           "level": "B1",
           "unit": "it_b1_u39",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u39",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -358276,6 +360286,31 @@
       ]
     },
     {
+      "id": "65fbb9897cf3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il lettore interpreta il passaggio alla luce del finale.",
+      "file": "./audio/it/65fbb9897cf3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u26",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "6619ac54b77c",
       "language": "it",
       "locale": "it-IT",
@@ -358356,6 +360391,31 @@
       ]
     },
     {
+      "id": "668f6f2d2f8f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "È necessario limitare l’impiego in contesti ad alto rischio.",
+      "file": "./audio/it/668f6f2d2f8f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u35",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "66c5c0d549cf",
       "language": "it",
       "locale": "it-IT",
@@ -358391,6 +360451,11 @@
           "level": "B1",
           "unit": "it_b1_u35",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u35",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -358453,6 +360518,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "67493bd534a9",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le centraline monitorano la qualità dell’aria nelle aree urbane.",
+      "file": "./audio/it/67493bd534a9.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u17",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -358816,6 +360906,11 @@
           "level": "A1",
           "unit": "it_a1_u21",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -359791,6 +361886,11 @@
           "level": "A1",
           "unit": "it_a1_u18",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -359841,6 +361941,11 @@
           "level": "A2",
           "unit": "it_a2_u12",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -360236,6 +362341,31 @@
       ]
     },
     {
+      "id": "6cdc92dc60a0",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La riforma cerca di riequilibrare il rapporto tra generazioni.",
+      "file": "./audio/it/6cdc92dc60a0.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u38",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "6cecd48bf394",
       "language": "it",
       "locale": "it-IT",
@@ -360461,6 +362591,11 @@
           "level": "A1",
           "unit": "it_a1_u11",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u11",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -360511,6 +362646,11 @@
           "level": "B1",
           "unit": "it_b1_u22",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -360670,6 +362810,31 @@
         {
           "level": "B2",
           "unit": "it_b2_u36",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "6e381e8b30be",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La politica deve bilanciare sicurezza, costo e sostenibilità.",
+      "file": "./audio/it/6e381e8b30be.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u31",
           "kind": "exercise-answer"
         }
       ],
@@ -361226,6 +363391,11 @@
           "level": "A1",
           "unit": "it_a1_u10",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -361391,6 +363561,31 @@
       ]
     },
     {
+      "id": "6fc8a6035eef",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il programma accelera la transizione verso un’economia circolare.",
+      "file": "./audio/it/6fc8a6035eef.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u17",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "6fd14cbcf92a",
       "language": "it",
       "locale": "it-IT",
@@ -361466,6 +363661,31 @@
           "level": "B2",
           "unit": "it_b2_u5",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "700224b74bfc",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La relazione deve dare conto di una contraddizione tra le due testimonianze.",
+      "file": "./audio/it/700224b74bfc.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -361901,6 +364121,31 @@
       ]
     },
     {
+      "id": "70cd20f67a3c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il dibattito distingue la responsabilità politica da quella amministrativa.",
+      "file": "./audio/it/70cd20f67a3c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "70d8ef92732c",
       "language": "it",
       "locale": "it-IT",
@@ -362216,6 +364461,31 @@
       ]
     },
     {
+      "id": "7149a41a8b7c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’ufficio darà seguito all’impegno preso.",
+      "file": "./audio/it/7149a41a8b7c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u11",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "7153dc2aa1d6",
       "language": "it",
       "locale": "it-IT",
@@ -362346,6 +364616,31 @@
       ]
     },
     {
+      "id": "71b015c55480",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La politica aziendale limita i privilegi di accesso.",
+      "file": "./audio/it/71b015c55480.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u36",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "71bcd7774f75",
       "language": "it",
       "locale": "it-IT",
@@ -362381,6 +364676,11 @@
           "level": "B1",
           "unit": "it_b1_u48",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u48",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -362891,6 +365191,31 @@
       ]
     },
     {
+      "id": "73b777245ae4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La valutazione finale deve tenere conto delle circostanze attenuanti.",
+      "file": "./audio/it/73b777245ae4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u6",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "73bb5e7b5724",
       "language": "it",
       "locale": "it-IT",
@@ -362971,6 +365296,31 @@
       ]
     },
     {
+      "id": "740acaae41e2",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il saggio sostiene la tesi con indizi testuali precisi.",
+      "file": "./audio/it/740acaae41e2.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u26",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "744d4f2aa1c7",
       "language": "it",
       "locale": "it-IT",
@@ -363046,6 +365396,31 @@
       ]
     },
     {
+      "id": "749bab4fbc60",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La mostra mette in discussione una narrazione dominante del passato.",
+      "file": "./audio/it/749bab4fbc60.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u20",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "74b1904940cb",
       "language": "it",
       "locale": "it-IT",
@@ -363068,6 +365443,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "74bfacfb181e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il laboratorio sviluppa capacità di analisi critica.",
+      "file": "./audio/it/74bfacfb181e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u12",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -364061,6 +366461,11 @@
           "level": "B1",
           "unit": "it_b1_u38",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u38",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -364073,6 +366478,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "7790fa500974",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "È importante mantenere un tono professionale in una situazione tesa.",
+      "file": "./audio/it/7790fa500974.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u8",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -364266,6 +366696,11 @@
           "level": "B1",
           "unit": "it_b1_u2",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -364406,6 +366841,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -364481,6 +366921,31 @@
       ]
     },
     {
+      "id": "78440d8d9e95",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le persone possono conciliare appartenenze culturali diverse.",
+      "file": "./audio/it/78440d8d9e95.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u21",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "7869b9975484",
       "language": "it",
       "locale": "it-IT",
@@ -364541,6 +367006,11 @@
           "level": "A1",
           "unit": "it_a1_u22",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -364656,6 +367126,31 @@
       ]
     },
     {
+      "id": "78d5fd9f5a3e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’intera conclusione dipende da una premessa non dimostrata.",
+      "file": "./audio/it/78d5fd9f5a3e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u7",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "78da4ce9b72b",
       "language": "it",
       "locale": "it-IT",
@@ -364691,6 +367186,11 @@
           "level": "A2",
           "unit": "it_a2_u4",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -364716,6 +367216,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -365577,6 +368082,11 @@
           "level": "B1",
           "unit": "it_b1_u50",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u50",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -366252,6 +368762,31 @@
       ]
     },
     {
+      "id": "7d74c1fc6c0d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il rapporto valuta il rischio di concentrazione dei fornitori.",
+      "file": "./audio/it/7d74c1fc6c0d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u32",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "7d75c6188537",
       "language": "it",
       "locale": "it-IT",
@@ -366372,6 +368907,11 @@
           "level": "A2",
           "unit": "it_a2_u2",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -366577,6 +369117,11 @@
           "level": "A1",
           "unit": "it_a1_u14",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -366807,6 +369352,11 @@
           "level": "A1",
           "unit": "it_a1_u22",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -367267,6 +369817,31 @@
       ]
     },
     {
+      "id": "8086440f9bf1",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Tutti devono rispettare la procedura concordata.",
+      "file": "./audio/it/8086440f9bf1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u11",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "80883b52e6d5",
       "language": "it",
       "locale": "it-IT",
@@ -367402,6 +369977,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -367617,6 +370197,11 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -367872,6 +370457,11 @@
           "level": "A1",
           "unit": "it_a1_u18",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -368104,6 +370694,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "82e576736482",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Una pianificazione attenta aiuta a evitare un indebitamento eccessivo.",
+      "file": "./audio/it/82e576736482.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u29",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -368787,6 +371402,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -369222,6 +371842,31 @@
       ]
     },
     {
+      "id": "86019e39868c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’accordo mira ad assicurare condizioni contrattuali eque.",
+      "file": "./audio/it/86019e39868c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u27",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "861127a81d13",
       "language": "it",
       "locale": "it-IT",
@@ -369437,6 +372082,11 @@
           "level": "A2",
           "unit": "it_a2_u11",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u11",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -369521,6 +372171,31 @@
         {
           "level": "B2",
           "unit": "it_b2_u33",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "87239a6f915a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il rapporto valuta i rischi lungo la catena di fornitura.",
+      "file": "./audio/it/87239a6f915a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u27",
           "kind": "exercise-answer"
         }
       ],
@@ -369752,6 +372427,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -369807,6 +372487,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -369857,6 +372542,11 @@
           "level": "A1",
           "unit": "it_a1_u13",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -369907,6 +372597,11 @@
           "level": "B1",
           "unit": "it_b1_u30",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u30",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -370182,6 +372877,11 @@
           "level": "A1",
           "unit": "it_a1_u16",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -370692,6 +373392,11 @@
           "level": "B1",
           "unit": "it_b1_u12",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -371042,6 +373747,11 @@
           "level": "A2",
           "unit": "it_a2_u9",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -371332,6 +374042,11 @@
           "level": "A1",
           "unit": "it_a1_u20",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -371717,6 +374432,11 @@
           "level": "B1",
           "unit": "it_b1_u5",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -371767,6 +374487,11 @@
           "level": "B1",
           "unit": "it_b1_u46",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u46",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -371867,6 +374592,11 @@
           "level": "B1",
           "unit": "it_b1_u37",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u37",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372052,6 +374782,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372177,6 +374912,11 @@
           "level": "B1",
           "unit": "it_b1_u6",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372227,6 +374967,11 @@
           "level": "A2",
           "unit": "it_a2_u15",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372344,6 +375089,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "8df3b3d8ab44",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il curatore valuta la coerenza del percorso espositivo.",
+      "file": "./audio/it/8df3b3d8ab44.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u25",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -372507,6 +375277,11 @@
           "level": "A1",
           "unit": "it_a1_u17",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372902,6 +375677,11 @@
           "level": "B1",
           "unit": "it_b1_u36",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u36",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -372999,6 +375779,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "8ffcd1ec6c84",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il responsabile documenta le fasi di gestione dell’incidente.",
+      "file": "./audio/it/8ffcd1ec6c84.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u36",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -373192,6 +375997,11 @@
           "level": "B1",
           "unit": "it_b1_u39",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u39",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -373487,6 +376297,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -373629,6 +376444,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "92187e9db9d3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I risultati vanno interpretati alla luce del metodo adottato.",
+      "file": "./audio/it/92187e9db9d3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u12",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -374062,6 +376902,11 @@
           "level": "A1",
           "unit": "it_a1_u21",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -374074,6 +376919,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "93aed5daafb1",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il progetto favorisce il coinvolgimento della cittadinanza.",
+      "file": "./audio/it/93aed5daafb1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u33",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -374662,6 +377532,11 @@
           "level": "B1",
           "unit": "it_b1_u20",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -374854,6 +377729,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "9634588807bd",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’accordo dovrebbe prevedere una procedura di revisione.",
+      "file": "./audio/it/9634588807bd.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u28",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -375056,6 +377956,31 @@
         {
           "level": "B2",
           "unit": "it_b2_u3",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "96d8323bf545",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il settore richiede di pianificare investimenti a lungo termine.",
+      "file": "./audio/it/96d8323bf545.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u31",
           "kind": "exercise-answer"
         }
       ],
@@ -375502,6 +378427,11 @@
           "level": "A1",
           "unit": "it_a1_u18",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -375527,6 +378457,11 @@
           "level": "B1",
           "unit": "it_b1_u41",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u41",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -375702,6 +378637,11 @@
           "level": "A1",
           "unit": "it_a1_u9",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -375887,6 +378827,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -376172,6 +379117,11 @@
           "level": "A1",
           "unit": "it_a1_u15",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -376837,6 +379787,11 @@
           "level": "B1",
           "unit": "it_b1_u49",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u49",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -376929,6 +379884,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "9d29df14a31c",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Bisogna distinguere la familiarità dalla mancanza di rispetto.",
+      "file": "./audio/it/9d29df14a31c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u8",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -377057,6 +380037,11 @@
           "level": "B1",
           "unit": "it_b1_u9",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -377157,6 +380142,31 @@
           "level": "B2",
           "unit": "it_b2_u49",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "9e0ee0da9df7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le istituzioni devono fornire informazioni basate su evidenze.",
+      "file": "./audio/it/9e0ee0da9df7.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -377482,6 +380492,31 @@
       ]
     },
     {
+      "id": "9f1474f724c6",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il team è riuscito a ripristinare il servizio da una copia di sicurezza.",
+      "file": "./audio/it/9f1474f724c6.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u36",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "9f18f4cd879a",
       "language": "it",
       "locale": "it-IT",
@@ -377597,6 +380632,11 @@
           "level": "A1",
           "unit": "it_a1_u6",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -377647,6 +380687,11 @@
           "level": "A1",
           "unit": "it_a1_u17",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -377832,6 +380877,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -378182,6 +381232,11 @@
           "level": "A2",
           "unit": "it_a2_u2",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -378294,6 +381349,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "a1a4e980c5b3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il prodotto può subire l’effetto di un dazio doganale.",
+      "file": "./audio/it/a1a4e980c5b3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u32",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -378412,6 +381492,11 @@
           "level": "A1",
           "unit": "it_a1_u6",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -378597,6 +381682,11 @@
           "level": "B1",
           "unit": "it_b1_u42",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u42",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -378722,6 +381812,11 @@
           "level": "B1",
           "unit": "it_b1_u16",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u16",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -378937,6 +382032,11 @@
           "level": "B1",
           "unit": "it_b1_u3",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -379107,6 +382207,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -379249,6 +382354,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "a461012628a1",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il comune intende rafforzare le reti di sostegno territoriale.",
+      "file": "./audio/it/a461012628a1.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u21",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -379722,6 +382852,31 @@
       ]
     },
     {
+      "id": "a61e6373d14e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La riunione deve dare spazio a tutte le voci coinvolte.",
+      "file": "./audio/it/a61e6373d14e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u28",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "a62080225330",
       "language": "it",
       "locale": "it-IT",
@@ -379812,6 +382967,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -380482,6 +383642,11 @@
           "level": "B1",
           "unit": "it_b1_u46",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u46",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -380507,6 +383672,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -380531,6 +383701,56 @@
         {
           "level": "B2",
           "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "a8e9f5d9ffd3",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli autori invitano a interpretare i risultati con cautela.",
+      "file": "./audio/it/a8e9f5d9ffd3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u19",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "a8ee489e93c5",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il comune deve gestire i picchi di affluenza durante l’estate.",
+      "file": "./audio/it/a8ee489e93c5.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u22",
           "kind": "exercise-answer"
         }
       ],
@@ -380585,6 +383805,11 @@
         },
         {
           "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
           "unit": "it_a1_u5",
           "kind": "exercise-answer"
         }
@@ -380612,6 +383837,11 @@
           "level": "B1",
           "unit": "it_b1_u49",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u49",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -381117,6 +384347,31 @@
       ]
     },
     {
+      "id": "aa682410a274",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Chi investe dovrebbe distinguere il rendimento atteso dal rischio assunto.",
+      "file": "./audio/it/aa682410a274.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u29",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "aa7de94584c3",
       "language": "it",
       "locale": "it-IT",
@@ -381452,6 +384707,11 @@
           "level": "B1",
           "unit": "it_b1_u26",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u26",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -381532,6 +384792,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -381832,6 +385097,11 @@
           "level": "B1",
           "unit": "it_b1_u26",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u26",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -382247,6 +385517,11 @@
           "level": "B1",
           "unit": "it_b1_u4",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -382477,6 +385752,31 @@
       ]
     },
     {
+      "id": "aef44646eb20",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La verifica ricostruisce il contesto della dichiarazione.",
+      "file": "./audio/it/aef44646eb20.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u14",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "aefceda55e7e",
       "language": "it",
       "locale": "it-IT",
@@ -382529,6 +385829,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "af30b1462561",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il centro affronta la condizione in modo multidisciplinare.",
+      "file": "./audio/it/af30b1462561.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u16",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -382687,6 +386012,11 @@
           "level": "B1",
           "unit": "it_b1_u44",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u44",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -382812,6 +386142,31 @@
           "level": "B2",
           "unit": "it_b2_u45",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "afee40011d42",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il programma intende colmare la carenza di personale qualificato.",
+      "file": "./audio/it/afee40011d42.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -382992,6 +386347,31 @@
           "level": "B2",
           "unit": "it_b2_u37",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "b0ab1f1c4107",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli esperti non escludono una spiegazione alternativa.",
+      "file": "./audio/it/b0ab1f1c4107.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -383307,6 +386687,31 @@
       ]
     },
     {
+      "id": "b16d52f9a37e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La pubblicazione riconosce i limiti del disegno di ricerca.",
+      "file": "./audio/it/b16d52f9a37e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u19",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "b1830c20c1b1",
       "language": "it",
       "locale": "it-IT",
@@ -383602,6 +387007,11 @@
           "level": "A2",
           "unit": "it_a2_u3",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -383627,6 +387037,11 @@
           "level": "A1",
           "unit": "it_a1_u7",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -383857,6 +387272,11 @@
           "level": "A2",
           "unit": "it_a2_u13",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -384417,6 +387837,31 @@
       ]
     },
     {
+      "id": "b4a5bc469420",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano garantisce la continuità delle comunicazioni.",
+      "file": "./audio/it/b4a5bc469420.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u37",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "b4d48c34d912",
       "language": "it",
       "locale": "it-IT",
@@ -384469,6 +387914,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "b518a76bd83d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il rapporto distingue i dati dalle interpretazioni degli autori.",
+      "file": "./audio/it/b518a76bd83d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u19",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -384667,6 +388137,11 @@
           "level": "A2",
           "unit": "it_a2_u23",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -384679,6 +388154,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "b5f34b09ecbe",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "In una comunicazione professionale è importante adattare la formulazione al destinatario.",
+      "file": "./audio/it/b5f34b09ecbe.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -385167,6 +388667,31 @@
       ]
     },
     {
+      "id": "b765f840b929",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La valutazione misura i benefici per la popolazione residente.",
+      "file": "./audio/it/b765f840b929.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u22",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "b7668211e145",
       "language": "it",
       "locale": "it-IT",
@@ -385264,6 +388789,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "b7a189c23456",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il nuovo sistema dovrebbe ridurre i tempi di risposta.",
+      "file": "./audio/it/b7a189c23456.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u30",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -385407,6 +388957,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -385457,6 +389012,11 @@
           "level": "A1",
           "unit": "it_a1_u10",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -385852,6 +389412,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -386327,6 +389892,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -387332,6 +390902,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -387552,6 +391127,11 @@
           "level": "A1",
           "unit": "it_a1_u13",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -388152,6 +391732,11 @@
           "level": "A1",
           "unit": "it_a1_u9",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -388337,6 +391922,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -388349,6 +391939,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c048cacaba21",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il lettore può individuare un motivo ricorrente nel romanzo.",
+      "file": "./audio/it/c048cacaba21.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u26",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -388404,6 +392019,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "c057bd9761ef",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le misure proteggono le persone più esposte al rischio.",
+      "file": "./audio/it/c057bd9761ef.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u37",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -388877,6 +392517,16 @@
           "level": "A2",
           "unit": "it_a2_u22",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u22",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -388902,6 +392552,11 @@
           "level": "B1",
           "unit": "it_b1_u10",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -389144,6 +392799,31 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "c34504d1bf4a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Per preparare la relazione, dobbiamo riorganizzare le informazioni secondo una priorità.",
+      "file": "./audio/it/c34504d1bf4a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -389552,6 +393232,11 @@
           "level": "A1",
           "unit": "it_a1_u22",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -390077,6 +393762,31 @@
       ]
     },
     {
+      "id": "c6cb15f7d24a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Vorremmo chiedere un chiarimento senza risultare bruschi.",
+      "file": "./audio/it/c6cb15f7d24a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u8",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "c6d087ba984f",
       "language": "it",
       "locale": "it-IT",
@@ -390167,6 +393877,11 @@
           "level": "B1",
           "unit": "it_b1_u13",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -390179,6 +393894,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "c71efb66dafa",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Una revisione attenta permette di evitare ripetizioni superflue.",
+      "file": "./audio/it/c71efb66dafa.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -390647,6 +394387,11 @@
           "level": "A1",
           "unit": "it_a1_u23",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -390947,6 +394692,11 @@
           "level": "A1",
           "unit": "it_a1_u2",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -390972,6 +394722,11 @@
           "level": "A1",
           "unit": "it_a1_u12",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -391027,6 +394782,11 @@
           "level": "B1",
           "unit": "it_b1_u11",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u11",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -391202,6 +394962,11 @@
           "level": "A1",
           "unit": "it_a1_u5",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -391332,6 +395097,11 @@
           "level": "B1",
           "unit": "it_b1_u47",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -391711,6 +395481,31 @@
         {
           "level": "B2",
           "unit": "it_b2_u7",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "cbc63553c355",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il lettore deve distinguere una citazione da una parafrasi.",
+      "file": "./audio/it/cbc63553c355.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u3",
           "kind": "exercise-answer"
         }
       ],
@@ -392562,6 +396357,11 @@
           "level": "B1",
           "unit": "it_b1_u31",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u31",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -392767,6 +396567,11 @@
           "level": "B1",
           "unit": "it_b1_u29",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u29",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -393257,6 +397062,11 @@
           "level": "A1",
           "unit": "it_a1_u3",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u3",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -393762,6 +397572,31 @@
       ]
     },
     {
+      "id": "d16a19dbcaed",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Possiamo ammettere una difficoltà senza trarne conclusioni affrettate.",
+      "file": "./audio/it/d16a19dbcaed.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u6",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d17229165fcc",
       "language": "it",
       "locale": "it-IT",
@@ -393942,6 +397777,31 @@
       ]
     },
     {
+      "id": "d1f8223613fb",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli studenti imparano a trasferire una competenza a contesti nuovi.",
+      "file": "./audio/it/d1f8223613fb.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u12",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d1f91727eba1",
       "language": "it",
       "locale": "it-IT",
@@ -393952,6 +397812,11 @@
           "level": "B1",
           "unit": "it_b1_u7",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -394002,6 +397867,11 @@
           "level": "B1",
           "unit": "it_b1_u36",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u36",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -394207,6 +398077,31 @@
       ]
     },
     {
+      "id": "d2df6a781b1d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il programma sostiene le attività economiche del territorio.",
+      "file": "./audio/it/d2df6a781b1d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u22",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d309a7682cd8",
       "language": "it",
       "locale": "it-IT",
@@ -394292,6 +398187,56 @@
           "level": "B2",
           "unit": "it_b2_u2",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "d367351d16c6",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Prima di decidere, è opportuno formulare un giudizio ponderato.",
+      "file": "./audio/it/d367351d16c6.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u10",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "d39011bbd1cb",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il gestore deve coordinare la domanda con la capacità disponibile.",
+      "file": "./audio/it/d39011bbd1cb.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u31",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -394572,6 +398517,11 @@
           "level": "B1",
           "unit": "it_b1_u15",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -394584,6 +398534,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "d43ca68c6c2a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il gruppo coinvolge gli utenti nella progettazione del servizio.",
+      "file": "./audio/it/d43ca68c6c2a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u13",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -394787,6 +398762,11 @@
           "level": "A1",
           "unit": "it_a1_u11",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u11",
+          "kind": "exercise-answer"
         },
         {
           "level": "A1",
@@ -395202,6 +399182,31 @@
       ]
     },
     {
+      "id": "d5f7a99869c0",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il piano migliora la qualità dello spazio urbano.",
+      "file": "./audio/it/d5f7a99869c0.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u23",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d60555c7a37a",
       "language": "it",
       "locale": "it-IT",
@@ -395297,6 +399302,11 @@
           "level": "A2",
           "unit": "it_a2_u18",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -395347,6 +399357,11 @@
           "level": "B1",
           "unit": "it_b1_u34",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u34",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -395730,6 +399745,11 @@
         },
         {
           "level": "A1",
+          "unit": "it_a1_u2",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
           "unit": "it_a1_u6",
           "kind": "exercise-answer"
         }
@@ -395987,6 +400007,11 @@
           "level": "A1",
           "unit": "it_a1_u14",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396037,6 +400062,11 @@
           "level": "A2",
           "unit": "it_a2_u6",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u6",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396079,6 +400109,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "d8d4ebad4bea",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il progetto vuole rafforzare la resilienza delle comunità costiere.",
+      "file": "./audio/it/d8d4ebad4bea.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u17",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -396242,6 +400297,31 @@
       ]
     },
     {
+      "id": "d9768306c514",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I dati rilevano una correlazione tra i due fenomeni.",
+      "file": "./audio/it/d9768306c514.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u19",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "d9815ed9924c",
       "language": "it",
       "locale": "it-IT",
@@ -396302,6 +400382,11 @@
           "level": "A1",
           "unit": "it_a1_u23",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396427,6 +400512,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396587,6 +400677,11 @@
           "level": "B1",
           "unit": "it_b1_u35",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u35",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396777,6 +400872,11 @@
           "level": "B1",
           "unit": "it_b1_u29",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u29",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -396924,6 +401024,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "db63e8fa88e8",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "È importante leggere attentamente le clausole contrattuali.",
+      "file": "./audio/it/db63e8fa88e8.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u29",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -397274,6 +401399,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "dc03dabd287d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "È importante distinguere una concessione da una confutazione.",
+      "file": "./audio/it/dc03dabd287d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u6",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -397669,6 +401819,11 @@
           "kind": "vocabulary"
         },
         {
+          "level": "A1",
+          "unit": "it_a1_u5",
+          "kind": "exercise-answer"
+        },
+        {
           "level": "A2",
           "unit": "it_a2_u4",
           "kind": "exercise-answer"
@@ -397845,6 +402000,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "dd961880bd77",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il comparto risente dell’andamento congiunturale.",
+      "file": "./audio/it/dd961880bd77.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u15",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -398338,6 +402518,11 @@
           "level": "A1",
           "unit": "it_a1_u23",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -398688,6 +402873,31 @@
       ]
     },
     {
+      "id": "e004911ccf26",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I dipendenti chiedono di negoziare un adeguamento salariale.",
+      "file": "./audio/it/e004911ccf26.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u15",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "e03e213f2d76",
       "language": "it",
       "locale": "it-IT",
@@ -398798,6 +403008,11 @@
           "level": "A1",
           "unit": "it_a1_u13",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u13",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -399438,6 +403653,11 @@
           "level": "A1",
           "unit": "it_a1_u23",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u23",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -399748,6 +403968,11 @@
           "level": "A2",
           "unit": "it_a2_u17",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -399928,6 +404153,11 @@
           "level": "A1",
           "unit": "it_a1_u9",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -400078,6 +404308,31 @@
       ]
     },
     {
+      "id": "e50d5f0d9f26",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il moderatore ha riassunto la posizione altrui con precisione.",
+      "file": "./audio/it/e50d5f0d9f26.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u3",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "e534140a49a9",
       "language": "it",
       "locale": "it-IT",
@@ -400143,6 +404398,11 @@
           "level": "B1",
           "unit": "it_b1_u28",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u28",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -400428,6 +404688,31 @@
       ]
     },
     {
+      "id": "e68758e28584",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La diversificazione può contribuire a contenere la volatilità dei prezzi.",
+      "file": "./audio/it/e68758e28584.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u31",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "e68f1d7dce6a",
       "language": "it",
       "locale": "it-IT",
@@ -400518,6 +404803,11 @@
           "level": "A1",
           "unit": "it_a1_u15",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u15",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -400723,6 +405013,31 @@
           "level": "B2",
           "unit": "it_b2_u6",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "e749e742c24b",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La negoziazione distingue le posizioni dagli interessi sottostanti.",
+      "file": "./audio/it/e749e742c24b.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u28",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -401623,6 +405938,11 @@
           "level": "A1",
           "unit": "it_a1_u21",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -401660,6 +405980,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "e9d93d17ae5f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "In attesa di ulteriori risultati, possiamo trarre una conclusione provvisoria.",
+      "file": "./audio/it/e9d93d17ae5f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -401910,6 +406255,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "ea5c46c320d4",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il ricercatore prova a spiegare un esito apparentemente contraddittorio.",
+      "file": "./audio/it/ea5c46c320d4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u5",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -402168,6 +406538,31 @@
       ]
     },
     {
+      "id": "eb055ac26189",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il connettivo collega un’affermazione alla sua premessa.",
+      "file": "./audio/it/eb055ac26189.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u9",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "eb3b7980233c",
       "language": "it",
       "locale": "it-IT",
@@ -402398,6 +406793,31 @@
       ]
     },
     {
+      "id": "ebd91dd04b3a",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il gruppo ha formulato una conclusione in via provvisoria.",
+      "file": "./audio/it/ebd91dd04b3a.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u4",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ec1b49221bdb",
       "language": "it",
       "locale": "it-IT",
@@ -402408,6 +406828,11 @@
           "level": "A1",
           "unit": "it_a1_u24",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u24",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402483,6 +406908,56 @@
           "level": "B2",
           "unit": "it_b2_u6",
           "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "ec8214fd1f68",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "In questo caso si può ricorrere a un’ellissi per evitare una ripetizione.",
+      "file": "./audio/it/ec8214fd1f68.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u9",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "eca12a4b534e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Non basta sostenere un’iniziativa senza risorse adeguate.",
+      "file": "./audio/it/eca12a4b534e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u34",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402683,6 +407158,11 @@
           "level": "A1",
           "unit": "it_a1_u14",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402708,6 +407188,11 @@
           "level": "A1",
           "unit": "it_a1_u12",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402893,6 +407378,11 @@
           "level": "B1",
           "unit": "it_b1_u31",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u31",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402918,6 +407408,11 @@
           "level": "B1",
           "unit": "it_b1_u32",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u32",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -402998,6 +407493,11 @@
           "level": "A1",
           "unit": "it_a1_u22",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u22",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -403048,6 +407548,11 @@
           "level": "A1",
           "unit": "it_a1_u17",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u17",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -403328,6 +407833,31 @@
       ]
     },
     {
+      "id": "eff0c3513e11",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Anche chi difende la proposta può riconoscere la validità di un’obiezione.",
+      "file": "./audio/it/eff0c3513e11.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f00020a45931",
       "language": "it",
       "locale": "it-IT",
@@ -403518,6 +408048,11 @@
           "level": "A1",
           "unit": "it_a1_u9",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u9",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -403638,6 +408173,11 @@
           "level": "A1",
           "unit": "it_a1_u20",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u20",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -403741,6 +408281,11 @@
         },
         {
           "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
+        },
+        {
+          "level": "A1",
           "unit": "it_a1_u7",
           "kind": "exercise-answer"
         }
@@ -403768,6 +408313,11 @@
           "level": "B1",
           "unit": "it_b1_u18",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u18",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -403988,6 +408538,31 @@
       ]
     },
     {
+      "id": "f1ce4e9dafce",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Per comprendere la scelta occorre contestualizzare la scelta stilistica.",
+      "file": "./audio/it/f1ce4e9dafce.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u25",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f1dc4dd00056",
       "language": "it",
       "locale": "it-IT",
@@ -403997,6 +408572,31 @@
         {
           "level": "B2",
           "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "f1ddec9722c7",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La campagna promuove un’adozione responsabile degli strumenti digitali.",
+      "file": "./audio/it/f1ddec9722c7.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u13",
           "kind": "exercise-answer"
         }
       ],
@@ -404203,6 +408803,31 @@
       ]
     },
     {
+      "id": "f2587e162a3f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le politiche pubbliche dovrebbero garantire condizioni di lavoro dignitose.",
+      "file": "./audio/it/f2587e162a3f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u15",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f28b223e2f40",
       "language": "it",
       "locale": "it-IT",
@@ -404403,6 +409028,11 @@
           "level": "A2",
           "unit": "it_a2_u21",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u21",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -404563,6 +409193,11 @@
           "level": "A1",
           "unit": "it_a1_u12",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u12",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -404703,6 +409338,31 @@
       ]
     },
     {
+      "id": "f42f596d2a86",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "L’autore mette in discussione una convenzione narrativa consolidata.",
+      "file": "./audio/it/f42f596d2a86.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u26",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f435433219fa",
       "language": "it",
       "locale": "it-IT",
@@ -404775,6 +409435,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "f45b8a99633e",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Le parti valutano le alternative disponibili prima di decidere.",
+      "file": "./audio/it/f45b8a99633e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u28",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -404963,6 +409648,11 @@
           "level": "B1",
           "unit": "it_b1_u19",
           "kind": "example"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u19",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -405013,6 +409703,11 @@
           "level": "A1",
           "unit": "it_a1_u10",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u10",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -405553,6 +410248,11 @@
           "level": "A2",
           "unit": "it_a2_u14",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u14",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -405883,6 +410583,31 @@
       ]
     },
     {
+      "id": "f749450aa602",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La rete di fornitori aiuta ad assorbire uno shock della domanda.",
+      "file": "./audio/it/f749450aa602.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u32",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f75313498f66",
       "language": "it",
       "locale": "it-IT",
@@ -406113,6 +410838,31 @@
       ]
     },
     {
+      "id": "f8a90d71b42f",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Gli strumenti digitali aiutano a riconoscere una manipolazione dell’immagine.",
+      "file": "./audio/it/f8a90d71b42f.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u14",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f8a97934f355",
       "language": "it",
       "locale": "it-IT",
@@ -406233,6 +410983,31 @@
       ]
     },
     {
+      "id": "f8f19ff2e7bf",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Tutti dovrebbero poter accedere ai servizi essenziali.",
+      "file": "./audio/it/f8f19ff2e7bf.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u21",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "f92046793eaa",
       "language": "it",
       "locale": "it-IT",
@@ -406298,6 +411073,11 @@
           "level": "B1",
           "unit": "it_b1_u47",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u47",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -406310,6 +411090,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "f96269be1369",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Il municipio vuole coinvolgere i residenti nella pianificazione.",
+      "file": "./audio/it/f96269be1369.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u23",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -406538,6 +411343,11 @@
           "level": "B1",
           "unit": "it_b1_u38",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u38",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -406550,6 +411360,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "f9ea34f120e5",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La legge garantisce il diritto di accesso agli atti.",
+      "file": "./audio/it/f9ea34f120e5.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u18",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -406695,6 +411530,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "fa223d7b964d",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "La mostra stabilisce un dialogo tra forma e contenuto.",
+      "file": "./audio/it/fa223d7b964d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u25",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -406918,6 +411778,11 @@
           "level": "A1",
           "unit": "it_a1_u8",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u8",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -406943,6 +411808,11 @@
           "level": "A1",
           "unit": "it_a1_u1",
           "kind": "vocabulary"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u1",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -407048,6 +411918,11 @@
           "level": "A1",
           "unit": "it_a1_u11",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u11",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -407423,6 +412298,31 @@
       ]
     },
     {
+      "id": "fc20b732a186",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "Prima di iniziare, bisogna chiarire i margini di negoziazione.",
+      "file": "./audio/it/fc20b732a186.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u11",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "fc30501a40b1",
       "language": "it",
       "locale": "it-IT",
@@ -407608,6 +412508,11 @@
           "level": "B1",
           "unit": "it_b1_u45",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u45",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -407658,6 +412563,11 @@
           "level": "B1",
           "unit": "it_b1_u48",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u48",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -407983,6 +412893,11 @@
           "level": "B1",
           "unit": "it_b1_u33",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u33",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -408020,6 +412935,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "fd497ec0cf25",
+      "language": "it",
+      "locale": "it-IT",
+      "text": "I nuovi dati possono mettere in discussione un presupposto condiviso.",
+      "file": "./audio/it/fd497ec0cf25.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "it_b2_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "it_IT-paola-medium",
+        "repository": "rhasspy/piper-voices",
+        "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+        "model_path": "it/it_IT/paola/medium",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -408308,6 +413248,11 @@
           "level": "A2",
           "unit": "it_a2_u4",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -408673,6 +413618,11 @@
           "level": "A1",
           "unit": "it_a1_u4",
           "kind": "example"
+        },
+        {
+          "level": "A1",
+          "unit": "it_a1_u4",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -408728,6 +413678,11 @@
           "level": "A2",
           "unit": "it_a2_u7",
           "kind": "example"
+        },
+        {
+          "level": "A2",
+          "unit": "it_a2_u7",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {
@@ -408903,6 +413858,11 @@
           "level": "B1",
           "unit": "it_b1_u44",
           "kind": "vocabulary"
+        },
+        {
+          "level": "B1",
+          "unit": "it_b1_u44",
+          "kind": "exercise-answer"
         }
       ],
       "voice_signature": {

@@ -57,7 +57,7 @@ async function runManifestExport(output, temp, timeoutMs = 120000) {
       readFile(stdoutPath, 'utf8'),
       readFile(stderrPath, 'utf8')
     ]);
-    const tail = (value) => value.split(/\\r?\\n/).slice(-50).join('\\n').trim();
+    const tail = (value) => value.split(/\r?\n/).slice(-50).join('\n').trim();
     if (timedOut || result.code !== 0) {
       throw new Error([
         timedOut ? `Manifest export timed out after ${timeoutMs} ms; process group was killed.` : `Manifest export exited with code ${result.code} (signal: ${result.signal || 'none'}).`,

@@ -47,6 +47,8 @@ jobs:
           retention-days: 14
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
+      - name: Validate German A1 unit 01 curriculum
+        run: node --test tests/german-a1-u1.test.cjs
 
       - name: Study hint remains language-neutral
         run: node --test tests/study-language-neutral-hint.test.cjs

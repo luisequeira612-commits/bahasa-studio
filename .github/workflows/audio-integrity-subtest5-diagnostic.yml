@@ -12,8 +12,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Check out diagnostic branch
+      - name: Check out PR #1204 head
         uses: actions/checkout@v4
+        with:
+          ref: release/italian-french-courses-20261203
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

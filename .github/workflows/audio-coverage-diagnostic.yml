@@ -1,0 +1,31 @@
+name: Audio coverage delta diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/audio-coverage-355
+    paths:
+      - scripts/audit-audio-coverage-delta.mjs
+      - .github/workflows/audio-coverage-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Export current curriculum and audit every audio file and hash
+        run: node scripts/audit-audio-coverage-delta.mjs
+      - name: Upload exact missing-record report
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-audio-coverage-delta
+          path: artifacts/audio-coverage-diagnostic.json
+          if-no-files-found: error
+          retention-days: 14

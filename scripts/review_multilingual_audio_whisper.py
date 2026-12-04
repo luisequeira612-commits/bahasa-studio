@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, csv, hashlib, json, os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGE_NAMES = {"en": "en", "it": "it", "fr": "fr"}
+LANGUAGE_NAMES = {"en": "en", "it": "it", "fr": "fr", "pt-BR": "pt"}
 
 def normalize(value: str) -> list[str]:
     import re
@@ -34,7 +34,7 @@ def main() -> None:
     p.add_argument("--threshold", type=float, default=0.90)
     args = p.parse_args()
     languages = [x.strip() for x in args.languages.split(",") if x.strip()]
-    if not languages or set(languages) - set(LANGUAGE_NAMES): raise SystemExit("Idiomas permitidos: en,it,fr")
+    if not languages or set(languages) - set(LANGUAGE_NAMES): raise SystemExit("Idiomas permitidos: en,it,fr,pt-BR")
     entries = json.loads(args.manifest.read_text(encoding="utf-8"))
     selected_by_language = {code: [e for e in entries if e.get("language") == code] for code in languages}
     import torch, whisper

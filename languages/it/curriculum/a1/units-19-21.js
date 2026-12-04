@@ -52,6 +52,75 @@ const u21=makeUnit(21,'Unidad 21: Invitaciones y citas','Invita a alguien, acept
 ['Lección 4: Quedar juntos','Propón encontrarte con alguien.','Incontrarsi es pronominal: possiamo incontrarci.',[7,8],['it_a1_u21_v06']],
 ['Lección 5: Confirmar o cambiar una cita','Confirma una cita o pide cambiarla con cortesía.','Confermare significa confirmar; spostare puede significar cambiar de hora o aplazar.',[9,10,11],['it_a1_u21_v05','it_a1_u21_v07']]
 ]);
+
+
+function ensureItalianA1LessonPractice(units) {
+  const vocabById = new Map(units.flatMap(item => item.vocab.map(word => [word.id, word])));
+  const previouslyIntroduced = new Set();
+  for (const unit of units) {
+    for (const [lessonIndex, lesson] of unit.lessons.entries()) {
+      const exercises = lesson.exercises || (lesson.exercises = []);
+      if (exercises.length >= 12) continue;
+      const existingPrompts = new Set(exercises.map(item => String(item.prompt || '').trim().toLocaleLowerCase('it')));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || []), ...previouslyIntroduced])];
+      const pool = ids.map(id => vocabById.get(id)).filter(Boolean);
+      const generated = [];
+      const add = exercise => {
+        const prompt = String(exercise.prompt || '').trim().toLocaleLowerCase('it');
+        if (!prompt || existingPrompts.has(prompt)) return;
+        existingPrompts.add(prompt);
+        generated.push(exercise);
+      };
+      for (const [wordIndex, word] of pool.entries()) {
+        const distractors = unit.vocab
+          .filter(item => item.id !== word.id && item.esp && item.esp !== word.esp)
+          .map(item => item.esp);
+        const uniqueDistractors = [...new Set(distractors)].slice(0, 2);
+        if (uniqueDistractors.length >= 2) {
+          const options = [word.esp, ...uniqueDistractors];
+          const shift = (unit.unitNumber + lessonIndex + wordIndex) % options.length;
+          const rotated = options.slice(shift).concat(options.slice(0, shift));
+          add({ vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.target + '»?', options: rotated, answer: rotated.indexOf(word.esp), explanation: 'Recupera el significado de la palabra en italiano.' });
+        }
+        add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano: «' + word.esp + '».', answer: word.target, answerLanguage: 'it', explanation: 'Recuperación activa de vocabulario.' });
+        const escaped = word.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const expression = new RegExp(escaped, 'i');
+        if (word.ex && expression.test(word.ex)) {
+          const sentence = word.ex.replace(expression, '___');
+          add({ vocabId: word.id, type: 'fill', prompt: 'Completa la frase: ' + sentence, answer: word.target, acceptedAnswers: [word.target], answerLanguage: 'it', explanation: 'Recupera la forma italiana dentro de una frase.' });
+        }
+        const tokens = String(word.ex || '').trim().split(/\s+/);
+        if (tokens.length >= 2 && tokens.length <= 12) {
+          const scrambled = tokens.slice(1).concat(tokens[0]);
+          add({ vocabId: word.id, type: 'order', prompt: 'Ordena las palabras para reconstruir: «' + word.exEsp + '».', words: scrambled, correctOrder: tokens, explanation: 'Reconstruye una frase completa en italiano.' });
+        }
+        if (word.exEsp && word.ex && word.exEsp !== word.esp) {
+          add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano la frase: «' + word.exEsp + '».', answer: word.ex, answerLanguage: 'it', explanation: 'Aplica el vocabulario en un contexto completo.' });
+          const phraseOptions = [word.exEsp, ...unit.vocab.filter(item => item.id !== word.id && item.exEsp && item.exEsp !== word.exEsp).map(item => item.exEsp)];
+          const uniquePhraseOptions = [...new Set(phraseOptions)].slice(0, 3);
+          if (uniquePhraseOptions.length === 3) {
+            add({ vocabId: word.id, type: 'mc', prompt: '¿Qué comunica la frase «' + word.ex + '»?', options: uniquePhraseOptions, answer: 0, explanation: 'Interpreta el significado de una frase contextualizada.' });
+          }
+        }
+      }
+      if (exercises.length + generated.length < 12) {
+        throw new Error(unit.id + ' / ' + lesson.title + ': vocabulario disponible insuficiente para llegar a 12 ejercicios sin reutilización artificial.');
+      }
+      const selected = [];
+      for (const type of ['mc', 'order', 'translate_es_target', 'fill']) {
+        if (!exercises.some(item => item.type === type)) {
+          const index = generated.findIndex(item => item.type === type);
+          if (index >= 0) selected.push(generated.splice(index, 1)[0]);
+        }
+      }
+      exercises.push(...selected, ...generated.slice(0, Math.max(0, 12 - exercises.length - selected.length)));
+      if (exercises.length < 12) throw new Error(unit.id + ' / ' + lesson.title + ': could not reach 12 distinct exercises.');
+      for (const id of lesson.vocabIds || []) previouslyIntroduced.add(id);
+    }
+  }
+}
+
+ensureItalianA1LessonPractice([u19, u20, u21]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.A1=root.GUARDI_CURRICULUM_BLOCKS.it.A1||{};

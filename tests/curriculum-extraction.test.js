@@ -166,3 +166,54 @@ test('the extraction does not alter IndexedDB, SRS, backup, or word-translation 
   assert.match(html, /importProgress\s*\(/);
   assert.match(html, /buildTapTranslationIndex/);
 });
+
+
+test('Italian and French curriculum indexes and every declared block are precached for offline use', () => {
+  const languageSource = fs.readFileSync(require.resolve('../language-manager.js'), 'utf8');
+  const languageContext = { window: {} };
+  vm.runInNewContext(languageSource, languageContext, { filename: 'language-manager.js' });
+  const manager = languageContext.window.LanguageManager;
+  const serviceWorkerSource = fs.readFileSync(require.resolve('../service-worker.js'), 'utf8');
+  const start = serviceWorkerSource.indexOf('const ITALIAN_FRENCH_CURRICULUM_ASSETS = [');
+  const end = serviceWorkerSource.indexOf('];', start);
+  assert.ok(start >= 0 && end > start, 'Italian/French offline asset list must exist');
+  const assetList = serviceWorkerSource.slice(start, end);
+  const precached = new Set(
+    [...assetList.matchAll(/['"](\.\/languages\/(?:it|fr)\/curriculum\/[^'"]+\.js)['"]/g)]
+      .map(match => match[1])
+  );
+  assert.ok(serviceWorkerSource.includes('...ITALIAN_FRENCH_CURRICULUM_ASSETS'),
+    'the Italian/French asset list must be included in the install precache');
+
+  let expectedAssets = 0;
+  for (const code of ['it', 'fr']) {
+    const language = manager.getLanguage(code);
+    assert.ok(language && language.available === false,
+      code + ' must remain hidden until the release gate is cleared');
+    for (const [level, indexPath] of Object.entries(language.curriculum)) {
+      expectedAssets++;
+      assert.ok(precached.has(indexPath), code + ' ' + level + ' index must be precached');
+      const relativeIndex = indexPath.replace(/^\.\//, '');
+      assert.ok(fs.existsSync(require.resolve('../' + relativeIndex)),
+        code + ' ' + level + ' index file must exist');
+      const indexContext = { window: {} };
+      vm.runInNewContext(
+        fs.readFileSync(require.resolve('../' + relativeIndex), 'utf8'),
+        indexContext,
+        { filename: relativeIndex }
+      );
+      const manifest = indexContext.window.GUARDI_CURRICULUM_MANIFESTS?.[code]?.[level];
+      assert.ok(manifest && Array.isArray(manifest.blocks),
+        code + ' ' + level + ' manifest must load');
+      for (const block of manifest.blocks) {
+        expectedAssets++;
+        assert.ok(precached.has(block.path),
+          code + ' ' + level + ' block ' + block.id + ' must be precached');
+        assert.ok(fs.existsSync(require.resolve('../' + block.path.replace(/^\.\//, ''))),
+          code + ' ' + level + ' block ' + block.id + ' file must exist');
+      }
+    }
+  }
+  assert.equal(precached.size, expectedAssets,
+    'the precache list must contain exactly every Italian/French index and curriculum block');
+});

@@ -184,6 +184,35 @@ test('todos los recursos locales del precache existen en el repositorio', () => 
 });
 
 
+test('precarga los ocho manifiestos y todos los bloques curriculares de italiano y francés', () => {
+    const worker = loadInstallHandler(new Set());
+    const root = path.resolve(__dirname, '..');
+    let manifestCount = 0;
+    let blockCount = 0;
+
+    for (const language of ['it', 'fr']) {
+        for (const level of ['a1', 'a2', 'b1', 'b2']) {
+            const asset = './languages/' + language + '/curriculum/' + level + '/index.js';
+            assert.ok(worker.assets.includes(asset), 'el manifiesto debe estar en el precache: ' + asset);
+            const context = { window: {} };
+            vm.runInNewContext(fs.readFileSync(path.resolve(root, asset), 'utf8'), context);
+            const manifest = context.window.GUARDI_CURRICULUM_MANIFESTS[language][level.toUpperCase()];
+            assert.ok(manifest, 'el manifiesto debe poder cargarse: ' + asset);
+            manifestCount++;
+
+            for (const block of manifest.blocks) {
+                assert.ok(worker.assets.includes(block.path), 'el bloque debe estar en el precache: ' + block.path);
+                assert.ok(fs.existsSync(path.resolve(root, block.path)), 'el bloque debe existir: ' + block.path);
+                blockCount++;
+            }
+        }
+    }
+
+    assert.equal(manifestCount, 8);
+    assert.equal(blockCount, 107);
+    assert.equal(new Set(worker.assets).size, worker.assets.length, 'el precache no debe repetir recursos');
+});
+
 test('las muestras TTS temporales evitan todas las cachés offline de la aplicación', async () => {
     const handlers = {};
     const cacheOpens = [];

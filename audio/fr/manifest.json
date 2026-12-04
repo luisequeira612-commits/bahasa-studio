@@ -60,6 +60,11 @@
         "level": "A1",
         "unit": "fr_a1_u12",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u12",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -405,11 +410,6 @@
         "level": "B1",
         "unit": "fr_b1_u39",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u39",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -515,11 +515,6 @@
         "level": "B1",
         "unit": "fr_b1_u41",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u41",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -722,6 +717,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "01f42e8253cc",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une relance courtoise.",
+    "file": "./audio/fr/01f42e8253cc.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u19",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -1200,6 +1220,31 @@
     ]
   },
   {
+    "id": "02d6b2df9435",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un effet de politesse.",
+    "file": "./audio/fr/02d6b2df9435.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "02e71251caab",
     "language": "fr",
     "locale": "fr-FR",
@@ -1340,11 +1385,6 @@
         "level": "B1",
         "unit": "fr_b1_u35",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u35",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1525,6 +1565,31 @@
     ]
   },
   {
+    "id": "039e584896ed",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un seuil de significativité.",
+    "file": "./audio/fr/039e584896ed.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "03a4747c3011",
     "language": "fr",
     "locale": "fr-FR",
@@ -1559,6 +1624,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "03a709100b15",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une inversion stylistique.",
+    "file": "./audio/fr/03a709100b15.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u10",
         "kind": "exercise-answer"
       }
     ],
@@ -1840,11 +1930,6 @@
         "level": "B1",
         "unit": "fr_b1_u1",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u1",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -1870,6 +1955,11 @@
         "level": "A2",
         "unit": "fr_a2_u11",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u11",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -2450,11 +2540,6 @@
         "level": "B1",
         "unit": "fr_b1_u48",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u48",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -2510,11 +2595,6 @@
         "level": "B1",
         "unit": "fr_b1_u50",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u50",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -2700,6 +2780,11 @@
         "level": "A2",
         "unit": "fr_a2_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -2737,6 +2822,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "06b1b74321bb",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une maîtrise du registre.",
+    "file": "./audio/fr/06b1b74321bb.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u50",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -2805,11 +2915,6 @@
         "level": "B1",
         "unit": "fr_b1_u7",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u7",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -3130,11 +3235,6 @@
         "level": "B1",
         "unit": "fr_b1_u47",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u47",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -3215,11 +3315,6 @@
         "level": "B1",
         "unit": "fr_b1_u1",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u1",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -4325,6 +4420,11 @@
         "level": "A1",
         "unit": "fr_a1_u21",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -4600,11 +4700,6 @@
         "level": "B1",
         "unit": "fr_b1_u31",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u31",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -4642,6 +4737,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "0c17c4024999",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une capacité hospitalière.",
+    "file": "./audio/fr/0c17c4024999.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u33",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -4710,11 +4830,6 @@
         "level": "B1",
         "unit": "fr_b1_u20",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u20",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -4820,11 +4935,6 @@
         "level": "B1",
         "unit": "fr_b1_u1",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u1",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -4840,20 +4950,15 @@
     ]
   },
   {
-    "id": "0cd0776405a8",
+    "id": "0cb3e6fdd723",
     "language": "fr",
     "locale": "fr-FR",
-    "text": "un système de soins",
-    "file": "./audio/fr/0cd0776405a8.opus",
+    "text": "Les participants doivent prendre en compte un corpus de référence.",
+    "file": "./audio/fr/0cb3e6fdd723.opus",
     "sources": [
       {
-        "level": "B1",
-        "unit": "fr_b1_u14",
-        "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u14",
+        "level": "B2",
+        "unit": "fr_b2_u17",
         "kind": "exercise-answer"
       }
     ],
@@ -4866,7 +4971,57 @@
       "lang_code": "f"
     },
     "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "0cd0776405a8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "un système de soins",
+    "file": "./audio/fr/0cd0776405a8.opus",
+    "sources": [
+      {
+        "level": "B1",
+        "unit": "fr_b1_u14",
+        "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "0cda10b47472",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une incise explicative.",
+    "file": "./audio/fr/0cda10b47472.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u10",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -5355,6 +5510,11 @@
         "level": "A1",
         "unit": "fr_a1_u16",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u16",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -5490,6 +5650,11 @@
         "level": "A1",
         "unit": "fr_a1_u11",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u11",
+        "kind": "exercise-answer"
       },
       {
         "level": "A1",
@@ -5707,6 +5872,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "0e7b0c653e75",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un degré de certitude.",
+    "file": "./audio/fr/0e7b0c653e75.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -6890,6 +7080,31 @@
     ]
   },
   {
+    "id": "115debb654e4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une cohésion sociétale.",
+    "file": "./audio/fr/115debb654e4.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u26",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "117408cc19ac",
     "language": "fr",
     "locale": "fr-FR",
@@ -7005,11 +7220,6 @@
         "level": "B1",
         "unit": "fr_b1_u12",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u12",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -7107,6 +7317,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "11dd021ee310",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une analyse coûts-avantages.",
+    "file": "./audio/fr/11dd021ee310.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u47",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -7235,11 +7470,6 @@
         "level": "B1",
         "unit": "fr_b1_u34",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u34",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -7820,6 +8050,11 @@
         "level": "A1",
         "unit": "fr_a1_u3",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -8055,11 +8290,6 @@
         "level": "B1",
         "unit": "fr_b1_u50",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u50",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -8147,6 +8377,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "13fb74708475",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une chaîne causale.",
+    "file": "./audio/fr/13fb74708475.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -8490,6 +8745,31 @@
     ]
   },
   {
+    "id": "152fc21bc3da",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un suivi post-médiation.",
+    "file": "./audio/fr/152fc21bc3da.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u22",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "15350a9e1b1e",
     "language": "fr",
     "locale": "fr-FR",
@@ -8625,11 +8905,6 @@
         "level": "B1",
         "unit": "fr_b1_u8",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u8",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -9118,6 +9393,11 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u18",
         "kind": "vocabulary"
       },
@@ -9412,6 +9692,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "17e1a3a93442",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une autonomie encadrée.",
+    "file": "./audio/fr/17e1a3a93442.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u23",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -9890,6 +10195,31 @@
     ]
   },
   {
+    "id": "18e4424885ca",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un résultat préliminaire.",
+    "file": "./audio/fr/18e4424885ca.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "18e664950383",
     "language": "fr",
     "locale": "fr-FR",
@@ -9955,6 +10285,11 @@
         "level": "A1",
         "unit": "fr_a1_u22",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u22",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -10355,11 +10690,6 @@
         "level": "B1",
         "unit": "fr_b1_u30",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u30",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -10580,6 +10910,11 @@
         "level": "A1",
         "unit": "fr_a1_u11",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u11",
+        "kind": "exercise-answer"
       },
       {
         "level": "A1",
@@ -10900,6 +11235,31 @@
     ]
   },
   {
+    "id": "1bbacc10d326",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une externalité négative.",
+    "file": "./audio/fr/1bbacc10d326.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u47",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "1bbf4284a0a5",
     "language": "fr",
     "locale": "fr-FR",
@@ -11010,6 +11370,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -11270,11 +11635,6 @@
         "level": "B1",
         "unit": "fr_b1_u44",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u44",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -11670,11 +12030,6 @@
         "level": "B1",
         "unit": "fr_b1_u13",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u13",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -12565,6 +12920,31 @@
     ]
   },
   {
+    "id": "206f646399ad",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une délibération éthique.",
+    "file": "./audio/fr/206f646399ad.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u39",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "20c7cf679437",
     "language": "fr",
     "locale": "fr-FR",
@@ -12730,6 +13110,31 @@
         "level": "B2",
         "unit": "fr_b2_u28",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "21251049d09d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une conclusion intermédiaire.",
+    "file": "./audio/fr/21251049d09d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u17",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -13025,6 +13430,31 @@
         "level": "B2",
         "unit": "fr_b2_u1",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "21e40391f34a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une interprétation quantitative.",
+    "file": "./audio/fr/21e40391f34a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u16",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -13870,11 +14300,6 @@
         "level": "B1",
         "unit": "fr_b1_u22",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u22",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -13987,6 +14412,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "247fef6bbde8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une empreinte carbone.",
+    "file": "./audio/fr/247fef6bbde8.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u30",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -14235,6 +14685,11 @@
         "level": "A1",
         "unit": "fr_a1_u12",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u12",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -14285,11 +14740,6 @@
         "level": "B1",
         "unit": "fr_b1_u20",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u20",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -14345,11 +14795,6 @@
         "level": "B1",
         "unit": "fr_b1_u29",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u29",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -14795,11 +15240,6 @@
         "level": "B1",
         "unit": "fr_b1_u5",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u5",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -15470,11 +15910,6 @@
         "level": "B1",
         "unit": "fr_b1_u31",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u31",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -15910,6 +16345,31 @@
     ]
   },
   {
+    "id": "29d3f10d5b94",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réparation du préjudice.",
+    "file": "./audio/fr/29d3f10d5b94.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u29",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "29dce9637978",
     "language": "fr",
     "locale": "fr-FR",
@@ -16200,11 +16660,6 @@
         "level": "B1",
         "unit": "fr_b1_u42",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u42",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -16450,11 +16905,6 @@
         "level": "B1",
         "unit": "fr_b1_u10",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u10",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -16585,6 +17035,11 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -16677,6 +17132,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "2bd05dad4b53",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une concertation locale.",
+    "file": "./audio/fr/2bd05dad4b53.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u43",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -16867,6 +17347,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "2c7d163ec6f8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une transparence institutionnelle.",
+    "file": "./audio/fr/2c7d163ec6f8.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u41",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -17730,11 +18235,6 @@
         "level": "B1",
         "unit": "fr_b1_u15",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u15",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -17747,6 +18247,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "2f5184599a3f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une hypothèse irréalisée.",
+    "file": "./audio/fr/2f5184599a3f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -17965,11 +18490,6 @@
         "level": "B1",
         "unit": "fr_b1_u35",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u35",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -18215,6 +18735,31 @@
     ]
   },
   {
+    "id": "30603958f93c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une charge cognitive.",
+    "file": "./audio/fr/30603958f93c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u34",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "306804be8501",
     "language": "fr",
     "locale": "fr-FR",
@@ -18347,6 +18892,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "30bc902de8b0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une prise en charge globale.",
+    "file": "./audio/fr/30bc902de8b0.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u33",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -18715,6 +19285,31 @@
     ]
   },
   {
+    "id": "31e0b990ddda",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réfutation circonstanciée.",
+    "file": "./audio/fr/31e0b990ddda.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u6",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "31e82051d5a6",
     "language": "fr",
     "locale": "fr-FR",
@@ -18960,6 +19555,11 @@
         "level": "A1",
         "unit": "fr_a1_u4",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u4",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -19620,6 +20220,31 @@
     ]
   },
   {
+    "id": "33c6fc23fb40",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une intensification du travail.",
+    "file": "./audio/fr/33c6fc23fb40.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u35",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "33e1bb754725",
     "language": "fr",
     "locale": "fr-FR",
@@ -19730,6 +20355,11 @@
         "level": "A1",
         "unit": "fr_a1_u3",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -19745,6 +20375,31 @@
     ]
   },
   {
+    "id": "340164f34775",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une mise en scène discursive.",
+    "file": "./audio/fr/340164f34775.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u12",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "341b3b3bddab",
     "language": "fr",
     "locale": "fr-FR",
@@ -19755,6 +20410,11 @@
         "level": "A1",
         "unit": "fr_a1_u7",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -20075,11 +20735,6 @@
         "level": "B1",
         "unit": "fr_b1_u9",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u9",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -20595,6 +21250,31 @@
     ]
   },
   {
+    "id": "35ef2857b93b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une construction symbolique.",
+    "file": "./audio/fr/35ef2857b93b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u38",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "35f4897bbfd8",
     "language": "fr",
     "locale": "fr-FR",
@@ -20840,6 +21520,31 @@
     ]
   },
   {
+    "id": "3698b3bb5c3b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un risque composé.",
+    "file": "./audio/fr/3698b3bb5c3b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u45",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "36a2153a1c62",
     "language": "fr",
     "locale": "fr-FR",
@@ -20875,11 +21580,6 @@
         "level": "B1",
         "unit": "fr_b1_u38",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u38",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -20892,6 +21592,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "36b180cbc19d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une participation électorale.",
+    "file": "./audio/fr/36b180cbc19d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u41",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -20985,11 +21710,6 @@
         "level": "B1",
         "unit": "fr_b1_u19",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u19",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -21065,6 +21785,56 @@
         "level": "B2",
         "unit": "fr_b2_u48",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "3760271d8919",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un plafond de verre.",
+    "file": "./audio/fr/3760271d8919.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u26",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "3765c779e005",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un dossier médical partagé.",
+    "file": "./audio/fr/3765c779e005.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u33",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -21240,6 +22010,31 @@
     ]
   },
   {
+    "id": "37c466104be2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une supervision humaine.",
+    "file": "./audio/fr/37c466104be2.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u31",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "37f0831615a4",
     "language": "fr",
     "locale": "fr-FR",
@@ -21340,6 +22135,31 @@
     ]
   },
   {
+    "id": "38165ea61ce9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un accord de principe.",
+    "file": "./audio/fr/38165ea61ce9.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u22",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "38222c3dc39a",
     "language": "fr",
     "locale": "fr-FR",
@@ -21380,11 +22200,6 @@
         "level": "B1",
         "unit": "fr_b1_u10",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u10",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -21690,6 +22505,31 @@
     ]
   },
   {
+    "id": "38ed510c9fb1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une publication sélective.",
+    "file": "./audio/fr/38ed510c9fb1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u48",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "38f5e2ad1297",
     "language": "fr",
     "locale": "fr-FR",
@@ -21812,6 +22652,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "392886c5676a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un puits de carbone.",
+    "file": "./audio/fr/392886c5676a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u45",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -22203,6 +23068,11 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u20",
         "kind": "vocabulary"
       },
@@ -22540,6 +23410,31 @@
     ]
   },
   {
+    "id": "3ac70b619015",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un écoblanchiment.",
+    "file": "./audio/fr/3ac70b619015.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u46",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "3ad22822d9b4",
     "language": "fr",
     "locale": "fr-FR",
@@ -22722,6 +23617,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "3b3af6c0398d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une conséquence hypothétique.",
+    "file": "./audio/fr/3b3af6c0398d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -23240,6 +24160,31 @@
     ]
   },
   {
+    "id": "3c20a21ba77d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réponse improvisée.",
+    "file": "./audio/fr/3c20a21ba77d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "3c50805a30d4",
     "language": "fr",
     "locale": "fr-FR",
@@ -23645,11 +24590,6 @@
         "level": "B1",
         "unit": "fr_b1_u16",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u16",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -23755,11 +24695,6 @@
         "level": "B1",
         "unit": "fr_b1_u13",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u13",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -24045,11 +24980,6 @@
         "level": "B1",
         "unit": "fr_b1_u7",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u7",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -24137,6 +25067,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "3eba41c4c2ca",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une pièce justificative.",
+    "file": "./audio/fr/3eba41c4c2ca.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u19",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -24280,11 +25235,6 @@
         "level": "B1",
         "unit": "fr_b1_u46",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u46",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -24425,6 +25375,11 @@
         "level": "A1",
         "unit": "fr_a1_u19",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -24520,6 +25475,31 @@
     ]
   },
   {
+    "id": "40014500ab5d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un principe de précaution.",
+    "file": "./audio/fr/40014500ab5d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u31",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "4004c11c2f9b",
     "language": "fr",
     "locale": "fr-FR",
@@ -24580,11 +25560,6 @@
         "level": "B1",
         "unit": "fr_b1_u10",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u10",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -25005,11 +25980,6 @@
         "level": "B1",
         "unit": "fr_b1_u27",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u27",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -25380,11 +26350,6 @@
         "level": "B1",
         "unit": "fr_b1_u12",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u12",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -26225,11 +27190,6 @@
         "level": "B1",
         "unit": "fr_b1_u31",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u31",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -26420,11 +27380,6 @@
         "level": "B1",
         "unit": "fr_b1_u33",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u33",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -26715,11 +27670,6 @@
         "level": "B1",
         "unit": "fr_b1_u33",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u33",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -26760,6 +27710,31 @@
     ]
   },
   {
+    "id": "45a9f0cd8b89",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une compétence interculturelle.",
+    "file": "./audio/fr/45a9f0cd8b89.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u49",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "45aedc471267",
     "language": "fr",
     "locale": "fr-FR",
@@ -26797,6 +27772,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "45b686f50859",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une causalité présumée.",
+    "file": "./audio/fr/45b686f50859.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u4",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -26995,6 +27995,11 @@
         "level": "A1",
         "unit": "fr_a1_u15",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -27100,11 +28105,6 @@
         "level": "B1",
         "unit": "fr_b1_u9",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u9",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -27480,6 +28480,31 @@
     ]
   },
   {
+    "id": "47a670614c10",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une notification d’incident.",
+    "file": "./audio/fr/47a670614c10.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u32",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "47acffde40d5",
     "language": "fr",
     "locale": "fr-FR",
@@ -27645,11 +28670,6 @@
         "level": "B1",
         "unit": "fr_b1_u28",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u28",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -27675,11 +28695,6 @@
         "level": "B1",
         "unit": "fr_b1_u17",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u17",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -27990,11 +29005,6 @@
         "level": "B1",
         "unit": "fr_b1_u40",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u40",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28050,11 +29060,6 @@
         "level": "B1",
         "unit": "fr_b1_u19",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u19",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28117,6 +29122,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "49e8b9e5b652",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une articulation logique.",
+    "file": "./audio/fr/49e8b9e5b652.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u9",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -28260,6 +29290,11 @@
         "level": "A2",
         "unit": "fr_a2_u10",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u10",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28285,11 +29320,6 @@
         "level": "B1",
         "unit": "fr_b1_u46",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u46",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28430,11 +29460,6 @@
         "level": "B1",
         "unit": "fr_b1_u1",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u1",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28535,11 +29560,6 @@
         "level": "B1",
         "unit": "fr_b1_u18",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u18",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28615,11 +29635,6 @@
         "level": "B1",
         "unit": "fr_b1_u18",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u18",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -28945,6 +29960,11 @@
         "level": "A1",
         "unit": "fr_a1_u13",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -29415,11 +30435,6 @@
         "level": "B1",
         "unit": "fr_b1_u11",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u11",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -29867,6 +30882,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "4ecb1d292129",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un suivi formatif.",
+    "file": "./audio/fr/4ecb1d292129.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u34",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -30645,11 +31685,6 @@
         "level": "B1",
         "unit": "fr_b1_u37",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u37",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -30675,11 +31710,6 @@
         "level": "B1",
         "unit": "fr_b1_u12",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u12",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -30980,11 +32010,6 @@
         "level": "B1",
         "unit": "fr_b1_u21",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u21",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -31105,6 +32130,31 @@
         "level": "B2",
         "unit": "fr_b2_u16",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "522235ca8254",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une usurpation de session.",
+    "file": "./audio/fr/522235ca8254.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u32",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -32420,6 +33470,56 @@
     ]
   },
   {
+    "id": "5658bfa06fc9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une création contemporaine.",
+    "file": "./audio/fr/5658bfa06fc9.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u37",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "56593d4f2a0d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une identité plurielle.",
+    "file": "./audio/fr/56593d4f2a0d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u49",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "566288c3d9ae",
     "language": "fr",
     "locale": "fr-FR",
@@ -32635,6 +33735,11 @@
         "level": "A1",
         "unit": "fr_a1_u22",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u22",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -33000,11 +34105,6 @@
         "level": "B1",
         "unit": "fr_b1_u27",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u27",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -33145,11 +34245,6 @@
         "level": "B1",
         "unit": "fr_b1_u5",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u5",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -33287,6 +34382,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "597e442b23b8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une formation hybride.",
+    "file": "./audio/fr/597e442b23b8.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u34",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -33505,11 +34625,6 @@
         "level": "B1",
         "unit": "fr_b1_u11",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u11",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -33547,6 +34662,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "5a326bf3cbd6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un encadrement des loyers.",
+    "file": "./audio/fr/5a326bf3cbd6.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u44",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -33995,6 +35135,31 @@
     ]
   },
   {
+    "id": "5bdc697fb74a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un consensus provisoire.",
+    "file": "./audio/fr/5bdc697fb74a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u48",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "5bfd283e3dc7",
     "language": "fr",
     "locale": "fr-FR",
@@ -34410,6 +35575,11 @@
         "level": "A1",
         "unit": "fr_a1_u20",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -34600,6 +35770,11 @@
         "level": "A2",
         "unit": "fr_a2_u12",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u12",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -34705,6 +35880,11 @@
         "level": "A1",
         "unit": "fr_a1_u10",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u10",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -34895,6 +36075,11 @@
         "level": "A2",
         "unit": "fr_a2_u8",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u8",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -34940,6 +36125,31 @@
     ]
   },
   {
+    "id": "5e3c052c5513",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une précision terminologique.",
+    "file": "./audio/fr/5e3c052c5513.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u50",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "5e618879b941",
     "language": "fr",
     "locale": "fr-FR",
@@ -34975,6 +36185,11 @@
         "level": "A2",
         "unit": "fr_a2_u7",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u7",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35055,11 +36270,6 @@
         "level": "B1",
         "unit": "fr_b1_u25",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u25",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35275,11 +36485,6 @@
         "level": "B1",
         "unit": "fr_b1_u3",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u3",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35305,11 +36510,6 @@
         "level": "B1",
         "unit": "fr_b1_u17",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u17",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35377,6 +36577,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "5f44019d8310",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une demande de précision.",
+    "file": "./audio/fr/5f44019d8310.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u19",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -35460,11 +36685,6 @@
         "level": "B1",
         "unit": "fr_b1_u18",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u18",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35670,6 +36890,11 @@
         "level": "A1",
         "unit": "fr_a1_u8",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u8",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -35980,11 +37205,6 @@
         "level": "B1",
         "unit": "fr_b1_u26",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u26",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -36035,6 +37255,11 @@
         "level": "A1",
         "unit": "fr_a1_u18",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -36135,11 +37360,6 @@
         "level": "B1",
         "unit": "fr_b1_u14",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u14",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -36165,11 +37385,6 @@
         "level": "B1",
         "unit": "fr_b1_u42",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u42",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -36385,11 +37600,6 @@
         "level": "B1",
         "unit": "fr_b1_u17",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u17",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -37200,6 +38410,11 @@
         "level": "A1",
         "unit": "fr_a1_u7",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u7",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -37255,6 +38470,11 @@
         "level": "A1",
         "unit": "fr_a1_u23",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u23",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -37388,6 +38608,11 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u10",
         "kind": "vocabulary"
       },
@@ -37492,6 +38717,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "648bb2b5270b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un enchaînement discursif.",
+    "file": "./audio/fr/648bb2b5270b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u9",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -37810,11 +39060,6 @@
         "level": "B1",
         "unit": "fr_b1_u7",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u7",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -37865,11 +39110,6 @@
         "level": "B1",
         "unit": "fr_b1_u8",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u8",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -38455,11 +39695,6 @@
         "level": "B1",
         "unit": "fr_b1_u34",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u34",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -38502,6 +39737,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "66c2c9772bb7",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une gestion du temps.",
+    "file": "./audio/fr/66c2c9772bb7.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u20",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -38720,6 +39980,11 @@
         "level": "A1",
         "unit": "fr_a1_u15",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u15",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39020,11 +40285,6 @@
         "level": "B1",
         "unit": "fr_b1_u41",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u41",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39125,6 +40385,11 @@
         "level": "A2",
         "unit": "fr_a2_u5",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u5",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39440,6 +40705,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39490,6 +40760,11 @@
         "level": "A1",
         "unit": "fr_a1_u24",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u24",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39785,11 +41060,6 @@
         "level": "B1",
         "unit": "fr_b1_u13",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u13",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -39802,6 +41072,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "69a7b448eaa9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une justice distributive.",
+    "file": "./audio/fr/69a7b448eaa9.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u39",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -39832,6 +41127,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "69bb8cfec7a8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une prise de position implicite.",
+    "file": "./audio/fr/69bb8cfec7a8.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -39990,6 +41310,11 @@
         "level": "A1",
         "unit": "fr_a1_u14",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -40175,11 +41500,6 @@
         "level": "B1",
         "unit": "fr_b1_u2",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u2",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -40230,6 +41550,11 @@
         "level": "A2",
         "unit": "fr_a2_u6",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u6",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -40975,11 +42300,6 @@
         "level": "B1",
         "unit": "fr_b1_u43",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u43",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -41060,6 +42380,11 @@
         "level": "A1",
         "unit": "fr_a1_u6",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u6",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -41292,6 +42617,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "6ddcd7d706c5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une reconnaissance mutuelle.",
+    "file": "./audio/fr/6ddcd7d706c5.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u49",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -41610,11 +42960,6 @@
         "level": "B1",
         "unit": "fr_b1_u6",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u6",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -41665,6 +43010,11 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -41677,6 +43027,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "6e88e9f72d8f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un principe de proportionnalité.",
+    "file": "./audio/fr/6e88e9f72d8f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u40",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -41997,6 +43372,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "6f56d2d9e314",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un passage elliptique.",
+    "file": "./audio/fr/6f56d2d9e314.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u13",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -42625,6 +44025,31 @@
     ]
   },
   {
+    "id": "71a7fee86c7c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une inégalité territoriale.",
+    "file": "./audio/fr/71a7fee86c7c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u26",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "71e417533c72",
     "language": "fr",
     "locale": "fr-FR",
@@ -42980,6 +44405,31 @@
     ]
   },
   {
+    "id": "7267e919b218",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une résolution contraignante.",
+    "file": "./audio/fr/7267e919b218.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u42",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "7269da154a14",
     "language": "fr",
     "locale": "fr-FR",
@@ -43160,11 +44610,6 @@
         "level": "B1",
         "unit": "fr_b1_u23",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u23",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -43345,11 +44790,6 @@
         "level": "B1",
         "unit": "fr_b1_u24",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u24",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -43400,11 +44840,6 @@
         "level": "B1",
         "unit": "fr_b1_u27",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u27",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -43620,11 +45055,6 @@
         "level": "B1",
         "unit": "fr_b1_u10",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u10",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -43690,11 +45120,6 @@
         "level": "B1",
         "unit": "fr_b1_u29",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u29",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -44253,8 +45678,18 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u9",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u20",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u20",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -44600,6 +46035,31 @@
     ]
   },
   {
+    "id": "7655f034bf6a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une traçabilité des matériaux.",
+    "file": "./audio/fr/7655f034bf6a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u30",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "7663111c15c5",
     "language": "fr",
     "locale": "fr-FR",
@@ -44797,6 +46257,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "7698e71e62b3",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une limite intrinsèque.",
+    "file": "./audio/fr/7698e71e62b3.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u6",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -45035,6 +46520,81 @@
     ]
   },
   {
+    "id": "7799bc30eb80",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un élément saillant.",
+    "file": "./audio/fr/7799bc30eb80.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u2",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "77a7e084e535",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un effet de dramatisation.",
+    "file": "./audio/fr/77a7e084e535.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u12",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "77b21101dcde",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une marge fiscale.",
+    "file": "./audio/fr/77b21101dcde.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u27",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "77be7b2359d4",
     "language": "fr",
     "locale": "fr-FR",
@@ -45245,6 +46805,11 @@
         "level": "A1",
         "unit": "fr_a1_u24",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u24",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -45415,11 +46980,6 @@
         "level": "B1",
         "unit": "fr_b1_u4",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u4",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -45525,11 +47085,6 @@
         "level": "B1",
         "unit": "fr_b1_u2",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u2",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -46005,6 +47560,31 @@
     ]
   },
   {
+    "id": "7a18afa0469d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une scénographie immersive.",
+    "file": "./audio/fr/7a18afa0469d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u37",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "7a29da84186d",
     "language": "fr",
     "locale": "fr-FR",
@@ -46320,6 +47900,31 @@
     ]
   },
   {
+    "id": "7b2ba9a91d6c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une révision périodique.",
+    "file": "./audio/fr/7b2ba9a91d6c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u47",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "7b4995b05db9",
     "language": "fr",
     "locale": "fr-FR",
@@ -46600,11 +48205,6 @@
         "level": "B1",
         "unit": "fr_b1_u14",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u14",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -46980,11 +48580,6 @@
         "level": "B1",
         "unit": "fr_b1_u24",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u24",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -47287,6 +48882,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "7e7885522a13",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une corrélation négative.",
+    "file": "./audio/fr/7e7885522a13.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u16",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -48020,11 +49640,6 @@
         "level": "B1",
         "unit": "fr_b1_u16",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u16",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -48540,11 +50155,6 @@
         "level": "B1",
         "unit": "fr_b1_u13",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u13",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -48900,6 +50510,31 @@
     ]
   },
   {
+    "id": "82e0ac0950e6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une citoyenneté inclusive.",
+    "file": "./audio/fr/82e0ac0950e6.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u36",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "82e575bd3c67",
     "language": "fr",
     "locale": "fr-FR",
@@ -49080,6 +50715,31 @@
     ]
   },
   {
+    "id": "8319e9714535",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une mobilité fonctionnelle.",
+    "file": "./audio/fr/8319e9714535.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u35",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "83557dc6eb50",
     "language": "fr",
     "locale": "fr-FR",
@@ -49190,11 +50850,6 @@
         "level": "B1",
         "unit": "fr_b1_u32",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u32",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -49625,6 +51280,31 @@
     ]
   },
   {
+    "id": "84bf917cff19",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une échéance intermédiaire.",
+    "file": "./audio/fr/84bf917cff19.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "84c8520473e9",
     "language": "fr",
     "locale": "fr-FR",
@@ -49820,11 +51500,6 @@
         "level": "B1",
         "unit": "fr_b1_u43",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u43",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -50212,6 +51887,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "8665c4f8d27c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une compétence de médiation.",
+    "file": "./audio/fr/8665c4f8d27c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u50",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -50655,6 +52355,11 @@
         "level": "A2",
         "unit": "fr_a2_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -51215,11 +52920,6 @@
         "level": "B1",
         "unit": "fr_b1_u8",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u8",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -51535,11 +53235,6 @@
         "level": "B1",
         "unit": "fr_b1_u39",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u39",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -51565,11 +53260,6 @@
         "level": "B1",
         "unit": "fr_b1_u19",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u19",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -51840,11 +53530,6 @@
         "level": "B1",
         "unit": "fr_b1_u20",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u20",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -51907,6 +53592,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "89f89629edfb",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une protection juridictionnelle.",
+    "file": "./audio/fr/89f89629edfb.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u40",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -52045,11 +53755,6 @@
         "level": "B1",
         "unit": "fr_b1_u37",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u37",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -52074,6 +53779,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "8a549819463b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une transition juste.",
+    "file": "./audio/fr/8a549819463b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u45",
         "kind": "exercise-answer"
       }
     ],
@@ -52580,6 +54310,11 @@
         "level": "A2",
         "unit": "fr_a2_u6",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u6",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -52672,6 +54407,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "8b658d69f9fc",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un effet de cadrage.",
+    "file": "./audio/fr/8b658d69f9fc.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u3",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -53110,11 +54870,6 @@
         "level": "B1",
         "unit": "fr_b1_u46",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u46",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -53140,6 +54895,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -53620,6 +55380,31 @@
     ]
   },
   {
+    "id": "8dedbffe594d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une dépendance critique.",
+    "file": "./audio/fr/8dedbffe594d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u24",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "8e0b11eab674",
     "language": "fr",
     "locale": "fr-FR",
@@ -53717,6 +55502,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "8e2d4821aa6f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une discrimination systémique.",
+    "file": "./audio/fr/8e2d4821aa6f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u36",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -53959,6 +55769,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "8ee7e41e4ff1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une campagne coordonnée.",
+    "file": "./audio/fr/8ee7e41e4ff1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u14",
         "kind": "exercise-answer"
       }
     ],
@@ -54300,11 +56135,6 @@
         "level": "B1",
         "unit": "fr_b1_u48",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u48",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -54410,6 +56240,31 @@
         "level": "B2",
         "unit": "fr_b2_u5",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "8ff211545836",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un statut indépendant.",
+    "file": "./audio/fr/8ff211545836.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u35",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -54540,6 +56395,11 @@
         "level": "A1",
         "unit": "fr_a1_u14",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u14",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -54552,6 +56412,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "90828adda633",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un relativisme culturel.",
+    "file": "./audio/fr/90828adda633.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u39",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -54605,11 +56490,6 @@
         "level": "B1",
         "unit": "fr_b1_u32",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u32",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -54795,6 +56675,31 @@
     ]
   },
   {
+    "id": "9162368d2190",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une piste de recherche.",
+    "file": "./audio/fr/9162368d2190.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "9163eff6c56a",
     "language": "fr",
     "locale": "fr-FR",
@@ -54855,11 +56760,6 @@
         "level": "B1",
         "unit": "fr_b1_u42",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u42",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -55480,11 +57380,6 @@
         "level": "B1",
         "unit": "fr_b1_u9",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u9",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -55585,11 +57480,6 @@
         "level": "B1",
         "unit": "fr_b1_u7",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u7",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -55682,6 +57572,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "938a57f21cc0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une intermodalité.",
+    "file": "./audio/fr/938a57f21cc0.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u43",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -55812,6 +57727,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "942428a6fd6b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un accord commercial.",
+    "file": "./audio/fr/942428a6fd6b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u28",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -56035,11 +57975,6 @@
         "level": "B1",
         "unit": "fr_b1_u6",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u6",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -56735,6 +58670,31 @@
     ]
   },
   {
+    "id": "96272df9548f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une transition fluide.",
+    "file": "./audio/fr/96272df9548f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u9",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "963dc96fb162",
     "language": "fr",
     "locale": "fr-FR",
@@ -56782,6 +58742,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "96610510fd6a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un motif récurrent.",
+    "file": "./audio/fr/96610510fd6a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u38",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -56870,11 +58855,6 @@
         "level": "B1",
         "unit": "fr_b1_u17",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u17",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -56900,6 +58880,31 @@
         "level": "B2",
         "unit": "fr_b2_u13",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "96c3ef2e735d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un coût externalisé.",
+    "file": "./audio/fr/96c3ef2e735d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u46",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -57225,6 +59230,31 @@
     ]
   },
   {
+    "id": "97d6351867eb",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une politique de conservation.",
+    "file": "./audio/fr/97d6351867eb.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u32",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "97dda5b0d6b4",
     "language": "fr",
     "locale": "fr-FR",
@@ -57340,11 +59370,6 @@
         "level": "B1",
         "unit": "fr_b1_u43",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u43",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -57437,6 +59462,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "985873c1f87f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une soutenabilité financière.",
+    "file": "./audio/fr/985873c1f87f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u27",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -57900,11 +59950,6 @@
         "level": "B1",
         "unit": "fr_b1_u23",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u23",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -57977,6 +60022,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "99af0e383ca5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une souveraineté industrielle.",
+    "file": "./audio/fr/99af0e383ca5.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u28",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -58495,11 +60565,6 @@
         "level": "B1",
         "unit": "fr_b1_u6",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u6",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -58800,6 +60865,31 @@
     ]
   },
   {
+    "id": "9bf425411e5a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réforme constitutionnelle.",
+    "file": "./audio/fr/9bf425411e5a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u41",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "9bfdaa7381a1",
     "language": "fr",
     "locale": "fr-FR",
@@ -58860,6 +60950,11 @@
         "level": "A1",
         "unit": "fr_a1_u3",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -60195,6 +62290,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -60230,6 +62330,11 @@
         "level": "A1",
         "unit": "fr_a1_u10",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u10",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -60715,11 +62820,6 @@
         "level": "B1",
         "unit": "fr_b1_u45",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u45",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -60770,11 +62870,6 @@
         "level": "B1",
         "unit": "fr_b1_u20",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u20",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -61285,6 +63380,31 @@
     ]
   },
   {
+    "id": "a2ee3eb40000",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une citation tronquée.",
+    "file": "./audio/fr/a2ee3eb40000.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u3",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "a2f0c5c352f0",
     "language": "fr",
     "locale": "fr-FR",
@@ -61500,6 +63620,31 @@
     ]
   },
   {
+    "id": "a349b24b4165",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une formulation atténuée.",
+    "file": "./audio/fr/a349b24b4165.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u8",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "a357149bed16",
     "language": "fr",
     "locale": "fr-FR",
@@ -61570,11 +63715,6 @@
         "level": "B1",
         "unit": "fr_b1_u27",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u27",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -61795,6 +63935,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -61832,6 +63977,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "a3e41e78d4e1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un facteur aggravant.",
+    "file": "./audio/fr/a3e41e78d4e1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -62000,11 +64170,6 @@
         "level": "B1",
         "unit": "fr_b1_u21",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u21",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -62135,6 +64300,31 @@
         "level": "B2",
         "unit": "fr_b2_u44",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "a491ec5035d5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un résumé analytique.",
+    "file": "./audio/fr/a491ec5035d5.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u2",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -62370,6 +64560,31 @@
     ]
   },
   {
+    "id": "a55b41c62aec",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une preuve falsifiée.",
+    "file": "./audio/fr/a55b41c62aec.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "a5722e7df0aa",
     "language": "fr",
     "locale": "fr-FR",
@@ -62590,11 +64805,6 @@
         "level": "B1",
         "unit": "fr_b1_u41",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u41",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -63310,6 +65520,31 @@
     ]
   },
   {
+    "id": "a7c2937d0579",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une protection contractuelle.",
+    "file": "./audio/fr/a7c2937d0579.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u29",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "a7c75d7b0add",
     "language": "fr",
     "locale": "fr-FR",
@@ -63337,6 +65572,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "a7e3552b7ab9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une revue intermédiaire.",
+    "file": "./audio/fr/a7e3552b7ab9.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -63830,11 +66090,6 @@
         "level": "B1",
         "unit": "fr_b1_u38",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u38",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -64065,11 +66320,6 @@
         "level": "B1",
         "unit": "fr_b1_u14",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u14",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -64795,6 +67045,31 @@
     ]
   },
   {
+    "id": "ac1f8f1f9740",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un plan de circulation.",
+    "file": "./audio/fr/ac1f8f1f9740.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u43",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "ac4e1416f561",
     "language": "fr",
     "locale": "fr-FR",
@@ -64842,6 +67117,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "ac76967c0d29",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réserve explicite.",
+    "file": "./audio/fr/ac76967c0d29.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u2",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -65240,11 +67540,6 @@
         "level": "B1",
         "unit": "fr_b1_u23",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u23",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -65380,11 +67675,6 @@
         "level": "B1",
         "unit": "fr_b1_u36",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u36",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -65410,6 +67700,31 @@
         "level": "B2",
         "unit": "fr_b2_u18",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "adaccb71bebf",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un conflit latent.",
+    "file": "./audio/fr/adaccb71bebf.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u22",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -65497,6 +67812,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "add5ca240318",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un arbitrage externe.",
+    "file": "./audio/fr/add5ca240318.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -65665,6 +68005,11 @@
         "level": "A1",
         "unit": "fr_a1_u17",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u17",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -65748,6 +68093,11 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u3",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u10",
         "kind": "vocabulary"
       },
@@ -65767,6 +68117,56 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "ae33e2cfcec1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une réorganisation interne.",
+    "file": "./audio/fr/ae33e2cfcec1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u25",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "ae5438e2bd34",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une propriété intellectuelle.",
+    "file": "./audio/fr/ae5438e2bd34.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u37",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -65885,11 +68285,6 @@
         "level": "B1",
         "unit": "fr_b1_u21",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u21",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -65970,11 +68365,6 @@
         "level": "B1",
         "unit": "fr_b1_u4",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u4",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -66905,6 +69295,11 @@
         "level": "A1",
         "unit": "fr_a1_u23",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u23",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -67655,6 +70050,11 @@
         "level": "A2",
         "unit": "fr_a2_u11",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u11",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68085,6 +70485,11 @@
         "level": "A2",
         "unit": "fr_a2_u8",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u8",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68225,11 +70630,6 @@
         "level": "B1",
         "unit": "fr_b1_u45",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u45",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68292,6 +70692,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "b45375250277",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une concession réciproque.",
+    "file": "./audio/fr/b45375250277.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -68410,6 +70835,11 @@
         "level": "A2",
         "unit": "fr_a2_u9",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u9",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68500,6 +70930,11 @@
         "level": "A1",
         "unit": "fr_a1_u17",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u17",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68605,11 +71040,6 @@
         "level": "B1",
         "unit": "fr_b1_u40",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u40",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68652,6 +71082,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "b5685482e33d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une mixité résidentielle.",
+    "file": "./audio/fr/b5685482e33d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u44",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -68770,11 +71225,6 @@
         "level": "B1",
         "unit": "fr_b1_u47",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u47",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -68825,6 +71275,11 @@
         "level": "A1",
         "unit": "fr_a1_u19",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u19",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -69170,6 +71625,31 @@
         "level": "B2",
         "unit": "fr_b2_u23",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "b69a398b9b3e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une divergence empirique.",
+    "file": "./audio/fr/b69a398b9b3e.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u17",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -69620,11 +72100,6 @@
         "level": "B1",
         "unit": "fr_b1_u11",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u11",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -70020,6 +72495,31 @@
     ]
   },
   {
+    "id": "b8934bd4bee6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un coût environnemental.",
+    "file": "./audio/fr/b8934bd4bee6.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u30",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "b89927a9cf48",
     "language": "fr",
     "locale": "fr-FR",
@@ -70042,6 +72542,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "b8b3e65180d3",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une jurisprudence constante.",
+    "file": "./audio/fr/b8b3e65180d3.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u40",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -70345,6 +72870,31 @@
     ]
   },
   {
+    "id": "b9f054702c11",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un postulat de départ.",
+    "file": "./audio/fr/b9f054702c11.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u7",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "ba2035da07f6",
     "language": "fr",
     "locale": "fr-FR",
@@ -70530,6 +73080,31 @@
     ]
   },
   {
+    "id": "baa9e1c983a1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une tension dramatique.",
+    "file": "./audio/fr/baa9e1c983a1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u38",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "baf415e20be9",
     "language": "fr",
     "locale": "fr-FR",
@@ -70565,11 +73140,6 @@
         "level": "B1",
         "unit": "fr_b1_u16",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u16",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -70670,11 +73240,6 @@
         "level": "B1",
         "unit": "fr_b1_u22",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u22",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -70795,6 +73360,31 @@
     ]
   },
   {
+    "id": "bba820918b2f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un pluralisme culturel.",
+    "file": "./audio/fr/bba820918b2f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u36",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "bbce3708dc28",
     "language": "fr",
     "locale": "fr-FR",
@@ -70890,11 +73480,6 @@
         "level": "B1",
         "unit": "fr_b1_u4",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u4",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -71000,11 +73585,6 @@
         "level": "B1",
         "unit": "fr_b1_u15",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u15",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -71485,6 +74065,11 @@
         "level": "A2",
         "unit": "fr_a2_u2",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u2",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -71880,6 +74465,31 @@
     ]
   },
   {
+    "id": "be03bbf7bea8",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une robustesse méthodologique.",
+    "file": "./audio/fr/be03bbf7bea8.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u48",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "be10c3b0af6a",
     "language": "fr",
     "locale": "fr-FR",
@@ -71920,11 +74530,6 @@
         "level": "B1",
         "unit": "fr_b1_u49",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u49",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -72285,6 +74890,11 @@
         "level": "A1",
         "unit": "fr_a1_u2",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -72365,11 +74975,6 @@
         "level": "B1",
         "unit": "fr_b1_u3",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u3",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -72419,6 +75024,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u49",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "bf4ead534a0d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une évaluation d’impact.",
+    "file": "./audio/fr/bf4ead534a0d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u25",
         "kind": "exercise-answer"
       }
     ],
@@ -72625,11 +75255,6 @@
         "level": "B1",
         "unit": "fr_b1_u2",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u2",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -73129,6 +75754,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u33",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "c19030111a16",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une formule percutante.",
+    "file": "./audio/fr/c19030111a16.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u12",
         "kind": "exercise-answer"
       }
     ],
@@ -73940,11 +76590,6 @@
         "level": "B1",
         "unit": "fr_b1_u5",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u5",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -74730,6 +77375,31 @@
     ]
   },
   {
+    "id": "c5a2e22a7902",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une objection de principe.",
+    "file": "./audio/fr/c5a2e22a7902.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "c5b8faa09bda",
     "language": "fr",
     "locale": "fr-FR",
@@ -74739,6 +77409,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "c5d5dc39c645",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un échange contradictoire.",
+    "file": "./audio/fr/c5d5dc39c645.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u20",
         "kind": "exercise-answer"
       }
     ],
@@ -75225,6 +77920,31 @@
     ]
   },
   {
+    "id": "c71b2658092d",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une clause de révision.",
+    "file": "./audio/fr/c71b2658092d.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u21",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "c7280480fd93",
     "language": "fr",
     "locale": "fr-FR",
@@ -75505,11 +78225,6 @@
         "level": "B1",
         "unit": "fr_b1_u45",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u45",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -75560,11 +78275,6 @@
         "level": "B1",
         "unit": "fr_b1_u44",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u44",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -75800,11 +78510,6 @@
         "level": "B1",
         "unit": "fr_b1_u47",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u47",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -75860,11 +78565,6 @@
         "level": "B1",
         "unit": "fr_b1_u26",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u26",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -75920,6 +78620,31 @@
         "level": "B2",
         "unit": "fr_b2_u28",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "c89e428c23e9",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une reconnaissance professionnelle.",
+    "file": "./audio/fr/c89e428c23e9.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u23",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -76885,6 +79610,11 @@
         "level": "A2",
         "unit": "fr_a2_u5",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u5",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -76910,6 +79640,11 @@
         "level": "A2",
         "unit": "fr_a2_u4",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u4",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -77020,11 +79755,6 @@
         "level": "B1",
         "unit": "fr_b1_u30",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u30",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -77625,6 +80355,11 @@
         "level": "A1",
         "unit": "fr_a1_u13",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u13",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -78070,11 +80805,6 @@
         "level": "B1",
         "unit": "fr_b1_u2",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u2",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -78285,11 +81015,6 @@
         "level": "B1",
         "unit": "fr_b1_u23",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u23",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -78382,6 +81107,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "ced497100282",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une architecture de sécurité.",
+    "file": "./audio/fr/ced497100282.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u42",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -78605,11 +81355,6 @@
         "level": "B1",
         "unit": "fr_b1_u38",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u38",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -79495,6 +82240,31 @@
     ]
   },
   {
+    "id": "d226782eae0f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une méthode qualitative.",
+    "file": "./audio/fr/d226782eae0f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "d237d872413d",
     "language": "fr",
     "locale": "fr-FR",
@@ -80260,11 +83030,6 @@
         "level": "B1",
         "unit": "fr_b1_u28",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u28",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -80327,6 +83092,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "d467e3119a9a",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une phrase clivée.",
+    "file": "./audio/fr/d467e3119a9a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u10",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -80705,11 +83495,6 @@
         "level": "B1",
         "unit": "fr_b1_u11",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u11",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -80965,11 +83750,6 @@
         "level": "B1",
         "unit": "fr_b1_u3",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u3",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -81125,11 +83905,6 @@
         "level": "B1",
         "unit": "fr_b1_u24",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u24",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -81567,6 +84342,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "d8c0ba2629c3",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un scénario de déploiement.",
+    "file": "./audio/fr/d8c0ba2629c3.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u24",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -82245,11 +85045,6 @@
         "level": "B1",
         "unit": "fr_b1_u29",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u29",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -82300,11 +85095,6 @@
         "level": "B1",
         "unit": "fr_b1_u32",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u32",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -82410,11 +85200,6 @@
         "level": "B1",
         "unit": "fr_b1_u39",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u39",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -82515,11 +85300,6 @@
         "level": "B1",
         "unit": "fr_b1_u5",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u5",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -82532,6 +85312,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "dbce8645ccae",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un excédent courant.",
+    "file": "./audio/fr/dbce8645ccae.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u28",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -82750,11 +85555,6 @@
         "level": "B1",
         "unit": "fr_b1_u24",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u24",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -83015,11 +85815,6 @@
         "level": "B1",
         "unit": "fr_b1_u49",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u49",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -83255,6 +86050,11 @@
         "level": "A2",
         "unit": "fr_a2_u12",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u12",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -83267,6 +86067,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "dde12c750c66",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une distance critique.",
+    "file": "./audio/fr/dde12c750c66.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u13",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -83405,6 +86230,31 @@
     ]
   },
   {
+    "id": "de38cd0d183b",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un argument de circonstance.",
+    "file": "./audio/fr/de38cd0d183b.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u1",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "de499122087a",
     "language": "fr",
     "locale": "fr-FR",
@@ -83455,11 +86305,6 @@
         "level": "B1",
         "unit": "fr_b1_u44",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u44",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -83765,11 +86610,6 @@
         "level": "B1",
         "unit": "fr_b1_u16",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u16",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -84255,6 +87095,31 @@
     ]
   },
   {
+    "id": "e09811a422d6",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un groupe témoin.",
+    "file": "./audio/fr/e09811a422d6.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u15",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e09e5adf94b2",
     "language": "fr",
     "locale": "fr-FR",
@@ -84670,6 +87535,31 @@
     ]
   },
   {
+    "id": "e1ba049e2ad1",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une transition argumentative.",
+    "file": "./audio/fr/e1ba049e2ad1.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u11",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e1bc4d21c518",
     "language": "fr",
     "locale": "fr-FR",
@@ -84889,6 +87779,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u34",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "e225354a92f2",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une politique foncière.",
+    "file": "./audio/fr/e225354a92f2.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u44",
         "kind": "exercise-answer"
       }
     ],
@@ -85430,6 +88345,31 @@
     ]
   },
   {
+    "id": "e351f719f5ff",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un recours collectif.",
+    "file": "./audio/fr/e351f719f5ff.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u29",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e3577b92499c",
     "language": "fr",
     "locale": "fr-FR",
@@ -85495,11 +88435,6 @@
         "level": "B1",
         "unit": "fr_b1_u22",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u22",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -85725,11 +88660,6 @@
         "level": "B1",
         "unit": "fr_b1_u4",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u4",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -86090,6 +89020,31 @@
     ]
   },
   {
+    "id": "e510dbf6a060",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une dette souveraine.",
+    "file": "./audio/fr/e510dbf6a060.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u27",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e55518cc08d5",
     "language": "fr",
     "locale": "fr-FR",
@@ -86340,6 +89295,31 @@
     ]
   },
   {
+    "id": "e600dbe277ad",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une négociation diplomatique.",
+    "file": "./audio/fr/e600dbe277ad.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u42",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e61e774be513",
     "language": "fr",
     "locale": "fr-FR",
@@ -86455,11 +89435,6 @@
         "level": "B1",
         "unit": "fr_b1_u26",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u26",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -86502,6 +89477,31 @@
     },
     "levels": [
       "A1"
+    ]
+  },
+  {
+    "id": "e637f1ade37c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une progression logique.",
+    "file": "./audio/fr/e637f1ade37c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u11",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -87085,11 +90085,6 @@
         "level": "B1",
         "unit": "fr_b1_u18",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u18",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -88025,6 +91020,31 @@
     ]
   },
   {
+    "id": "e9ed2b1a85fc",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un scénario contrefactuel.",
+    "file": "./audio/fr/e9ed2b1a85fc.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u5",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "e9f4baba044e",
     "language": "fr",
     "locale": "fr-FR",
@@ -88115,11 +91135,6 @@
         "level": "B1",
         "unit": "fr_b1_u9",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u9",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -88400,11 +91415,6 @@
         "level": "B1",
         "unit": "fr_b1_u33",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u33",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -88467,6 +91477,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "eae3fa552bb0",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une communication descendante.",
+    "file": "./audio/fr/eae3fa552bb0.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u25",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -88620,11 +91655,6 @@
         "level": "B1",
         "unit": "fr_b1_u25",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u25",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -88880,11 +91910,6 @@
         "level": "B1",
         "unit": "fr_b1_u30",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u30",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -89420,11 +92445,6 @@
         "level": "B1",
         "unit": "fr_b1_u26",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u26",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -89530,6 +92550,11 @@
         "level": "A1",
         "unit": "fr_a1_u21",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u21",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -89555,11 +92580,6 @@
         "level": "B1",
         "unit": "fr_b1_u36",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u36",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -89835,11 +92855,6 @@
         "level": "B1",
         "unit": "fr_b1_u19",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u19",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -89894,6 +92909,31 @@
       {
         "level": "B2",
         "unit": "fr_b2_u23",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "ef20ebbe478e",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un implicite culturel.",
+    "file": "./audio/fr/ef20ebbe478e.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u13",
         "kind": "exercise-answer"
       }
     ],
@@ -89980,11 +93020,6 @@
         "level": "B1",
         "unit": "fr_b1_u40",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u40",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -90520,11 +93555,6 @@
         "level": "B1",
         "unit": "fr_b1_u22",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u22",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -90537,6 +93567,31 @@
     },
     "levels": [
       "B1"
+    ]
+  },
+  {
+    "id": "f0552e90951f",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une réparation de proximité.",
+    "file": "./audio/fr/f0552e90951f.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u46",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -90567,6 +93622,56 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "f06cfc86d1b4",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un biais automatisé.",
+    "file": "./audio/fr/f06cfc86d1b4.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u31",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "f083dc1aa506",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un retour sur investissement.",
+    "file": "./audio/fr/f083dc1aa506.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u24",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -91100,11 +94205,6 @@
         "level": "B1",
         "unit": "fr_b1_u15",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u15",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -91265,6 +94365,11 @@
         "level": "A1",
         "unit": "fr_a1_u1",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -91370,11 +94475,6 @@
         "level": "B1",
         "unit": "fr_b1_u3",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u3",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -91980,6 +95080,31 @@
     ]
   },
   {
+    "id": "f452eea20f96",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un tableau de bord.",
+    "file": "./audio/fr/f452eea20f96.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u18",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "f458f3881515",
     "language": "fr",
     "locale": "fr-FR",
@@ -92405,11 +95530,6 @@
         "level": "B1",
         "unit": "fr_b1_u21",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u21",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -92560,6 +95680,11 @@
         "level": "A1",
         "unit": "fr_a1_u18",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A1",
+        "unit": "fr_a1_u18",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -93100,11 +96225,6 @@
         "level": "B1",
         "unit": "fr_b1_u37",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u37",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -93290,6 +96410,31 @@
         "level": "B2",
         "unit": "fr_b2_u26",
         "kind": "vocabulary"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "f785ce6e8d5c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte la position de l’énonciateur.",
+    "file": "./audio/fr/f785ce6e8d5c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u3",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -93880,6 +97025,31 @@
     ]
   },
   {
+    "id": "f8b7ad5bf454",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent une relation d’antériorité.",
+    "file": "./audio/fr/f8b7ad5bf454.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u11",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "f8b9fe6d959c",
     "language": "fr",
     "locale": "fr-FR",
@@ -93930,11 +97100,6 @@
         "level": "B1",
         "unit": "fr_b1_u50",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u50",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -94185,11 +97350,6 @@
         "level": "B1",
         "unit": "fr_b1_u8",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u8",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -94565,6 +97725,11 @@
         "level": "A2",
         "unit": "fr_a2_u9",
         "kind": "vocabulary"
+      },
+      {
+        "level": "A2",
+        "unit": "fr_a2_u9",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -94657,6 +97822,31 @@
     },
     "levels": [
       "A2"
+    ]
+  },
+  {
+    "id": "fadc70e8d5a7",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte une traçabilité numérique.",
+    "file": "./audio/fr/fadc70e8d5a7.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u14",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
     ]
   },
   {
@@ -95150,11 +98340,6 @@
         "level": "B1",
         "unit": "fr_b1_u48",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u48",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -95180,11 +98365,6 @@
         "level": "B1",
         "unit": "fr_b1_u6",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u6",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -95423,6 +98603,11 @@
       },
       {
         "level": "A1",
+        "unit": "fr_a1_u2",
+        "kind": "exercise-answer"
+      },
+      {
+        "level": "A1",
         "unit": "fr_a1_u8",
         "kind": "vocabulary"
       },
@@ -95505,11 +98690,6 @@
         "level": "B1",
         "unit": "fr_b1_u12",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u12",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -95665,11 +98845,6 @@
         "level": "B1",
         "unit": "fr_b1_u15",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u15",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -95935,11 +99110,6 @@
         "level": "B1",
         "unit": "fr_b1_u28",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u28",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -96200,6 +99370,31 @@
     ]
   },
   {
+    "id": "fe209290b45c",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un écart-type.",
+    "file": "./audio/fr/fe209290b45c.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u16",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "fe2686320c96",
     "language": "fr",
     "locale": "fr-FR",
@@ -96295,11 +99490,6 @@
         "level": "B1",
         "unit": "fr_b1_u25",
         "kind": "vocabulary"
-      },
-      {
-        "level": "B1",
-        "unit": "fr_b1_u25",
-        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {
@@ -96580,6 +99770,31 @@
     ]
   },
   {
+    "id": "ff3107342fc5",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les participants doivent prendre en compte un compromis argumentatif.",
+    "file": "./audio/fr/ff3107342fc5.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u6",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
     "id": "ff3463e30213",
     "language": "fr",
     "locale": "fr-FR",
@@ -96610,6 +99825,31 @@
     "locale": "fr-FR",
     "text": "Le rapport souligne une redevabilité collective.",
     "file": "./audio/fr/ff3aa5e3393a.opus",
+    "sources": [
+      {
+        "level": "B2",
+        "unit": "fr_b2_u23",
+        "kind": "exercise-answer"
+      }
+    ],
+    "voice_signature": {
+      "engine": "kokoro",
+      "voice": "ff_siwis",
+      "repository": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "model_path": null,
+      "lang_code": "f"
+    },
+    "levels": [
+      "B2"
+    ]
+  },
+  {
+    "id": "ff4f4bae9c14",
+    "language": "fr",
+    "locale": "fr-FR",
+    "text": "Les chercheurs examinent un leadership participatif.",
+    "file": "./audio/fr/ff4f4bae9c14.opus",
     "sources": [
       {
         "level": "B2",

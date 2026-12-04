@@ -154,3 +154,13 @@ test('solo cuenta como offline los MP3 cacheados cuyo SHA-256 coincide', async (
     assert.equal(stored.has(urls.changed), false, 'a clip with changed bytes is removed');
     assert.equal(stored.has(urls.missing), false, 'a clip without an expected hash is not trusted');
 });
+
+test('offline audio preparation controls expose every CEFR level, including B2', () => {
+    const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'all']) {
+        assert.match(html, new RegExp('data-offline-audio-level="' + level + '"'),
+            'offline audio preparation must expose ' + level);
+    }
+    assert.match(html, /Guarda los clips de audio en este dispositivo/);
+    assert.doesNotMatch(html, /Guarda los MP3 en este dispositivo/);
+});

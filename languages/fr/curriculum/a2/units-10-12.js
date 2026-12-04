@@ -51,5 +51,68 @@ v('fr_a2_u12_v11','un souvenir','un recuerdo','J\'ai acheté un souvenir pour ma
 v('fr_a2_u12_v12','prendre le ferry','tomar el ferry','Nous avons pris le ferry pour l\'île.','Tomamos el ferry hacia la isla.')
 ];
 const unit12={unitNumber:12,id:'fr_a2_u12',title:'Viajes y visitas culturales',desc:'Relata desplazamientos, visitas guiadas y experiencias en un destino.',grammar:'El passé composé de varios verbos de movimiento se forma con être: elle est arrivée, ils sont partis. El participio concuerda en género y número con el sujeto: elle est arrivée, ils sont arrivés. Se rendre à es pronominal y también usa être: nous nous sommes rendus.',trap:'Con être, revisa la concordancia del participio con el sujeto; con se rendre, no olvides el pronombre reflexivo.',vocab:u12,lessons:[lesson('Lección 1: Dirigirse a un destino','Relata cómo llegaste a un lugar.','Se rendre à es pronominal y forma el passé composé con être.',[u12[0].id,u12[1].id,u12[2].id],[],[tr(u12[0],'Traduce «dirigirse a / ir a».',u12[0].target),mc(u12[1],u12[2].esp,u12[3].esp),fill(u12[2])]),lesson('Lección 2: Llegadas y salidas','Cuenta a qué hora llegaste o saliste.','Arriver y partir usan être en passé composé; el participio concuerda.',[u12[3].id,u12[4].id],[u12[0].id,u12[2].id],[tr(u12[0],'Repasa «dirigirse a / ir a».',u12[0].target),tr(u12[2],'Repasa «salir temprano».',u12[2].target),tr(u12[3],'Traduce «regresar tarde».',u12[3].target),mc(u12[4],u12[5].esp,u12[6].esp)]),lesson('Lección 3: Regresar y visitar monumentos','Describe el regreso y una visita cultural.','Rentrer suele usar être en el passé composé; visiter usa avoir.',[u12[5].id,u12[6].id,u12[7].id],[u12[3].id,u12[4].id],[tr(u12[3],'Repasa «regresar tarde».',u12[3].target),tr(u12[4],'Repasa «un monumento».',u12[4].target),tr(u12[5],'Traduce «una visita guiada».',u12[5].target),mc(u12[6],u12[7].esp,u12[8].esp),fill(u12[7])]),lesson('Lección 4: Visitas guiadas y patrimonio','Cuenta qué aprendiste durante una visita.','Une visite guidée y le patrimoine amplían el vocabulario cultural.',[u12[8].id,u12[9].id],[u12[5].id,u12[7].id],[tr(u12[5],'Repasa «una visita guiada».',u12[5].target),tr(u12[7],'Repasa «el patrimonio».',u12[7].target),tr(u12[8],'Traduce «un paisaje».',u12[8].target),mc(u12[9],u12[10].esp,u12[11].esp)]),lesson('Lección 5: Paisajes y recuerdos','Describe un paisaje y un recuerdo del viaje.','La durée expresa cuánto dura algo; prendre le ferry usa prendre.',[u12[10].id,u12[11].id],[u12[8].id,u12[9].id],[tr(u12[8],'Repasa «un paisaje».',u12[8].target),tr(u12[9],'Repasa «la duración».',u12[9].target),tr(u12[10],'Traduce «un recuerdo».',u12[10].target),mc(u12[11],u12[0].esp,u12[1].esp)])],exercises:[tr(u12[0],'Traduce «dirigirse a / ir a».',u12[0].target),tr(u12[1],'Traduce «llegar al destino».',u12[1].target),tr(u12[2],'Traduce «salir temprano».',u12[2].target),tr(u12[3],'Traduce «regresar tarde».',u12[3].target),mc(u12[4],u12[5].esp,u12[6].esp),mc(u12[5],u12[6].esp,u12[7].esp),mc(u12[6],u12[7].esp,u12[8].esp),fill(u12[0]),fill(u12[1]),fill(u12[8]),fill(u12[10]),order(u12[0]),order(u12[3]),order(u12[6]),order(u12[9])]};
-root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2['10-12']={units:[unit10,unit11,unit12]};
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};
+function completeFrenchA2LessonExercises(units) {
+  const types = ['mc', 'translate_es_target', 'fill', 'order'];
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
+      const words = ids.map(id => byId.get(id)).filter(Boolean);
+      for (const word of unit.vocab) {
+        if (words.length >= 4) break;
+        if (!words.some(item => item.id === word.id)) words.push(word);
+      }
+      if (!words.length) throw new Error(unit.id + ' ' + lesson.title + ': no vocabulary for lesson exercises');
+      const counts = Object.fromEntries(types.map(type => [type, exercises.filter(item => item.type === type).length]));
+      let added = 0;
+      while (exercises.length < 12 && added < 12) {
+        const type = types.slice().sort((a, b) => counts[a] - counts[b] || types.indexOf(a) - types.indexOf(b))[0];
+        const candidates = words.filter(word => !exercises.some(item => item.type === type && item.vocabId === word.id));
+        if (!candidates.length) {
+          counts[type] = 999;
+          if (types.every(item => counts[item] === 999)) break;
+          continue;
+        }
+        const word = candidates[0];
+        const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+        const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+        const sentence = word.ex || word.target;
+        const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+        const promptsByType = {
+          mc: 'Práctica A2: ¿qué significa «' + word.target + '»?',
+          translate_es_target: 'Traduce al francés la expresión «' + word.esp + '» en contexto.',
+          fill: 'Completa la expresión francesa correspondiente a «' + word.esp + '»: ___',
+          order: 'Reconstruye el ejemplo francés que expresa «' + word.esp + '».'
+        };
+        let prompt = promptsByType[type];
+        if (prompts.has(prompt)) prompt += ' (repaso de esta lección)';
+        if (prompts.has(prompt)) prompt += ' ' + word.id;
+        let exercise;
+        if (type === 'mc') {
+          exercise = {vocabId:word.id,type,prompt,options,answer:0,explanation:'Comprueba el significado del vocabulario trabajado en esta lección.'};
+        } else if (type === 'translate_es_target') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,answerLanguage:'fr',explanation:'Recupera la expresión francesa a partir de su significado en español.'};
+        } else if (type === 'fill') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con la forma francesa estudiada.'};
+        } else {
+          exercise = {vocabId:word.id,type,prompt,words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de esta lección.'};
+        }
+        exercises.push(exercise);
+        prompts.add(prompt);
+        counts[type]++;
+        added++;
+      }
+      if (exercises.length !== 12) {
+        throw new Error(unit.id + ' ' + lesson.title + ': expected 12 lesson exercises, got ' + exercises.length);
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA2LessonExercises([unit10,unit11,unit12]);
+root.GUARDI_CURRICULUM_BLOCKS.fr.A2['10-12']={units:[unit10,unit11,unit12]};
 })(typeof window!=='undefined'?window:globalThis);

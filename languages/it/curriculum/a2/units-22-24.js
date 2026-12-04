@@ -95,8 +95,83 @@ const u24=makeUnit(24,'Unidad 24: Proyecto integrado y repaso A2','Recoge inform
 ['Lección 4: Resumir y concluir','Prepara un resumen y una conclusión breve.','Riassunto es masculino; conclusione es femenino. La conclusión recoge la idea final.',[6,7,8],['it_a2_u22_v05']],
 ['Lección 5: Presentar el proyecto','Explica el tema principal, el trabajo en grupo y una respuesta detallada.','Tema principale y lavoro di gruppo permiten organizar una presentación; risposta dettagliata desarrolla una idea.',[9,10,11],['it_a2_u21_v01']]
 ]);
+
+function ensureItalianA2LessonPractice(units, previousUnits) {
+  const vocabById = new Map([...previousUnits, ...units].flatMap(unit => unit.vocab.map(word => [word.id, word])));
+  for (const unit of units) {
+    const introduced = new Set();
+    for (const [lessonIndex, lesson] of unit.lessons.entries()) {
+      const exercises = lesson.exercises || (lesson.exercises = []);
+      if (exercises.length > 12) throw new Error(unit.id + ' / ' + lesson.title + ': more than 12 authored lesson exercises.');
+      const existingPrompts = new Set(exercises.map(item => String(item.prompt || '').trim().toLocaleLowerCase('it')));
+      const ids = [...new Set([...introduced, ...(lesson.reviewVocabIds || []), ...(lesson.vocabIds || [])])];
+      const pool = ids.map(id => vocabById.get(id)).filter(word => word && word.target && word.esp && word.ex);
+      const generated = [];
+      const add = exercise => {
+        const prompt = String(exercise.prompt || '').trim().toLocaleLowerCase('it');
+        if (!prompt || existingPrompts.has(prompt)) return;
+        existingPrompts.add(prompt);
+        generated.push(exercise);
+      };
+      for (const [wordIndex, word] of pool.entries()) {
+        const otherWords = pool.filter(item => item.id !== word.id);
+        const meaningOptions = [...new Set([word.esp, ...otherWords.map(item => item.esp)])].slice(0, 3);
+        if (meaningOptions.length >= 2) {
+          const shift = (unit.unitNumber + lessonIndex + wordIndex) % meaningOptions.length;
+          const options = meaningOptions.slice(shift).concat(meaningOptions.slice(0, shift));
+          add({ vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.target + '» en italiano?', options, answer: options.indexOf(word.esp), explanation: 'Identifica el significado de una expresión ya presentada.' });
+        }
+        add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Escribe en italiano: «' + word.esp + '».', answer: word.target, answerLanguage: 'it', explanation: 'Recuperación activa del vocabulario.' });
+        const forms = [word.target, word.target.replace(/^(?:l['’]|il |lo |la |i |gli |le |un |uno |una )/i, '')].filter(Boolean);
+        let masked = word.ex;
+        let answer = word.target;
+        let found = false;
+        for (const form of forms) {
+          const index = masked.toLocaleLowerCase('it').indexOf(form.toLocaleLowerCase('it'));
+          if (index >= 0) {
+            masked = masked.slice(0, index) + '___' + masked.slice(index + form.length);
+            found = true;
+            break;
+          }
+        }
+        add({ vocabId: word.id, type: 'fill', prompt: found ? 'Completa la frase: ' + masked : 'Completa la expresión italiana: «___» (pista: ' + word.esp + ').', answer, acceptedAnswers: [answer], answerLanguage: 'it', explanation: found ? 'Recupera la expresión dentro de un contexto.' : 'Recupera la expresión italiana a partir de su significado.' });
+        const tokens = String(word.ex).trim().split(/\s+/);
+        if (tokens.length >= 2 && tokens.length <= 12) {
+          const scrambled = tokens.slice(1).concat(tokens[0]);
+          add({ vocabId: word.id, type: 'order', prompt: 'Reconstruye la frase italiana: «' + word.exEsp + '».', words: scrambled, correctOrder: tokens, explanation: 'Ordena los elementos para reconstruir una frase completa.' });
+        }
+        if (word.exEsp && word.exEsp !== word.esp) {
+          add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano la frase: «' + word.exEsp + '».', answer: word.ex, answerLanguage: 'it', explanation: 'Aplica el vocabulario en una situación contextualizada.' });
+          const contextOptions = [...new Set([word.exEsp, ...otherWords.map(item => item.exEsp).filter(Boolean)])].slice(0, 3);
+          if (contextOptions.length >= 2) {
+            const shift = (unit.unitNumber + lessonIndex + wordIndex + 1) % contextOptions.length;
+            const options = contextOptions.slice(shift).concat(contextOptions.slice(0, shift));
+            add({ vocabId: word.id, type: 'mc', prompt: '¿Qué comunica esta frase: «' + word.ex + '»?', options, answer: options.indexOf(word.exEsp), explanation: 'Interpreta el sentido de una frase ya trabajada.' });
+          }
+        }
+      }
+      if (exercises.length + generated.length < 12) {
+        throw new Error(unit.id + ' / ' + lesson.title + ': insufficient distinct contextual practice (' + exercises.length + ' existing, ' + generated.length + ' new).');
+      }
+      const selected = [];
+      for (const type of ['mc', 'order', 'translate_es_target', 'fill']) {
+        if (!exercises.some(item => item.type === type)) {
+          const index = generated.findIndex(item => item.type === type);
+          if (index >= 0) selected.push(generated.splice(index, 1)[0]);
+        }
+      }
+      exercises.push(...selected, ...generated.slice(0, Math.max(0, 12 - exercises.length - selected.length)));
+      if (exercises.length !== 12) throw new Error(unit.id + ' / ' + lesson.title + ': expected exactly 12 exercises, received ' + exercises.length + '.');
+      for (const id of lesson.vocabIds || []) introduced.add(id);
+    }
+  }
+}
+
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.it=root.GUARDI_CURRICULUM_BLOCKS.it||{};
 root.GUARDI_CURRICULUM_BLOCKS.it.A2=root.GUARDI_CURRICULUM_BLOCKS.it.A2||{};
-root.GUARDI_CURRICULUM_BLOCKS.it.A2['22-24']={units:[u22,u23,u24]};
+const currentUnits = [u22,u23,u24];
+const previousUnits = Object.values(root.GUARDI_CURRICULUM_BLOCKS.it.A2).flatMap(block => block.units || []);
+ensureItalianA2LessonPractice(currentUnits, previousUnits);
+root.GUARDI_CURRICULUM_BLOCKS.it.A2['22-24']={units:currentUnits};
 })(typeof window!=='undefined'?window:globalThis);

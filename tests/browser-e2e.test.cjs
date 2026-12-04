@@ -565,7 +565,7 @@ test('service worker upgrades an old installed cache without clearing local prog
   }
 });
 
-test('service worker serves the app after the network is disconnected', async () => {
+test('service worker serves all Italian/French curriculum levels and lessons offline', async () => {
   const { server, url } = await startServer();
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -601,6 +601,51 @@ test('service worker serves the app after the network is disconnected', async ()
       'the body font rule from styles.css must be applied offline');
     assert.equal(offlineStyles.backgroundColor, 'rgb(255, 255, 255)',
       'the active red-and-white theme background from styles.css must be applied offline');
+
+    const offlineCurricula = await page.evaluate(async () => {
+      const courses = [
+        ['it', 'A1', 24], ['it', 'A2', 24], ['it', 'B1', 50], ['it', 'B2', 50],
+        ['fr', 'A1', 24], ['fr', 'A2', 40], ['fr', 'B1', 50], ['fr', 'B2', 50]
+      ];
+      const loaded = [];
+      for (const [language, level, unitCount] of courses) {
+        const curriculum = await CurriculumLoader.loadUnits(
+          language,
+          level,
+          Array.from({ length: unitCount }, (_, index) => index + 1)
+        );
+        const invalidUnits = curriculum.units.filter(unit =>
+          !Array.isArray(unit.lessons) || unit.lessons.length !== 5
+        ).length;
+        const invalidLessons = curriculum.units.reduce((count, unit) =>
+          count + (unit.lessons || []).filter(lesson =>
+            !Array.isArray(lesson.exercises) || lesson.exercises.length !== 12
+          ).length, 0);
+        const exercises = curriculum.units.reduce((count, unit) =>
+          count + (unit.lessons || []).reduce((lessonCount, lesson) =>
+            lessonCount + (lesson.exercises || []).length, 0), 0);
+        loaded.push({
+          language,
+          level,
+          units: curriculum.units.length,
+          lessons: curriculum.units.reduce((count, unit) => count + (unit.lessons || []).length, 0),
+          exercises,
+          invalidUnits,
+          invalidLessons
+        });
+      }
+      return loaded;
+    });
+    assert.deepEqual(offlineCurricula.map(course => course.units), [24, 24, 50, 50, 24, 40, 50, 50],
+      'all Italian and French A1-B2 units must load from the service-worker cache offline');
+    assert.deepEqual(offlineCurricula.map(course => course.lessons), [120, 120, 250, 250, 120, 200, 250, 250],
+      'all Italian and French lessons must be reachable offline');
+    assert.deepEqual(offlineCurricula.map(course => course.exercises), [1440, 1440, 3000, 3000, 1440, 2400, 3000, 3000],
+      'all Italian and French lesson exercises must be reachable offline');
+    assert.deepEqual(offlineCurricula.map(course => course.invalidUnits), [0, 0, 0, 0, 0, 0, 0, 0],
+      'every offline unit must contain exactly five lessons');
+    assert.deepEqual(offlineCurricula.map(course => course.invalidLessons), [0, 0, 0, 0, 0, 0, 0, 0],
+      'every offline lesson must contain exactly twelve exercises');
   } finally {
     await context.setOffline(false);
     await context.close();
@@ -1119,7 +1164,7 @@ test('voice test plays a bundled recording when no Indonesian voice is installed
     const hash = crypto.createHash('sha1').update('terima kasih', 'utf8').digest('hex').slice(0, 12);
     assert.equal(result.utterances.length, 0);
     assert.deepEqual(result.played, ['./audio/id/' + hash + '.mp3']);
-    assert.match(result.status, /Probando una grabación Piper incluida/i);
+    assert.match(result.status, /Probando una grabación incluida/i);
   } finally {
     await context.close();
     await new Promise(resolve => server.close(resolve));
@@ -1323,7 +1368,7 @@ test('voice selector remains optional when no Indonesian device voice exists', a
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
     assert.equal(await page.locator('#audioVoiceSelect option').count(), 1);
     assert.equal(await page.locator('#audioVoiceSelect').inputValue(), 'auto');
-    assert.ok((await page.locator('#audioVoiceStatus').innerText()).includes('La app incluye grabaciones Piper para indonesio'));
+    assert.ok((await page.locator('#audioVoiceStatus').innerText()).includes('La app incluye grabaciones pregrabadas para indonesio'));
     await page.evaluate(() => AudioEngine.speak('frase sin grabación disponible'));
     await page.waitForFunction(() => document.getElementById('audioVoiceStatus').textContent.includes('El navegador intentará reproducir esta frase en indonesio'));
     assert.equal(await page.evaluate(() => AudioEngine.selectedVoice === null), true);

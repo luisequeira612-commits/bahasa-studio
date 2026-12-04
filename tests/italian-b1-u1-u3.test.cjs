@@ -72,3 +72,36 @@ test('Italian B1 manifest registers U1-U50 of a planned 50-unit level without en
  assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:50},(_,i)=>i+1));
  assert.ok(manifest.blocks.some(b=>b.id==='01-03'&&b.path.endsWith('units-01-03.js')));
 });
+
+const allB1Files=[
+ 'units-01-03.js','units-04-08.js','units-09-10.js','units-11-12.js','units-13-14.js',
+ 'units-15-16.js','units-17-18.js','units-19-20.js','units-21-22.js','units-23-24.js',
+ 'units-25-26.js','units-27-28.js','units-29-30.js','units-31-32.js','units-33-34.js',
+ 'units-35-36.js','units-37-38.js','units-39-40.js','units-41-42.js','units-43-44.js',
+ 'units-45-46.js','units-47-48.js','units-49-50.js'
+];
+test('Italian B1 has exactly twelve unique, varied exercises in all 250 lessons',()=>{
+ const blocks=loadLevel('b1',allB1Files);
+ const units=allB1Files.flatMap(file=>{
+  const match=file.match(/units-(\d+)-(\d+)/);
+  const id=String(Number(match[1])).padStart(2,'0')+'-'+String(Number(match[2])).padStart(2,'0');
+  return Array.from(blocks[id].units);
+ });
+ assert.equal(units.length,50);
+ let lessonsChecked=0;
+ for(const unit of units){
+  assert.equal(unit.lessons.length,5,unit.id);
+  const introduced=new Set();
+  for(const lesson of unit.lessons){
+   assert.equal(lesson.exercises.length,12,unit.id+' '+lesson.title);
+   const prompts=lesson.exercises.map(item=>String(item.prompt||'').trim().toLocaleLowerCase('it'));
+   assert.equal(new Set(prompts).size,12,unit.id+' '+lesson.title+' duplicate prompts');
+   assert.deepEqual([...new Set(lesson.exercises.map(item=>item.type))].sort(),['mc','order','translate_es_target','write'],unit.id+' '+lesson.title+' exercise types');
+   const allowed=new Set([...introduced,...(lesson.reviewVocabIds||[]),...(lesson.vocabIds||[])]);
+   for(const item of lesson.exercises)assert.ok(allowed.has(item.vocabId),unit.id+' '+lesson.title+' practices vocabulary before introduction: '+item.vocabId);
+   for(const id of lesson.vocabIds||[])introduced.add(id);
+   lessonsChecked++;
+  }
+ }
+ assert.equal(lessonsChecked,250);
+});

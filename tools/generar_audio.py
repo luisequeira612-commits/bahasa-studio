@@ -128,13 +128,25 @@ def render_kokoro_batch(pipeline, voice_name: str, jobs: list[dict]) -> None:
         sf.write(str(job["raw"]), np.concatenate(chunks), 24000)
 
 
-def encode(raw: Path, destination: Path) -> None:
+def audio_format_for_metadata(metadata: dict) -> str:
+    formats = metadata.get("formats") if isinstance(metadata, dict) else None
+    return "mp3" if formats == ["mp3"] else "opus"
+
+
+def encode(raw: Path, destination: Path, audio_format: str = "opus") -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if audio_format == "mp3":
+        codec_args = ["-c:a", "libmp3lame", "-b:a", "32k"]
+    elif audio_format == "opus":
+        codec_args = [
+            "-c:a", "libopus", "-b:a", "24k", "-vbr", "on",
+            "-application", "audio", "-frame_duration", "20", "-f", "ogg"
+        ]
+    else:
+        raise ValueError(f"Unsupported output audio format: {audio_format}")
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw),
-        "-ac", "1", "-ar", "24000", "-c:a", "libopus", "-b:a", "24k",
-        "-vbr", "on", "-application", "audio", "-frame_duration", "20",
-        "-f", "ogg", str(destination)
+        "-ac", "1", "-ar", "24000", *codec_args, str(destination)
     ], check=True)
 
 def sha256_file(path: Path) -> str:
@@ -234,6 +246,14 @@ def main() -> None:
     }
     can_reuse_version = previous_manifest.get("version") == 2
     voice_signatures = {code:{key:cfg.get(key) for key in ("engine","voice","repository","revision","model_path","lang_code")} for code,cfg in resolved.items()}
+    output_formats = {}
+    for code in active_codes:
+        metadata_path = ROOT / "audio" / (code if code != "id" else "") / "metadata.json"
+        try:
+            previous_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            previous_metadata = {}
+        output_formats[code] = audio_format_for_metadata(previous_metadata)
     models = {}
     kokoro_codes = [code for code in active_codes if resolved[code]["engine"] == "kokoro"]
     for code in active_codes:
@@ -256,7 +276,8 @@ def main() -> None:
             code = item["language"]
             cfg = config[code]
             digest = text_hash(item["text"])
-            relative = f"audio/{code}/{digest}.opus"
+            extension = output_formats[code]
+            relative = f"audio/{code}/{digest}.{extension}"
             destination = ROOT / relative
             previous_entry = previous_entries.get((code, digest), {})
             previous_entry_signature = previous_entry.get("voice_signature")
@@ -297,7 +318,7 @@ def main() -> None:
                 else:
                     render_kokoro_batch(kokoro_pipelines[code], resolved[code]["voice"], jobs)
                 for job in jobs:
-                    encode(job["raw"], job["destination"])
+                    encode(job["raw"], job["destination"], output_formats[code])
                     available_ids[code].add(job["destination"].stem)
                     generated_keys.add((code, job["destination"].stem))
                     generated += 1
@@ -346,7 +367,7 @@ def main() -> None:
             continue
         # During partial batches, keep unprocessed clips on disk. Cleanup is
         # safe only after every pending clip for this language has been generated.
-        expected_files = {entry["id"] + ".opus" for entry in language_entries}
+        expected_files = {Path(entry["file"]).name for entry in language_entries}
         language_dir = ROOT / "audio" / code
         if not remaining_pending.get(code):
             for pattern in ("*.mp3", "*.opus"):
@@ -357,7 +378,7 @@ def main() -> None:
         for entry in language_entries:
             audio_file = ROOT / entry["file"].removeprefix("./")
             if not audio_file.is_file():
-                raise RuntimeError(f"Falta el audio Opus generado: {audio_file}")
+                raise RuntimeError(f"Falta el archivo de audio generado: {audio_file}")
             audio_hashes[entry["id"]] = sha256_file(audio_file)
 
         if code == "id":
@@ -396,7 +417,7 @@ def main() -> None:
             model_license_url = "./audio/voices/" + code + "/MODEL_CARD"
             model_card = model_license_url
             model_attribution = selected_voice.get("attribution", "Piper voice model; consult MODEL_CARD for dataset attribution")
-        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":["opus"],"audio_hashes":audio_hashes})
+        metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":[output_formats[code]],"audio_hashes":audio_hashes})
         metadata_path.write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"

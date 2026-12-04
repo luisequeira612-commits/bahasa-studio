@@ -4,7 +4,7 @@ const v=(id,target,esp,ex)=>({id,target,esp,ex,verification:{status:'not_checked
 const tr=(w,prompt,answer)=>({vocabId:w.id,type:'translate_es_target',prompt,answer,answerLanguage:'fr',explanation:'Traduce al francés.'});
 const mc=(w)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa '+w.target+'?',options:[w.esp,'casa','agua'],answer:0,explanation:'Práctica de vocabulario.'});
 const fill=(w,prompt)=>({vocabId:w.id,type:'fill',prompt,answer:w.target,acceptedAnswers:[w.target],answerLanguage:'fr',explanation:'Completa con el término adecuado.'});
-const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?,;:]/g,'').split(' ');return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
+const order=(w,prompt,sentence)=>{const correctOrder=sentence.replace(/[.!?,;:]/g,'').trim().split(/\s+/).filter(Boolean);return {vocabId:w.id,type:'order',prompt,words:[...correctOrder].reverse(),correctOrder,explanation:'Ordena las palabras.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 function buildLessons(u,t,fillPrompt){return [
 lesson('Lección 1: '+t[0][0],t[0][1],t[0][2],u.slice(0,3).map(w=>w.id),[],[tr(u[0],'Traduce «'+u[0].esp+'».',u[0].target),mc(u[1]),tr(u[2],'Traduce «'+u[2].esp+'».',u[2].target)]),
@@ -102,5 +102,64 @@ const u24x=buildUnit(24,'Unidad 24: La semana y los próximos planes','Organiza 
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};
 root.GUARDI_CURRICULUM_BLOCKS.fr.A1=root.GUARDI_CURRICULUM_BLOCKS.fr.A1||{};
+
+function completeFrenchA1LessonExercises(units) {
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const lessonWords = (lesson.vocabIds || []).map(id => byId.get(id)).filter(Boolean);
+      const words = lessonWords.length ? lessonWords : unit.vocab.slice(0, 3);
+      const add = exercise => {
+        if (exercises.length < 12 && !prompts.has(exercise.prompt)) {
+          exercises.push(exercise);
+          prompts.add(exercise.prompt);
+        }
+      };
+      for (let variant = 0; variant < 4 && exercises.length < 12; variant++) {
+        for (const word of words) {
+          if (exercises.length >= 12) break;
+          const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+          const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+          const sentence = word.ex || word.target;
+          const sentenceEs = word.exEsp || word.esp;
+          const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+          const mcPrompts = [
+            '¿Qué significa «' + word.target + '»?',
+            'Selecciona el significado de «' + word.target + '».',
+            'En este vocabulario, «' + word.target + '» significa…',
+            'Identifica la traducción de «' + word.target + '».'
+          ];
+          const translatePrompts = [
+            'Traduce «' + word.esp + '» al francés.',
+            'Escribe en francés: «' + word.esp + '».',
+            'Pasa al francés la expresión «' + word.esp + '».',
+            '¿Cómo se dice «' + word.esp + '» en francés?'
+          ];
+          const fillPrompts = [
+            'Completa: «' + word.esp + '» en francés es ___.',
+            'Escribe el equivalente francés de «' + word.esp + '»: ___',
+            'Completa el vocabulario: «' + word.esp + '» → ___',
+            'La palabra francesa para «' + word.esp + '» es ___.'
+          ];
+          const orderPrompts = [
+            'Ordena las palabras del ejemplo de «' + word.target + '»: «' + sentenceEs + '».',
+            'Reconstruye la frase francesa para «' + sentenceEs + '».',
+            'Ordena la frase que expresa «' + sentenceEs + '».',
+            'Pon en orden el ejemplo: «' + sentenceEs + '».'
+          ];
+          add({vocabId:word.id,type:'mc',prompt:mcPrompts[variant],options,answer:0,explanation:'Comprueba el significado del vocabulario de esta lección.'});
+          add({vocabId:word.id,type:'translate_es_target',prompt:translatePrompts[variant],answer:word.target,answerLanguage:'fr',explanation:'Recupera la palabra francesa a partir de su significado.'});
+          add({vocabId:word.id,type:'fill',prompt:fillPrompts[variant],answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con el término francés estudiado.'});
+          add({vocabId:word.id,type:'order',prompt:orderPrompts[variant],words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de la lección.'});
+        }
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA1LessonExercises([u22x,u23x,u24x]);
 root.GUARDI_CURRICULUM_BLOCKS.fr.A1['22-24']={units:[u22x,u23x,u24x]};
 })(typeof window!=='undefined'?window:globalThis);

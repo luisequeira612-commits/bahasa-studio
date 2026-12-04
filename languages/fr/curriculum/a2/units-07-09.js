@@ -4,7 +4,7 @@ const v=(id,target,esp,ex,exEsp)=>({id,target,esp,ex,exEsp,verification:{status:
 const tr=(w,prompt,answer)=>({vocabId:w.id,type:'translate_es_target',prompt,answer,answerLanguage:'fr',explanation:'Traduce al francés.'});
 const mc=(w,d1,d2)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa «'+w.target+'»?',options:[w.esp,d1,d2],answer:0,explanation:'Práctica de vocabulario pendiente de revisión.'});
 const fill=(w)=>({vocabId:w.id,type:'fill',prompt:'Completa con la expresión francesa para «'+w.esp+'»: ___',answer:w.target,acceptedAnswers:[w.target],answerLanguage:'fr',explanation:'Completa con la expresión francesa adecuada.'});
-const order=(w)=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:w.id,type:'order',prompt:'Ordena: «'+w.ex+'»',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye la frase con los tokens disponibles.'};};
+const order=(w)=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').trim().split(/\s+/).filter(Boolean);return {vocabId:w.id,type:'order',prompt:'Ordena: «'+w.ex+'»',words:[...correctOrder].reverse(),correctOrder,explanation:'Construye la frase con los tokens disponibles.'};};
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 const u7=[
 v('fr_a2_u7_v01','la correspondance','la conexión / el transbordo','J\'ai une correspondance à Lyon.','Tengo una conexión en Lyon.'),
@@ -51,5 +51,68 @@ v('fr_a2_u9_v11','remplacer','reemplazar / cambiar','Nous devons remplacer la pi
 v('fr_a2_u9_v12','un appareil','un aparato / dispositivo','Cet appareil ne fonctionne plus.','Este aparato ya no funciona.')
 ];
 const unit9={unitNumber:9,id:'fr_a2_u9',title:'Problemas cotidianos y ayuda',desc:'Explica una avería, solicita asistencia y comprende soluciones sencillas.',grammar:'Ne...pas niega el verbo conjugado: ça ne fonctionne pas. Tomber en panne describe el momento en que un aparato o vehículo deja de funcionar; être en panne describe el estado. Pouvoir + infinitivo expresa posibilidad y l\'impératif permite instrucciones breves.',trap:'Distingue tomber en panne (averiarse) de être en panne (estar averiado); en la negación, ne precede al verbo y pas lo sigue.',vocab:u9,lessons:[lesson('Lección 1: Averías y bloqueos','Describe que un dispositivo o acceso ha dejado de funcionar.','Tomber en panne describe el cambio de estado; être bloqué describe un bloqueo.',[u9[0].id,u9[1].id,u9[2].id],[],[tr(u9[0],'Traduce «averiarse / estropearse».',u9[0].target),mc(u9[1],u9[2].esp,u9[3].esp),fill(u9[2])]),lesson('Lección 2: Explicar un problema técnico','Identifica y comunica un problema.','Un problème technique es masculino; signaler indica comunicarlo.',[u9[3].id,u9[4].id],[u9[0].id,u9[2].id],[tr(u9[0],'Repasa «averiarse / estropearse».',u9[0].target),tr(u9[2],'Repasa «un problema técnico».',u9[2].target),tr(u9[3],'Traduce «comunicar / reportar».',u9[3].target),mc(u9[4],u9[5].esp,u9[6].esp)]),lesson('Lección 3: Reparación y asistencia','Comprende quién puede reparar un aparato.','Réparer es reparar; le dépannage es el servicio de asistencia.',[u9[5].id,u9[6].id,u9[7].id],[u9[3].id,u9[4].id],[tr(u9[3],'Repasa «comunicar / reportar».',u9[3].target),tr(u9[4],'Repasa «reparar».',u9[4].target),tr(u9[5],'Traduce «la asistencia técnica / reparación».',u9[5].target),mc(u9[6],u9[7].esp,u9[8].esp),fill(u9[7])]),lesson('Lección 4: Pedir ayuda','Solicita asistencia de manera sencilla.','Demander de l\'aide se construye con de; pouvoir + infinitivo expresa posibilidad.',[u9[8].id,u9[9].id],[u9[5].id,u9[7].id],[tr(u9[5],'Repasa «la asistencia técnica / reparación».',u9[5].target),tr(u9[7],'Repasa «una avería».',u9[7].target),tr(u9[8],'Traduce «no funcionar».',u9[8].target),mc(u9[9],u9[10].esp,u9[11].esp)]),lesson('Lección 5: Comprobar y reemplazar','Explica acciones para resolver una avería.','Vérifier significa comprobar; remplacer significa sustituir; ne...pas niega el verbo.',[u9[10].id,u9[11].id],[u9[8].id,u9[9].id],[tr(u9[8],'Repasa «no funcionar».',u9[8].target),tr(u9[9],'Repasa «comprobar / revisar».',u9[9].target),tr(u9[10],'Traduce «reemplazar / cambiar».',u9[10].target),mc(u9[11],u9[0].esp,u9[1].esp)])],exercises:[tr(u9[0],'Traduce «averiarse / estropearse».',u9[0].target),tr(u9[1],'Traduce «estar atascado / bloqueado».',u9[1].target),tr(u9[2],'Traduce «un problema técnico».',u9[2].target),tr(u9[3],'Traduce «comunicar / reportar».',u9[3].target),mc(u9[4],u9[5].esp,u9[6].esp),mc(u9[5],u9[6].esp,u9[7].esp),mc(u9[6],u9[7].esp,u9[8].esp),fill(u9[0]),fill(u9[1]),fill(u9[8]),fill(u9[10]),order(u9[0]),order(u9[3]),order(u9[6]),order(u9[9])]};
-root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2['07-09']={units:[unit7,unit8,unit9]};
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS.fr=root.GUARDI_CURRICULUM_BLOCKS.fr||{};root.GUARDI_CURRICULUM_BLOCKS.fr.A2=root.GUARDI_CURRICULUM_BLOCKS.fr.A2||{};
+function completeFrenchA2LessonExercises(units) {
+  const types = ['mc', 'translate_es_target', 'fill', 'order'];
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || [])])];
+      const words = ids.map(id => byId.get(id)).filter(Boolean);
+      for (const word of unit.vocab) {
+        if (words.length >= 4) break;
+        if (!words.some(item => item.id === word.id)) words.push(word);
+      }
+      if (!words.length) throw new Error(unit.id + ' ' + lesson.title + ': no vocabulary for lesson exercises');
+      const counts = Object.fromEntries(types.map(type => [type, exercises.filter(item => item.type === type).length]));
+      let added = 0;
+      while (exercises.length < 12 && added < 12) {
+        const type = types.slice().sort((a, b) => counts[a] - counts[b] || types.indexOf(a) - types.indexOf(b))[0];
+        const candidates = words.filter(word => !exercises.some(item => item.type === type && item.vocabId === word.id));
+        if (!candidates.length) {
+          counts[type] = 999;
+          if (types.every(item => counts[item] === 999)) break;
+          continue;
+        }
+        const word = candidates[0];
+        const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+        const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+        const sentence = word.ex || word.target;
+        const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+        const promptsByType = {
+          mc: 'Práctica A2: ¿qué significa «' + word.target + '»?',
+          translate_es_target: 'Traduce al francés la expresión «' + word.esp + '» en contexto.',
+          fill: 'Completa la expresión francesa correspondiente a «' + word.esp + '»: ___',
+          order: 'Reconstruye el ejemplo francés que expresa «' + word.esp + '».'
+        };
+        let prompt = promptsByType[type];
+        if (prompts.has(prompt)) prompt += ' (repaso de esta lección)';
+        if (prompts.has(prompt)) prompt += ' ' + word.id;
+        let exercise;
+        if (type === 'mc') {
+          exercise = {vocabId:word.id,type,prompt,options,answer:0,explanation:'Comprueba el significado del vocabulario trabajado en esta lección.'};
+        } else if (type === 'translate_es_target') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,answerLanguage:'fr',explanation:'Recupera la expresión francesa a partir de su significado en español.'};
+        } else if (type === 'fill') {
+          exercise = {vocabId:word.id,type,prompt,answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con la forma francesa estudiada.'};
+        } else {
+          exercise = {vocabId:word.id,type,prompt,words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de esta lección.'};
+        }
+        exercises.push(exercise);
+        prompts.add(prompt);
+        counts[type]++;
+        added++;
+      }
+      if (exercises.length !== 12) {
+        throw new Error(unit.id + ' ' + lesson.title + ': expected 12 lesson exercises, got ' + exercises.length);
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA2LessonExercises([unit7,unit8,unit9]);
+root.GUARDI_CURRICULUM_BLOCKS.fr.A2['07-09']={units:[unit7,unit8,unit9]};
 })(typeof window!=='undefined'?window:globalThis);

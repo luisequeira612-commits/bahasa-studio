@@ -15,7 +15,25 @@ const make=(d)=>{
  const ord=i=>{const correctOrder=examples[i].fr.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:vocab[i].id,type:'order',prompt:'Ordena las palabras para expresar «'+vocab[i].esp+'».',words:[...correctOrder].reverse(),correctOrder,explanation:'Reconstruye una frase francesa coherente.'};};
  const wr=i=>({vocabId:vocab[i].id,type:'write',prompt:'Rédige une phrase qui emploie «'+vocab[i].target+'» dans une analyse nuancée.',hint:'Situe l’expression dans un raisonnement et précise sa portée.',modelAnswer:examples[i].fr+' Cette observation doit toutefois être replacée dans son contexte.',explanation:'Le modèle est une réponse possible; d’autres formulations correctes sont acceptées.'});
  const groups=[[0,1],[2,3],[4,5],[6,7],[8,9,10,11]],reviews=[[],[0],[2],[4],[6]];
- const lessons=groups.map((fresh,i)=>({title:'Leçon '+(i+1)+' : '+d.focus[i],objective:'Analyser '+d.focus[i].toLocaleLowerCase('fr')+' et mobiliser les expressions du thème avec précision.',grammar:d.grammar+' Focus : '+d.focus[i]+'.',vocabIds:fresh.map(k=>vocab[k].id),reviewVocabIds:reviews[i].map(k=>vocab[k].id),exercises:[tr(fresh[0]),mc(reviews[i][0]??fresh[1])]}));
+ const lessons=groups.map((fresh,i)=>{
+  const vocabIds=fresh.map(k=>vocab[k].id),reviewVocabIds=reviews[i].map(k=>vocab[k].id);
+  const pool=[...fresh,...reviews[i]],exercises=[];
+  const translatePrompts=['Traduce al francés la idea: ','Reformula en francés el contenido: ','Expresa en francés esta información: '];
+  const mcPrompts=['¿Qué expresa ','¿Cuál es la función contextual de ','Selecciona la interpretación de '];
+  const orderPrompts=['Ordena las palabras para expresar ','Reconstruye una frase que contenga ','Reorganiza los elementos para formular '];
+  const writePrompts=['Rédige une phrase qui emploie ','Formule une analyse nuancée avec ','Intègre l’expression '];
+  for(let j=0;j<12;j++){
+   const idx=pool[j%pool.length],mode=j%4,variation=Math.floor(j/4);
+   let exercise;
+   if(mode===0){exercise=tr(idx);exercise.prompt=translatePrompts[variation]+'«'+examples[idx].es+'».';}
+   else if(mode===1){exercise=mc(idx);exercise.prompt=mcPrompts[variation]+'«'+vocab[idx].target+'» dans ce contexte?';}
+   else if(mode===2){exercise=ord(idx);exercise.prompt=orderPrompts[variation]+'«'+vocab[idx].esp+'».';
+   }else{exercise=wr(idx);exercise.prompt=writePrompts[variation]+'«'+vocab[idx].target+'» dans une analyse nuancée.';}
+   exercises.push(exercise);
+  }
+  return {title:'Leçon '+(i+1)+' : '+d.focus[i],objective:'Analyser '+d.focus[i].toLocaleLowerCase('fr')+' et mobiliser les expressions du thème avec précision.',grammar:d.grammar+' Focus : '+d.focus[i]+'.',vocabIds,reviewVocabIds,exercises};
+ });
+
  const exercises=[tr(0),tr(1),tr(2),tr(3),mc(4),mc(5),mc(6),ord(7),ord(8),ord(9),wr(10),wr(11)];
  return {unitNumber:n,id:'fr_b2_u'+n,title:d.title,desc:d.desc,grammar:d.grammar,trap:d.trap,vocab,lessons,exercises};
 };

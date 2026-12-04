@@ -64,7 +64,7 @@ lesson('Lección 2: Estación y parada','Identifica lugares para tomar transport
 tr(u11[3].id,'Traduce «estación».','stazione'),mc(u11[4].id,'¿Qué significa fermata?',['parada','calle','hospital'],0),fill(u11[5].id,'Completa: L’___ è grande.','ospedale'),tr('it_a1_u7_v09','Traduce «día».','giorno')
 ]),
 lesson('Lección 3: Servicios de la ciudad','Localiza una farmacia y un supermercado.','Farmacia y banca son sustantivos femeninos; supermercato es masculino. L’apostrofo aparece en l’ospedale por elisión del artículo.',u11.slice(6,8).map(x=>x.id),[],[
-mc(u11[6].id,'¿Qué significa farmacia?',['farmacia','estación','parque'],0),tr(u11[7].id,'Traduce «supermercado».','supermercato'),fill(u11[6].id,'Completa: La ___ è aperta.','farmacia'),tr(u11[7].id,'Traduce «supermercado».','supermercato')
+mc(u11[6].id,'¿Qué significa farmacia?',['farmacia','estación','parque'],0),tr(u11[7].id,'Traduce «supermercado».','supermercato'),fill(u11[6].id,'Completa: La ___ è aperta.','farmacia'),mc(u11[7].id,'¿Qué palabra corresponde a «supermercado»?',['supermercato','farmacia','stazione'],0)
 ]),
 lesson('Lección 4: Lugares para visitar','Nombra un banco y espacios de ocio.','Banca significa banco; parco es parque y museo es museo. Il centro indica la zona central de una ciudad.',u11.slice(8,10).map(x=>x.id),['it_a1_u11_v01'],[
 tr(u11[8].id,'Traduce «banco».','banca'),mc(u11[9].id,'¿Qué significa parco?',['parque','museo','centro'],0),fill(u11[9].id,'Completa: Il ___ è bello.','parco'),tr(u11[0].id,'Traduce «ciudad».','città')
@@ -112,6 +112,75 @@ const unit12={unitNumber:12,id:'it_a1_u12',title:'Unidad 12: Transporte y direcc
 tr(u12[0].id,'Traduce «ir».','andare'),tr(u12[1].id,'Traduce «ir a pie».','andare a piedi'),tr(u12[2].id,'Traduce «autobús».','autobus'),tr(u12[3].id,'Traduce «tren».','treno'),tr(u12[4].id,'Traduce «billete».','biglietto'),tr(u12[5].id,'Traduce «salir / partir».','partire'),tr(u12[6].id,'Traduce «llegar».','arrivare'),tr(u12[7].id,'Traduce «derecha».','destra'),tr(u12[8].id,'Traduce «izquierda».','sinistra'),tr(u12[9].id,'Traduce «recto».','dritto'),tr(u12[10].id,'Traduce «cerca».','vicino'),tr(u12[11].id,'Traduce «lejos».','lontano'),order(u12[1].id,'Ordena: «Voy a pie al parque».',['a','Vado','piedi','al','parco'],['Vado','a','piedi','al','parco']),fill(u12[5].id,'Completa: Il treno ___ alle nove.','parte'),mc(u12[8].id,'¿Qué significa sinistra?',['izquierda','derecha','recto'],0)
 ]};
 
+
+
+function ensureItalianA1LessonPractice(units) {
+  const vocabById = new Map(units.flatMap(item => item.vocab.map(word => [word.id, word])));
+  const previouslyIntroduced = new Set();
+  for (const unit of units) {
+    for (const [lessonIndex, lesson] of unit.lessons.entries()) {
+      const exercises = lesson.exercises || (lesson.exercises = []);
+      if (exercises.length >= 12) continue;
+      const existingPrompts = new Set(exercises.map(item => String(item.prompt || '').trim().toLocaleLowerCase('it')));
+      const ids = [...new Set([...(lesson.vocabIds || []), ...(lesson.reviewVocabIds || []), ...previouslyIntroduced])];
+      const pool = ids.map(id => vocabById.get(id)).filter(Boolean);
+      const generated = [];
+      const add = exercise => {
+        const prompt = String(exercise.prompt || '').trim().toLocaleLowerCase('it');
+        if (!prompt || existingPrompts.has(prompt)) return;
+        existingPrompts.add(prompt);
+        generated.push(exercise);
+      };
+      for (const [wordIndex, word] of pool.entries()) {
+        const distractors = unit.vocab
+          .filter(item => item.id !== word.id && item.esp && item.esp !== word.esp)
+          .map(item => item.esp);
+        const uniqueDistractors = [...new Set(distractors)].slice(0, 2);
+        if (uniqueDistractors.length >= 2) {
+          const options = [word.esp, ...uniqueDistractors];
+          const shift = (unit.unitNumber + lessonIndex + wordIndex) % options.length;
+          const rotated = options.slice(shift).concat(options.slice(0, shift));
+          add({ vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.target + '»?', options: rotated, answer: rotated.indexOf(word.esp), explanation: 'Recupera el significado de la palabra en italiano.' });
+        }
+        add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano: «' + word.esp + '».', answer: word.target, answerLanguage: 'it', explanation: 'Recuperación activa de vocabulario.' });
+        const escaped = word.target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const expression = new RegExp(escaped, 'i');
+        if (word.ex && expression.test(word.ex)) {
+          const sentence = word.ex.replace(expression, '___');
+          add({ vocabId: word.id, type: 'fill', prompt: 'Completa la frase: ' + sentence, answer: word.target, acceptedAnswers: [word.target], answerLanguage: 'it', explanation: 'Recupera la forma italiana dentro de una frase.' });
+        }
+        const tokens = String(word.ex || '').trim().split(/\s+/);
+        if (tokens.length >= 2 && tokens.length <= 12) {
+          const scrambled = tokens.slice(1).concat(tokens[0]);
+          add({ vocabId: word.id, type: 'order', prompt: 'Ordena las palabras para reconstruir: «' + word.exEsp + '».', words: scrambled, correctOrder: tokens, explanation: 'Reconstruye una frase completa en italiano.' });
+        }
+        if (word.exEsp && word.ex && word.exEsp !== word.esp) {
+          add({ vocabId: word.id, type: 'translate_es_target', prompt: 'Traduce al italiano la frase: «' + word.exEsp + '».', answer: word.ex, answerLanguage: 'it', explanation: 'Aplica el vocabulario en un contexto completo.' });
+          const phraseOptions = [word.exEsp, ...unit.vocab.filter(item => item.id !== word.id && item.exEsp && item.exEsp !== word.exEsp).map(item => item.exEsp)];
+          const uniquePhraseOptions = [...new Set(phraseOptions)].slice(0, 3);
+          if (uniquePhraseOptions.length === 3) {
+            add({ vocabId: word.id, type: 'mc', prompt: '¿Qué comunica la frase «' + word.ex + '»?', options: uniquePhraseOptions, answer: 0, explanation: 'Interpreta el significado de una frase contextualizada.' });
+          }
+        }
+      }
+      if (exercises.length + generated.length < 12) {
+        throw new Error(unit.id + ' / ' + lesson.title + ': vocabulario disponible insuficiente para llegar a 12 ejercicios sin reutilización artificial.');
+      }
+      const selected = [];
+      for (const type of ['mc', 'order', 'translate_es_target', 'fill']) {
+        if (!exercises.some(item => item.type === type)) {
+          const index = generated.findIndex(item => item.type === type);
+          if (index >= 0) selected.push(generated.splice(index, 1)[0]);
+        }
+      }
+      exercises.push(...selected, ...generated.slice(0, Math.max(0, 12 - exercises.length - selected.length)));
+      if (exercises.length < 12) throw new Error(unit.id + ' / ' + lesson.title + ': could not reach 12 distinct exercises.');
+      for (const id of lesson.vocabIds || []) previouslyIntroduced.add(id);
+    }
+  }
+}
+
+ensureItalianA1LessonPractice([unit10, unit11, unit12]);
 root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};
 root.GUARDI_CURRICULUM_BLOCKS['it']=root.GUARDI_CURRICULUM_BLOCKS['it']||{};
 root.GUARDI_CURRICULUM_BLOCKS['it'].A1=root.GUARDI_CURRICULUM_BLOCKS['it'].A1||{};

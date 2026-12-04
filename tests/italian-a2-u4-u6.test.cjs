@@ -37,8 +37,16 @@ test('Italian A2 U4-U6 have five explicit lessons and 15 unit exercises', () => 
 
     for (const [index, currentLesson] of unit.lessons.entries()) {
       assert.ok(currentLesson.title && currentLesson.objective && currentLesson.grammar);
-      assert.ok(currentLesson.exercises.length >= 3,
-        unit.id + ' lesson ' + (index + 1) + ' needs active practice');
+      assert.equal(currentLesson.exercises.length, 12,
+        unit.id + ' lesson ' + (index + 1) + ' must have exactly 12 exercises');
+      const promptKeys = currentLesson.exercises.map(exercise => String(exercise.prompt || '').trim().toLocaleLowerCase('it'));
+      assert.equal(new Set(promptKeys).size, promptKeys.length,
+        unit.id + ' lesson ' + (index + 1) + ' must not repeat exercise prompts');
+      assert.deepEqual(
+        [...new Set(currentLesson.exercises.map(exercise => exercise.type))].sort(),
+        ['fill', 'mc', 'order', 'translate_es_target'],
+        unit.id + ' lesson ' + (index + 1) + ' must use four practice types'
+      );
       for (const id of currentLesson.vocabIds || []) {
         assert.ok(vocabIds.has(id), unit.id + ' introduces unknown vocabulary ' + id);
         assert.ok(!introduced.has(id), unit.id + ' introduces vocabulary more than once: ' + id);

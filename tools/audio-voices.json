@@ -25,12 +25,12 @@
     "locale": "it-IT",
     "name": "Italiano",
     "engine": "piper",
-    "model": "it_IT-riccardo-x_low",
+    "model": "it_IT-paola-medium",
     "repository": "rhasspy/piper-voices",
-    "model_path": "it/it_IT/riccardo/x_low",
+    "model_path": "it/it_IT/paola/medium",
     "audio_path": "./audio/it/",
-    "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-    "attribution": "Piper Italian Riccardo voice"
+    "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+    "attribution": "Piper Italian Paola voice"
   },
   "fr": {
     "locale": "fr-FR",
@@ -41,7 +41,7 @@
     "model_path": "fr/fr_FR/upmc/medium",
     "audio_path": "./audio/fr/",
     "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-    "attribution": "Piper French UPMC voice"
+    "attribution": "Piper French UPMC voice candidate; bundled audio uses Kokoro SIWIS"
   },
   "de": {
     "locale": "de-DE",

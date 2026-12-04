@@ -39,5 +39,64 @@ const u3Lessons=[lesson('Lección 1: La familia','Reconoce famille y los familia
 const unit1={unitNumber:1,id:'fr_a1_u1',title:'Unidad 1: Saludos y primeras interacciones',desc:'Saluda, se despide, pide con cortesía y construye intercambios básicos con je, tu y être.',grammar:'Bonjour, salut y bonsoir cubren saludos frecuentes; je/tu y être permiten presentaciones mínimas.',trap:{title:'Salut no equivale siempre a un registro neutro',detail:'Salut es informal y puede servir para saludar o despedirse. En situaciones formales, bonjour y au revoir son opciones más seguras.'},vocab:u1,lessons:u1Lessons,exercises:[mc(u1[0].id,'¿Qué significa bonjour?',['hola / buenos días','adiós','gracias'],0),mc(u1[1].id,'¿Cuál es informal?',['bonjour','salut','bonsoir'],1),tr(u1[2].id,'Traduce «buenas tardes».','bonsoir'),tr(u1[3].id,'Traduce «adiós».','au revoir'),mc(u1[4].id,'¿Qué significa merci?',['gracias','por favor','perdón'],0),mc(u1[5].id,'¿Qué respondes a merci?',['de rien','bonjour','au revoir'],0),tr(u1[6].id,'Traduce «por favor».','s’il vous plaît'),mc(u1[7].id,'¿Qué significa excusez-moi?',['disculpe / perdón','de nada','buenos días'],0),mc(u1[8].id,'¿Qué significa je?',['yo','tú','él'],0),mc(u1[9].id,'¿Qué significa tu?',['yo','tú','ella'],1),fill(u1[10].id,'Completa: Je ___ Luis.','suis'),fill(u1[11].id,'Completa: Ça ___ bien.','va'),order(u1[11].id,'Ordena: «¿Qué tal?».',['va','Ça'],['Ça','va']),order(u1[8].id,'Ordena: «Yo soy Luis».',['Luis','suis','Je'],['Je','suis','Luis']),tr(u1[0].id,'Traduce «hola».','bonjour')]};
 const unit2={unitNumber:2,id:'fr_a1_u2',title:'Unidad 2: Nombre, origen y residencia',desc:'Pregunta el nombre, expresa de dónde vienes y di dónde vives.',grammar:'Comment tu t’appelles? pregunta el nombre; venir expresa origen y habiter + à expresa residencia en una ciudad.',trap:{title:'D’où y où no cumplen la misma función',detail:'D’où pregunta procedencia («de dónde»); à indica destino o residencia en una ciudad en estos ejemplos.'},vocab:u2,lessons:u2Lessons,exercises:[mc(u2[2].id,'¿Qué significa comment?',['cómo','dónde','quién'],0),fill(u2[1].id,'Completa: Je ___ appelle Luis.','m’appelle'),tr(u2[3].id,'Traduce «nombre».','nom'),tr(u2[4].id,'Traduce «nombre de pila».','prénom'),tr(u2[5].id,'Traduce «de dónde».','d’où'),fill(u2[6].id,'Completa: Je ___ du Nicaragua.','viens'),tr(u2[7].id,'Traduce «vivir / residir».','habiter'),fill(u2[7].id,'Completa: J’___ à Managua.','habite'),fill(u2[8].id,'Completa: J’habite ___ Managua.','à'),fill(u2[9].id,'Completa: Je vis ___ France.','en'),mc(u2[10].id,'¿Qué significa ville?',['ciudad','país','familia'],0),mc(u2[11].id,'¿Qué significa pays?',['nombre','país','ciudad'],1),order(u2[2].id,'Ordena: «¿Cómo te llamas?».',['t’appelles','Comment','tu'],['Comment','tu','t’appelles']),order(u2[8].id,'Ordena: «Vivo en Managua».',['Managua','habite','J’','à'],['J’','habite','à','Managua'])]};
 const unit3={unitNumber:3,id:'fr_a1_u3',title:'Unidad 3: La familia y los posesivos',desc:'Habla de familiares cercanos y usa mon, ma y mes para describir tu familia.',grammar:'Mon acompaña sustantivos masculinos singulares, ma femeninos singulares y mes sustantivos plurales.',trap:{title:'El posesivo depende del sustantivo',detail:'Mon frère, ma sœur y mes parents muestran tres formas que deben aprenderse con el género y el número del sustantivo.'},vocab:u3,lessons:u3Lessons,exercises:[mc(u3[0].id,'¿Qué significa famille?',['familia','padre','hermana'],0),tr(u3[1].id,'Traduce «madre».','mère'),tr(u3[2].id,'Traduce «padre».','père'),tr(u3[3].id,'Traduce «hermano».','frère'),tr(u3[4].id,'Traduce «hermana».','sœur'),mc(u3[5].id,'¿Qué significa enfant?',['hijo / hija, niño / niña según contexto','padre','hermano'],0),tr(u3[6].id,'Traduce «hijo».','fils'),tr(u3[7].id,'Traduce «hija».','fille'),mc(u3[8].id,'¿Qué completa «___ frère»?',['mon','ma','mes'],0),mc(u3[9].id,'¿Qué completa «___ sœur»?',['mon','ma','mes'],1),mc(u3[10].id,'¿Qué significa mes?',['mi','mis','mío'],1),tr(u3[11].id,'Traduce «padres».','parents'),order(u3[8].id,'Ordena: «Mi hermano está aquí».',['frère','ici','Mon','est'],['Mon','frère','est','ici']),fill(u3[11].id,'Completa: Mes ___ sont ici.','parents')]};
-root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS['fr']=root.GUARDI_CURRICULUM_BLOCKS['fr']||{};root.GUARDI_CURRICULUM_BLOCKS['fr'].A1=root.GUARDI_CURRICULUM_BLOCKS['fr'].A1||{};root.GUARDI_CURRICULUM_BLOCKS['fr'].A1['01-03']={units:[unit1,unit2,unit3]};
+root.GUARDI_CURRICULUM_BLOCKS=root.GUARDI_CURRICULUM_BLOCKS||{};root.GUARDI_CURRICULUM_BLOCKS['fr']=root.GUARDI_CURRICULUM_BLOCKS['fr']||{};root.GUARDI_CURRICULUM_BLOCKS['fr'].A1=root.GUARDI_CURRICULUM_BLOCKS['fr'].A1||{};
+function completeFrenchA1LessonExercises(units) {
+  for (const unit of units) {
+    const byId = new Map(unit.vocab.map(word => [word.id, word]));
+    for (const lesson of unit.lessons || []) {
+      const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+      const prompts = new Set(exercises.map(exercise => exercise.prompt));
+      const lessonWords = (lesson.vocabIds || []).map(id => byId.get(id)).filter(Boolean);
+      const words = lessonWords.length ? lessonWords : unit.vocab.slice(0, 3);
+      const add = exercise => {
+        if (exercises.length < 12 && !prompts.has(exercise.prompt)) {
+          exercises.push(exercise);
+          prompts.add(exercise.prompt);
+        }
+      };
+      for (let variant = 0; variant < 4 && exercises.length < 12; variant++) {
+        for (const word of words) {
+          if (exercises.length >= 12) break;
+          const distractors = unit.vocab.filter(item => item.id !== word.id && item.esp !== word.esp);
+          const options = [word.esp, distractors[0]?.esp || 'otra expresión', distractors[1]?.esp || 'otra palabra'];
+          const sentence = word.ex || word.target;
+          const sentenceEs = word.exEsp || word.esp;
+          const tokens = sentence.replace(/[.!?¿¡]/g, '').trim().split(/\s+/).filter(Boolean);
+          const mcPrompts = [
+            '¿Qué significa «' + word.target + '»?',
+            'Selecciona el significado de «' + word.target + '».',
+            'En este vocabulario, «' + word.target + '» significa…',
+            'Identifica la traducción de «' + word.target + '».'
+          ];
+          const translatePrompts = [
+            'Traduce «' + word.esp + '» al francés.',
+            'Escribe en francés: «' + word.esp + '».',
+            'Pasa al francés la expresión «' + word.esp + '».',
+            '¿Cómo se dice «' + word.esp + '» en francés?'
+          ];
+          const fillPrompts = [
+            'Completa: «' + word.esp + '» en francés es ___.',
+            'Escribe el equivalente francés de «' + word.esp + '»: ___',
+            'Completa el vocabulario: «' + word.esp + '» → ___',
+            'La palabra francesa para «' + word.esp + '» es ___.'
+          ];
+          const orderPrompts = [
+            'Ordena las palabras del ejemplo de «' + word.target + '»: «' + sentenceEs + '».',
+            'Reconstruye la frase francesa para «' + sentenceEs + '».',
+            'Ordena la frase que expresa «' + sentenceEs + '».',
+            'Pon en orden el ejemplo: «' + sentenceEs + '».'
+          ];
+          add({vocabId:word.id,type:'mc',prompt:mcPrompts[variant],options,answer:0,explanation:'Comprueba el significado del vocabulario de esta lección.'});
+          add({vocabId:word.id,type:'translate_es_target',prompt:translatePrompts[variant],answer:word.target,answerLanguage:'fr',explanation:'Recupera la palabra francesa a partir de su significado.'});
+          add({vocabId:word.id,type:'fill',prompt:fillPrompts[variant],answer:word.target,acceptedAnswers:[word.target],answerLanguage:'fr',explanation:'Completa con el término francés estudiado.'});
+          add({vocabId:word.id,type:'order',prompt:orderPrompts[variant],words:tokens.slice().reverse(),correctOrder:tokens,explanation:'Reconstruye el ejemplo francés de la lección.'});
+        }
+      }
+      lesson.exercises = exercises;
+    }
+  }
+}
+
+completeFrenchA1LessonExercises([unit1,unit2,unit3]);
+root.GUARDI_CURRICULUM_BLOCKS['fr'].A1['01-03']={units:[unit1,unit2,unit3]};
 })(typeof window!=='undefined'?window:globalThis);

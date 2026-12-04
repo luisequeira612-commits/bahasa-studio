@@ -13,11 +13,11 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
 | Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
-| Francés | En desarrollo; el currículo B1 sigue en borrador y el idioma no está habilitado |
-| Italiano | En preparación; no habilitado como curso publicado |
+| Francés | En preparación: currículo A1–B2 y audio Opus; revisión de publicación pendiente |
+| Italiano | En preparación: currículo A1–B2 y audio Opus; revisión de publicación pendiente |
 | Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
 
-La lista anterior describe el estado del proyecto, no una promesa de fecha de publicación. No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
+Italiano y francés ya tienen sus cuatro niveles estructurados, cinco lecciones por unidad y exactamente 12 ejercicios por lección. Sus inventarios Opus tienen archivos y hashes SHA-256 comprobados automáticamente. Aún no se publican: falta completar la revisión lingüística/editorial y la validación final de descarga y uso offline en navegador móvil. El service worker ya precarga los índices y todos los bloques de italiano y francés; la suite de regresión comprueba que no falte ninguno. La prueba de audio compara el inventario con todos los textos de los currículos y verifica los archivos Opus y sus hashes. El vocabulario continúa `not_checked`; no se afirma revisión nativa ni certificación MCER/DELF. El audio es sintético.
 
 ## Qué ofrece la aplicación
 
@@ -25,7 +25,7 @@ La lista anterior describe el estado del proyecto, no una promesa de fecha de pu
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio sintético pregenerado para indonesio y portugués brasileño; inglés estadounidense se ofrece sin audio.
+- Audio sintético pregenerado para indonesio y portugués brasileño; los inventarios Opus de italiano y francés están técnicamente verificados, pero sus cursos siguen sin publicarse.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

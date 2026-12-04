@@ -23,7 +23,7 @@ v('de_a1_u1_v10','ja','sí','Ja.','Sí.'),
 v('de_a1_u1_v11','nein','no','Nein.','No.'),
 v('de_a1_u1_v12','der Morgen, die Morgen','la mañana, las mañanas','Guten Morgen!','¡Buenos días!'),
 v('de_a1_u1_v13','der Tag, die Tage','el día, los días','Guten Tag!','¡Buen día!'),
-v('de_a1_u1_v14','der Abend, die Abende','la tarde-noche, las tardes-noches','Guten Abend!','¡Buenas tardes!'),
+v('de_a1_u1_v14','der Abend, die Abende','la tarde, las tardes (al anochecer)','Guten Abend!','¡Buenas tardes!'),
 v('de_a1_u1_v15','die Nacht, die Nächte','la noche, las noches','Gute Nacht!','¡Buenas noches!')
 ];
 

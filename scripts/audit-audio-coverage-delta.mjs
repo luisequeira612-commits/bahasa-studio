@@ -35,7 +35,8 @@ for (const language of languages) {
 
   for (const entry of expected) {
     const existing = current.get(entry.id);
-    const file = entry.file || `./audio/${language}/${entry.id}.opus`;
+    const extension = (metadata.formats || []).includes('opus') ? '.opus' : '.mp3';
+    const file = entry.file || `./audio/${language}/${entry.id}${extension}`;
     let fileExists = true;
     try { await access(path.join(root, file.replace(/^\.\//, ''))); }
     catch { fileExists = false; }

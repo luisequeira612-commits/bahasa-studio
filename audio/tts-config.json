@@ -64,5 +64,11 @@
         "attribution": "SIWIS CC BY 4.0 and hifi_tts_92 base CC BY 4.0; preserve attribution."
       }
     }
-  }
+  },
+  "output_formats": {
+    "pt-BR": "opus"
+  },
+  "preserve_legacy_formats": [
+    "pt-BR"
+  ]
 }

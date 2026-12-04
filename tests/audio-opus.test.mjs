@@ -146,7 +146,8 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without cha
   const generator = await read('tools/generar_audio.py');
   const whisper = await read('scripts/review_multilingual_audio_whisper.py');
   assert.match(generator, /"-c:a", "libopus", "-b:a", "24k"/);
-  assert.match(generator, /"-f", "ogg", str\(destination\)/);
+  assert.match(generator, /"-f", "ogg"/);
+  assert.match(generator, /\*codec_args, str\(destination\)/);
   assert.match(generator, /relative = f"audio\\/\\{code\\}\\/\\{digest\\}\\.\\{extension\\}"/);
   assert.match(generator, /"formats":\\[output_formats\\[code\\]\\]/);
   assert.match(generator, /args\.language or \["en", "it", "fr"\]/);

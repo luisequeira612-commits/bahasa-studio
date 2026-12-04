@@ -1,4 +1,4 @@
-name: Audio integrity subtest 5 diagnostic
+name: Audio manifest stage diagnostic
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   diagnose:
-    name: Isolated multilingual manifest coverage test
+    name: Isolated manifest stage memory profile
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -25,66 +25,95 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run only subtest 5 with process diagnostics
+      - name: Instrument exporter in runner temp copy
         shell: bash
         run: |
           set -Eeuo pipefail
-          mkdir -p artifacts/audio-integrity-diagnostic
-          log="artifacts/audio-integrity-diagnostic/subtest5.log"
-          exec > >(tee -a "$log") 2>&1
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          const sourcePath = 'scripts/export-audio-manifest.mjs';
+          let source = await readFile(sourcePath, 'utf8');
+          const inject = (needle, replacement, label) => {
+            if (!source.includes(needle)) throw new Error('Instrumentation anchor missing: ' + label);
+            source = source.replace(needle, replacement);
+          };
+          inject(
+            "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');",
+            "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\n" +
+            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\\n'); }",
+            'memory helper'
+          );
+          inject(
+            'async function buildAllLanguageManifest() {',
+            "async function buildAllLanguageManifest() {\n  memoryMark('all-languages:start');",
+            'all languages start'
+          );
+          inject(
+            '  const idManifest = await buildManifest({ includeInteractive: true, includeB2: true });',
+            "  memoryMark('indonesian:before-build');\n  const idManifest = await buildManifest({ includeInteractive: true, includeB2: true });\n  memoryMark('indonesian:after-build', String(idManifest.length));",
+            'Indonesian build'
+          );
+          inject(
+            '    const levels = await loadLocalizedLevels(language.code, language.curriculum);',
+            "    memoryMark(language.code + ':before-load');\n    const levels = await loadLocalizedLevels(language.code, language.curriculum);\n    memoryMark(language.code + ':after-load', String(levels.reduce((n, level) => n + level.units.length, 0)));",
+            'localized load'
+          );
+          inject(
+            '    for (const level of levels) collectLocalizedLevel(level, language.code, entries);',
+            "    for (const level of levels) { memoryMark(language.code + '/' + level.id + ':before-collect', String(entries.size)); collectLocalizedLevel(level, language.code, entries); memoryMark(language.code + '/' + level.id + ':after-collect', String(entries.size)); }",
+            'localized collect'
+          );
+          inject(
+            '  for (const entry of entries.values()) {',
+            "  memoryMark('all-languages:before-finalize', String(entries.size));\n  for (const entry of entries.values()) {",
+            'finalize'
+          );
+          inject(
+            '  const manifest = allLanguages ? await buildAllLanguageManifest() : await buildManifest({ includeInteractive, includeB2 });',
+            "  memoryMark('main:before-build');\n  const manifest = allLanguages ? await buildAllLanguageManifest() : await buildManifest({ includeInteractive, includeB2 });\n  memoryMark('main:after-build', String(manifest.length));",
+            'main build'
+          );
+          await writeFile('scripts/.audio-manifest-stage-diagnostic.mjs', source);
+          NODE
 
-          heartbeat_pid=""
-          finish() {
+      - name: Run stage-by-stage export with heartbeat
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p artifacts/audio-manifest-stage-diagnostic
+          log="artifacts/audio-manifest-stage-diagnostic/stages.log"
+          exec > >(tee -a "$log") 2>&1
+          cleanup() {
             status=$?
-            echo "=== EXIT $(date -u --iso-8601=seconds) ==="
-            echo "shell_exit_code=$status"
-            if [ -n "$heartbeat_pid" ]; then
-              kill "$heartbeat_pid" 2>/dev/null || true
-              wait "$heartbeat_pid" 2>/dev/null || true
-            fi
-            echo "=== FINAL PROCESS SNAPSHOT ==="
-            ps -eo pid,ppid,stat,etime,rss,cmd | grep -E 'node|export-audio' || true
-            echo "=== FINAL CGROUP MEMORY EVENTS ==="
+            kill "${heartbeat_pid:-}" 2>/dev/null || true
+            wait "${heartbeat_pid:-}" 2>/dev/null || true
+            rm -f scripts/.audio-manifest-stage-diagnostic.mjs
+            echo "diagnostic_exit_code=$status"
             cat /sys/fs/cgroup/memory.events 2>/dev/null || true
           }
-          trap finish EXIT
-
+          trap cleanup EXIT
+          echo "commit=$(git rev-parse HEAD)"
           echo "started_at=$(date -u --iso-8601=seconds)"
-          echo "runner_name=${RUNNER_NAME:-unknown}"
-          echo "runner_os=${RUNNER_OS:-unknown}"
-          echo "node_version=$(node --version)"
-          echo "shell_pid=$$"
           echo "=== INITIAL MEMORY EVENTS ==="
           cat /sys/fs/cgroup/memory.events 2>/dev/null || true
-
           (
             while true; do
               sleep 5
               echo "=== HEARTBEAT $(date -u --iso-8601=seconds) ==="
-              ps -eo pid,ppid,stat,etime,rss,cmd | grep -E 'node|export-audio' || true
+              ps -eo pid,ppid,stat,etime,rss,cmd | grep -E 'node|audio-manifest-stage' || true
               cat /sys/fs/cgroup/memory.events 2>/dev/null || true
             done
           ) &
           heartbeat_pid=$!
-
-          echo "=== RUNNING ONLY SUBTEST 5 ==="
-          set +e
-          timeout --signal=TERM --kill-after=30s 5m \
-            node --test \
-            --test-name-pattern='^multilingual audio manifest exactly covers every current curriculum text$' \
-            tests/audio-opus.test.mjs
-          test_status=$?
-          set -e
-
-          echo "test_exit_code=$test_status"
+          timeout --signal=TERM --kill-after=20s 5m node scripts/.audio-manifest-stage-diagnostic.mjs --all-languages --output "$RUNNER_TEMP/manifest-diagnostic.json"
           echo "finished_at=$(date -u --iso-8601=seconds)"
-          exit "$test_status"
+          ls -lh "$RUNNER_TEMP/manifest-diagnostic.json"
 
-      - name: Upload diagnostic logs
+      - name: Upload stage diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: audio-integrity-subtest5-diagnostic
-          path: artifacts/audio-integrity-diagnostic/
+          name: audio-manifest-stage-diagnostic
+          path: artifacts/audio-manifest-stage-diagnostic/
           if-no-files-found: warn
           retention-days: 14

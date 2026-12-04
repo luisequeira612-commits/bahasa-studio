@@ -181,7 +181,7 @@ jobs:
           await writeFile('tests/.audio-opus-stage-diagnostic.test.mjs', source);
           NODE
           set +e
-          timeout --signal=TERM --kill-after=20s 5m node --test --test-reporter=tap --test-name-pattern='^(tests/\.audio-opus-stage-diagnostic\.test\.mjs|multilingual audio manifest exactly covers every current curriculum text)$' tests/.audio-opus-stage-diagnostic.test.mjs 2>&1 | tee "$log"
+          timeout --signal=TERM --kill-after=20s 5m node --test --test-reporter=tap --test-name-pattern='multilingual audio manifest exactly covers every current curriculum text' tests/.audio-opus-stage-diagnostic.test.mjs 2>&1 | tee "$log"
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -ne 0 ]; then exit "$status"; fi

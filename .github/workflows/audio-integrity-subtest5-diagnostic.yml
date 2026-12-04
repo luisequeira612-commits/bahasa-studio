@@ -1,0 +1,88 @@
+name: Audio integrity subtest 5 diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    name: Isolated multilingual manifest coverage test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out diagnostic branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run only subtest 5 with process diagnostics
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p artifacts/audio-integrity-diagnostic
+          log="artifacts/audio-integrity-diagnostic/subtest5.log"
+          exec > >(tee -a "$log") 2>&1
+
+          heartbeat_pid=""
+          finish() {
+            status=$?
+            echo "=== EXIT $(date -u --iso-8601=seconds) ==="
+            echo "shell_exit_code=$status"
+            if [ -n "$heartbeat_pid" ]; then
+              kill "$heartbeat_pid" 2>/dev/null || true
+              wait "$heartbeat_pid" 2>/dev/null || true
+            fi
+            echo "=== FINAL PROCESS SNAPSHOT ==="
+            ps -eo pid,ppid,stat,etime,rss,cmd | grep -E 'node|export-audio' || true
+            echo "=== FINAL CGROUP MEMORY EVENTS ==="
+            cat /sys/fs/cgroup/memory.events 2>/dev/null || true
+          }
+          trap finish EXIT
+
+          echo "started_at=$(date -u --iso-8601=seconds)"
+          echo "runner_name=${RUNNER_NAME:-unknown}"
+          echo "runner_os=${RUNNER_OS:-unknown}"
+          echo "node_version=$(node --version)"
+          echo "shell_pid=$$"
+          echo "=== INITIAL MEMORY EVENTS ==="
+          cat /sys/fs/cgroup/memory.events 2>/dev/null || true
+
+          (
+            while true; do
+              sleep 5
+              echo "=== HEARTBEAT $(date -u --iso-8601=seconds) ==="
+              ps -eo pid,ppid,stat,etime,rss,cmd | grep -E 'node|export-audio' || true
+              cat /sys/fs/cgroup/memory.events 2>/dev/null || true
+            done
+          ) &
+          heartbeat_pid=$!
+
+          echo "=== RUNNING ONLY SUBTEST 5 ==="
+          set +e
+          timeout --signal=TERM --kill-after=30s 5m \
+            node --test \
+            --test-name-pattern='^multilingual audio manifest exactly covers every current curriculum text$' \
+            tests/audio-opus.test.mjs
+          test_status=$?
+          set -e
+
+          echo "test_exit_code=$test_status"
+          echo "finished_at=$(date -u --iso-8601=seconds)"
+          exit "$test_status"
+
+      - name: Upload diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-integrity-subtest5-diagnostic
+          path: artifacts/audio-integrity-diagnostic/
+          if-no-files-found: warn
+          retention-days: 14

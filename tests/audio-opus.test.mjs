@@ -43,13 +43,13 @@ function runAudioManifestExporter(output, timeoutMs = 110000) {
     child.once('error', (error) => {
       clearTimeout(timer);
       clearTimeout(forceKillTimer);
-      reject(new Error('Audio manifest exporter failed to start: ' + error.message + '\\n' + stderr + stdout));
+      reject(new Error('Audio manifest exporter failed to start: ' + error.message + '\n' + stderr + stdout));
     });
     child.once('close', (status, signal) => {
       clearTimeout(timer);
       clearTimeout(forceKillTimer);
       if (timedOut) {
-        reject(new Error('Audio manifest export exceeded ' + timeoutMs + ' ms; last output:\\n' + stdout + stderr));
+        reject(new Error('Audio manifest export exceeded ' + timeoutMs + ' ms; last output:\n' + stdout + stderr));
         return;
       }
       resolve({ status, signal, stdout, stderr });

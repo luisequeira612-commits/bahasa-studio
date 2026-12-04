@@ -40,7 +40,7 @@ jobs:
           inject(
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');",
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\n" +
-            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\n'); }",
+            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); console.log('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra); }",
             'memory helper'
           );
           inject(
@@ -164,18 +164,20 @@ jobs:
             'committed parse'
           );
           inject(
-            "    const project = (entries) => entries.map((entry) => ({",
-            "    memoryMark('before-project-function');\n    const project = (entries) => entries.map((entry) => ({",
-            'project start'
+            "    const indexByKey = (entries, label) => {",
+            "    memoryMark('before-indexing-manifests');\\n    const indexByKey = (entries, label) => {",
+            'manifest indexing'
           );
           inject(
-            "    assert.deepEqual(project(committed), project(generated),",
-            "    memoryMark('before-project-committed');\n    const committedProjected = project(committed);\n    memoryMark('after-project-committed');\n    memoryMark('before-project-generated');\n    const generatedProjected = project(generated);\n    memoryMark('after-project-generated');\n    memoryMark('before-deepEqual');\n    assert.deepEqual(committedProjected, generatedProjected);\n    memoryMark('after-deepEqual');\n    /*",
-            'project and compare'
+            "    const generatedByKey = indexByKey(generated, 'generated');",
+            "    const generatedByKey = indexByKey(generated, 'generated');\\n    memoryMark('after-indexing-manifests');",
+            'manifest indexing complete'
           );
-          const closeOldAssertion = "      'the committed multilingual manifest must cover every vocabulary, example and exercise answer in every published curriculum');";
-          if (!source.includes(closeOldAssertion)) throw new Error('Original assertion terminator missing');
-          source = source.replace(closeOldAssertion, "    */");
+          inject(
+            "    for (const [key, actual] of generatedByKey) {",
+            "    memoryMark('before-entry-comparison');\\n    for (const [key, actual] of generatedByKey) {",
+            'entry comparison'
+          );
           await writeFile('tests/.audio-opus-stage-diagnostic.test.mjs', source);
           NODE
           set +e

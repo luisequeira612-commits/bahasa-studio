@@ -367,7 +367,7 @@ def main() -> None:
             continue
         # During partial batches, keep unprocessed clips on disk. Cleanup is
         # safe only after every pending clip for this language has been generated.
-        expected_files = {entry["id"] + ".opus" for entry in language_entries}
+        expected_files = {Path(entry["file"]).name for entry in language_entries}
         language_dir = ROOT / "audio" / code
         if not remaining_pending.get(code):
             for pattern in ("*.mp3", "*.opus"):
@@ -378,7 +378,7 @@ def main() -> None:
         for entry in language_entries:
             audio_file = ROOT / entry["file"].removeprefix("./")
             if not audio_file.is_file():
-                raise RuntimeError(f"Falta el audio Opus generado: {audio_file}")
+                raise RuntimeError(f"Falta el archivo de audio generado: {audio_file}")
             audio_hashes[entry["id"]] = sha256_file(audio_file)
 
         if code == "id":

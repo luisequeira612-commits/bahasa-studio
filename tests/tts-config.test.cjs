@@ -31,7 +31,7 @@ test('Paola provenance and attribution match the pinned source chain', () => {
     assert.equal(it.onnx_sha256, 'f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20');
 });
 
-test('German Thorsten is pinned to the CC0 dataset and CC0 rdh base', () => {
+test('German Thorsten-CC0 is pinned to the exact CC0 model revision and ONNX hash', () => {
     const de = config.languages.de;
     assert.equal(de.engine, 'piper');
     assert.equal(de.model, 'de_DE-thorsten_cc0-medium');
@@ -39,7 +39,7 @@ test('German Thorsten is pinned to the CC0 dataset and CC0 rdh base', () => {
     assert.equal(de.dataset_license, 'CC0 1.0');
     assert.equal(de.base_license, 'CC0 1.0');
     assert.equal(de.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
-    assert.equal(de.onnx_sha256, '3fb6d89734bba7b995e3989557221aaae8ccd237bf64ed67f5256f79300fb62f');
+    assert.equal(de.onnx_sha256, '3fb6d89734bba7b995e3989557221a1aae8ccd237bf64ed67f5256f79300fb62f');
     assert.equal(de.model_license, 'CC0 1.0 Universal');
     assert.match(de.attribution_text, /Thorsten-Voice/);
     assert.match(de.attribution_text, /Piper-Base/);

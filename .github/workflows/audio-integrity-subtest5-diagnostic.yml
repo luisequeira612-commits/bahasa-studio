@@ -10,7 +10,7 @@ jobs:
   diagnose:
     name: Isolated manifest stage memory profile
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out PR #1204 head
         uses: actions/checkout@v4

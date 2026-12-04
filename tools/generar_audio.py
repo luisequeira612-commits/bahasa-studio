@@ -42,6 +42,15 @@ def load_tts_config() -> dict:
         else:
             if not voice.get("model") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
                 raise RuntimeError(f"Configuración Piper principal incompleta para {code}")
+    output_formats = data.get("output_formats", {})
+    if not isinstance(output_formats, dict):
+        raise RuntimeError("output_formats debe ser un objeto por idioma")
+    for code, audio_format in output_formats.items():
+        if not re.fullmatch(r"[a-z]{2}(?:-[A-Z]{2})?", str(code)) or audio_format not in {"mp3", "opus"}:
+            raise RuntimeError(f"Formato de audio no compatible para {code}: {audio_format}")
+    preserve_legacy = data.get("preserve_legacy_formats", [])
+    if not isinstance(preserve_legacy, list) or any(not re.fullmatch(r"[a-z]{2}(?:-[A-Z]{2})?", str(code)) for code in preserve_legacy):
+        raise RuntimeError("preserve_legacy_formats debe ser una lista de códigos de idioma")
     return data
 
 
@@ -253,7 +262,9 @@ def main() -> None:
             previous_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         except (FileNotFoundError, json.JSONDecodeError):
             previous_metadata = {}
-        output_formats[code] = audio_format_for_metadata(previous_metadata)
+        output_formats[code] = tts_config.get("output_formats", {}).get(
+            code, audio_format_for_metadata(previous_metadata)
+        )
     models = {}
     kokoro_codes = [code for code in active_codes if resolved[code]["engine"] == "kokoro"]
     for code in active_codes:
@@ -368,6 +379,13 @@ def main() -> None:
         # During partial batches, keep unprocessed clips on disk. Cleanup is
         # safe only after every pending clip for this language has been generated.
         expected_files = {Path(entry["file"]).name for entry in language_entries}
+        if code in tts_config.get("preserve_legacy_formats", []):
+            expected_files.update(
+                Path(entry.get("file", "")).name
+                for entry in previous_manifest.get("entries", [])
+                if entry.get("language") == code
+                and Path(entry.get("file", "")).suffix in {".mp3", ".opus"}
+            )
         language_dir = ROOT / "audio" / code
         if not remaining_pending.get(code):
             for pattern in ("*.mp3", "*.opus"):
@@ -444,7 +462,8 @@ def main() -> None:
     (ROOT / "audio" / "VOICE_ATTRIBUTION.md").write_text("\n".join(attribution_lines) + "\n", encoding="utf-8")
     (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
     total = sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.mp3")) + sum(p.stat().st_size for p in (ROOT / "audio").rglob("*.opus"))
-    print(f"Audio Opus: {generated} nuevos, {reused} reutilizados, {len(entries)} disponibles en manifiesto.")
+    format_summary = ", ".join(f"{code}={output_formats[code]}" for code in active_codes)
+    print(f"Audio generado ({format_summary}): {generated} nuevos, {reused} reutilizados, {len(entries)} disponibles en manifiesto.")
     print(f"Tandas internas procesadas: {len(batches)}.")
     print(f"Pendientes para siguientes activaciones: {remaining_count}.")
     print(f"Tamaño total de audio: {total / 1024 / 1024:.2f} MiB.")

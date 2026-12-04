@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
+const {test}=require('node:test');
 const root=path.join(__dirname,'..');
 function load(file){const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),sandbox,{filename:file,timeout:5000});return sandbox.window;}
 const manifest=load('languages/de/curriculum/a1/index.js').GUARDI_CURRICULUM_MANIFESTS.de.A1;

@@ -40,7 +40,7 @@ jobs:
           inject(
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');",
             "const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\n" +
-            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\n'); }",
+            "function memoryMark(label, extra = '') { const m = process.memoryUsage(); process.stdout.write('[MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB entries=' + extra + '\\n'); }",
             'memory helper'
           );
           inject(

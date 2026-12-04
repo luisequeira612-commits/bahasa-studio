@@ -123,8 +123,8 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
   const levels = [];
   for (const [levelId, relativeIndex] of Object.entries(curriculumPaths || {})) {
     const levelStartedAt = Date.now();
-    const indexPath = path.join(ROOT, relativeIndex.replace(/^\\.\\//, ''));
-    process.stdout.write(`Audio stage ${languageCode}/${levelId}: start index load\\n`);
+    const indexPath = path.join(ROOT, relativeIndex.replace(/^\.\//, ''));
+    process.stdout.write(`Audio stage ${languageCode}/${levelId}: start index load\n`);
     try {
       const indexSource = await readFile(indexPath, 'utf8');
       const sandbox = { window: {} };
@@ -134,19 +134,19 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
       const units = [];
       for (const block of manifest.blocks || []) {
         const blockStartedAt = Date.now();
-        process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: start block load\\n`);
-        const blockPath = path.join(ROOT, block.path.replace(/^\\.\\//, ''));
+        process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: start block load\n`);
+        const blockPath = path.join(ROOT, block.path.replace(/^\.\//, ''));
         const blockSource = await readFile(blockPath, 'utf8');
         const blockSandbox = { window: {} };
         vm.runInNewContext(blockSource, blockSandbox, { filename: blockPath, timeout: 5000 });
         const blockData = blockSandbox.window.GUARDI_CURRICULUM_BLOCKS?.[languageCode]?.[levelId]?.[block.id];
         if (!blockData?.units) throw new Error(`Missing ${languageCode}/${levelId}/${block.id} block data in ${block.path}`);
         units.push(...blockData.units);
-        process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: done units=${blockData.units.length} elapsed_ms=${Date.now() - blockStartedAt}\\n`);
+        process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: done units=${blockData.units.length} elapsed_ms=${Date.now() - blockStartedAt}\n`);
       }
       if (!units.length) throw new Error(`No units loaded for ${languageCode}/${levelId}`);
       levels.push({ id: levelId, units });
-      process.stdout.write(`Audio stage ${languageCode}/${levelId}: done units=${units.length} blocks=${(manifest.blocks || []).length} elapsed_ms=${Date.now() - levelStartedAt}\\n`);
+      process.stdout.write(`Audio stage ${languageCode}/${levelId}: done units=${units.length} blocks=${(manifest.blocks || []).length} elapsed_ms=${Date.now() - levelStartedAt}\n`);
     } catch (error) {
       if (error?.code === 'ENOENT') {
         throw new Error(`Declared curriculum file missing for ${languageCode}/${levelId}: ${error.message}`);
@@ -204,23 +204,23 @@ async function buildAllLanguageManifest() {
   const entries = new Map();
   const languages = await loadLanguageRegistry();
   const localeByCode = new Map(languages.map((language) => [language.code, language.locale]));
-  process.stdout.write(`Audio language registry: ${languages.map((language) => language.code + '[' + Object.keys(language.curriculum || {}).join(',') + ']').join(' ')}\\n`);
+  process.stdout.write(`Audio language registry: ${languages.map((language) => language.code + '[' + Object.keys(language.curriculum || {}).join(',') + ']').join(' ')}\n`);
   const idStartedAt = Date.now();
-  process.stdout.write('Audio stage id: start Indonesian curriculum and interactive sources\\n');
+  process.stdout.write('Audio stage id: start Indonesian curriculum and interactive sources\n');
   const idManifest = await buildManifest({ includeInteractive: true, includeB2: true });
-  process.stdout.write(`Audio stage id: done entries=${idManifest.length} elapsed_ms=${Date.now() - idStartedAt}\\n`);
+  process.stdout.write(`Audio stage id: done entries=${idManifest.length} elapsed_ms=${Date.now() - idStartedAt}\n`);
   for (const entry of idManifest) {
     entries.set('id:' + entry.id, { ...entry, language: 'id' });
   }
   for (const language of languages) {
     if (language.code === 'id' || !language.curriculum || !Object.keys(language.curriculum).length) continue;
     const levels = await loadLocalizedLevels(language.code, language.curriculum);
-    process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\\n`);
+    process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) {
       const collectStartedAt = Date.now();
-      process.stdout.write(`Audio stage ${language.code}/${level.id}: start text collection\\n`);
+      process.stdout.write(`Audio stage ${language.code}/${level.id}: start text collection\n`);
       collectLocalizedLevel(level, language.code, entries);
-      process.stdout.write(`Audio stage ${language.code}/${level.id}: collected entries_total=${entries.size} elapsed_ms=${Date.now() - collectStartedAt}\\n`);
+      process.stdout.write(`Audio stage ${language.code}/${level.id}: collected entries_total=${entries.size} elapsed_ms=${Date.now() - collectStartedAt}\n`);
     }
   }
   for (const entry of entries.values()) {

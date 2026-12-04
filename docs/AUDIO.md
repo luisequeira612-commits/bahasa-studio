@@ -217,7 +217,7 @@ La voz seleccionada para el curso alemán es `de_DE-thorsten_cc0-medium`, del re
 - Dataset: [Thorsten-Voice/TV-44kHz-Full](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full), grabaciones 2022.10-Neutral, CC0.
 - Modelo base: [Thorsten-Voice/Piper-Base](https://huggingface.co/Thorsten-Voice/Piper-Base), CC0.
 - Archivo: `onnx/de_DE-thorsten_cc0-medium.onnx`.
-- SHA-256 esperado del ONNX: `3fb6d89734bba7b995e3989557221aaae8ccd237bf64ed67f5256f79300fb62f`.
+- SHA-256 esperado del ONNX: `3fb6d89734bba7b995e3989557221a1aae8ccd237bf64ed67f5256f79300fb62f`.
 - Ficha fijada: [README del modelo en la revisión exacta](https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md).
 - Calidad: medium; alemán de Alemania, voz masculina, una sola voz y estilo neutral.
 

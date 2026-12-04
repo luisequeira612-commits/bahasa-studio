@@ -1,3 +1,14 @@
+## 2026-12-04 — Publicación italiano/francés confirmada; estado vigente de Guardi
+
+- `main` integra PR [#1205](https://github.com/luisequeira612-commits/bahasa-studio/pull/1205), commit `5eb758abad5ad35e4f736ddc384f86a6c0c9e55d`. Italiano y francés están habilitados en A1–B2, con audio pregenerado incluido; el usuario confirmó que ambos aparecen en la aplicación.
+- Cursos actualmente disponibles: portugués brasileño, indonesio, inglés estadounidense, italiano y francés, todos A1–B2. Inglés sigue sin audio según el README vigente; portugués conserva MP3. No cambiar formatos ni regenerar audio sin autorización.
+- Alemán es el siguiente curso en planificación, pero todavía no se ha iniciado. El usuario primero explicará la estructura que desea y cómo quiere utilizar BS-ADS. No crear contenido, ramas curriculares, archivos ni workflows de alemán hasta recibir ese plan y autorización.
+- Hoja de ruta estratégica: la lista objetivo futura sustituye indonesio por chino mandarín simplificado; indonesio permanece disponible en la app actual. Griego moderno queda como posible idioma adicional después de los diez objetivos.
+- Auditoría de audio pendiente según Regression [#47395214610](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/47395214610): exportador 19.322 textos únicos frente a 19.272 en el manifiesto multilingüe; el desfase de 50 corresponde a italiano (3.395 esperados frente a 3.345 registrados). El exportador terminó en ~1,9 s; el fallo reportado fue de conteo, no de timeout. PR [#1209](https://github.com/luisequeira612-commits/bahasa-studio/pull/1209) permanece abierta y corrige una aserción de test con regex inválida; no demuestra que el desfase del manifiesto esté resuelto.
+- La actualización documental no modifica runtime, interfaz, currículos, archivos de audio, Service Worker, IndexedDB ni backup JSON v3.
+
+Fuentes: PR #1205 y commit `5eb758a`; confirmación del usuario en la app; Regression #47395214610; PR #1209; estado consultado el 4 dic 2026.
+
 ## 2026-12-01 — Italiano B2 U1–U50 completado en borrador
 
 - U49 argumentación avanzada y síntesis de perspectivas; U50 desempeño integrado B2, autonomía comunicativa y autoevaluación.

@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
+const {test}=require('node:test');
+const root=path.join(__dirname,'..');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/de/manifest.json'),'utf8'));
+const metadata=JSON.parse(fs.readFileSync(path.join(root,'audio/de/metadata.json'),'utf8'));
+const normalize=text=>String(text).trim().replace(/\s+/g,' ').toLowerCase();
+test('German U1 Opus manifest covers unique vocabulary and phrase texts with valid hashes',()=>{
+ assert.ok(manifest.length>0,'German audio manifest must not be empty');
+ assert.ok(manifest.every(entry=>entry.language==='de'));
+ assert.equal(new Set(manifest.map(entry=>entry.id)).size,manifest.length,'audio IDs must be unique');
+ assert.equal(new Set(manifest.map(entry=>normalize(entry.text))).size,manifest.length,'normalized text must not be duplicated');
+ assert.equal(metadata.voice,'Piper / de_DE-thorsten-medium');
+ assert.equal(metadata.revision,'cf910fb59f1d79ab3b625a63993a108751c6c25d');
+ assert.deepEqual(Array.from(metadata.formats),['opus']);
+ assert.equal(Object.keys(metadata.audio_hashes).length,manifest.length);
+ for(const entry of manifest){
+  const id=crypto.createHash('sha1').update(normalize(entry.text),'utf8').digest('hex').slice(0,12);
+  assert.equal(entry.id,id);
+  assert.equal(entry.file,'./audio/de/'+id+'.opus');
+  assert.ok(entry.sources.some(source=>source.unit==='de_a1_u1'));
+  const file=path.join(root,entry.file.replace(/^\.\//,''));
+  assert.ok(fs.existsSync(file),'missing '+entry.file);
+  assert.ok(fs.statSync(file).size>0,'empty '+entry.file);
+  const hash=crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  assert.equal(metadata.audio_hashes[id],hash,'SHA-256 mismatch '+entry.file);
+ }
+});

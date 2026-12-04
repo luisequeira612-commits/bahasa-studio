@@ -138,6 +138,11 @@ jobs:
           import { readFile, writeFile } from 'node:fs/promises';
           const file = 'tests/audio-opus.test.mjs';
           let source = await readFile(file, 'utf8');
+          const targetTest = "test('multilingual audio manifest exactly covers every current curriculum text'";
+          const targetStart = source.indexOf(targetTest);
+          const firstTest = source.indexOf('\ntest(');
+          if (targetStart < 0 || firstTest < 0) throw new Error('Could not isolate subtest 5');
+          source = source.slice(0, firstTest) + '\n\n' + source.slice(targetStart);
           const inject = (needle, replacement, label) => {
             if (!source.includes(needle)) throw new Error('Test instrumentation anchor missing: ' + label);
             source = source.replace(needle, replacement);
@@ -165,17 +170,17 @@ jobs:
           );
           inject(
             "    const indexByKey = (entries, label) => {",
-            "    memoryMark('before-indexing-manifests');\\n    const indexByKey = (entries, label) => {",
+            "    memoryMark('before-indexing-manifests');\n    const indexByKey = (entries, label) => {",
             'manifest indexing'
           );
           inject(
             "    const generatedByKey = indexByKey(generated, 'generated');",
-            "    const generatedByKey = indexByKey(generated, 'generated');\\n    memoryMark('after-indexing-manifests');",
+            "    const generatedByKey = indexByKey(generated, 'generated');\n    memoryMark('after-indexing-manifests');",
             'manifest indexing complete'
           );
           inject(
             "    for (const [key, actual] of generatedByKey) {",
-            "    memoryMark('before-entry-comparison');\\n    for (const [key, actual] of generatedByKey) {",
+            "    memoryMark('before-entry-comparison');\n    for (const [key, actual] of generatedByKey) {",
             'entry comparison'
           );
           await writeFile('tests/.audio-opus-stage-diagnostic.test.mjs', source);

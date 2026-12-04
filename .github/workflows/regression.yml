@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 80
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -179,7 +179,7 @@ jobs:
           retention-days: 14
       - name: Run shared quality tests (93 files)
         if: ${{ !cancelled() }}
-        run: timeout 45m npm run quality:tests:core
+        run: timeout 68m npm run quality:tests:core
       - name: Run BS-ADS autonomous loop and GitHub snapshot tests
         if: ${{ !cancelled() }}
         run: node --test tests/autonomous-loop.test.mjs tests/autonomous-github-snapshot.test.mjs

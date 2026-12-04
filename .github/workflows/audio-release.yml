@@ -1,0 +1,138 @@
+name: Generate multilingual Guardi audio (release branch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Idioma a regenerar (solo afecta ese idioma; motor y voz se leen de audio/tts-config.json)
+        type: choice
+        options: [all, en, it, fr, pt-BR]
+        default: all
+        required: true
+      batch_size:
+        description: Máximo de 600 clips nuevos por ejecución; procesa tandas internas de 300
+        type: choice
+        options: ['10', '50', '150', '200', '250', '300', '450', '600']
+        default: '150'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guardi-configurable-audio-release-v1
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout the fixed release branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/italian-french-courses-20261203
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only TTS engines and ffmpeg
+        run: |
+          python -m pip install --no-cache-dir --upgrade pip
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --no-cache-dir \
+            "piper-tts==1.8.0" \
+            "kokoro==0.9.4" \
+            "misaki==0.9.4" \
+            "huggingface_hub>=0.26,<2" \
+            "soundfile>=0.12" \
+            "scipy>=1.11" \
+            "safetensors>=0.4" \
+            "openai-whisper==20250625"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+      - name: Validate per-language TTS configuration
+        run: node --test tests/tts-config.test.cjs
+      - name: Validate generator syntax
+        run: python -m py_compile tools/generar_audio.py
+      - name: Test bounded multilingual audio batches
+        run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
+      - name: Confirm source and destination branch
+        run: |
+          echo "Source curriculum: release/italian-french-courses-20261203"
+          echo "Generated audio will be committed to the same release branch."
+          test "$(git branch --show-current)" = "release/italian-french-courses-20261203"
+      - name: Generate missing multilingual audio
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+        run: |
+          echo "Límite de este lote: $BATCH_SIZE clips nuevos."
+          if [[ "$LANGUAGE" == "all" ]]; then
+            python tools/generar_audio.py --batch-size "$BATCH_SIZE"
+          else
+            python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
+          fi
+      - name: Test multilingual Whisper review
+        run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
+      - name: Review generated audio with Whisper (separate report per language)
+        env:
+          LANGUAGE: ${{ inputs.language }}
+          WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
+        run: |
+          if [[ "$LANGUAGE" == "all" ]]; then
+            python scripts/review_multilingual_audio_whisper.py --languages en,it,fr --model base --manifest artifacts/whisper/review-manifest.json
+          else
+            python scripts/review_multilingual_audio_whisper.py --languages "$LANGUAGE" --model base --manifest artifacts/whisper/review-manifest.json
+          fi
+      - name: Upload per-language Whisper reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-whisper-reports-release-${{ github.run_number }}
+          path: artifacts/whisper/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Validate GitHub size limits
+        run: |
+          total=$(du -sb audio | cut -f1)
+          echo "Audio total: $total bytes"
+          echo "Audio total (MiB): $(awk -v bytes="$total" 'BEGIN { printf "%.2f", bytes / 1048576 }')"
+          # Keep a 500 MiB safety budget for the complete static audio library.
+          test "$total" -lt 524288000
+          while IFS= read -r file; do
+            test "$(stat -c%s "$file")" -lt 104857600
+          done < <(find audio -type f)
+      - name: Commit generated audio to the fixed release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet && exit 0
+          git commit -m "audio: generate multilingual release audio"
+          branch="release/italian-french-courses-20261203"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            if git rebase "origin/$branch"; then
+              if git push origin "HEAD:$branch"; then
+                exit 0
+              fi
+            else
+              echo "Conflicto al rebase; se prioriza el lote de audio recién generado."
+              git rebase --abort || true
+              git reset --mixed "origin/$branch"
+              git add audio
+              if ! git diff --cached --quiet; then
+                git commit -m "chore: generate multilingual release audio"
+              fi
+              if git push origin "HEAD:$branch"; then
+                exit 0
+              fi
+            fi
+            echo "Push concurrente; reintentando ($attempt/5)..."
+            sleep 2
+          done
+          echo "No se pudo publicar el audio tras cinco intentos."
+          exit 1

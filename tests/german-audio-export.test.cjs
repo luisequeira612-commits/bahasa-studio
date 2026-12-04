@@ -10,7 +10,7 @@ test('German-only audio export does not traverse other language curricula',()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'guardi-de-audio-'));
  try{
   const output=path.join(temp,'manifest.json');
-  const result=spawnSync(process.execPath,[path.join(root,'scripts/export-audio-manifest.mjs'),'--all-languages','--language','de','--output',output],{cwd:root,encoding:'utf8',timeout:30000});
+  const result=spawnSync(process.execPath,[path.join(root,'scripts/export-audio-manifest.mjs'),'--all-languages','--language','de','--include-planned','--output',output],{cwd:root,encoding:'utf8',timeout:30000});
   assert.equal(result.status,0,result.stderr||result.stdout);
   assert.doesNotMatch(result.stdout,/Audio stage id:/);
   const entries=JSON.parse(fs.readFileSync(output,'utf8'));

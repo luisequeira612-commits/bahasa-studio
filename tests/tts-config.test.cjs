@@ -11,6 +11,11 @@ test('selected engine and voice are configured per language', () => {
         { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'] });
 });
 
+test('Brazilian Portuguese migrates to Opus while retaining legacy MP3 files during verification', () => {
+    assert.equal(config.output_formats['pt-BR'], 'opus');
+    assert.deepEqual(config.preserve_legacy_formats, ['pt-BR']);
+});
+
 test('only English and French retain Piper fallbacks', () => {
     assert.ok(config.languages.en.piper.model);
     assert.ok(config.languages.fr.piper.model);

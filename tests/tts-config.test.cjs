@@ -16,6 +16,14 @@ test('Brazilian Portuguese migrates to Opus while retaining legacy MP3 files dur
     assert.deepEqual(config.preserve_legacy_formats, ['pt-BR']);
 });
 
+test('audio generator selects configured formats and preserves legacy MP3 until cleanup is explicitly re-enabled', () => {
+    const generator = fs.readFileSync(path.join(__dirname, '..', 'tools', 'generar_audio.py'), 'utf8');
+    assert.match(generator, /tts_config\.get\("output_formats", \{\}\)\.get\(/);
+    assert.match(generator, /keep_legacy_mp3 = preserve_legacy and output_formats\[code\] == "opus"/);
+    assert.match(generator, /format_summary = ", "\.join\(f"\{code\}=\{output_formats\[code\]\}"/);
+    assert.ok(!generator.includes('print(f"Audio Opus:'), 'format log must not claim Opus for every language');
+});
+
 test('only English and French retain Piper fallbacks', () => {
     assert.ok(config.languages.en.piper.model);
     assert.ok(config.languages.fr.piper.model);

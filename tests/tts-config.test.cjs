@@ -39,7 +39,7 @@ test('German Thorsten-CC0 is pinned to the exact CC0 model revision and ONNX has
     assert.equal(de.dataset_license, 'CC0 1.0');
     assert.equal(de.base_license, 'CC0 1.0');
     assert.equal(de.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
-    assert.equal(de.onnx_sha256, '3fb6d89734bba7b995e3989557221a1aae8ccd237bf64ed67f5256f79300fb62f');
+    assert.equal(de.onnx_sha256, '3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f');
     assert.equal(de.model_license, 'CC0 1.0 Universal');
     assert.match(de.attribution_text, /Thorsten-Voice/);
     assert.match(de.attribution_text, /Piper-Base/);

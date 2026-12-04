@@ -82,7 +82,7 @@
       "attribution_text": "Voice, recordings, datasets and training: Thorsten Müller / Thorsten-Voice. Model: Piper-Thorsten-CC0, CC0 1.0 Universal; trained on Thorsten-Voice/TV-44kHz-Full (CC0), based on Piper-Base (CC0). Attribution is not required; credit appreciated. Piper by Michael Hansen and the Open Home Foundation.",
       "model_card_path": "README.md",
       "model_card_url": "https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md",
-      "onnx_sha256": "3fb6d89734bba7b995e3989557221aaae8ccd237bf64ed67f5256f79300fb62f",
+      "onnx_sha256": "3fb6d89734bba7b995e3989557221a1aae8ccd237bf64ed67f5256f79300fb62f",
       "model_rights_note": "La licencia CC0 1.0 cubre el modelo, checkpoints, configuración, muestras y grabaciones según la ficha del autor. El runtime piper-tts tiene licencia de software independiente GPL-3.0-or-later; se instala solo en GitHub Actions y no se distribuye dentro de la PWA."
     }
   }

@@ -244,7 +244,7 @@ async function main() {
     if (process.argv[i] === '--language' && process.argv[i + 1]) selectedLanguages.push(process.argv[++i]);
   }
   let includeB2 = process.argv.includes('--include-b2');
-  if (!includeB2) {
+  if (!includeB2 && (!allLanguages || selectedLanguages.length === 0 || selectedLanguages.includes('id'))) {
     try {
       const index = JSON.parse(await readFile(path.join(ROOT, 'audio', 'index.json'), 'utf8'));
       const [baseCandidates, b2Candidates] = await Promise.all([

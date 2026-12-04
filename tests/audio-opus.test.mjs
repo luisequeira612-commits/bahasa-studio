@@ -219,11 +219,26 @@ test('multilingual audio manifest exactly covers every current curriculum text',
     const generatedByKey = new Map(project(generated).map((entry) => [entry.key, entry]));
     const missing = [...generatedByKey.keys()].filter((key) => !committedByKey.has(key));
     const extra = [...committedByKey.keys()].filter((key) => !generatedByKey.has(key));
-    const changed = [...generatedByKey.keys()].filter((key) => {
+    const changed = [...generatedByKey.keys()].flatMap((key) => {
       const previous = committedByKey.get(key);
       const current = generatedByKey.get(key);
-      return previous && JSON.stringify(previous) !== JSON.stringify(current);
+      if (!previous) return [];
+      const fields = ['locale', 'text', 'levels', 'sources']
+        .filter((field) => JSON.stringify(previous[field]) !== JSON.stringify(current[field]));
+      return fields.length ? [{ key, fields }] : [];
     });
+    const countsByLanguage = (keys) => Object.fromEntries(
+      [...new Set(keys.map((key) => key.split(':', 1)[0]))].sort().map((language) => [
+        language,
+        keys.filter((key) => key.startsWith(language + ':')).length
+      ])
+    );
+    const changedByField = Object.fromEntries(
+      ['locale', 'text', 'levels', 'sources'].map((field) => [
+        field,
+        changed.filter((entry) => entry.fields.includes(field)).length
+      ])
+    );
     const sample = (items) => items.slice(0, 8).join(', ') || 'none';
     assert.equal(
       missing.length + extra.length + changed.length,
@@ -231,9 +246,10 @@ test('multilingual audio manifest exactly covers every current curriculum text',
       [
         'The committed multilingual manifest differs from the current curriculum.',
         `committed=${committed.length}; generated=${generated.length}`,
-        `missing=${missing.length} [${sample(missing)}]`,
-        `extra=${extra.length} [${sample(extra)}]`,
-        `changed=${changed.length} [${sample(changed)}]`
+        `missing=${missing.length} by language ${JSON.stringify(countsByLanguage(missing)}; sample: ${sample(missing)}`,
+        `extra=${extra.length} by language ${JSON.stringify(countsByLanguage(extra)}; sample: ${sample(extra)}`,
+        `changed=${changed.length} by language ${JSON.stringify(countsByLanguage(changed.map((entry) => entry.key)))}`,
+        `changed fields=${JSON.stringify(changedByField)}; sample: ${sample(changed.slice(0, 8).map((entry) => entry.key + '[' + entry.fields.join('+') + ']'))}`
       ].join('\\n')
     );
     for (const language of ['id', 'pt-BR', 'en', 'it', 'fr']) {

@@ -44,6 +44,21 @@ jobs:
             'memory helper'
           );
           inject(
+            '  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);',
+            "  memoryMark('indonesian:b1-before');\\n  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);\\n  memoryMark('indonesian:b1-after', String(b1.units.length));",
+            'Indonesian B1 extraction'
+          );
+          inject(
+            '  const b2 = includeB2 ? loadInlineB2Curriculum(indexSource, a1, a2) : null;',
+            "  memoryMark('indonesian:b2-before');\\n  const b2 = includeB2 ? loadInlineB2Curriculum(indexSource, a1, a2) : null;\\n  memoryMark('indonesian:b2-after', String(b2?.units.length || 0));",
+            'Indonesian B2 extraction'
+          );
+          inject(
+            '  for (const level of levels) collectLevel(level, entries, includeInteractive);',
+            "  for (const level of levels) { memoryMark('indonesian/' + level.id + ':before-collect', String(entries.size)); collectLevel(level, entries, includeInteractive); memoryMark('indonesian/' + level.id + ':after-collect', String(entries.size)); }",
+            'Indonesian level collection'
+          );
+          inject(
             'async function buildAllLanguageManifest() {',
             "async function buildAllLanguageManifest() {\n  memoryMark('all-languages:start');",
             'all languages start'

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdtemp, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import { readFile } from 'node:fs/promises';
@@ -10,7 +10,53 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
 const read = (file) => readFile(path.join(root, file), 'utf8');
+
+function runAudioManifestExporter(output, timeoutMs = 110000) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [
+      path.join(root, 'scripts', 'export-audio-manifest.mjs'),
+      '--all-languages',
+      '--output',
+      output
+    ], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let forceKillTimer;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill('SIGTERM');
+      forceKillTimer = setTimeout(() => child.kill('SIGKILL'), 5000);
+    }, timeoutMs);
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+      process.stdout.write(chunk);
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+      process.stderr.write(chunk);
+    });
+    child.once('error', (error) => {
+      clearTimeout(timer);
+      clearTimeout(forceKillTimer);
+      reject(new Error('Audio manifest exporter failed to start: ' + error.message + '\\n' + stderr + stdout));
+    });
+    child.once('close', (status, signal) => {
+      clearTimeout(timer);
+      clearTimeout(forceKillTimer);
+      if (timedOut) {
+        reject(new Error('Audio manifest export exceeded ' + timeoutMs + ' ms; last output:\\n' + stdout + stderr));
+        return;
+      }
+      resolve({ status, signal, stdout, stderr });
+    });
+  });
+}
+
 
 test('offline audio manager resolves manifest Opus files and keeps MP3 fallback', async () => {
   const source = await read('offline-audio-manager.js');
@@ -142,13 +188,8 @@ test('multilingual audio manifest exactly covers every current curriculum text',
   const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-coverage-'));
   const output = path.join(temp, 'manifest.json');
   try {
-    const result = spawnSync(process.execPath, [
-      path.join(root, 'scripts', 'export-audio-manifest.mjs'),
-      '--all-languages',
-      '--output',
-      output
-    ], { cwd: root, encoding: 'utf8', timeout: 120000 });
-    assert.equal(result.status, 0, result.stderr || result.stdout);
+    const result = await runAudioManifestExporter(output);
+    assert.equal(result.status, 0, result.stderr || result.stdout || ('signal=' + result.signal));
 
     const generated = JSON.parse(await readFile(output, 'utf8'));
     const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;

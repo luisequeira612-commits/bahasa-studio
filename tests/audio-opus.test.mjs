@@ -65,7 +65,7 @@ async function runManifestExport(output, temp, timeoutMs = 120000) {
         tail(stdoutText) || '(empty)',
         'Last 50 stderr lines:',
         tail(stderrText) || '(empty)'
-      ].join('\\n'));
+      ].join('\n'));
     }
   } finally {
     await stdout.close().catch(() => {});

@@ -131,7 +131,9 @@ jobs:
           set -Eeuo pipefail
           mkdir -p artifacts/audio-manifest-stage-diagnostic
           log="artifacts/audio-manifest-stage-diagnostic/subtest5-phases.log"
-          exec > >(tee -a "$log") 2>&1
+          test_copy="tests/.audio-opus-stage-diagnostic.test.mjs"
+          cleanup() { rm -f "$test_copy"; }
+          trap cleanup EXIT
           node --input-type=module <<'NODE'
           import { readFile, writeFile } from 'node:fs/promises';
           const file = 'tests/audio-opus.test.mjs';
@@ -142,48 +144,47 @@ jobs:
           };
           inject(
             "const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');",
-            "const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\n" +
+            "const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');\\n" +
             "function memoryMark(label) { const m = process.memoryUsage(); console.log('[TEST-MEM] ' + new Date().toISOString() + ' ' + label + ' rss=' + Math.round(m.rss / 1048576) + 'MiB heap=' + Math.round(m.heapUsed / 1048576) + 'MiB external=' + Math.round(m.external / 1048576) + 'MiB'); }",
             'memory helper'
           );
           inject(
-            "    const result = spawnSync(process.execPath, [",
-            "    memoryMark('before-export-spawnSync');\n    const result = spawnSync(process.execPath, [",
-            'before exporter'
-          );
-          inject(
-            "    assert.equal(result.status, 0, result.stderr || result.stdout);",
-            "    assert.equal(result.status, 0, result.stderr || result.stdout);\n    memoryMark('after-export-spawnSync');",
-            'after exporter'
+            '    const result = await runAudioManifestExporter(output);',
+            "    memoryMark('before-export-await');\\n    const result = await runAudioManifestExporter(output);\\n    memoryMark('after-export-await');",
+            'export await'
           );
           inject(
             "    const generated = JSON.parse(await readFile(output, 'utf8'));",
-            "    memoryMark('before-parse-generated');\n    const generated = JSON.parse(await readFile(output, 'utf8'));\n    memoryMark('after-parse-generated');",
+            "    memoryMark('before-parse-generated');\\n    const generated = JSON.parse(await readFile(output, 'utf8'));\\n    memoryMark('after-parse-generated');",
             'generated parse'
           );
           inject(
             "    const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;",
-            "    memoryMark('before-parse-committed');\n    const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;\n    memoryMark('after-parse-committed');",
+            "    memoryMark('before-parse-committed');\\n    const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;\\n    memoryMark('after-parse-committed');",
             'committed parse'
           );
           inject(
             "    const project = (entries) => entries.map((entry) => ({",
-            "    memoryMark('before-project-function');\n    const project = (entries) => entries.map((entry) => ({",
+            "    memoryMark('before-project-function');\\n    const project = (entries) => entries.map((entry) => ({",
             'project start'
           );
           inject(
             "    assert.deepEqual(project(committed), project(generated),",
-            "    memoryMark('before-project-committed');\n    const committedProjected = project(committed);\n    memoryMark('after-project-committed');\n    memoryMark('before-project-generated');\n    const generatedProjected = project(generated);\n    memoryMark('after-project-generated');\n    memoryMark('before-deepEqual');\n    assert.deepEqual(committedProjected, generatedProjected);\n    memoryMark('after-deepEqual');\n    /*",
+            "    memoryMark('before-project-committed');\\n    const committedProjected = project(committed);\\n    memoryMark('after-project-committed');\\n    memoryMark('before-project-generated');\\n    const generatedProjected = project(generated);\\n    memoryMark('after-project-generated');\\n    memoryMark('before-deepEqual');\\n    assert.deepEqual(committedProjected, generatedProjected);\\n    memoryMark('after-deepEqual');\\n    /*",
             'project and compare'
           );
           const closeOldAssertion = "      'the committed multilingual manifest must cover every vocabulary, example and exercise answer in every published curriculum');";
           if (!source.includes(closeOldAssertion)) throw new Error('Original assertion terminator missing');
           source = source.replace(closeOldAssertion, "    */");
-          await writeFile(file, source);
+          await writeFile('tests/.audio-opus-stage-diagnostic.test.mjs', source);
           NODE
-          echo "=== EXACT SUBTEST 5 PHASE PROFILE ==="
-          timeout --signal=TERM --kill-after=20s 5m node --test --test-concurrency=1 --test-name-pattern="multilingual audio manifest exactly covers every current curriculum text" tests/audio-opus.test.mjs
-
+          set +e
+          timeout --signal=TERM --kill-after=20s 5m node --test --test-reporter=tap --test-name-pattern='^(tests/\\.audio-opus-stage-diagnostic\\.test\\.mjs|multilingual audio manifest exactly covers every current curriculum text)$' tests/.audio-opus-stage-diagnostic.test.mjs 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          grep -F '# Subtest: multilingual audio manifest exactly covers every current curriculum text' "$log"
+          grep -Eq '^# pass 1$' "$log"
       - name: Upload stage diagnostics
         if: always()
         uses: actions/upload-artifact@v4

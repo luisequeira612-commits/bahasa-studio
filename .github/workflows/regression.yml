@@ -387,8 +387,35 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Capture audio runner resource limits
+        run: |
+          echo "=== Memory ==="
+          free -h
+          echo "=== CPU ==="
+          nproc
+          echo "=== Process limits ==="
+          ulimit -a
+          echo "=== Cgroup memory ==="
+          for file in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.events; do
+            if [ -r "$file" ]; then
+              echo "--- $file"
+              cat "$file"
+            fi
+          done
+      - name: Measure multilingual manifest export
+        run: |
+          /usr/bin/time -v node scripts/export-audio-manifest.mjs --all-languages --output "$RUNNER_TEMP/audio-manifest-measurement.json"
+          echo "=== Generated manifest size ==="
+          wc -c "$RUNNER_TEMP/audio-manifest-measurement.json"
       - name: Verify multilingual Opus inventory, files, hashes and curriculum coverage
-        run: timeout 15m npm run quality:tests:audio-integrity
+        run: /usr/bin/time -v timeout 15m npm run quality:tests:audio-integrity
+      - name: Capture post-test runner diagnostics
+        if: always()
+        run: |
+          echo "=== Cgroup memory events ==="
+          if [ -r /sys/fs/cgroup/memory.events ]; then cat /sys/fs/cgroup/memory.events; fi
+          echo "=== Kernel diagnostics ==="
+          sudo dmesg | tail -80 || true
 
   italian-quality:
     name: Italian quality tests (38 files)

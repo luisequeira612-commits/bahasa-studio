@@ -48,14 +48,14 @@ test('settings screen shows the three voice credits', () => {
 });
 
 
-test('Italian and French draft curricula are exported for audio without enabling either course', () => {
+test('Italian and French recorded curricula are published with audio without blocking either course', () => {
     const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
     const sandbox = { window: {} };
     vm.runInNewContext(source, sandbox);
     const manager = sandbox.window.LanguageManager;
     for (const code of ['it', 'fr']) {
         const language = manager.getLanguage(code);
-        assert.equal(language.available, false, code + ' must remain unavailable in the app');
+        assert.equal(language.available, true, code + ' must be available in the app');
         assert.deepEqual(Object.keys(language.curriculum).sort(), ['A1', 'A2', 'B1', 'B2']);
         for (const relativePath of Object.values(language.curriculum)) {
             const absolutePath = path.join(__dirname, '..', relativePath.replace(/^\.\//, ''));

@@ -15,9 +15,12 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
-| Alemán, neerlandés, ruso, coreano y japonés | Planificados/en preparación; no habilitados |
+| Alemán (de) | Siguiente curso en planificación; no habilitado; diseño pendiente del usuario |
+| Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-La lista anterior describe el estado del proyecto, no una promesa de fecha de publicación. No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán es el siguiente curso en planificación, pero su diseño curricular aún no ha comenzado: primero se definirá con el usuario cómo estructurarlo y cómo aplicar BS-ADS. El objetivo estratégico a largo plazo contempla chino mandarín simplificado en lugar de indonesio; esto no retira el curso de indonesio, que sigue disponible hoy. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+
+No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 
 ## Qué ofrece la aplicación
 
@@ -25,7 +28,7 @@ La lista anterior describe el estado del proyecto, no una promesa de fecha de pu
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio pregenerado incluido para indonesio, portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio.
+- Audio pregenerado incluido para indonesio, portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 
@@ -51,6 +54,10 @@ La instalación y algunas funciones PWA dependen del navegador. El uso offline r
 Borrar los datos del sitio, cambiar de navegador o perder el dispositivo puede eliminar el progreso local si no tienes una copia externa.
 
 La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el control correspondiente. El navegador puede enviar el audio a su proveedor de reconocimiento; el tratamiento depende del navegador y del sistema operativo.
+
+
+
+**Nota de integridad de audio (4 dic 2026):** la publicación de audio italiano/francés está integrada, pero la última auditoría registrada detectó 50 textos italianos que faltan en el manifiesto multilingüe central. La integridad completa de ese inventario sigue pendiente de diagnóstico; no debe interpretarse la disponibilidad del reproductor como aprobación final de esa auditoría.
 
 ## Desarrollo y pruebas
 

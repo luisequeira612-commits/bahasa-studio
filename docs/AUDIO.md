@@ -1,6 +1,6 @@
 # Biblioteca de audio de Guardi
 
-Última revisión: 3 dic 2026. Esta nota describe la biblioteca de audio publicada de Guardi. La PR #1192 ya está fusionada; EN/IT/FR usan bibliotecas Opus generadas desde la configuración TTS por idioma.
+Última revisión: 4 dic 2026. Esta nota describe la biblioteca de audio publicada de Guardi. La PR #1192 ya está fusionada; EN/IT/FR usan bibliotecas Opus generadas desde la configuración TTS por idioma.
 
 ## Reproducción actual
 
@@ -30,7 +30,63 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 - SHA-256 se calcula sobre los bytes finales del archivo y se conserva en el metadata de cada idioma.
 - El Service Worker reconoce MP3 y Opus, asigna `audio/mpeg` o `audio/ogg; codecs=opus`, y mantiene la respuesta Range desde copias completas.
 - El gestor offline utiliza `entry.file`, verifica SHA-256 antes de guardar y conserva el MIME correcto en Cache Storage. El MP3 sigue siendo el fallback de manifiestos antiguos y de Indonesia.
-- PR #1192 está fusionada y las bibliotecas EN/IT/FR están publicadas en Opus. El manifiesto central registra EN 7.175, IT 3.195 y FR 3.520 clips. La auditoría curricular del 3 dic detectó 75 clips franceses pendientes en B2 U47–U50 (U47 parcial; U48–U50 ausentes); no regenerar los clips ya existentes.
+- PR #1192 está fusionada y el repositorio contiene bibliotecas Opus EN/IT/FR. En la app publicada, italiano y francés están habilitados con audio; inglés continúa sin audio habilitado según `language-manager.js` y README. En el commit auditado `fa184b90ab0d93d95e47040a0e12fc7c711c389c` (Regression #47395214610), el currículo esperaba 19.322 textos únicos y el manifiesto central tenía 19.272. El desfase es exclusivamente italiano B2 U38–U50: son 50 textos `exercise-answer` (U38: 2; U39–U50: 4 por unidad). La comparación por nivel no encontró faltantes en italiano A1, A2 ni B1. `audio/it/manifest.json`, los archivos `.opus` y `audio/it/metadata.json` contienen 3.345 elementos cada uno; faltan exactamente esos 50 clips, entradas y hashes, no son clips existentes dañados. Francés coincide en 3.745 textos, entradas y archivos; EN (7.175), pt-BR (2.615) e id (2.392) también coinciden. El exportador terminó en ~1,9 s; el fallo es una brecha de cobertura de audio, no un timeout. La causa está acotada a respuestas de ejercicios B2 U38–U50 que quedaron fuera de la biblioteca generada. No regenerar ni modificar audios hasta autorizar y preparar un lote exclusivo con esos 50 textos.
+### Lista exacta de los 50 clips italianos ausentes — Regression #47395214610
+
+IDs SHA-1 de 12 caracteres calculados con la normalización del exportador. Todos son respuestas de ejercicios (exercise-answer) en B2 U38–U50; no aparecen en el manifiesto y no tienen archivo Opus ni SHA-256 correspondiente.
+
+| Unidad | ID | Texto |
+| --- | --- | --- |
+| U38 | fda2f271a142 | L’analisi considera il saldo migratorio nel quadro demografico. |
+| U38 | 0c21019cc050 | Il programma promuove politiche a favore dell’invecchiamento attivo. |
+| U39 | 3fae8927c86b | La valutazione distingue l’intenzione dall’effetto concreto. |
+| U39 | e25860b2fa38 | Chi decide deve assumersi la responsabilità delle conseguenze. |
+| U39 | 5f98c7746462 | Il testo riconosce i limiti del principio generale. |
+| U39 | 45d985de3674 | La proposta cerca un equilibrio tra autonomia e tutela. |
+| U40 | ae9ade227dc1 | La revisione serve a evitare un calco poco naturale. |
+| U40 | 323a81f10001 | La traduzione segnala una perdita di sfumatura. |
+| U40 | 8f7bc4ebabf5 | La consulente media tra aspettative comunicative diverse. |
+| U40 | f17d755201ef | È possibile riformulare il concetto senza impoverirlo. |
+| U41 | 17023704ad0a | Gli agricoltori adottano pratiche agricole resilienti alla siccità. |
+| U41 | c623b70b8be5 | La nuova tecnologia migliora la conservazione dei prodotti. |
+| U41 | 4628290887d7 | Le aziende devono affrontare la volatilità dei prezzi agricoli. |
+| U41 | 56967a47c498 | Lo studio valuta l’impatto ambientale della produzione alimentare. |
+| U42 | a13f1c31cbb5 | Il servizio migliora l’accessibilità dell’ultimo miglio. |
+| U42 | db2ba8af8ee4 | La commissione valuta i costi lungo il ciclo di vita dell’opera. |
+| U42 | b74497df0b8c | Le barriere riducono l’impatto acustico delle infrastrutture. |
+| U42 | 4773686c89df | Il programma integra le reti locali con i corridoi internazionali. |
+| U43 | cfe3c3f77d05 | Il sistema separa i materiali in base alla composizione. |
+| U43 | 0b53f87275a5 | Il processo diminuisce il consumo di materie prime vergini. |
+| U43 | 5ba12789349b | Il sistema garantisce la tracciabilità dei materiali recuperati. |
+| U43 | 316a6be562c4 | La valutazione considera gli impatti lungo l’intero ciclo di vita. |
+| U44 | 97359d3fb82b | L’associazione invita a segnalare una pratica commerciale ingannevole. |
+| U44 | ba08b875c937 | Le parti hanno deciso di avviare una procedura di conciliazione. |
+| U44 | 22b55d9b3937 | Il cliente può contestare un addebito non riconosciuto. |
+| U44 | 6d2443a43910 | Il controllo verifica la conformità del prodotto. |
+| U45 | 6e2f1ca67be8 | Il questionario misura l’atteggiamento verso una varietà regionale. |
+| U45 | 909e946f2dbd | Il lettore deve riconoscere una differenza di registro. |
+| U45 | 1a16d46a63ff | La scuola cerca di ridurre i pregiudizi linguistici. |
+| U45 | fc952b06ca5e | La ricerca descrive il repertorio linguistico della comunità. |
+| U46 | 82d0948ad728 | Il regista ricorre a un piano sequenza per seguire il protagonista. |
+| U46 | 993b1cafbd8d | La sceneggiatura caratterizza il personaggio attraverso i dialoghi. |
+| U46 | 526a6c2be7a3 | La serie adatta l’opera a un linguaggio audiovisivo contemporaneo. |
+| U46 | 1236e73aab50 | Il saggio valuta la coerenza tra stile e contenuto. |
+| U47 | 224844d7234e | Il gruppo definisce obiettivi condivisi e misurabili. |
+| U47 | 0bce66d5184d | Gli aggiornamenti regolari riducono l’incertezza. |
+| U47 | 9658c2552654 | La formazione favorisce l’adesione alla nuova procedura. |
+| U47 | a64e938fe206 | Il progetto prevede un periodo di adattamento. |
+| U48 | 65ce7c25d2e3 | La valutazione misura i benefici per i destinatari. |
+| U48 | 11334da70e0a | Il piano gestisce i rischi prima che si concretizzino. |
+| U48 | 0fe642b210f9 | Il coordinatore documenta le decisioni e le modifiche apportate. |
+| U48 | 883d76935bc2 | La commissione valuta il rapporto tra costi e benefici. |
+| U49 | dd2eeb0b1d05 | L’autore cerca di graduare il livello di certezza di ogni affermazione. |
+| U49 | 49eabb7a7612 | Il revisore mette in evidenza una contraddizione interna nel testo. |
+| U49 | 8d79ba90f5d8 | Il rapporto formula una conclusione senza generalizzare oltre i dati. |
+| U49 | a26b7cd52d90 | L’autrice riconosce un limite interpretativo della propria analisi. |
+| U50 | 8b05ad519660 | Il lettore deve riconoscere implicazioni non esplicitate. |
+| U50 | 7fad06c18820 | Il riassunto distingue le informazioni centrali dai dettagli secondari. |
+| U50 | 53d5549ba75d | L’autore rivede il testo per migliorarne la coesione. |
+| U50 | b780c13f3b30 | Gli interlocutori negoziano il significato quando emerge un’ambiguità. |
 
 ## Caché y uso offline: límites conocidos
 

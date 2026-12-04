@@ -8,7 +8,7 @@ const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 't
 
 test('selected engine and voice are configured per language', () => {
     assert.deepEqual(Object.fromEntries(Object.entries(config.languages).map(([code, value]) => [code, [value.engine, value.voice]])),
-        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'], de: ['piper', 'de_DE-thorsten-medium'] });
+        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'], de: ['piper', 'de_DE-thorsten_cc0-medium'] });
 });
 
 test('only English and French retain Piper fallbacks', () => {
@@ -34,13 +34,16 @@ test('Paola provenance and attribution match the pinned source chain', () => {
 test('German Thorsten is pinned to the CC0 dataset and CC0 rdh base', () => {
     const de = config.languages.de;
     assert.equal(de.engine, 'piper');
-    assert.equal(de.model, 'de_DE-thorsten-medium');
-    assert.equal(de.dataset_license, 'CC0');
-    assert.equal(de.base_license, 'CC0');
-    assert.equal(de.revision, 'cf910fb59f1d79ab3b625a63993a108751c6c25d');
+    assert.equal(de.model, 'de_DE-thorsten_cc0-medium');
+    assert.equal(de.repository, 'Thorsten-Voice/Piper-Thorsten-CC0');
+    assert.equal(de.dataset_license, 'CC0 1.0');
+    assert.equal(de.base_license, 'CC0 1.0');
+    assert.equal(de.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
+    assert.equal(de.onnx_sha256, '3fb6d89734bba7b995e3989557221aaae8ccd237bf64ed67f5256f79300fb62f');
+    assert.equal(de.model_license, 'CC0 1.0 Universal');
     assert.match(de.attribution_text, /Thorsten-Voice/);
-    assert.match(de.attribution_text, /nl_BE-rdh-medium/);
-    assert.match(de.attribution_text, /CC0/);
+    assert.match(de.attribution_text, /Piper-Base/);
+    assert.match(de.attribution_text, /CC0 1.0/);
     const credits = fs.readFileSync(path.join(__dirname, '..', 'CREDITS.md'), 'utf8');
     assert.match(credits, /Thorsten-Voice/);
     assert.match(credits, /CC0/);

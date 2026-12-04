@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 import { readFile, access, mkdir, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildAllLanguageManifest } from './export-audio-manifest.mjs';
+import os from 'node:os';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const generated = await buildAllLanguageManifest();
+const output = path.join(os.tmpdir(), 'guardi-audio-coverage-generated.json');
+execFileSync(process.execPath, [
+  path.join(root, 'scripts/export-audio-manifest.mjs'),
+  '--all-languages', '--output', output
+], { cwd: root, stdio: 'inherit' });
+const generated = JSON.parse(await readFile(output, 'utf8'));
 const languages = [...new Set(generated.map(entry => entry.language))].sort();
 const report = { generated_total: generated.length, languages: {}, missing: [], extras: [] };
 
@@ -14,8 +20,9 @@ for (const language of languages) {
   const metadataPath = language === 'id' ? 'audio/metadata.json' : `audio/${language}/metadata.json`;
   const manifest = JSON.parse(await readFile(path.join(root, manifestPath), 'utf8'));
   const metadata = JSON.parse(await readFile(path.join(root, metadataPath), 'utf8'));
-  const current = new Map(manifest.map(entry => [entry.language + ':' + entry.id, entry]));
+  const current = new Map(manifest.map(entry => [entry.id, entry]));
   const expected = generated.filter(entry => entry.language === language);
+  const expectedIds = new Set(expected.map(entry => entry.id));
   const langReport = {
     expected: expected.length,
     committed_manifest: manifest.length,
@@ -27,8 +34,7 @@ for (const language of languages) {
   };
 
   for (const entry of expected) {
-    const key = language + ':' + entry.id;
-    const existing = current.get(key);
+    const existing = current.get(entry.id);
     const file = entry.file || `./audio/${language}/${entry.id}.opus`;
     let fileExists = true;
     try { await access(path.join(root, file.replace(/^\.\//, ''))); }
@@ -46,7 +52,7 @@ for (const language of languages) {
   }
 
   for (const entry of manifest) {
-    if (!generated.some(expected => expected.language === language && expected.id === entry.id)) {
+    if (!expectedIds.has(entry.id)) {
       report.extras.push({ language, id: entry.id, text: entry.text, file: entry.file });
     }
   }

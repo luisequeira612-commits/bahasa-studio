@@ -193,16 +193,27 @@ test('multilingual audio manifest exactly covers every current curriculum text',
 
     const generated = JSON.parse(await readFile(output, 'utf8'));
     const committed = JSON.parse(await read('audio/manifest-multilingual.json')).entries;
-    const project = (entries) => entries.map((entry) => ({
-      key: entry.language + ':' + entry.id,
-      locale: entry.locale,
-      text: entry.text,
-      levels: entry.levels,
-      sources: entry.sources
-    })).sort((a, b) => a.key.localeCompare(b.key));
-
-    assert.deepEqual(project(committed), project(generated),
-      'the committed multilingual manifest must cover every vocabulary, example and exercise answer in every published curriculum');
+    const indexByKey = (entries, label) => {
+      const indexed = new Map();
+      for (const entry of entries) {
+        const key = entry.language + ':' + entry.id;
+        assert.ok(!indexed.has(key), label + ' manifest must not contain duplicate key ' + key);
+        indexed.set(key, entry);
+      }
+      return indexed;
+    };
+    const committedByKey = indexByKey(committed, 'committed');
+    const generatedByKey = indexByKey(generated, 'generated');
+    assert.equal(committedByKey.size, generatedByKey.size,
+      'the committed multilingual manifest must contain exactly the generated curriculum text inventory');
+    for (const [key, actual] of generatedByKey) {
+      const expected = committedByKey.get(key);
+      assert.ok(expected, 'committed multilingual manifest is missing ' + key);
+      assert.equal(actual.locale, expected.locale, key + ' locale must match');
+      assert.equal(actual.text, expected.text, key + ' text must match');
+      assert.deepEqual(actual.levels, expected.levels, key + ' levels must match');
+      assert.deepEqual(actual.sources, expected.sources, key + ' sources must match');
+    }
     for (const language of ['id', 'pt-BR', 'en', 'it', 'fr']) {
       assert.ok(generated.some((entry) => entry.language === language),
         language + ' curriculum texts must be present in the multilingual audio manifest');

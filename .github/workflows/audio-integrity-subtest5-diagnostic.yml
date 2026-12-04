@@ -2,6 +2,9 @@ name: Audio integrity subtest 5 diagnostic
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/audio-integrity-streaming-diagnostics-20261203
 
 permissions:
   contents: read

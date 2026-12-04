@@ -31,6 +31,20 @@ test('registers the ten approved languages with explicit locale, voice candidate
     }
 });
 
+test('Italian and French are selectable with bundled recorded audio', async () => {
+    const { api } = createManager();
+    assert.equal(api.isAvailable('it'), true);
+    assert.equal(api.isAvailable('fr'), true);
+    assert.equal(api.getLanguage('it').audioPolicy, 'recorded');
+    assert.equal(api.getLanguage('it').audioMode, 'recorded');
+    assert.equal(api.getLanguage('fr').audioPolicy, 'recorded');
+    assert.equal(api.getLanguage('fr').audioMode, 'recorded');
+    await api.setActiveLanguage('it');
+    assert.equal(api.getActiveLanguage(), 'it');
+    await api.setActiveLanguage('fr');
+    assert.equal(api.getActiveLanguage(), 'fr');
+});
+
 test('Indonesian and the complete Brazilian Portuguese curriculum are selectable', async () => {
     const { api } = createManager();
     assert.equal(await api.init(), 'id');

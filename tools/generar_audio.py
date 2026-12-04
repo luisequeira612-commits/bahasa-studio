@@ -379,18 +379,13 @@ def main() -> None:
         # During partial batches, keep unprocessed clips on disk. Cleanup is
         # safe only after every pending clip for this language has been generated.
         expected_files = {Path(entry["file"]).name for entry in language_entries}
-        if code in tts_config.get("preserve_legacy_formats", []):
-            expected_files.update(
-                Path(entry.get("file", "")).name
-                for entry in previous_manifest.get("entries", [])
-                if entry.get("language") == code
-                and Path(entry.get("file", "")).suffix in {".mp3", ".opus"}
-            )
+        preserve_legacy = code in tts_config.get("preserve_legacy_formats", [])
         language_dir = ROOT / "audio" / code
         if not remaining_pending.get(code):
             for pattern in ("*.mp3", "*.opus"):
                 for candidate in language_dir.glob(pattern):
-                    if candidate.name not in expected_files:
+                    keep_legacy_mp3 = preserve_legacy and output_formats[code] == "opus" and candidate.suffix == ".mp3"
+                    if candidate.name not in expected_files and not keep_legacy_mp3:
                         candidate.unlink()
         audio_hashes = {}
         for entry in language_entries:

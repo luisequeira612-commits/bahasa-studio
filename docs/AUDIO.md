@@ -1,6 +1,6 @@
 # Biblioteca de audio de Guardi
 
-Última revisión: 3 dic 2026. Esta nota describe la biblioteca de audio publicada de Guardi. La PR #1192 ya está fusionada; EN/IT/FR usan bibliotecas Opus generadas desde la configuración TTS por idioma.
+Última revisión: 4 dic 2026. Esta nota describe la biblioteca de audio publicada de Guardi. La PR #1192 ya está fusionada; EN/IT/FR usan bibliotecas Opus generadas desde la configuración TTS por idioma.
 
 ## Reproducción actual
 
@@ -30,7 +30,7 @@ Los recuentos son una fotografía de esta revisión, no cuotas ni constantes par
 - SHA-256 se calcula sobre los bytes finales del archivo y se conserva en el metadata de cada idioma.
 - El Service Worker reconoce MP3 y Opus, asigna `audio/mpeg` o `audio/ogg; codecs=opus`, y mantiene la respuesta Range desde copias completas.
 - El gestor offline utiliza `entry.file`, verifica SHA-256 antes de guardar y conserva el MIME correcto en Cache Storage. El MP3 sigue siendo el fallback de manifiestos antiguos y de Indonesia.
-- PR #1192 está fusionada y las bibliotecas EN/IT/FR están publicadas en Opus. El manifiesto central registra EN 7.175, IT 3.195 y FR 3.520 clips. La auditoría curricular del 3 dic detectó 75 clips franceses pendientes en B2 U47–U50 (U47 parcial; U48–U50 ausentes); no regenerar los clips ya existentes.
+- PR #1192 está fusionada y el repositorio contiene bibliotecas Opus EN/IT/FR. En la app publicada, italiano y francés están habilitados con audio; inglés continúa sin audio habilitado según `language-manager.js` y README. El inventario más reciente del manifiesto central registra EN 7.175, IT 3.345 y FR 3.745 clips. Regression #47395214610 encontró 19.322 textos únicos en el currículo frente a 19.272 registros centrales: los 50 faltantes corresponden a italiano (3.395 esperados frente a 3.345 registrados); EN (7.175), FR (3.745), pt-BR (2.615) e id (2.392) coinciden. El exportador terminó en ~1,9 s; el fallo fue una discrepancia de inventario, no un timeout. No regenerar ni modificar audios hasta aislar las 50 entradas.
 
 ## Caché y uso offline: límites conocidos
 

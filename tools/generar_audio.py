@@ -31,7 +31,7 @@ def load_tts_config() -> dict:
     if model.get("repository") != "hexgrad/Kokoro-82M" or not re.fullmatch(r"[0-9a-f]{40}", str(model.get("revision", ""))):
         raise RuntimeError("La referencia de Kokoro debe estar fijada a un commit inmutable")
     for code, voice in data["languages"].items():
-        if code not in {"en", "it", "fr"} or voice.get("engine") not in {"kokoro", "piper"}:
+        if code not in {"en", "it", "fr", "de"} or voice.get("engine") not in {"kokoro", "piper"}:
             raise RuntimeError(f"Configuración de voz no compatible para {code}")
         if voice.get("engine") == "kokoro" and (not voice.get("voice") or not voice.get("lang_code") or not re.fullmatch(r"[0-9a-f]{8}", str(voice.get("voice_sha256_prefix", "")))):
             raise RuntimeError(f"Voz Kokoro incompleta o sin hash de control para {code}")

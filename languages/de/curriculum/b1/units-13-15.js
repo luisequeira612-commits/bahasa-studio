@@ -43,7 +43,7 @@ const DATA=[
 ['Apoyo e integración','Propón medidas para facilitar la integración y los encuentros comunitarios.','Konjunktiv II suaviza propuestas: Es wäre hilfreich, wenn ... Die Begegnung mit + dativo describe contacto con otras personas.']
 ]},
 {n:15,title:'Economía cotidiana y decisiones de consumo',desc:'Compara ofertas, planifica gastos y explica decisiones de compra teniendo en cuenta calidad, sostenibilidad y presupuesto.',grammar:'Comparativos y superlativos permiten evaluar opciones. Je ... desto ... expresa relación proporcional. La pasiva con werden destaca procesos; obwohl y trotzdem sirven para contrastar una ventaja y una limitación.',trap:'Je ... desto ... requiere dos partes: Je günstiger ein Produkt ist, desto genauer sollte man die Qualität prüfen.',v:[
-['die Ausgabe, die Ausgaben','el gasto','固定e Ausgaben sollte man bei der Planung zuerst berücksichtigen.','Los gastos fijos deberían tenerse en cuenta primero al planificar.'],
+['die Ausgabe, die Ausgaben','el gasto','Feste Ausgaben sollte man bei der Planung zuerst berücksichtigen.','Los gastos fijos deberían tenerse en cuenta primero al planificar.'],
 ['die Einnahme, die Einnahmen','el ingreso','Die monatlichen Einnahmen reichen für die Miete aus.','Los ingresos mensuales alcanzan para pagar el alquiler.'],
 ['das Budget, die Budgets','el presupuesto','Vor dem Einkauf lege ich ein festes Budget fest.','Antes de comprar establezco un presupuesto fijo.'],
 ['der Verbraucher, die Verbraucher','el consumidor','Verbraucher vergleichen häufig Preise im Internet.','Los consumidores suelen comparar precios en internet.'],

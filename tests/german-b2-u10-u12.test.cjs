@@ -23,7 +23,7 @@ test('German B2 U10-U12 contain five progressive lessons and full exercise cover
    for(const id of [...lesson.vocabIds,...lesson.reviewVocabIds])assert.ok(exercised.has(id),unit.id+' missing practice '+id);
    for(const e of lesson.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3,unit.id+' duplicate MC options');
    for(const e of lesson.exercises.filter(e=>e.type==='order')){assert.notDeepEqual(e.words,e.correctOrder);assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort());assert.ok(!e.prompt.includes(e.correctOrder.join(' ')));}
-   for(const e of lesson.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer.split(/\\s+/).length>=8,unit.id+' writing model incomplete');
+   for(const e of lesson.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer.split(/\s+/).length>=8,unit.id+' writing model incomplete');
    lesson.vocabIds.forEach(id=>introduced.add(id));
   }
   assert.deepEqual([...introduced],Array.from(unit.vocab,w=>w.id),unit.id+' vocabulary progression');

@@ -15,7 +15,7 @@ test('German A1 draft contains four structurally complete units while only U1 is
  const manifest=registry.de.A1;
  assert.equal(manifest.totalUnits,20);
  assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
- assert.deepEqual(manifest.blocks.map(block=>block.units.length),[1,3]);
+ assert.deepEqual(Array.from(manifest.blocks,block=>block.units.length),[1,3]);
  const first=load('languages/de/curriculum/a1/units-01.js','GUARDI_CURRICULUM_BLOCKS');
  const next=load('languages/de/curriculum/a1/units-02-04.js','GUARDI_CURRICULUM_BLOCKS');
  const units=[...first.de.A1['01'].units,...next.de.A1['02-04'].units];

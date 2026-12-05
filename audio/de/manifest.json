@@ -19,10 +19,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -49,10 +49,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -74,10 +74,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -104,10 +104,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -139,10 +139,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -174,10 +174,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -199,10 +199,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -224,10 +224,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -249,10 +249,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -279,10 +279,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -309,10 +309,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -334,10 +334,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -359,10 +359,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -384,10 +384,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -409,10 +409,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -434,10 +434,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -464,10 +464,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -489,10 +489,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -519,10 +519,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -554,10 +554,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -579,10 +579,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -614,10 +614,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -639,10 +639,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -669,10 +669,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -704,10 +704,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -729,10 +729,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -764,10 +764,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -794,10 +794,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -829,10 +829,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -854,10 +854,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [
@@ -884,10 +884,10 @@
     ],
     "voice_signature": {
       "engine": "piper",
-      "voice": "de_DE-thorsten-medium",
-      "repository": "rhasspy/piper-voices",
-      "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
-      "model_path": "de/de_DE/thorsten/medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "model_path": "onnx",
       "lang_code": null
     },
     "levels": [

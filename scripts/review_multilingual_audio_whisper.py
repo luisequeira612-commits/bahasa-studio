@@ -34,7 +34,7 @@ def main() -> None:
     p.add_argument("--threshold", type=float, default=0.90)
     args = p.parse_args()
     languages = [x.strip() for x in args.languages.split(",") if x.strip()]
-    if not languages or set(languages) - set(LANGUAGE_NAMES): raise SystemExit("Idiomas permitidos: en,it,fr,pt-BR")
+    if not languages or set(languages) - set(LANGUAGE_NAMES): raise SystemExit("Idiomas permitidos: en,it,fr,pt-BR,de")
     entries = json.loads(args.manifest.read_text(encoding="utf-8"))
     selected_by_language = {code: [e for e in entries if e.get("language") == code] for code in languages}
     import torch, whisper

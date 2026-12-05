@@ -65,6 +65,8 @@ def export_texts(language_codes: set[str] | None = None) -> list[dict]:
         for code in sorted(language_codes):
             command.extend(["--language", code])
         command.append("--include-planned")
+        if "de" in language_codes:
+            command.append("--include-german-draft")
     command.extend(["--output", str(output)])
     subprocess.run(command, cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))

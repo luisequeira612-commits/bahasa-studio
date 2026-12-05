@@ -10,16 +10,18 @@ function load(file,globalName){
  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
  return context.window[globalName];
 }
-test('German A1 draft contains four structurally complete units while only U1 is published',()=>{
+test('German A1 draft contains all 20 structurally complete units while only U1 is published',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=registry.de.A1;
  assert.equal(manifest.totalUnits,20);
  assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
- assert.deepEqual(Array.from(manifest.blocks,block=>block.units.length),[1,3]);
- const first=load('languages/de/curriculum/a1/units-01.js','GUARDI_CURRICULUM_BLOCKS');
- const next=load('languages/de/curriculum/a1/units-02-04.js','GUARDI_CURRICULUM_BLOCKS');
- const units=[...first.de.A1['01'].units,...next.de.A1['02-04'].units];
- assert.deepEqual(units.map(unit=>unit.unitNumber),[1,2,3,4]);
+ assert.equal(manifest.blocks.length,7);
+ const units=[];
+ for(const block of manifest.blocks){
+  const exports=load(block.path.replace(/^\.\//,''),'GUARDI_CURRICULUM_BLOCKS');
+  units.push(...exports.de.A1[block.id].units);
+ }
+ assert.deepEqual(units.map(unit=>unit.unitNumber),Array.from({length:20},(_,i)=>i+1));
  for(const unit of units){
   assert.ok(unit.title && unit.desc && unit.grammar && unit.trap);
   assert.equal(unit.vocab.length,15,unit.id+' vocabulary');

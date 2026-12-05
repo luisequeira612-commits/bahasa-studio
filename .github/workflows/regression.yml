@@ -47,8 +47,8 @@ jobs:
           retention-days: 14
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
-      - name: Validate complete German A1 draft curriculum and scoped audio export
-        run: node --test --test-concurrency=1 tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs tests/german-audio-export.test.cjs tests/german-a2-u1-u3.test.cjs tests/german-a2-u4-u6.test.cjs tests/german-a2-u7-u9.test.cjs tests/german-a2-u10-u12.test.cjs tests/german-a2-u13-u15.test.cjs tests/german-a2-u16-u18.test.cjs tests/german-a2-u19-u21.test.cjs tests/german-a2-u22-u24.test.cjs tests/german-a2-manifest.test.cjs
+      - name: Validate German A1, A2 and B1 draft curriculum and scoped audio export
+        run: node --test --test-concurrency=1 tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs tests/german-audio-export.test.cjs tests/german-a2-u1-u3.test.cjs tests/german-a2-u4-u6.test.cjs tests/german-a2-u7-u9.test.cjs tests/german-a2-u10-u12.test.cjs tests/german-a2-u13-u15.test.cjs tests/german-a2-u16-u18.test.cjs tests/german-a2-u19-u21.test.cjs tests/german-a2-u22-u24.test.cjs tests/german-a2-manifest.test.cjs tests/german-b1-u1-u3.test.cjs
 
       - name: Study hint remains language-neutral
         run: node --test tests/study-language-neutral-hint.test.cjs

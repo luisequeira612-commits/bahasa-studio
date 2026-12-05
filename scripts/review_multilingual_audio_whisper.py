@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, csv, hashlib, json, os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGE_NAMES = {"en": "en", "it": "it", "fr": "fr", "pt-BR": "pt"}
+LANGUAGE_NAMES = {"en": "en", "it": "it", "fr": "fr", "pt-BR": "pt", "de": "de"}
 
 def normalize(value: str) -> list[str]:
     import re

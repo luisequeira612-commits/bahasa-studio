@@ -206,3 +206,21 @@ Fuentes primarias consultadas el 1 dic 2026:
 - [Paola MODEL_CARD en commit fijado](https://huggingface.co/rhasspy/piper-voices/blob/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/it/it_IT/paola/medium/MODEL_CARD) y [commit oficial](https://huggingface.co/rhasspy/piper-voices/commit/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3).
 - [Piper commercial-use guide](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) y [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets).
 - [SIWIS dataset](https://datashare.ed.ac.uk/handle/10283/2353) y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+
+## Alemán — Piper Thorsten-CC0 medium
+
+La voz seleccionada para el curso alemán es `de_DE-thorsten_cc0-medium`, del repositorio oficial [Thorsten-Voice/Piper-Thorsten-CC0](https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0), fijado a la revisión inmutable `9beb8542b91ec176ad58adbf9f6085f96b6caa17`.
+
+**Licencia de la voz: CC0 1.0 Universal.** La ficha del autor declara que el modelo ONNX, checkpoints, configuración y muestras se dedican al dominio público; permite cualquier uso, incluida la redistribución y el uso comercial, sin obligación de atribución. La procedencia declarada es: Piper-Scratch (entrenado desde cero) → Piper-Base → Piper-Thorsten-CC0, usando únicamente grabaciones propias de Thorsten Müller publicadas como CC0. No usa el checkpoint Lessac ni modelos de terceros en su cadena.
+
+- Dataset: [Thorsten-Voice/TV-44kHz-Full](https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full), grabaciones 2022.10-Neutral, CC0.
+- Modelo base: [Thorsten-Voice/Piper-Base](https://huggingface.co/Thorsten-Voice/Piper-Base), CC0.
+- Archivo: `onnx/de_DE-thorsten_cc0-medium.onnx`.
+- SHA-256 esperado del ONNX: `3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f`.
+- Ficha fijada: [README del modelo en la revisión exacta](https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md).
+- Calidad: medium; alemán de Alemania, voz masculina, una sola voz y estilo neutral.
+
+**Separación de licencias:** el modelo de voz y los datos de entrenamiento son CC0. El paquete ejecutor `piper-tts` tiene licencia de software GPL-3.0-or-later y se instala únicamente en GitHub Actions para generar los archivos; no se integra ni se distribuye dentro de la PWA. Las condiciones de Piper como software no sustituyen la licencia del modelo de voz.
+
+**Crédito recomendado, no obligatorio:** Thorsten Müller / Thorsten-Voice; Piper por Michael Hansen y Open Home Foundation. La documentación es trazabilidad de la fuente y no constituye asesoría legal ni una garantía absoluta sobre derechos de terceros.

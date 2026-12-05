@@ -31,7 +31,7 @@ def load_tts_config() -> dict:
     if model.get("repository") != "hexgrad/Kokoro-82M" or not re.fullmatch(r"[0-9a-f]{40}", str(model.get("revision", ""))):
         raise RuntimeError("La referencia de Kokoro debe estar fijada a un commit inmutable")
     for code, voice in data["languages"].items():
-        if code not in {"en", "it", "fr"} or voice.get("engine") not in {"kokoro", "piper"}:
+        if code not in {"en", "it", "fr", "de"} or voice.get("engine") not in {"kokoro", "piper"}:
             raise RuntimeError(f"Configuración de voz no compatible para {code}")
         if voice.get("engine") == "kokoro" and (not voice.get("voice") or not voice.get("lang_code") or not re.fullmatch(r"[0-9a-f]{8}", str(voice.get("voice_sha256_prefix", "")))):
             raise RuntimeError(f"Voz Kokoro incompleta o sin hash de control para {code}")
@@ -40,8 +40,10 @@ def load_tts_config() -> dict:
             if not isinstance(fallback, dict) or not fallback.get("model") or not re.fullmatch(r"[0-9a-f]{40}", str(fallback.get("revision", ""))):
                 raise RuntimeError(f"Plan B Piper incompleto o sin revisión fija para {code}")
         else:
-            if not voice.get("model") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
+            if not voice.get("model") or not voice.get("repository") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
                 raise RuntimeError(f"Configuración Piper principal incompleta para {code}")
+            if voice.get("onnx_sha256") and not re.fullmatch(r"[0-9a-f]{64}", str(voice["onnx_sha256"])):
+                raise RuntimeError(f"SHA-256 ONNX inválido para {code}")
     return data
 
 
@@ -56,31 +58,36 @@ def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
     model = tts_config["model"]
     return {**selected,"engine":"kokoro","model":model["repository"],"repository":model["repository"],"revision":model["revision"],"model_license":model["license"],"model_card_url":model["model_card_url"],"provenance_note":model["provenance_note"]}
 
-def export_texts() -> list[dict]:
+def export_texts(language_codes: set[str] | None = None) -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
-    subprocess.run([
-        "node", "scripts/export-audio-manifest.mjs", "--all-languages",
-        "--output", str(output)
-    ], cwd=ROOT, check=True)
+    command = ["node", "scripts/export-audio-manifest.mjs", "--all-languages"]
+    if language_codes is not None:
+        for code in sorted(language_codes):
+            command.extend(["--language", code])
+        command.append("--include-planned")
+    command.extend(["--output", str(output)])
+    subprocess.run(command, cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))
 
-def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None) -> tuple[Path, Path]:
-    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/{revision}/{model_path}"
-    voice_dir = cache_dir / revision / model_path
+def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None, repository: str = "rhasspy/piper-voices", model_card_path: str | None = None) -> tuple[Path, Path]:
+    repo_base = f"https://huggingface.co/{repository}/resolve/{revision}"
+    model_base = f"{repo_base}/{model_path}"
+    voice_dir = cache_dir / revision / repository / model_path
     voice_dir.mkdir(parents=True, exist_ok=True)
     stem = model_id
     onnx = voice_dir / f"{stem}.onnx"
     meta = voice_dir / f"{stem}.onnx.json"
     card = voice_dir / "MODEL_CARD"
+    card_url = f"{repo_base}/{model_card_path}" if model_card_path else f"{model_base}/MODEL_CARD"
     if not onnx.exists():
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/{stem}.onnx", "-o", str(onnx)], check=True)
+                        f"{model_base}/{stem}.onnx", "-o", str(onnx)], check=True)
     if not meta.exists():
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/{stem}.onnx.json", "-o", str(meta)], check=True)
+                        f"{model_base}/{stem}.onnx.json", "-o", str(meta)], check=True)
     if not card.exists():
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/MODEL_CARD", "-o", str(card)], check=True)
+                        card_url, "-o", str(card)], check=True)
     if expected_sha256 and sha256_file(onnx) != expected_sha256:
         raise RuntimeError(f"SHA-256 de Piper no coincide para {model_id}: {sha256_file(onnx)}")
     return onnx, card
@@ -222,7 +229,7 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")
 
-    texts = [item for item in export_texts() if item.get("language") in selected]
+    texts = [item for item in export_texts(selected if args.language else None) if item.get("language") in selected]
     if not texts:
         raise SystemExit("No se exportaron textos de los cursos seleccionados.")
 
@@ -259,7 +266,7 @@ def main() -> None:
     for code in active_codes:
         cfg = resolved[code]
         if cfg["engine"] == "piper":
-            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"))
+            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"), cfg.get("repository", "rhasspy/piper-voices"), cfg.get("model_card_path"))
             models[code] = model
             published_card = ROOT / "audio" / "voices" / code / "MODEL_CARD"
             published_card.parent.mkdir(parents=True, exist_ok=True)
@@ -413,9 +420,9 @@ def main() -> None:
             model_card = model_license_url
             model_attribution = "hexgrad/Kokoro-82M; revisar docs/AUDIO.md para procedencia específica y atribución SIWIS."
         else:
-            model_license = "Consultar MODEL_CARD para dataset y cadena de entrenamiento"
-            model_license_url = "./audio/voices/" + code + "/MODEL_CARD"
-            model_card = model_license_url
+            model_license = selected_voice.get("model_license", "Consultar MODEL_CARD para dataset y cadena de entrenamiento")
+            model_license_url = selected_voice.get("model_license_url", "./audio/voices/" + code + "/MODEL_CARD")
+            model_card = "./audio/voices/" + code + "/MODEL_CARD"
             model_attribution = selected_voice.get("attribution", "Piper voice model; consult MODEL_CARD for dataset attribution")
         metadata.update({"engine":selected_voice["engine"],"voice":("Kokoro / " if selected_voice["engine"]=="kokoro" else "Piper / ")+selected_voice["voice"],"model":selected_voice["model"],"repository":selected_voice["repository"],"revision":selected_voice["revision"],"model_card":model_card,"model_license":model_license,"model_license_url":model_license_url,"model_attribution":model_attribution,"voice_provenance":selected_voice.get("provenance",selected_voice.get("attribution","")),"voice_dataset":selected_voice.get("dataset"),"voice_dataset_license":selected_voice.get("dataset_license"),"voice_attribution":selected_voice.get("attribution","unknown"),"voice_rights_note":selected_voice.get("model_rights_note",""),"formats":[output_formats[code]],"audio_hashes":audio_hashes})
         metadata_path.write_text(
@@ -434,7 +441,7 @@ def main() -> None:
             attribution_lines.append("Procedencia y límites de la voz: consultar docs/AUDIO.md.")
             if code == "fr": attribution_lines.append("Atribución SIWIS CC BY 4.0: Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros (2017), The SIWIS French Speech Synthesis Database, 2016, University of Edinburgh CSTR, https://doi.org/10.7488/ds/1705. Licencia: https://creativecommons.org/licenses/by/4.0/")
         else:
-            attribution_lines.append("Repositorio Piper: https://huggingface.co/rhasspy/piper-voices")
+            attribution_lines.append("Repositorio del modelo: https://huggingface.co/" + cfg.get("repository", "rhasspy/piper-voices"))
             attribution_lines.append("Revisión fijada: " + cfg["revision"])
             attribution_lines.append("Atribución: " + cfg.get("attribution_text", cfg.get("attribution", "consultar MODEL_CARD")))
             if cfg.get("model_rights_note"): attribution_lines.append("Nota de derechos: " + cfg["model_rights_note"])

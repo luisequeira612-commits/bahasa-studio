@@ -50,3 +50,23 @@ test('German remains unavailable while A2 is registered as draft content',()=>{
  assert.equal(config.available,false);
  assert.equal(config.curriculum.A2,undefined);
 });
+
+test('German A2 draft passes the shared curriculum schema and vocabulary-reference validator',async()=>{
+ const {validateManifest,validateCurriculumUnits,validateVocabReferences}=await import('../scripts/validate-curriculum.mjs');
+ const context={window:{}};
+ evaluate('languages/de/curriculum/a2/index.js',context);
+ const manifest=context.window.GUARDI_CURRICULUM_MANIFESTS.de.A2;
+ assert.deepEqual(validateManifest(manifest,'de/A2').filter(item=>item.severity==='error'),[]);
+ const allVocabIds=[];const allReferences=[];
+ for(const block of manifest.blocks){
+  evaluate(block.path.replace(/^\\.\\//,''),context);
+  const units=context.window.GUARDI_CURRICULUM_BLOCKS.de.A2[block.id].units;
+  const result=validateCurriculumUnits(units,{language:'de',level:'A2',path:'de/A2/'+block.id});
+  const errors=result.issues.filter(item=>item.severity==='error');
+  assert.deepEqual(errors,[],block.id+' schema errors');
+  allVocabIds.push(...result.vocabIds);
+  allReferences.push(...result.references);
+ }
+ const referenceIssues=validateVocabReferences(allVocabIds,allReferences,'de');
+ assert.deepEqual(referenceIssues.filter(item=>item.severity==='error'),[]);
+});

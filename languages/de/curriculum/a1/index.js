@@ -10,7 +10,8 @@ totalUnits:20,
 publishedUnits:Object.freeze([1]),
 blocks:Object.freeze([
 {id:'01',path:'./languages/de/curriculum/a1/units-01.js',units:Object.freeze([1])},
-{id:'02-04',path:'./languages/de/curriculum/a1/units-02-04.js',units:Object.freeze([2,3,4])}
+{id:'02-04',path:'./languages/de/curriculum/a1/units-02-04.js',units:Object.freeze([2,3,4])},
+{id:'05-07',path:'./languages/de/curriculum/a1/units-05-07.js',units:Object.freeze([5,6,7])}
 ]),
 draft:true
 });

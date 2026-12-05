@@ -112,6 +112,34 @@ jobs:
           path: artifacts/phase-4/*.png
           if-no-files-found: ignore
           retention-days: 14
+      - name: Package a downloadable static preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-static-preview
+          path: |
+            index.html
+            assessment.html
+            gemini-request.js
+            language-manager.js
+            progress-namespace.js
+            curriculum-a1.js
+            curriculum-a2.js
+            curriculum-loader.js
+            audio-engine.js
+            pronunciation-engine.js
+            conversation-engine.js
+            study-history.js
+            study-activity.js
+            offline-audio-manager.js
+            adaptive-learning.js
+            writing-practice.js
+            assessment-engine.js
+            styles.css
+            manifest.json
+            service-worker.js
+          if-no-files-found: error
+          retention-days: 14
       - name: Run preview artifact coverage tests
         run: node --test tests/preview-artifact.test.cjs
       - name: Run vocabulary review browser tests

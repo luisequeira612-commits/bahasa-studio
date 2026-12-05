@@ -14,7 +14,8 @@ blocks:Object.freeze([
 {id:'05-07',path:'./languages/de/curriculum/a1/units-05-07.js',units:Object.freeze([5,6,7])},
 {id:'08-10',path:'./languages/de/curriculum/a1/units-08-10.js',units:Object.freeze([8,9,10])},
 {id:'11-13',path:'./languages/de/curriculum/a1/units-11-13.js',units:Object.freeze([11,12,13])},
-{id:'14-16',path:'./languages/de/curriculum/a1/units-14-16.js',units:Object.freeze([14,15,16])}
+{id:'14-16',path:'./languages/de/curriculum/a1/units-14-16.js',units:Object.freeze([14,15,16])},
+{id:'17-20',path:'./languages/de/curriculum/a1/units-17-20.js',units:Object.freeze([17,18,19,20])}
 ]),
 draft:true
 });

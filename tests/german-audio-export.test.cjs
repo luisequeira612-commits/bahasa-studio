@@ -17,5 +17,9 @@ test('German-only audio export does not traverse other language curricula',()=>{
   assert.ok(entries.length>0);
   assert.ok(entries.every(entry=>entry.language==='de'));
   assert.ok(entries.some(entry=>entry.text==='Guten Morgen'));
+  const coveredUnits=new Set(entries.flatMap(entry=>(entry.sources||[]).map(source=>source.unit)));
+  for(const unit of Array.from({length:20},(_,i)=>i+1)){
+   assert.ok(coveredUnits.has('de_a1_u'+unit),'German-only export must include unit '+unit);
+  }
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

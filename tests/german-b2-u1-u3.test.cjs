@@ -25,6 +25,7 @@ test('German B2 U1-U3 contain five progressive lessons and full exercise coverag
    const available=new Set([...introduced,...lesson.vocabIds]),exercised=new Set(lesson.exercises.map(e=>e.vocabId));
    for(const e of lesson.exercises)assert.ok(available.has(e.vocabId),unit.id+' practices before introduction');
    for(const id of [...lesson.vocabIds,...lesson.reviewVocabIds])assert.ok(exercised.has(id),unit.id+' missing practice '+id);
+   for(const e of lesson.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3,unit.id+' duplicate multiple-choice options');
    for(const e of lesson.exercises.filter(e=>e.type==='order')){
     assert.notDeepEqual(e.words,e.correctOrder,unit.id+' order not shuffled');
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort(),unit.id+' order tokens differ');

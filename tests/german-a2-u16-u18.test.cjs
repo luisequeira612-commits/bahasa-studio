@@ -1,0 +1,7 @@
+'use strict';
+const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');const {test}=require('node:test');
+test('German A2 U16-U18 have complete progressive lessons, vocabulary and review',()=>{
+ const sandbox={window:{},globalThis:{}};const file=path.join(__dirname,'..','languages/de/curriculum/a2/units-16-18.js');vm.runInNewContext(fs.readFileSync(file,'utf8'),sandbox,{timeout:5000});
+ const units=sandbox.window.GUARDI_CURRICULUM_BLOCKS.de.A2['16-18'].units;assert.deepEqual(units.map(u=>u.unitNumber),[16,17,18]);
+ for(const u of units){assert.equal(u.vocab.length,12);assert.equal(u.lessons.length,5);assert.equal(u.exercises.length,15);const ids=new Set(u.vocab.map(v=>v.id));assert.equal(ids.size,12);assert.ok(u.vocab.every(v=>v.verification.status==='not_checked'));const seen=new Set();for(const l of u.lessons){assert.equal(l.exercises.length,12);assert.equal(new Set(l.exercises.map(e=>e.prompt)).size,12);for(const id of l.vocabIds){assert.ok(ids.has(id));assert.ok(!seen.has(id));}for(const id of l.reviewVocabIds)assert.ok(seen.has(id));const available=new Set([...seen,...l.vocabIds]);for(const e of l.exercises)assert.ok(available.has(e.vocabId));for(const id of l.reviewVocabIds)assert.ok(l.exercises.some(e=>e.vocabId===id));l.vocabIds.forEach(id=>seen.add(id));}assert.deepEqual([...seen],u.vocab.map(v=>v.id));for(const e of u.exercises)assert.ok(ids.has(e.vocabId));}
+});

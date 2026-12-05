@@ -70,7 +70,7 @@ function exercise(word,type,words,tag,index){
  const base={vocabId:word.id,explanation:'Práctica de producción y comprensión B2; vocabulario pendiente de cotejo editorial.'};
  if(type==='mc'){
   const alternatives=words.filter(w=>w.id!==word.id);
-  const a=alternatives[(index+2)%alternatives.length],b=alternatives[(index+6)%alternatives.length];
+  const a=alternatives[index%alternatives.length],b=alternatives[(index+1)%alternatives.length];
   return {...base,type,prompt:tag+' Selecciona el significado más preciso de «'+word.target+'».',options:[word.esp,a.esp,b.esp],answer:0};
  }
  if(type==='order'){

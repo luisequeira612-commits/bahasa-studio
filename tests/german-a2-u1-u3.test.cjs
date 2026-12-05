@@ -9,14 +9,10 @@ test('German A2 U1-U3 have complete draft units and five progressive lessons',()
  const file=path.join(__dirname,'..','languages/de/curriculum/a2/units-01-03.js');
  vm.runInNewContext(fs.readFileSync(file,'utf8'),sandbox,{timeout:5000});
  const units=sandbox.window.GUARDI_CURRICULUM_BLOCKS.de.A2['01-03'].units;
- assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3]);
- const introducedBefore=new Set();
+ assert.deepEqual(Array.from(units,u=>u.unitNumber),[1,2,3]);
  for(const unit of units){
-  assert.equal(unit.vocab.length,12);
-  assert.equal(unit.lessons.length,5);
-  assert.equal(unit.exercises.length,15);
-  const ids=new Set(unit.vocab.map(v=>v.id));
-  assert.equal(ids.size,12);
+  assert.equal(unit.vocab.length,12);assert.equal(unit.lessons.length,5);assert.equal(unit.exercises.length,15);
+  const ids=new Set(unit.vocab.map(v=>v.id));assert.equal(ids.size,12);
   assert.ok(unit.vocab.every(v=>v.verification.status==='not_checked'));
   const introduced=new Set();
   for(const [i,lesson] of unit.lessons.entries()){
@@ -32,7 +28,7 @@ test('German A2 U1-U3 have complete draft units and five progressive lessons',()
    for(const id of lesson.reviewVocabIds)assert.ok(lesson.exercises.some(e=>e.vocabId===id),'review must be actively retrieved');
    lesson.vocabIds.forEach(id=>introduced.add(id));
   }
-  assert.deepEqual([...introduced],unit.vocab.map(v=>v.id));
+  assert.deepEqual([...introduced],Array.from(unit.vocab,v=>v.id));
   for(const e of unit.exercises)assert.ok(ids.has(e.vocabId));
  }
 });

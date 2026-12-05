@@ -14,7 +14,7 @@ test('German U1 Opus manifest covers unique vocabulary and phrase texts with val
  assert.equal(new Set(manifest.map(entry=>entry.id)).size,manifest.length,'audio IDs must be unique');
  assert.equal(new Set(manifest.map(entry=>normalize(entry.text))).size,manifest.length,'normalized text must not be duplicated');
  assert.equal(metadata.voice,'Piper / de_DE-thorsten_cc0-medium');
- assert.equal(metadata.revision,'${revision}');
+ assert.equal(metadata.revision,'9beb8542b91ec176ad58adbf9f6085f96b6caa17');
  assert.deepEqual(Array.from(metadata.formats),['opus']);
  assert.equal(Object.keys(metadata.audio_hashes).length,manifest.length);
  for(const entry of manifest){

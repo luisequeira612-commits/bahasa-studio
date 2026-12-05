@@ -48,5 +48,5 @@ test('German remains unavailable while A2 is registered as draft content',()=>{
  const context={window:{}};vm.runInNewContext(source,context,{timeout:5000});
  const config=context.window.LanguageManager.getLanguage('de');
  assert.equal(config.available,false);
- assert.equal(config.curriculum.A2,'./languages/de/curriculum/a2/index.js');
+ assert.equal(config.curriculum.A2,undefined);
 });

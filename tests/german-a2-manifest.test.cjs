@@ -59,7 +59,7 @@ test('German A2 draft passes the shared curriculum schema and vocabulary-referen
  assert.deepEqual(validateManifest(manifest,'de/A2').filter(item=>item.severity==='error'),[]);
  const allVocabIds=[];const allReferences=[];
  for(const block of manifest.blocks){
-  evaluate(block.path.replace(/^\\.\\//,''),context);
+  evaluate(block.path.replace(/^\.\//,''),context);
   const units=context.window.GUARDI_CURRICULUM_BLOCKS.de.A2[block.id].units;
   const result=validateCurriculumUnits(units,{language:'de',level:'A2',path:'de/A2/'+block.id});
   const errors=result.issues.filter(item=>item.severity==='error');

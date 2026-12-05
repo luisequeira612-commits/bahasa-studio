@@ -232,8 +232,13 @@ test('all ten Piper voices are pinned and their model cards are preserved for at
   const voices = JSON.parse(await readFile(path.join(root, 'tools/audio-voices.json'), 'utf8'));
   assert.equal(Object.keys(voices).length, 10);
   for (const [code, voice] of Object.entries(voices)) {
-    assert.equal(voice.repository, 'rhasspy/piper-voices', code);
+    const expectedRepository = code === 'de' ? 'Thorsten-Voice/Piper-Thorsten-CC0' : 'rhasspy/piper-voices';
+    assert.equal(voice.repository, expectedRepository, code);
     assert.match(voice.revision, /^[a-f0-9]{40}$/, code + ' must use an immutable upstream revision');
+    if (code === 'de') {
+      assert.equal(voice.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
+      assert.match(voice.attribution, /CC0 1\.0/);
+    }
     assert.ok(voice.model && voice.model_path && voice.locale, code + ' voice metadata must be complete');
     assert.ok(voice.attribution, code + ' voice attribution label must be present');
   }

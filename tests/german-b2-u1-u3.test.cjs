@@ -31,7 +31,7 @@ test('German B2 U1-U3 contain five progressive lessons and full exercise coverag
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort(),unit.id+' order tokens differ');
     assert.ok(!e.prompt.includes(e.correctOrder.join(' ')),unit.id+' order answer leaked');
    }
-   for(const e of lesson.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer.split(/\\s+/).length>=8,unit.id+' writing model incomplete');
+   for(const e of lesson.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer.split(/\s+/).length>=8,unit.id+' writing model incomplete');
    lesson.vocabIds.forEach(id=>introduced.add(id));
   }
   assert.deepEqual([...introduced],Array.from(unit.vocab,w=>w.id),unit.id+' vocabulary progression');

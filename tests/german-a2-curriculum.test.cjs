@@ -6,21 +6,22 @@ const vm=require('node:vm');
 const {test}=require('node:test');
 const root=path.join(__dirname,'..');
 function load(file,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);return context.window[name];}
-test('German A2 draft registers 40 planned units with none published and ten complete draft units',()=>{
+test('German A2 draft registers 40 planned units with none published and fifteen complete draft units',()=>{
  const manifests=load('languages/de/curriculum/a2/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=manifests.de.A2;
  assert.equal(manifest.totalUnits,40);
  assert.deepEqual(Array.from(manifest.publishedUnits),[]);
  assert.equal(manifest.draft,true);
- assert.equal(manifest.blocks.length,2);
+ assert.equal(manifest.blocks.length,3);
  assert.deepEqual(Array.from(manifest.blocks[0].units),[1,2,3,4,5]);
  assert.deepEqual(Array.from(manifest.blocks[1].units),[6,7,8,9,10]);
+ assert.deepEqual(Array.from(manifest.blocks[2].units),[11,12,13,14,15]);
  const blocks=load('languages/de/curriculum/a2/units-01-05.draft.js','GUARDI_CURRICULUM_BLOCKS');
- const units=[...blocks.de.A2['01-05'].units,...load('languages/de/curriculum/a2/units-06-10.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['06-10'].units];
+ const units=[...blocks.de.A2['01-05'].units,...load('languages/de/curriculum/a2/units-06-10.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['06-10'].units,...load('languages/de/curriculum/a2/units-11-15.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['11-15'].units];
  const allTerms=units.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
- assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–10');
- assert.equal(units.length,10);
- assert.deepEqual(Array.from(units,u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10]);
+ assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–15');
+ assert.equal(units.length,15);
+ assert.deepEqual(Array.from(units,u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);
  for(const unit of units){
   assert.equal(unit.vocab.length,15,unit.id+' vocabulary');
   assert.equal(unit.lessons.length,5,unit.id+' lessons');

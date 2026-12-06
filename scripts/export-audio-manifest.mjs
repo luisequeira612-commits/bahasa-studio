@@ -110,13 +110,22 @@ export async function buildManifest({ includeInteractive = false, includeB2 = fa
   return [...entries.values()];
 }
 
-async function loadLanguageRegistry() {
+async function loadLanguageRegistry(includeGermanDraft = false) {
   const source = await readFile(path.join(ROOT, 'language-manager.js'), 'utf8');
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox, { filename: 'language-manager.js', timeout: 5000 });
   const manager = sandbox.window.LanguageManager;
   if (!manager || typeof manager.list !== 'function') throw new Error('LanguageManager registry unavailable');
-  return manager.list();
+  const languages = manager.list();
+  if (!includeGermanDraft) return languages;
+  return languages.map((language) => language.code === 'de'
+    ? { ...language, curriculum: {
+        ...language.curriculum,
+        A2: './languages/de/curriculum/a2/index.js',
+        B1: './languages/de/curriculum/b1/index.js',
+        B2: './languages/de/curriculum/b2/index.js'
+      } }
+    : language);
 }
 
 async function loadLocalizedLevels(languageCode, curriculumPaths) {
@@ -202,7 +211,7 @@ function collectLocalizedLevel(level, language, entries) {
 
 async function buildAllLanguageManifest(selectedCodes = null, includePlanned = false) {
   const entries = new Map();
-  const languages = await loadLanguageRegistry();
+  const languages = await loadLanguageRegistry(process.argv.includes('--include-german-draft'));
   const knownCodes = new Set(languages.map((language) => language.code));
   if (selectedCodes) {
     for (const code of selectedCodes) if (!knownCodes.has(code)) throw new Error(`Unknown audio language: ${code}`);

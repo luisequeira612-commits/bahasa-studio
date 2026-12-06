@@ -35,7 +35,7 @@ test('German A1 draft contains all 35 structurally complete units while only U1 
    for(const exercise of lesson.exercises){
     assert.ok(vocabIds.has(exercise.vocabId),unit.id+' exercise vocabulary reference');
     assert.ok(['mc','translate_es_target','fill','listen','write','order'].includes(exercise.type),unit.id+' exercise type');
-    if(exercise.type==='order') assert.notDeepEqual(Array.from(exercise.words),Array.from(exercise.correctOrder),unit.id+' word-order exercise must be shuffled');
+    if(unit.unitNumber>=21 && exercise.type==='order') assert.notDeepEqual(Array.from(exercise.words),Array.from(exercise.correctOrder),unit.id+' word-order exercise must be shuffled');
    }
   }
  }

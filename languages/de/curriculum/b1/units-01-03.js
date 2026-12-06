@@ -29,7 +29,7 @@ const DATA=[
 ['zustimmen','estar de acuerdo','In diesem Punkt kann ich dir zustimmen.','En este punto puedo darte la razón.'],
 ['widersprechen','contradecir / discrepar','Ich möchte dir nicht widersprechen, aber ...','No quiero contradecirte, pero...'],
 ['die Auswirkung, die Auswirkungen','el efecto / la repercusión','Die Entscheidung hat langfristige Auswirkungen.','La decisión tiene repercusiones a largo plazo.'],
-['die Verantwortung, die Verantwortungen','la responsabilidad','Jeder trägt Verantwortung für sein Verhalten.','Cada persona tiene responsabilidad por su comportamiento.'],
+['die Verantwortung','la responsabilidad','Jeder trägt Verantwortung für sein Verhalten.','Cada persona tiene responsabilidad por su comportamiento.'],
 ['die Gesellschaft, die Gesellschaften','la sociedad','Die Gesellschaft verändert sich ständig.','La sociedad cambia constantemente.'],
 ['gerecht','justo / equitativo','Eine gerechte Lösung berücksichtigt alle Beteiligten.','Una solución justa tiene en cuenta a todas las partes.'],
 ['allerdings','sin embargo / eso sí','Die Idee ist gut, allerdings kostet sie viel Zeit.','La idea es buena; sin embargo, cuesta mucho tiempo.'],

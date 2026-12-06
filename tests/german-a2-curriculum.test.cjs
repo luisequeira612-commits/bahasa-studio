@@ -15,6 +15,8 @@ test('German A2 draft registers 40 planned units with none published and five co
  assert.deepEqual(Array.from(manifest.blocks[0].units),[1,2,3,4,5]);
  const blocks=load('languages/de/curriculum/a2/units-01-05.draft.js','GUARDI_CURRICULUM_BLOCKS');
  const units=blocks.de.A2['01-05'].units;
+ const allTerms=units.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
+ assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–5');
  assert.equal(units.length,5);
  assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3,4,5]);
  for(const unit of units){
@@ -31,6 +33,7 @@ test('German A2 draft registers 40 planned units with none published and five co
     assert.ok(ids.has(exercise.vocabId),unit.id+' exercise vocabulary reference');
     assert.ok(['mc','translate_es_target','fill','listen','write','order'].includes(exercise.type));
     if(exercise.type==='order') assert.notDeepEqual(Array.from(exercise.words),Array.from(exercise.correctOrder),unit.id+' order exercise must be shuffled');
+    if(exercise.type==='mc'){assert.equal(exercise.options.length,3);assert.ok(exercise.answer>=0&&exercise.answer<exercise.options.length);}
    }
   }
   for(const exercise of unit.exercises) assert.ok(ids.has(exercise.vocabId),unit.id+' review vocabulary reference');

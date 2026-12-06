@@ -12523,6 +12523,11 @@
     "sources": [
       {
         "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "example"
+      },
+      {
+        "level": "A1",
         "unit": "de_a1_u12",
         "kind": "example"
       }

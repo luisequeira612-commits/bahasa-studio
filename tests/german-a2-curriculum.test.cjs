@@ -1,0 +1,39 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const {test}=require('node:test');
+const root=path.join(__dirname,'..');
+function load(file,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);return context.window[name];}
+test('German A2 draft registers 40 planned units with none published and five complete draft units',()=>{
+ const manifests=load('languages/de/curriculum/a2/index.js','GUARDI_CURRICULUM_MANIFESTS');
+ const manifest=manifests.de.A2;
+ assert.equal(manifest.totalUnits,40);
+ assert.deepEqual(Array.from(manifest.publishedUnits),[]);
+ assert.equal(manifest.draft,true);
+ assert.deepEqual(Array.from(manifest.blocks[0].units),[1,2,3,4,5]);
+ const blocks=load('languages/de/curriculum/a2/units-01-05.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const units=blocks.de.A2['01-05'].units;
+ assert.equal(units.length,5);
+ assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3,4,5]);
+ for(const unit of units){
+  assert.equal(unit.vocab.length,15,unit.id+' vocabulary');
+  assert.equal(unit.lessons.length,5,unit.id+' lessons');
+  assert.equal(unit.exercises.length,14,unit.id+' review exercises');
+  const ids=new Set(unit.vocab.map(v=>v.id));
+  assert.equal(ids.size,15,unit.id+' unique vocabulary IDs');
+  for(const lesson of unit.lessons){
+   assert.equal(lesson.exercises.length,14,unit.id+' '+lesson.title);
+   assert.equal(lesson.vocabIds.length,3);
+   for(const id of [...lesson.vocabIds,...lesson.reviewVocabIds]) assert.ok(ids.has(id),unit.id+' dangling vocabulary reference');
+   for(const exercise of lesson.exercises){
+    assert.ok(ids.has(exercise.vocabId),unit.id+' exercise vocabulary reference');
+    assert.ok(['mc','translate_es_target','fill','listen','write','order'].includes(exercise.type));
+    if(exercise.type==='order') assert.notDeepEqual(Array.from(exercise.words),Array.from(exercise.correctOrder),unit.id+' order exercise must be shuffled');
+   }
+  }
+  for(const exercise of unit.exercises) assert.ok(ids.has(exercise.vocabId),unit.id+' review vocabulary reference');
+  for(const item of unit.vocab) assert.equal(item.verification.status,'not_checked');
+ }
+});

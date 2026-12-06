@@ -119,7 +119,7 @@ async function loadLanguageRegistry() {
   return manager.list();
 }
 
-async function loadLocalizedLevels(languageCode, curriculumPaths) {
+async function loadLocalizedLevels(languageCode, curriculumPaths, publishedOnly = false) {
   const levels = [];
   for (const [levelId, relativeIndex] of Object.entries(curriculumPaths || {})) {
     const levelStartedAt = Date.now();
@@ -131,6 +131,7 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
       vm.runInNewContext(indexSource, sandbox, { filename: indexPath, timeout: 5000 });
       const manifest = sandbox.window.GUARDI_CURRICULUM_MANIFESTS?.[languageCode]?.[levelId];
       if (!manifest) throw new Error(`Missing ${languageCode}/${levelId} curriculum manifest in ${relativeIndex}`);
+      const published = new Set(Array.isArray(manifest.publishedUnits) ? manifest.publishedUnits : []);
       const units = [];
       for (const block of manifest.blocks || []) {
         const blockStartedAt = Date.now();
@@ -141,10 +142,13 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
         vm.runInNewContext(blockSource, blockSandbox, { filename: blockPath, timeout: 5000 });
         const blockData = blockSandbox.window.GUARDI_CURRICULUM_BLOCKS?.[languageCode]?.[levelId]?.[block.id];
         if (!blockData?.units) throw new Error(`Missing ${languageCode}/${levelId}/${block.id} block data in ${block.path}`);
-        units.push(...blockData.units);
+        const blockUnits = publishedOnly && Array.isArray(manifest.publishedUnits)
+          ? blockData.units.filter((unit) => published.has(unit.unitNumber))
+          : blockData.units;
+        units.push(...blockUnits);
         process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: done units=${blockData.units.length} elapsed_ms=${Date.now() - blockStartedAt}\n`);
       }
-      if (!units.length) throw new Error(`No units loaded for ${languageCode}/${levelId}`);
+      if (!units.length && !(publishedOnly && Array.isArray(manifest.publishedUnits))) throw new Error(`No units loaded for ${languageCode}/${levelId}`);
       levels.push({ id: levelId, units });
       process.stdout.write(`Audio stage ${languageCode}/${levelId}: done units=${units.length} blocks=${(manifest.blocks || []).length} elapsed_ms=${Date.now() - levelStartedAt}\n`);
     } catch (error) {
@@ -200,7 +204,7 @@ function collectLocalizedLevel(level, language, entries) {
   }
 }
 
-async function buildAllLanguageManifest(selectedCodes = null, includePlanned = false) {
+async function buildAllLanguageManifest(selectedCodes = null, includePlanned = false, publishedOnly = false) {
   const entries = new Map();
   const languages = await loadLanguageRegistry();
   const knownCodes = new Set(languages.map((language) => language.code));
@@ -229,7 +233,7 @@ async function buildAllLanguageManifest(selectedCodes = null, includePlanned = f
       }
       if (!hasAudio) continue;
     }
-    const levels = await loadLocalizedLevels(language.code, language.curriculum);
+    const levels = await loadLocalizedLevels(language.code, language.curriculum, publishedOnly);
     process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) {
       const collectStartedAt = Date.now();
@@ -254,6 +258,7 @@ async function main() {
     if (process.argv[i] === '--language' && process.argv[i + 1]) selectedLanguages.push(process.argv[++i]);
   }
   const includePlanned = process.argv.includes('--include-planned');
+  const publishedOnly = process.argv.includes('--published-only');
   let includeB2 = process.argv.includes('--include-b2');
   if (!includeB2 && (!allLanguages || selectedLanguages.length === 0 || selectedLanguages.includes('id'))) {
     try {
@@ -271,7 +276,7 @@ async function main() {
       if (error?.code !== 'ENOENT') throw error;
     }
   }
-  const manifest = allLanguages ? await buildAllLanguageManifest(selectedLanguages.length ? new Set(selectedLanguages) : null, includePlanned) : await buildManifest({ includeInteractive, includeB2 });
+  const manifest = allLanguages ? await buildAllLanguageManifest(selectedLanguages.length ? new Set(selectedLanguages) : null, includePlanned, publishedOnly) : await buildManifest({ includeInteractive, includeB2 });
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
   const counts = allLanguages ? Object.fromEntries([...new Set(manifest.map((entry) => entry.language))].map((language) => [language, manifest.filter((entry) => entry.language === language).length])) : Object.fromEntries(['A1', 'A2', 'B1', 'B2'].map((level) => [level, manifest.filter((entry) => entry.levels.includes(level)).length]));

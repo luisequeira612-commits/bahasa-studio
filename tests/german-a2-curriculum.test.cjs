@@ -20,7 +20,7 @@ test('German A2 draft registers 40 planned units with none published and five co
  const allTerms=units.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
  assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–5');
  assert.equal(units.length,10);
- assert.deepEqual(units.map(u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10]);
+ assert.deepEqual(Array.from(units,u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10]);
  for(const unit of units){
   assert.equal(unit.vocab.length,15,unit.id+' vocabulary');
   assert.equal(unit.lessons.length,5,unit.id+' lessons');

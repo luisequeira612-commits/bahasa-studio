@@ -23,7 +23,8 @@ test('German A2 draft registers 40 planned units with none published and thirty-
  const blocks=load('languages/de/curriculum/a2/units-01-05.draft.js','GUARDI_CURRICULUM_BLOCKS');
  const units=[...blocks.de.A2['01-05'].units,...load('languages/de/curriculum/a2/units-06-10.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['06-10'].units,...load('languages/de/curriculum/a2/units-11-15.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['11-15'].units,...load('languages/de/curriculum/a2/units-16-20.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['16-20'].units,...load('languages/de/curriculum/a2/units-21-25.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['21-25'].units,...load('languages/de/curriculum/a2/units-26-30.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['26-30'].units,...load('languages/de/curriculum/a2/units-31-35.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['31-35'].units];
  const allTerms=units.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
- assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–35');
+ const duplicateTerms=allTerms.filter((term,index)=>allTerms.indexOf(term)!==index);
+ assert.deepEqual(duplicateTerms,[],'A2 draft vocabulary must not repeat across Units 1–35: '+JSON.stringify(duplicateTerms));
  assert.equal(units.length,35);
  assert.deepEqual(Array.from(units,u=>u.unitNumber),Array.from({length:35},(_,i)=>i+1));
  for(const unit of units){

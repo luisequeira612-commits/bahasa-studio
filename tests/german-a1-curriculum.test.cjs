@@ -42,9 +42,10 @@ test('German A1 draft contains all 35 structurally complete units while only U1 
 
 
 test('German A1 new draft units add 225 vocabulary entries without repeating A1 terms',()=>{
+ const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const oldUnits=[];
  for(const block of registry.de.A1.blocks.slice(0,7)){
-  const exports=load(block.path.replace(/^\\.\\//,''),'GUARDI_CURRICULUM_BLOCKS');
+  const exports=load(block.path.replace(/^\.\//,''),'GUARDI_CURRICULUM_BLOCKS');
   oldUnits.push(...exports.de.A1[block.id].units);
  }
  const draft=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A1['21-35-draft'].units;

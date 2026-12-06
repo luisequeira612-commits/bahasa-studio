@@ -10,18 +10,18 @@ function load(file,globalName){
  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
  return context.window[globalName];
 }
-test('German A1 draft contains all 20 structurally complete units while only U1 is published',()=>{
+test('German A1 draft contains all 35 structurally complete units while only U1 is published',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=registry.de.A1;
- assert.equal(manifest.totalUnits,20);
+ assert.equal(manifest.totalUnits,35);
  assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
- assert.equal(manifest.blocks.length,7);
+ assert.equal(manifest.blocks.length,8);
  const units=[];
  for(const block of manifest.blocks){
   const exports=load(block.path.replace(/^\.\//,''),'GUARDI_CURRICULUM_BLOCKS');
   units.push(...exports.de.A1[block.id].units);
  }
- assert.deepEqual(units.map(unit=>unit.unitNumber),Array.from({length:20},(_,i)=>i+1));
+ assert.deepEqual(units.map(unit=>unit.unitNumber),Array.from({length:35},(_,i)=>i+1));
  for(const unit of units){
   assert.ok(unit.title && unit.desc && unit.grammar && unit.trap);
   assert.equal(unit.vocab.length,15,unit.id+' vocabulary');
@@ -38,4 +38,20 @@ test('German A1 draft contains all 20 structurally complete units while only U1 
    }
   }
  }
+});
+
+
+test('German A1 new draft units add 225 vocabulary entries without repeating A1 terms',()=>{
+ const oldUnits=[];
+ for(const block of registry.de.A1.blocks.slice(0,7)){
+  const exports=load(block.path.replace(/^\\.\\//,''),'GUARDI_CURRICULUM_BLOCKS');
+  oldUnits.push(...exports.de.A1[block.id].units);
+ }
+ const draft=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A1['21-35-draft'].units;
+ assert.equal(draft.length,15);
+ assert.equal(draft.reduce((n,u)=>n+u.vocab.length,0),225);
+ const existing=new Set(oldUnits.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de'))));
+ const added=draft.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
+ assert.equal(new Set(added).size,225,'new A1 vocabulary must be unique');
+ for(const word of added) assert.ok(!existing.has(word),'repeated A1 vocabulary: '+word);
 });

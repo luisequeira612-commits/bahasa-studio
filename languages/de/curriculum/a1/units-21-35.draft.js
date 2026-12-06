@@ -39,28 +39,31 @@ const data=[
 ];
 function buildUnit(d){
  const vocab=d.words.map((w,i)=>({id:'de_a1_u'+d.n+'_v'+String(i+1).padStart(2,'0'),target:w[0],esp:w[1],ex:w[2],exEsp:w[3],verification:{status:'not_checked',sources:[]}}));
- const make=(ids)=>{const [a,b,c,e,f]=ids.map(i=>vocab[i]);return [
- mc(a.id,'¿Qué significa «'+a.target+'»?',[a.esp,b.esp,c.esp],0),
- tr(b.id,'Traduce: «'+b.esp+'».',b.target),
- fill(c.id,'Escribe en alemán la expresión correspondiente a: «'+c.esp+'».',c.target),
- listen(a.id,'Escucha y transcribe la frase.',a.ex),
- write(b.id,'Escribe en alemán: «'+b.esp+'».','Utiliza la expresión estudiada.',b.target),
- order(c.id,'Ordena las palabras de esta frase: «'+c.exEsp+'».',c.ex),
- mc(b.id,'Selecciona la expresión alemana para: «'+b.esp+'».',[b.target,a.target,c.target],0),
- tr(a.id,'Traduce la frase: «'+a.exEsp+'».',a.ex),
- listen(c.id,'Escucha y escribe la expresión alemana.',c.target),
- write(e.id,'Redacta la expresión alemana para: «'+e.esp+'».','Cuida la ortografía y las mayúsculas.',e.target),
- fill(f.id,'Completa: escribe la forma alemana de «'+f.esp+'».',f.target),
- order(e.id,'Ordena la frase alemana que expresa: «'+e.exEsp+'».',e.ex),
- mc(f.id,'¿Cuál de estas expresiones corresponde a «'+f.esp+'»?',[f.target,c.target,a.target],0),
- tr(f.id,'Traduce al alemán: «'+f.exEsp+'».',f.ex)
- ];};
+ const make=(ids,mode='review')=>{
+  const patterns={
+   introduce:['mc','fill','listen','mc','tr','fill','order','listen','mc','write','tr','fill','order','mc'],
+   practice:['tr','write','order','mc','fill','tr','write','listen','order','mc','fill','write','tr','mc'],
+   grammar:['order','fill','tr','write','mc','order','fill','tr','listen','write','mc','order','tr','fill'],
+   listening:['listen','listen','mc','fill','order','listen','tr','mc','listen','write','order','fill','mc','listen'],
+   review:['write','tr','order','listen','mc','fill','write','tr','order','mc','listen','write','fill','tr']
+  };
+  const pattern=patterns[mode]||patterns.review;
+  return pattern.map((type,i)=>{
+   const x=vocab[ids[i%ids.length]], y=vocab[ids[(i+1)%ids.length]], z=vocab[ids[(i+2)%ids.length]];
+   if(type==='mc') return mc(x.id,'¿Qué significa «'+x.target+'»?',[x.esp,y.esp,z.esp],0);
+   if(type==='tr') return tr(x.id,'Traduce al alemán: «'+x.esp+'».',x.target);
+   if(type==='fill') return fill(x.id,'Completa en alemán: «'+x.esp+'».',x.target);
+   if(type==='listen') return listen(x.id,'Escucha y transcribe la frase completa.',x.ex);
+   if(type==='write') return write(x.id,'Escribe una frase con «'+x.target+'».','Usa el contexto: '+x.esp+'.',x.ex);
+   return order(x.id,'Ordena las palabras para formar la frase: «'+x.exEsp+'».',x.ex);
+  });
+ };
  const lessons=[
- {title:'Lección 1: '+d.title+' — primeras expresiones',objective:'Reconoce y utiliza las primeras expresiones del tema.',grammar:d.grammar,vocabIds:vocab.slice(0,5).map(v=>v.id),reviewVocabIds:[],exercises:make([0,1,2,3,4])},
- {title:'Lección 2: Ampliar el vocabulario',objective:'Comprende y produce nuevas palabras y expresiones del tema.',grammar:d.grammar,vocabIds:vocab.slice(5,10).map(v=>v.id),reviewVocabIds:vocab.slice(0,5).map(v=>v.id),exercises:make([5,6,7,8,9])},
- {title:'Lección 3: Aplicar las expresiones',objective:'Utiliza el vocabulario en frases breves y naturales.',grammar:d.grammar,vocabIds:vocab.slice(10,15).map(v=>v.id),reviewVocabIds:vocab.slice(0,10).map(v=>v.id),exercises:make([10,11,12,13,14])},
- {title:'Lección 4: Escuchar y construir frases',objective:'Reconoce las expresiones al escucharlas y forma frases correctas.',grammar:d.grammar,vocabIds:[],reviewVocabIds:vocab.map(v=>v.id),exercises:make([0,5,10,12,14])},
- {title:'Lección 5: Repaso de la unidad',objective:'Integra el vocabulario y las estructuras de toda la unidad.',grammar:d.grammar,vocabIds:[],reviewVocabIds:vocab.map(v=>v.id),exercises:make([2,7,9,11,13])}
+ {title:'Lección 1: '+d.title+' — primeras expresiones',objective:'Reconoce y utiliza las primeras expresiones del tema.',grammar:d.grammar,vocabIds:vocab.slice(0,5).map(v=>v.id),reviewVocabIds:[],exercises:make([0,1,2,3,4],'introduce')},
+ {title:'Lección 2: Ampliar el vocabulario',objective:'Comprende y produce nuevas palabras y expresiones del tema.',grammar:d.grammar,vocabIds:vocab.slice(5,10).map(v=>v.id),reviewVocabIds:vocab.slice(0,5).map(v=>v.id),exercises:make([5,6,7,8,9],'practice')},
+ {title:'Lección 3: Aplicar las expresiones',objective:'Utiliza el vocabulario en frases breves y naturales.',grammar:d.grammar,vocabIds:vocab.slice(10,15).map(v=>v.id),reviewVocabIds:vocab.slice(0,10).map(v=>v.id),exercises:make([10,11,12,13,14],'grammar')},
+ {title:'Lección 4: Escuchar y construir frases',objective:'Reconoce las expresiones al escucharlas y forma frases correctas.',grammar:d.grammar,vocabIds:[],reviewVocabIds:vocab.map(v=>v.id),exercises:make([0,5,10,12,14],'listening')},
+ {title:'Lección 5: Repaso de la unidad',objective:'Integra el vocabulario y las estructuras de toda la unidad.',grammar:d.grammar,vocabIds:[],reviewVocabIds:vocab.map(v=>v.id),exercises:make([2,7,9,11,13],'review')}
  ];
  return {unitNumber:d.n,id:'de_a1_u'+d.n,title:'Unidad '+d.n+': '+d.title,desc:d.desc,grammar:d.grammar,trap:d.trap,vocab,lessons,exercises:make([0,3,6,9,12])};
 }

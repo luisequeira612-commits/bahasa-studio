@@ -50,7 +50,7 @@ function buildUnit(d){
   const pattern=patterns[mode]||patterns.review;
   return pattern.map((type,i)=>{
    const x=vocab[ids[i%ids.length]], y=vocab[ids[(i+1)%ids.length]], z=vocab[ids[(i+2)%ids.length]];
-   if(type==='mc') return mc(x.id,'¿Qué significa «'+x.target+'»?',[x.esp,y.esp,z.esp],0);
+   if(type==='mc'){const choices=[x.esp,y.esp,z.esp],shift=i%3,options=choices.slice(shift).concat(choices.slice(0,shift)),answer=(3-shift)%3;return mc(x.id,'¿Qué significa «'+x.target+'»?',options,answer);}
    if(type==='tr') return tr(x.id,'Traduce al alemán: «'+x.esp+'».',x.target);
    if(type==='fill') return fill(x.id,'Completa en alemán: «'+x.esp+'».',x.target);
    if(type==='listen') return listen(x.id,'Escucha y transcribe la frase completa.',x.ex);

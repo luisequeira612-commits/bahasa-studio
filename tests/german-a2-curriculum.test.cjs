@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const {test}=require('node:test');
 const root=path.join(__dirname,'..');
 function load(file,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);return context.window[name];}
-test('German A2 draft registers 40 planned units with none published and five complete draft units',()=>{
+test('German A2 draft registers 40 planned units with none published and ten complete draft units',()=>{
  const manifests=load('languages/de/curriculum/a2/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=manifests.de.A2;
  assert.equal(manifest.totalUnits,40);
@@ -18,7 +18,7 @@ test('German A2 draft registers 40 planned units with none published and five co
  const blocks=load('languages/de/curriculum/a2/units-01-05.draft.js','GUARDI_CURRICULUM_BLOCKS');
  const units=[...blocks.de.A2['01-05'].units,...load('languages/de/curriculum/a2/units-06-10.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A2['06-10'].units];
  const allTerms=units.flatMap(u=>u.vocab.map(v=>v.target.toLocaleLowerCase('de')));
- assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–5');
+ assert.equal(new Set(allTerms).size,allTerms.length,'A2 draft vocabulary must not repeat across Units 1–10');
  assert.equal(units.length,10);
  assert.deepEqual(Array.from(units,u=>u.unitNumber),[1,2,3,4,5,6,7,8,9,10]);
  for(const unit of units){

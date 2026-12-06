@@ -9,8 +9,8 @@ function load(file){const sandbox={window:{}};vm.runInNewContext(fs.readFileSync
 const manifest=load('languages/de/curriculum/a1/index.js').GUARDI_CURRICULUM_MANIFESTS.de.A1;
 const block=load('languages/de/curriculum/a1/units-01.js').GUARDI_CURRICULUM_BLOCKS.de.A1['01'];
 const unit=block.units[0];
-test('German A1 draft manifest declares 20 units and only U1',()=>{
- assert.equal(manifest.totalUnits,20);assert.deepEqual(Array.from(manifest.publishedUnits),[1]);assert.equal(manifest.draft,true);
+test('German A1 draft manifest declares 35 units and only U1',()=>{
+ assert.equal(manifest.totalUnits,35);assert.deepEqual(Array.from(manifest.publishedUnits),[1]);assert.equal(manifest.draft,true);
  assert.deepEqual(Array.from(manifest.blocks[0].units),[1]);assert.equal(manifest.blocks[0].path,'./languages/de/curriculum/a1/units-01.js');
 });
 test('German A1 U1 has 15 vocabulary entries and five lessons of 14 exercises',()=>{

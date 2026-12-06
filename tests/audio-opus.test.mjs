@@ -18,7 +18,7 @@ function runAudioManifestExporter(output, timeoutMs = 110000) {
     const child = spawn(process.execPath, [
       path.join(root, 'scripts', 'export-audio-manifest.mjs'),
       '--all-languages',
-      '--published-only',
+      '--exclude-draft-blocks',
       '--output',
       output
     ], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });

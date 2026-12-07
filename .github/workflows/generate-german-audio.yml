@@ -47,6 +47,10 @@ jobs:
       - name: Validate limit
         run: |
           [[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::limit must be a non-negative integer"; exit 1; }
+          if [[ "$MODE" == "generate" && "$LIMIT" != "0" ]]; then
+            echo "::error::Production generation must process the complete missing German B2 inventory (limit=0) so the committed manifest and hashes remain exact."
+            exit 1
+          fi
 
       - name: Check out main
         uses: actions/checkout@v4

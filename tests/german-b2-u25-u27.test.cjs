@@ -16,6 +16,7 @@ test('German B2 U25-U27 provide five progressive lessons and complete exercise c
  assert.deepEqual(units.map(u=>u.unitNumber),[25,26,27]);
  for(const u of units){
   assert.equal(u.vocab.length,12);
+  if(u.unitNumber===26)assert.match(u.title,/Wissenschaftliche Integrität und Forschungsbewertung/);
   assert.equal(u.lessons.length,5);
   assert.equal(u.exercises.length,16);
   assert.equal(new Set(u.vocab.map(v=>v.id)).size,12);

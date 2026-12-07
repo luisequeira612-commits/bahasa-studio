@@ -33,7 +33,7 @@ test('German B2 U49-U50 provide five progressive lessons and complete exercise c
    const practiced=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId));
    for(const id of [...l.vocabIds,...l.reviewVocabIds])assert.ok(practiced.has(id),u.id+' missing '+id);
-   for(const e of l.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3);
+   for(const e of l.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3);assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' MC answer does not match vocabulary');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<3);}
    for(const e of l.exercises.filter(e=>e.type==='order')){
     assert.notDeepEqual(e.words,e.correctOrder);
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort());

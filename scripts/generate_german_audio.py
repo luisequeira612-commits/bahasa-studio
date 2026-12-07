@@ -59,6 +59,31 @@ def select_missing(entries, limit: int):
     return selected if limit == 0 else selected[:limit]
 
 
+
+def prepare_committed_manifest(entries, metadata):
+    voice_signature = {
+        "engine": metadata["engine"],
+        "voice": metadata["model"],
+        "repository": metadata["repository"],
+        "revision": metadata["revision"],
+        "model_path": "onnx",
+        "lang_code": None,
+    }
+    committed = []
+    for entry in entries:
+        if entry.get("language") != "de":
+            continue
+        audio_id = entry.get("id")
+        if not isinstance(audio_id, str):
+            raise ValueError("German manifest contains an entry without a valid ID")
+        normalized = {key: value for key, value in entry.items() if key != "normalized"}
+        normalized["locale"] = normalized.get("locale") or "de-DE"
+        normalized["file"] = normalized.get("file") or f"./audio/de/{audio_id}.opus"
+        normalized["voice_signature"] = normalized.get("voice_signature") or voice_signature
+        committed.append(normalized)
+    return committed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="maximum missing clips; 0 means all")
@@ -105,9 +130,10 @@ def main():
                 "-compression_level", "10", str(target),
             ], check=True)
         print(f"[{position}/{len(missing)}] {entry['id']} {entry['text']}")
+    committed_entries = prepare_committed_manifest(entries, metadata)
     hashes = {}
     expected_ids = set()
-    for entry in entries:
+    for entry in committed_entries:
         if entry.get("language") != "de":
             continue
         audio_id = entry.get("id")
@@ -129,7 +155,7 @@ def main():
     metadata["formats"] = ["opus"]
     METADATA.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     output_manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    output_manifest_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output_manifest_path.write_text(json.dumps(committed_entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 

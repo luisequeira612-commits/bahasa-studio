@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,15 +32,18 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def select_missing(entries, hashes, limit: int):
+def select_missing(entries, limit: int):
     selected = []
     seen = set()
     for entry in entries:
         if entry.get("language") != "de" or "B2" not in entry.get("levels", []):
             continue
-        if not any(source.get("level") == "B2" and
-                   source.get("unit", "").startswith("de_b2_u")
-                   for source in entry.get("sources", [])):
+        unit_numbers = []
+        for source in entry.get("sources", []):
+            match = re.fullmatch(r"de_b2_u(\d+)", source.get("unit", ""))
+            if source.get("level") == "B2" and match:
+                unit_numbers.append(int(match.group(1)))
+        if not unit_numbers or not any(25 <= number <= 50 for number in unit_numbers):
             continue
         audio_id = entry.get("id")
         if not isinstance(audio_id, str) or audio_id in seen:
@@ -70,7 +74,7 @@ def main():
         raise SystemExit("German audio metadata does not match the pinned Thorsten CC0 voice")
     if metadata.get("revision") != REVISION:
         raise SystemExit("German audio metadata revision differs from the pinned model revision")
-    missing = select_missing(entries, metadata.get("audio_hashes", {}), args.limit)
+    missing = select_missing(entries, args.limit)
     print(f"German B2 missing Opus clips: {len(missing)}")
     if args.dry_run:
         for entry, target in missing:

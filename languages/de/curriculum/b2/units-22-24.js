@@ -10,7 +10,7 @@ const units=[
     "grammar": "Zwar ... jedoch introduce una concesión; sofern y soweit delimitan condiciones y alcance. Konjunktiv II permite formular hipótesis jurídicas y propuestas prudentes.",
     "trap": {
       "title": "Precisión B2",
-      "detail": "Rechtsstaat designa un Estado sometido al derecho; Rechtstaatlichkeit se refiere al principio o cualidad de actuar conforme al Estado de derecho."
+      "detail": "Rechtsstaat designa un Estado sometido al derecho; Rechtsstaatlichkeit se refiere al principio o cualidad de actuar conforme al Estado de derecho."
     },
     "vocab": [
       {
@@ -223,11 +223,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 5. Selecciona el significado más preciso de «die Verhältnismäßigkeit».",
             "options": [
-              "la proporcionalidad",
               "la presunción de inocencia",
+              "la proporcionalidad",
               "la tutela judicial"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u22_v03",
@@ -282,11 +282,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 9. Selecciona el significado más preciso de «der Rechtsschutz».",
             "options": [
-              "la tutela judicial",
               "la presunción de inocencia",
-              "la proporcionalidad"
+              "la proporcionalidad",
+              "la tutela judicial"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u22_v01",
@@ -417,11 +417,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 5. Selecciona el significado más preciso de «die Beweislast».",
             "options": [
-              "la carga de la prueba",
               "la instancia de apelación",
+              "la carga de la prueba",
               "la presunción de inocencia"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u22_v06",
@@ -474,11 +474,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 9. Selecciona el significado más preciso de «der Rechtsschutz».",
             "options": [
-              "la tutela judicial",
               "la carga de la prueba",
-              "la instancia de apelación"
+              "la instancia de apelación",
+              "la tutela judicial"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u22_v04",
@@ -611,11 +611,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 5. Selecciona el significado más preciso de «die Beweislast».",
             "options": [
-              "la carga de la prueba",
               "la instancia de apelación",
+              "la carga de la prueba",
               "el conflicto de intereses"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u22_v06",
@@ -668,11 +668,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 9. Selecciona el significado más preciso de «die Unschuldsvermutung».",
             "options": [
-              "la presunción de inocencia",
               "la tutela judicial",
-              "el código procesal"
+              "el código procesal",
+              "la presunción de inocencia"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u22_v02",
@@ -807,11 +807,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 5. Selecciona el significado más preciso de «die Beweislast».",
             "options": [
-              "la carga de la prueba",
               "la instancia de apelación",
+              "la carga de la prueba",
               "el conflicto de intereses"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u22_v06",
@@ -864,11 +864,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 9. Selecciona el significado más preciso de «die Rechtsdurchsetzung».",
             "options": [
-              "la aplicación efectiva del derecho",
               "la responsabilidad patrimonial del Estado",
-              "la presunción de inocencia"
+              "la presunción de inocencia",
+              "la aplicación efectiva del derecho"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u22_v10",
@@ -1005,11 +1005,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 5. Selecciona el significado más preciso de «die Beweislast».",
             "options": [
-              "la carga de la prueba",
               "la instancia de apelación",
+              "la carga de la prueba",
               "el conflicto de intereses"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u22_v06",
@@ -1062,11 +1062,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 9. Selecciona el significado más preciso de «die Rechtsdurchsetzung».",
             "options": [
-              "la aplicación efectiva del derecho",
               "la responsabilidad patrimonial del Estado",
-              "la asistencia jurídica gratuita"
+              "la asistencia jurídica gratuita",
+              "la aplicación efectiva del derecho"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u22_v10",
@@ -1125,11 +1125,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 1. Selecciona el significado más preciso de «die Unschuldsvermutung».",
         "options": [
-          "la presunción de inocencia",
-          "la proporcionalidad",
-          "la tutela judicial"
-        ],
-        "answer": 0
+              "la presunción de inocencia",
+              "la proporcionalidad",
+              "la tutela judicial"
+            ],
+            "answer": 0
       },
       {
         "vocabId": "de_b2_u22_v02",
@@ -1184,11 +1184,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 5. Selecciona el significado más preciso de «die Beweislast».",
         "options": [
-          "la carga de la prueba",
-          "la instancia de apelación",
-          "el conflicto de intereses"
-        ],
-        "answer": 0
+              "la instancia de apelación",
+              "la carga de la prueba",
+              "el conflicto de intereses"
+            ],
+            "answer": 1
       },
       {
         "vocabId": "de_b2_u22_v06",
@@ -1241,11 +1241,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 9. Selecciona el significado más preciso de «die Rechtsdurchsetzung».",
         "options": [
-          "la aplicación efectiva del derecho",
-          "la responsabilidad patrimonial del Estado",
-          "la asistencia jurídica gratuita"
-        ],
-        "answer": 0
+              "la responsabilidad patrimonial del Estado",
+              "la asistencia jurídica gratuita",
+              "la aplicación efectiva del derecho"
+            ],
+            "answer": 2
       },
       {
         "vocabId": "de_b2_u22_v10",
@@ -1300,11 +1300,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 13. Selecciona el significado más preciso de «die Unschuldsvermutung».",
         "options": [
-          "la presunción de inocencia",
-          "la tutela judicial",
-          "el código procesal"
-        ],
-        "answer": 0
+              "la presunción de inocencia",
+              "la tutela judicial",
+              "el código procesal"
+            ],
+            "answer": 0
       },
       {
         "vocabId": "de_b2_u22_v02",
@@ -1517,11 +1517,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
             "options": [
-              "la resiliencia de las cadenas de suministro",
               "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
               "la seguridad alimentaria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u23_v02",
@@ -1572,11 +1572,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 5. Selecciona el significado más preciso de «die Rückverfolgbarkeit».",
             "options": [
-              "la trazabilidad",
               "la resiliencia de las cadenas de suministro",
-              "la seguridad alimentaria"
+              "la seguridad alimentaria",
+              "la trazabilidad"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u23_v03",
@@ -1703,11 +1703,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
             "options": [
-              "la resiliencia de las cadenas de suministro",
               "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
               "la seguridad alimentaria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u23_v02",
@@ -1758,11 +1758,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 5. Selecciona el significado más preciso de «der Engpass, die Engpässe».",
             "options": [
-              "el cuello de botella",
               "el almacenamiento de existencias",
-              "la resiliencia de las cadenas de suministro"
+              "la resiliencia de las cadenas de suministro",
+              "el cuello de botella"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u23_v06",
@@ -1883,11 +1883,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
             "options": [
-              "la resiliencia de las cadenas de suministro",
               "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
               "la seguridad alimentaria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u23_v02",
@@ -1938,11 +1938,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 5. Selecciona el significado más preciso de «der Engpass, die Engpässe».",
             "options": [
-              "el cuello de botella",
               "el almacenamiento de existencias",
-              "el etiquetado de origen"
+              "el etiquetado de origen",
+              "el cuello de botella"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u23_v06",
@@ -2065,11 +2065,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
             "options": [
-              "la resiliencia de las cadenas de suministro",
               "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
               "la seguridad alimentaria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u23_v02",
@@ -2120,11 +2120,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 5. Selecciona el significado más preciso de «der Engpass, die Engpässe».",
             "options": [
-              "el cuello de botella",
               "el almacenamiento de existencias",
-              "el etiquetado de origen"
+              "el etiquetado de origen",
+              "el cuello de botella"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u23_v06",
@@ -2245,11 +2245,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
             "options": [
-              "la resiliencia de las cadenas de suministro",
               "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
               "la seguridad alimentaria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u23_v02",
@@ -2300,11 +2300,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 5. Selecciona el significado más preciso de «der Engpass, die Engpässe».",
             "options": [
-              "el cuello de botella",
               "el almacenamiento de existencias",
-              "el etiquetado de origen"
+              "el etiquetado de origen",
+              "el cuello de botella"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u23_v06",
@@ -2406,11 +2406,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 1. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
         "options": [
-          "la resiliencia de las cadenas de suministro",
-          "la trazabilidad",
-          "la seguridad alimentaria"
-        ],
-        "answer": 0
+              "la trazabilidad",
+              "la resiliencia de las cadenas de suministro",
+              "la seguridad alimentaria"
+            ],
+            "answer": 1
       },
       {
         "vocabId": "de_b2_u23_v02",
@@ -2461,11 +2461,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 5. Selecciona el significado más preciso de «der Engpass, die Engpässe».",
         "options": [
-          "el cuello de botella",
-          "el almacenamiento de existencias",
-          "el etiquetado de origen"
-        ],
-        "answer": 0
+              "el almacenamiento de existencias",
+              "el etiquetado de origen",
+              "el cuello de botella"
+            ],
+            "answer": 2
       },
       {
         "vocabId": "de_b2_u23_v06",
@@ -2512,11 +2512,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 9. Selecciona el significado más preciso de «die Handelsbarriere, die Handelsbarrieren».",
         "options": [
-          "la barrera comercial",
-          "la estrategia de aprovisionamiento",
-          "la cadena de valor"
-        ],
-        "answer": 0
+              "la barrera comercial",
+              "la estrategia de aprovisionamiento",
+              "la cadena de valor"
+            ],
+            "answer": 0
       },
       {
         "vocabId": "de_b2_u23_v10",
@@ -2563,11 +2563,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 13. Selecciona el significado más preciso de «die Lieferkettenresilienz».",
         "options": [
-          "la resiliencia de las cadenas de suministro",
-          "la seguridad alimentaria",
-          "la dependencia de las importaciones"
-        ],
-        "answer": 0
+              "la seguridad alimentaria",
+              "la resiliencia de las cadenas de suministro",
+              "la dependencia de las importaciones"
+            ],
+            "answer": 1
       },
       {
         "vocabId": "de_b2_u23_v02",
@@ -2776,11 +2776,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "la cultura de la memoria",
-              "el patrimonio cultural"
+              "el patrimonio cultural",
+              "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -2886,11 +2886,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 1 9. Selecciona el significado más preciso de «das Kulturerbe».",
             "options": [
-              "el patrimonio cultural",
               "la memoria colectiva",
+              "el patrimonio cultural",
               "la cultura de la memoria"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u24_v01",
@@ -2964,11 +2964,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "la cultura de la memoria",
-              "el patrimonio cultural"
+              "el patrimonio cultural",
+              "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -3074,11 +3074,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 2 9. Selecciona el significado más preciso de «das Kulturerbe».",
             "options": [
-              "el patrimonio cultural",
               "la restitución",
+              "el patrimonio cultural",
               "la transmisión / tradición heredada"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u24_v04",
@@ -3152,11 +3152,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "la cultura de la memoria",
-              "el patrimonio cultural"
+              "el patrimonio cultural",
+              "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -3262,11 +3262,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 3 9. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "el patrimonio cultural",
+              "la memoria colectiva",
               "la investigación de procedencia"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -3338,11 +3338,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "la cultura de la memoria",
-              "el patrimonio cultural"
+              "el patrimonio cultural",
+              "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -3448,11 +3448,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 4 9. Selecciona el significado más preciso de «die Zeitzeugenschaft».",
             "options": [
-              "el testimonio de testigos de época",
               "la justicia intergeneracional",
+              "el testimonio de testigos de época",
               "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u24_v10",
@@ -3528,11 +3528,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
             "options": [
-              "la memoria colectiva",
               "la cultura de la memoria",
-              "el patrimonio cultural"
+              "el patrimonio cultural",
+              "la memoria colectiva"
             ],
-            "answer": 0
+            "answer": 2
           },
           {
             "vocabId": "de_b2_u24_v02",
@@ -3638,11 +3638,11 @@ const units=[
             "type": "mc",
             "prompt": "Lección 5 9. Selecciona el significado más preciso de «die Zeitzeugenschaft».",
             "options": [
-              "el testimonio de testigos de época",
               "la justicia intergeneracional",
+              "el testimonio de testigos de época",
               "la obligación de preservación"
             ],
-            "answer": 0
+            "answer": 1
           },
           {
             "vocabId": "de_b2_u24_v10",
@@ -3699,11 +3699,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 1. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
         "options": [
-          "la memoria colectiva",
-          "la cultura de la memoria",
-          "el patrimonio cultural"
-        ],
-        "answer": 0
+              "la cultura de la memoria",
+              "el patrimonio cultural",
+              "la memoria colectiva"
+            ],
+            "answer": 2
       },
       {
         "vocabId": "de_b2_u24_v02",
@@ -3754,11 +3754,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 5. Selecciona el significado más preciso de «die Restitution».",
         "options": [
-          "la restitución",
-          "la transmisión / tradición heredada",
-          "la conservación del patrimonio monumental"
-        ],
-        "answer": 0
+              "la restitución",
+              "la transmisión / tradición heredada",
+              "la conservación del patrimonio monumental"
+            ],
+            "answer": 0
       },
       {
         "vocabId": "de_b2_u24_v06",
@@ -3809,11 +3809,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 9. Selecciona el significado más preciso de «die Zeitzeugenschaft».",
         "options": [
-          "el testimonio de testigos de época",
-          "la justicia intergeneracional",
-          "la obligación de preservación"
-        ],
-        "answer": 0
+              "la justicia intergeneracional",
+              "el testimonio de testigos de época",
+              "la obligación de preservación"
+            ],
+            "answer": 1
       },
       {
         "vocabId": "de_b2_u24_v10",
@@ -3866,11 +3866,11 @@ const units=[
         "type": "mc",
         "prompt": "Repaso de unidad 13. Selecciona el significado más preciso de «das kollektive Gedächtnis».",
         "options": [
-          "la memoria colectiva",
-          "el patrimonio cultural",
-          "la investigación de procedencia"
-        ],
-        "answer": 0
+              "el patrimonio cultural",
+              "la investigación de procedencia",
+              "la memoria colectiva"
+            ],
+            "answer": 2
       },
       {
         "vocabId": "de_b2_u24_v02",

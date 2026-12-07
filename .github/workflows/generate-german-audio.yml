@@ -80,17 +80,19 @@ jobs:
           curl --fail --location --retry 3 "$BASE/$MODEL_NAME.onnx" -o "onnx/$MODEL_NAME.onnx"
           curl --fail --location --retry 3 "$BASE/$MODEL_NAME.onnx.json" -o "onnx/$MODEL_NAME.onnx.json"
 
-      - name: Export complete German curriculum manifest
+      - name: Export complete German curriculum to a temporary manifest
         run: |
-          node scripts/export-audio-manifest.mjs --all-languages --language de --include-german-draft --include-planned --output audio/de/manifest.json
+          node scripts/export-audio-manifest.mjs --all-languages --language de --include-german-draft --include-planned --output audio/de/manifest.pending.json
 
       - name: Preview missing German B2 clips
         if: ${{ inputs.mode == 'dry-run' }}
-        run: python scripts/generate_german_audio.py --dry-run --limit "$LIMIT"
+        run: python scripts/generate_german_audio.py --manifest audio/de/manifest.pending.json --output-manifest audio/de/manifest.json --dry-run --limit "$LIMIT"
 
       - name: Generate missing German B2 Opus clips
         if: ${{ inputs.mode == 'generate' }}
-        run: python scripts/generate_german_audio.py --limit "$LIMIT"
+        run: |
+          python scripts/generate_german_audio.py --manifest audio/de/manifest.pending.json --output-manifest audio/de/manifest.json --limit "$LIMIT"
+          rm -f audio/de/manifest.pending.json
 
       - name: Verify German Opus inventory and SHA-256 coverage
         if: ${{ inputs.mode == 'generate' }}

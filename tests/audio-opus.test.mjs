@@ -210,6 +210,17 @@ test('Brazilian Portuguese MP3 inventory matches every current curriculum text a
   }
 });
 
+
+test('multilingual audio manifest stores voice provenance once per language', async () => {
+  const manifest = JSON.parse(await read('audio/manifest-multilingual.json'));
+  assert.ok(manifest.voice_configs && manifest.voice_configs.de,
+    'German voice provenance must remain in the per-language voice configuration');
+  assert.equal(manifest.voice_configs.de.voice, 'de_DE-thorsten_cc0-medium');
+  assert.ok(manifest.entries.length > 0);
+  assert.ok(manifest.entries.every(entry => !Object.hasOwn(entry, 'voice_signature')),
+    'per-entry voice signatures must not duplicate the language-level voice configuration');
+});
+
 test('multilingual audio manifest exactly covers every current curriculum text', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-coverage-'));
   const output = path.join(temp, 'manifest.json');

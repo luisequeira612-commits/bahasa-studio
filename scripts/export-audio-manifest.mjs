@@ -241,7 +241,7 @@ async function buildAllLanguageManifest(selectedCodes = null, includePlanned = f
       }
       if (!hasAudio) continue;
     }
-    const levels = await loadLocalizedLevels(language.code, language.curriculum, process.argv.includes('--include-german-draft'));
+    const levels = await loadLocalizedLevels(language.code, language.curriculum, process.argv.includes('--include-german-draft-audio'));
     process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) {
       const collectStartedAt = Date.now();

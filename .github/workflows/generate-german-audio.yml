@@ -92,20 +92,39 @@ jobs:
         if: ${{ inputs.mode == 'generate' }}
         run: python scripts/generate_german_audio.py --limit "$LIMIT"
 
-      - name: Verify metadata and compile generator
+      - name: Verify German Opus inventory and SHA-256 coverage
         if: ${{ inputs.mode == 'generate' }}
         run: |
           python -m py_compile scripts/generate_german_audio.py
+          python -m unittest discover -s tests -p 'test_german_audio_generation.py'
           python - <<'PY'
+          import hashlib
           import json
           from pathlib import Path
           manifest = json.loads(Path("audio/de/manifest.json").read_text(encoding="utf-8"))
           metadata = json.loads(Path("audio/de/metadata.json").read_text(encoding="utf-8"))
-          b2 = [entry for entry in manifest if "B2" in entry.get("levels", [])]
-          missing = [entry["id"] for entry in b2 if entry["id"] not in metadata.get("audio_hashes", {})]
-          if missing:
-              raise SystemExit(f"Missing German B2 hashes: {len(missing)}")
-          print(f"Verified {len(b2)} B2 manifest entries and their SHA-256 hashes.")
+          entries = [entry for entry in manifest if entry.get("language") == "de"]
+          hashes = metadata.get("audio_hashes", {})
+          expected = {entry["id"] for entry in entries}
+          if set(hashes) != expected:
+              raise SystemExit(f"Manifest/hash key mismatch: manifest={len(expected)} hashes={len(hashes)}")
+          b2_new = [entry for entry in entries if any(
+              source.get("level") == "B2" and
+              source.get("unit", "").startswith("de_b2_u") and
+              25 <= int(source["unit"].rsplit("u", 1)[1]) <= 50
+              for source in entry.get("sources", [])
+          )]
+          for entry in entries:
+              audio = Path(entry["file"].removeprefix("./"))
+              if not audio.is_file() or audio.stat().st_size == 0:
+                  raise SystemExit(f"Missing or empty Opus file: {audio}")
+              data = audio.read_bytes()
+              if data[:4] != b"OggS":
+                  raise SystemExit(f"Not an Ogg Opus container: {audio}")
+              digest = hashlib.sha256(data).hexdigest()
+              if hashes.get(entry["id"]) != digest:
+                  raise SystemExit(f"SHA-256 mismatch: {audio}")
+          print(f"Verified {len(entries)} German Opus files and SHA-256 hashes; B2 U25-U50 covers {len(b2_new)} unique clips.")
           PY
 
       - name: Create isolated audio branch

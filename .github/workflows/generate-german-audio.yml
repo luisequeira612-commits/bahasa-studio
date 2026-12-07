@@ -133,6 +133,20 @@ jobs:
           print(f"Verified {len(entries)} German Opus files and SHA-256 hashes; B2 U25-U50 covers {len(b2_new)} unique clips.")
           PY
 
+      - name: Enable generated German B2 audio blocks
+        if: ${{ inputs.mode == 'generate' }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path("languages/de/curriculum/b2/index.js")
+          source = path.read_text(encoding="utf-8")
+          old = "audioBlocks:Object.freeze(blocks.slice(0,8))"
+          new = "audioBlocks:Object.freeze(blocks)"
+          if source.count(old) != 1:
+              raise SystemExit("Expected exactly one existing U1-U24 audio block declaration; refusing an unsafe edit.")
+          path.write_text(source.replace(old, new, 1), encoding="utf-8")
+          PY
+
       - name: Create isolated audio branch
         if: ${{ inputs.mode == 'generate' }}
         run: |
@@ -146,7 +160,7 @@ jobs:
         if: ${{ inputs.mode == 'generate' }}
         id: commit
         run: |
-          git add audio/de
+          git add audio/de languages/de/curriculum/b2/index.js
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No German audio changes were generated."

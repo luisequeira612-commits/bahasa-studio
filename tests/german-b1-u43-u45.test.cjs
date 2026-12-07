@@ -13,7 +13,7 @@ test('German B1 U43-U45 have five progressive lessons and complete exercise cove
  const units=loadUnits();assert.deepEqual(units.map(u=>u.unitNumber),[43,44,45]);
  for(const unit of units){
   assert.equal(unit.vocab.length,12,unit.id);assert.equal(unit.lessons.length,5,unit.id);assert.equal(unit.exercises.length,16,unit.id);
-  assert.deepEqual(unit.lessons.map(lesson=>lesson.vocabIds.length),[3,2,2,3,2],unit.id+' vocabulary distribution');
+  assert.deepEqual(Array.from(unit.lessons,lesson=>lesson.vocabIds.length),[3,2,2,3,2],unit.id+' vocabulary distribution');
   assert.equal(new Set(Array.from(unit.vocab,w=>w.id)).size,12,unit.id);
   assert.ok(unit.vocab.every(w=>w.verification.status==='not_checked'&&w.ex&&w.exEsp),unit.id);
   const ids=new Set(unit.vocab.map(w=>w.id)),introduced=new Set();

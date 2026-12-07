@@ -167,6 +167,7 @@ jobs:
       - name: Run offline vocabulary report
         run: node scripts/vocabulary-report.mjs
       - name: Run offline curriculum lint (B1/B2 blocking, I1-I5 informational)
+        if: ${{ !cancelled() }}
         run: node scripts/lint-curriculum.mjs
       - name: Upload vocabulary and curriculum lint reports
         if: always()

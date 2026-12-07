@@ -82,7 +82,7 @@ jobs:
 
       - name: Export complete German curriculum to a temporary manifest
         run: |
-          node scripts/export-audio-manifest.mjs --all-languages --language de --include-german-draft --include-planned --output audio/de/manifest.pending.json
+          node scripts/export-audio-manifest.mjs --all-languages --language de --include-german-draft --include-german-draft-audio --include-planned --output audio/de/manifest.pending.json
 
       - name: Preview missing German B2 clips
         if: ${{ inputs.mode == 'dry-run' }}

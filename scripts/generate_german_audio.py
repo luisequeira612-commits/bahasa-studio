@@ -127,9 +127,9 @@ def main():
         raise SystemExit("German audio manifest is empty")
     metadata["audio_hashes"] = hashes
     metadata["formats"] = ["opus"]
-    METADATA.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    METADATA.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     output_manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    output_manifest_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_manifest_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 

@@ -80,3 +80,18 @@ test('German A1 U29 keeps grammar explanations in Spanish',()=>{
  assert.match(unit.grammar,/Para citas se emplea/);
  assert.doesNotMatch(unit.grammar,/Für citas/);
 });
+
+test('German A1 U29 teaches the standard appointment collocation',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===29);
+ assert.match(unit.grammar,/einen Termin haben\/vereinbaren/);
+ assert.match(unit.grammar,/vereinbaren es la opción más precisa/);
+});
+
+test('German A1 U31 gives nehmen a natural money-context example',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===31);
+ const entry=unit.vocab.find(item=>item.target==='nehmen');
+ assert.equal(entry.ex,'Ich nehme fünf Euro aus meinem Portemonnaie.');
+ assert.equal(entry.exEsp,'Saco cinco euros de mi cartera.');
+});

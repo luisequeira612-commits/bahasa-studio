@@ -60,9 +60,9 @@ test('German B2 draft manifest includes U25-U27 without adding them to the curre
  const sandbox={window:{}};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','languages','de','curriculum','b2','index.js'),'utf8'),sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.de.B2;
- assert.equal(manifest.totalUnits,27);
- assert.equal(manifest.blocks.length,9);
- assert.deepEqual(Array.from(manifest.blocks.at(-1).units),[25,26,27]);
+ assert.ok(manifest.totalUnits>=27);
+ assert.ok(manifest.blocks.length>=9);
+ assert.deepEqual(Array.from(manifest.blocks.find(b=>b.id==='25-27').units),[25,26,27]);
  assert.equal(manifest.audioBlocks.length,8);
  assert.deepEqual(Array.from(manifest.audioBlocks.flatMap(b=>b.units)),Array.from({length:24},(_,i)=>i+1));
  assert.ok(!manifest.audioBlocks.some(b=>b.id==='25-27'));

@@ -57,3 +57,10 @@ test('German A1 new draft units add 225 vocabulary entries without repeating A1 
  assert.equal(new Set(added).size,225,'new A1 vocabulary must be unique');
  for(const word of added) assert.ok(!existing.has(word),'repeated A1 vocabulary: '+word);
 });
+
+test('German A1 U24 distinguishes informal and polite imperatives',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===24);
+ assert.match(unit.grammar,/Imperativo informal \(du\): Schneide das Gemüse!/);
+ assert.match(unit.grammar,/forma cortés \(Sie\): Rühren Sie bitte die Suppe!/);
+});

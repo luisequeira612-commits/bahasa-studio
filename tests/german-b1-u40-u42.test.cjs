@@ -21,7 +21,7 @@ test('German B1 U40-U42 have five progressive lessons and complete exercise cove
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar,unit.id);assert.equal(lesson.exercises.length,12,unit.id);
    assert.equal(new Set(Array.from(lesson.exercises,e=>String(e.prompt).toLocaleLowerCase('de'))).size,12,unit.id+' duplicate prompts');
    assert.deepEqual(Array.from(new Set(lesson.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
-   for(const e of lesson.exercises.filter(e=>e.type==='mc')){assert.equal(e.options.length,3,unit.id+' MC option count');assert.equal(new Set(e.options.map(option=>String(option).trim().toLocaleLowerCase('de'))).size,3,unit.id+' duplicate MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid MC answer');}
+   for(const e of lesson.exercises.filter(e=>e.type==='mc')){assert.equal(e.options.length,3,unit.id+' MC option count');assert.equal(new Set(e.options.map(option=>String(option).trim().toLocaleLowerCase('de'))).size,3,unit.id+' duplicate MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid MC answer');assert.equal(e.options[e.answer],unit.vocab.find(w=>w.id===e.vocabId).esp,unit.id+' MC answer does not match vocabulary');}
    for(const id of lesson.vocabIds){assert.ok(ids.has(id));assert.ok(!introduced.has(id));}
    for(const id of lesson.reviewVocabIds)assert.ok(introduced.has(id),unit.id+' reviews before introduction');
    const available=new Set([...introduced,...lesson.vocabIds]);

@@ -4,7 +4,7 @@ const mc=(w,choices)=>({vocabId:w.id,type:'mc',prompt:'¿Qué significa «'+w.ta
 const tr=w=>({vocabId:w.id,type:'translate_es_target',prompt:'Traduce al alemán: «'+w.esp+'».',answer:w.target,answerLanguage:'de',explanation:'Traduce la expresión al alemán.'});
 const fill=w=>({vocabId:w.id,type:'fill',prompt:'Completa con la expresión alemana para «'+w.esp+'»: ___',answer:w.target,acceptedAnswers:[w.target],answerLanguage:'de',explanation:'Escribe la expresión alemana exacta.'});
 const listen=w=>({vocabId:w.id,type:'listen',prompt:'Escucha y transcribe la frase.',audioText:w.ex,answer:w.ex,answerLanguage:'de',explanation:'Transcribe la frase alemana.'});
-const order=w=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\\s+/);return {vocabId:w.id,type:'order',prompt:'Ordena las palabras para formar la frase del ejemplo.',words:correctOrder.slice().reverse(),correctOrder,explanation:'Ordena las palabras para formar una frase correcta.'};};
+const order=w=>{const correctOrder=w.ex.replace(/[.!?,;:]/g,'').split(/\s+/);return {vocabId:w.id,type:'order',prompt:'Ordena las palabras para formar la frase del ejemplo.',words:correctOrder.slice().reverse(),correctOrder,explanation:'Ordena las palabras para formar una frase correcta.'};};
 const write=w=>({vocabId:w.id,type:'write',prompt:'Escribe una frase propia usando «'+w.target+'».',hint:w.esp,modelAnswer:w.ex,answerLanguage:'de',explanation:'Escribe una frase breve y natural.'});
 const lesson=(title,objective,grammar,vocabIds,reviewVocabIds,exercises)=>({title,objective,grammar,vocabIds,reviewVocabIds,exercises});
 const data=[

@@ -366,7 +366,8 @@ def main() -> None:
     for code in active_codes:
         if resolved[code]["engine"] == "piper": voice_revisions[code] = resolved[code]["revision"]
         else: voice_revisions.pop(code, None)
-    manifest = {"version":2,"engine":"per-language","piper_version":PIPER_VERSION if any(cfg["engine"]=="piper" for cfg in resolved.values()) else None,"voice_revisions":voice_revisions,"voice_configs":voice_configs,"languages":config,"entries":entries}
+    multilingual_entries = [{key: value for key, value in entry.items() if key != "voice_signature"} for entry in entries]
+    manifest = {"version":2,"engine":"per-language","piper_version":PIPER_VERSION if any(cfg["engine"]=="piper" for cfg in resolved.values()) else None,"voice_revisions":voice_revisions,"voice_configs":voice_configs,"languages":config,"entries":multilingual_entries}
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8")
 

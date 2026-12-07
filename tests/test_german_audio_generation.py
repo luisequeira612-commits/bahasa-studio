@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.generate_german_audio import select_missing
+from scripts.generate_german_audio import prepare_committed_manifest, select_missing
 
 
 class GermanAudioSelectionTests(unittest.TestCase):
@@ -55,6 +55,30 @@ class GermanAudioSelectionTests(unittest.TestCase):
             })
         selected = select_missing(entries, 2)
         self.assertEqual([entry["id"] for entry, _ in selected], ["unit-25", "unit-26"])
+
+
+    def test_committed_manifest_preserves_runtime_schema(self):
+        metadata = {
+            "engine": "piper",
+            "model": "de_DE-thorsten_cc0-medium",
+            "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+            "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        }
+        entries = [{
+            "id": "abc123",
+            "language": "de",
+            "locale": "de-DE",
+            "text": "Guten Morgen.",
+            "levels": ["B2"],
+            "sources": [{"level": "B2", "unit": "de_b2_u25", "kind": "exercise-answer"}],
+            "normalized": "guten morgen.",
+        }]
+        committed = prepare_committed_manifest(entries, metadata)
+        self.assertEqual(len(committed), 1)
+        self.assertNotIn("normalized", committed[0])
+        self.assertEqual(committed[0]["file"], "./audio/de/abc123.opus")
+        self.assertEqual(committed[0]["voice_signature"]["voice"], metadata["model"])
+        self.assertEqual(committed[0]["voice_signature"]["revision"], metadata["revision"])
 
 
 if __name__ == "__main__":

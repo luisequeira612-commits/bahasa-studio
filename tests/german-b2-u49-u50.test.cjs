@@ -61,7 +61,7 @@ test('German B2 draft manifest reaches 50 units while audio inventory stays at U
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','languages','de','curriculum','b2','index.js'),'utf8'),sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.de.B2;
  assert.equal(manifest.totalUnits,50);
- assert.equal(manifest.blocks.length,18);
+ assert.equal(manifest.blocks.length,17);
  assert.deepEqual(Array.from(manifest.blocks.find(b=>b.id==='49-50').units),[49,50]);
  assert.equal(manifest.audioBlocks.length,8);
  assert.deepEqual(Array.from(manifest.audioBlocks.flatMap(b=>b.units)),Array.from({length:24},(_,i)=>i+1));

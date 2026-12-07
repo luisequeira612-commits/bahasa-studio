@@ -110,3 +110,31 @@ test('German A1 U29 marks treffen as a reflexive meeting expression',()=>{
  assert.equal(entry.ex,'Wir treffen uns um zehn Uhr.');
  assert.equal(entry.exEsp,'Quedamos a las diez.');
 });
+
+test('German A1 draft exercise answers match their referenced vocabulary and model sentences',()=>{
+ const draft=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS').de.A1['21-35-draft'].units;
+ for(const unit of draft){
+  const vocabById=new Map(unit.vocab.map(item=>[item.id,item]));
+  const exercises=[...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)];
+  for(const exercise of exercises){
+   const entry=vocabById.get(exercise.vocabId);
+   assert.ok(entry,unit.id+' exercise must reference vocabulary');
+   if(exercise.type==='mc'){
+    assert.equal(exercise.options[exercise.answer],entry.esp,unit.id+' MC answer');
+    assert.equal(new Set(exercise.options).size,exercise.options.length,unit.id+' MC distractors must be distinct');
+   }else if(exercise.type==='translate_es_target'){
+    assert.equal(exercise.answer,entry.target,unit.id+' translation answer');
+   }else if(exercise.type==='fill'){
+    assert.ok(exercise.acceptedAnswers.includes(entry.target),unit.id+' fill answer');
+   }else if(exercise.type==='listen'){
+    assert.equal(exercise.audioText,entry.ex,unit.id+' listening text');
+    assert.equal(exercise.answer,entry.ex,unit.id+' listening answer');
+   }else if(exercise.type==='write'){
+    assert.equal(exercise.modelAnswer,entry.ex,unit.id+' writing model answer');
+   }else if(exercise.type==='order'){
+    assert.equal(exercise.correctOrder.join(' '),entry.ex,unit.id+' word-order target');
+    assert.deepEqual([...exercise.words].sort(),[...exercise.correctOrder].sort(),unit.id+' word-order tokens');
+   }
+  }
+ }
+});

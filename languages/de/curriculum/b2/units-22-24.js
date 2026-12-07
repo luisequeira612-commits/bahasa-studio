@@ -10,7 +10,7 @@ const units=[
     "grammar": "Zwar ... jedoch introduce una concesión; sofern y soweit delimitan condiciones y alcance. Konjunktiv II permite formular hipótesis jurídicas y propuestas prudentes.",
     "trap": {
       "title": "Precisión B2",
-      "detail": "Rechtsstaat designa un Estado sometido al derecho; Rechtstaatlichkeit se refiere al principio o cualidad de actuar conforme al Estado de derecho."
+      "detail": "Rechtsstaat designa un Estado sometido al derecho; Rechtsstaatlichkeit se refiere al principio o cualidad de actuar conforme al Estado de derecho."
     },
     "vocab": [
       {

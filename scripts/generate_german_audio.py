@@ -63,12 +63,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="maximum missing clips; 0 means all")
     parser.add_argument("--dry-run", action="store_true", help="list missing clips without synthesizing")
+    parser.add_argument("--manifest", default=str(MANIFEST), help="input manifest (may include draft curriculum)")
+    parser.add_argument("--output-manifest", default=str(MANIFEST), help="committed manifest path after successful generation")
     args = parser.parse_args()
     if args.limit < 0:
         parser.error("--limit cannot be negative")
-    if not MANIFEST.is_file() or not METADATA.is_file():
-        parser.error("German audio manifest and metadata must exist")
-    entries = load_json(MANIFEST)
+    manifest_path = Path(args.manifest)
+    if not manifest_path.is_absolute():
+        manifest_path = ROOT / manifest_path
+    output_manifest_path = Path(args.output_manifest)
+    if not output_manifest_path.is_absolute():
+        output_manifest_path = ROOT / output_manifest_path
+    if not manifest_path.is_file() or not METADATA.is_file():
+        parser.error("German audio input manifest and metadata must exist")
+    entries = load_json(manifest_path)
     metadata = load_json(METADATA)
     if metadata.get("engine") != "piper" or metadata.get("model") != VOICE:
         raise SystemExit("German audio metadata does not match the pinned Thorsten CC0 voice")
@@ -97,22 +105,32 @@ def main():
                 "-compression_level", "10", str(target),
             ], check=True)
         print(f"[{position}/{len(missing)}] {entry['id']} {entry['text']}")
-    hashes = metadata.setdefault("audio_hashes", {})
+    hashes = {}
+    expected_ids = set()
     for entry in entries:
         if entry.get("language") != "de":
             continue
-        relative = entry.get("file", f"./audio/de/{entry['id']}.opus")
+        audio_id = entry.get("id")
+        if not isinstance(audio_id, str):
+            raise SystemExit("German manifest contains an entry without a valid ID")
+        if audio_id in expected_ids:
+            raise SystemExit(f"Duplicate German audio ID in manifest: {audio_id}")
+        expected_ids.add(audio_id)
+        relative = entry.get("file", f"./audio/de/{audio_id}.opus")
         target = (ROOT / relative.removeprefix("./")).resolve()
-        if target.is_file():
-            hashes[entry["id"]] = sha256(target)
-    expected_ids = {entry["id"] for entry in entries if entry.get("language") == "de"}
-    actual_ids = {audio_id for audio_id in hashes if audio_id in expected_ids}
-    missing_hashes = sorted(expected_ids - actual_ids)
-    if missing_hashes:
-        raise SystemExit(f"Missing SHA-256 hashes for {len(missing_hashes)} German manifest entries: {missing_hashes[:10]}")
+        if ROOT not in target.parents:
+            raise SystemExit(f"Unsafe audio path for {audio_id}: {relative}")
+        if not target.is_file() or target.stat().st_size == 0:
+            raise SystemExit(f"Missing or empty German Opus file: {target}")
+        hashes[audio_id] = sha256(target)
+    if not expected_ids:
+        raise SystemExit("German audio manifest is empty")
+    metadata["audio_hashes"] = hashes
     metadata["formats"] = ["opus"]
-    METADATA.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated SHA-256 metadata for {len(actual_ids)} German clips")
+    METADATA.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    output_manifest_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
 
 
 if __name__ == "__main__":

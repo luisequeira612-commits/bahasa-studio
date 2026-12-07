@@ -128,7 +128,7 @@ async function loadLanguageRegistry(includeGermanDraft = false) {
     : language);
 }
 
-async function loadLocalizedLevels(languageCode, curriculumPaths) {
+async function loadLocalizedLevels(languageCode, curriculumPaths, includeGermanDraftBlocks = false) {
   const levels = [];
   for (const [levelId, relativeIndex] of Object.entries(curriculumPaths || {})) {
     const levelStartedAt = Date.now();
@@ -141,7 +141,10 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
       const manifest = sandbox.window.GUARDI_CURRICULUM_MANIFESTS?.[languageCode]?.[levelId];
       if (!manifest) throw new Error(`Missing ${languageCode}/${levelId} curriculum manifest in ${relativeIndex}`);
       const units = [];
-      for (const block of manifest.audioBlocks || manifest.blocks || []) {
+      const selectedBlocks = languageCode === 'de' && levelId === 'B2' && includeGermanDraftBlocks
+        ? (manifest.blocks || [])
+        : (manifest.audioBlocks || manifest.blocks || []);
+      for (const block of selectedBlocks) {
         const blockStartedAt = Date.now();
         process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: start block load\n`);
         const blockPath = path.join(ROOT, block.path.replace(/^\.\//, ''));
@@ -238,7 +241,7 @@ async function buildAllLanguageManifest(selectedCodes = null, includePlanned = f
       }
       if (!hasAudio) continue;
     }
-    const levels = await loadLocalizedLevels(language.code, language.curriculum);
+    const levels = await loadLocalizedLevels(language.code, language.curriculum, process.argv.includes('--include-german-draft'));
     process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) {
       const collectStartedAt = Date.now();

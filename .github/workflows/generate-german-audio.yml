@@ -1,0 +1,150 @@
+name: Generate German audio (Thorsten CC0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Dry run lists missing B2 clips; generate creates Opus files and opens a draft PR
+        type: choice
+        options: [dry-run, generate]
+        default: dry-run
+        required: true
+      confirm_generate:
+        description: Confirm generation of missing German B2 audio with the pinned Thorsten CC0 voice
+        type: boolean
+        default: false
+        required: true
+      limit:
+        description: Maximum missing clips (0 = all)
+        type: string
+        default: '0'
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: generate-german-audio
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      MODE: ${{ inputs.mode }}
+      LIMIT: ${{ inputs.limit }}
+      MODEL_REVISION: 9beb8542b91ec176ad58adbf9f6085f96b6caa17
+      MODEL_NAME: de_DE-thorsten_cc0-medium
+    steps:
+      - name: Require explicit confirmation for generation
+        if: ${{ inputs.mode == 'generate' && inputs.confirm_generate != true }}
+        run: |
+          echo "::error::Set confirm_generate=true to generate production German audio."
+          exit 1
+
+      - name: Validate limit
+        run: |
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::limit must be a non-negative integer"; exit 1; }
+
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Piper and FFmpeg
+        if: ${{ inputs.mode == 'generate' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --no-cache-dir "piper-tts==1.3.0"
+
+      - name: Download pinned Thorsten CC0 model
+        if: ${{ inputs.mode == 'generate' }}
+        shell: bash
+        run: |
+          mkdir -p onnx
+          BASE="https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/resolve/$MODEL_REVISION/onnx"
+          curl --fail --location --retry 3 "$BASE/$MODEL_NAME.onnx" -o "onnx/$MODEL_NAME.onnx"
+          curl --fail --location --retry 3 "$BASE/$MODEL_NAME.onnx.json" -o "onnx/$MODEL_NAME.onnx.json"
+
+      - name: Export complete German curriculum manifest
+        run: |
+          node scripts/export-audio-manifest.mjs --all-languages --language de --include-german-draft --include-planned --output audio/de/manifest.json
+
+      - name: Preview missing German B2 clips
+        if: ${{ inputs.mode == 'dry-run' }}
+        run: python scripts/generate_german_audio.py --dry-run --limit "$LIMIT"
+
+      - name: Generate missing German B2 Opus clips
+        if: ${{ inputs.mode == 'generate' }}
+        run: python scripts/generate_german_audio.py --limit "$LIMIT"
+
+      - name: Verify metadata and compile generator
+        if: ${{ inputs.mode == 'generate' }}
+        run: |
+          python -m py_compile scripts/generate_german_audio.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("audio/de/manifest.json").read_text(encoding="utf-8"))
+          metadata = json.loads(Path("audio/de/metadata.json").read_text(encoding="utf-8"))
+          b2 = [entry for entry in manifest if "B2" in entry.get("levels", [])]
+          missing = [entry["id"] for entry in b2 if entry["id"] not in metadata.get("audio_hashes", {})]
+          if missing:
+              raise SystemExit(f"Missing German B2 hashes: {len(missing)}")
+          print(f"Verified {len(b2)} B2 manifest entries and their SHA-256 hashes.")
+          PY
+
+      - name: Create isolated audio branch
+        if: ${{ inputs.mode == 'generate' }}
+        run: |
+          BRANCH="audio/german-b2-${GITHUB_RUN_ID}"
+          echo "AUDIO_BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+
+      - name: Commit generated German audio
+        if: ${{ inputs.mode == 'generate' }}
+        id: commit
+        run: |
+          git add audio/de
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No German audio changes were generated."
+            exit 0
+          fi
+          git commit -m "audio(de): generate missing B2 Opus clips"
+          git push origin "$AUDIO_BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open draft PR
+        if: ${{ inputs.mode == 'generate' && steps.commit.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create --draft --base main --head "$AUDIO_BRANCH" \
+            --title "audio(de): generate missing B2 Opus clips" \
+            --body "Generated missing German B2 U25-U50 audio with the pinned Thorsten-Voice Piper CC0 model in GitHub Actions. Existing German audio files were retained; metadata SHA-256 coverage was updated. Review Opus integrity, manifest coverage, size, and CI before merging. This PR does not publish or merge automatically."
+
+      - name: Write summary
+        if: always()
+        run: |
+          echo "## German audio generation" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Mode: **$MODE**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Level scope: **B2**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Model: **$MODEL_NAME** (Thorsten-Voice CC0)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Limit: **$LIMIT**" >> "$GITHUB_STEP_SUMMARY"

@@ -13,6 +13,7 @@ test('German B1 U43-U45 have five progressive lessons and complete exercise cove
  const units=loadUnits();assert.deepEqual(units.map(u=>u.unitNumber),[43,44,45]);
  for(const unit of units){
   assert.equal(unit.vocab.length,12,unit.id);assert.equal(unit.lessons.length,5,unit.id);assert.equal(unit.exercises.length,16,unit.id);
+  assert.deepEqual(unit.lessons.map(lesson=>lesson.vocabIds.length),[3,2,2,3,2],unit.id+' vocabulary distribution');
   assert.equal(new Set(Array.from(unit.vocab,w=>w.id)).size,12,unit.id);
   assert.ok(unit.vocab.every(w=>w.verification.status==='not_checked'&&w.ex&&w.exEsp),unit.id);
   const ids=new Set(unit.vocab.map(w=>w.id)),introduced=new Set();
@@ -20,6 +21,7 @@ test('German B1 U43-U45 have five progressive lessons and complete exercise cove
    assert.ok(lesson.title&&lesson.objective&&lesson.grammar,unit.id);assert.equal(lesson.exercises.length,12,unit.id);
    assert.equal(new Set(Array.from(lesson.exercises,e=>String(e.prompt).toLocaleLowerCase('de'))).size,12,unit.id+' duplicate prompts');
    assert.deepEqual(Array.from(new Set(lesson.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
+   for(const e of lesson.exercises.filter(e=>e.type==='mc')){assert.equal(e.options.length,3,unit.id+' MC option count');assert.equal(new Set(e.options.map(option=>String(option).trim().toLocaleLowerCase('de'))).size,3,unit.id+' duplicate MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid MC answer');}
    for(const id of lesson.vocabIds){assert.ok(ids.has(id));assert.ok(!introduced.has(id));}
    for(const id of lesson.reviewVocabIds)assert.ok(introduced.has(id),unit.id+' reviews before introduction');
    const available=new Set([...introduced,...lesson.vocabIds]);
@@ -35,6 +37,7 @@ test('German B1 U43-U45 have five progressive lessons and complete exercise cove
   }
   assert.deepEqual([...introduced],Array.from(unit.vocab,w=>w.id));
   for(const e of unit.exercises)assert.ok(ids.has(e.vocabId));
+  for(const e of unit.exercises.filter(e=>e.type==='mc')){assert.equal(e.options.length,3,unit.id+' review MC option count');assert.equal(new Set(e.options.map(option=>String(option).trim().toLocaleLowerCase('de'))).size,3,unit.id+' duplicate review MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid review MC answer');}
   assert.deepEqual(Array.from(new Set(unit.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
  }
 });

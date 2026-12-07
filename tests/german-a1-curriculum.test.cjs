@@ -64,3 +64,12 @@ test('German A1 U24 distinguishes informal and polite imperatives',()=>{
  assert.match(unit.grammar,/Imperativo informal \(du\): Schneide das Gemüse!/);
  assert.match(unit.grammar,/forma cortés \(Sie\): Rühren Sie bitte die Suppe!/);
 });
+
+test('German A1 U34 marks wünschen as a reflexive construction',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===34);
+ const entry=unit.vocab.find(item=>item.target==='sich etwas wünschen');
+ assert.ok(entry,'U34 should teach the reflexive lemma');
+ assert.equal(entry.ex,'Ich wünsche mir einen Kaffee.');
+ assert.equal(entry.exEsp,'Me gustaría tomar un café.');
+});

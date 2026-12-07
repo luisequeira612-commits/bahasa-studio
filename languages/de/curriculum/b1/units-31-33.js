@@ -1,7 +1,7 @@
 /* German B1 curriculum batch U31-U33. Vocabulary verification remains explicitly pending. */
 (function(root){'use strict';
 const DATA=[
-{n:31,title:'Ciudad, vivienda y desarrollo urbano sostenible',desc:'Describe cambios urbanos, compara opciones de vivienda y argumenta sobre movilidad y espacios públicos sostenibles.',grammar:'Las subordinadas con damit expresan finalidad y usan verbo final; um ... zu se emplea cuando el sujeto de ambas acciones coincide. Con je ... desto se comparan cambios proporcionales.',trap:'Distingue damit (sujeto diferente o explícito) de um ... zu (mismo sujeto); je ... desto exige comparación correlativa.',v:[
+{n:31,title:'Ciudad, vivienda y desarrollo urbano sostenible',desc:'Describe cambios urbanos, compara opciones de vivienda y argumenta sobre movilidad y espacios públicos sostenibles.',grammar:'Las subordinadas con damit expresan finalidad y usan verbo final; um ... zu se emplea cuando el sujeto de ambas acciones coincide. Con je ... desto se comparan cambios proporcionales.',trap:'Damit puede usarse aunque el sujeto coincida; um ... zu suele ser más conciso cuando el sujeto es el mismo. Je ... desto expresa una relación proporcional.',v:[
 ['die Wohnungsnot','la escasez de vivienda','In vielen Städten verschärft sich die Wohnungsnot.','En muchas ciudades se agrava la escasez de vivienda.'],
 ['der Wohnraum','el espacio habitable','Bezahlbarer Wohnraum ist für Familien besonders wichtig.','La vivienda asequible es especialmente importante para las familias.'],
 ['die Infrastruktur','la infraestructura','Eine gute Infrastruktur erleichtert den Alltag.','Una buena infraestructura facilita la vida cotidiana.'],
@@ -26,7 +26,7 @@ const DATA=[
 ['die Verpackung, die Verpackungen','el envase / embalaje','Viele Verpackungen bestehen aus mehreren Materialien.','Muchos envases están hechos de varios materiales.'],
 ['wiederverwenden','reutilizar','Man kann Behälter reinigen und wiederverwenden.','Se pueden limpiar y reutilizar los recipientes.'],
 ['die Kreislaufwirtschaft','la economía circular','Die Kreislaufwirtschaft soll Rohstoffe länger im Umlauf halten.','La economía circular pretende mantener las materias primas en circulación durante más tiempo.'],
-['die Rohstoffe','las materias primas','Seltene Rohstoffe müssen verantwortungsvoll eingesetzt werden.','Las materias primas escasas deben utilizarse responsablemente.'],
+['der Rohstoff, die Rohstoffe','la materia prima, las materias primas','Seltene Rohstoffe müssen verantwortungsvoll eingesetzt werden.','Las materias primas escasas deben utilizarse responsablemente.'],
 ['die Lieferkette, die Lieferketten','la cadena de suministro','Unternehmen sollten ihre Lieferketten transparenter machen.','Las empresas deberían hacer más transparentes sus cadenas de suministro.'],
 ['die Herstellung','la fabricación','Bei der Herstellung entstehen manchmal vermeidbare Abfälle.','Durante la fabricación a veces se generan residuos evitables.'],
 ['reparieren','reparar','Ein repariertes Gerät muss nicht sofort ersetzt werden.','Un aparato reparado no tiene que sustituirse inmediatamente.'],
@@ -42,7 +42,7 @@ const DATA=[
 ['Economía circular','Resume medidas para alargar el ciclo de vida de los productos.','Kreislaufwirtschaft y Entsorgung. trotzdem contrasta una consecuencia esperada.']
 ]},
 {n:33,title:'Salud pública, prevención y bienestar comunitario',desc:'Habla de campañas de prevención, servicios comunitarios y factores sociales que influyen en el bienestar colectivo.',grammar:'Con indem se explica el medio para lograr algo; dadurch señala el resultado. Las construcciones con lassen expresan posibilidad o facilidad: Probleme lassen sich früh erkennen.',trap:'Indem introduce una subordinada con verbo final; dadurch suele iniciar la consecuencia en una oración principal con inversión verbal.',v:[
-['die Gesundheitsvorsorge','la prevención sanitaria','Gesundheitsvorsorge kann helfen, Risiken früh zu erkennen.','La prevención sanitaria puede ayudar a detectar riesgos temprano.'],
+['die Gesundheitsvorsorge','la atención sanitaria preventiva','Gesundheitsvorsorge kann helfen, Risiken früh zu erkennen.','La prevención sanitaria puede ayudar a detectar riesgos temprano.'],
 ['die Aufklärung','la sensibilización / información','Aufklärung vermittelt verständliche Informationen für alle Altersgruppen.','La sensibilización transmite información comprensible para todas las edades.'],
 ['die Einrichtung, die Einrichtungen','el centro / institución','Öffentliche Einrichtungen bieten verschiedene Beratungsangebote an.','Las instituciones públicas ofrecen distintos servicios de asesoramiento.'],
 ['die Versorgung','la atención / provisión de servicios','Eine gute Versorgung sollte auch ländliche Regionen erreichen.','Una buena atención también debería llegar a las zonas rurales.'],
@@ -66,7 +66,7 @@ const groups=[[0,1,2],[3,4],[5,6],[7,8,9],[10,11]],types=['mc','order','translat
 function makeVocab(n,rows){return rows.map((r,i)=>({id:'de_b1_u'+n+'_v'+String(i+1).padStart(2,'0'),target:r[0],esp:r[1],ex:r[2],exEsp:r[3],verification:{status:'not_checked',sources:[]}}));}
 function makeExercise(word,type,words,tag,i){
  const base={vocabId:word.id,explanation:'Práctica B1; vocabulario pendiente de verificación editorial.'};
- if(type==='mc'){const d=words.filter(w=>w.id!==word.id);return {...base,type,prompt:tag+' Elige el significado de «'+word.target+'».',options:[word.esp,d[(i+2)%d.length].esp,d[(i+5)%d.length].esp],answer:0};}
+ if(type==='mc'){const d=words.filter(w=>w.id!==word.id);const distractors=[d[(i+2)%d.length].esp,d[(i+5)%d.length].esp];const answer=Math.floor(i/4)%3;const options=answer===0?[word.esp,...distractors]:answer===1?[distractors[0],word.esp,distractors[1]]:[...distractors,word.esp];return {...base,type,prompt:tag+' Elige el significado de «'+word.target+'».',options,answer};}
  if(type==='order'){const correctOrder=word.ex.replace(/[.!?]$/,'').split(/\s+/);const wordsShuffled=[...correctOrder].reverse();if(wordsShuffled.join(' ')===correctOrder.join(' '))wordsShuffled.push(wordsShuffled.shift());return {...base,type,prompt:tag+' Ordena las palabras para formar el ejemplo.',words:wordsShuffled,correctOrder};}
  if(type==='translate_es_target')return {...base,type,prompt:tag+' Traduce al alemán: «'+word.exEsp+'».',answer:word.ex,answerLanguage:'de'};
  return {...base,type,prompt:tag+' Escribe una frase propia con «'+word.target+'» en un contexto realista.',hint:'Incluye una razón, un ejemplo o un detalle concreto.',modelAnswer:word.ex,answerLanguage:'de'};

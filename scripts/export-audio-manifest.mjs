@@ -141,7 +141,7 @@ async function loadLocalizedLevels(languageCode, curriculumPaths) {
       const manifest = sandbox.window.GUARDI_CURRICULUM_MANIFESTS?.[languageCode]?.[levelId];
       if (!manifest) throw new Error(`Missing ${languageCode}/${levelId} curriculum manifest in ${relativeIndex}`);
       const units = [];
-      for (const block of manifest.blocks || []) {
+      for (const block of manifest.audioBlocks || manifest.blocks || []) {
         const blockStartedAt = Date.now();
         process.stdout.write(`Audio stage ${languageCode}/${levelId}/${block.id}: start block load\n`);
         const blockPath = path.join(ROOT, block.path.replace(/^\.\//, ''));

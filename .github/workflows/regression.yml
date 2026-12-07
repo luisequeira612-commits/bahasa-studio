@@ -48,7 +48,7 @@ jobs:
       - name: Run regression tests
         run: node --test tests/regression.test.cjs
       - name: Validate German A1, A2, B1 and B2 draft curriculum and scoped audio export
-        run: node --test --test-concurrency=1 tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs tests/german-audio-export.test.cjs tests/german-a2-u1-u3.test.cjs tests/german-a2-u4-u6.test.cjs tests/german-a2-u7-u9.test.cjs tests/german-a2-u10-u12.test.cjs tests/german-a2-u13-u15.test.cjs tests/german-a2-u16-u18.test.cjs tests/german-a2-u19-u21.test.cjs tests/german-a2-u22-u24.test.cjs tests/german-a2-manifest.test.cjs tests/german-b1-u1-u3.test.cjs tests/german-b1-u4-u6.test.cjs tests/german-b1-u7-u9.test.cjs tests/german-b1-u10-u12.test.cjs tests/german-b1-u13-u15.test.cjs tests/german-b1-u16-u18.test.cjs tests/german-b1-u19-u21.test.cjs tests/german-b1-u22-u24.test.cjs tests/german-b2-u1-u3.test.cjs tests/german-b2-u4-u6.test.cjs tests/german-b2-u7-u9.test.cjs tests/german-b2-u10-u12.test.cjs tests/german-b2-u13-u15.test.cjs tests/german-b2-u16-u18.test.cjs tests/german-b2-u19-u21.test.cjs tests/german-b2-u22-u24.test.cjs tests/german-b2-u25-u27.test.cjs tests/german-b2-u25-u27.test.cjs
+        run: node --test --test-concurrency=1 tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs tests/german-audio-export.test.cjs tests/german-a2-u1-u3.test.cjs tests/german-a2-u4-u6.test.cjs tests/german-a2-u7-u9.test.cjs tests/german-a2-u10-u12.test.cjs tests/german-a2-u13-u15.test.cjs tests/german-a2-u16-u18.test.cjs tests/german-a2-u19-u21.test.cjs tests/german-a2-u22-u24.test.cjs tests/german-a2-manifest.test.cjs tests/german-b1-u1-u3.test.cjs tests/german-b1-u4-u6.test.cjs tests/german-b1-u7-u9.test.cjs tests/german-b1-u10-u12.test.cjs tests/german-b1-u13-u15.test.cjs tests/german-b1-u16-u18.test.cjs tests/german-b1-u19-u21.test.cjs tests/german-b1-u22-u24.test.cjs tests/german-b2-u1-u3.test.cjs tests/german-b2-u4-u6.test.cjs tests/german-b2-u7-u9.test.cjs tests/german-b2-u10-u12.test.cjs tests/german-b2-u13-u15.test.cjs tests/german-b2-u16-u18.test.cjs tests/german-b2-u19-u21.test.cjs tests/german-b2-u22-u24.test.cjs tests/german-b2-u25-u27.test.cjs
 
       - name: Study hint remains language-neutral
         run: node --test tests/study-language-neutral-hint.test.cjs
@@ -71,7 +71,7 @@ jobs:
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
       - name: Run Indonesian audio manifest export tests
-        run: node --test tests/audio-manifest.test.cjs
+        run: node --test tests/audio-manifest.test.mjs
       - name: Run offline audio preparation tests
         run: node --test tests/offline-audio-manager.test.cjs
       - name: Run audio sample page generation tests
@@ -199,7 +199,7 @@ jobs:
       - name: Generate semantic ambiguity candidate report
         if: ${{ !cancelled() }}
         run: npm run quality:ambiguity
-      - name: Upload semantic ambiguity candidates
+      - name: Upload semantic ambiguity candidate report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -400,6 +400,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Run Italian quality tests
@@ -414,6 +417,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Run French quality tests
@@ -427,6 +432,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Run blocking tracker synchronization check
         run: node scripts/check-tracker-sync.mjs
       - name: Generate informational unit contract report
@@ -448,3 +455,5 @@ jobs:
             docs/LANGUAGE_COUPLING_REPORT.md
           if-no-files-found: ignore
           retention-days: 14
+
+

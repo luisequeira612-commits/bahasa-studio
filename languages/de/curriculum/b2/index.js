@@ -15,10 +15,11 @@ const blocks=Object.freeze([
  {id:'28-30',path:'./languages/de/curriculum/b2/units-28-30.js',units:Object.freeze([28,29,30])},
  {id:'31-33',path:'./languages/de/curriculum/b2/units-31-33.js',units:Object.freeze([31,32,33])},
  {id:'34-36',path:'./languages/de/curriculum/b2/units-34-36.js',units:Object.freeze([34,35,36])},
- {id:'37-39',path:'./languages/de/curriculum/b2/units-37-39.js',units:Object.freeze([37,38,39])}
+ {id:'37-39',path:'./languages/de/curriculum/b2/units-37-39.js',units:Object.freeze([37,38,39])},
+ {id:'40-42',path:'./languages/de/curriculum/b2/units-40-42.js',units:Object.freeze([40,41,42])}
 ]);
 root.GUARDI_CURRICULUM_MANIFESTS.de.B2=Object.freeze({
- id:'B2',language:'de',title:'B2 — Borrador',totalUnits:39,
+ id:'B2',language:'de',title:'B2 — Borrador',totalUnits:42,
  publishedUnits:Object.freeze([1]),
  blocks,
  // Audio export remains limited to the existing U1-U24 inventory until the later audio phase.

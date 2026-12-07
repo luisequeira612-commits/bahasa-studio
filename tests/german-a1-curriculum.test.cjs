@@ -138,3 +138,11 @@ test('German A1 draft exercise answers match their referenced vocabulary and mod
   }
  }
 });
+
+test('German A1 U27 distinguishes einfach from its ticket-specific meaning',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===27);
+ const entry=unit.vocab.find(item=>item.target==='einfach');
+ assert.equal(entry.esp,'sencillo/a; (billete) de solo ida');
+ assert.equal(entry.ex,'Eine einfache Fahrkarte, bitte.');
+});

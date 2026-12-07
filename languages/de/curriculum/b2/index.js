@@ -25,8 +25,8 @@ root.GUARDI_CURRICULUM_MANIFESTS.de.B2=Object.freeze({
  id:'B2',language:'de',title:'B2 — Borrador',totalUnits:50,
  publishedUnits:Object.freeze([1]),
  blocks,
- // Include all 50 units in the German audio export; existing U1-U24 clips are retained by ID.
- audioBlocks:blocks,
+ // Keep the committed audio inventory limited to the existing U1-U24 clips until new audio is generated.
+ audioBlocks:Object.freeze(blocks.slice(0,8)),
  draft:true
 });
 })(typeof window!=='undefined'?window:globalThis);

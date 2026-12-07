@@ -62,7 +62,7 @@ const DATA=[
 ['Metas y progreso','Planifica objetivos y evalúa avances de aprendizaje.','Qualifikation y Lernfortschritt. damit expresa finalidad cuando cambia el sujeto.']
 ]}
 ];
-const groups=[[0,1],[2,3],[4,5],[6,7,8],[9,10,11]],types=['mc','order','translate_es_target','write'];
+const groups=[[0,1,2],[3,4],[5,6],[7,8,9],[10,11]],types=['mc','order','translate_es_target','write'];
 function makeVocab(n,rows){return rows.map((r,i)=>({id:'de_b1_u'+n+'_v'+String(i+1).padStart(2,'0'),target:r[0],esp:r[1],ex:r[2],exEsp:r[3],verification:{status:'not_checked',sources:[]}}));}
 function makeExercise(word,type,words,tag,i){
  const base={vocabId:word.id,explanation:'Práctica B1; vocabulario pendiente de verificación editorial.'};

@@ -102,13 +102,14 @@ test('German A1 U23 uses the natural expression Staub wischen',()=>{
  assert.ok(unit.vocab.some(item=>item.target==='Staub wischen' && item.ex==='Am Freitag wische ich Staub.'));
 });
 
-test('German A1 U29 marks treffen as a reflexive meeting expression',()=>{
+test('German A1 U29 teaches useful appointment cancellation vocabulary',()=>{
  const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
  const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===29);
- const entry=unit.vocab.find(item=>item.target==='sich treffen');
- assert.ok(entry,'U29 should teach the reflexive lemma');
- assert.equal(entry.ex,'Wir treffen uns um zehn Uhr.');
- assert.equal(entry.exEsp,'Quedamos a las diez.');
+ const entry=unit.vocab.find(item=>item.target==='absagen');
+ assert.ok(entry,'U29 should teach the verb absagen');
+ assert.equal(entry.esp,'cancelar');
+ assert.equal(entry.ex,'Ich muss den Termin absagen.');
+ assert.equal(entry.exEsp,'Tengo que cancelar la cita.');
 });
 
 test('German A1 draft exercise answers match their referenced vocabulary and model sentences',()=>{

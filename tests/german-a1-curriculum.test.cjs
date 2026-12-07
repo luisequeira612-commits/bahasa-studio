@@ -73,3 +73,10 @@ test('German A1 U34 marks wünschen as a reflexive construction',()=>{
  assert.equal(entry.ex,'Ich wünsche mir einen Kaffee.');
  assert.equal(entry.exEsp,'Me gustaría tomar un café.');
 });
+
+test('German A1 U29 keeps grammar explanations in Spanish',()=>{
+ const blocks=load('languages/de/curriculum/a1/units-21-35.draft.js','GUARDI_CURRICULUM_BLOCKS');
+ const unit=blocks.de.A1['21-35-draft'].units.find(item=>item.unitNumber===29);
+ assert.match(unit.grammar,/Para citas se emplea/);
+ assert.doesNotMatch(unit.grammar,/Für citas/);
+});

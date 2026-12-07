@@ -44,6 +44,7 @@ test('German B2 U46-U48 provide five progressive lessons and complete exercise c
   }
   assert.deepEqual([...introduced],Array.from(u.vocab,v=>v.id));
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId));
+  for(const e of u.exercises.filter(e=>e.type==='mc')){assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' review MC answer does not match vocabulary');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<3);}
   assert.deepEqual(Array.from(new Set(u.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
  }
 });

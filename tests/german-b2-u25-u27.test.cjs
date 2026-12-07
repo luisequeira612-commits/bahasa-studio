@@ -33,7 +33,7 @@ test('German B2 U25-U27 provide five progressive lessons and complete exercise c
    const practiced=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId));
    for(const id of [...l.vocabIds,...l.reviewVocabIds])assert.ok(practiced.has(id),u.id+' missing '+id);
-   for(const e of l.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3);
+   for(const e of l.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3);assert.ok([0,1,2].includes(e.answer));assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' lesson MC answer mismatch '+e.vocabId);}
    for(const e of l.exercises.filter(e=>e.type==='order')){
     assert.notDeepEqual(e.words,e.correctOrder);
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort());
@@ -44,6 +44,7 @@ test('German B2 U25-U27 provide five progressive lessons and complete exercise c
   }
   assert.deepEqual([...introduced],Array.from(u.vocab,v=>v.id));
   for(const e of u.exercises)assert.ok(ids.has(e.vocabId));
+  for(const e of u.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3);assert.ok([0,1,2].includes(e.answer));assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' review MC answer mismatch '+e.vocabId);}
   assert.deepEqual(Array.from(new Set(u.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
  }
 });

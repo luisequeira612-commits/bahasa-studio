@@ -1,3 +1,11 @@
+## 2026-12-08 — Corrección del estado alemán y audio en rama curricular
+
+- Desde la autorización posterior a la nota del 4 de diciembre, el alemán está en desarrollo curricular como borrador y no está publicado ni habilitado en `main`.
+- PR #1241 se integró en la rama borrador B2 U49–50. Su revisión detectó cuatro textos curriculares nuevos sin clip; GitHub Actions generó solo esos cuatro con Piper `de_DE-thorsten_cc0-medium`, CC0 1.0, y reutilizó 2.692 clips existentes.
+- La rama de audio B2 contiene 2.696 entradas de manifiesto, 2.696 archivos Opus y 2.696 hashes coincidentes; ocupa 168,31 MiB. La generación validó inventario, hashes y límite de tamaño.
+- Cobertura de esta rama: A1 U1–20, A2 U1–24, B1 U1–24 y B2 U1–50. Las expansiones A1/A2 y B1 U25–45 siguen separadas en PR encadenadas.
+- Esta corrección documenta el estado de ramas de desarrollo. No habilita alemán ni cambia su disponibilidad en `main`.
+
 ## 2026-12-04 — Publicación italiano/francés confirmada; estado vigente de Guardi
 
 - `main` integra PR [#1205](https://github.com/luisequeira612-commits/bahasa-studio/pull/1205), commit `5eb758abad5ad35e4f736ddc384f86a6c0c9e55d`. Italiano y francés están habilitados en A1–B2, con audio pregenerado incluido; el usuario confirmó que ambos aparecen en la aplicación.

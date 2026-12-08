@@ -18,14 +18,15 @@ const blocks=Object.freeze([
  {id:'37-39',path:'./languages/de/curriculum/b2/units-37-39.js',units:Object.freeze([37,38,39])},
  {id:'40-42',path:'./languages/de/curriculum/b2/units-40-42.js',units:Object.freeze([40,41,42])},
  {id:'43-45',path:'./languages/de/curriculum/b2/units-43-45.js',units:Object.freeze([43,44,45])},
- {id:'46-48',path:'./languages/de/curriculum/b2/units-46-48.js',units:Object.freeze([46,47,48])}
+ {id:'46-48',path:'./languages/de/curriculum/b2/units-46-48.js',units:Object.freeze([46,47,48])},
+ {id:'49-50',path:'./languages/de/curriculum/b2/units-49-50.js',units:Object.freeze([49,50])}
 ]);
 root.GUARDI_CURRICULUM_MANIFESTS.de.B2=Object.freeze({
- id:'B2',language:'de',title:'B2 — Borrador',totalUnits:48,
+ id:'B2',language:'de',title:'B2 — Borrador',totalUnits:50,
  publishedUnits:Object.freeze([1]),
  blocks,
- // Audio export remains limited to the existing U1-U24 inventory until the later audio phase.
- audioBlocks:Object.freeze(blocks.slice(0,8)),
+ // The complete validated B2 curriculum is now in audio scope.
+ audioBlocks:Object.freeze(blocks),
  draft:true
 });
 })(typeof window!=='undefined'?window:globalThis);

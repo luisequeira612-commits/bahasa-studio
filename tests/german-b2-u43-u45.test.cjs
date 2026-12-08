@@ -56,14 +56,13 @@ test('German B2 U43-U45 have unique vocabulary IDs and 180 lesson exercises',()=
  assert.equal(units.reduce((n,u)=>n+u.exercises.length,0),48);
 });
 
-test('German B2 draft manifest includes U43-U45 but excludes draft units from audio inventory',()=>{
+test('German B2 draft manifest includes U43-U45 and includes all 50 units in audio scope',()=>{
  const sandbox={window:{}};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','languages','de','curriculum','b2','index.js'),'utf8'),sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.de.B2;
  assert.ok(manifest.totalUnits>=45);
  assert.ok(manifest.blocks.length>=15);
  assert.deepEqual(Array.from(manifest.blocks.find(b=>b.id==='43-45').units),[43,44,45]);
- assert.equal(manifest.audioBlocks.length,8);
- assert.deepEqual(Array.from(manifest.audioBlocks.flatMap(b=>b.units)),Array.from({length:24},(_,i)=>i+1));
- assert.ok(!manifest.audioBlocks.some(b=>['25-27','28-30','31-33','34-36','37-39','40-42','43-45'].includes(b.id)));
+ assert.equal(manifest.audioBlocks.length,17);
+ assert.deepEqual(Array.from(manifest.audioBlocks.flatMap(b=>b.units)),Array.from({length:50},(_,i)=>i+1));
 });

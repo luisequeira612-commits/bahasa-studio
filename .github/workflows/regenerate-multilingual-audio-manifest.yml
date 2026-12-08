@@ -1,0 +1,64 @@
+name: Regenerate German multilingual audio inventory
+
+on:
+  push:
+    branches:
+      - fix/de-audio-manifest-stale-entry
+    paths:
+      - .github/workflows/regenerate-multilingual-audio-manifest.yml
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out correction branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/de-audio-manifest-stale-entry
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Export exact multilingual curriculum inventory
+        run: |
+          node scripts/export-audio-manifest.mjs --all-languages --include-german-draft --output "$RUNNER_TEMP/manifest-generated.json"
+
+      - name: Replace only the entries in the multilingual snapshot
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          const generated = JSON.parse(await readFile(process.env.RUNNER_TEMP + '/manifest-generated.json', 'utf8'));
+          if (!Array.isArray(generated) || generated.length !== 21437) {
+            throw new Error('Unexpected generated inventory size: ' + (generated?.length ?? 'not-an-array'));
+          }
+          const keys = generated.map((entry) => entry.language + ':' + entry.id);
+          if (new Set(keys).size !== keys.length) throw new Error('Generated inventory contains duplicate language/hash keys');
+          const file = 'audio/manifest-multilingual.json';
+          const snapshot = JSON.parse(await readFile(file, 'utf8'));
+          if (!snapshot || !Array.isArray(snapshot.entries)) throw new Error('Unexpected multilingual snapshot structure');
+          snapshot.entries = generated;
+          await writeFile(file, JSON.stringify(snapshot, null, 2) + '\n', 'utf8');
+          console.log('Updated entries:', generated.length);
+          NODE
+
+      - name: Run all focused Opus inventory and integrity tests
+        run: node --test --test-concurrency=1 tests/audio-opus.test.mjs
+
+      - name: Commit the regenerated inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/manifest-multilingual.json
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "No inventory changes to commit."
+            exit 0
+          fi
+          git commit -m "fix(audio): regenerate multilingual inventory with German sources"
+          git push origin HEAD:fix/de-audio-manifest-stale-entry

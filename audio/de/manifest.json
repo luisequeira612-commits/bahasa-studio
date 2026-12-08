@@ -29600,6 +29600,11 @@
     "file": "./audio/de/7de01da0df6d.opus",
     "sources": [
       {
+        "level": "B1",
+        "unit": "de_b1_u2",
+        "kind": "vocabulary"
+      },
+      {
         "level": "B2",
         "unit": "de_b2_u5",
         "kind": "vocabulary"
@@ -29614,6 +29619,7 @@
       "lang_code": null
     },
     "levels": [
+      "B1",
       "B2"
     ]
   },

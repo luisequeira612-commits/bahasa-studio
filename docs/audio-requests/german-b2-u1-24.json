@@ -8,5 +8,5 @@
   "format": "opus",
   "hash": "sha256",
   "purpose": "Repair only the five missing clips identified by the German draft inventory delta after syncing B1 U2 and B2 U1, U2 and U9. Reuse all matching existing clips; remove obsolete inventory records through the generator.",
-  "attempt": 5
+  "attempt": 6
 }

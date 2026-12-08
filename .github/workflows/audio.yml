@@ -18,8 +18,10 @@ on:
   push:
     branches:
       - fix/german-editorial-confirmed-01
+      - fix/german-a1-u1-mc-sequence
     paths:
       - docs/audio-requests/german-b2-u1-24.json
+      - docs/audio-requests/german-a1-u1-listen.json
 
 permissions:
   contents: write

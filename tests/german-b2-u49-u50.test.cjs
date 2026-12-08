@@ -57,7 +57,7 @@ test('German B2 U49-U50 have unique vocabulary IDs and complete final inventory'
  assert.equal(units.reduce((n,u)=>n+u.exercises.length,0),32);
 });
 
-test('German B2 draft manifest reaches 50 units while audio inventory stays at U1-U24',()=>{
+test('German B2 draft manifest and audio scope both cover all 50 units',()=>{
  const sandbox={window:{}};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','languages','de','curriculum','b2','index.js'),'utf8'),sandbox,{timeout:5000});
  const manifest=sandbox.window.GUARDI_CURRICULUM_MANIFESTS.de.B2;

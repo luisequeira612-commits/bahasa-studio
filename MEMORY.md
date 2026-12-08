@@ -1,9 +1,10 @@
 ## 2026-12-08 — Sincronización y reparación de audio B2 U1–U24
 
-- La rama de PR #1233 estaba divergida respecto a su base. Se integró la base actual con un merge normal y sin conflictos ni actualización forzada; commit de sincronización `e2d5bd5ff7900eb8fa257be6a42c95c7093cc1f1`. La comparación posterior quedó 15 commits adelante y 0 atrás.
-- La validación anterior a la sincronización detectó seis entradas alemanas obsoletas y cinco textos actuales sin entrada de inventario, concentrados en B2 U1, U2 y U9.
-- Una ejecución de audio en el head anterior reutilizó 2.115 archivos, generó cero clips y pasó Whisper/size; no reparó el inventario del resultado combinado. No se cuenta como audio completado para esos cinco textos.
-- Pendiente: regenerar el inventario exacto sobre el head sincronizado y usar Actions para generar solo los clips que sigan ausentes; verificar manifiestos, hashes, Regression y type checks.
+- La rama de PR #1233 se sincronizó con su base mediante un merge normal y sin conflictos ni actualización forzada; commit `e2d5bd5ff7900eb8fa257be6a42c95c7093cc1f1`. La comparación posterior quedó 15 commits adelante y 0 atrás.
+- La diferencia inicial del inventario fue de seis textos obsoletos y cinco actuales sin clip, en B2 U1, U2 y U9. Tras sincronizar el currículo, GitHub Actions generó solo los cinco clips ausentes y reutilizó los otros 2.110.
+- Audio Actions run [#48186256091](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/48186256091) completó generación, Piper/Whisper y validación de tamaño. Salida: 2.115 entradas alemanas; 21.437 entradas totales; biblioteca de 165,81 MiB.
+- Verificación de inventario en la rama: 2.115 entradas en manifiesto alemán, 2.115 entradas alemanas en el manifiesto multilingüe y 2.115 SHA-256; los cinco textos esperados figuran en el manifiesto. Voz Piper `de_DE-thorsten_cc0-medium`, licencia CC0 1.0.
+- Pendiente: repetir Regression y type checks sobre el head que contiene el commit de Actions. La validación anterior al commit aún reportó el fallo de la secuencia MC en A1 U1, que depende de PR #1235.
 - Alemán permanece como borrador y no se habilita ni publica en `main`.
 
 ## 2026-12-03 — Italiano y francés listos para publicación controlada

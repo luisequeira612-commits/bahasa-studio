@@ -29,16 +29,31 @@ jobs:
       - name: Export B2 manifest and resolve requested text IDs
         id: selection
         shell: bash
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           node scripts/export-audio-manifest.mjs --include-b2 --output "$RUNNER_TEMP/b2-audio-manifest.json"
           node <<'NODE'
           const fs = require('node:fs');
           const { execFileSync } = require('node:child_process');
-          const changed = [...new Set(execFileSync('git', ['show', '--pretty=format:', '--name-only', 'HEAD'], { encoding: 'utf8' })
-            .split(/\\r?\\n/)
+          const before = process.env.PUSH_BEFORE;
+          const after = process.env.GITHUB_SHA;
+          let changedPaths;
+          if (/^0+$/.test(before)) {
+            const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+            changedPaths = (event.commits || []).flatMap((commit) => [
+              ...(commit.added || []),
+              ...(commit.modified || []),
+              ...(commit.removed || [])
+            ]);
+          } else {
+            changedPaths = execFileSync('git', ['diff', '--name-only', before, after], { encoding: 'utf8' })
+              .split(/\r?\n/);
+          }
+          const changed = [...new Set(changedPaths
             .map((path) => path.trim())
             .filter((path) => path.startsWith('docs/audio-requests/') && path.endsWith('.json')))];
-          if (changed.length !== 1) throw new Error('Expected exactly one changed audio request JSON file; got: ' + changed.join(', '));
+          if (changed.length !== 1) throw new Error('Expected exactly one changed audio request JSON file in the push range; got: ' + changed.join(', '));
           const request = JSON.parse(fs.readFileSync(changed[0], 'utf8'));
           if (request.engine !== 'piper' || request.level !== 'B2' || !Array.isArray(request.texts) || request.texts.length === 0) {
             throw new Error('Audio request must specify engine=piper, level=B2 and a non-empty texts array.');

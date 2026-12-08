@@ -13,5 +13,5 @@
   "format": "opus",
   "hash": "sha256",
   "purpose": "One-shot request to generate the remaining German course audio on this branch after the full B2 audio scope is enabled.",
-  "attempt": 2
+  "attempt": 3
 }

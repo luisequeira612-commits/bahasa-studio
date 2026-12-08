@@ -25,8 +25,8 @@ root.GUARDI_CURRICULUM_MANIFESTS.de.B2=Object.freeze({
  id:'B2',language:'de',title:'B2 — Borrador',totalUnits:50,
  publishedUnits:Object.freeze([1]),
  blocks,
- // Audio export remains limited to the existing U1-U24 inventory until the later audio phase.
- audioBlocks:Object.freeze(blocks.slice(0,8)),
+ // The complete validated B2 curriculum is now in audio scope.
+ audioBlocks:Object.freeze(blocks),
  draft:true
 });
 })(typeof window!=='undefined'?window:globalThis);

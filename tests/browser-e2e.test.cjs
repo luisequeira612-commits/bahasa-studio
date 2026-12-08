@@ -282,7 +282,7 @@ test('audio engine plays bundled Indonesian MP3 before using browser voice API',
       const persistedRate = await DB.get('settings', 'audioPlaybackRate');
       AudioEngine.setRate(persistedRate, false);
       AudioEngine.init();
-      AudioEngine.speak('Selamat pagi');
+      AudioEngine.speak('Selamat pagi!');
     });
     const result = await page.evaluate(() => ({
       utterances: window.__spokenUtterances,
@@ -1116,7 +1116,7 @@ test('voice test plays a bundled recording when no Indonesian voice is installed
       played: window.__playedAudio,
       status: document.getElementById('voiceTestStatus').textContent
     }));
-    const hash = crypto.createHash('sha1').update('terima kasih', 'utf8').digest('hex').slice(0, 12);
+    const hash = crypto.createHash('sha1').update('selamat pagi!', 'utf8').digest('hex').slice(0, 12);
     assert.equal(result.utterances.length, 0);
     assert.deepEqual(result.played, ['./audio/id/' + hash + '.mp3']);
     assert.match(result.status, /Probando una grabación Piper incluida/i);

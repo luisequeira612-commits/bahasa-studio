@@ -47,8 +47,8 @@ jobs:
           console.log('Updated entries:', generated.length);
           NODE
 
-      - name: Run only the multilingual inventory integrity test
-        run: node --test --test-concurrency=1 --test-name-pattern="multilingual audio manifest exactly covers every current curriculum text" tests/audio-opus.test.mjs
+      - name: Run all focused Opus inventory and integrity tests
+        run: node --test --test-concurrency=1 tests/audio-opus.test.mjs
 
       - name: Commit the regenerated inventory
         run: |

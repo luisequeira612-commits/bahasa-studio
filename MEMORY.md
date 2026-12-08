@@ -1,3 +1,9 @@
+## 2026-12-08 — Alcance del dispatcher de audio seleccionado
+
+- Tras integrar #1235 en la rama B2 de borrador, el dispatcher Piper B2 se activó por el patrón amplio `docs/audio-requests/*.json` y falló porque el merge commit no contenía un archivo B2 nuevo en su diff directo.
+- Se excluyen del patrón las solicitudes `german-*.json`, que usa el workflow multilingüe y no el dispatcher de texto B2. El dispatcher conserva sus rutas para las solicitudes de B2 que sí admite.
+- La generación y la actualización de fuentes siguen limitadas a GitHub Actions; esta corrección no modifica clips ni habilita idiomas.
+
 ## 2026-12-08 — PR #1235: metadatos de audio de alemán A1 U1
 
 - Sincronizada con merges normales la base `curriculum/german-b2-unit-01-03`, conservando el ejercicio de escucha `Bitte!` y el ejercicio `order` ya presente.

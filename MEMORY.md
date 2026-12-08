@@ -2,7 +2,8 @@
 
 - La rama de corrección léxica estaba seis commits detrás de su base, que añadió balance de respuestas MC, controles de clave de respuesta y la escucha de `Bitte!`.
 - Se incorporó la base mediante merge normal, sin conflicto. Se conserva `der Anbau` sin el plural agrícola incorrecto y se incluyen las pruebas/ejercicios vigentes del bloque.
-- Regression y Type Checks para el nuevo head quedan pendientes. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
+- Regression del head sincronizado detectó el fallo exacto de fuentes para `de:7932b3d2c99d`: solo constaba `example`, faltaban `exercise-audioText` y `exercise-answer`. Se prepara Actions para actualizar asociaciones sin crear clips.
+- Type Checks siguen en ejecución. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
 
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 

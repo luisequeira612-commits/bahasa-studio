@@ -18277,31 +18277,6 @@
       ]
     },
     {
-      "id": "3ec0d977d256",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "der Verlustausgleich",
-      "file": "./audio/de/3ec0d977d256.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u47",
-          "kind": "vocabulary"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "3ec539537cfe",
       "language": "de",
       "locale": "de-DE",
@@ -34231,31 +34206,6 @@
       ]
     },
     {
-      "id": "741a8db1e450",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "die Lieferdiversifizierung",
-      "file": "./audio/de/741a8db1e450.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u46",
-          "kind": "vocabulary"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "74397124627c",
       "language": "de",
       "locale": "de-DE",
@@ -46312,6 +46262,31 @@
       ]
     },
     {
+      "id": "9c56c1fecfa3",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Lieferantendiversifizierung verringert das Risiko, von einem einzigen Anbieter abhängig zu sein.",
+      "file": "./audio/de/9c56c1fecfa3.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u46",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "9c7b4481e53b",
       "language": "de",
       "locale": "de-DE",
@@ -50915,31 +50890,6 @@
       ]
     },
     {
-      "id": "ad7f6d34d9a8",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Lieferdiversifizierung verringert das Risiko, von einem einzigen Anbieter abhängig zu sein.",
-      "file": "./audio/de/ad7f6d34d9a8.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u46",
-          "kind": "example"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "ad86ed3f2ef6",
       "language": "de",
       "locale": "de-DE",
@@ -53500,31 +53450,6 @@
         {
           "level": "B2",
           "unit": "de_b2_u7",
-          "kind": "example"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
-      "id": "b6a0e5a1a323",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Der Verlustausgleich soll Verluste und Schäden abdecken, die sich nicht mehr durch Anpassung vermeiden lassen.",
-      "file": "./audio/de/b6a0e5a1a323.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u47",
           "kind": "example"
         }
       ],
@@ -59919,6 +59844,31 @@
       ]
     },
     {
+      "id": "ca62390c955c",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "die Lieferantendiversifizierung",
+      "file": "./audio/de/ca62390c955c.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u46",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ca6e25fc40b6",
       "language": "de",
       "locale": "de-DE",
@@ -62613,6 +62563,31 @@
           "level": "B2",
           "unit": "de_b2_u3",
           "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
+      "id": "d1fe4f0d5680",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Der Ausgleich soll Schäden abdecken, die sich nicht mehr durch Anpassung vermeiden lassen.",
+      "file": "./audio/de/d1fe4f0d5680.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u47",
+          "kind": "example"
         }
       ],
       "voice_signature": {
@@ -65792,6 +65767,31 @@
       },
       "levels": [
         "B1"
+      ]
+    },
+    {
+      "id": "dd343097bb8e",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "der Ausgleich für Verluste und Schäden",
+      "file": "./audio/de/dd343097bb8e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u47",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {

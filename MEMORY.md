@@ -1,3 +1,11 @@
+## 2026-12-08 — Sincronización y reparación de audio B2 U1–U24
+
+- La rama de PR #1233 estaba divergida respecto a su base. Se integró la base actual con un merge normal y sin conflictos ni actualización forzada; commit de sincronización `e2d5bd5ff7900eb8fa257be6a42c95c7093cc1f1`. La comparación posterior quedó 15 commits adelante y 0 atrás.
+- La validación anterior a la sincronización detectó seis entradas alemanas obsoletas y cinco textos actuales sin entrada de inventario, concentrados en B2 U1, U2 y U9.
+- Una ejecución de audio en el head anterior reutilizó 2.115 archivos, generó cero clips y pasó Whisper/size; no reparó el inventario del resultado combinado. No se cuenta como audio completado para esos cinco textos.
+- Pendiente: regenerar el inventario exacto sobre el head sincronizado y usar Actions para generar solo los clips que sigan ausentes; verificar manifiestos, hashes, Regression y type checks.
+- Alemán permanece como borrador y no se habilita ni publica en `main`.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

@@ -16,7 +16,7 @@ const DATA=[
 ['ausgewogen','equilibrado','Eine ausgewogene Woche enthält Arbeit und Erholung.','Una semana equilibrada incluye trabajo y descanso.'],
 ['vorbeugen','prevenir','Mit regelmäßigen Pausen kann man Stress vorbeugen.','Con pausas regulares se puede prevenir el estrés.']
 ],lessons:[
-['Bienestar y rutina','Describe qué actividades favorecen tu bienestar y cómo organizas tu día.','Sich fühlen y sich erholen son reflexivos. Sollte expresa una recomendación moderada: Du solltest regelmäßiger Pausen machen.'],
+['Bienestar y rutina','Describe qué actividades favorecen tu bienestar y cómo organizas tu día.','Sich fühlen y sich erholen son reflexivos. Sollte expresa una recomendación moderada: Du solltest regelmäßige Pausen machen.'],
 ['Alimentación y movimiento','Compara hábitos alimenticios y formas de mantenerse activo.','Ausgewogen concuerda como adjetivo. Sich positiv auswirken auf + acusativo describe un efecto sobre algo.'],
 ['Molestias y prevención','Explica qué haces cuando tienes molestias y qué medidas preventivas conoces.','Bei + dativo introduce una situación. Sollte man ... es una recomendación general; wegen des Schlafmangels usa genitivo.'],
 ['Estrés y descanso','Habla de cargas diarias, descanso y estrategias para recuperarte.','Vorbeugen rige dativo: Stress vorbeugen. Damit se usa para expresar finalidad cuando el sujeto cambia.'],

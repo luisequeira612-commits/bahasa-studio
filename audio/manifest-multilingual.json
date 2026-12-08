@@ -4105,36 +4105,6 @@
       ]
     },
     {
-      "id": "12546e2274bd",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Unter der Voraussetzung, dass alle zustimmen, kann der Versuch beginnen.",
-      "file": "./audio/de/12546e2274bd.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u1",
-          "kind": "example"
-        },
-        {
-          "level": "B2",
-          "unit": "de_b2_u1",
-          "kind": "exercise-answer"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "127c80414cac",
       "language": "de",
       "locale": "de-DE",
@@ -8826,31 +8796,6 @@
       ]
     },
     {
-      "id": "25bec2584785",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "die Verantwortung, die Verantwortungen",
-      "file": "./audio/de/25bec2584785.opus",
-      "sources": [
-        {
-          "level": "B1",
-          "unit": "de_b1_u2",
-          "kind": "vocabulary"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B1"
-      ]
-    },
-    {
       "id": "25c85e2e659f",
       "language": "de",
       "locale": "de-DE",
@@ -10059,6 +10004,36 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "2b4ed389cee0",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Unter der Voraussetzung, dass alle zustimmen, kann das Experiment beginnen.",
+      "file": "./audio/de/2b4ed389cee0.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u1",
+          "kind": "example"
+        },
+        {
+          "level": "B2",
+          "unit": "de_b2_u1",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -13996,6 +13971,31 @@
       ]
     },
     {
+      "id": "3d5f31192db4",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "der Aufenthaltstitel, die Aufenthaltstitel",
+      "file": "./audio/de/3d5f31192db4.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u9",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "3d842da936b8",
       "language": "de",
       "locale": "de-DE",
@@ -16812,31 +16812,6 @@
       ]
     },
     {
-      "id": "49aa64061f80",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "die Aufenthaltsgenehmigung, die Aufenthaltsgenehmigungen",
-      "file": "./audio/de/49aa64061f80.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u9",
-          "kind": "vocabulary"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "49caf4000056",
       "language": "de",
       "locale": "de-DE",
@@ -19430,6 +19405,36 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "55a5817d692d",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Eine unabhängige Replikation bestätigte die zentralen Ergebnisse.",
+      "file": "./audio/de/55a5817d692d.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u2",
+          "kind": "example"
+        },
+        {
+          "level": "B2",
+          "unit": "de_b2_u2",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -29829,6 +29834,11 @@
       "file": "./audio/de/7de01da0df6d.opus",
       "sources": [
         {
+          "level": "B1",
+          "unit": "de_b1_u2",
+          "kind": "vocabulary"
+        },
+        {
           "level": "B2",
           "unit": "de_b2_u5",
           "kind": "vocabulary"
@@ -29843,6 +29853,7 @@
         "lang_code": null
       },
       "levels": [
+        "B1",
         "B2"
       ]
     },
@@ -36006,36 +36017,6 @@
       ]
     },
     {
-      "id": "98e579015891",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Die Erhebung wurde über einen Zeitraum von sechs Monaten durchgeführt.",
-      "file": "./audio/de/98e579015891.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u2",
-          "kind": "example"
-        },
-        {
-          "level": "B2",
-          "unit": "de_b2_u2",
-          "kind": "exercise-answer"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
-      ]
-    },
-    {
       "id": "99247c8f6b9d",
       "language": "de",
       "locale": "de-DE",
@@ -38758,31 +38739,6 @@
       },
       "levels": [
         "A2"
-      ]
-    },
-    {
-      "id": "a588b651d3f0",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "die Erhebung, die Erhebungen",
-      "file": "./audio/de/a588b651d3f0.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u2",
-          "kind": "vocabulary"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
       ]
     },
     {
@@ -41846,36 +41802,6 @@
       },
       "levels": [
         "B1"
-      ]
-    },
-    {
-      "id": "b285d26ac839",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Die Aufenthaltsgenehmigung ist an bestimmte rechtliche Voraussetzungen gebunden.",
-      "file": "./audio/de/b285d26ac839.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u9",
-          "kind": "example"
-        },
-        {
-          "level": "B2",
-          "unit": "de_b2_u9",
-          "kind": "exercise-answer"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
       ]
     },
     {
@@ -45279,6 +45205,31 @@
       "levels": [
         "A2",
         "B1"
+      ]
+    },
+    {
+      "id": "c030d5b1348e",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "die Replikation, die Replikationen",
+      "file": "./audio/de/c030d5b1348e.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u2",
+          "kind": "vocabulary"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {
@@ -57863,6 +57814,36 @@
       },
       "levels": [
         "A1"
+      ]
+    },
+    {
+      "id": "f2d7c451ec29",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Der Aufenthaltstitel ist an bestimmte rechtliche Voraussetzungen gebunden.",
+      "file": "./audio/de/f2d7c451ec29.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u9",
+          "kind": "example"
+        },
+        {
+          "level": "B2",
+          "unit": "de_b2_u9",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
       ]
     },
     {

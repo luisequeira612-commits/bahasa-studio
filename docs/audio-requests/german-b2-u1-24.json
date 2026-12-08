@@ -1,0 +1,12 @@
+{
+  "language": "de",
+  "levels": ["B1", "B2"],
+  "b2_units": 24,
+  "batch_size": 600,
+  "expected_missing_entries_from_integrity_delta": 5,
+  "voice": "de_DE-thorsten_cc0-medium",
+  "format": "opus",
+  "hash": "sha256",
+  "purpose": "Repair only the five missing clips identified by the German draft inventory delta after syncing B1 U2 and B2 U1, U2 and U9. Reuse all matching existing clips; remove obsolete inventory records through the generator.",
+  "attempt": 7
+}

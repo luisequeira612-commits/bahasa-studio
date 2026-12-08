@@ -25,7 +25,11 @@ test('German B2 U4-U6 contain five progressive lessons and full exercise coverag
    const available=new Set([...introduced,...lesson.vocabIds]),exercised=new Set(lesson.exercises.map(e=>e.vocabId));
    for(const e of lesson.exercises)assert.ok(available.has(e.vocabId),unit.id+' practices before introduction');
    for(const id of [...lesson.vocabIds,...lesson.reviewVocabIds])assert.ok(exercised.has(id),unit.id+' missing practice '+id);
-   for(const e of lesson.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3,unit.id+' duplicate multiple-choice options');
+   for(const e of lesson.exercises.filter(e=>e.type==='mc')){
+    assert.equal(new Set(e.options).size,3,unit.id+' duplicate multiple-choice options');
+    assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<3,unit.id+' invalid multiple-choice answer index');
+    assert.equal(e.options[e.answer],unit.vocab.find(w=>w.id===e.vocabId).esp,unit.id+' incorrect multiple-choice answer key');
+   }
    for(const e of lesson.exercises.filter(e=>e.type==='order')){
     assert.notDeepEqual(e.words,e.correctOrder,unit.id+' order not shuffled');
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort(),unit.id+' order tokens differ');
@@ -37,6 +41,11 @@ test('German B2 U4-U6 contain five progressive lessons and full exercise coverag
   assert.deepEqual([...introduced],Array.from(unit.vocab,w=>w.id),unit.id+' vocabulary progression');
   for(const e of unit.exercises)assert.ok(ids.has(e.vocabId),unit.id+' review references unknown vocabulary');
   assert.deepEqual(Array.from(new Set(unit.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
+  for(const e of unit.exercises.filter(e=>e.type==='mc')){
+   assert.equal(new Set(e.options).size,3,unit.id+' duplicate review options');
+   assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<3,unit.id+' invalid review answer index');
+   assert.equal(e.options[e.answer],unit.vocab.find(w=>w.id===e.vocabId).esp,unit.id+' incorrect review answer key');
+  }
  }
 });
 test('German B2 U4-U6 use distinct vocabulary IDs and remain standalone drafts',()=>{

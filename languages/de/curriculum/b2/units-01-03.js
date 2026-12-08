@@ -2,12 +2,12 @@
 (function(root){
 'use strict';
 const DATA=[
-{n:1,title:'Argumentación compleja y retórica',desc:'Defiende una tesis con argumentos matizados, reconoce objeciones y construye conclusiones coherentes en debates formales.',grammar:'B2 exige relacionar ideas con conectores precisos: insofern als, sofern, wohingegen, nichtsdestotrotz y demzufolge. Las construcciones concesivas y restrictivas permiten matizar una tesis. La nominalización condensa procesos y aporta un registro formal: obwohl die Kosten steigen → trotz steigender Kosten.',trap:'No confundas trotzdem (adverbio en oración principal, con inversión) con obwohl (conjunción subordinante, verbo al final). Pese a su significado próximo, su sintaxis es distinta.',v:[
+{n:1,title:'Argumentación compleja y retórica',desc:'Defiende una tesis con argumentos matizados, reconoce objeciones y construye conclusiones coherentes en debates formales.',grammar:'B2 exige relacionar ideas con conectores precisos: insofern, als; sofern; wohingegen, nichtsdestotrotz y demzufolge. Las construcciones concesivas y restrictivas permiten matizar una tesis. La nominalización condensa procesos y aporta un registro formal: obwohl die Kosten steigen → trotz steigender Kosten.',trap:'No confundas trotzdem (adverbio en oración principal, con inversión) con obwohl (conjunción subordinante, verbo al final). Pese a su significado próximo, su sintaxis es distinta.',v:[
 ['die These, die Thesen','la tesis','Die These lässt sich anhand mehrerer Beispiele überprüfen.','La tesis puede comprobarse mediante varios ejemplos.'],
 ['die Gegenargumentation, die Gegenargumentationen','la contraargumentación','Eine überzeugende Gegenargumentation greift die stärksten Einwände auf.','Una contraargumentación convincente aborda las objeciones más sólidas.'],
 ['der Einwand, die Einwände','la objeción','Der Einwand ist berechtigt, widerlegt die These jedoch nicht.','La objeción es válida, pero no refuta la tesis.'],
 ['abwägen','sopesar / ponderar','Vor einer Entscheidung sollte man die Folgen sorgfältig abwägen.','Antes de decidir conviene sopesar cuidadosamente las consecuencias.'],
-['die Voraussetzung, die Voraussetzungen','la condición previa','Unter der Voraussetzung, dass alle zustimmen, kann der Versuch beginnen.','Con la condición de que todos estén de acuerdo, puede comenzar el ensayo.'],
+['die Voraussetzung, die Voraussetzungen','la condición previa','Unter der Voraussetzung, dass alle zustimmen, kann das Experiment beginnen.','Con la condición de que todos estén de acuerdo, puede comenzar el experimento.'],
 ['nichtsdestotrotz','no obstante / aun así','Die Datenlage ist begrenzt; nichtsdestotrotz ist der Befund relevant.','Los datos son limitados; aun así, el hallazgo es relevante.'],
 ['demzufolge','por consiguiente','Die Nachfrage ist gesunken; demzufolge wurde die Planung angepasst.','La demanda ha disminuido; por consiguiente, se adaptó la planificación.'],
 ['die Schlussfolgerung, die Schlussfolgerungen','la conclusión / deducción','Diese Schlussfolgerung ergibt sich nicht unmittelbar aus den Zahlen.','Esta conclusión no se desprende directamente de las cifras.'],
@@ -17,7 +17,7 @@ const DATA=[
 ['die Überzeugungskraft','la fuerza persuasiva','Die Überzeugungskraft eines Arguments hängt auch von seiner Begründung ab.','La fuerza persuasiva de un argumento también depende de su justificación.']
 ],lessons:[
 ['Formular y delimitar una tesis','Presenta una tesis precisa y delimita el alcance de lo que afirmas.','Usa zwar ... aber para conceder y restringir. La nominalización permite un registro formal: die Untersuchung der Folgen statt dass man die Folgen untersucht.'],
-['Desarrollar argumentos y pruebas','Sostén una postura con razones, ejemplos y evidencias pertinentes.','Demzufolge introduce una consecuencia en oración principal. Insofern als delimita el sentido de una afirmación; el verbo va al final.'],
+['Desarrollar argumentos y pruebas','Sostén una postura con razones, ejemplos y evidencias pertinentes.','Demzufolge introduce una consecuencia en oración principal. Insofern, als introduce una subordinada que precisa el alcance de una afirmación; el verbo va al final.'],
 ['Responder a objeciones','Reconoce una objeción válida y explica por qué no invalida toda la tesis.','Obwohl rige una subordinada con verbo final; trotzdem introduce una principal con verbo en segunda posición. Einwand y Gegenargumentation ayudan a estructurar la respuesta.'],
 ['Matizar y comparar posiciones','Compara propuestas y señala condiciones, límites y diferencias relevantes.','Wohingegen contrapone dos hechos en una subordinada. Sofern expresa una condición; nichtsdestotrotz introduce una concesión en la oración principal.'],
 ['Construir una conclusión sólida','Resume los argumentos y formula una conclusión proporcionada a la evidencia.','Una Schlussfolgerung debe derivarse de las premisas. Usa Tragweite para hablar del alcance y einschränken para evitar generalizaciones excesivas.']
@@ -29,7 +29,7 @@ const DATA=[
 ['die Hypothese, die Hypothesen','la hipótesis','Die Hypothese wurde anhand der Messwerte überprüft.','La hipótesis se comprobó mediante los valores medidos.'],
 ['nachweisen','demostrar / comprobar','Die Forschenden konnten einen Zusammenhang nachweisen.','Los investigadores pudieron demostrar una relación.'],
 ['die Aussagekraft','el valor informativo / la capacidad explicativa','Die Aussagekraft der Studie ist wegen der kleinen Stichprobe begrenzt.','El valor informativo del estudio es limitado por el tamaño reducido de la muestra.'],
-['die Erhebung, die Erhebungen','el estudio / la encuesta / el levantamiento de datos','Die Erhebung wurde über einen Zeitraum von sechs Monaten durchgeführt.','El estudio se llevó a cabo durante un período de seis meses.'],
+['die Replikation, die Replikationen','la replicación','Eine unabhängige Replikation bestätigte die zentralen Ergebnisse.','Una replicación independiente confirmó los resultados principales.'],
 ['auswerten','evaluar / analizar datos','Anschließend wurden die Antworten systematisch ausgewertet.','Después se analizaron sistemáticamente las respuestas.'],
 ['die Verzerrung, die Verzerrungen','el sesgo / la distorsión','Eine unbewusste Verzerrung kann die Ergebnisse beeinflussen.','Un sesgo inconsciente puede influir en los resultados.'],
 ['laut','según / de acuerdo con','Laut dem Bericht ist ein weiterer Vergleich erforderlich.','Según el informe, hace falta otra comparación.'],
@@ -71,7 +71,9 @@ function exercise(word,type,words,tag,index){
  if(type==='mc'){
   const alternatives=words.filter(w=>w.id!==word.id);
   const a=alternatives[index%alternatives.length],b=alternatives[(index+1)%alternatives.length];
-  return {...base,type,prompt:tag+' Selecciona el significado más preciso de «'+word.target+'».',options:[word.esp,a.esp,b.esp],answer:0};
+  const answer=index%3;
+  const options=answer===0?[word.esp,a.esp,b.esp]:answer===1?[a.esp,word.esp,b.esp]:[a.esp,b.esp,word.esp];
+  return {...base,type,prompt:tag+' Selecciona el significado más preciso de «'+word.target+'».',options,answer};
  }
  if(type==='order'){
   const correctOrder=word.ex.replace(/[.!?]$/,'').split(/\s+/);

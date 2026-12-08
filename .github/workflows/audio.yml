@@ -6,7 +6,7 @@ on:
       language:
         description: Idioma a regenerar (solo afecta ese idioma; motor y voz se leen de audio/tts-config.json)
         type: choice
-        options: [all, en, it, fr]
+        options: [all, en, it, fr, de]
         default: all
         required: true
       batch_size:

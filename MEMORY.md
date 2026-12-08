@@ -1,3 +1,9 @@
+## 2026-12-08 — Sincronización de PR #1234 con B1 U40–U42
+
+- La rama de corrección léxica estaba seis commits detrás de su base, que añadió balance de respuestas MC, controles de clave de respuesta y la escucha de `Bitte!`.
+- Se incorporó la base mediante merge normal, sin conflicto. Se conserva `der Anbau` sin el plural agrícola incorrecto y se incluyen las pruebas/ejercicios vigentes del bloque.
+- Regression y Type Checks para el nuevo head quedan pendientes. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

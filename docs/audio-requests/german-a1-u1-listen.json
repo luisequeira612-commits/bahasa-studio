@@ -1,0 +1,12 @@
+{
+  "language": "de",
+  "levels": ["A1"],
+  "a1_units": 20,
+  "batch_size": 50,
+  "expected_missing_entries_from_integrity_delta": 0,
+  "voice": "de_DE-thorsten_cc0-medium",
+  "format": "opus",
+  "hash": "sha256",
+  "purpose": "Refresh source metadata for the existing Bitte! recording after the A1 U1 multiple-choice item became a listening exercise. Reuse the existing German library; expected new clips: zero.",
+  "attempt": 1
+}

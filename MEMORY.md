@@ -1,3 +1,10 @@
+## 2026-12-08 — Audio alemán actualizado en la rama draft B2
+
+- PR #1241 quedó integrada en `curriculum/german-b2-unit-49-50-r1`. La biblioteca cubre el alcance curricular de esa rama: A1 U1–U20, A2 U1–U24, B1 U1–U24 y B2 U1–U50.
+- Al sincronizar B2 U46–U48 desde su base, Actions generó solo 4 clips alemanes ausentes y reutilizó 2.692. Verificó manifiesto, Opus y SHA-256: 2.696/2.696; biblioteca total 168,31 MiB. Voz Piper `de_DE-thorsten_cc0-medium`, CC0 1.0.
+- B1 U25–U45 y la propuesta paralela de ampliar A1/A2 todavía no están en esta rama de audio; resolver su dependencia curricular antes de generar cualquier delta adicional.
+- Alemán sigue `available:false`, en borrador y sin publicar en `main`; requiere autorización específica para habilitarlo.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

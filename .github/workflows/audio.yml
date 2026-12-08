@@ -77,7 +77,7 @@ jobs:
           else
             python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
           fi
-      - name: Verify German U1 Opus files and SHA-256
+      - name: Verify German Opus inventory and SHA-256
         if: github.event_name == 'push' || inputs.language == 'de' || (inputs.language == 'all' && github.ref_name == 'curriculum/german-a1-unit-01')
         run: node --test tests/german-audio-integrity.test.cjs
       - name: Test multilingual Whisper review

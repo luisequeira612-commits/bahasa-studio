@@ -282,14 +282,14 @@ test('audio engine plays bundled Indonesian MP3 before using browser voice API',
       const persistedRate = await DB.get('settings', 'audioPlaybackRate');
       AudioEngine.setRate(persistedRate, false);
       AudioEngine.init();
-      AudioEngine.speak('Selamat pagi');
+      AudioEngine.speak('Selamat pagi!');
     });
     const result = await page.evaluate(() => ({
       utterances: window.__spokenUtterances,
       played: window.__playedAudio,
       configuredRate: AudioEngine.rate
     }));
-    const hash = crypto.createHash('sha1').update('selamat pagi', 'utf8').digest('hex').slice(0, 12);
+    const hash = crypto.createHash('sha1').update('selamat pagi!', 'utf8').digest('hex').slice(0, 12);
     assert.equal(result.utterances.length, 0, 'a bundled recording must be preferred over device TTS');
     assert.equal(result.played.length, 1);
     assert.equal(result.played[0].src, './audio/id/' + hash + '.mp3');

@@ -1,3 +1,10 @@
+## 2026-12-08 — PR #1235: metadatos de audio de alemán A1 U1
+
+- Sincronizada con merges normales la base `curriculum/german-b2-unit-01-03`, conservando el ejercicio de escucha `Bitte!` y el ejercicio `order` ya presente.
+- La integridad de audio detectó que el clip existente necesitaba asociarse también con `exercise-audioText` y `exercise-answer`; Actions actualizó metadatos y hashes sin generar clips. El job de audio terminó correctamente.
+- Los checks de Regression y Type Checks del commit creado por Actions quedaron `action_required` sin jobs; se marcó la PR como lista para revisión, pero no se afirma que esos checks hayan pasado.
+- PR #1235 continúa abierta y el alemán sigue limitado a ramas de borrador, sin publicarse ni habilitarse en `main`.
+
 ## 2026-12-08 — Sincronización y reparación de audio B2 U1–U24
 
 - La rama de PR #1233 se sincronizó con su base mediante un merge normal y sin conflictos ni actualización forzada; commit `e2d5bd5ff7900eb8fa257be6a42c95c7093cc1f1`. La comparación posterior quedó 15 commits adelante y 0 atrás.

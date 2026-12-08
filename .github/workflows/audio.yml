@@ -84,7 +84,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
       - name: Review generated audio with Whisper (separate report per language)
         env:
-          LANGUAGE: ${{ inputs.language }}
+          LANGUAGE: ${{ inputs.language || 'de' }}
           WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
         run: |
           if [[ "$GITHUB_REF_NAME" == "curriculum/german-a1-unit-01" && "$LANGUAGE" == "all" ]]; then

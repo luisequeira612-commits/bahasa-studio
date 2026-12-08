@@ -2,8 +2,8 @@
 
 - La rama de corrección léxica estaba seis commits detrás de su base, que añadió balance de respuestas MC, controles de clave de respuesta y la escucha de `Bitte!`.
 - Se incorporó la base mediante merge normal, sin conflicto. Se conserva `der Anbau` sin el plural agrícola incorrecto y se incluyen las pruebas/ejercicios vigentes del bloque.
-- Regression del head sincronizado detectó el fallo exacto de fuentes para `de:7932b3d2c99d`: solo constaba `example`, faltaban `exercise-audioText` y `exercise-answer`. Se prepara Actions para actualizar asociaciones sin crear clips.
-- Type Checks siguen en ejecución. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
+- Regression del head sincronizado detectó el fallo exacto de fuentes para `de:7932b3d2c99d`: solo constaba `example`, faltaban `exercise-audioText` y `exercise-answer`. Audio Actions run #48191120731 terminó success, añadió esas dos asociaciones a los manifiestos alemán y multilingüe, generó cero clips y verificó los hashes/Opus; la biblioteca total quedó en 152,96 MiB.
+- Regression del head previo falló solo por esas asociaciones faltantes; JavaScript type checks pasó. CI nuevo sobre el commit con metadatos actualizados está pendiente. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
 
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 

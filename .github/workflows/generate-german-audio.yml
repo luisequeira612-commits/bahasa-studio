@@ -147,6 +147,12 @@ jobs:
           path.write_text(source.replace(old, new, 1), encoding="utf-8")
           PY
 
+      - name: Refresh complete multilingual audio manifest
+        if: ${{ inputs.mode == 'generate' }}
+        run: |
+          node scripts/export-audio-manifest.mjs --all-languages --include-german-draft --include-german-draft-audio --include-planned --output audio/manifest-multilingual.json
+          npm run quality:tests:audio-integrity
+
       - name: Create isolated audio branch
         if: ${{ inputs.mode == 'generate' }}
         run: |
@@ -160,7 +166,7 @@ jobs:
         if: ${{ inputs.mode == 'generate' }}
         id: commit
         run: |
-          git add audio/de languages/de/curriculum/b2/index.js
+          git add audio/de audio/manifest-multilingual.json languages/de/curriculum/b2/index.js
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No German audio changes were generated."

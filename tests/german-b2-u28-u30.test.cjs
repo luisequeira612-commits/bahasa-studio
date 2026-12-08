@@ -63,6 +63,6 @@ test('German B2 draft manifest includes U28-U30 and includes all 50 units in aud
  assert.ok(manifest.totalUnits>=30);
  assert.ok(manifest.blocks.length>=10);
  assert.deepEqual(Array.from(manifest.blocks.find(b=>b.id==='28-30').units),[28,29,30]);
- assert.equal(manifest.audioBlocks.length,17);
+ assert.equal(manifest.audioBlocks.length,manifest.blocks.length);
  assert.deepEqual(Array.from(manifest.audioBlocks.flatMap(b=>b.units)),Array.from({length:50},(_,i)=>i+1));
 });

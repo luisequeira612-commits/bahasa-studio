@@ -1,3 +1,9 @@
+## 2026-12-08 — Sincronización de PR #1231 con la base B2 U43–U45
+
+- La rama `curriculum/german-b2-unit-46-48-r1` estaba un commit detrás. El commit de base solo actualizaba el test B2 U28–U30 para no fijar el total a 30 unidades.
+- Se resolvió el conflicto conservando el chequeo tolerante de bloques y actualizando la cobertura esperada a las 50 unidades B2 con audio; `audioBlocks` debe seguir todos los bloques de la rama completa.
+- Sincronización mediante merge normal; no se usó force push. CI nuevo pendiente. La rama sigue siendo borrador alemán y no se publica en `main`.
+
 ## 2026-12-08 — Audio alemán actualizado en la rama draft B2
 
 - PR #1241 quedó integrada en `curriculum/german-b2-unit-49-50-r1`. La biblioteca cubre el alcance curricular de esa rama: A1 U1–U20, A2 U1–U24, B1 U1–U24 y B2 U1–U50.

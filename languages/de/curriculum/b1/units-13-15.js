@@ -52,7 +52,7 @@ const DATA=[
 ['vergleichen','comparar','Vor dem Kauf sollte man mehrere Angebote vergleichen.','Antes de comprar se deberían comparar varias ofertas.'],
 ['sich leisten können','poder permitirse','Nicht jeder kann sich ein neues Gerät leisten.','No todo el mundo puede permitirse un aparato nuevo.'],
 ['der Rabatt, die Rabatte','el descuento','Der Rabatt gilt nur bis zum Monatsende.','El descuento solo es válido hasta fin de mes.'],
-['die Rückgabe, die Rückgaben','la devolución','Die Rückgabe ist innerhalb von vierzehn Tagen möglich.','La devolución es posible dentro de catorce días.'],
+['die Rückgabe, die Rückgaben','la devolución','Laut den Geschäftsbedingungen ist eine Rückgabe innerhalb von vierzehn Tagen möglich.','Según las condiciones de compra, la devolución es posible dentro de catorce días.'],
 ['die Nachfrage','la demanda','Die Nachfrage nach gebrauchten Fahrrädern steigt.','La demanda de bicicletas usadas está aumentando.'],
 ['der Mangel, die Mängel','el defecto / la carencia','Bei einem Mangel kann man den Verkäufer kontaktieren.','Si hay un defecto, se puede contactar al vendedor.']
 ],lessons:[

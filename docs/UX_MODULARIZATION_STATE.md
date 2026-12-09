@@ -562,3 +562,40 @@ El bloque `learning-phase-5b-overrides` contiene reglas de camino de aprendizaje
 ### Próxima microtarea
 
 **Microtarea 70 — solo lectura:** localizar todas las apariciones de los selectores de topbar en `index.html` y `styles.css`, incluyendo reglas posteriores y estilos dinámicos JS, y comprobar si los estilos de marca, chips, idioma y nivel se reutilizan fuera del header. Determinar dependencias antes de extraer. No editar código.
+
+
+## Registro de continuidad — microtarea 70 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se rastrearon las clases/IDs de topbar en el HTML, CSS y JavaScript inline. No se modificó código ni se ejecutaron pruebas.
+
+### Reutilización y alcance de selectores
+
+- `.app-topbar`: aparece en el único header principal; sus reglas de `styles.css` son específicas de esa barra, aunque también hay una regla de posición sticky y overrides inline.
+- `.brand-mark`: el markup del header usa una sola imagen de marca. Hay dos bloques de reglas en `styles.css`: uno de tamaño 23×23 y otro posterior de 32×34 con `object-fit`. Además, `App.updateTopbarChipSpacing()` cambia dinámicamente el tamaño a 22×22. No se identificó uso del selector en otros componentes.
+- `.topbar-metrics`, `.topbar-chip`, `.topbar-streak`, `.topbar-xp`: corresponden a los dos chips de actividad dentro del header. No se identificó markup de reutilización fuera de él.
+- `.topbar-language-trigger`: solo se usa en el botón de idioma de la barra; sus reglas están en el bloque inline de `index.html`, no en `styles.css`.
+- `.level-progress-trigger`, `.level-progress-wrap`, `.level-progress-ring`, `.level-progress-ring-inner`, `.level-progress-level` y `.level-progress-chevron`: el markup los usa dentro del botón de nivel. No se identificó otro componente que reutilice esas clases.
+- `.daily-goal-ring` y su interior aparecen en reglas CSS históricas, pero no en el markup actual de topbar; no incluirlos en el futuro módulo sin rastrear por separado sus posibles usos en otras vistas.
+
+### Dependencias JavaScript confirmadas
+
+Los IDs del header tienen usos funcionales, no solo visuales:
+
+- `studyStreakText` y `studyDailyXpText`: `App.applyTopbarChipLabels()` guarda/usa `dataset.fullLabel`, actualiza etiquetas compactas, `title` y `aria-label`. `App.updateStudyDashboard()` escribe los valores de racha y XP. Hay otras vistas que leen el XP para mostrar estadísticas; no extraer ni renombrar estos IDs.
+- `studyLanguageTrigger` y `studyLanguageFlag`: `App.renderStudyLanguageSelector()` actualiza bandera y nombre accesible; el botón abre la hoja y es usado para devolver el foco. `renderCourseRoute()` también actualiza su `aria-label`.
+- `learningLevelTrigger`: abre la hoja de nivel, sirve como destino de retorno de foco y recibe el nombre accesible construido por `renderCourseRoute()`.
+- `levelProgressRing`, `levelProgressPercent`, `levelProgressLevel`: `renderCourseRoute()` actualiza la variable CSS, el porcentaje y el nivel desde progreso calculado.
+- `updateTopbarChipSpacing()`: instala el comportamiento responsive, llama a la lógica de etiquetas compactas y modifica tamaño de la marca. La extracción visual no debe duplicar listeners ni mover cálculos.
+- AudioEngine ya se identificó en la microtarea 65 como escritor histórico del aria-label del selector de idioma; la decisión documentada es que App mantenga propiedad exclusiva del atributo.
+
+### Riesgos y decisión
+
+1. Aunque las clases visuales parecen exclusivas del header, los IDs y los métodos JS participan en navegación, accesibilidad, retorno de foco, estadísticas y progreso.
+2. La marca tiene tres tamaños potenciales entre HTML/CSS/JS (32×34, 23×23 y 22×22). No normalizarla sin prueba visual y revisión del comportamiento responsive.
+3. El módulo futuro puede encapsular solo estilos y presentación, pero no debe sustituir ni duplicar `App.updateTopbarChipSpacing()`, `applyTopbarChipLabels()`, `renderStudyLanguageSelector()` ni `renderCourseRoute()` en esta primera fase.
+4. No se encontró reutilización visual externa suficiente para bloquear una extracción de CSS; sí existen dependencias funcionales fuertes que obligan a preservar markup, IDs, handlers, ARIA y propiedad App.
+5. No crear todavía `ui/topbar.js`; falta definir la estrategia de coexistencia entre estilos externos/inline y el controlador responsive actual.
+
+### Próxima microtarea
+
+**Microtarea 71 — solo lectura:** inspeccionar `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()` completas, con sus listeners y dependencias, para separar qué es formato/presentación de lo que es estado/accesibilidad. Proponer el contrato mínimo de una futura API sin implementarla. No editar código.

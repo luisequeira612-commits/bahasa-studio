@@ -996,3 +996,81 @@ La implementación futura debe ser una microtarea aislada en rama propia, con pr
 ### Próxima microtarea
 
 **Microtarea 82:** preparar el contrato de comportamiento y la prueba E2E para el prototipo plegable (incluyendo unidad actual, salto de emergencia, sticky y botón flotante). Antes de editar runtime, verificar si el encabezado puede recibir el botón de expansión sin romper el botón de herramientas ni el layout responsive. Presentar alcance exacto y comenzar con test primero en rama separada.
+
+
+## Revisión UX adicional del usuario — 9 dic 2026
+
+**Estado:** observaciones aceptadas para el plan de implementación; todavía no implementadas. Esta sección amplía y concreta el inventario UX existente. No sustituye las auditorías técnicas previas ni autoriza cambios de runtime por sí sola.
+
+### Hallazgos confirmados por revisión visual/funcional
+
+#### Barra superior y progreso
+- En móvil, los chips de racha («0 días») y experiencia («0/30 XP») compiten visualmente con el nombre/selector del idioma.
+- El anillo «0% A1» no aclara si representa progreso del nivel completo o de la sección/unidad.
+- En desktop ancho (referencia: 1920 px), el contenido del Path queda visualmente perdido por el exceso de espacio lateral. La composición debe tener un ancho de lectura controlado y una distribución que aproveche el viewport sin estirar nodos ni textos.
+
+#### Path de unidades
+- Conservar la metáfora de recorrido: resulta familiar y motivadora.
+- Conservar la información de sección (por ejemplo, 0/8), el estado desbloqueado de la primera unidad y el CTA «Empezar».
+- Hay demasiado espacio vertical entre nodos y el usuario debe desplazarse mucho para ver poca información.
+- Las unidades bloqueadas muestran el candado, pero no el título; se pierde orientación sobre lo que viene después.
+- El banner «Continúa con la siguiente lección», el Path y el sheet pueden presentar tres llamadas a la misma acción.
+- En desktop, el Path se percibe como un corredor estrecho rodeado de espacio vacío.
+
+#### Sheet de unidad
+- Mantener título, descripción, progreso de lecciones y acciones claras; «Ver gramática» debe continuar como acción secundaria.
+- Mostrar el itinerario completo de lecciones antes de entrar, en lugar de revelar solo el total (p. ej. 0/5).
+- Añadir una estimación de duración por unidad cuando exista un cálculo fiable (p. ej. «~8 min»); no inventar tiempos.
+
+#### Introducción de lección
+- Mantener explicación en español, vocabulario con ejemplos y audio, y la indicación de que se puede tocar una palabra en indonesio.
+- Reducir la sucesión de bloques de texto antes del primer ejercicio para disminuir fatiga.
+- Diferenciar claramente el speaker global y los controles de audio por tarjeta; evitar controles redundantes o ambiguos.
+- Añadir una acción explícita para saltar la introducción cuando el usuario repite una lección, sin saltar automáticamente contenido pedagógico en la primera visita.
+
+#### Navegación, repaso, tutor y perfil
+- Conservar la bottom nav de cuatro destinos: Aprender, Repasar, Tutor y Perfil.
+- Si Repasar tiene cero pendientes, mostrar un estado educativo: «Nada pendiente · vuelve tras 1 lección» (o copy equivalente validado), explicando cuándo volverán a aparecer tarjetas. No dejar una pantalla vacía ni modificar SM-2.
+- Mantener Tutor/IA/Gemini como funciones disponibles, pero reducir su competencia visual con el flujo básico del principiante; no presentar herramientas avanzadas como paso obligatorio.
+- Dividir Perfil en dos capas: «Progreso» simple para el uso cotidiano y «Ajustes avanzados» para backups, audio, reset, evaluación y herramientas técnicas. Preservar exportación/importación JSON, audio offline, créditos de voces y transparencia sobre Gemini opcional/coste $0.
+
+#### Onboarding
+- Añadir una primera experiencia breve y clara: elegir o confirmar idioma → explicar qué es Guardi y dónde se guarda el progreso → iniciar primera lección.
+- El mensaje de almacenamiento debe ser honesto y explícito: el progreso se guarda en este dispositivo (almacenamiento local); no sugerir sincronización en la nube si no existe.
+- El indonesio puede seguir siendo el idioma predeterminado actual, pero debe quedar visible la posibilidad de cambiarlo desde el selector superior.
+
+### Decisiones de diseño y criterios de aceptación
+
+1. **Jerarquía móvil:** el idioma debe ser el elemento dominante de la topbar; racha y XP pasan a segundo plano mediante tamaño, agrupación o presentación compacta. No eliminar información útil ni cambiar los cálculos de XP/racha.
+2. **Progreso inequívoco:** etiquetar el alcance del indicador (nivel completo, sección o unidad) con texto accesible; no depender solo del anillo o color.
+3. **Densidad del Path:** no reducir los nodos ni sus áreas táctiles por debajo de los contratos ya protegidos por E2E. La compresión global del 20–30 % ya fue descartada como objetivo obligatorio. Evaluar primero el patrón de secciones plegables de las microtareas 81–82 y mantener abierta la sección de la unidad actual.
+4. **Unidades bloqueadas:** mostrar título abreviado y estado bloqueado con contraste/opacity suficiente para lectura; el contenido bloqueado no debe parecer interactivo ni permitir acceso.
+5. **CTA único:** establecer una sola acción primaria coherente («Continuar» o «Empezar», según el estado). Banner, nodo y sheet deben apoyar esa acción sin duplicar botones primarios con el mismo destino.
+6. **Desktop:** definir un ancho máximo de lectura y una composición responsive para 1280–1920 px; evitar tanto el corredor estrecho como el estiramiento de controles. Verificar también tablet y móvil.
+7. **Sheet:** listar todas las lecciones en orden, indicar progreso individual y mostrar duración solo si se puede derivar de datos fiables. «Ver gramática» sigue siendo secundaria.
+8. **Intro:** priorizar el primer ejercicio; condensar texto, clarificar el alcance de cada speaker y permitir «Saltar introducción» solo cuando la lección ya fue iniciada/completada anteriormente (regla exacta por definir con el estado existente).
+9. **Repaso vacío:** enseñar el valor del sistema y la condición para que vuelvan las tarjetas; no cambiar algoritmo, datos ni calendario SM-2.
+10. **Principiante primero:** Tutor y herramientas IA no deben competir con la ruta principal; mantener su acceso sin convertirlas en onboarding ni CTA principal.
+11. **Perfil progresivo:** separar vista resumida de progreso de ajustes avanzados sin eliminar funciones ni alterar formatos de backup/audio.
+12. **Onboarding honesto:** explicar almacenamiento local, idioma activo y cómo cambiarlo; no prometer sincronización entre dispositivos.
+
+### Orden de implementación acordado
+
+- **Bloque 1 — orientación inicial:** onboarding y estado vacío educativo de Repasar; mantener coherencia con la PR #1247 (controles SRS ocultos cuando no hay tarjetas) y evitar cambios al motor SM-2.
+- **Bloque 2 — Aprender:** claridad de topbar/progreso, Path (secciones plegables, títulos bloqueados, CTA único) y layout desktop.
+- **Bloque 3 — preparación de unidad/lección:** lista de lecciones y duración fiable en el sheet; intro breve, audio comprensible y skip para repetición.
+- **Bloque 4 — navegación avanzada:** separar Perfil/Progreso de Ajustes avanzados y reducir prominencia de Tutor/IA para principiantes.
+
+La prioridad concreta de cada microtarea se confirmará tras inspeccionar el estado actual de main, las PR abiertas y las pruebas existentes. No duplicar tests que ya cubren los contratos.
+
+### Límites de implementación
+
+- No tocar currículos, idiomas, manifiestos, audio, IndexedDB v1, backup JSON v3, algoritmo SM-2 ni lógica de motores para resolver problemas puramente visuales.
+- No cambiar index.html, styles.css, service-worker.js, CI ni tests compartidos sin revisar antes las PR abiertas y comunicar los archivos afectados.
+- Mantener compatibilidad offline, bajo consumo, PWA sin dependencias nuevas y uso en Android de gama media.
+- Implementar cada ajuste en una microtarea pequeña, rama propia y PR; verificar móvil y desktop, accesibilidad, navegación y offline según el área afectada.
+- Estado inicial de esta revisión: documentación/planificación únicamente. Ninguna de las mejoras anteriores debe marcarse como implementada hasta que exista cambio, prueba y verificación registrados.
+
+### Continuidad
+
+La revisión visual del usuario queda incorporada al plan. La microtarea técnica siguiente registrada en la secuencia existente sigue siendo la **microtarea 82: preparar contrato de comportamiento y prueba E2E para el prototipo plegable del Path**. Antes de ejecutarla, volver a revisar PR abiertas y sus archivos; #1247 está abierta y modifica index.html y tests/vocabulary-review.e2e.test.cjs, por lo que cualquier solapamiento debe evaluarse primero.

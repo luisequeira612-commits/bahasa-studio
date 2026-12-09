@@ -366,3 +366,39 @@ La extracción de presentación responsive sigue siendo la candidata de menor ri
 ### Próxima microtarea
 
 **Microtarea 65 — solo lectura:** inspeccionar el flujo de cambio de idioma y el ciclo de vida de `AudioEngine.localizeCourseLabels()` para documentar cuándo escribe el `aria-label` del selector y establecer una regla de propiedad sin modificar comportamiento.
+
+
+## Registro de continuidad — microtarea 65 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el ciclo de vida de `AudioEngine.localizeCourseLabels()`, su observador y el flujo de selección/cambio de idioma. No se modificó código, CSS ni pruebas.
+
+### Secuencia confirmada
+
+1. Durante `App.init()`, después de resolver el idioma activo, cargar sus currículos y llamar a `renderStudyLanguageSelector()`, se ejecuta `AudioEngine.init()`.
+2. `AudioEngine.init()` llama inmediatamente a `observeCourseLabels()`.
+3. `observeCourseLabels()` ejecuta primero `localizeCourseLabels()` y después instala un `MutationObserver` sobre `#exerciseArea` (childList, subtree y characterData).
+4. Cada localización actualiza el texto de ayuda contextual del área de ejercicios y también escribe el `aria-label` de `#studyLanguageTrigger`.
+5. `App.renderStudyLanguageSelector()` ya escribe ese mismo `aria-label` y actualiza la bandera. Por tanto, existen dos escritores de producción para un único atributo.
+6. Al cambiar idioma, `App.setStudyLanguage(code)` llama a `LanguageManager.setActiveLanguage(code)` y recarga la página. La siguiente inicialización vuelve a resolver el idioma y ejecuta ambos localizadores para el idioma nuevo.
+7. Si el cambio falla antes de recargar, App vuelve a renderizar el selector y la hoja; AudioEngine no es el responsable de ese flujo.
+
+### Propiedad recomendada del contrato
+
+- **Topbar y controles accesibles:** propiedad de App/controlador de idioma (y, tras la futura extracción, de una única API de presentación invocada por App). Esto incluye el `aria-label` de `studyLanguageTrigger`, bandera, nivel y progreso.
+- **AudioEngine:** propiedad exclusiva de las etiquetas de ayuda dentro de `#exerciseArea` y su observación de cambios de contenido. No debería escribir atributos de los controles de topbar.
+- La escritura del `aria-label` desde AudioEngine es redundante: produce el mismo texto que `App.renderStudyLanguageSelector()`, pero el MutationObserver puede repetirla cuando cambia el contenido del área de ejercicios. Conviene eliminar esa responsabilidad solo en una microtarea de implementación separada, con pruebas.
+- La futura API `GuardiTopbar` no debe ser llamada desde el observador del área de ejercicios. App debe pasarle los datos del idioma ya resueltos.
+
+### Límites y verificaciones pendientes
+
+- La selección de idioma actual provoca recarga completa; no hay evidencia en el flujo inspeccionado de una actualización SPA en caliente.
+- Los tests de `audio-engine.test.cjs` verifican actualmente el `aria-label` escrito por AudioEngine. Si se traslada la propiedad a App, habrá que ajustar esa prueba y añadir/verificar una prueba de integración que garantice el nombre accesible del botón después de inicializar la app.
+- No se ejecutaron pruebas en esta microtarea; fue inspección estática de código y contratos.
+
+### Decisión
+
+La regla de propiedad queda definida: **App/GuardiTopbar será el único escritor del `aria-label` de `studyLanguageTrigger`; AudioEngine solo localizará el texto de ayuda del área de ejercicios.** No aplicar todavía el cambio hasta preparar una microtarea pequeña que incluya actualización de pruebas y revisión de posibles escritores adicionales.
+
+### Próxima microtarea
+
+**Microtarea 66 — solo lectura:** inspeccionar las pruebas de AudioEngine y de integración del selector para concretar el cambio mínimo de contrato y los casos de regresión que deben cubrirse antes de separar la responsabilidad del `aria-label`. No editar código ni ejecutar cambios.

@@ -711,3 +711,17 @@ Las pruebas 1 y 4 pueden pertenecer al futuro módulo visual si se crea como scr
 No extraer todavía. Antes, concretar el plan de pruebas y revisar cómo se cargan/ejecutan los scripts y harness E2E para incorporar un módulo clásico sin alterar el orden de inicialización. No tocar `package.json`, Service Worker ni scripts en esta fase.
 
 **Microtarea 73 — solo lectura:** inspeccionar el harness de pruebas y los scripts de `index.html` para determinar el punto de carga seguro de un futuro `ui/topbar.js`, la forma de aislarlo en pruebas y si el Service Worker requeriría cambios. No crear archivos ni editar código.
+
+
+## Punto de control anti-repetición (9 dic 2026)
+
+El usuario expresó preocupación por repetir investigaciones ya realizadas. Se confirma que las microtareas 61–72 están registradas en este documento, pero el recorrido reciente ha permanecido demasiado tiempo en la topbar y algunas comprobaciones se solapan.
+
+**Corrección de continuidad:**
+- Microtareas 61–69: auditoría inicial de markup, CSS, carga de scripts, ciclo de vida, ARIA, pruebas y cascada.
+- Microtareas 70–72: profundización de selectores, funciones responsive y cobertura de pruebas.
+- La microtarea 62 ya documentó el orden real de carga de scripts en `index.html`; por tanto, no volver a repetir esa inspección como parte de la microtarea 73.
+- La microtarea 73 queda reducida a revisar únicamente el harness de pruebas para saber cómo aislar una futura prueba del controlador de topbar. Si el harness ya está cubierto por los tests consultados, cerrar la auditoría de topbar sin crear más tareas de análisis redundantes.
+- Después de ese punto, cambiar a la siguiente área prioritaria de UX/modularización identificada en el plan general, no seguir ampliando la auditoría de topbar salvo que aparezca un bloqueo concreto.
+
+**Regla para las próximas microtareas:** antes de iniciar una inspección, consultar este registro y reutilizar los hallazgos previos. Cada tarea nueva debe producir una decisión nueva, una modificación pequeña verificable o cerrar explícitamente una incertidumbre; no repetir inventarios ya documentados.

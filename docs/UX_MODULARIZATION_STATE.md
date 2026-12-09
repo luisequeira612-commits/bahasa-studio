@@ -1074,3 +1074,53 @@ La prioridad concreta de cada microtarea se confirmará tras inspeccionar el est
 ### Continuidad
 
 La revisión visual del usuario queda incorporada al plan. La microtarea técnica siguiente registrada en la secuencia existente sigue siendo la **microtarea 82: preparar contrato de comportamiento y prueba E2E para el prototipo plegable del Path**. Antes de ejecutarla, volver a revisar PR abiertas y sus archivos; #1247 está abierta y modifica index.html y tests/vocabulary-review.e2e.test.cjs, por lo que cualquier solapamiento debe evaluarse primero.
+
+
+## Microtarea 82 — contrato E2E del Path plegable (9 dic 2026)
+
+**Estado:** contrato y pruebas E2E iniciales preparados en modo test-first. No se modificó `index.html`, CSS ni runtime. Las pruebas no se ejecutaron en este entorno; deben ejecutarse en CI/entorno con Playwright y navegador instalado. Se espera que fallen contra la implementación actual porque todavía no existen controles `.unit-section-toggle` ni estado plegable.
+
+### Archivos afectados en esta microtarea
+
+- Nuevo: `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- Documentación: `docs/UX_MODULARIZATION_STATE.md`.
+- Sin cambios a `index.html`, `styles.css`, `service-worker.js`, cursos, almacenamiento, SRS ni manifiestos.
+
+Comando de ejecución aislada:
+`node --test tests/learning-path-collapsible-sections.e2e.test.cjs`
+
+### Contrato de comportamiento acordado
+
+1. Cada `.unit-path-section` conserva siempre visible su `.unit-path-section-banner`; solo se pliega/despliega el `.unit-path-stage`.
+2. El título/rango de sección será un control de divulgación semántico `button.unit-section-toggle`, con `aria-expanded` sincronizado y `aria-controls` apuntando al ID único del stage correspondiente.
+3. La sección que contiene `.learning-unit-node.node-current` inicia expandida y no se puede plegar. El control conserva estado expandido y comunica la restricción con `aria-disabled="true"`; el manejador debe impedir el colapso por ratón, Enter o Espacio.
+4. Las demás secciones del Path oficial inician plegadas. El usuario puede expandir varias secciones; abrir una no obliga a cerrar otra.
+5. El encabezado y su botón `.unit-tools-trigger` permanecen disponibles en secciones plegadas. El control de herramientas es hermano del botón de divulgación, nunca anidado dentro de él.
+6. Cada sección conserva progreso, rango y acceso a herramientas en el banner. El botón de divulgación debe tener nombre accesible que identifique sección y rango.
+7. El salto de emergencia determina la unidad actual antes de decidir qué sección abrir; la sección de destino debe estar expandida antes de ejecutar `scrollToCurrentUnit(false)` y abrir el sheet.
+8. La acción «Ir a mi unidad» debe encontrar una unidad visible: la sección actual nunca puede quedar plegada y el scroll debe seguir posicionando la unidad debajo del banner sticky.
+9. Los estados de expansión se reconstruyen al cambiar de nivel/idioma o volver a renderizar. En esta primera versión no se añade persistencia a localStorage/IndexedDB.
+10. El contenido de todas las unidades sigue disponible al expandir las secciones; plegar no cambia desbloqueo, progreso, currículo ni navegación.
+
+### Cobertura E2E preparada
+
+- Estado inicial: sección actual expandida; secciones no actuales plegadas.
+- Accesibilidad: `aria-expanded`, `aria-controls`, nombre del control y activación por teclado.
+- Restricción: la sección actual no puede plegarse.
+- Herramientas: el botón de herramientas sigue visible y funcional en un banner cuyo stage está plegado.
+- Salto de emergencia: una unidad destino en una sección posterior hace que esa sección sea la actual y permanezca expandida.
+- Salto flotante: «Ir a mi unidad» vuelve a una unidad actual visible y su sección permanece expandida.
+
+### Riesgos y límites detectados
+
+- No se debe aplicar `hidden` al banner ni al contenedor completo de sección: se perderían sticky, progreso y herramientas.
+- El botón de herramientas debe permanecer fuera del botón de divulgación para evitar controles interactivos anidados.
+- El ID de cada stage debe ser único por render y no colisionar con secciones personalizadas IA.
+- `updateJumpToCurrentVisibility()` mide la visibilidad del nodo actual; el estado plegable debe garantizar que ese nodo existe en layout antes de calcular su rectángulo.
+- `confirmUnitJump()` persiste el salto de emergencia en localStorage y vuelve a renderizar; la selección de sección expandida debe derivarse del currentUnit calculado, no de un índice fijo ni de la primera sección.
+- Respetar `prefers-reduced-motion`; el colapso no debe exigir animación.
+- Mantener los nodos de 56×56 px y áreas táctiles actuales. No reducir geometría para lograr densidad.
+
+### Verificación pendiente y siguiente microtarea
+
+Las pruebas nuevas son un contrato test-first y todavía no están verdes. No se afirma que la funcionalidad esté implementada ni verificada. En la microtarea 83 se implementará el mínimo cambio de markup/render y comportamiento para satisfacer el contrato, después de revisar el diff de PR abiertas y confirmar que no hay cambios concurrentes en `index.html`. A continuación se ejecutarán estas pruebas nuevas y la regresión `tests/learning-screen-phase-4.e2e.test.cjs` en CI. Si el test revela que un detalle del contrato contradice el comportamiento real o la accesibilidad, corregir el contrato antes de relajar una protección existente.

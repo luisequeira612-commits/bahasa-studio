@@ -1158,3 +1158,12 @@ Inspección adicional de `index.html` en la rama documental:
 Al 9 dic 2026, PR #1247 sigue abierta y en draft. Su diff toca `index.html` y `tests/vocabulary-review.e2e.test.cjs`; aunque el cambio de `index.html` se limita al dashboard SRS, editar el mismo archivo grande en paralelo aumenta el riesgo de conflicto y de sobrescribir cambios. Por la regla del proyecto de ramas pequeñas basadas en main actualizado, **no iniciar la modificación de runtime de la microtarea 83 hasta que #1247 se integre/cierre y se vuelva a inspeccionar main y las PR abiertas**. No crear una rama dependiente de la rama de otra PR ni asumir que #1247 ya está integrada.
 
 La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima acción: revisar estado de #1247; si está integrada, actualizar la rama de trabajo desde main y aplicar solo el cambio de markup/render/CSS descrito arriba. Si sigue abierta, continuar únicamente con inspección o tareas aisladas que no requieran `index.html`.
+
+
+#### Revisión de CI — 9 dic 2026 (continuación)
+
+- PR #1247 mantiene estado abierto y draft, con `mergeable: true`; su commit actual es `ac74da0138d5f5788b37a382b90ad523811e9b0b`.
+- Para ese commit, GitHub Actions informa **Regression tests: success** y **JavaScript type checks: success**. Esto reduce el bloqueo técnico, pero no significa que la PR esté integrada.
+- PR #1246 conserva el commit `ae7965b70a24c9ab0e59d547c0089cf160bf5288`; JavaScript type checks: success y Regression tests: in_progress al momento de esta revisión.
+- Decisión de seguridad: no cambiar el estado de draft ni fusionar PRs en nombre del usuario. Tampoco apilar la microtarea 83 sobre la rama de #1247, porque el flujo acordado es crear la implementación desde `main` actualizado después de resolver la PR concurrente.
+- Próxima acción concreta: esperar a que #1247 sea integrada o cerrada; después comparar su resultado con `main`, revisar nuevamente las PR abiertas y crear la rama de runtime desde el nuevo `main`.

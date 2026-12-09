@@ -515,3 +515,50 @@ Pero primero hay que resolver explícitamente las anulaciones del bloque inline 
 ### Próxima microtarea
 
 **Microtarea 69 — solo lectura:** inspeccionar el markup exacto de topbar y contrastarlo con las reglas inline y externas para elaborar la matriz de cascada (360px, 380px y escritorio). Identificar reglas activas, anuladas y reglas de otros componentes que comparten el bloque inline. No editar archivos.
+
+
+## Registro de continuidad — microtarea 69 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se contrastó el markup real de `<header class="app-topbar">` con las reglas externas e inline. No se modificó código ni CSS; no se ejecutaron pruebas.
+
+### Markup y contratos confirmados
+
+Orden real dentro de `.app-topbar`:
+1. Marca: `.logo`, imagen `.brand-mark` (atributos HTML width 32 y height 34) y texto Guardi.
+2. Contenedor `.topbar-metrics`, con `aria-label="Tu actividad y progreso"`.
+3. Chip de racha `.topbar-chip.topbar-streak`, icono SVG decorativo y `#studyStreakText`.
+4. Chip XP `.topbar-chip.topbar-xp`, icono SVG decorativo y `#studyDailyXpText`.
+5. Botón idioma `#studyLanguageTrigger.topbar-language-trigger`, con `aria-haspopup="dialog"`, `aria-controls` y bandera decorativa.
+6. Botón nivel `#learningLevelTrigger.level-progress-wrap.level-progress-trigger`, con `aria-haspopup="dialog"`, `aria-controls`, anillo `#levelProgressRing`, porcentaje `#levelProgressPercent`, nivel `#levelProgressLevel` y chevron decorativo.
+
+Esto confirma que `.level-progress-wrap` y `.level-progress-trigger` son el mismo botón; el anillo diario `.daily-goal-ring` de reglas antiguas no aparece en este markup de topbar. No eliminar estilos históricos sin revisar otras pantallas/markup.
+
+### Matriz de cascada (orden de origen y overrides identificados)
+
+| Elemento | Escritorio (>380px) | 380px | 360px |
+|---|---|---|---|
+| `.app-topbar` | Fase 1: padding 8px 14px, gap 10px; segunda capa mantiene min-height 58px; inline fija fondo blanco | Inline: padding horizontal 14px y gap 6px | Igual que 380px; la regla externa max-width 360px fija padding horizontal 9px, pero inline posterior con max-width 380px lo vuelve a 14px |
+| `.app-topbar .logo` | Fase 1 font-size 1rem; segunda capa gap 6px; inline solo color | Inline font-size .9rem, gap 4px y texto truncable | Inline conserva .9rem/gap 4px; max-width 360px externo fija .86rem/gap 4px, pero inline posterior prevalece en font-size |
+| `.topbar-metrics` | Segunda capa gap 6px; inline no cambia gap fuera de móvil | Inline gap 4px !important, flex y min-width 0 | Igual que 380px; max-width 360px externo gap 5px y font-size .68rem, pero gap inline !important prevalece |
+| `.topbar-chip` | Segunda capa: min-height 34px, padding 5px 7px, font-size .72rem | Inline fija min-width 0, gap 3px, font-size .72rem | Igual; reglas max-width 360px externas no redefinen el chip |
+| `.level-progress-trigger` | Inline: min-width 78px, height/min-height 44px, borde, padding, fondo y distribución | Inline: min-width 78px, padding inline 6px y gap 4px | Más adelante, inline max-width 360px reduce min-width a 70px, padding 4px y gap 3px |
+| `.level-progress-ring` / interior | Segunda capa CSS 36px/27px; inline posterior 28px/21px | Igual, no hay reducción adicional de anillo en regla inline max-width 380px | Igual, salvo que no se identificó regla posterior específica de anillo a 360px |
+| `.level-progress-level` | Segunda capa min-width 18px; inline agrega flex/color/peso | Igual | Igual |
+
+*La matriz refleja las declaraciones encontradas y su orden; no sustituye una inspección computada en navegador. Algunas propiedades no están redefinidas en todas las capas.*
+
+### Otras reglas dentro del bloque inline
+
+El bloque `learning-phase-5b-overrides` contiene reglas de camino de aprendizaje, recomendación adaptativa, nodos, barras de progreso, hojas, botones y navegación inferior. No es un archivo de topbar ni se puede extraer íntegramente. Sus reglas responsive max-width 380px y max-width 360px incluyen estilos de otros componentes además de topbar.
+
+### Conclusiones para la extracción
+
+- La topbar real no utiliza `.daily-goal-ring`; ese selector es legado o pertenece a otra vista. No incluirlo en el primer módulo sin comprobar sus otros usos.
+- El primer candidato sigue siendo el bloque específico de topbar de `styles.css`, pero sus valores de anillo y responsive se encuentran anulados o modificados por reglas inline.
+- El bloque inline tiene reglas de topbar dispersas (base, max-width 380px y max-width 360px); no se pueden retirar solo por mover las reglas externas.
+- Mantener todos los IDs, handlers inline, roles, atributos ARIA y el orden del markup. No tocar el SVG ni cambiar dimensiones del logo en esta fase.
+- Para extraer de forma segura, primero se deberá acordar un único conjunto final de valores para escritorio, 380px y 360px y luego consolidar la cascada con pruebas visuales en navegador. La lectura de archivos no permite confirmar estilos computados reales.
+
+### Próxima microtarea
+
+**Microtarea 70 — solo lectura:** localizar todas las apariciones de los selectores de topbar en `index.html` y `styles.css`, incluyendo reglas posteriores y estilos dinámicos JS, y comprobar si los estilos de marca, chips, idioma y nivel se reutilizan fuera del header. Determinar dependencias antes de extraer. No editar código.

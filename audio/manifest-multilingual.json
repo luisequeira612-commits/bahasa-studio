@@ -11840,11 +11840,6 @@
       "sources": [
         {
           "level": "B2",
-          "unit": "de_b2_u37",
-          "kind": "vocabulary"
-        },
-        {
-          "level": "B2",
           "unit": "de_b2_u39",
           "kind": "vocabulary"
         }
@@ -33114,6 +33109,11 @@
         {
           "level": "B2",
           "unit": "de_b2_u34",
+          "kind": "vocabulary"
+        },
+        {
+          "level": "B2",
+          "unit": "de_b2_u37",
           "kind": "vocabulary"
         }
       ],
@@ -61382,6 +61382,36 @@
       ]
     },
     {
+      "id": "cea008c4c487",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Die Zugänglichkeit kultureller Angebote hängt auch von Preisen, Sprache und Barrierefreiheit ab.",
+      "file": "./audio/de/cea008c4c487.opus",
+      "sources": [
+        {
+          "level": "B2",
+          "unit": "de_b2_u37",
+          "kind": "example"
+        },
+        {
+          "level": "B2",
+          "unit": "de_b2_u37",
+          "kind": "exercise-answer"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B2"
+      ]
+    },
+    {
       "id": "ceaebe751168",
       "language": "de",
       "locale": "de-DE",
@@ -73246,36 +73276,6 @@
       },
       "levels": [
         "A2"
-      ]
-    },
-    {
-      "id": "f645c7a0ef42",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Transparente Auftragsvergabe stärkt das Vertrauen in öffentlich geförderte Kulturprojekte.",
-      "file": "./audio/de/f645c7a0ef42.opus",
-      "sources": [
-        {
-          "level": "B2",
-          "unit": "de_b2_u37",
-          "kind": "example"
-        },
-        {
-          "level": "B2",
-          "unit": "de_b2_u37",
-          "kind": "exercise-answer"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B2"
       ]
     },
     {

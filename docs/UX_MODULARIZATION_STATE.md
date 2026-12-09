@@ -402,3 +402,41 @@ La regla de propiedad queda definida: **App/GuardiTopbar será el único escrito
 ### Próxima microtarea
 
 **Microtarea 66 — solo lectura:** inspeccionar las pruebas de AudioEngine y de integración del selector para concretar el cambio mínimo de contrato y los casos de regresión que deben cubrirse antes de separar la responsabilidad del `aria-label`. No editar código ni ejecutar cambios.
+
+
+## Registro de continuidad — microtarea 66 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron pruebas unitarias de AudioEngine y pruebas de integración del selector. No se modificó código ni se ejecutaron pruebas.
+
+### Contratos de pruebas actuales
+
+- `tests/audio-engine.test.cjs`: el helper `createEngine()` simula `#studyLanguageTrigger`; la prueba de localización comprueba tanto el texto de ayuda de `#exerciseArea` como el `aria-label` del selector. Esa segunda aserción acopla una prueba unitaria de audio a la topbar.
+- `tests/learning-screen-phase-4.e2e.test.cjs`: comprueba que el selector está visible, que el nombre accesible contiene el idioma activo y que la bandera coincide. Es el punto de integración adecuado para verificar que App sigue proporcionando el nombre accesible tras inicializarse.
+- `tests/learning-screen-phase-4.test.mjs`: protege el contrato inicial del markup y el progreso accesible del nivel.
+- `tests/language-manager.test.cjs`: protege ubicación, estructura y relaciones ARIA del selector y hoja modal.
+- `tests/browser-e2e.test.cjs`: invoca `AudioEngine.init()` para comprobar reproducción, pero no necesita validar el nombre accesible del selector.
+
+### Detalle importante: App tiene más de un escritor interno
+
+La inspección del código principal encontró dos métodos de App que actualizan el atributo:
+- `renderStudyLanguageSelector()`: establece el nombre accesible con el idioma activo.
+- `renderCourseRoute()`: establece un nombre más completo que también incluye nivel y porcentaje de progreso.
+
+Por tanto, la regla correcta no es que un único método de App escriba siempre el atributo, sino que **App conserva la propiedad exclusiva del atributo**. No simplificar el texto extendido de progreso ni sobrescribirlo desde un módulo visual sin decidir primero cuál es el contrato deseado.
+
+### Cambio mínimo recomendado para una futura microtarea de implementación
+
+1. En `audio-engine.js`, quitar únicamente la búsqueda de `studyLanguageTrigger` y la escritura de su `aria-label` dentro de `localizeCourseLabels()`. Mantener intacta la localización del texto dentro de `exerciseArea` y el `MutationObserver`.
+2. En `tests/audio-engine.test.cjs`, eliminar la dependencia del mock de topbar y las dos aserciones de `aria-label`; conservar las comprobaciones del texto contextual para Portugués e Indonesio.
+3. Mantener como prueba de integración el E2E que verifica el idioma accesible activo y la bandera. Comprobar también el nombre extendido del botón de nivel, sin cambiar el contrato si ya está cubierto por pruebas existentes.
+4. Ejecutar al menos las pruebas unitarias de AudioEngine y los tests de selector/idioma afectados; después ejecutar el conjunto de pruebas relevante antes de fusionar.
+
+### Riesgos y límites
+
+- El E2E de fase 4 espera que el nombre accesible contenga el idioma activo; App debe seguir actualizándolo durante inicialización.
+- El texto final de `aria-label` puede ser el extendido de `renderCourseRoute()`, no solo «Cambiar idioma de estudio. [idioma] actual». Evitar pruebas frágiles de igualdad exacta donde el contrato solo exige incluir el idioma y el progreso.
+- No se ha verificado en ejecución el comportamiento propuesto; esta microtarea solo identifica el cambio y sus pruebas.
+
+### Próxima microtarea
+
+**Microtarea 67 — solo lectura:** revisar el bloque completo de actualización ARIA en `renderCourseRoute()` y las pruebas existentes del nivel para especificar qué atributos deben seguir siendo propiedad de App y cuáles puede recibir la futura API visual. No tocar código.

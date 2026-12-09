@@ -142,3 +142,56 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 ### Próxima microtarea
 
 **Microtarea 59 — solo lectura:** consultar de nuevo las 18 PR abiertas y localizar todas las que modifican `index.html`, `styles.css`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs` o los archivos de documentación compartidos. Registrar los solapamientos por PR antes de proponer cualquier extracción. No modificar, cerrar ni fusionar ninguna PR.
+
+
+## Registro de continuidad — microtarea 59 (9 dic 2026)
+
+**Estado:** completada. Auditoría de los 18 PR abiertos; solo lectura. Se actualizó únicamente este documento en la rama de documentación. No se tocaron código, cursos, audio, workflows, PR ni archivos compartidos.
+
+### Resultado de la auditoría de solapamientos
+
+| PR | Archivos compartidos relevantes | Observación para UX |
+|---|---|---|
+| #1245 | Solo añade este documento | Rama de continuidad UX; sigue draft. |
+| #1225 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B2 U28–30; 614 archivos en total; PR apilada sobre #1224. |
+| #1224 | `.github/workflows/regression.yml` | Alemán B2 U25–27; apilada sobre `curriculum/german-b2-unit-01-03`. |
+| #1222 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B1 U40–45; apilada sobre #1221. |
+| #1221 | `.github/workflows/regression.yml` | Alemán B1 U37–39; apilada sobre #1220. |
+| #1220 | `.github/workflows/regression.yml` | Alemán B1 U34–36; apilada sobre #1219. |
+| #1219 | `.github/workflows/regression.yml` | Alemán B1 U31–33; apilada sobre #1218. |
+| #1218 | `.github/workflows/regression.yml` | Alemán B1 U28–30; apilada sobre #1217. |
+| #1217 | `.github/workflows/regression.yml` | Alemán B1 U25–27; apilada sobre #1214. |
+| #1216 | `package.json` | Expansión de alemán A1/A2; apilada sobre la rama de publicación it/fr. |
+| #1214 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B1/B2 U1–24; 1.586 archivos en total; PR apilada sobre #1213. |
+| #1213 | `.github/workflows/regression.yml` | Alemán A2; apilada sobre la rama de publicación it/fr. |
+| #1207 | `MEMORY.md` | Correcciones de referencias y opciones de PT-BR. |
+| #1206 | Ninguno de los archivos objetivo UX | Publicación it/fr; revisar estado antes de cualquier trabajo futuro relacionado con esos cursos. |
+| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | Riesgo directo para la modularización: 1.139 archivos; además modifica audio, currículos y tests. Sigue abierta y draft. |
+| #1200 | Ninguno de los archivos objetivo UX | Expansión de lecciones PT-BR A2–B2. |
+| #1177 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U39–40; PR curricular abierta. |
+| #1166 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U29–30; PR curricular abierta. |
+
+### Hallazgos específicos de archivos UX
+
+- `index.html`: entre los 18 PR abiertos, el único cambio detectado es #1204 (3 adiciones y 2 eliminaciones, limitadas al panel de audio y créditos). No se detectó extracción de topbar ni modularización de pantallas.
+- `service-worker.js`: solo #1204 (120 adiciones y 2 eliminaciones), por precarga de italiano/francés.
+- `tests/service-worker-install.test.cjs`: solo #1204 (29 líneas añadidas), para verificar esa precarga.
+- `styles.css`: no aparece modificado en ninguno de los 18 PR abiertos.
+- `.github/workflows/regression.yml`: aparece en #1225, #1224, #1222, #1221, #1220, #1219, #1218, #1217, #1214, #1213 y #1204. No tocar mientras se coordinan esas PR.
+- `docs/WORK_STATE.md`: aparece en #1177 y #1166, además de #1204.
+- `MEMORY.md`: aparece en #1225, #1222, #1214, #1207 y #1204.
+- `package.json`: aparece en #1216, #1177 y #1166.
+- No se encontró `ui/topbar.js` en los archivos modificados por los PR abiertos.
+
+### Riesgo de integración y reglas de coordinación
+
+1. **Bloqueo principal:** no editar ni extraer desde `index.html` o `service-worker.js` hasta resolver/coordinar #1204. Si #1204 se actualiza, repetir la auditoría de su diff antes de actuar.
+2. **CSS:** aunque `styles.css` no está tocado por los PR abiertos consultados, revisar el HEAD de `main` y el estado de la rama antes de crear o mover estilos; la ausencia de solapamiento hoy no garantiza que siga así.
+3. **CI:** evitar `.github/workflows/regression.yml` por la cadena de PR alemanas y #1204.
+4. **Documentación compartida:** no editar `docs/WORK_STATE.md` ni `MEMORY.md` desde esta rama. Mantener el contexto UX en `docs/UX_MODULARIZATION_STATE.md`.
+5. **PR apiladas:** las PR alemanas #1213–#1225 tienen bases encadenadas. No reordenar, fusionar ni cerrar ninguna; respetar el orden y el trabajo de quien las mantiene.
+6. No hacer cherry-pick, rebase, merge, cierre ni actualización de PR ajenas como parte de la auditoría UX.
+
+### Próxima microtarea
+
+**Microtarea 60 — solo lectura:** revisar el estado actual de #1204 (checks, revisiones, comentarios y si cambió su diff) y confirmar si sigue siendo el bloqueo para `index.html` y `service-worker.js`. No editar archivos ni intervenir en la PR. Después, decidir si la siguiente extracción segura puede limitarse a CSS/JS independiente de pantallas, sin tocar el HTML principal.

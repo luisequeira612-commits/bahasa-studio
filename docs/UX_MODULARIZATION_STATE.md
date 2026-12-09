@@ -651,3 +651,63 @@ No se recomienda exponer métodos globales adicionales ni transferir a la capa d
 ### Próxima microtarea
 
 **Microtarea 72 — solo lectura:** revisar las pruebas existentes de racha/XP y responsive/topbar; determinar qué cubren, qué falta para extraer la presentación con seguridad y proponer pruebas mínimas. No modificar tests ni código.
+
+
+## Registro de continuidad — microtarea 72 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se revisaron pruebas unitarias y E2E que protegen topbar, actividad diaria y XP. No se modificaron tests ni código; no se ejecutó la suite.
+
+### Cobertura existente
+
+1. `tests/ui-redesign-phase-1.test.cjs`
+   - Comprueba estructuralmente header, IDs de racha/XP, botón de nivel y existencia del anillo.
+   - No verifica la transformación compacta, el guardado de etiqueta completa ni el listener responsive.
+
+2. `tests/learning-screen-phase-5b.e2e.test.cjs`
+   - En viewport móvil de 360 px verifica racha/XP compactos, nombres accesibles completos, tamaño mínimo del botón de nivel, ajuste de marca y márgenes.
+   - Añade XP y verifica que los valores compactos y los aria-label se actualicen.
+   - Es la cobertura más directa para la presentación de chips en móvil.
+
+3. `tests/learning-screen-phase-4.e2e.test.cjs`
+   - En 360 px verifica contraste de chips en tema claro/oscuro, contraste de iconos, separación de 4 px y ausencia de desbordamiento horizontal.
+   - También comprueba dimensiones mínimas del selector de idioma.
+
+4. `tests/browser-e2e.test.cjs`
+   - Verifica persistencia de racha, XP y meta diaria tras recargar.
+   - Comprueba que el texto completo de XP se actualiza al cambiar la meta y al superar el objetivo.
+   - Es prueba de estado/datos, no de la capa responsive.
+
+5. `tests/xp-rewards.test.cjs`
+   - Protege el flujo de `App.updateStudyDashboard()`, lectura de XP/meta, escritura de DOM y atributos ARIA del progreso diario.
+   - No cubre el comportamiento visual compacto.
+
+6. `tests/learning-screen-phase-4.test.mjs`
+   - Protege estructura del header y la responsabilidad de `renderCourseRoute()` sobre progreso.
+   - No cubre el cambio de breakpoint ni el comportamiento del listener.
+
+### Evaluación
+
+La cobertura actual es suficiente para afirmar que existen protecciones E2E importantes para el aspecto móvil a 360 px, la accesibilidad de los chips, el contraste y la persistencia de XP/racha. No es suficiente todavía para extraer el controlador responsive sin añadir pruebas específicas.
+
+Huecos concretos:
+- No se encontró una prueba que compare ambos lados del breakpoint (380 px frente a 381 px).
+- No se encontró una prueba que cambie el viewport después del init y verifique que el listener actualiza gap y etiquetas.
+- No se protege explícitamente que `dataset.fullLabel` conserve el valor completo después de compactar, expandir y volver a compactar.
+- No hay prueba unitaria aislada de las transformaciones de racha y XP.
+- No se protege que una segunda llamada a init no registre listeners duplicados; hoy el método se llama una vez desde App.init, pero la futura API debe mantener esa garantía.
+
+### Pruebas mínimas recomendadas antes/durante extracción
+
+1. Prueba unitaria de formato: racha «1 día»/«2 días» y XP «Meta: 10/30 XP» producen «1»/«2» y «10/30 XP», manteniendo intacta la etiqueta completa.
+2. Prueba E2E en 360 px y 381 px: comprobar formato compacto/normal y gap correspondiente (4/8 px según la lógica actual).
+3. Prueba E2E de resize después de inicializar: 381 → 360 → 381; comprobar que se alternan etiquetas sin pérdida ni acumulación de prefijos/sufijos.
+4. Prueba de idempotencia de init: inicializar dos veces la capa de presentación no debe duplicar listeners ni efectos.
+5. Mantener las pruebas existentes de #5b, contraste, accesibilidad, persistencia y XP sin debilitarlas.
+
+Las pruebas 1 y 4 pueden pertenecer al futuro módulo visual si se crea como script clásico; las pruebas 2 y 3 deben ser integración/browser. La persistencia de XP y el cálculo de racha permanecen en los tests de App, fuera del módulo de presentación.
+
+### Decisión y próxima microtarea
+
+No extraer todavía. Antes, concretar el plan de pruebas y revisar cómo se cargan/ejecutan los scripts y harness E2E para incorporar un módulo clásico sin alterar el orden de inicialización. No tocar `package.json`, Service Worker ni scripts en esta fase.
+
+**Microtarea 73 — solo lectura:** inspeccionar el harness de pruebas y los scripts de `index.html` para determinar el punto de carga seguro de un futuro `ui/topbar.js`, la forma de aislarlo en pruebas y si el Service Worker requeriría cambios. No crear archivos ni editar código.

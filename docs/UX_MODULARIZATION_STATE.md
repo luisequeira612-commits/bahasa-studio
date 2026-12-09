@@ -1181,3 +1181,21 @@ La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima a
 **Decisión de coordinación:** los checks verdes no equivalen a integración. No se fusiona ni se cambia el estado draft sin autorización. La microtarea 83 (runtime del Path plegable) sigue bloqueada para evitar dos ramas concurrentes sobre `index.html`. Cuando #1247 se integre o cierre, volver a consultar PRs, actualizar `main`, comparar el diff y crear una rama nueva desde el HEAD actualizado.
 
 **Próxima acción:** esperar la resolución de #1247; no crear una microtarea de runtime paralela ni duplicar las pruebas ya preparadas en la microtarea 82.
+
+
+
+#### Revisión de continuidad y CI — 9 dic 2026 (estado actualizado)
+
+**Consulta de GitHub posterior al registro anterior:**
+
+- PR abiertas: **2** — #1246 y #1247; ambas siguen abiertas y en draft.
+- #1246 HEAD: `625dbc1f1745d4322b8fa1a0eb19a6a89312a246`. GitHub Actions: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 HEAD: `ac74da0138d5f5788b37a382b90ad523811e9b0b`. GitHub Actions: **Regression tests: success** y **JavaScript type checks: success**.
+- #1246 conserva el alcance documental/test-first: `docs/UX_MODULARIZATION_STATE.md` y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- #1247 conserva cambios en `index.html` y `tests/vocabulary-review.e2e.test.cjs`.
+
+**Corrección de continuidad:** el registro anterior indicaba que Regression tests de #1246 seguía en ejecución y citaba el HEAD anterior `d4a58cd7c8b46aa6284bb3b4506b51e6fda5099c`. Ese estado quedó superado por el HEAD `625dbc1...`, cuyos dos checks ya terminaron correctamente.
+
+**Decisión:** CI verde no equivale a merge. No cambiar estado draft ni fusionar PRs sin autorización. La microtarea 83 continúa bloqueada mientras #1247 siga abierta, porque comparte `index.html`; no crear ramas apiladas ni repetir trabajo test-first.
+
+**Siguiente paso real:** esperar a que #1247 se integre o cierre. Después consultar de nuevo PRs, inspeccionar `main` actualizado y el diff exacto antes de crear una rama nueva para la microtarea 83. No se crea trabajo artificial mientras no haya una tarea aislada que aporte valor sin tocar archivos protegidos.

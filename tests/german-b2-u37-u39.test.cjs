@@ -33,8 +33,11 @@ test('German B2 U37-U39 provide five progressive lessons and complete exercise c
    const practiced=new Set(l.exercises.map(e=>e.vocabId));
    for(const e of l.exercises)assert.ok(available.has(e.vocabId));
    for(const id of [...l.vocabIds,...l.reviewVocabIds])assert.ok(practiced.has(id),u.id+' missing '+id);
-   for(const e of l.exercises.filter(e=>e.type==='mc'))assert.equal(new Set(e.options).size,3);
+   const lessonAnswerPositions=new Set();
+   for(const e of l.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3);assert.ok([0,1,2].includes(e.answer));lessonAnswerPositions.add(e.answer);assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' lesson MC answer mismatch '+e.vocabId);}
+   assert.deepEqual([...lessonAnswerPositions].sort(),[0,1,2],u.id+' lesson MC answers must use all three positions');
    for(const e of l.exercises.filter(e=>e.type==='order')){
+    assert.ok(e.correctOrder.length>1);
     assert.notDeepEqual(e.words,e.correctOrder);
     assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort());
     assert.ok(!e.prompt.includes(e.correctOrder.join(' ')));
@@ -43,7 +46,9 @@ test('German B2 U37-U39 provide five progressive lessons and complete exercise c
    l.vocabIds.forEach(id=>introduced.add(id));
   }
   assert.deepEqual([...introduced],Array.from(u.vocab,v=>v.id));
-  for(const e of u.exercises)assert.ok(ids.has(e.vocabId));
+  const reviewAnswerPositions=new Set();
+  for(const e of u.exercises){assert.ok(ids.has(e.vocabId));if(e.type==='mc'){assert.equal(new Set(e.options).size,3);assert.ok([0,1,2].includes(e.answer));reviewAnswerPositions.add(e.answer);assert.equal(e.options[e.answer],u.vocab.find(v=>v.id===e.vocabId).esp,u.id+' review MC answer mismatch '+e.vocabId);}}
+  assert.deepEqual([...reviewAnswerPositions].sort(),[0,1,2],u.id+' review MC answers must use all three positions');
   assert.deepEqual(Array.from(new Set(u.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
  }
 });
@@ -51,6 +56,8 @@ test('German B2 U37-U39 provide five progressive lessons and complete exercise c
 test('German B2 U37-U39 have unique vocabulary IDs and 180 lesson exercises',()=>{
  const units=load(),ids=units.flatMap(u=>u.vocab.map(v=>v.id));
  assert.equal(new Set(ids).size,36);
+ const terms=units.flatMap(u=>u.vocab.map(v=>v.target.trim().toLocaleLowerCase('de')));
+ assert.equal(new Set(terms).size,36,'German B2 U37-U39 contain duplicate vocabulary lemmas');
  assert.equal(units.reduce((n,u)=>n+u.lessons.length,0),15);
  assert.equal(units.reduce((n,u)=>n+u.lessons.reduce((m,l)=>m+l.exercises.length,0),0),180);
  assert.equal(units.reduce((n,u)=>n+u.exercises.length,0),48);

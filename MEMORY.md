@@ -1,3 +1,10 @@
+## 2026-12-08 — Sincronización de PR #1229 con B2 U37–U39
+
+- La base estaba tres commits adelante: actualiza U37–U39 con balance de respuestas MC, unicidad léxica y una sustitución de vocabulario duplicado (`Auftragsvergabe` → `Zugänglichkeit`).
+- Se resolvió el conflicto U28–U30 conservando la aserción forward-compatible y la cobertura de audio para las 50 unidades B2. Se aceptaron las pruebas de MC y el cambio léxico de la base.
+- Regression y Type Checks del head sincronizado quedan pendientes; verificar si la nueva entrada `Zugänglichkeit` requiere un único clip.
+- PR #1229 sigue apilada y en borrador; alemán no se publica ni habilita en `main`.
+
 ## 2026-12-08 — PR #1230 ampliada y sincronizada con B2 U40–U42
 
 - PR #1231, con U46–U50 y audio verificado, se integró en la rama `curriculum/german-b2-unit-43-45-r1`, que ahora contiene B2 U43–U50.

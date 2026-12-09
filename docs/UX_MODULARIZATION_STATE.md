@@ -804,3 +804,30 @@ La opción preferida para la siguiente microtarea es agrupar visualmente selecto
 ### Próxima microtarea
 
 **Microtarea 76:** revisar el diff de #1247 y comprobar que el wrapper oculto no altera estilos ni accesibilidad del dashboard. Si CI está disponible, comprobar el resultado de la prueba E2E añadida. No ampliar el alcance funcional hasta cerrar esta verificación.
+
+
+## Registro de continuidad — microtarea 76 (9 dic 2026)
+
+**Estado:** revisión del diff completada; CI parcialmente ejecutada, todavía en curso al momento de la consulta.
+
+### Revisión del diff y accesibilidad
+
+- PR #1247 sigue abierta y draft; GitHub informa `mergeable: true`.
+- El diff solo añade el contenedor `#srsSessionControls`, la asignación de su propiedad `hidden` según `due.length`, y una prueba E2E.
+- El contenedor no tiene clase visual propia ni cambia el orden de los elementos internos; los IDs, el label asociado al select y el texto del botón se conservan.
+- Se inspeccionaron los selectores `[hidden]` de `styles.css` y los estilos inline de `index.html`. No se encontró una regla global que fuerce a mostrar este nuevo contenedor; las reglas específicas existentes afectan a otros componentes.
+- El atributo HTML `hidden` mantiene los controles fuera del flujo visual y de navegación accesible mientras no haya tarjetas. Cuando `due.length > 0`, se retira el estado oculto y los controles nativos vuelven a estar disponibles.
+
+### Estado de CI
+
+- **JavaScript type checks:** success.
+- **Regression tests:** workflow en curso; el job principal aún estaba instalando Chromium y no había llegado a ejecutar la batería de pruebas.
+- Por tanto, no declarar la prueba E2E aprobada todavía. No se solicitó re-run ni se alteró el workflow.
+
+### Decisión
+
+No se detectó motivo para ampliar el diff. #1247 queda pendiente de que CI termine y de revisión antes de quitar el estado draft o fusionar. No se ha fusionado ni cerrado.
+
+### Próxima microtarea
+
+**Microtarea 77 — onboarding de primera visita, solo lectura:** localizar el flujo real que ve una persona al abrir Guardi sin progreso previo y determinar si existe un CTA claro para comenzar. Revisar únicamente markup, inicialización y pruebas directamente relacionadas con primera visita. No modificar código ni reabrir la auditoría SRS/topbar. El resultado debe identificar una fricción concreta y una intervención mínima, o cerrar la prioridad si el flujo ya está resuelto.

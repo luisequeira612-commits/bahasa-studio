@@ -861,3 +861,33 @@ La prioridad **Onboarding de primera visita queda cerrada sin cambio de runtime*
 ### Próxima microtarea
 
 **Microtarea 78 — lista de lecciones en el sheet de unidad, solo lectura:** revisar cómo `openUnitSheet()` presenta las lecciones antes y después de completar una unidad, identificar si el usuario puede anticipar el contenido de cada lección y qué pruebas protegen el flujo. No modificar el motor de lecciones, progreso, evaluaciones ni navegación. Proponer un ajuste pequeño solo si existe fricción demostrable.
+
+
+## Registro de continuidad — microtarea 78 (9 dic 2026)
+
+**Estado:** auditoría de lista de lecciones completada; no se modificó runtime ni se ejecutaron pruebas.
+
+### Hallazgo
+
+- `buildUnitLessons(unit)` produce objetos con `index` y `title`; en lecciones authored usa el título definido en el curso y fallback `Lección N`. Por tanto, la UI puede mostrar títulos sin alterar contenido, orden ni motor.
+- En `App.openUnitSheet()`, cuando la unidad no está completada, el sheet muestra descripción, progreso y CTA de la siguiente lección, pero no muestra los títulos de las restantes.
+- En unidades completadas sí aparecen títulos en los botones de repaso, mediante `lesson.title`.
+- La prueba E2E `tests/learning-screen-phase-5b.e2e.test.cjs` protege la selección directa de lecciones completadas; `tests/browser-e2e.test.cjs` protege el avance secuencial, el CTA de siguiente lección y la evaluación final. No hay una aserción que exija mostrar el temario antes de completar.
+
+### Fricción y propuesta mínima
+
+**Fricción confirmada:** antes de empezar, el estudiante no puede anticipar los temas/títulos de todas las lecciones de la unidad desde el sheet; solo ve el número de progreso y la siguiente acción.
+
+**Propuesta (no implementada):** añadir una sección nativa plegable, inicialmente cerrada, titulada «Contenido de la unidad», con una lista numerada de `progress.lessons` usando `lesson.title`. Debe ser informativa, no interactiva: sin enlaces ni posibilidad de saltar lecciones. El CTA actual y la secuencia se mantienen intactos. El estado cerrado evita alargar el sheet en móviles; el propio `.unit-bottom-sheet` ya tiene `max-height: min(82dvh, 760px)` y `overflow-y: auto`.
+
+### Protección necesaria si se aprueba implementación
+
+- E2E a 360 px: sección cerrada por defecto, títulos disponibles al expandir, lista completa y CTA secuencial sin cambios.
+- Comprobar que una unidad completada conserva sus botones actuales de repaso y no duplica una lista interactiva.
+- Comprobar accesibilidad nativa del control de expansión y que el sheet sigue siendo desplazable en viewport bajo.
+
+No se propone añadir dependencias, tocar datos de curso, cambiar `buildUnitLessons`, ni alterar progreso o navegación.
+
+### Próxima microtarea
+
+**Microtarea 79:** inspección de la prioridad P0 «reducir espacio vertical del Path móvil 20–30%». Localizar métricas y bloques que más contribuyen a la altura, y verificar si la compresión puede ser localizada sin cambiar geometría de nodos, botones táctiles ni sticky banners. Solo lectura; no editar CSS hasta identificar un objetivo medible y su prueba de no-regresión.

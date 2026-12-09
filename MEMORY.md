@@ -1,3 +1,10 @@
+## 2026-12-08 — PR #1230 ampliada y sincronizada con B2 U40–U42
+
+- PR #1231, con U46–U50 y audio verificado, se integró en la rama `curriculum/german-b2-unit-43-45-r1`, que ahora contiene B2 U43–U50.
+- La base U40–U42 estaba un commit adelante con una prueba forward-compatible para U28–U30. Se sincronizó mediante merge normal; el conflicto se resolvió conservando el test tolerante y exigiendo audio completo para las 50 unidades.
+- El merge también activó el dispatcher Piper por un archivo de solicitud alemán que no corresponde a su esquema B2. El filtro se ajusta para excluir `german-*.json`; no se debilitan los checks del audio.
+- CI del head combinado queda pendiente. Alemán sigue sin habilitarse ni publicarse en `main`.
+
 ## 2026-12-08 — Sincronización de PR #1231 con la base B2 U43–U45
 
 - La rama `curriculum/german-b2-unit-46-48-r1` estaba un commit detrás. El commit de base solo actualizaba el test B2 U28–U30 para no fijar el total a 30 unidades.

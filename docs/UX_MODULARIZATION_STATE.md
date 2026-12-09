@@ -919,3 +919,34 @@ No es seguro perseguir el objetivo del 20–30% encogiendo nodos ni quitando las
 ### Decisión y siguiente paso
 
 Mantener el objetivo 20–30% como aspiración, no como criterio obligatorio que justifique degradar la interacción. Próxima microtarea: crear una comparación medible de alturas del Path en viewport móvil (A1, A2, B1 y B2; primer bloque y bloques intermedios) y evaluar un prototipo temporal de reducción moderada del paso vertical, sin guardar cambios de runtime. Si no mantiene las separaciones y accesibilidad, descartar la compresión global y buscar densidad mediante secciones plegables, no mediante nodos más pequeños.
+
+
+## Registro de continuidad — microtarea 80 (9 dic 2026)
+
+**Estado:** comparación geométrica calculada a partir del algoritmo y de los umbrales E2E existentes; no se alteró runtime y no se ejecutó un navegador local.
+
+### Restricciones geométricas confirmadas
+
+La prueba `tests/learning-screen-phase-4.e2e.test.cjs` cubre 22 escenarios de A1–B2 a 360 px, exige nodos de 56×56 px, evita overflow horizontal, exige al menos 9 px de separación horizontal para CTA/títulos, al menos 10 px entre burbuja y anillo, al menos 15 px entre título actual y siguiente nodo y protege la posición del banner sticky.
+
+También fija las separaciones verticales esperadas entre bordes de nodos: 18 px en pares ordinarios, 74 px antes de la unidad actual y 56 px después de ella. El paso base de centros es 74 px; la reserva de título explica el incremento especial alrededor de la unidad actual.
+
+### Estimación de compresión
+
+En un bloque completo de ocho nodos, la secuencia base ocupa aproximadamente 614 px de alto de stage (sin contar banner ni margen de sección). Reducir el paso entre centros de 74 a 68 px bajaría las separaciones ordinarias de 18 a 12 px. En siete intervalos, el ahorro máximo aproximado sería 42 px, alrededor del 6,8 % de la altura del stage. No se debe reducir la reserva de CTA/título ni los diámetros para aumentar ese ahorro.
+
+Para alcanzar 20 % solo reduciendo las siete separaciones ordinarias habría que eliminar prácticamente los 18 px completos entre nodos, dejando nodos contiguos; no es una opción aceptable. Por tanto, el objetivo 20–30 % no es alcanzable de forma segura mediante un simple ajuste global del paso.
+
+### Decisión
+
+No crear un cambio runtime de compresión global. Se descarta reducir el paso a 68 px sin una ejecución real de las pruebas y se descarta perseguir 20–30 % a costa de separaciones. La geometría actual tiene protecciones específicas y no hay evidencia de que un ajuste menor produzca una mejora suficientemente grande.
+
+Para reducir la altura total del recorrido sin comprimir nodos, la hipótesis con más potencial es permitir plegar secciones completas del Path que no contienen la unidad actual, manteniendo expandida la sección actual y conservando acceso claro al resto. Esto sí requiere diseño y pruebas de navegación/accesibilidad; no se implementa en esta microtarea.
+
+### Estado PR #1247
+
+Durante esta microtarea se volvió a consultar la PR #1247: permanece abierta y draft. Los jobs `test` y `Offline quality reports` finalizaron con éxito; el job de regresión completó todos sus pasos de pruebas y terminó correctamente. JavaScript type checks también había concluido con éxito en la comprobación anterior. No se fusionó ni se quitó el estado draft.
+
+### Próxima microtarea
+
+**Microtarea 81:** auditoría de viabilidad de secciones plegables del Path. Revisar cómo se renderizan los bloques de ocho unidades, qué secciones podrían plegarse sin ocultar la unidad actual ni interferir con sticky banners, saltos de emergencia, navegación por nivel o accesibilidad. Solo lectura y propuesta concreta; no implementar hasta validar todos los puntos.

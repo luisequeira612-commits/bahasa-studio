@@ -831,3 +831,33 @@ No se detectó motivo para ampliar el diff. #1247 queda pendiente de que CI term
 ### Próxima microtarea
 
 **Microtarea 77 — onboarding de primera visita, solo lectura:** localizar el flujo real que ve una persona al abrir Guardi sin progreso previo y determinar si existe un CTA claro para comenzar. Revisar únicamente markup, inicialización y pruebas directamente relacionadas con primera visita. No modificar código ni reabrir la auditoría SRS/topbar. El resultado debe identificar una fricción concreta y una intervención mínima, o cerrar la prioridad si el flujo ya está resuelto.
+
+
+## Registro de continuidad — microtarea 77 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó la experiencia de arranque con datos nuevos, la ruta inicial, el sheet de unidad y los tests existentes. No se modificó código ni se ejecutaron pruebas.
+
+### Flujo de primera visita observado en el código
+
+1. La aplicación inicia con `#view-route` y el destino Aprender seleccionado.
+2. Si no existe progreso guardado, `App.init()` carga `completedUnits` y `completedLessons` como arrays vacíos, luego renderiza el Path.
+3. El primer nodo disponible queda como unidad actual y recibe un botón visible **«EMPEZAR»**, con `aria-label` que indica la unidad y que abre sus detalles.
+4. Ese botón abre el sheet de unidad; allí se muestran descripción, progreso de lecciones y el CTA **«Empezar lección 1»**.
+5. El usuario puede iniciar la primera lección sin configurar cuenta, API key ni perfil. La navegación principal conserva Aprender como destino activo.
+
+### Cobertura existente
+
+- `tests/learning-screen-phase-4.e2e.test.cjs` crea un contexto de navegador nuevo, espera el nodo actual y verifica que existe un único botón de inicio; después lo pulsa y comprueba que abre el sheet.
+- `tests/learning-screen-phase-4.test.mjs` protege la existencia del botón y su vínculo con `openUnitSheet()`.
+- `tests/ui-redesign-phase-1.test.cjs` protege los cuatro destinos de navegación y la estructura del Path.
+- `tests/guardi-assets.test.mjs` protege el mensaje de bienvenida del Tutor y los recursos visuales; no existe una pantalla/tutorial de bienvenida obligatoria para Aprender.
+
+### Decisión UX
+
+No se justifica añadir ahora un modal, carrusel de onboarding o pantalla intermedia. El primer paso ya está contextualizado mediante el CTA «EMPEZAR» en la primera unidad y un segundo CTA explícito «Empezar lección 1» dentro del sheet. Añadir una capa más podría retrasar innecesariamente el acceso al curso, especialmente en móvil.
+
+La prioridad **Onboarding de primera visita queda cerrada sin cambio de runtime**. Como mejora futura opcional, podría reforzarse el microcopy junto al Path, pero no hay evidencia suficiente para introducirlo ahora.
+
+### Próxima microtarea
+
+**Microtarea 78 — lista de lecciones en el sheet de unidad, solo lectura:** revisar cómo `openUnitSheet()` presenta las lecciones antes y después de completar una unidad, identificar si el usuario puede anticipar el contenido de cada lección y qué pruebas protegen el flujo. No modificar el motor de lecciones, progreso, evaluaciones ni navegación. Proponer un ajuste pequeño solo si existe fricción demostrable.

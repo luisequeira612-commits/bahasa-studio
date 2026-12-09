@@ -1,3 +1,22 @@
+## 2026-12-08 — Corrección del estado alemán y audio en rama curricular
+
+- Desde la autorización posterior a la nota del 4 de diciembre, el alemán está en desarrollo curricular como borrador y no está publicado ni habilitado en `main`.
+- PR #1241 se integró en la rama borrador B2 U49–50. Su revisión detectó cuatro textos curriculares nuevos sin clip; GitHub Actions generó solo esos cuatro con Piper `de_DE-thorsten_cc0-medium`, CC0 1.0, y reutilizó 2.692 clips existentes.
+- La rama de audio B2 contiene 2.696 entradas de manifiesto, 2.696 archivos Opus y 2.696 hashes coincidentes; ocupa 168,31 MiB. La generación validó inventario, hashes y límite de tamaño.
+- Cobertura de esta rama: A1 U1–20, A2 U1–24, B1 U1–24 y B2 U1–50. Las expansiones A1/A2 y B1 U25–45 siguen separadas en PR encadenadas.
+- Esta corrección documenta el estado de ramas de desarrollo. No habilita alemán ni cambia su disponibilidad en `main`.
+
+## 2026-12-04 — Publicación italiano/francés confirmada; estado vigente de Guardi
+
+- `main` integra PR [#1205](https://github.com/luisequeira612-commits/bahasa-studio/pull/1205), commit `5eb758abad5ad35e4f736ddc384f86a6c0c9e55d`. Italiano y francés están habilitados en A1–B2, con audio pregenerado incluido; el usuario confirmó que ambos aparecen en la aplicación.
+- Cursos actualmente disponibles: portugués brasileño, indonesio, inglés estadounidense, italiano y francés, todos A1–B2. Inglés sigue sin audio según el README vigente; portugués conserva MP3. No cambiar formatos ni regenerar audio sin autorización.
+- Alemán es el siguiente curso en planificación, pero todavía no se ha iniciado. El usuario primero explicará la estructura que desea y cómo quiere utilizar BS-ADS. No crear contenido, ramas curriculares, archivos ni workflows de alemán hasta recibir ese plan y autorización.
+- Hoja de ruta estratégica: la lista objetivo futura sustituye indonesio por chino mandarín simplificado; indonesio permanece disponible en la app actual. Griego moderno queda como posible idioma adicional después de los diez objetivos.
+- Auditoría de audio confirmada en Regression [#47395214610](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/47395214610), commit `fa184b90ab0d93d95e47040a0e12fc7c711c389c`: 19.322 textos únicos esperados frente a 19.272 en el manifiesto multilingüe. Los 50 faltantes son italiano B2, unidades U38–U50, todos de tipo `exercise-answer`: U38 tiene 2; U39–U50 tienen 4 por unidad. Italiano A1, A2 y B1 no presentan faltantes; francés (3.745), EN (7.175), pt-BR (2.615) e id (2.392) coinciden. En italiano existen 3.345 entradas, archivos Opus y hashes SHA-256; faltan exactamente 50 clips y sus entradas/hash, no son archivos dañados. El exportador terminó en ~1,9 s: es una brecha de cobertura, no un congelamiento. Causa localizada: las respuestas de ejercicios de B2 U38–U50 quedaron fuera de la biblioteca generada; no regenerar nada hasta decidir el lote de reparación. PR [#1209](https://github.com/luisequeira612-commits/bahasa-studio/pull/1209) corrige una aserción de test y no resuelve esta brecha.
+- La actualización documental no modifica runtime, interfaz, currículos, archivos de audio, Service Worker, IndexedDB ni backup JSON v3.
+
+Fuentes: PR #1205 y commit `5eb758a`; confirmación del usuario en la app; Regression #47395214610; PR #1209; estado consultado el 4 dic 2026.
+
 ## 2026-12-01 — Italiano B2 completado en borrador (U1–U50)
 
 - 50/50 unidades estructuradas; cinco lecciones secuenciales por unidad, 12 candidatos léxicos y 22 ejercicios por unidad.

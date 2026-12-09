@@ -1,7 +1,7 @@
 {
   "version": 2,
   "engine": "per-language",
-  "piper_version": null,
+  "piper_version": "1.8.0",
   "voice_revisions": {
     "id": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
     "pt-BR": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",

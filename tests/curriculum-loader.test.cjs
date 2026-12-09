@@ -43,7 +43,7 @@ test('returns already loaded Indonesian curriculum without network or script inj
 
 test('rejects unavailable future language curricula instead of falling back to Indonesian silently', async () => {
     const loader = createLoader();
-    await assert.rejects(loader.load('it', 'A1'), error => String(error).includes('no está disponible'));
+    await assert.rejects(loader.load('de', 'A1'), error => String(error).includes('no está disponible'));
 });
 
 

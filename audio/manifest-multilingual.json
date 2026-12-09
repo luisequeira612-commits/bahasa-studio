@@ -19618,31 +19618,6 @@
       ]
     },
     {
-      "id": "567a9f203ef2",
-      "language": "de",
-      "locale": "de-DE",
-      "text": "Die Rückgabe ist innerhalb von vierzehn Tagen möglich.",
-      "file": "./audio/de/567a9f203ef2.opus",
-      "sources": [
-        {
-          "level": "B1",
-          "unit": "de_b1_u15",
-          "kind": "example"
-        }
-      ],
-      "voice_signature": {
-        "engine": "piper",
-        "voice": "de_DE-thorsten_cc0-medium",
-        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
-        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
-        "model_path": "onnx",
-        "lang_code": null
-      },
-      "levels": [
-        "B1"
-      ]
-    },
-    {
       "id": "56b10fa7490f",
       "language": "de",
       "locale": "de-DE",
@@ -29459,6 +29434,31 @@
       },
       "levels": [
         "A2"
+      ]
+    },
+    {
+      "id": "7ca816246b24",
+      "language": "de",
+      "locale": "de-DE",
+      "text": "Laut den Geschäftsbedingungen ist eine Rückgabe innerhalb von vierzehn Tagen möglich.",
+      "file": "./audio/de/7ca816246b24.opus",
+      "sources": [
+        {
+          "level": "B1",
+          "unit": "de_b1_u15",
+          "kind": "example"
+        }
+      ],
+      "voice_signature": {
+        "engine": "piper",
+        "voice": "de_DE-thorsten_cc0-medium",
+        "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+        "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+        "model_path": "onnx",
+        "lang_code": null
+      },
+      "levels": [
+        "B1"
       ]
     },
     {

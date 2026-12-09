@@ -950,3 +950,49 @@ Durante esta microtarea se volvió a consultar la PR #1247: permanece abierta y 
 ### Próxima microtarea
 
 **Microtarea 81:** auditoría de viabilidad de secciones plegables del Path. Revisar cómo se renderizan los bloques de ocho unidades, qué secciones podrían plegarse sin ocultar la unidad actual ni interferir con sticky banners, saltos de emergencia, navegación por nivel o accesibilidad. Solo lectura y propuesta concreta; no implementar hasta validar todos los puntos.
+
+
+## Registro de continuidad — microtarea 81 (9 dic 2026)
+
+**Estado:** auditoría de viabilidad de secciones plegables completada; solo lectura, sin cambios runtime ni pruebas ejecutadas.
+
+### Estructura y dependencias observadas
+
+- `renderCourseRoute()` crea bloques `.unit-path-section` de hasta ocho unidades. Cada bloque contiene un banner sticky y un `.unit-path-stage` con nodos, CTA y título de la unidad actual.
+- El encabezado de sección actualmente combina título/rango, progreso, botón de herramientas y barra de progreso. No hay estado expandido/plegado ni implementación de colapso encontrada.
+- La unidad actual se calcula globalmente antes de crear los bloques, priorizando el salto de emergencia pendiente; en caso contrario, la primera unidad desbloqueada no completada.
+- `selectLearningLevel()` vuelve a renderizar el Path y después llama `scrollToCurrentUnit(false)`.
+- `scrollToCurrentUnit()` busca la unidad actual y su banner para posicionarla debajo de la barra superior; el bloque que contiene la unidad actual debe permanecer expandido.
+- `updateJumpToCurrentVisibility()` localiza el nodo actual para decidir si muestra el botón flotante «Ir a mi unidad». Si se colapsa el bloque actual, el cálculo deja de representar una posición visible y la acción de salto puede quedar rota.
+- Los banners usan `position: sticky` (override móvil a 58 px) y las pruebas verifican su posición debajo de la topbar. El colapso debe conservar el banner y su botón de herramientas, no ocultar el encabezado entero.
+- El botón de herramientas debe seguir accesible también en secciones plegadas.
+- Los saltos de emergencia influyen en qué unidad se considera actual; por tanto, el bloque correspondiente debe abrirse al renderizar, incluso si no es el primer bloque.
+
+### Diseño viable para prototipo
+
+- Mantener el banner sticky visible en todos los bloques.
+- Convertir solo el control del título/rango en un botón de expansión con `aria-expanded` y `aria-controls`; conservar el botón independiente de herramientas.
+- Renderizar el bloque que contiene la unidad actual expandido; los demás bloques podrían iniciar plegados para reducir el recorrido inicial.
+- Al expandir otro bloque, no colapsar automáticamente el actual: permitir comparación/exploración sin perder la unidad en curso.
+- El contenido plegable debe contener únicamente el stage; el encabezado/progreso y el acceso a herramientas permanecen visibles.
+- Al cambiar de nivel o idioma, reconstruir el estado de expansión con la unidad actual abierta. Evitar persistencia adicional en IndexedDB/localStorage en primera iteración.
+
+### Riesgos y pruebas obligatorias antes de aprobar
+
+1. E2E 360 px: unidad actual visible y expandida al cargar; CTA y título no quedan ocultos.
+2. E2E con salto de emergencia: sección de destino expandida y `scrollToCurrentUnit()` posiciona correctamente el nodo.
+3. E2E botón flotante: al desplazarse, «Ir a mi unidad» sigue apareciendo y llevando a un nodo visible.
+4. E2E accesibilidad: botón con nombre comprensible, `aria-expanded` sincronizado y `aria-controls` apuntando al stage correcto; Enter/Espacio funcionan por semántica nativa.
+5. Sticky: encabezados de secciones sucesivas siguen quedando debajo de la topbar; el botón de herramientas conserva al menos 44 px.
+6. Regresión de cambio de nivel/idioma y navegación: el bloque actual no queda plegado después del rerender.
+7. Contenido: ninguna unidad desaparece de forma permanente; el usuario puede abrir todas las secciones.
+
+### Decisión
+
+La idea es técnicamente viable, pero aún no se implementa. Puede reducir la altura inicial visible y la longitud de desplazamiento necesaria para explorar la unidad actual, aunque no reduce la altura total del curso cuando se expanden todos los bloques. No se debe presentar como ahorro global permanente del 20–30 %.
+
+La implementación futura debe ser una microtarea aislada en rama propia, con pruebas E2E específicas y cambios limitados a markup/render del Path, CSS asociado y tests. Revisar el Service Worker solo si se crea un archivo nuevo; evitar crear archivos nuevos en esta primera iteración.
+
+### Próxima microtarea
+
+**Microtarea 82:** preparar el contrato de comportamiento y la prueba E2E para el prototipo plegable (incluyendo unidad actual, salto de emergencia, sticky y botón flotante). Antes de editar runtime, verificar si el encabezado puede recibir el botón de expansión sin romper el botón de herramientas ni el layout responsive. Presentar alcance exacto y comenzar con test primero en rama separada.

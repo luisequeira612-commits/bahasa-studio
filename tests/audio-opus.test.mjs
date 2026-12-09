@@ -18,6 +18,7 @@ function runAudioManifestExporter(output, timeoutMs = 110000) {
     const child = spawn(process.execPath, [
       path.join(root, 'scripts', 'export-audio-manifest.mjs'),
       '--all-languages',
+      '--include-german-draft',
       '--output',
       output
     ], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -229,8 +230,13 @@ test('multilingual audio manifest exactly covers every current curriculum text',
     };
     const committedByKey = indexByKey(committed, 'committed');
     const generatedByKey = indexByKey(generated, 'generated');
+    const committedOnly = [...committedByKey].filter(([key]) => !generatedByKey.has(key))
+      .map(([key, entry]) => ({ key, text: entry.text, sources: entry.sources }));
+    const generatedOnly = [...generatedByKey].filter(([key]) => !committedByKey.has(key))
+      .map(([key, entry]) => ({ key, text: entry.text, sources: entry.sources }));
     assert.equal(committedByKey.size, generatedByKey.size,
-      'the committed multilingual manifest must contain exactly the generated curriculum text inventory');
+      'the committed multilingual manifest must contain exactly the generated curriculum text inventory; ' +
+      'committed_only=' + JSON.stringify(committedOnly) + '; generated_only=' + JSON.stringify(generatedOnly));
     for (const [key, actual] of generatedByKey) {
       const expected = committedByKey.get(key);
       assert.ok(expected, 'committed multilingual manifest is missing ' + key);

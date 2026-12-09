@@ -1,3 +1,35 @@
+## 2026-12-08 — Sincronización de PR #1215 con su base B1
+
+- La base B1 tenía dos commits nuevos: el contexto correcto `Bitte!` como respuesta a gracias y el ejemplo de devolución condicionado a términos comerciales.
+- El merge normal produjo conflicto en A1 U1 porque la base añadió una pregunta MC equivalente donde #1235 restauró escucha. Se conserva la escucha y la ordenación existente de #1235, sin añadir un duplicado MC; también se conserva el ejemplo actualizado de B1 U13–U15.
+- El dispatcher Piper ahora excluye `german-*.json`; el fallo previo de ese helper se debió a que intentó interpretar un merge commit como solicitud B2.
+- Regression #48192280380 encontró el clip ausente para `Laut den Geschäftsbedingungen ist eine Rückgabe innerhalb von vierzehn Tagen möglich.` (ID `de:7ca816246b24`) y que la ordenación de A1 U1 había perdido `danke!` durante la resolución del conflicto. Se restauró la secuencia completa; Type Checks pasó.
+- Audio Actions run #48193506740 generó solo 1 clip, reutilizó los otros 2.114 y validó Opus/hashes con Piper `de_DE-thorsten_cc0-medium`, CC0 1.0. La biblioteca total queda en 165,82 MiB (<500 MiB); el inventario alemán se mantiene en 2.115 entradas tras sustituir el texto obsoleto.
+- Pendiente: repetir Regression y Type Checks sobre el head `f22d772921be5f9134bd38f61dcff6b6be390ab4`.
+- PR #1215 sigue apilada y en borrador; no publicar ni habilitar alemán en `main`.
+
+## 2026-12-08 — Alcance del dispatcher de audio seleccionado
+
+- Tras integrar #1235 en la rama B2 de borrador, el dispatcher Piper B2 se activó por el patrón amplio `docs/audio-requests/*.json` y falló porque el merge commit no contenía un archivo B2 nuevo en su diff directo.
+- Se excluyen del patrón las solicitudes `german-*.json`, que usa el workflow multilingüe y no el dispatcher de texto B2. El dispatcher conserva sus rutas para las solicitudes de B2 que sí admite.
+- La generación y la actualización de fuentes siguen limitadas a GitHub Actions; esta corrección no modifica clips ni habilita idiomas.
+
+## 2026-12-08 — PR #1235: metadatos de audio de alemán A1 U1
+
+- Sincronizada con merges normales la base `curriculum/german-b2-unit-01-03`, conservando el ejercicio de escucha `Bitte!` y el ejercicio `order` ya presente.
+- La integridad de audio detectó que el clip existente necesitaba asociarse también con `exercise-audioText` y `exercise-answer`; Actions actualizó metadatos y hashes sin generar clips. El job de audio terminó correctamente.
+- Los checks de Regression y Type Checks del commit creado por Actions quedaron `action_required` sin jobs; se marcó la PR como lista para revisión, pero no se afirma que esos checks hayan pasado.
+- PR #1235 continúa abierta y el alemán sigue limitado a ramas de borrador, sin publicarse ni habilitarse en `main`.
+
+## 2026-12-08 — Sincronización y reparación de audio B2 U1–U24
+
+- La rama de PR #1233 se sincronizó con su base mediante un merge normal y sin conflictos ni actualización forzada; commit `e2d5bd5ff7900eb8fa257be6a42c95c7093cc1f1`. La comparación posterior quedó 15 commits adelante y 0 atrás.
+- La diferencia inicial del inventario fue de seis textos obsoletos y cinco actuales sin clip, en B2 U1, U2 y U9. Tras sincronizar el currículo, GitHub Actions generó solo los cinco clips ausentes y reutilizó los otros 2.110.
+- Audio Actions run [#48186256091](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/48186256091) completó generación, Piper/Whisper y validación de tamaño. Salida: 2.115 entradas alemanas; 21.437 entradas totales; biblioteca de 165,81 MiB.
+- Verificación de inventario en la rama: 2.115 entradas en manifiesto alemán, 2.115 entradas alemanas en el manifiesto multilingüe y 2.115 SHA-256; los cinco textos esperados figuran en el manifiesto. Voz Piper `de_DE-thorsten_cc0-medium`, licencia CC0 1.0.
+- Pendiente: repetir Regression y type checks sobre el head que contiene el commit de Actions. La validación anterior al commit aún reportó el fallo de la secuencia MC en A1 U1, que depende de PR #1235.
+- Alemán permanece como borrador y no se habilita ni publica en `main`.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

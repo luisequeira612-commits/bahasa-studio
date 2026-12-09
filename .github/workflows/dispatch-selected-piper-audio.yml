@@ -6,6 +6,7 @@ on:
       - 'curriculum/**'
     paths:
       - 'docs/audio-requests/*.json'
+      - '!docs/audio-requests/german-*.json'
 
 permissions:
   actions: write

@@ -6,7 +6,7 @@ on:
       language:
         description: Idioma a regenerar (solo afecta ese idioma; motor y voz se leen de audio/tts-config.json)
         type: choice
-        options: [all, en, it, fr, pt-BR]
+        options: [all, en, it, fr, pt-BR, de]
         default: all
         required: true
       batch_size:
@@ -15,12 +15,19 @@ on:
         options: ['10', '50', '150', '200', '250', '300', '450', '600']
         default: '150'
         required: true
+  push:
+    branches:
+      - fix/german-editorial-confirmed-01
+      - fix/german-a1-u1-mc-sequence
+    paths:
+      - docs/audio-requests/german-b2-u1-24.json
+      - docs/audio-requests/german-a1-u1-listen.json
 
 permissions:
   contents: write
 
 concurrency:
-  group: guardi-configurable-audio-v3
+  group: guardi-configurable-audio-v3-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -60,8 +67,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
       - name: Generate missing multilingual audio
         env:
-          LANGUAGE: ${{ inputs.language }}
-          BATCH_SIZE: ${{ inputs.batch_size }}
+          LANGUAGE: ${{ inputs.language || 'de' }}
+          BATCH_SIZE: ${{ inputs.batch_size || '600' }}
         run: |
           echo "Límite de este lote: $BATCH_SIZE clips nuevos."
           if [[ "$GITHUB_REF_NAME" == "curriculum/german-a1-unit-01" && "$LANGUAGE" == "all" ]]; then
@@ -73,13 +80,13 @@ jobs:
             python tools/generar_audio.py --language "$LANGUAGE" --batch-size "$BATCH_SIZE"
           fi
       - name: Verify German U1 Opus files and SHA-256
-        if: inputs.language == 'de' || (inputs.language == 'all' && github.ref_name == 'curriculum/german-a1-unit-01')
+        if: github.event_name == 'push' || inputs.language == 'de' || (inputs.language == 'all' && github.ref_name == 'curriculum/german-a1-unit-01')
         run: node --test tests/german-audio-integrity.test.cjs
       - name: Test multilingual Whisper review
         run: python -m unittest discover -s tests -p 'test_multilingual_whisper_review.py'
       - name: Review generated audio with Whisper (separate report per language)
         env:
-          LANGUAGE: ${{ inputs.language }}
+          LANGUAGE: ${{ inputs.language || 'de' }}
           WHISPER_CACHE_DIR: ${{ runner.temp }}/whisper-cache
         run: |
           if [[ "$GITHUB_REF_NAME" == "curriculum/german-a1-unit-01" && "$LANGUAGE" == "all" ]]; then

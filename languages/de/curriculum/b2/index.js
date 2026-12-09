@@ -1,0 +1,20 @@
+(function(root){
+'use strict';
+root.GUARDI_CURRICULUM_MANIFESTS=root.GUARDI_CURRICULUM_MANIFESTS||{};
+root.GUARDI_CURRICULUM_MANIFESTS.de=root.GUARDI_CURRICULUM_MANIFESTS.de||{};
+root.GUARDI_CURRICULUM_MANIFESTS.de.B2=Object.freeze({
+ id:'B2',language:'de',title:'B2 — Borrador',totalUnits:24,
+ publishedUnits:Object.freeze([1]),
+ blocks:Object.freeze([
+  {id:'01-03',path:'./languages/de/curriculum/b2/units-01-03.js',units:Object.freeze([1,2,3])},
+  {id:'04-06',path:'./languages/de/curriculum/b2/units-04-06.js',units:Object.freeze([4,5,6])},
+  {id:'07-09',path:'./languages/de/curriculum/b2/units-07-09.js',units:Object.freeze([7,8,9])},
+  {id:'10-12',path:'./languages/de/curriculum/b2/units-10-12.js',units:Object.freeze([10,11,12])},
+  {id:'13-15',path:'./languages/de/curriculum/b2/units-13-15.js',units:Object.freeze([13,14,15])},
+  {id:'16-18',path:'./languages/de/curriculum/b2/units-16-18.js',units:Object.freeze([16,17,18])},
+  {id:'19-21',path:'./languages/de/curriculum/b2/units-19-21.js',units:Object.freeze([19,20,21])},
+  {id:'22-24',path:'./languages/de/curriculum/b2/units-22-24.js',units:Object.freeze([22,23,24])}
+ ]),
+ draft:true
+});
+})(typeof window!=='undefined'?window:globalThis);

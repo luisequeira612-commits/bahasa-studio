@@ -23,7 +23,7 @@ test('German A1 Opus manifest covers all 20 units with valid hashes',()=>{
   const id=crypto.createHash('sha1').update(normalize(entry.text),'utf8').digest('hex').slice(0,12);
   assert.equal(entry.id,id);
   assert.equal(entry.file,'./audio/de/'+id+'.opus');
-  assert.ok(entry.sources.some(source=>/^de_a1_u(?:[1-9]|1\d|20)$/.test(source.unit)));
+  assert.ok(entry.sources.some(source=>/^de_(?:a1_u(?:[1-9]|1[0-9]|20)|a2_u(?:[1-9]|1[0-9]|2[0-4])|b1_u(?:[1-9]|1[0-9]|2[0-4])|b2_u(?:[1-9]|1[0-9]|2[0-4]))$/.test(source.unit)));
   const file=path.join(root,entry.file.replace(/^\.\//,''));
   assert.ok(fs.existsSync(file),'missing '+entry.file);
   assert.ok(fs.statSync(file).size>0,'empty '+entry.file);

@@ -1,0 +1,40 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+function loadUnits(){const sandbox={window:{},globalThis:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','languages','de','curriculum','b2','units-10-12.js'),'utf8'),sandbox,{timeout:5000});return Array.from(sandbox.window.GUARDI_CURRICULUM_BLOCKS.de.B2['10-12'].units);}
+test('German B2 U10-U12 contain five progressive lessons and full exercise coverage',()=>{
+ const units=loadUnits();assert.deepEqual(units.map(u=>u.unitNumber),[10,11,12]);
+ for(const unit of units){
+  assert.equal(unit.vocab.length,12,unit.id);assert.equal(unit.lessons.length,5,unit.id);assert.equal(unit.exercises.length,16,unit.id);
+  assert.equal(new Set(unit.vocab.map(w=>w.id)).size,12,unit.id);
+  assert.ok(unit.vocab.every(w=>w.verification.status==='not_checked'&&w.ex&&w.exEsp),unit.id);
+  const ids=new Set(unit.vocab.map(w=>w.id)),introduced=new Set();
+  for(const lesson of unit.lessons){
+   assert.ok(lesson.title&&lesson.objective&&lesson.grammar,unit.id);assert.equal(lesson.exercises.length,12,unit.id);
+   assert.equal(new Set(lesson.exercises.map(e=>String(e.prompt).toLocaleLowerCase('de'))).size,12,unit.id+' duplicate prompts');
+   assert.deepEqual(Array.from(new Set(lesson.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
+   for(const id of lesson.vocabIds){assert.ok(ids.has(id));assert.ok(!introduced.has(id));}
+   for(const id of lesson.reviewVocabIds)assert.ok(introduced.has(id),unit.id+' reviews before introduction');
+   const available=new Set([...introduced,...lesson.vocabIds]),exercised=new Set(lesson.exercises.map(e=>e.vocabId));
+   for(const e of lesson.exercises)assert.ok(available.has(e.vocabId),unit.id+' practices before introduction');
+   for(const id of [...lesson.vocabIds,...lesson.reviewVocabIds])assert.ok(exercised.has(id),unit.id+' missing practice '+id);
+   for(const e of lesson.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3,unit.id+' duplicate MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid MC answer index');assert.equal(e.options[e.answer],unit.vocab.find(w=>w.id===e.vocabId).esp,unit.id+' incorrect MC answer key');}
+   for(const e of lesson.exercises.filter(e=>e.type==='order')){assert.notDeepEqual(e.words,e.correctOrder);assert.deepEqual([...e.words].sort(),[...e.correctOrder].sort());assert.ok(!e.prompt.includes(e.correctOrder.join(' ')));}
+   for(const e of lesson.exercises.filter(e=>e.type==='write'))assert.ok(e.prompt&&e.hint&&e.modelAnswer.split(/\s+/).length>=8,unit.id+' writing model incomplete');
+   lesson.vocabIds.forEach(id=>introduced.add(id));
+  }
+  assert.deepEqual([...introduced],Array.from(unit.vocab,w=>w.id),unit.id+' vocabulary progression');
+  for(const e of unit.exercises)assert.ok(ids.has(e.vocabId),unit.id+' review references unknown vocabulary');
+  assert.deepEqual(Array.from(new Set(unit.exercises.map(e=>e.type))).sort(),['mc','order','translate_es_target','write']);
+  for(const e of unit.exercises.filter(e=>e.type==='mc')){assert.equal(new Set(e.options).size,3,unit.id+' duplicate review MC options');assert.ok(Number.isInteger(e.answer)&&e.answer>=0&&e.answer<e.options.length,unit.id+' invalid review MC answer index');assert.equal(e.options[e.answer],unit.vocab.find(w=>w.id===e.vocabId).esp,unit.id+' incorrect review MC answer key');}
+ }
+});
+test('German B2 U10-U12 use distinct vocabulary IDs and expected coverage',()=>{
+ const units=loadUnits(),ids=units.flatMap(u=>u.vocab.map(w=>w.id));assert.equal(new Set(ids).size,36);
+ assert.equal(units.reduce((n,u)=>n+u.lessons.length,0),15);
+ assert.equal(units.reduce((n,u)=>n+u.lessons.reduce((m,l)=>m+l.exercises.length,0),0),180);
+ assert.equal(units.reduce((n,u)=>n+u.exercises.length,0),48);
+});

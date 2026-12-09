@@ -61,10 +61,10 @@ mc(u[7].id,'¿Qué expresión comunica agradecimiento?',['danke','nein','bitte']
 tr(u[7].id,'Traduce «gracias».','danke'),
 fill(u[7].id,'Completa: Danke ___.','schön'),
 mc(u[8].id,'¿Qué significa bitte en la petición «por favor»?',['sí','por favor','adiós'],1),
-mc(u[8].id,'¿Qué puedes responder a «Danke»?',['Bitte!','Gute Nacht!','Tschüss!'],0),
+listen(u[8].id,'Escucha y escribe la respuesta cortés a «Danke».','Bitte!'),
+order(u[9].id,'Ordena una respuesta afirmativa seguida de un agradecimiento.',['danke!','Ja,'],['Ja,','danke!']),
 mc(u[9].id,'¿Qué palabra significa «sí»?',['nein','ja','danke'],1),
 mc(u[10].id,'¿Qué palabra significa «no»?',['ja','bitte','nein'],2),
-order(u[9].id,'Ordena una respuesta afirmativa seguida de un agradecimiento.',['danke!','Ja,'],['Ja,','danke!']),
 listen(u[5].id,'Escucha y escribe la despedida informal.','Tschüss, bis morgen!'),
 write(u[6].id,'Escribe una despedida neutra o formal.','Utiliza la expresión apropiada para una situación formal.','Auf Wiedersehen!')
 ]),

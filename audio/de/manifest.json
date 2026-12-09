@@ -8315,6 +8315,16 @@
         "level": "A1",
         "unit": "de_a1_u1",
         "kind": "example"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-audioText"
+      },
+      {
+        "level": "A1",
+        "unit": "de_a1_u1",
+        "kind": "exercise-answer"
       }
     ],
     "voice_signature": {

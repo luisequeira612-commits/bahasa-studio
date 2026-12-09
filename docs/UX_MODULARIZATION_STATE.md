@@ -326,3 +326,43 @@ La futura extracción debe ser incremental: primero aislar la presentación resp
 ### Próxima microtarea
 
 **Microtarea 64 — solo lectura:** rastrear todas las referencias a `updateTopbarChipSpacing()`, `applyTopbarChipLabels()` y los IDs de topbar para confirmar si existen consumidores adicionales fuera de los puntos ya revisados. No editar código ni CSS.
+
+
+## Registro de continuidad — microtarea 64 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se buscaron referencias a los métodos de topbar y a sus IDs en `index.html`, otros archivos fuente y pruebas del repositorio. No se modificó código ni CSS.
+
+### Referencias de producción confirmadas
+
+- `updateTopbarChipSpacing()`: solo aparece en su definición y en una llamada dentro de `App.init()`.
+- `applyTopbarChipLabels()`: aparece en su definición, en el callback responsive de `updateTopbarChipSpacing()` y en `App.updateStudyDashboard()`.
+- `studyStreakText` y `studyDailyXpText`: se declaran en el markup y se consultan en las funciones de formato y dashboard; no se identificaron consumidores adicionales de producción.
+- `studyLanguageTrigger`: además del controlador principal, tiene un consumidor externo en `audio-engine.js` (`localizeCourseLabels()`), que actualiza su `aria-label`. Este es un contrato adicional que una extracción debe preservar.
+- `studyLanguageFlag`: se actualiza desde `App.renderStudyLanguageSelector()` y `App.renderCourseRoute()`.
+- `learningLevelTrigger` y los nodos `levelProgressRing`, `levelProgressPercent` y `levelProgressLevel`: su actualización de producción se concentra en `App.renderCourseRoute()`, además de la apertura del selector de nivel.
+- No se encontró una segunda implementación de `updateTopbarChipSpacing()` ni de `applyTopbarChipLabels()` en otros archivos fuente.
+
+### Contratos de pruebas detectados
+
+Las pruebas existentes dependen directamente del markup y de los IDs; por tanto, no son selectores internos prescindibles:
+
+- `tests/learning-screen-phase-4.test.mjs`: comprueba atributos accesibles y el cálculo/representación del progreso.
+- `tests/learning-screen-phase-4.e2e.test.cjs`: comprueba visibilidad, etiqueta accesible, bandera, apertura de selector y persistencia del idioma mostrado.
+- `tests/learning-screen-phase-5b.e2e.test.cjs`: comprueba dimensiones, texto de racha/XP, nivel, foco tras cerrar el selector y presentación responsive.
+- `tests/ui-redesign-phase-1.test.cjs`: comprueba existencia de los nodos y contratos ARIA.
+- `tests/xp-rewards.test.cjs` y `tests/browser-e2e.test.cjs`: comprueban texto XP, racha y atributos del progreso.
+- `tests/language-manager.test.cjs`: comprueba la ubicación del selector, sus relaciones ARIA y la actualización del progreso.
+
+### Implicación para la extracción
+
+La API candidata `window.GuardiTopbar` debe coordinarse también con `audio-engine.js`: no puede asumir que es el único escritor de `aria-label` en el botón de idioma. La extracción no debe cambiar IDs, mover el selector de vista, eliminar nodos ni modificar la semántica de foco/accesibilidad sin actualizar y ejecutar las pruebas pertinentes.
+
+No se ejecutaron pruebas en esta microtarea; solo se inspeccionaron sus contratos en el código fuente.
+
+### Decisión
+
+La extracción de presentación responsive sigue siendo la candidata de menor riesgo, pero aún no debe implementarse. Antes se necesita definir qué función será la única responsable de cada atributo accesible, especialmente el `aria-label` de `studyLanguageTrigger`, y cómo convivirá con `AudioEngine.localizeCourseLabels()`.
+
+### Próxima microtarea
+
+**Microtarea 65 — solo lectura:** inspeccionar el flujo de cambio de idioma y el ciclo de vida de `AudioEngine.localizeCourseLabels()` para documentar cuándo escribe el `aria-label` del selector y establecer una regla de propiedad sin modificar comportamiento.

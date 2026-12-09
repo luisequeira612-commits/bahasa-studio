@@ -1,3 +1,8 @@
+## Estado operativo — continuación 2026-12-09
+
+- PR #1223 se sincronizó mediante merge normal con la base actual #1222. Su fallo previo de audio `de:7932b3d2c99d` precedía a la corrección de fuentes `Bitte!`; el nuevo head debe volver a validarse. No generar audio: la solicitud heredada espera 0 clips nuevos.
+- PR #1227 (B2 U34–U50) también está sincronizada con #1226; sus checks de Regression/audio/typecheck están pendientes. Abiertas: 20.
+
 ## 2026-12-08 — Dispatcher de audio dentro de PR #1234
 
 - El merge de una solicitud de metadatos alemana al bloque B1 también podría activar el dispatcher Piper diseñado solo para solicitudes B2.

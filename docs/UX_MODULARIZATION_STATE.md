@@ -85,7 +85,7 @@ Esta propuesta no significa que el archivo ya exista ni que la extracción esté
 
 En la consulta de PRs abiertas del 9 dic 2026 se observaron varias ramas curriculares y de audio. En particular:
 
-- PR #1204 sigue abierta y en draft; modifica `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `MEMORY.md` y `docs/WORK_STATE.md`, entre otros. Su diff es extraordinariamente amplio y su estado debe investigarse antes de editar los archivos compartidos.
+- En la auditoría inicial, PR #1204 seguía abierta y en draft. **Estado actualizado en la microtarea 60:** fue cerrada sin fusionarse el 9 dic 2026; ya no bloquea por sí misma cambios sobre `index.html` o `service-worker.js`. Aun así, hay que revisar el HEAD actual antes de extraer código.
 - PR #1177 y #1166 siguen abiertas y modifican `docs/WORK_STATE.md`.
 - PR #1207, #1214, #1222 y #1225 siguen abiertas y modifican `MEMORY.md`.
 - Por tanto, esta documentación se prepara en un archivo independiente para no competir con esas ramas. No se deben editar ahora `MEMORY.md` ni `docs/WORK_STATE.md` desde una rama paralela mientras esas PRs sigan activas.
@@ -166,7 +166,7 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 | #1213 | `.github/workflows/regression.yml` | Alemán A2; apilada sobre la rama de publicación it/fr. |
 | #1207 | `MEMORY.md` | Correcciones de referencias y opciones de PT-BR. |
 | #1206 | Ninguno de los archivos objetivo UX | Publicación it/fr; revisar estado antes de cualquier trabajo futuro relacionado con esos cursos. |
-| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | Riesgo directo para la modularización: 1.139 archivos; además modifica audio, currículos y tests. Sigue abierta y draft. |
+| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | En el momento de la auditoría inicial: 1.139 archivos. Fue cerrada sin fusionarse el 9 dic 2026; ver microtarea 60. |
 | #1200 | Ninguno de los archivos objetivo UX | Expansión de lecciones PT-BR A2–B2. |
 | #1177 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U39–40; PR curricular abierta. |
 | #1166 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U29–30; PR curricular abierta. |
@@ -194,4 +194,27 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 
 ### Próxima microtarea
 
-**Microtarea 60 — solo lectura:** revisar el estado actual de #1204 (checks, revisiones, comentarios y si cambió su diff) y confirmar si sigue siendo el bloqueo para `index.html` y `service-worker.js`. No editar archivos ni intervenir en la PR. Después, decidir si la siguiente extracción segura puede limitarse a CSS/JS independiente de pantallas, sin tocar el HTML principal.
+**Microtarea 60:** completada; ver el registro actualizado al final del documento. La siguiente microtarea es la 61.
+
+
+## Registro de continuidad — microtarea 60 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. No se modificó código de la aplicación ni se intervino en PR ajenas.
+
+### Estado actual verificado
+
+- PR abiertas: **0** en la consulta del 9 dic 2026.
+- PR #1245 (este documento): fusionada en `main`; el archivo de continuidad está disponible en la rama principal.
+- PR #1204 (`release/italian-french-courses-20261203`): cerrada el 9 dic 2026 **sin fusionarse**. No tiene revisiones ni comentarios de issue/review registrados. Por tanto, ya no es un bloqueo activo para `index.html` ni `service-worker.js`.
+- PR #1206: cerrada sin fusionarse; su diff tocaba solo `README.md`, `language-manager.js` y dos pruebas.
+- PR #1205: fusionada; habilitó italiano y francés con audio incluido. PR #1208 también está fusionada y corresponde a CI de generación de audio.
+- `index.html` en `main`: 1.984.544 caracteres; no contiene una integración de `GuardiTopbar` ni se encontró el módulo `ui/topbar.js` en el archivo.
+- `styles.css` y `service-worker.js` existen en `main`. Sus estados actuales deben tratarse como base nueva; la auditoría de PR abiertas anterior ya no describe el estado actual.
+
+### Conclusión
+
+La antigua restricción por #1204 queda retirada porque la PR fue cerrada sin merge. Esto **no autoriza todavía una extracción de código**: antes hay que inspeccionar el HTML y CSS actuales, localizar el bloque topbar y sus dependencias, y verificar cómo se cargan scripts y assets offline. La primera extracción sigue siendo candidata, no una decisión de implementación.
+
+### Próxima microtarea
+
+**Microtarea 61 — solo lectura:** inspeccionar únicamente la topbar actual en `index.html` y los selectores/reglas relevantes de `styles.css`. Identificar límites del markup, dependencias JS, estilos y accesibilidad. No editar código, no cambiar el Service Worker y no tocar motores, currículos ni audio.

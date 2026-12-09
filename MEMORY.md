@@ -1,3 +1,10 @@
+## 2026-12-08 — Sincronización de PR #1215 con su base B1
+
+- La base B1 tenía dos commits nuevos: el contexto correcto `Bitte!` como respuesta a gracias y el ejemplo de devolución condicionado a términos comerciales.
+- El merge normal produjo conflicto en A1 U1 porque la base añadió una pregunta MC equivalente donde #1235 restauró escucha. Se conserva la escucha y la ordenación existente de #1235, sin añadir un duplicado MC; también se conserva el ejemplo actualizado de B1 U13–U15.
+- El dispatcher Piper ahora excluye `german-*.json`; el fallo previo de ese helper se debió a que intentó interpretar un merge commit como solicitud B2. Regression y Type Checks del nuevo head quedan pendientes.
+- PR #1215 sigue apilada y en borrador; no publicar ni habilitar alemán en `main`.
+
 ## 2026-12-08 — Alcance del dispatcher de audio seleccionado
 
 - Tras integrar #1235 en la rama B2 de borrador, el dispatcher Piper B2 se activó por el patrón amplio `docs/audio-requests/*.json` y falló porque el merge commit no contenía un archivo B2 nuevo en su diff directo.

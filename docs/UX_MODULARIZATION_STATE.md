@@ -215,3 +215,5 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 **Verificación:** pendiente de ejecutar E2E/CI. No declarar esta microtarea terminada hasta que el test nuevo y la regresión aplicable pasen. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
 
 **Coordinación:** #1247 fue fusionada con squash; commit `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`. La consulta posterior mostró #1246 como única PR abierta; no se fusiona ni cierra sin autorización.
+
+- Se añadió un paso explícito en `.github/workflows/regression.yml` para ejecutar `tests/learning-path-collapsible-sections.e2e.test.cjs`. Antes de este cambio, el workflow no incluía ese archivo; por tanto, los checks verdes de #1246 no habían ejecutado el contrato nuevo.

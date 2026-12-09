@@ -1129,3 +1129,32 @@ Las pruebas nuevas son un contrato test-first y todavía no están verdes. No se
 ### Nota de coordinación con PR abierta #1247
 
 Se inspeccionó el diff de #1247. Su cambio en `index.html` se limita al contenedor de controles SRS y a la actualización de `App.updateSrsView()`; también añade una prueba en `tests/vocabulary-review.e2e.test.cjs`. No toca el render del Path ni el test nuevo de secciones plegables. Aun así, como #1247 y la futura microtarea 83 comparten el archivo grande `index.html`, no editar ese archivo en paralelo. Antes de microtarea 83, esperar a que #1247 se integre/cierre o coordinar explícitamente una base actualizada; después volver a inspeccionar el diff y aplicar el cambio mínimo sobre la versión más reciente.
+
+
+### Microtarea 83 — preparación de implementación y bloqueo de concurrencia
+
+Inspección adicional de `index.html` en la rama documental:
+
+- `App.renderCourseRoute()` calcula `currentUnit` antes del bucle que genera secciones de ocho unidades.
+- Cada sección se construye con `.unit-path-section`, un banner `.unit-path-section-banner` y un stage `.unit-path-stage`; el stage se agrega al final mediante `section.appendChild(stage)`.
+- El encabezado actual se crea con `section.innerHTML`; el botón `.unit-tools-trigger` es hermano de los elementos del encabezado y el progreso.
+- Los nodos tienen 56×56 px; el paso vertical se calcula con `nodeStep = nodeDiameter + 18`. No cambiar estas dimensiones en la microtarea 83.
+- La unidad actual se deriva primero del salto de emergencia `bahasaStudioUnitSkipId` y luego de la primera unidad desbloqueada no completada. Por ello, el índice de la sección actual debe calcularse a partir de `currentUnit.id` y del bloque `units` que se está renderizando; nunca asumir que la primera sección es la actual.
+- `App.scrollToCurrentUnit(smooth = true)` y `App.updateJumpToCurrentVisibility()` ya existen. La sección actual debe iniciar expandida en cada render para que ambos métodos midan un nodo visible; no hace falta modificar el algoritmo de scroll salvo que las pruebas demuestren un fallo.
+
+#### Implementación mínima prevista cuando se libere index.html
+
+1. Generar un ID estable y único por sección/render para cada `.unit-path-stage`.
+2. En el encabezado, añadir un `button.unit-section-toggle` accesible que controle el stage con `aria-controls` y `aria-expanded`; conservar el título, rango, contador y barra de progreso.
+3. Mantener `.unit-tools-trigger` como botón hermano, nunca anidado dentro del disclosure.
+4. Marcar la sección que contiene `currentUnit` como expandida; marcar las demás como plegadas inicialmente. No cerrar automáticamente otras secciones al abrir una.
+5. Para la sección actual, exponer `aria-disabled="true"` y rechazar el colapso en el manejador; no usar el atributo HTML `disabled`, para que el motivo pueda explicarse a tecnologías de asistencia.
+6. Cambiar solo la visibilidad del stage con el atributo `hidden`; añadir una regla CSS explícita `.unit-path-stage[hidden] { display: none !important; }` si el CSS existente sobreescribe el comportamiento nativo de `hidden`.
+7. Mantener el comportamiento de expansión transitorio por render; no persistirlo en localStorage/IndexedDB en esta primera versión.
+8. Verificar que secciones de lecciones personalizadas IA, placeholders B2 y banners sticky no reciban accidentalmente el comportamiento de las secciones oficiales si no forman parte del contrato.
+
+#### Bloqueo antes de editar
+
+Al 9 dic 2026, PR #1247 sigue abierta y en draft. Su diff toca `index.html` y `tests/vocabulary-review.e2e.test.cjs`; aunque el cambio de `index.html` se limita al dashboard SRS, editar el mismo archivo grande en paralelo aumenta el riesgo de conflicto y de sobrescribir cambios. Por la regla del proyecto de ramas pequeñas basadas en main actualizado, **no iniciar la modificación de runtime de la microtarea 83 hasta que #1247 se integre/cierre y se vuelva a inspeccionar main y las PR abiertas**. No crear una rama dependiente de la rama de otra PR ni asumir que #1247 ya está integrada.
+
+La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima acción: revisar estado de #1247; si está integrada, actualizar la rama de trabajo desde main y aplicar solo el cambio de markup/render/CSS descrito arriba. Si sigue abierta, continuar únicamente con inspección o tareas aisladas que no requieran `index.html`.

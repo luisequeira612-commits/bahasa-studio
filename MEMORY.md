@@ -1,3 +1,10 @@
+## Estado operativo — 2026-12-09
+
+- PR #1228 se integró en la rama borrador #1227; la pila B2 ahora contiene U34–U50. #1227 se sincroniza por merge normal con la base U31–U33 (#1226); cobertura exigida: audio B2 U1–U50.
+- Audio alemán verificado en el último inventario completo: 2.696 entradas/Opus/hashes; biblioteca 168,31 MiB. No regenerar salvo faltantes demostrados.
+- CI del nuevo head #1227 pendiente. #1223 necesita sincronizarse con la base actualizada que ya incluye el refresh de fuentes `Bitte!`; su fallo registrado es de un head previo.
+- Abiertas: 20. Mantener alemán en ramas borrador y no habilitarlo en `main`.
+
 ## 2026-12-08 — Sincronización de PR #1229 con B2 U37–U39
 
 - La base estaba tres commits adelante: actualiza U37–U39 con balance de respuestas MC, unicidad léxica y una sustitución de vocabulario duplicado (`Auftragsvergabe` → `Zugänglichkeit`).

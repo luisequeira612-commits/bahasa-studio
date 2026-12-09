@@ -195,3 +195,23 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 ### Próxima microtarea
 
 **Microtarea 60 — solo lectura:** revisar el estado actual de #1204 (checks, revisiones, comentarios y si cambió su diff) y confirmar si sigue siendo el bloqueo para `index.html` y `service-worker.js`. No editar archivos ni intervenir en la PR. Después, decidir si la siguiente extracción segura puede limitarse a CSS/JS independiente de pantallas, sin tocar el HTML principal.
+
+
+## Microtarea 83 — implementación del Path plegable (9 dic 2026)
+
+**Estado:** implementación inicial preparada en rama nueva desde el `main` actualizado tras fusionar #1247.
+
+- Base: `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753` (merge de #1247).
+- Rama: `feat/guardi-collapsible-learning-path-20261209`.
+- Archivos: `index.html`, `styles.css`, `tests/learning-path-collapsible-sections.e2e.test.cjs` y este documento.
+- El banner y el botón de herramientas permanecen visibles; solo se oculta el stage.
+- La sección que contiene `currentUnit` inicia abierta y no admite colapso; las demás inician cerradas y se pueden abrir/cerrar independientemente.
+- El botón disclosure expone `aria-expanded`, `aria-controls`, nombre accesible con sección/rango y `aria-disabled=true` para la sección actual. Enter y Espacio usan la activación nativa de button.
+- El ID del stage deriva del nivel y número de sección. No se añade persistencia local.
+- Si no hay unidad actual (por ejemplo, nivel completado), la primera sección inicia abierta pero sigue siendo plegable.
+- Se mantienen intactos el cálculo de `currentUnit`, los nodos de 56 px, el salto de emergencia, las herramientas, la navegación y el algoritmo de scroll.
+- Se añade regla CSS explícita para que `hidden` no sea anulado por estilos de layout.
+
+**Verificación:** pendiente de ejecutar E2E/CI. No declarar esta microtarea terminada hasta que el test nuevo y la regresión aplicable pasen. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
+
+**Coordinación:** #1247 fue fusionada con squash; commit `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`. La consulta posterior mostró #1246 como única PR abierta; no se fusiona ni cierra sin autorización.

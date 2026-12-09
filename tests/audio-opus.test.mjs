@@ -230,8 +230,11 @@ test('multilingual audio manifest exactly covers every current curriculum text',
     };
     const committedByKey = indexByKey(committed, 'committed');
     const generatedByKey = indexByKey(generated, 'generated');
+    const committedOnly = [...committedByKey.keys()].filter((key) => !generatedByKey.has(key));
+    const generatedOnly = [...generatedByKey.keys()].filter((key) => !committedByKey.has(key));
     assert.equal(committedByKey.size, generatedByKey.size,
-      'the committed multilingual manifest must contain exactly the generated curriculum text inventory');
+      'the committed multilingual manifest must contain exactly the generated curriculum text inventory; ' +
+      'committed-only keys: ' + committedOnly.join(', ') + '; generated-only keys: ' + generatedOnly.join(', '));
     for (const [key, actual] of generatedByKey) {
       const expected = committedByKey.get(key);
       assert.ok(expected, 'committed multilingual manifest is missing ' + key);

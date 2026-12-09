@@ -6,6 +6,7 @@ on:
       - 'curriculum/**'
     paths:
       - 'docs/audio-requests/*.json'
+      - '!docs/audio-requests/german-*.json'
 
 permissions:
   actions: write
@@ -39,6 +40,11 @@ jobs:
             .map((path) => path.trim())
             .filter((path) => path.startsWith('docs/audio-requests/') && path.endsWith('.json')))];
           if (changed.length !== 1) throw new Error('Expected exactly one changed audio request JSON file; got: ' + changed.join(', '));
+          if (changed[0] === 'docs/audio-requests/german-b2-full.json') {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=true\n');
+            console.log('Full-library request is handled by Generate multilingual Guardi audio; skipping selected-Piper dispatch.');
+            process.exit(0);
+          }
           const request = JSON.parse(fs.readFileSync(changed[0], 'utf8'));
           if (request.engine !== 'piper' || request.level !== 'B2' || !Array.isArray(request.texts) || request.texts.length === 0) {
             throw new Error('Audio request must specify engine=piper, level=B2 and a non-empty texts array.');
@@ -56,6 +62,7 @@ jobs:
           NODE
 
       - name: Dispatch selected Piper production generation
+        if: steps.selection.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IDS: ${{ steps.selection.outputs.ids }}

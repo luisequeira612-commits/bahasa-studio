@@ -1,3 +1,31 @@
+## 2026-12-08 — Sincronización de PR #1229 con B2 U37–U39
+
+- La base estaba tres commits adelante: actualiza U37–U39 con balance de respuestas MC, unicidad léxica y una sustitución de vocabulario duplicado (`Auftragsvergabe` → `Zugänglichkeit`).
+- Se resolvió el conflicto U28–U30 conservando la aserción forward-compatible y la cobertura de audio para las 50 unidades B2. Se aceptaron las pruebas de MC y el cambio léxico de la base.
+- Audio Actions run #48194135625 confirmó el inventario en B2 U1–50: generó solo 1 clip para el texto incorporado, reutilizó 2.695 y validó Piper `de_DE-thorsten_cc0-medium` CC0 1.0. El manifiesto alemán conserva 2.696 entradas; biblioteca total 168,31 MiB (<500 MiB).
+- Regression y Type Checks del head final quedan pendientes.
+- PR #1229 sigue apilada y en borrador; alemán no se publica ni habilita en `main`.
+
+## 2026-12-08 — PR #1230 ampliada y sincronizada con B2 U40–U42
+
+- PR #1231, con U46–U50 y audio verificado, se integró en la rama `curriculum/german-b2-unit-43-45-r1`, que ahora contiene B2 U43–U50.
+- La base U40–U42 estaba un commit adelante con una prueba forward-compatible para U28–U30. Se sincronizó mediante merge normal; el conflicto se resolvió conservando el test tolerante y exigiendo audio completo para las 50 unidades.
+- El merge también activó el dispatcher Piper por un archivo de solicitud alemán que no corresponde a su esquema B2. El filtro se ajusta para excluir `german-*.json`; no se debilitan los checks del audio.
+- CI del head combinado queda pendiente. Alemán sigue sin habilitarse ni publicarse en `main`.
+
+## 2026-12-08 — Sincronización de PR #1231 con la base B2 U43–U45
+
+- La rama `curriculum/german-b2-unit-46-48-r1` estaba un commit detrás. El commit de base solo actualizaba el test B2 U28–U30 para no fijar el total a 30 unidades.
+- Se resolvió el conflicto conservando el chequeo tolerante de bloques y actualizando la cobertura esperada a las 50 unidades B2 con audio; `audioBlocks` debe seguir todos los bloques de la rama completa.
+- Sincronización mediante merge normal; no se usó force push. CI nuevo pendiente. La rama sigue siendo borrador alemán y no se publica en `main`.
+
+## 2026-12-08 — Audio alemán actualizado en la rama draft B2
+
+- PR #1241 quedó integrada en `curriculum/german-b2-unit-49-50-r1`. La biblioteca cubre el alcance curricular de esa rama: A1 U1–U20, A2 U1–U24, B1 U1–U24 y B2 U1–U50.
+- Al sincronizar B2 U46–U48 desde su base, Actions generó solo 4 clips alemanes ausentes y reutilizó 2.692. Verificó manifiesto, Opus y SHA-256: 2.696/2.696; biblioteca total 168,31 MiB. Voz Piper `de_DE-thorsten_cc0-medium`, CC0 1.0.
+- B1 U25–U45 y la propuesta paralela de ampliar A1/A2 todavía no están en esta rama de audio; resolver su dependencia curricular antes de generar cualquier delta adicional.
+- Alemán sigue `available:false`, en borrador y sin publicar en `main`; requiere autorización específica para habilitarlo.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

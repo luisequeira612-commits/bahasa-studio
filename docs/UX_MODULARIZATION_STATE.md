@@ -479,3 +479,39 @@ La futura extracción se limita a presentación responsive y aplicación de valo
 ### Próxima microtarea
 
 **Microtarea 68 — solo lectura:** revisar los selectores CSS de anillo, botón de nivel y métricas responsive, identificar reglas duplicadas/sobrescritas entre `styles.css` y los overrides inline, y delimitar un primer bloque CSS extraíble sin alterar la cascada. No editar estilos.
+
+
+## Registro de continuidad — microtarea 68 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se compararon los selectores topbar en `styles.css` y el bloque inline `<style id="learning-phase-5b-overrides">` de `index.html`. No se modificaron estilos ni se ejecutaron pruebas.
+
+### Hallazgos de cascada
+
+1. **Primera capa en `styles.css` (Fase 1):** define `.app-topbar` (min-height 58px, padding 8px 14px, gap 10px), `.app-topbar .logo`, `.topbar-metrics` (gap 9px), racha/XP y un `.daily-goal-ring` de 36px. El breakpoint `max-width:360px` cambia padding, tipografía y tamaño del anillo diario.
+2. **Segunda capa en `styles.css`:** redefine parcialmente `.app-topbar`, logo y métricas; añade `.topbar-chip`, `.level-progress-wrap`, `.level-progress-ring`, su interior y `.level-progress-level`. El breakpoint `max-width:380px` reduce gaps, tipografía, chips y anillo de nivel.
+3. **Capa posterior inline en `index.html`:** `learning-phase-5b-overrides` vuelve a definir color/fondo de topbar, geometría y colores del botón de nivel, anillo y texto interior. También contiene varias reglas `max-width:380px` que vuelven a cambiar padding, gap, tamaños, flexibilidad, truncado y distribución de métricas.
+4. El bloque inline no es exclusivamente de topbar: también contiene reglas de otras partes del camino de aprendizaje, hojas y controles. No debe moverse completo como una unidad.
+5. Hay valores que se pisan de forma material: el anillo de nivel pasa de 36px en `styles.css` a 28px inline; su interior pasa de 27px a 21px. En móvil, las reglas de `max-width:380px` de ambas capas y las reglas inline posteriores vuelven a modificar tamaños y espacios. La cascada final depende del orden y especificidad, no solo del primer valor declarado.
+6. La regla de `max-width:360px` de Fase 1 afecta también `.app-topbar` y `.topbar-metrics`; luego hay reglas `max-width:380px` en la capa de topbar y en el bloque inline. No consolidar breakpoints sin comparar visualmente 360px, 380px y anchos superiores.
+
+### Delimitación del primer bloque extraíble
+
+**No está listo para extraerse directamente.** El candidato más pequeño y coherente para una futura extracción es el conjunto de reglas de presentación de topbar de la segunda capa de `styles.css`:
+- `.brand-mark`
+- `.app-topbar` y `.app-topbar .logo`
+- `.topbar-metrics`, `.topbar-chip` y su icono
+- `.level-progress-wrap`, `.level-progress-ring`, interior y etiqueta
+- su media query `max-width:380px`
+
+Pero primero hay que resolver explícitamente las anulaciones del bloque inline para esos mismos selectores y determinar qué reglas antiguas de Fase 1 siguen siendo necesarias. No mover el bloque inline completo ni borrar reglas aparentemente duplicadas sin una matriz de valores finales por ancho.
+
+### Decisión y límites
+
+- La topbar tiene al menos tres capas de estilo activas; la segunda y la inline se solapan de forma directa.
+- No cambiar ahora CSS, HTML, orden de carga, breakpoints, colores ni dimensiones.
+- Antes de extraer, elaborar una matriz de cascada para 360px, 380px y escritorio, y revisar el markup real de los botones para no confundir `.level-progress-wrap` con `.level-progress-trigger` ni el anillo diario con el anillo del nivel.
+- Mantener el CSS en `styles.css`; no crear una hoja nueva ni añadir dependencias.
+
+### Próxima microtarea
+
+**Microtarea 69 — solo lectura:** inspeccionar el markup exacto de topbar y contrastarlo con las reglas inline y externas para elaborar la matriz de cascada (360px, 380px y escritorio). Identificar reglas activas, anuladas y reglas de otros componentes que comparten el bloque inline. No editar archivos.

@@ -747,3 +747,35 @@ La propuesta `ui/topbar.js` sigue sin implementarse. No se cambió `index.html`,
 ### Próxima microtarea
 
 **Microtarea 74 — solo lectura, nueva prioridad P0:** inspeccionar únicamente el estado actual de la vista Repasar cuando no hay revisiones pendientes. Determinar qué ve el usuario, qué acción principal ofrece y qué pruebas ya protegen ese estado. No tocar motores SRS, datos de revisión, navegación ni código. La meta es decidir si existe una mejora UX concreta y pequeña, no reabrir la auditoría de topbar.
+
+## Registro de continuidad — microtarea 74 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el markup de `#view-srs`, `App.updateSrsView()`, `App.renderAdaptiveRecommendation()` y las pruebas SRS/adaptativas relacionadas. No se modificó código ni se ejecutaron pruebas.
+
+### Hallazgo UX concreto
+
+- El dashboard SRS mantiene visibles el selector `#srsSessionSize` y el botón `#startSrsBtn` («Repasar ahora»), incluso cuando `due.length === 0`.
+- `SRSEngine.startSession()` detecta que la cola está vacía, muestra un `alert()` («¡Todo al día! No hay palabras pendientes para repasar…») y retorna sin iniciar sesión.
+- `App.updateSrsView()` ya conoce el número exacto de tarjetas pendientes y actualiza `#srsCountText`; por tanto, la presentación de controles puede adaptarse al estado sin modificar el motor SRS, su cola ni el almacenamiento.
+- El contenedor `#adaptiveRecommendation` ya contempla el estado `dueCount === 0` y crea un mensaje de «Todo al día» con ilustración. **Matiz importante:** las reglas CSS ocultan esa ilustración/mensaje cuando la tarjeta contiene un botón de recomendación accionable. En ese caso la recomendación de continuar aprendiendo puede ocupar correctamente el primer plano.
+- La navegación y la recomendación de siguiente lección son flujos existentes; no deben cambiarse en esta mejora.
+
+### Cobertura de pruebas encontrada
+
+- `tests/adaptive-learning.test.cjs` comprueba el comportamiento del mensaje/ilustración y la separación de recomendaciones; también protege que el resumen compacto de repaso en Aprender se oculte cuando no hay revisiones pendientes.
+- `tests/vocabulary-review.e2e.test.cjs` cubre colas con tarjetas pendientes, inicio/abandono de sesión, límites de tarjetas, reintentos y aislamiento por idioma. En los casos revisados no cubre la interacción de `#startSrsBtn` con cero tarjetas.
+- No se encontró una prueba que compruebe que el selector y el botón del dashboard SRS se ocultan/deshabilitan cuando no hay tarjetas pendientes, ni que pulsar el botón vacío no produzca una alerta redundante.
+
+### Decisión y alcance propuesto
+
+La mejora pequeña es sincronizar los controles de sesión con el contador:
+1. Cuando hay tarjetas pendientes, mantener selector y botón exactamente como hoy.
+2. Cuando no hay tarjetas pendientes, ocultar o deshabilitar los controles que no tienen una acción posible; mantener visible la recomendación de siguiente paso si existe.
+3. No llamar al motor ni mostrar una alerta al usuario desde un botón que la interfaz presenta como no disponible.
+4. No modificar el algoritmo SM-2, `getDueItems()`, datos SRS, backups, navegación ni recomendaciones de Aprender.
+
+La opción preferida para la siguiente microtarea es agrupar visualmente selector y botón en un contenedor controlable, con estado accesible coherente, y verificar ambos estados con una prueba E2E. Antes de editar, revisar el init de `updateSrsView()` y el test harness ya existente para elegir el cambio mínimo. Archivos candidatos: `index.html` y `tests/vocabulary-review.e2e.test.cjs`; `tests/adaptive-learning.test.cjs` solo si hace falta proteger el contrato de markup. No tocar motores ni CSS salvo que el diff demuestre que es imprescindible.
+
+### Próxima microtarea
+
+**Microtarea 75 — implementación pequeña, sujeta a revisión del init:** hacer que los controles de sesión del dashboard SRS solo estén disponibles cuando existan tarjetas pendientes, conservando el CTA de siguiente paso y los contratos actuales. Primero comprobar el ciclo de actualización inicial; después modificar únicamente los archivos imprescindibles y añadir una prueba E2E para cero tarjetas y otra para una cola con tarjetas. No tocar motores, SRS persistente, navegación ni Service Worker.

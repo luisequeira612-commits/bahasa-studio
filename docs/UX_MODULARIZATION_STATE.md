@@ -599,3 +599,55 @@ Los IDs del header tienen usos funcionales, no solo visuales:
 ### Próxima microtarea
 
 **Microtarea 71 — solo lectura:** inspeccionar `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()` completas, con sus listeners y dependencias, para separar qué es formato/presentación de lo que es estado/accesibilidad. Proponer el contrato mínimo de una futura API sin implementarla. No editar código.
+
+
+## Registro de continuidad — microtarea 71 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron completas `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()`, sus llamadas y las escrituras de etiquetas. Sin cambios de código ni ejecución de pruebas.
+
+### Comportamiento actual
+
+- `updateTopbarChipSpacing()` se invoca una sola vez desde `App.init()`. Busca `.topbar-metrics`; si no existe, sale. Crea un `MediaQueryList` para 380 px, aplica gap 4 px en compacto y 8 px fuera de compacto, llama a `applyTopbarChipLabels()` y registra listener `change` (con fallback antiguo `addListener`). También fuerza la marca a 22×22 px.
+- No hay limpieza del listener, pero la llamada actual es única durante el init normal. No debe convertirse en una inicialización repetida sin prevenir listeners duplicados.
+- `applyTopbarChipLabels()` lee el estado de media query y los nodos de racha/XP. Conserva el texto completo en `dataset.fullLabel`, escribe `title` y `aria-label` en el chip padre y muestra una versión compacta:
+  - Racha: elimina el sufijo «día/días».
+  - XP: elimina el prefijo «Meta:».
+- La operación es idempotente mientras `dataset.fullLabel` sea la fuente completa: no recorta repetidamente el texto compacto.
+- `App.updateStudyDashboard()` actualiza la racha y escribe `dataset.fullLabel`; también actualiza XP y su etiqueta completa, y después llama a `applyTopbarChipLabels()`.
+- `updateTopbarChipSpacing()` y `applyTopbarChipLabels()` no son llamadas desde otros módulos. El primer método solo se llama en init; el segundo se llama desde el listener responsive y desde la actualización del dashboard.
+
+### Separación de responsabilidades
+
+**Debe permanecer en App:**
+- Cálculo de racha, XP y meta.
+- Producción de las etiquetas completas y su idioma.
+- Momento en que los datos de actividad cambian.
+- Propiedad semántica de los nombres accesibles, si se decide conservar los prefijos actuales.
+
+**Puede pasar a una capa de presentación:**
+- Leer el breakpoint 380 px y reaccionar a cambios.
+- Ajustar el gap visual de métricas.
+- Mostrar etiqueta compacta frente a etiqueta completa.
+- Aplicar el tamaño responsive de la marca, aunque el valor 22×22 requiere resolver antes el conflicto con tamaños CSS/HTML.
+- Mantener el texto completo en tooltip/nombre accesible, sin cambiar sus contratos.
+
+### Contrato mínimo recomendado (propuesta, no implementada)
+
+Una futura API pequeña, independiente de `App`, podría exponer:
+
+1. `init({ metrics, brandMark, streakNode, xpNode })`: conecta una sola vez el breakpoint y aplica el estado inicial. Debe ser segura ante nodos ausentes y evitar listeners duplicados.
+2. `setActivity({ streakLabel, xpLabel })`: recibe etiquetas completas ya calculadas por App y actualiza la presentación según el breakpoint. No calcula racha ni XP.
+3. La capa conserva los textos completos y genera las variantes compactas; App sigue siendo fuente de datos. Los prefijos de accesibilidad y el idioma deben quedar definidos explícitamente, no inferidos de un texto previamente truncado.
+
+No se recomienda exponer métodos globales adicionales ni transferir a la capa de presentación datos de actividad, cálculos o estado persistente. Antes de implementar, confirmar si `title`/ `aria-label` deben vivir en el chip padre y cubrirlo con pruebas unitarias de formato y una prueba responsive/integración.
+
+### Riesgos abiertos
+
+- La marca tiene tamaño HTML 32×34, CSS 23×23 y JS 22×22. No elegir un único valor sin validación visual.
+- `dataset.fullLabel` se escribe en App y se lee/escribe en la función de presentación. La futura API debe evitar dos fuentes de verdad y no perder el texto completo al alternar breakpoints.
+- El gap 4/8 px en JS compite con reglas CSS responsive, algunas con `!important`. La extracción no debe borrar ni mover reglas antes de resolver la cascada.
+- No se inspeccionó navegador real ni se ejecutaron pruebas visuales; el comportamiento descrito deriva de código fuente.
+
+### Próxima microtarea
+
+**Microtarea 72 — solo lectura:** revisar las pruebas existentes de racha/XP y responsive/topbar; determinar qué cubren, qué falta para extraer la presentación con seguridad y proponer pruebas mínimas. No modificar tests ni código.

@@ -440,3 +440,42 @@ Por tanto, la regla correcta no es que un único método de App escriba siempre 
 ### Próxima microtarea
 
 **Microtarea 67 — solo lectura:** revisar el bloque completo de actualización ARIA en `renderCourseRoute()` y las pruebas existentes del nivel para especificar qué atributos deben seguir siendo propiedad de App y cuáles puede recibir la futura API visual. No tocar código.
+
+
+## Registro de continuidad — microtarea 67 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el bloque completo de progreso de nivel en `App.renderCourseRoute()` y sus pruebas existentes. No se modificó código ni se ejecutaron pruebas.
+
+### Contratos ARIA y presentación confirmados
+
+En `renderCourseRoute()`, App calcula `levelTotal`, `levelCompleted` y `levelPercent` a partir de las unidades visibles y su estado de finalización. A continuación actualiza:
+
+- `#levelProgressRing`: propiedad CSS `--level-progress` y `aria-label` descriptivo con nivel, unidades completadas, total y porcentaje.
+- `#levelProgressPercent`: texto visible del porcentaje.
+- `#levelProgressLevel`: identificador del nivel visible.
+- `#learningLevelTrigger`: nombre accesible del botón con nivel seleccionado y progreso de unidades.
+- `#studyLanguageTrigger`: nombre accesible con idioma activo, nivel y porcentaje.
+
+El markup inicial del anillo incluye `role="img"` y `aria-hidden="true"`; el botón exterior `#learningLevelTrigger` conserva el nombre accesible completo y las relaciones de diálogo. No cambiar esta semántica como parte de una extracción visual.
+
+### Pruebas existentes y huecos
+
+- `tests/learning-screen-phase-4.test.mjs` verifica que el anillo se deriva de unidades completadas, se actualiza la propiedad CSS y no persiste progreso desde el renderizado.
+- `tests/learning-screen-phase-4.e2e.test.cjs` verifica que el botón de nivel tiene un nombre accesible que contiene «A1 seleccionado», y que la hoja de idioma y el chip de nivel reflejan el mismo porcentaje.
+- `tests/language-manager.test.cjs` verifica que el porcentaje del chip se actualiza desde el nivel activo y la estructura accesible de la hoja de idioma.
+- No se encontró una aserción E2E explícita del `aria-label` de `#levelProgressRing`, ni del texto completo de `#learningLevelTrigger` con unidades y porcentaje. Son posibles refuerzos futuros, no requisitos para extraer el CSS.
+
+### Propiedad recomendada para modularizar
+
+- **App conserva la autoridad semántica y de datos:** calcula nivel, unidades completadas, total y porcentaje; decide el texto accesible de los botones y el anillo.
+- **GuardiTopbar (futuro módulo de presentación) puede aplicar valores ya calculados:** actualizar la variable CSS de progreso y los textos visibles de porcentaje/nivel, además de estilos responsive.
+- El módulo visual no debe consultar IndexedDB, calcular progreso, cambiar nivel, persistir datos ni escribir nombres accesibles basados en cálculos propios.
+- Para evitar escritores duplicados, App debe seguir siendo responsable de `aria-label` de ambos botones y del anillo; si se delega la escritura DOM de estos atributos a una API, App deberá pasarle los textos accesibles ya construidos y documentar explícitamente esa transferencia. No debe existir doble propiedad.
+
+### Decisión
+
+La futura extracción se limita a presentación responsive y aplicación de valores ya calculados. Los atributos ARIA y el contenido semántico permanecen bajo autoridad de App. Mantener intactos IDs, roles, `aria-hidden`, `aria-haspopup`, `aria-controls` y los contratos de diálogo.
+
+### Próxima microtarea
+
+**Microtarea 68 — solo lectura:** revisar los selectores CSS de anillo, botón de nivel y métricas responsive, identificar reglas duplicadas/sobrescritas entre `styles.css` y los overrides inline, y delimitar un primer bloque CSS extraíble sin alterar la cascada. No editar estilos.

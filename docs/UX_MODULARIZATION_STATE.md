@@ -278,3 +278,51 @@ La carga actual es secuencial y el inicio de `App.init()` ocurre en `DOMContentL
 ### Próxima microtarea
 
 **Microtarea 63 — solo lectura:** construir un mapa mínimo de ciclo de vida y contratos para una futura extracción visual de topbar: qué elementos puede renderizar un módulo sin conocer `App`, qué acciones deben seguir siendo delegadas al controlador y qué API explícita mínima haría falta. No editar código ni CSS.
+
+
+## Registro de continuidad — microtarea 63 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se revisaron el markup de la topbar y los puntos concretos donde `App.init()`, el dashboard y el renderizado del curso actualizan sus elementos. No se modificó código ni CSS.
+
+### Mapa de responsabilidades
+
+| Elemento / comportamiento | Responsabilidad que debe conservarse |
+| --- | --- |
+| Marca Guardi y estructura visual de topbar | HTML/CSS; candidata a extracción visual cuando se resuelva la cascada |
+| Texto de racha y XP | `App.updateStudyDashboard()` calcula los valores y conserva el estado; un módulo UI podría limitarse a presentarlos |
+| Etiquetas compactas para pantallas de hasta 380 px | Presentación; hoy está en `App.applyTopbarChipLabels()` y puede trasladarse solo si se preservan `dataset.fullLabel`, `title` y `aria-label` |
+| Ajuste responsive del espacio entre chips y tamaño de marca | Presentación; hoy está en `App.updateTopbarChipSpacing()`, con listener de media query |
+| Bandera e idioma activo | `LanguageManager` y `App` resuelven el idioma; la UI solo muestra la bandera y etiquetas ya resueltas |
+| Nivel, unidades completadas y porcentaje | `App.renderCourseRoute()` calcula el progreso; la UI solo refleja porcentaje, nivel y atributos accesibles |
+| Abrir selector de idioma | Debe seguir delegado a `App.openStudyLanguageSheet()` y conservar `studyLanguageTrigger`, `aria-haspopup` y `aria-controls` |
+| Abrir selector de nivel | Debe seguir delegado a `App.openLearningLevelSheet()` y conservar `learningLevelTrigger`, `aria-haspopup` y `aria-controls` |
+
+### Ciclo de vida que no debe alterarse
+
+1. El HTML declara los nodos de la topbar antes del controlador principal.
+2. `App.init()` espera la base de datos y la inicialización del idioma, resuelve el currículo y carga el estado de actividad.
+3. En el tramo final de inicialización, llama a `updateUI()`, `syncNavigationPills()`, `updateTopbarChipSpacing()` y `renderCourseRoute()`, en ese orden actual.
+4. `updateStudyDashboard()` puede actualizar racha/XP posteriormente y vuelve a aplicar las etiquetas compactas.
+5. `renderCourseRoute()` actualiza la bandera, el nivel, el porcentaje y los atributos accesibles cada vez que se representa la ruta.
+
+No cambiar este orden ni hacer que un módulo visual inicialice la base de datos, consulte currículos o calcule progreso.
+
+### API mínima propuesta para evaluar (no implementada)
+
+Si se decide extraer la presentación, una interfaz pequeña podría exponerse como `window.GuardiTopbar`, desde un script clásico cargado antes de que se dispare `DOMContentLoaded`. La API candidata sería:
+
+- `init()`: conectar el comportamiento responsive una sola vez y preparar la presentación compacta.
+- `updateActivity({ streakLabel, xpLabel })`: recibir texto ya calculado por `App` y actualizar los nodos de racha/XP, preservando etiquetas completas y accesibilidad.
+- `updateCourse({ flag, level, percent, completed, total, languageName })`: recibir datos ya calculados por `App` y actualizar únicamente la representación visual y sus atributos accesibles.
+  
+Los métodos que abren los selectores **no** deben migrarse a este módulo. Los botones pueden conservar sus manejadores inline actuales mientras no se acuerde explícitamente otra estrategia. Tampoco se debe exponer `App` entero en `window`; el controlador llamaría a la API UI cuando corresponda. Antes de implementar, habrá que comprobar que no se dupliquen los listeners responsive y que las llamadas funcionen aunque algún nodo opcional no exista.
+
+Esta propuesta es un contrato de diseño preliminar, no una instrucción para implementarlo literalmente. Debe validarse contra todas las llamadas actuales, el CSS efectivo y pruebas de accesibilidad/responsive.
+
+### Decisión de alcance
+
+La futura extracción debe ser incremental: primero aislar la presentación responsive y las funciones de formato de etiquetas, sin cambiar el markup ni los eventos de los botones. La actualización de progreso puede evaluarse como segundo paso separado, porque hoy forma parte de `renderCourseRoute()` y depende de datos del currículo. No extraer cálculos, persistencia, selección de idioma/nivel, ni flujos de hojas modales.
+
+### Próxima microtarea
+
+**Microtarea 64 — solo lectura:** rastrear todas las referencias a `updateTopbarChipSpacing()`, `applyTopbarChipLabels()` y los IDs de topbar para confirmar si existen consumidores adicionales fuera de los puntos ya revisados. No editar código ni CSS.

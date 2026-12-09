@@ -1124,3 +1124,8 @@ Comando de ejecución aislada:
 ### Verificación pendiente y siguiente microtarea
 
 Las pruebas nuevas son un contrato test-first y todavía no están verdes. No se afirma que la funcionalidad esté implementada ni verificada. En la microtarea 83 se implementará el mínimo cambio de markup/render y comportamiento para satisfacer el contrato, después de revisar el diff de PR abiertas y confirmar que no hay cambios concurrentes en `index.html`. A continuación se ejecutarán estas pruebas nuevas y la regresión `tests/learning-screen-phase-4.e2e.test.cjs` en CI. Si el test revela que un detalle del contrato contradice el comportamiento real o la accesibilidad, corregir el contrato antes de relajar una protección existente.
+
+
+### Nota de coordinación con PR abierta #1247
+
+Se inspeccionó el diff de #1247. Su cambio en `index.html` se limita al contenedor de controles SRS y a la actualización de `App.updateSrsView()`; también añade una prueba en `tests/vocabulary-review.e2e.test.cjs`. No toca el render del Path ni el test nuevo de secciones plegables. Aun así, como #1247 y la futura microtarea 83 comparten el archivo grande `index.html`, no editar ese archivo en paralelo. Antes de microtarea 83, esperar a que #1247 se integre/cierre o coordinar explícitamente una base actualizada; después volver a inspeccionar el diff y aplicar el cambio mínimo sobre la versión más reciente.

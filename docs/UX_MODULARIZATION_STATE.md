@@ -891,3 +891,31 @@ No se propone añadir dependencias, tocar datos de curso, cambiar `buildUnitLess
 ### Próxima microtarea
 
 **Microtarea 79:** inspección de la prioridad P0 «reducir espacio vertical del Path móvil 20–30%». Localizar métricas y bloques que más contribuyen a la altura, y verificar si la compresión puede ser localizada sin cambiar geometría de nodos, botones táctiles ni sticky banners. Solo lectura; no editar CSS hasta identificar un objetivo medible y su prueba de no-regresión.
+
+
+## Registro de continuidad — microtarea 79 (9 dic 2026)
+
+**Estado:** inspección de densidad vertical del Path completada en solo lectura. No se modificó CSS ni runtime y no se ejecutaron pruebas.
+
+### Métricas actuales observadas
+
+- Cada sección agrupa hasta 8 unidades.
+- Diámetro base del nodo: 56 px; nodo actual: 56 px inline (con anillo SVG de 76 px).
+- Paso vertical entre nodos: `nodeStep = nodeDiameter + 18`, es decir, 74 px.
+- Reserva extra para el CTA de unidad actual: `currentBubbleClearance = 56` px.
+- Reserva extra para el título de unidad actual: `currentTitleExtra = 38` px.
+- Inicio de la secuencia: `nodeRadius + 24` px; altura final de stage: `stageBottom + 16` px.
+- Margen inferior de cada sección: 22 px.
+- Banner: padding vertical de 13 px por lado.
+- Los nodos tienen área CSS base 56×56 px y mínimo táctil 44×44 px; no conviene reducirla sin prueba específica.
+- La geometría y colisiones a 360 px ya están cubiertas en `tests/learning-screen-phase-4.e2e.test.cjs` para varios niveles y posiciones zigzag. El mismo test protege el sticky banner y el tamaño mínimo de botones de herramientas se verifica en `tests/learning-screen-phase-5b.e2e.test.cjs`.
+
+### Conclusión
+
+La altura dominante está en el paso vertical repetido de 74 px, más las reservas puntuales del CTA y título de la unidad actual. Reducir solo márgenes de sección o padding del banner no puede conseguir una reducción global de 20–30%; el margen de 22 px se paga una vez por cada bloque de ocho unidades, no por cada nodo.
+
+No es seguro perseguir el objetivo del 20–30% encogiendo nodos ni quitando las reservas del CTA/título: se arriesga colisión, legibilidad o zonas táctiles. Un ajuste pequeño de `nodeStep` podría ahorrar altura, pero necesita medir distancias reales entre nodos y repetir las pruebas geométricas en 360 px antes de adoptarlo. No hay todavía evidencia para afirmar que un cambio CSS aislado alcance el objetivo completo.
+
+### Decisión y siguiente paso
+
+Mantener el objetivo 20–30% como aspiración, no como criterio obligatorio que justifique degradar la interacción. Próxima microtarea: crear una comparación medible de alturas del Path en viewport móvil (A1, A2, B1 y B2; primer bloque y bloques intermedios) y evaluar un prototipo temporal de reducción moderada del paso vertical, sin guardar cambios de runtime. Si no mantiene las separaciones y accesibilidad, descartar la compresión global y buscar densidad mediante secciones plegables, no mediante nodos más pequeños.

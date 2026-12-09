@@ -1167,3 +1167,17 @@ La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima a
 - PR #1246 conserva el commit `ae7965b70a24c9ab0e59d547c0089cf160bf5288`; JavaScript type checks: success y Regression tests: in_progress al momento de esta revisión.
 - Decisión de seguridad: no cambiar el estado de draft ni fusionar PRs en nombre del usuario. Tampoco apilar la microtarea 83 sobre la rama de #1247, porque el flujo acordado es crear la implementación desde `main` actualizado después de resolver la PR concurrente.
 - Próxima acción concreta: esperar a que #1247 sea integrada o cerrada; después comparar su resultado con `main`, revisar nuevamente las PR abiertas y crear la rama de runtime desde el nuevo `main`.
+
+
+#### Revisión de continuidad y CI — 9 dic 2026 (actualización)
+
+**Estado comprobado en GitHub:**
+
+- PR abiertas del repositorio en esta consulta: **2** — #1246 y #1247.
+- #1246 sigue abierta, en draft y sin fusionar. HEAD: `d4a58cd7c8b46aa6284bb3b4506b51e6fda5099c`. Checks del HEAD: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 sigue abierta, en draft y sin fusionar. HEAD: `ac74da0138d5f5788b37a382b90ad523811e9b0b`. Checks del HEAD: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 continúa cambiando `index.html` y `tests/vocabulary-review.e2e.test.cjs`; #1246 cambia únicamente este documento y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+
+**Decisión de coordinación:** los checks verdes no equivalen a integración. No se fusiona ni se cambia el estado draft sin autorización. La microtarea 83 (runtime del Path plegable) sigue bloqueada para evitar dos ramas concurrentes sobre `index.html`. Cuando #1247 se integre o cierre, volver a consultar PRs, actualizar `main`, comparar el diff y crear una rama nueva desde el HEAD actualizado.
+
+**Próxima acción:** esperar la resolución de #1247; no crear una microtarea de runtime paralela ni duplicar las pruebas ya preparadas en la microtarea 82.

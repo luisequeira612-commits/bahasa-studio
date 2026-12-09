@@ -218,3 +218,33 @@ La antigua restricción por #1204 queda retirada porque la PR fue cerrada sin me
 ### Próxima microtarea
 
 **Microtarea 61 — solo lectura:** inspeccionar únicamente la topbar actual en `index.html` y los selectores/reglas relevantes de `styles.css`. Identificar límites del markup, dependencias JS, estilos y accesibilidad. No editar código, no cambiar el Service Worker y no tocar motores, currículos ni audio.
+
+
+## Registro de continuidad — microtarea 61 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron `index.html` y `styles.css` en `main`; no se modificó código.
+
+### Límites y dependencias de la topbar
+
+- El markup principal está en `index.html`, líneas 124–134: `.app-topbar`, marca Guardi, métricas de racha/XP, selector de idioma y selector de nivel.
+- Los controles no son componentes visuales aislados: los botones conservan IDs consumidos por `App` y manejadores inline `App.openStudyLanguageSheet()` y `App.openLearningLevelSheet()`. No cambiar IDs ni contratos de eventos durante una extracción.
+- `studyStreakText` y `studyDailyXpText` se actualizan desde `App.updateStudyDashboard()` (aprox. línea 19822); luego `App.applyTopbarChipLabels()` adapta el texto. Los datos y cálculos deben permanecer en `App`.
+- `App.updateTopbarChipSpacing()` (aprox. línea 19524) se ejecuta durante `App.init()` (aprox. línea 19386). Ajusta el gap con `matchMedia('(max-width: 380px)')`, registra listener con `addEventListener` o fallback `addListener`, llama a `applyTopbarChipLabels()` y reduce la marca a 22×22 mediante estilos inline.
+- `App.applyTopbarChipLabels()` depende de los nodos de racha/XP, `dataset.fullLabel`, `.closest('.topbar-chip')`, y actualiza `title`, `aria-label` y el texto compacto. No duplicar este comportamiento en un módulo nuevo.
+- El progreso circular y nivel se calculan en la lógica de renderizado del curso (aprox. líneas 20241–20257), que actualiza `--level-progress`, texto y etiquetas accesibles. La bandera de idioma también se actualiza desde la lógica de idioma/curso. No trasladar esos cálculos a UI.
+- El selector de idioma y el selector de nivel abren hojas modales existentes. Su flujo, foco, estado y navegación quedan fuera del alcance de una extracción de topbar puramente visual.
+
+### Hallazgos CSS
+
+- `styles.css` contiene reglas base y responsive de topbar: aprox. líneas 174–176, 229–231 y 947–967; también define su posición sticky en torno a la línea 404.
+- `index.html` contiene un bloque grande `<style id="learning-phase-5b-overrides">` inmediatamente después de cargar `styles.css`. Incluye overrides de topbar, selector de nivel, selector de idioma y reglas móviles (aprox. líneas 24–110).
+- Por orden de cascada, ese bloque inline posterior puede sobrescribir reglas de `styles.css`. Hay reglas repetidas para `.app-topbar`, `.app-topbar .logo` y `.topbar-metrics`; además existen dos conjuntos de reglas `max-width:380px` dentro del propio bloque inline. No mover reglas a ciegas ni crear otro archivo CSS.
+- La marca tiene tamaños en conflicto según la fuente: atributos HTML 32×34, CSS externo 23×23 y ajuste inline de JS 22×22. Debe resolverse con prueba visual y no como parte de una extracción sin cambios de comportamiento.
+
+### Decisión
+
+La topbar **no está lista para extraer completa**. Una extracción segura debe separar primero presentación pura, preservar los IDs y eventos existentes, y mantener en `App` cálculos, renderizado de progreso, selección de idioma/nivel y estado de actividad. Antes de crear `ui/topbar.js`, hace falta una especificación de contratos y una estrategia para consolidar los overrides duplicados, con pruebas de regresión móvil y accesibilidad.
+
+### Próxima microtarea
+
+**Microtarea 62 — solo lectura:** rastrear el orden real de carga de scripts y los contratos de inicialización de `App` para determinar si un módulo clásico independiente podría inicializarse sin cambiar el orden de `App.init()`. No editar código, CSS, Service Worker ni pruebas.

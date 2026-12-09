@@ -725,3 +725,25 @@ El usuario expresó preocupación por repetir investigaciones ya realizadas. Se 
 - Después de ese punto, cambiar a la siguiente área prioritaria de UX/modularización identificada en el plan general, no seguir ampliando la auditoría de topbar salvo que aparezca un bloqueo concreto.
 
 **Regla para las próximas microtareas:** antes de iniciar una inspección, consultar este registro y reutilizar los hallazgos previos. Cada tarea nueva debe producir una decisión nueva, una modificación pequeña verificable o cerrar explícitamente una incertidumbre; no repetir inventarios ya documentados.
+
+## Registro de continuidad — microtarea 73 (9 dic 2026)
+
+**Estado:** completada. Se revisó únicamente el harness de pruebas de los dos E2E señalados y la configuración de scripts de prueba. No se inspeccionó de nuevo la carga de scripts de `index.html`, no se modificó código y no se ejecutaron pruebas.
+
+### Resultado del harness
+
+- Los tests usan el runner integrado `node:test` (`node:assert/strict`) y Playwright con Chromium; no hace falta añadir framework ni dependencia.
+- `tests/learning-screen-phase-5b.e2e.test.cjs` levanta un servidor HTTP local, crea contextos con viewports definidos (360×740 y 320×640, entre otros) y contiene pruebas E2E de la UI.
+- `tests/browser-e2e.test.cjs` usa hooks `before/after` para compartir el navegador Chromium y también crea contextos con viewports móviles.
+- En los dos archivos revisados no se encontró una llamada a `page.setViewportSize()` ni otra prueba que cambie activamente el viewport después de inicializar la aplicación. La escucha de `resize` que aparece en el test #5b registra eventos para una comprobación de layout; no demuestra por sí sola que el cambio de breakpoint esté probado.
+- El harness existente permite añadir una prueba aislada con `node:test` y otra de integración con Playwright. La ejecución individual puede hacerse con `node --test <archivo>`; incorporar el nuevo archivo a la lista explícita de `quality:tests` de `package.json` sería una decisión separada de integración CI, no necesaria para diseñar el test.
+
+### Decisión: auditoría de topbar cerrada
+
+La incertidumbre sobre el harness queda resuelta. Se conserva como requisito futuro, si se implementa la extracción, añadir pruebas para el formato completo/compacto, idempotencia y transición real 381 → 360 → 381. No se justifica seguir inspeccionando topbar ni crear más microtareas documentales sobre ella ahora.
+
+La propuesta `ui/topbar.js` sigue sin implementarse. No se cambió `index.html`, `styles.css`, `service-worker.js`, `package.json` ni ningún test.
+
+### Próxima microtarea
+
+**Microtarea 74 — solo lectura, nueva prioridad P0:** inspeccionar únicamente el estado actual de la vista Repasar cuando no hay revisiones pendientes. Determinar qué ve el usuario, qué acción principal ofrece y qué pruebas ya protegen ese estado. No tocar motores SRS, datos de revisión, navegación ni código. La meta es decidir si existe una mejora UX concreta y pequeña, no reabrir la auditoría de topbar.

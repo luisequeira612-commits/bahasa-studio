@@ -4,7 +4,8 @@
 - El merge normal produjo conflicto en A1 U1 porque la base añadió una pregunta MC equivalente donde #1235 restauró escucha. Se conserva la escucha y la ordenación existente de #1235, sin añadir un duplicado MC; también se conserva el ejemplo actualizado de B1 U13–U15.
 - El dispatcher Piper ahora excluye `german-*.json`; el fallo previo de ese helper se debió a que intentó interpretar un merge commit como solicitud B2.
 - Regression #48192280380 encontró el clip ausente para `Laut den Geschäftsbedingungen ist eine Rückgabe innerhalb von vierzehn Tagen möglich.` (ID `de:7ca816246b24`) y que la ordenación de A1 U1 había perdido `danke!` durante la resolución del conflicto. Se restauró la secuencia completa; Type Checks pasó.
-- Pendiente: pedir a Actions solo el clip faltante y repetir Regression/Type Checks en el head final.
+- Audio Actions run #48193506740 generó solo 1 clip, reutilizó los otros 2.114 y validó Opus/hashes con Piper `de_DE-thorsten_cc0-medium`, CC0 1.0. La biblioteca total queda en 165,82 MiB (<500 MiB); el inventario alemán se mantiene en 2.115 entradas tras sustituir el texto obsoleto.
+- Pendiente: repetir Regression y Type Checks sobre el head `f22d772921be5f9134bd38f61dcff6b6be390ab4`.
 - PR #1215 sigue apilada y en borrador; no publicar ni habilitar alemán en `main`.
 
 ## 2026-12-08 — Alcance del dispatcher de audio seleccionado

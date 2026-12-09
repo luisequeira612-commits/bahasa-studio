@@ -1,3 +1,15 @@
+## 2026-12-08 — Dispatcher de audio dentro de PR #1234
+
+- El merge de una solicitud de metadatos alemana al bloque B1 también podría activar el dispatcher Piper diseñado solo para solicitudes B2.
+- Se excluyen solicitudes `german-*.json` de ese trigger antes de integrar #1234 en la rama U40–U42. La actualización multilingüe por Actions ya verificó el audio alemán; el filtro evita que el helper intente procesar ese JSON con un esquema ajeno.
+
+## 2026-12-08 — Sincronización de PR #1234 con B1 U40–U42
+
+- La rama de corrección léxica estaba seis commits detrás de su base, que añadió balance de respuestas MC, controles de clave de respuesta y la escucha de `Bitte!`.
+- Se incorporó la base mediante merge normal, sin conflicto. Se conserva `der Anbau` sin el plural agrícola incorrecto y se incluyen las pruebas/ejercicios vigentes del bloque.
+- Regression del head sincronizado detectó el fallo exacto de fuentes para `de:7932b3d2c99d`: solo constaba `example`, faltaban `exercise-audioText` y `exercise-answer`. Audio Actions run #48191120731 terminó success, añadió esas dos asociaciones a los manifiestos alemán y multilingüe, generó cero clips y verificó los hashes/Opus; la biblioteca total quedó en 152,96 MiB.
+- Regression del head previo falló solo por esas asociaciones faltantes; JavaScript type checks pasó. CI nuevo sobre el commit con metadatos actualizados está pendiente. PR #1234 sigue en borrador; alemán no se habilita ni publica en `main`.
+
 ## 2026-12-03 — Italiano y francés listos para publicación controlada
 
 - Auditoría en main: 148 unidades italianas y 164 francesas en A1–B2; 3.195 y 3.595 clips Opus respectivamente, todos presentes y con hashes de metadatos completos. Pruebas existentes cubren los bloques curriculares y cinco lecciones explícitas por unidad.

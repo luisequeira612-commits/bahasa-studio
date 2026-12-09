@@ -1,7 +1,7 @@
 # Continuidad de modularización UX de Guardi
 
 **Actualizado:** 9 de diciembre de 2026  
-**Estado:** auditoría y planificación; no se ha implementado ningún cambio de código.  
+**Estado:** auditoría y planificación con implementación UX incremental en PR #1248; validación de regresión pendiente.  
 **Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
 
 ## Objetivo
@@ -110,7 +110,7 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 - Auditoría de modularización: hallazgos técnicos y UX P0/P1/P2 documentados en esta hoja.
 - Implementación de módulos UI: no iniciada.
 - Extracción de topbar: propuesta, no implementada.
-- Cambios de código realizados por esta fase hasta el 9 dic 2026: ninguno.
+- Cambios de código de esta fase: PR #1248 implementa el Path plegable; extracción modular de topbar aún no iniciada.
 
 
 ## Registro de continuidad — microtarea 58 (9 dic 2026)
@@ -212,8 +212,25 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 - Se mantienen intactos el cálculo de `currentUnit`, los nodos de 56 px, el salto de emergencia, las herramientas, la navegación y el algoritmo de scroll.
 - Se añade regla CSS explícita para que `hidden` no sea anulado por estilos de layout.
 
-**Verificación:** pendiente de ejecutar E2E/CI. No declarar esta microtarea terminada hasta que el test nuevo y la regresión aplicable pasen. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
+**Verificación:** el E2E específico `learning-path-collapsible-sections.e2e.test.cjs` pasó en CI para el commit `6c0110b`. Typecheck e informes de calidad offline también pasaron. La regresión general detectó un fallo de contrato de hash CSS en `tests/curriculum-extraction.test.js`: los estilos nuevos del disclosure cambiaron el hash de `styles.css` de `7800ca18` a `747e03d2`. Se actualizó el hash esperado en el commit `aa93c7b`; falta esperar y revisar la nueva ejecución completa de CI. No declarar esta microtarea terminada hasta que esa ejecución pase. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
 
 **Coordinación:** #1247 fue fusionada con squash; commit `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`. La consulta posterior mostró #1246 como única PR abierta; no se fusiona ni cierra sin autorización.
 
 - Se añadió un paso explícito en `.github/workflows/regression.yml` para ejecutar `tests/learning-path-collapsible-sections.e2e.test.cjs`. Antes de este cambio, el workflow no incluía ese archivo; por tanto, los checks verdes de #1246 no habían ejecutado el contrato nuevo.
+
+
+## Registro de continuidad — validación de microtarea 83 (9 dic 2026)
+
+**Estado:** corrección de una prueba de integridad; nueva CI pendiente.
+
+- Commit revisado: `6c0110b058757852d8378fbf2e2a668900e91a4a`.
+- Comprobaciones aprobadas en ese commit: `typecheck`, `Offline quality reports` y el paso E2E `Run collapsible learning path browser tests`.
+- La regresión general falló en `tests/curriculum-extraction.test.js`, prueba `the extracted stylesheet stays linked and its canonical content hash remains pinned`.
+- Causa exacta: el test esperaba `7800ca18`, correspondiente al CSS anterior; el CSS de la rama produjo `747e03d2` por las nuevas reglas de disclosure del Path. La comparación de `styles.css` contra `main` confirmó que el cambio de hash corresponde al bloque nuevo `.unit-path-stage[hidden]`, `.unit-section-toggle` y estados de foco/disabled; no se modificó el contenido curricular.
+- Corrección aplicada: commit `aa93c7b6379f49162f93fe1aef9e8defe09f68ff`, actualiza el hash contractual a `747e03d2` en `tests/curriculum-extraction.test.js`. No cambia el CSS ni el comportamiento de la aplicación.
+- PR #1248 permanece abierta y en draft. No fusionar hasta que la nueva ejecución de regresión, typecheck y quality reports quede aprobada.
+- Un workflow separado `compare-tts-en-it-fr.yml` había mostrado un fallo en el mismo head anterior; no se ha establecido que sea causado por esta microtarea. Revisar su estado/alcance antes de considerar la PR lista para integrar.
+
+### Próximo paso
+
+Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar, inspeccionar el error real antes de modificar nada. Si todos los checks requeridos pasan, revisar el diff final, actualizar este registro con resultados y dejar la PR lista para revisión; no fusionarla automáticamente.

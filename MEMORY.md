@@ -1,3 +1,10 @@
+## 2026-12-08 — Sincronización de PR #1214 con su base A2
+
+- La base A2 avanzó cuatro commits con correcciones a A1 U1 y asociaciones de audio. El merge normal produjo un conflicto entre una nueva MC y la escucha `Bitte!` integrada desde #1235.
+- Se conservó la escucha, que ofrece práctica distinta y rompe la secuencia MC; se mantuvo la respuesta completa `Ja, danke!`. Los commits de la base también alinean metadatos compartidos de audio.
+- La rama PR #1214 ahora incorpora B1 U1–24 y B2 U1–24, incluidos los 2.115 clips verificados. Regression y Type Checks quedan pendientes en el head sincronizado.
+- La rama continúa en borrador y apilada sobre A2; no se publica ni habilita alemán en `main`.
+
 ## 2026-12-08 — Sincronización de PR #1215 con su base B1
 
 - La base B1 tenía dos commits nuevos: el contexto correcto `Bitte!` como respuesta a gracias y el ejemplo de devolución condicionado a términos comerciales.

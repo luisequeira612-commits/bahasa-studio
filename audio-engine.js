@@ -250,7 +250,10 @@ window.AudioEngine = {
         if (!id) return false;
         const language = this.getLanguageConfig();
         const manifestEntry = this.audioManifest.get(language.code + ':' + id);
-        const audioPath = manifestEntry ? manifestEntry.file : null;
+        // Indonesian recordings remain in the legacy per-language MP3 layout;
+        // their central inventory entries intentionally do not carry file paths.
+        const legacyIndonesianPath = language.code === 'id' ? language.audioPath + id + '.mp3' : null;
+        const audioPath = (manifestEntry && manifestEntry.file) || legacyIndonesianPath;
         if (!audioPath && this.audioManifestLoaded) return false;
         this.stopCurrentAudio();
         const audio = new Audio(audioPath || (language.audioPath + id + '.mp3'));

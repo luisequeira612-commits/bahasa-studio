@@ -18,7 +18,7 @@ test('German-only audio export includes complete A1-B2 draft without traversing 
   assert.ok(entries.every(entry=>entry.language==='de'));
   assert.ok(entries.some(entry=>entry.text==='Guten Morgen'));
   const coveredUnits=new Set(entries.flatMap(entry=>(entry.sources||[]).map(source=>source.unit)));
-  for(const [level,count] of [['a1',20],['a2',24],['b1',24],['b2',24]]){
+  for(const [level,count] of [['a1',20],['a2',24],['b1',24],['b2',50]]){
    for(const unit of Array.from({length:count},(_,i)=>i+1)){
     assert.ok(coveredUnits.has('de_'+level+'_u'+unit),'German-only export must include '+level.toUpperCase()+' unit '+unit);
    }

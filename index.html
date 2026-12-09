@@ -251,14 +251,16 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             <h3>Palabras Pendientes</h3>
             <p id="srsCountText" style="font-size: 1.8rem; font-weight: bold; margin: 8px 0; color:var(--accent);">0</p>
             <section id="adaptiveRecommendation" class="card" data-adaptive-recommendation aria-live="polite" style="margin:12px 0; padding:12px;"><p class="text-muted">Preparando tu siguiente paso…</p></section>
-            <label for="srsSessionSize" style="display:block; font-size:0.85rem; margin:8px 0 4px;">Tarjetas por sesión</label>
-            <select id="srsSessionSize" class="input-field" aria-label="Tarjetas por sesión">
-                <option value="5">5 tarjetas</option>
-                <option value="10">10 tarjetas</option>
-                <option value="15" selected>15 tarjetas</option>
-                <option value="0">Todas las pendientes</option>
-            </select>
-            <button class="btn" id="startSrsBtn" style="margin-top:8px;" onclick="SRSEngine.startSession()">Repasar ahora</button>
+            <div id="srsSessionControls" hidden>
+                <label for="srsSessionSize" style="display:block; font-size:0.85rem; margin:8px 0 4px;">Tarjetas por sesión</label>
+                <select id="srsSessionSize" class="input-field" aria-label="Tarjetas por sesión">
+                    <option value="5">5 tarjetas</option>
+                    <option value="10">10 tarjetas</option>
+                    <option value="15" selected>15 tarjetas</option>
+                    <option value="0">Todas las pendientes</option>
+                </select>
+                <button class="btn" id="startSrsBtn" style="margin-top:8px;" onclick="SRSEngine.startSession()">Repasar ahora</button>
+            </div>
         </div>
 
         <div id="srsPracticeArea" style="display:none;">
@@ -20420,6 +20422,8 @@ Requisitos:
             async updateSrsView() {
                 const due = await SRSEngine.getDueItems();
                 document.getElementById('srsCountText').innerText = due.length;
+                const sessionControls = document.getElementById('srsSessionControls');
+                if (sessionControls) sessionControls.hidden = due.length === 0;
                 const allVocab = getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []));
                 const language = LanguageManager.getActiveLanguage();
                 const vocabById = new Map(allVocab.filter(v => v && v.id).map(v => [v.id, adaptSrsVocabulary(v, language)]));

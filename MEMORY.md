@@ -1,3 +1,9 @@
+## Estado operativo — 2026-12-09
+
+- PR #1207 corrige opciones MC duplicadas de pt-BR mediante normalización de acentos/espacios/mayúsculas y referencias de vocabulario en B1 U34–U36. Se sincronizó con `main` actual por merge normal; CI del head combinado pendiente. No altera disponibilidad.
+- PR #1206 y #1204 intentan habilitar/publicar italiano y francés, contra la restricción vigente de no cambiar disponibilidad. Ambas están desfasadas respecto a `main` y con conflicto; mantenerlas bloqueadas hasta autorización específica, sin retarget ni merge.
+- Abiertas: 18. Alemán sigue en pila borrador.
+
 ## 2026-12-08 — Corrección del estado alemán y audio en rama curricular
 
 - Desde la autorización posterior a la nota del 4 de diciembre, el alemán está en desarrollo curricular como borrador y no está publicado ni habilitado en `main`.

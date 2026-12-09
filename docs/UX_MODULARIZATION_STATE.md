@@ -1,0 +1,197 @@
+# Continuidad de modularización UX de Guardi
+
+**Actualizado:** 9 de diciembre de 2026  
+**Estado:** auditoría y planificación; no se ha implementado ningún cambio de código.  
+**Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
+
+## Objetivo
+
+Reducir progresivamente la concentración de markup, lógica de pantallas y overrides CSS en `index.html`, sin reescribir la aplicación ni alterar sus motores. El destino previsto es un `index.html` más pequeño que conserve el shell (head, layout principal, topbar, navegación inferior y carga de módulos), mientras que los componentes de interfaz se separan en archivos dentro de `ui/` y los estilos específicos pasan a CSS externo.
+
+La prioridad es mantener la aplicación ligera, móvil-first, gratuita y funcional offline, también en teléfonos Android de gama media.
+
+## Límites que no deben cruzarse
+
+- No modificar currículos, idiomas, audio, IndexedDB v1, backup JSON v3, motores de aprendizaje ni validaciones curriculares como parte de esta fase.
+- No cambiar la disponibilidad ni el contenido de ningún curso.
+- No añadir dependencias, frameworks ni backend.
+- No reordenar ni refactorizar motores existentes como efecto colateral.
+- No editar archivos que estén siendo modificados por PRs activas de otras tareas.
+- Cada implementación debe ser pequeña, en rama propia y con PR; antes de tocar archivos compartidos hay que revisar solapamientos y comunicar al dueño los archivos afectados.
+- La auditoría y este documento no autorizan por sí solos la extracción de código: cada microtarea de implementación debe quedar delimitada antes de ejecutarse.
+
+## Diagnóstico verificado
+
+1. El problema arquitectónico principal identificado es la concentración de UI: markup, lógica de pantallas y overrides CSS en `index.html`. No es principalmente un problema de arquitectura de datos.
+2. `styles.css` ya existe; no se debe crear un segundo sistema de estilos.
+3. `service-worker.js` usa una lista explícita `ASSETS` y un `CACHE_NAME`. Todo nuevo recurso local de UI debe añadirse a esa lista y requiere revisar la versión del caché. `AUDIO_CACHE_NAME` es independiente y queda fuera de alcance.
+4. La navegación está protegida por contratos existentes: cuatro botones inferiores (Aprender, Repasar, Tutor y Perfil), vistas con clase `.app-view`, y el método `App.switchView`. No alterar estos contratos sin actualizar pruebas y revisar todos sus consumidores.
+5. `App.switchView` mezcla activación de vistas, ARIA, sincronización de pills, actualización SRS, render del recorrido y scroll. No moverlo como bloque sin separar responsabilidades y revisar sus llamadas.
+6. `syncNavigationPills()` manipula estructura y estilos de los botones inferiores; su comportamiento visual y accesible debe conservarse.
+7. La topbar contiene marca Guardi, racha, XP, selector de idioma y selector de nivel. La lógica de cálculo de XP/racha/progreso permanece en `App`; solo la presentación responsive de etiquetas/espaciado es candidata a extracción.
+8. `updateStudyDashboard()` actualiza datos de estudio y perfil; no debe trasladarse al módulo visual de topbar. Puede invocar una función de presentación después de actualizar los datos.
+9. El tamaño de la marca Guardi previsto por CSS y pruebas es 32×34 px. El estilo inline actual de 22×22 px entra en conflicto; al extraer topbar debe conservarse el tamaño contractual de 32×34 y comprobarse el layout móvil.
+10. `App.init()` inicializa base de datos, gestor de idiomas, currículos, audio, ajustes y vistas. La futura extracción debe evitar cambios en el orden de inicialización de motores.
+11. El Service Worker se registra desde `index.html`; no se identificó una necesidad de cambiar ese flujo para la primera extracción.
+12. La inicialización no tiene actualmente una pantalla global de error/reintento. Ese trabajo pertenece a una fase posterior de shell y no debe mezclarse con la extracción de topbar.
+13. El shell actual no tiene un contenedor loading/ready/error independiente. No crearlo durante la primera microtarea de extracción.
+14. Hay diez vistas principales bajo `.app-view`; las ventanas de selector y el sheet de unidades tienen dependencias y no deben moverse sin auditoría específica.
+
+## UX priorizada
+
+### P0
+- Estado vacío de Repasar.
+- Onboarding de primera visita.
+- Lista de lecciones dentro del sheet de unidad.
+- Reducir la separación vertical del Path móvil aproximadamente un 20–30 %, validando legibilidad.
+- Un único CTA primario en Aprender.
+
+### P1/P2, después de P0
+- Progreso A1.
+- Presentación de títulos bloqueados.
+- Introducción breve.
+- Perfil en dos capas.
+- Ajustes para escritorio.
+- Feedback de audio.
+- Microcopy de bloqueos.
+
+## Primera extracción candidata: topbar
+
+Propuesta técnica pendiente de implementación:
+
+- Crear `ui/topbar.js` como script clásico con IIFE y API pequeña, por ejemplo `window.GuardiTopbar`.
+- Separar únicamente el ajuste responsive de espaciado y las etiquetas compactas/ARIA.
+- Mantener dentro de `App` los cálculos y datos de racha, XP, idioma y nivel.
+- Inicializar una sola vez; listener de `matchMedia` idempotente y compatible con `addEventListener('change')` y fallback `addListener()`.
+- No usar MutationObserver: `App` ya conoce los momentos en que cambian los datos.
+- Si `matchMedia` no existe, mostrar las etiquetas completas.
+- No añadir lógica de desmontaje mientras la topbar no se sustituya dinámicamente.
+- Mantener el tamaño de marca 32×34 px y validar que no invada el selector de nivel en pantallas de 360 px.
+
+Esta propuesta no significa que el archivo ya exista ni que la extracción esté implementada.
+
+## Archivos y contratos que habría que revisar en esa extracción
+
+- `index.html`: cargar el módulo y sustituir las llamadas de presentación por la API del módulo.
+- `ui/topbar.js`: nuevo archivo.
+- `service-worker.js`: añadir el recurso a `ASSETS` e incrementar `CACHE_NAME`; no tocar `AUDIO_CACHE_NAME`.
+- `.github/workflows/regression.yml`: incluir el nuevo archivo en el artefacto de preview si el workflow mantiene una lista explícita.
+- `tests/pt-br-curriculum.e2e.test.cjs`: revisar dos referencias hardcoded a la versión actual del caché.
+- `tests/preview-artifact.test.cjs` ya detecta scripts locales referenciados por HTML que falten del artefacto; evitar duplicar esa comprobación.
+- `tests/service-worker-install.test.cjs` ya valida recursos declarados en `ASSETS`; evitar crear una prueba redundante.
+- Mantener las pruebas existentes de topbar, navegación, selector de nivel, XP y layout móvil.
+
+## Coordinación y archivos protegidos
+
+En la consulta de PRs abiertas del 9 dic 2026 se observaron varias ramas curriculares y de audio. En particular:
+
+- PR #1204 sigue abierta y en draft; modifica `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `MEMORY.md` y `docs/WORK_STATE.md`, entre otros. Su diff es extraordinariamente amplio y su estado debe investigarse antes de editar los archivos compartidos.
+- PR #1177 y #1166 siguen abiertas y modifican `docs/WORK_STATE.md`.
+- PR #1207, #1214, #1222 y #1225 siguen abiertas y modifican `MEMORY.md`.
+- Por tanto, esta documentación se prepara en un archivo independiente para no competir con esas ramas. No se deben editar ahora `MEMORY.md` ni `docs/WORK_STATE.md` desde una rama paralela mientras esas PRs sigan activas.
+
+Antes de la implementación, volver a consultar el estado de las PRs y los archivos que cambian. No asumir que la lista anterior sigue vigente indefinidamente.
+
+## Verificación requerida por cada microtarea
+
+1. Revisar el diff exacto y confirmar que solo contiene el cambio previsto.
+2. Ejecutar las pruebas específicas de la zona afectada.
+3. Ejecutar la regresión/quality suite aplicable.
+4. Comprobar carga en móvil y comportamiento offline cuando se afecte HTML, CSS, assets o Service Worker.
+5. Confirmar que IndexedDB v1, backup JSON v3, currículos, idiomas y audio no cambiaron.
+6. Registrar qué fue probado y qué solo se revisó por lectura; no declarar pruebas que no se ejecutaron.
+
+## Próxima microtarea
+
+**Microtarea 58 — solo lectura:** inspeccionar el diff de PR #1204, especialmente sus cambios en `index.html`, `service-worker.js` y `.github/workflows/regression.yml`, para determinar qué bloques se solapan con la futura extracción de topbar. No fusionar, cerrar ni modificar esa PR. Tras esa inspección, actualizar el plan de archivos protegidos antes de iniciar cualquier implementación.
+
+## Registro de progreso
+
+- Auditoría de modularización: hallazgos técnicos y UX P0/P1/P2 documentados en esta hoja.
+- Implementación de módulos UI: no iniciada.
+- Extracción de topbar: propuesta, no implementada.
+- Cambios de código realizados por esta fase hasta el 9 dic 2026: ninguno.
+
+
+## Registro de continuidad — microtarea 58 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. No se modificó ninguna rama curricular ni la PR #1204.
+
+### Revisión de PR #1204 y solapamientos
+
+- PR #1204 sigue abierta y en draft, con base `main`; su alcance es extraordinariamente amplio: 1.139 archivos, 105.468 adiciones y 2.624 eliminaciones en el momento de la consulta.
+- Entre los archivos compartidos relevantes para una futura modularización aparecen `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md` y `MEMORY.md`. No modifica `styles.css` ni crea `ui/topbar.js`.
+- El cambio de `index.html` se limita al panel de audio: texto genérico de clips, botón para preparar B2 y actualización de créditos/procedencia. No se observó un cambio de topbar en el diff de esta PR.
+- `service-worker.js` agrega el precache de los manifiestos y bloques curriculares de italiano/francés (120 adiciones y 2 eliminaciones); `tests/service-worker-install.test.cjs` agrega una prueba de esos recursos (29 líneas).
+- `.github/workflows/regression.yml` cambia el límite/ejecución de quality tests y añade jobs de integridad de audio y calidad italiana/francesa (53 adiciones, 2 eliminaciones).
+- `docs/WORK_STATE.md` añade 11 líneas y `MEMORY.md` añade 5 líneas. Ambos siguen siendo archivos compartidos y deben evitarse desde esta rama de documentación.
+- El listado completo de la PR contiene 960 archivos bajo `audio/`, 47 bajo `tests/` y 2 bajo `docs/`; además incluye currículos de alemán, italiano y francés, scripts/configuración de audio y otros archivos de runtime. No revisar ni copiar su contenido como parte de esta fase UX.
+
+### Consecuencia para la modularización
+
+- Mantener `index.html` y `service-worker.js` protegidos mientras #1204 siga abierta, salvo que una nueva inspección confirme que la PR ya se integró o que el dueño autorice una coordinación explícita.
+- No tocar `.github/workflows/regression.yml` ni `tests/service-worker-install.test.cjs` en paralelo con #1204.
+- La futura extracción de topbar deberá coordinarse con la resolución de #1204 y revisar de nuevo el diff contra el HEAD actualizado de `main`; no basta con la inspección de hoy.
+- La rama de continuidad conserva un único archivo documental nuevo, `docs/UX_MODULARIZATION_STATE.md`; no modifica `docs/WORK_STATE.md`, `MEMORY.md` ni código.
+
+### Estado de coordinación observado
+
+- Se observaron 18 PR abiertas en el repositorio al 9 dic 2026, incluida #1245 (esta documentación). La lista cambia con el tiempo y debe volver a consultarse antes de cada tarea.
+- La PR #1245 contiene un único archivo añadido: `docs/UX_MODULARIZATION_STATE.md`. Sigue en draft y todavía no está integrada en `main`.
+
+### Próxima microtarea
+
+**Microtarea 59 — solo lectura:** consultar de nuevo las 18 PR abiertas y localizar todas las que modifican `index.html`, `styles.css`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs` o los archivos de documentación compartidos. Registrar los solapamientos por PR antes de proponer cualquier extracción. No modificar, cerrar ni fusionar ninguna PR.
+
+
+## Registro de continuidad — microtarea 59 (9 dic 2026)
+
+**Estado:** completada. Auditoría de los 18 PR abiertos; solo lectura. Se actualizó únicamente este documento en la rama de documentación. No se tocaron código, cursos, audio, workflows, PR ni archivos compartidos.
+
+### Resultado de la auditoría de solapamientos
+
+| PR | Archivos compartidos relevantes | Observación para UX |
+|---|---|---|
+| #1245 | Solo añade este documento | Rama de continuidad UX; sigue draft. |
+| #1225 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B2 U28–30; 614 archivos en total; PR apilada sobre #1224. |
+| #1224 | `.github/workflows/regression.yml` | Alemán B2 U25–27; apilada sobre `curriculum/german-b2-unit-01-03`. |
+| #1222 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B1 U40–45; apilada sobre #1221. |
+| #1221 | `.github/workflows/regression.yml` | Alemán B1 U37–39; apilada sobre #1220. |
+| #1220 | `.github/workflows/regression.yml` | Alemán B1 U34–36; apilada sobre #1219. |
+| #1219 | `.github/workflows/regression.yml` | Alemán B1 U31–33; apilada sobre #1218. |
+| #1218 | `.github/workflows/regression.yml` | Alemán B1 U28–30; apilada sobre #1217. |
+| #1217 | `.github/workflows/regression.yml` | Alemán B1 U25–27; apilada sobre #1214. |
+| #1216 | `package.json` | Expansión de alemán A1/A2; apilada sobre la rama de publicación it/fr. |
+| #1214 | `.github/workflows/regression.yml`, `MEMORY.md` | Alemán B1/B2 U1–24; 1.586 archivos en total; PR apilada sobre #1213. |
+| #1213 | `.github/workflows/regression.yml` | Alemán A2; apilada sobre la rama de publicación it/fr. |
+| #1207 | `MEMORY.md` | Correcciones de referencias y opciones de PT-BR. |
+| #1206 | Ninguno de los archivos objetivo UX | Publicación it/fr; revisar estado antes de cualquier trabajo futuro relacionado con esos cursos. |
+| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | Riesgo directo para la modularización: 1.139 archivos; además modifica audio, currículos y tests. Sigue abierta y draft. |
+| #1200 | Ninguno de los archivos objetivo UX | Expansión de lecciones PT-BR A2–B2. |
+| #1177 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U39–40; PR curricular abierta. |
+| #1166 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U29–30; PR curricular abierta. |
+
+### Hallazgos específicos de archivos UX
+
+- `index.html`: entre los 18 PR abiertos, el único cambio detectado es #1204 (3 adiciones y 2 eliminaciones, limitadas al panel de audio y créditos). No se detectó extracción de topbar ni modularización de pantallas.
+- `service-worker.js`: solo #1204 (120 adiciones y 2 eliminaciones), por precarga de italiano/francés.
+- `tests/service-worker-install.test.cjs`: solo #1204 (29 líneas añadidas), para verificar esa precarga.
+- `styles.css`: no aparece modificado en ninguno de los 18 PR abiertos.
+- `.github/workflows/regression.yml`: aparece en #1225, #1224, #1222, #1221, #1220, #1219, #1218, #1217, #1214, #1213 y #1204. No tocar mientras se coordinan esas PR.
+- `docs/WORK_STATE.md`: aparece en #1177 y #1166, además de #1204.
+- `MEMORY.md`: aparece en #1225, #1222, #1214, #1207 y #1204.
+- `package.json`: aparece en #1216, #1177 y #1166.
+- No se encontró `ui/topbar.js` en los archivos modificados por los PR abiertos.
+
+### Riesgo de integración y reglas de coordinación
+
+1. **Bloqueo principal:** no editar ni extraer desde `index.html` o `service-worker.js` hasta resolver/coordinar #1204. Si #1204 se actualiza, repetir la auditoría de su diff antes de actuar.
+2. **CSS:** aunque `styles.css` no está tocado por los PR abiertos consultados, revisar el HEAD de `main` y el estado de la rama antes de crear o mover estilos; la ausencia de solapamiento hoy no garantiza que siga así.
+3. **CI:** evitar `.github/workflows/regression.yml` por la cadena de PR alemanas y #1204.
+4. **Documentación compartida:** no editar `docs/WORK_STATE.md` ni `MEMORY.md` desde esta rama. Mantener el contexto UX en `docs/UX_MODULARIZATION_STATE.md`.
+5. **PR apiladas:** las PR alemanas #1213–#1225 tienen bases encadenadas. No reordenar, fusionar ni cerrar ninguna; respetar el orden y el trabajo de quien las mantiene.
+6. No hacer cherry-pick, rebase, merge, cierre ni actualización de PR ajenas como parte de la auditoría UX.
+
+### Próxima microtarea
+
+**Microtarea 60 — solo lectura:** revisar el estado actual de #1204 (checks, revisiones, comentarios y si cambió su diff) y confirmar si sigue siendo el bloqueo para `index.html` y `service-worker.js`. No editar archivos ni intervenir en la PR. Después, decidir si la siguiente extracción segura puede limitarse a CSS/JS independiente de pantallas, sin tocar el HTML principal.

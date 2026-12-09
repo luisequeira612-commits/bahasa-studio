@@ -779,3 +779,28 @@ La opción preferida para la siguiente microtarea es agrupar visualmente selecto
 ### Próxima microtarea
 
 **Microtarea 75 — implementación pequeña, sujeta a revisión del init:** hacer que los controles de sesión del dashboard SRS solo estén disponibles cuando existan tarjetas pendientes, conservando el CTA de siguiente paso y los contratos actuales. Primero comprobar el ciclo de actualización inicial; después modificar únicamente los archivos imprescindibles y añadir una prueba E2E para cero tarjetas y otra para una cola con tarjetas. No tocar motores, SRS persistente, navegación ni Service Worker.
+
+
+## Registro de continuidad — microtarea 75 (9 dic 2026)
+
+**Estado:** implementación pequeña preparada en PR draft #1247. Se comprobó el ciclo de actualización: `App.init()` invoca `updateSrsView()`, y esta misma función vuelve a ejecutarse al entrar en Repasar, por lo que puede gobernar la visibilidad sin introducir listeners ni tocar el motor.
+
+### Cambio propuesto
+
+- Se agruparon el selector de tarjetas y el botón «Repasar ahora» en `#srsSessionControls`, oculto inicialmente.
+- `App.updateSrsView()` lo muestra cuando `due.length > 0` y lo oculta cuando la cola está vacía.
+- Se conserva el contador, la recomendación adaptativa y el comportamiento de sesión cuando sí hay tarjetas.
+- Se añadió una prueba E2E que comprueba el estado vacío y la reaparición de controles al insertar una tarjeta vencida.
+
+### Alcance y verificación
+
+- PR: https://github.com/luisequeira612-commits/bahasa-studio/pull/1247
+- Rama: `fix/srs-empty-dashboard-controls-20261209`
+- Archivos: `index.html`, `tests/vocabulary-review.e2e.test.cjs`.
+- No se modificó `SRSEngine`, SM-2, datos persistentes, navegación, recomendaciones ni Service Worker.
+- Los archivos se releen desde GitHub y se verificó la presencia del wrapper, la actualización dinámica y el test.
+- **No se ejecutaron pruebas** en este entorno; queda pendiente CI/revisión del PR.
+
+### Próxima microtarea
+
+**Microtarea 76:** revisar el diff de #1247 y comprobar que el wrapper oculto no altera estilos ni accesibilidad del dashboard. Si CI está disponible, comprobar el resultado de la prueba E2E añadida. No ampliar el alcance funcional hasta cerrar esta verificación.

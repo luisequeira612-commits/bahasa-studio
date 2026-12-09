@@ -248,3 +248,33 @@ La topbar **no está lista para extraer completa**. Una extracción segura debe 
 ### Próxima microtarea
 
 **Microtarea 62 — solo lectura:** rastrear el orden real de carga de scripts y los contratos de inicialización de `App` para determinar si un módulo clásico independiente podría inicializarse sin cambiar el orden de `App.init()`. No editar código, CSS, Service Worker ni pruebas.
+
+
+## Registro de continuidad — microtarea 62 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el orden de scripts y el ciclo de inicialización en `index.html` de `main`. No se modificó código, CSS, Service Worker ni pruebas.
+
+### Orden de carga observado
+
+- Los scripts encontrados en el HTML no declaran `type="module"`, `defer` ni `async`; son scripts clásicos y bloqueantes en el orden del documento.
+- En el `head` se carga `gemini-request.js` (línea 119).
+- En el `body`, antes del controlador principal, se cargan `language-manager.js`, `progress-namespace.js`, `curriculum-a1.js`, `curriculum-a2.js` y `curriculum-loader.js` (líneas 574–578). Después hay una comprobación inline de los currículos y se cargan `audio-engine.js` y `pronunciation-engine.js` (líneas 579–586).
+- El bloque inline principal empieza en la línea 587 y declara `const App = { ... }` en torno a la línea 19317. En ese mismo bloque registra `window.addEventListener('DOMContentLoaded', () => App.init())` (línea 20945).
+- Después de registrar ese listener, el documento todavía carga dos bloques inline para traducción emergente y, al final, los scripts clásicos `conversation-engine.js`, `study-history.js`, `study-activity.js`, `offline-audio-manager.js`, `adaptive-learning.js` y `writing-practice.js` (líneas 20960–21390).
+- Al ser scripts clásicos sin `async`/ `defer`, el parser ejecuta los scripts externos finales antes de disparar `DOMContentLoaded`. Por ello, el callback registrado para `App.init()` se ejecuta después de que esos scripts se hayan cargado y evaluado correctamente.
+
+### Contrato de acceso a App
+
+- `App` está declarado como `const` en el ámbito léxico global del bloque inline principal. No se encontró una asignación `window.App` ni `globalThis.App`.
+- Los manejadores inline del HTML usan `App...` y pueden resolver esa vinculación léxica global. Sin embargo, un archivo JavaScript externo independiente no puede acceder directamente a una variable global léxica declarada con `const` como si fuera una propiedad de `window`.
+- Por tanto, añadir `ui/topbar.js` como script clásico no le permitiría invocar directamente `App` ni depender de `window.App` tal como está hoy. Tampoco conviene convertir el controlador principal a módulo ES: cambiaría el contrato de los manejadores inline y requeriría una migración mayor.
+- No se debe exponer toda la aplicación globalmente solo para extraer la topbar. Si una futura extracción necesita comunicación con el controlador, deberá definirse una API pequeña y explícita (por ejemplo, un objeto de interfaz dedicado en `window`) y conservar los IDs/eventos actuales. Esa decisión requiere una microtarea de diseño y pruebas antes de tocar código.
+- La posición de carga de un futuro módulo visual debe decidirse junto con su contrato: cargarlo después del controlador no le da acceso a `const App`; cargarlo antes tampoco. Su inicialización debe evitar duplicar el ciclo de vida que hoy gestiona `App.init()`.
+
+### Decisión
+
+La carga actual es secuencial y el inicio de `App.init()` ocurre en `DOMContentLoaded`, después de evaluar los scripts posteriores del documento. El principal obstáculo para un módulo externo no es el orden de carga, sino que `App` no está expuesto como propiedad de `window`. Mantener intacto el orden actual es obligatorio para esta fase. No crear todavía `ui/topbar.js` ni modificar `App`.
+
+### Próxima microtarea
+
+**Microtarea 63 — solo lectura:** construir un mapa mínimo de ciclo de vida y contratos para una futura extracción visual de topbar: qué elementos puede renderizar un módulo sin conocer `App`, qué acciones deben seguir siendo delegadas al controlador y qué API explícita mínima haría falta. No editar código ni CSS.

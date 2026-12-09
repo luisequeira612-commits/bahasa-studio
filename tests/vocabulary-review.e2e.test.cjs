@@ -464,3 +464,42 @@ test('SRS card renderer reads neutral vocabulary fields in both directions', asy
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('SRS dashboard hides session controls only when no cards are due', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof SRSEngine !== 'undefined' && DB && DB.db);
+    await page.evaluate(() => App.switchView('srs'));
+    await page.evaluate(() => App.updateSrsView());
+
+    const controls = page.locator('#srsSessionControls');
+    assert.equal(await controls.isHidden(), true,
+      'session size and start button should not be offered when the due queue is empty');
+    assert.equal(await page.locator('#srsCountText').innerText(), '0');
+
+    await page.evaluate(async () => {
+      const word = SRSEngine.getA1Vocabulary()[0];
+      await DB.set('srs', word.id, {
+        attempts: 1, correct: 0, incorrect: 1, interval: 1,
+        repetition: 0, efactor: 2, nextReview: Date.now() - 1000,
+        lastReviewed: Date.now() - 86400000
+      });
+      await App.updateSrsView();
+    });
+
+    assert.equal(await controls.isVisible(), true,
+      'session controls should return as soon as at least one card is due');
+    assert.equal(await page.locator('#srsCountText').innerText(), '1');
+    assert.equal(await page.locator('#startSrsBtn').isEnabled(), true);
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

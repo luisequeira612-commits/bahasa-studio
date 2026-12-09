@@ -111,3 +111,34 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 - Implementación de módulos UI: no iniciada.
 - Extracción de topbar: propuesta, no implementada.
 - Cambios de código realizados por esta fase hasta el 9 dic 2026: ninguno.
+
+
+## Registro de continuidad — microtarea 58 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. No se modificó ninguna rama curricular ni la PR #1204.
+
+### Revisión de PR #1204 y solapamientos
+
+- PR #1204 sigue abierta y en draft, con base `main`; su alcance es extraordinariamente amplio: 1.139 archivos, 105.468 adiciones y 2.624 eliminaciones en el momento de la consulta.
+- Entre los archivos compartidos relevantes para una futura modularización aparecen `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md` y `MEMORY.md`. No modifica `styles.css` ni crea `ui/topbar.js`.
+- El cambio de `index.html` se limita al panel de audio: texto genérico de clips, botón para preparar B2 y actualización de créditos/procedencia. No se observó un cambio de topbar en el diff de esta PR.
+- `service-worker.js` agrega el precache de los manifiestos y bloques curriculares de italiano/francés (120 adiciones y 2 eliminaciones); `tests/service-worker-install.test.cjs` agrega una prueba de esos recursos (29 líneas).
+- `.github/workflows/regression.yml` cambia el límite/ejecución de quality tests y añade jobs de integridad de audio y calidad italiana/francesa (53 adiciones, 2 eliminaciones).
+- `docs/WORK_STATE.md` añade 11 líneas y `MEMORY.md` añade 5 líneas. Ambos siguen siendo archivos compartidos y deben evitarse desde esta rama de documentación.
+- El listado completo de la PR contiene 960 archivos bajo `audio/`, 47 bajo `tests/` y 2 bajo `docs/`; además incluye currículos de alemán, italiano y francés, scripts/configuración de audio y otros archivos de runtime. No revisar ni copiar su contenido como parte de esta fase UX.
+
+### Consecuencia para la modularización
+
+- Mantener `index.html` y `service-worker.js` protegidos mientras #1204 siga abierta, salvo que una nueva inspección confirme que la PR ya se integró o que el dueño autorice una coordinación explícita.
+- No tocar `.github/workflows/regression.yml` ni `tests/service-worker-install.test.cjs` en paralelo con #1204.
+- La futura extracción de topbar deberá coordinarse con la resolución de #1204 y revisar de nuevo el diff contra el HEAD actualizado de `main`; no basta con la inspección de hoy.
+- La rama de continuidad conserva un único archivo documental nuevo, `docs/UX_MODULARIZATION_STATE.md`; no modifica `docs/WORK_STATE.md`, `MEMORY.md` ni código.
+
+### Estado de coordinación observado
+
+- Se observaron 18 PR abiertas en el repositorio al 9 dic 2026, incluida #1245 (esta documentación). La lista cambia con el tiempo y debe volver a consultarse antes de cada tarea.
+- La PR #1245 contiene un único archivo añadido: `docs/UX_MODULARIZATION_STATE.md`. Sigue en draft y todavía no está integrada en `main`.
+
+### Próxima microtarea
+
+**Microtarea 59 — solo lectura:** consultar de nuevo las 18 PR abiertas y localizar todas las que modifican `index.html`, `styles.css`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs` o los archivos de documentación compartidos. Registrar los solapamientos por PR antes de proponer cualquier extracción. No modificar, cerrar ni fusionar ninguna PR.

@@ -1,3 +1,8 @@
+## 2026-12-08 — Dispatcher de audio dentro de PR #1234
+
+- El merge de una solicitud de metadatos alemana al bloque B1 también podría activar el dispatcher Piper diseñado solo para solicitudes B2.
+- Se excluyen solicitudes `german-*.json` de ese trigger antes de integrar #1234 en la rama U40–U42. La actualización multilingüe por Actions ya verificó el audio alemán; el filtro evita que el helper intente procesar ese JSON con un esquema ajeno.
+
 ## 2026-12-08 — Sincronización de PR #1234 con B1 U40–U42
 
 - La rama de corrección léxica estaba seis commits detrás de su base, que añadió balance de respuestas MC, controles de clave de respuesta y la escucha de `Bitte!`.

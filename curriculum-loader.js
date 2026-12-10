@@ -157,6 +157,31 @@
         return manifest;
     }
 
+    /** @param {string} language @param {string} level @returns {Promise<GuardiCurriculum>} */
+    async function loadIndex(language, level) {
+        const descriptor = resolveContent(language, level);
+        if (!descriptor) throw new Error('El índice curricular solicitado no está registrado.');
+        const manifest = await loadManifest(descriptor);
+        if (!Array.isArray(manifest.unitIndex) || manifest.unitIndex.length !== manifest.totalUnits) {
+            throw new Error('El manifiesto no contiene un índice ligero completo.');
+        }
+        const units = manifest.unitIndex.map(entry => ({
+            unitNumber: entry.unitNumber,
+            id: entry.id,
+            title: entry.title,
+            vocab: Array.isArray(entry.vocab) ? entry.vocab : [],
+            lessons: Array.from({ length: entry.lessonCount }, (_, index) => ({
+                title: 'Lección ' + (index + 1),
+                vocabIds: [],
+                reviewVocabIds: [],
+                exercises: []
+            })),
+            exercises: [],
+            metadataOnly: true
+        }));
+        return Object.freeze({ id: descriptor.level, title: manifest.title, language, totalUnits: manifest.totalUnits, units });
+    }
+
     /** @param {string} language @param {string} level @param {readonly number[]} unitNumbers @returns {Promise<GuardiCurriculum>} */
     async function loadUnits(language, level, unitNumbers) {
         const descriptor = resolveContent(language, level);
@@ -193,9 +218,15 @@
                 if (missingBlock) loaded.delete(missingBlock.path);
                 throw new Error('Falta un bloque curricular publicado.');
             }
-            for (const unit of entry.units) {
-                if (Number.isInteger(unit.unitNumber)) unitsByNumber.set(unit.unitNumber, unit);
-            }
+            if (entry.units.length !== block.units.length) throw new Error('El bloque no contiene el número de unidades declarado.');
+            entry.units.forEach((unit, index) => {
+                if (!unit || typeof unit !== 'object') throw new Error('El bloque contiene una unidad inválida.');
+                const unitNumber = Number.isInteger(unit.unitNumber) ? unit.unitNumber : block.units[index];
+                if (!Number.isInteger(unitNumber) || !block.units.includes(unitNumber) || unitsByNumber.has(unitNumber)) {
+                    throw new Error('El bloque contiene una numeración de unidades inválida.');
+                }
+                unitsByNumber.set(unitNumber, unit);
+            });
         }
         const sourceUnits = unitNumbers.map(number => unitsByNumber.get(number));
         if (sourceUnits.some(unit => !unit)) throw new Error('El bloque no contiene todas las unidades declaradas.');
@@ -371,5 +402,5 @@
         return Object.freeze(adapted);
     }
 
-    root.CurriculumLoader = Object.freeze({ levels: LEVELS, resolve, load, loadUnits, validateManifest, adaptVocabulary, adaptExercise, adaptMatchingPairs });
+    root.CurriculumLoader = Object.freeze({ levels: LEVELS, resolve, load, loadIndex, loadUnits, validateManifest, adaptVocabulary, adaptExercise, adaptMatchingPairs });
 })(typeof window !== 'undefined' ? window : globalThis);

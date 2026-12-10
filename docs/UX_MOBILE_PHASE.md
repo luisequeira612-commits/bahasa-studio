@@ -27,9 +27,9 @@
 
 ### Siguientes microtareas
 - 109: reducir competencia visual de racha/XP sin ocultar su información accesible. (completada y fusionada en PR #1258)
-- 110: ajustar jerarquía del anillo de progreso; mantenerlo como indicador secundario y aclarar el estado 0%.
-- 111: revisar estados de usuario nuevo/progreso cero.
-- 112: ejecutar responsive y accesibilidad en anchos compactos y normales.
+- 110: ajustar jerarquía del anillo de progreso; completada y fusionada en PR #1259.
+- 111: revisar estados de usuario nuevo/progreso cero; auditoría cerrada sin añadir onboarding redundante.
+- 112: ejecutar responsive y accesibilidad en anchos compactos y normales; ampliar cobertura E2E de cabecera y action sheets.
 - 113: revisión visual integrada de toda la cabecera.
 
 
@@ -59,3 +59,24 @@ Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso,
 - E2E verifica 0%, estilo neutral, dimensiones, etiquetas accesibles y ausencia de overflow a 360, 390, 412 y 768 px.
 - Se mantiene el objetivo táctil del botón de nivel y su selector.
 
+
+
+## Microtarea 110 — anillo de progreso y estado 0%
+**Estado: completada y fusionada en PR #1259; type checks, regresión completa e informes de calidad offline aprobados.**
+- Squash merge: `d4e5a60b0224fe1dbb5d1bff497f9ff0814655b1`.
+- El estado 0% presenta la pista `#8A94A3` y texto secundario `#7B8492`; el color azul solo representa progreso real.
+- La clase visual `is-empty` se deriva del porcentaje calculado, sin alterar datos ni persistencia.
+- La aserción E2E respeta el contraste gráfico mínimo de 3:1 exigido por Phase 5B.
+
+## Microtarea 111 — primera visita y progreso cero
+**Estado: cerrada sin cambios de runtime.**
+- El flujo de primera visita ya ofrece `EMPEZAR` en la primera unidad y `Empezar lección 1` en el sheet de unidad; esta ruta está protegida por E2E y por la auditoría previa registrada en microtarea 77.
+- Los niveles sin contenido conservan el mensaje explícito `Próximamente`; el progreso 0% queda representado de forma neutral por la microtarea 110.
+- No se añade modal, carrusel ni tutorial intermedio: no hay evidencia de una fricción que justifique retrasar el acceso a la primera lección.
+
+## Microtarea 112 — responsive y accesibilidad integrada
+**Estado: ampliación de cobertura E2E preparada en rama `test/ux-responsive-sheets-20261210`; pendiente CI.**
+- Se comprueba cabecera, ancho del documento, visibilidad y tamaño táctil de idioma/nivel a 360, 390, 412 y 768 px.
+- Se comprueba que los selectores de idioma y nivel caben en el viewport, que su botón de cierre permanece dentro del diálogo y que conserva un objetivo táctil mínimo de 44×44 px.
+- Se mantiene intacto el runtime; esta microtarea añade guardrails de regresión sobre el responsive ya implementado.
+- No se cambian navegación, cursos, progreso, persistencia, audio ni Service Worker.

@@ -1470,3 +1470,11 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - No es un fallo de currículo ni del runtime: el test solo valida que el Service Worker precachea las unidades A2 U13-U15 y además fijaba la versión anterior.
 - Corrección: actualizar únicamente el texto/guardrail de versión de ese test a `v3.8.171`; mantener intactas las aserciones de contenido, disponibilidad y precache.
 - Typecheck y Offline quality reports estaban aprobados; regresión completa debe repetirse en el nuevo HEAD antes de fusionar #1264.
+
+
+### Segunda incidencia CI PR #1264 — guardrails PT-BR con versión fija (10 dic 2026)
+
+- La regresión completa reveló que la referencia antigua no estaba aislada en un solo test: doce pruebas de precache PT-BR (A2 U13-U30, B2 U1-U40 y bloques U19-U24) seguían exigiendo `bahasa-studio-v3.8.170`.
+- Se actualizan exclusivamente las expectativas de versión a `v3.8.171`; se mantienen las aserciones de los assets y bloques curriculares. No se altera currículo, contenido, runtime ni audio.
+- La primera corrección había actualizado el nombre del test A2 U13-U15, pero no su regex; esta segunda corrección alinea esa aserción y los once guardrails adicionales detectados por la ejecución completa.
+- Repetir la regresión completa en el HEAD resultante; no fusionar hasta obtener todos los checks requeridos en verde.

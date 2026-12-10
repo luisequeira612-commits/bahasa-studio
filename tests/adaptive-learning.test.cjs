@@ -133,7 +133,7 @@ test('SRS dashboard wires adaptive recommendations to existing learner actions',
   assert.match(html, /this\.renderAdaptiveRecommendation\(/);
   assert.match(html, /SRSEngine\.startSession\(\)/);
   assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
-  assert.match(html, /LessonEngine\.startUnitById\(recommendation\.unitId, recommendation\.lessonIndex\)/);
+  assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
   assert.match(html, /ConversationEngine\.open\(\)/);
 });
 
@@ -426,7 +426,8 @@ test('adaptive recommendation is visible on Aprender and refreshes on initial lo
   const routeEnd = html.indexOf('</main>', routeStart);
   const routeMarkup = html.slice(routeStart, routeEnd);
   assert.match(routeMarkup, /id="adaptiveRecommendationLearn"[^>]*data-adaptive-recommendation/);
-  assert.match(html, /document\.querySelectorAll\('\[data-adaptive-recommendation\]'\)/);
+  const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
+  assert.match(view, /root\.document\.querySelectorAll\('\[data-adaptive-recommendation\]'\)/);
   assert.match(html, /this\.renderCourseRoute\(\);\s*this\.updateSrsView\(\);/);
   assert.match(html, /viewId === 'srs' \|\| viewId === 'profile' \|\| viewId === 'route'/);
   assert.ok(html.includes('#adaptiveRecommendationLearn { margin:12px 12px 14px; padding:10px 12px; min-height:64px;'));
@@ -702,7 +703,7 @@ test('reinforcement recommendations start a session limited to their selected wo
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /async startSession\(wordIds = null\)/);
   assert.match(html, /const sessionDue = selectedIds\s*\?/);
-  assert.match(html, /await SRSEngine\.startSession\(recommendation\.wordIds\)/);
+  assert.match(html, /await SRSEngine\.startSession\(actionRecommendation\.wordIds\)/);
 });
 
 test('a successful same-day SRS reinforcement advances the next review date', () => {

@@ -121,6 +121,8 @@ jobs:
         run: node --test tests/study-activity.test.cjs
       - name: Run study dashboard view tests
         run: node --test tests/study-dashboard-view.test.cjs
+      - name: Run dictionary view tests
+        run: node --test tests/dictionary-view.test.cjs
       - name: Run local study history tests
         run: node --test tests/study-history.test.cjs
       - name: Run language manager tests
@@ -373,6 +375,7 @@ jobs:
             learning-level-sheet.js
             adaptive-recommendation-view.js
             study-dashboard-view.js
+            dictionary-view.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

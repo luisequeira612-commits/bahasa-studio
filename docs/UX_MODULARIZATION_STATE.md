@@ -2113,3 +2113,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Antes de abrir PR de runtime, identificar el YAML que define `upload-artifact` preview y añadir el archivo nuevo allí. Mantener PR pequeña y CI completo verde.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 en preparación. Fase 3 — UX móvil pendiente. Fase 4 — CI global verde para #1284; TTS manual separado pendiente.
+
+
+## Microtarea 126 — extracción de estado de lecciones locales
+
+- `storage-status-view.js` encapsula solo el texto y título de `#localLessonsStatus`; App conserva el wrapper y el conteo de CustomLessons.
+- Se preservan los call sites de red y guardado/eliminación IA. Módulo incluido en HTML, Service Worker y preview; app-shell `v3.8.177`, audio cache sin cambios.
+- Pruebas de vista y guardrails de regresión; 12 pruebas PT-BR y E2E offline actualizadas para la nueva app-shell cache.
+- Estado: rama nueva basada en `main`; CI final pendiente. No fusionar antes de Regression, type checks, Offline quality reports y E2E/preview verdes.
+
+## Microtarea 127 — auditoría de carga diferida de B1/B2 indonesio
+
+- `index.html` ≈1.94 MB UTF-8; B1/B2 inline ≈1.68 MB. B1 ≈710 KB y B2 ≈971 KB.
+- `CurriculumLoader` ya soporta manifiestos y bloques, pero `App.init()` carga actualmente todos los niveles del registro activo. La carga diferida exige cambiar ese contrato, no solo mover datos a otro archivo.
+- 33 usos de `CourseData.levels` requieren clasificación: vocabulario/diccionario, progresión, evaluaciones, navegación, IA y backups.
+- Mantener A1/A2 iniciales; B1/B2 deben descargarse al primer uso y quedar disponibles offline tras su cacheado. Conservar integridad de datos/IDs y reintento ante fallos.
+- Auditoría completada; implementación aún no iniciada. Próximo paso: contrato asíncrono y mapa de consumidores antes de migrar B1 y B2.

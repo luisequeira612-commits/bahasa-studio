@@ -134,21 +134,25 @@ test('does not infer Indonesian legacy fields for another language or mutate sou
     assert.equal(JSON.stringify(legacyOnly), before);
 });
 
-test('App.init resolves the active A1/A2 curricula through CurriculumLoader before audio and screens initialize', () => {
+test('App.init loads Indonesian A1/A2 content and B1/B2 metadata indexes before screens initialize', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const initPosition = indexSource.indexOf('await LanguageManager.init({');
-    const loaderPosition = indexSource.indexOf('activeLevelIds.map(level => CurriculumLoader.load(activeLanguage, level))', initPosition);
-    const courseAssignmentPosition = indexSource.indexOf('CourseData.levels = CourseData.levels.map', loaderPosition);
+    const eagerPosition = indexSource.indexOf('eagerLevelIds.map(level => CurriculumLoader.load(activeLanguage, level))', initPosition);
+    const indexPosition = indexSource.indexOf('indexedLevelIds.map(level => CurriculumLoader.loadIndex(activeLanguage, level))', initPosition);
+    const courseAssignmentPosition = indexSource.indexOf('CourseData.levels = CourseData.levels.map', eagerPosition);
     const audioPosition = indexSource.indexOf('AudioEngine.init();', initPosition);
 
     assert.ok(initPosition >= 0, 'App initializes LanguageManager');
-    assert.ok(loaderPosition > initPosition, 'App loads each active level through CurriculumLoader');
-    assert.ok(courseAssignmentPosition > loaderPosition, 'loaded curricula replace only matching CourseData levels');
+    assert.ok(eagerPosition > initPosition, 'App loads the eager curricula through CurriculumLoader');
+    assert.ok(indexPosition > initPosition, 'App loads Indonesian B1/B2 metadata indexes without fetching full blocks');
+    assert.ok(courseAssignmentPosition > indexPosition, 'loaded curricula and indexes replace only matching CourseData levels');
     assert.ok(audioPosition > courseAssignmentPosition, 'audio and subsequent app initialization run after course resolution');
-    assert.match(indexSource.slice(initPosition, audioPosition), /Object\.keys\(activeLanguageConfig\.curriculum\)/);
-    assert.match(indexSource.slice(initPosition, audioPosition), /activeLevelIds\.map\(level => CurriculumLoader\.load\(activeLanguage, level\)\)/);
-    assert.match(indexSource.slice(loaderPosition, audioPosition), /curriculaByLevel\.get\(level\.id\) \|\| level/);
-    assert.match(indexSource.slice(loaderPosition, audioPosition), /activeLevelIds\.some\(level => !curriculaByLevel\.has\(level\)\)/);
+    assert.match(indexSource.slice(initPosition, audioPosition), /Object\\.keys\\(activeLanguageConfig\\.curriculum\\)/);
+    assert.match(indexSource.slice(initPosition, audioPosition), /activeLanguage === 'id'/);
+    assert.match(indexSource.slice(initPosition, audioPosition), /activeLevelIds\\.filter\\(level => level === 'B1' \\|\\| level === 'B2'\\)/);
+    assert.match(indexSource.slice(initPosition, audioPosition), /CurriculumLoader\\.loadIndex\\(activeLanguage, level\\)/);
+    assert.match(indexSource.slice(indexPosition, audioPosition), /curriculaByLevel\\.get\\(level\\.id\\) \\|\\| level/);
+    assert.match(indexSource.slice(indexPosition, audioPosition), /activeLevelIds\\.some\\(level => !curriculaByLevel\\.has\\(level\\)\\)/);
 });
 
 

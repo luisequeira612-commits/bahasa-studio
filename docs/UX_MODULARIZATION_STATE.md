@@ -1567,3 +1567,18 @@ La extracción está preparada. La siguiente microtarea puede realizar una extra
 
 #### Siguiente paso
 Esperar la CI del HEAD `fda7d17c`, revisar que regresión, typecheck y reportes offline terminen correctamente y que el PR siga mergeable. Si todo pasa, integrar #1252 con squash. Después, auditar el siguiente bloque de UI candidato antes de extraerlo; no encadenar otra extracción sin inventario de dependencias y pruebas.
+
+
+### Microtarea 96 — adaptación del guardrail B2 al módulo extraído (10 dic 2026)
+
+**Estado: corrección aplicada; CI del HEAD actual pendiente.**
+
+- La segunda CI de #1252 confirmó que el problema del artefacto quedó resuelto y que typecheck y Offline quality reports pasaron.
+- La suite quality:tests encontró un guardrail estructural que todavía buscaba el fallback indonesio dentro de index.html: tests/load-inline-b2-curriculum.test.mjs, prueba «tap translation fallback includes only implemented B2 U1–U60 authored exercises».
+- El comportamiento de runtime no falló. La prueba estaba acoplada a la ubicación física anterior al refactor.
+- Se adaptó loadCurricula() para leer también tap-translation.js, y la prueba ahora inspecciona el módulo extraído manteniendo las mismas garantías: fallback indonesio presente, iteración de niveles/unidades y límite B2 U1–U60.
+- Commit: 4325f9867622dc35954f6b3ecf18d7972755cc79.
+- CI disparada para el HEAD actual: regresión y typecheck en cola al registrar esta nota. No fusionar hasta obtener checks verdes.
+
+#### Próximo paso
+Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicación inline, adaptarlo para inspeccionar el módulo nuevo sin debilitar la cobertura. Cuando todos los checks requeridos pasen, hacer squash merge de #1252 y continuar con la auditoría del siguiente bloque.

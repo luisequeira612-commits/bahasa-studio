@@ -1606,3 +1606,29 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Fase 4 — validación global, documentación, rendimiento y preparación para escalar: pendiente.
 
 **Regla para la siguiente microtarea:** no mover lógica de aprendizaje, currículo, audio o SRS; seleccionar un bloque UI autocontenido, mapear sus consumidores y pruebas, extraer mecánicamente y conservar el comportamiento. No iniciar otra extracción hasta registrar su alcance y riesgos.
+
+
+
+### Microtarea 98 — auditoría del siguiente bloque UI candidato (10 dic 2026)
+
+**Estado: auditoría completada; extracción todavía no iniciada.**
+
+- Tras integrar #1252, se volvió a inspeccionar `index.html`: sigue teniendo aproximadamente 1.96 MB y un bloque inline principal de unas 20,374 líneas. Ya carga 16 módulos externos, pero conserva ese bloque monolítico.
+- Siguiente candidato seleccionado: método `App.renderCourseRoute()`, aproximadamente líneas 20227–20433 de `index.html` en el HEAD revisado. Renderiza el mapa/ruta de unidades, progreso del nivel, nodos, secciones plegables y lecciones IA personalizadas.
+- Tamaño y acoplamiento: unas 207 líneas. No contiene escrituras a IndexedDB ni cambios directos de currículo/SRS; consume contratos existentes y coordina con métodos de App.
+- Dependencias de contexto de App detectadas: `selectedLearningLevel`, `getVisibleLearningUnits()`, `populateEmergencyUnitSelect()`, `recentlyCompletedUnitId`, `openUnitSheet()` y `updateJumpToCurrentVisibility()`.
+- Dependencias globales leídas por el método: `CourseData`, `A2_RELEASE_ENABLED`, `LanguageManager`, `getCurrentLearningLevelId()`, `getUnitProgressState()`, `getEmergencyUnitSkips()`, `isUnitUnlocked()` y `CustomLessons`.
+- Extracción propuesta: nuevo `course-route-view.js` con una función global que conserva el contexto mediante `call(this)`; el método de App quedaría como delegador fino. Cargar el módulo antes del bloque inline principal y añadirlo al precache de `service-worker.js`. No alterar el markup, CSS, textos, reglas de desbloqueo, progreso ni eventos.
+- Pruebas a adaptar:
+  - `tests/learning-screen-phase-4.test.mjs` inspecciona directamente el cuerpo del método para validar el anillo de progreso, la geometría de nodos, burbuja y títulos. Tras extraer, deberá inspeccionar el módulo nuevo y seguir comprobando que el método de App delega.
+  - `tests/learning-screen-phase-4.e2e.test.cjs` y `tests/learning-path-collapsible-sections.e2e.test.cjs` ejercitan el comportamiento real en navegador; deben seguir pasando sin cambiar sus expectativas.
+  - `tests/learning-path-progression.test.mjs` extrae helpers de progresión desde `index.html`, antes del bloque de audio; confirmar que la nueva carga externa no afecta su rango ni su harness.
+  - Revisar además `tests/learning-screen-phase-3.test.mjs` y la lista ASSETS del Service Worker para evitar pruebas acopladas a ubicación física.
+- Riesgo principal: el test estructural de fase 4 depende de que el cuerpo de renderizado esté dentro de `index.html`. Adaptarlo al módulo nuevo sin debilitar las aserciones. Las pruebas E2E son la protección de comportamiento.
+- No se abrió PR ni se modificó código en esta microtarea. La siguiente tarea será la extracción mecánica aislada de este método, después de adaptar los guardrails anteriores.
+
+#### Fases actuales
+- Fase 1 — auditoría arquitectónica y contratos: completada en lo esencial.
+- Fase 2 — extracción progresiva: en curso; #1252 integrada. Siguiente bloque auditado y acotado: `App.renderCourseRoute()`.
+- Fase 3 — UX móvil: pendiente; después de estabilizar las extracciones, aplicar la jerarquía visual acordada para idioma, chips de días/XP y anillo de progreso.
+- Fase 4 — validación global, documentación y rendimiento: pendiente.

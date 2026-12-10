@@ -1,3 +1,13 @@
+## 2026-12-10 — Continuidad Guardi: microtarea 116 integrada y 117 iniciada
+
+- Microtarea 116: PR #1264 fusionada por squash en `217090d378f90060bdaacd525b309b27214694a2`; regresión completa, typecheck y calidad offline aprobados. También pasaron Phase 5B, E2E real y empaquetado de preview.
+- Microtarea 117: rama `refactor/extract-learning-level-sheet-20261210`, basada en el nuevo `main`. Extraer solo la presentación DOM del selector de niveles a `learning-level-sheet.js`.
+- Contrato: App conserva `getLearningLevelProgress`, `selectedLearningLevel`, bloqueo A2 mediante `A2_RELEASE_ENABLED` y callback `selectLearningLevel`; módulo nuevo solo crea filas y atributos de presentación.
+- Preservar A1/A2/B1/B2, progreso singular/plural, clase selected, `aria-current`, botón táctil y estado disabled. Usar `textContent` en vez de interpolar HTML.
+- Añadir pruebas unitarias, guardrail de integración, precache offline, preview, bump app-shell `v3.8.171` a `v3.8.172`; no tocar `AUDIO_CACHE_NAME` ni contenidos curriculares/audio.
+- Pendiente: validar CI completa, revisar diff y fusionar #117 solo con todos los checks verdes.
+- Usuario autorizó fusión autónoma tras validación; mantener las tareas y decisiones registradas en estos documentos.
+
 ## 2026-12-10 — Guardi: continuidad de UX y modularización
 
 - Fase 3 UX móvil: microtareas 108–115 completadas; jerarquía de idioma, chips racha/XP, anillo 0%, responsive/accesibilidad y limpieza de cascada CSS están integrados en #1257–#1263.

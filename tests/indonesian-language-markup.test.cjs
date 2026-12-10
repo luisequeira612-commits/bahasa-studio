@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const tapTranslationSource = fs.readFileSync(path.join(__dirname, '..', 'tap-translation.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') + '\n' +
-    fs.readFileSync(path.join(__dirname, '..', 'word-meaning-popup.js'), 'utf8');
+    tapTranslationSource + '\n' + fs.readFileSync(path.join(__dirname, '..', 'word-meaning-popup.js'), 'utf8');
 
 test('mantiene el idioma principal de la interfaz en español', () => {
     assert.match(html, /<html lang="es">/);
@@ -135,11 +136,7 @@ test('el popup de significado usa texto, traducción y ejemplos con locale diná
 
 
 function createTapTranslationHarness(activeLanguage, courseLevels) {
-    const htmlSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    const tapScript = [...htmlSource.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
-        .map(match => match[1])
-        .find(source => source.includes('window.getTapTranslationVocabulary'));
-    assert.ok(tapScript, 'the tap-translation inline module is available');
+    const tapScript = fs.readFileSync(path.join(__dirname, '..', 'tap-translation.js'), 'utf8');
 
     const languageManager = {
         getActiveLanguage: () => activeLanguage,

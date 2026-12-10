@@ -22,7 +22,8 @@ const audioMetadata = JSON.parse(fs.readFileSync(path.join(root, 'audio', 'metad
 const pronunciationEngineSource = fs.readFileSync(path.join(root, 'pronunciation-engine.js'), 'utf8');
 const tapTranslationSource = fs.readFileSync(path.join(root, 'tap-translation.js'), 'utf8');
 const wordMeaningPopupSource = fs.readFileSync(path.join(root, 'word-meaning-popup.js'), 'utf8');
-const html = htmlBase + '\n' + audioEngineSource + '\n' + pronunciationEngineSource + '\n' + tapTranslationSource + '\n' + wordMeaningPopupSource;
+const courseRouteViewSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
+const html = htmlBase + '\n' + audioEngineSource + '\n' + pronunciationEngineSource + '\n' + tapTranslationSource + '\n' + courseRouteViewSource + '\n' + wordMeaningPopupSource;
 const studyActivitySandbox = { window: {} };
 vm.runInNewContext(studyActivitySource, studyActivitySandbox);
 const StudyActivity = studyActivitySandbox.window.StudyActivity;
@@ -36,8 +37,11 @@ test('inline application JavaScript and service worker parse', () => {
   new vm.Script(audioEngineSource);
   new vm.Script(pronunciationEngineSource);
   new vm.Script(tapTranslationSource);
+  new vm.Script(courseRouteViewSource);
   new vm.Script(wordMeaningPopupSource);
   assert.match(htmlSource, /<script src="\.\/tap-translation\.js"><\/script>/);
+  assert.match(htmlSource, /<script src="\.\/course-route-view\.js"><\/script>/);
+  assert.match(serviceWorker, /'\.\/course-route-view\.js'/);
   assert.match(serviceWorker, /'\.\/tap-translation\.js'/);
   assert.match(htmlSource, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/audio-engine\.js"><\/script>/);

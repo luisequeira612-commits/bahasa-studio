@@ -1433,3 +1433,12 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La declaración forma parte de `App.renderCourseRoute()` y ahora reside en `course-route-view.js`. Se actualizó únicamente la fuente de inspección de esa aserción para leer el módulo extraído. Se mantienen la expresión exacta y las demás comprobaciones de liberación B2 y progresión.
 - No se modificó runtime, currículo, reglas de desbloqueo ni progreso. Commit de corrección: `786c7dc70fb6eb10b5c739c3a646503ab89acbc9`.
 - La CI del nuevo HEAD queda pendiente. #1253 permanece abierta; no fusionar hasta que regresión, typecheck y Offline quality reports pasen en el HEAD final.
+
+
+### Microtarea 106 — extracción del renderizador de historial (10 dic 2026)
+
+- PR #1253 quedó fusionada en `main` mediante squash; commit de integración `de3ec34b275c07db09e0a563865db1e8925e854b`. Regresión, typecheck y Offline quality reports pasaron en el HEAD final `0e3bfaed432d7b216688bc292718d30b41e71b2e`.
+- Se inicia la extracción aislada de `App.renderStudyHistory()` hacia `study-history-view.js`. El wrapper conserva el punto de entrada; el módulo recibe `StudyHistory` y mantiene DOM, resumen de 7 días, gráfica de 14 días, etiquetas accesibles y estado vacío.
+- Se conserva `study-history.js` como almacenamiento/API; no se modifica persistencia, cálculo de actividad, XP ni progreso.
+- La nueva vista se añade al orden de scripts, al precache del Service Worker (versión `v3.8.170`) y al artefacto de preview. Se actualiza la prueba de historial para inspeccionar el nuevo módulo y mantener los guardrails existentes.
+- Rama de trabajo: `refactor/extract-study-history-view-20261210`. PR y CI pendientes.

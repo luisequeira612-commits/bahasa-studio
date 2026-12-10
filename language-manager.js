@@ -64,6 +64,7 @@
             }
             if (config.initialLevels !== undefined) {
                 if (!Array.isArray(config.initialLevels) || config.initialLevels.length === 0 ||
+                    !config.initialLevels.includes('A1') || !config.initialLevels.includes('A2') ||
                     config.initialLevels.some(level => !['A1', 'A2', 'B1', 'B2'].includes(level)) ||
                     new Set(config.initialLevels).size !== config.initialLevels.length ||
                     config.initialLevels.some(level => !Object.prototype.hasOwnProperty.call(curriculum, level))) {

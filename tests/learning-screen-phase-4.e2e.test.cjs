@@ -104,6 +104,9 @@ test('phase four learning screen works at 360px, preserves controls, sticky sect
     });
     assert.ok(renderMs < 3000, 'B1 50-unit render exceeded 3 seconds under 4x CPU throttle: ' + renderMs.toFixed(1) + 'ms');
 
+    // The collapsible Path now keeps non-current stages closed. Expand the next
+    // section so this sticky-handoff check has enough document height to scroll.
+    await page.locator('.unit-path-section-banner').nth(1).locator('.unit-section-toggle').click();
     const secondBanner = page.locator('.unit-path-section-banner').nth(1);
     const secondDocumentTop = await secondBanner.evaluate(el => el.getBoundingClientRect().top + window.scrollY);
     await page.evaluate(y => window.scrollTo(0, y - 58), secondDocumentTop);

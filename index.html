@@ -20294,10 +20294,22 @@ Requisitos:
                     const lastNumber = offset + units.length;
                     const sectionNumber = Math.floor(offset / 8) + 1;
                     const sectionPercent = units.length ? Math.round(completed / units.length * 100) : 0;
-                    section.innerHTML = '<div class="unit-path-section-banner"><div class="unit-path-section-heading"><h3>Sección ' + sectionNumber + '</h3><p>Unidades ' + firstNumber + '–' + lastNumber + '</p></div><strong class="unit-section-count">' + completed + '/' + units.length + '</strong><button type="button" class="unit-tools-trigger" aria-label="Herramientas" aria-haspopup="dialog" aria-controls="learningToolsSheetOverlay" onclick="App.openLearningToolsSheet(event)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><div class="unit-section-progress" role="progressbar" aria-label="Progreso de Sección ' + sectionNumber + '" aria-valuemin="0" aria-valuemax="' + units.length + '" aria-valuenow="' + completed + '"><span style="width:' + sectionPercent + '%"></span></div></div>';
+                    const isCurrentSection = Boolean(currentUnit && units.some(unit => unit.id === currentUnit.id));
+                    const isInitialOpen = isCurrentSection || (!currentUnit && sectionNumber === 1);
+                    const stageId = 'unit-path-stage-' + String(level.id).replace(/[^a-zA-Z0-9_-]/g, '-') + '-' + sectionNumber;
+                    section.innerHTML = '<div class="unit-path-section-banner"><div class="unit-path-section-heading"><h3><button type="button" class="unit-section-toggle" aria-label="' + (isCurrentSection ? 'Sección ' + sectionNumber + ', unidades ' + firstNumber + ' a ' + lastNumber + '; contiene la unidad actual y permanece abierta' : 'Mostrar u ocultar sección ' + sectionNumber + ', unidades ' + firstNumber + ' a ' + lastNumber) + '" aria-expanded="' + String(isInitialOpen) + '" aria-controls="' + stageId + '"' + (isCurrentSection ? ' aria-disabled="true"' : '') + '>Sección ' + sectionNumber + '</button></h3><p>Unidades ' + firstNumber + '–' + lastNumber + '</p></div><strong class="unit-section-count">' + completed + '/' + units.length + '</strong><button type="button" class="unit-tools-trigger" aria-label="Herramientas" aria-haspopup="dialog" aria-controls="learningToolsSheetOverlay" onclick="App.openLearningToolsSheet(event)"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><div class="unit-section-progress" role="progressbar" aria-label="Progreso de Sección ' + sectionNumber + '" aria-valuemin="0" aria-valuemax="' + units.length + '" aria-valuenow="' + completed + '"><span style="width:' + sectionPercent + '%"></span></div></div>';
                     const stage = document.createElement('div');
                     stage.className = 'unit-path-stage';
+                    stage.id = stageId;
+                    stage.hidden = !isInitialOpen;
                     stage.style.marginTop = '0px';
+                    const sectionToggle = section.querySelector('.unit-section-toggle');
+                    sectionToggle.addEventListener('click', () => {
+                        if (isCurrentSection) return;
+                        const expanded = sectionToggle.getAttribute('aria-expanded') === 'true';
+                        sectionToggle.setAttribute('aria-expanded', String(!expanded));
+                        stage.hidden = expanded;
+                    });
                     const nodeDiameter = 56;
                     const nodeRadius = nodeDiameter / 2;
                     const nodeStep = nodeDiameter + 18;

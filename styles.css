@@ -634,6 +634,25 @@ button:disabled, button:disabled:active { transform:none; border-bottom-width:4p
     width: 100%;
     margin: 8px auto 0;
 }
+.unit-path-stage[hidden] { display: none !important; }
+.unit-section-toggle {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.unit-section-toggle:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.unit-section-toggle[aria-disabled="true"] { cursor: default; }
 .unit-path-line {
     position: absolute;
     inset: 0;

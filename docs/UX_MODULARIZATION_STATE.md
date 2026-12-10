@@ -85,7 +85,7 @@ Esta propuesta no significa que el archivo ya exista ni que la extracción esté
 
 En la consulta de PRs abiertas del 9 dic 2026 se observaron varias ramas curriculares y de audio. En particular:
 
-- PR #1204 sigue abierta y en draft; modifica `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `MEMORY.md` y `docs/WORK_STATE.md`, entre otros. Su diff es extraordinariamente amplio y su estado debe investigarse antes de editar los archivos compartidos.
+- En la auditoría inicial, PR #1204 seguía abierta y en draft. **Estado actualizado en la microtarea 60:** fue cerrada sin fusionarse el 9 dic 2026; ya no bloquea por sí misma cambios sobre `index.html` o `service-worker.js`. Aun así, hay que revisar el HEAD actual antes de extraer código.
 - PR #1177 y #1166 siguen abiertas y modifican `docs/WORK_STATE.md`.
 - PR #1207, #1214, #1222 y #1225 siguen abiertas y modifican `MEMORY.md`.
 - Por tanto, esta documentación se prepara en un archivo independiente para no competir con esas ramas. No se deben editar ahora `MEMORY.md` ni `docs/WORK_STATE.md` desde una rama paralela mientras esas PRs sigan activas.
@@ -166,7 +166,7 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 | #1213 | `.github/workflows/regression.yml` | Alemán A2; apilada sobre la rama de publicación it/fr. |
 | #1207 | `MEMORY.md` | Correcciones de referencias y opciones de PT-BR. |
 | #1206 | Ninguno de los archivos objetivo UX | Publicación it/fr; revisar estado antes de cualquier trabajo futuro relacionado con esos cursos. |
-| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | Riesgo directo para la modularización: 1.139 archivos; además modifica audio, currículos y tests. Sigue abierta y draft. |
+| #1204 | `index.html`, `service-worker.js`, `.github/workflows/regression.yml`, `tests/service-worker-install.test.cjs`, `docs/WORK_STATE.md`, `MEMORY.md` | En el momento de la auditoría inicial: 1.139 archivos. Fue cerrada sin fusionarse el 9 dic 2026; ver microtarea 60. |
 | #1200 | Ninguno de los archivos objetivo UX | Expansión de lecciones PT-BR A2–B2. |
 | #1177 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U39–40; PR curricular abierta. |
 | #1166 | `docs/WORK_STATE.md`, `package.json` | Italiano B1 U29–30; PR curricular abierta. |
@@ -194,4 +194,1089 @@ Antes de la implementación, volver a consultar el estado de las PRs y los archi
 
 ### Próxima microtarea
 
-**Microtarea 60 — solo lectura:** revisar el estado actual de #1204 (checks, revisiones, comentarios y si cambió su diff) y confirmar si sigue siendo el bloqueo para `index.html` y `service-worker.js`. No editar archivos ni intervenir en la PR. Después, decidir si la siguiente extracción segura puede limitarse a CSS/JS independiente de pantallas, sin tocar el HTML principal.
+**Microtarea 60:** completada; ver el registro actualizado al final del documento. La siguiente microtarea es la 61.
+
+
+## Registro de continuidad — microtarea 60 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. No se modificó código de la aplicación ni se intervino en PR ajenas.
+
+### Estado actual verificado
+
+- PR abiertas: **0** en la consulta del 9 dic 2026.
+- PR #1245 (este documento): fusionada en `main`; el archivo de continuidad está disponible en la rama principal.
+- PR #1204 (`release/italian-french-courses-20261203`): cerrada el 9 dic 2026 **sin fusionarse**. No tiene revisiones ni comentarios de issue/review registrados. Por tanto, ya no es un bloqueo activo para `index.html` ni `service-worker.js`.
+- PR #1206: cerrada sin fusionarse; su diff tocaba solo `README.md`, `language-manager.js` y dos pruebas.
+- PR #1205: fusionada; habilitó italiano y francés con audio incluido. PR #1208 también está fusionada y corresponde a CI de generación de audio.
+- `index.html` en `main`: 1.984.544 caracteres; no contiene una integración de `GuardiTopbar` ni se encontró el módulo `ui/topbar.js` en el archivo.
+- `styles.css` y `service-worker.js` existen en `main`. Sus estados actuales deben tratarse como base nueva; la auditoría de PR abiertas anterior ya no describe el estado actual.
+
+### Conclusión
+
+La antigua restricción por #1204 queda retirada porque la PR fue cerrada sin merge. Esto **no autoriza todavía una extracción de código**: antes hay que inspeccionar el HTML y CSS actuales, localizar el bloque topbar y sus dependencias, y verificar cómo se cargan scripts y assets offline. La primera extracción sigue siendo candidata, no una decisión de implementación.
+
+### Próxima microtarea
+
+**Microtarea 61 — solo lectura:** inspeccionar únicamente la topbar actual en `index.html` y los selectores/reglas relevantes de `styles.css`. Identificar límites del markup, dependencias JS, estilos y accesibilidad. No editar código, no cambiar el Service Worker y no tocar motores, currículos ni audio.
+
+
+## Registro de continuidad — microtarea 61 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron `index.html` y `styles.css` en `main`; no se modificó código.
+
+### Límites y dependencias de la topbar
+
+- El markup principal está en `index.html`, líneas 124–134: `.app-topbar`, marca Guardi, métricas de racha/XP, selector de idioma y selector de nivel.
+- Los controles no son componentes visuales aislados: los botones conservan IDs consumidos por `App` y manejadores inline `App.openStudyLanguageSheet()` y `App.openLearningLevelSheet()`. No cambiar IDs ni contratos de eventos durante una extracción.
+- `studyStreakText` y `studyDailyXpText` se actualizan desde `App.updateStudyDashboard()` (aprox. línea 19822); luego `App.applyTopbarChipLabels()` adapta el texto. Los datos y cálculos deben permanecer en `App`.
+- `App.updateTopbarChipSpacing()` (aprox. línea 19524) se ejecuta durante `App.init()` (aprox. línea 19386). Ajusta el gap con `matchMedia('(max-width: 380px)')`, registra listener con `addEventListener` o fallback `addListener`, llama a `applyTopbarChipLabels()` y reduce la marca a 22×22 mediante estilos inline.
+- `App.applyTopbarChipLabels()` depende de los nodos de racha/XP, `dataset.fullLabel`, `.closest('.topbar-chip')`, y actualiza `title`, `aria-label` y el texto compacto. No duplicar este comportamiento en un módulo nuevo.
+- El progreso circular y nivel se calculan en la lógica de renderizado del curso (aprox. líneas 20241–20257), que actualiza `--level-progress`, texto y etiquetas accesibles. La bandera de idioma también se actualiza desde la lógica de idioma/curso. No trasladar esos cálculos a UI.
+- El selector de idioma y el selector de nivel abren hojas modales existentes. Su flujo, foco, estado y navegación quedan fuera del alcance de una extracción de topbar puramente visual.
+
+### Hallazgos CSS
+
+- `styles.css` contiene reglas base y responsive de topbar: aprox. líneas 174–176, 229–231 y 947–967; también define su posición sticky en torno a la línea 404.
+- `index.html` contiene un bloque grande `<style id="learning-phase-5b-overrides">` inmediatamente después de cargar `styles.css`. Incluye overrides de topbar, selector de nivel, selector de idioma y reglas móviles (aprox. líneas 24–110).
+- Por orden de cascada, ese bloque inline posterior puede sobrescribir reglas de `styles.css`. Hay reglas repetidas para `.app-topbar`, `.app-topbar .logo` y `.topbar-metrics`; además existen dos conjuntos de reglas `max-width:380px` dentro del propio bloque inline. No mover reglas a ciegas ni crear otro archivo CSS.
+- La marca tiene tamaños en conflicto según la fuente: atributos HTML 32×34, CSS externo 23×23 y ajuste inline de JS 22×22. Debe resolverse con prueba visual y no como parte de una extracción sin cambios de comportamiento.
+
+### Decisión
+
+La topbar **no está lista para extraer completa**. Una extracción segura debe separar primero presentación pura, preservar los IDs y eventos existentes, y mantener en `App` cálculos, renderizado de progreso, selección de idioma/nivel y estado de actividad. Antes de crear `ui/topbar.js`, hace falta una especificación de contratos y una estrategia para consolidar los overrides duplicados, con pruebas de regresión móvil y accesibilidad.
+
+### Próxima microtarea
+
+**Microtarea 62 — solo lectura:** rastrear el orden real de carga de scripts y los contratos de inicialización de `App` para determinar si un módulo clásico independiente podría inicializarse sin cambiar el orden de `App.init()`. No editar código, CSS, Service Worker ni pruebas.
+
+
+## Registro de continuidad — microtarea 62 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el orden de scripts y el ciclo de inicialización en `index.html` de `main`. No se modificó código, CSS, Service Worker ni pruebas.
+
+### Orden de carga observado
+
+- Los scripts encontrados en el HTML no declaran `type="module"`, `defer` ni `async`; son scripts clásicos y bloqueantes en el orden del documento.
+- En el `head` se carga `gemini-request.js` (línea 119).
+- En el `body`, antes del controlador principal, se cargan `language-manager.js`, `progress-namespace.js`, `curriculum-a1.js`, `curriculum-a2.js` y `curriculum-loader.js` (líneas 574–578). Después hay una comprobación inline de los currículos y se cargan `audio-engine.js` y `pronunciation-engine.js` (líneas 579–586).
+- El bloque inline principal empieza en la línea 587 y declara `const App = { ... }` en torno a la línea 19317. En ese mismo bloque registra `window.addEventListener('DOMContentLoaded', () => App.init())` (línea 20945).
+- Después de registrar ese listener, el documento todavía carga dos bloques inline para traducción emergente y, al final, los scripts clásicos `conversation-engine.js`, `study-history.js`, `study-activity.js`, `offline-audio-manager.js`, `adaptive-learning.js` y `writing-practice.js` (líneas 20960–21390).
+- Al ser scripts clásicos sin `async`/ `defer`, el parser ejecuta los scripts externos finales antes de disparar `DOMContentLoaded`. Por ello, el callback registrado para `App.init()` se ejecuta después de que esos scripts se hayan cargado y evaluado correctamente.
+
+### Contrato de acceso a App
+
+- `App` está declarado como `const` en el ámbito léxico global del bloque inline principal. No se encontró una asignación `window.App` ni `globalThis.App`.
+- Los manejadores inline del HTML usan `App...` y pueden resolver esa vinculación léxica global. Sin embargo, un archivo JavaScript externo independiente no puede acceder directamente a una variable global léxica declarada con `const` como si fuera una propiedad de `window`.
+- Por tanto, añadir `ui/topbar.js` como script clásico no le permitiría invocar directamente `App` ni depender de `window.App` tal como está hoy. Tampoco conviene convertir el controlador principal a módulo ES: cambiaría el contrato de los manejadores inline y requeriría una migración mayor.
+- No se debe exponer toda la aplicación globalmente solo para extraer la topbar. Si una futura extracción necesita comunicación con el controlador, deberá definirse una API pequeña y explícita (por ejemplo, un objeto de interfaz dedicado en `window`) y conservar los IDs/eventos actuales. Esa decisión requiere una microtarea de diseño y pruebas antes de tocar código.
+- La posición de carga de un futuro módulo visual debe decidirse junto con su contrato: cargarlo después del controlador no le da acceso a `const App`; cargarlo antes tampoco. Su inicialización debe evitar duplicar el ciclo de vida que hoy gestiona `App.init()`.
+
+### Decisión
+
+La carga actual es secuencial y el inicio de `App.init()` ocurre en `DOMContentLoaded`, después de evaluar los scripts posteriores del documento. El principal obstáculo para un módulo externo no es el orden de carga, sino que `App` no está expuesto como propiedad de `window`. Mantener intacto el orden actual es obligatorio para esta fase. No crear todavía `ui/topbar.js` ni modificar `App`.
+
+### Próxima microtarea
+
+**Microtarea 63 — solo lectura:** construir un mapa mínimo de ciclo de vida y contratos para una futura extracción visual de topbar: qué elementos puede renderizar un módulo sin conocer `App`, qué acciones deben seguir siendo delegadas al controlador y qué API explícita mínima haría falta. No editar código ni CSS.
+
+
+## Registro de continuidad — microtarea 63 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se revisaron el markup de la topbar y los puntos concretos donde `App.init()`, el dashboard y el renderizado del curso actualizan sus elementos. No se modificó código ni CSS.
+
+### Mapa de responsabilidades
+
+| Elemento / comportamiento | Responsabilidad que debe conservarse |
+| --- | --- |
+| Marca Guardi y estructura visual de topbar | HTML/CSS; candidata a extracción visual cuando se resuelva la cascada |
+| Texto de racha y XP | `App.updateStudyDashboard()` calcula los valores y conserva el estado; un módulo UI podría limitarse a presentarlos |
+| Etiquetas compactas para pantallas de hasta 380 px | Presentación; hoy está en `App.applyTopbarChipLabels()` y puede trasladarse solo si se preservan `dataset.fullLabel`, `title` y `aria-label` |
+| Ajuste responsive del espacio entre chips y tamaño de marca | Presentación; hoy está en `App.updateTopbarChipSpacing()`, con listener de media query |
+| Bandera e idioma activo | `LanguageManager` y `App` resuelven el idioma; la UI solo muestra la bandera y etiquetas ya resueltas |
+| Nivel, unidades completadas y porcentaje | `App.renderCourseRoute()` calcula el progreso; la UI solo refleja porcentaje, nivel y atributos accesibles |
+| Abrir selector de idioma | Debe seguir delegado a `App.openStudyLanguageSheet()` y conservar `studyLanguageTrigger`, `aria-haspopup` y `aria-controls` |
+| Abrir selector de nivel | Debe seguir delegado a `App.openLearningLevelSheet()` y conservar `learningLevelTrigger`, `aria-haspopup` y `aria-controls` |
+
+### Ciclo de vida que no debe alterarse
+
+1. El HTML declara los nodos de la topbar antes del controlador principal.
+2. `App.init()` espera la base de datos y la inicialización del idioma, resuelve el currículo y carga el estado de actividad.
+3. En el tramo final de inicialización, llama a `updateUI()`, `syncNavigationPills()`, `updateTopbarChipSpacing()` y `renderCourseRoute()`, en ese orden actual.
+4. `updateStudyDashboard()` puede actualizar racha/XP posteriormente y vuelve a aplicar las etiquetas compactas.
+5. `renderCourseRoute()` actualiza la bandera, el nivel, el porcentaje y los atributos accesibles cada vez que se representa la ruta.
+
+No cambiar este orden ni hacer que un módulo visual inicialice la base de datos, consulte currículos o calcule progreso.
+
+### API mínima propuesta para evaluar (no implementada)
+
+Si se decide extraer la presentación, una interfaz pequeña podría exponerse como `window.GuardiTopbar`, desde un script clásico cargado antes de que se dispare `DOMContentLoaded`. La API candidata sería:
+
+- `init()`: conectar el comportamiento responsive una sola vez y preparar la presentación compacta.
+- `updateActivity({ streakLabel, xpLabel })`: recibir texto ya calculado por `App` y actualizar los nodos de racha/XP, preservando etiquetas completas y accesibilidad.
+- `updateCourse({ flag, level, percent, completed, total, languageName })`: recibir datos ya calculados por `App` y actualizar únicamente la representación visual y sus atributos accesibles.
+  
+Los métodos que abren los selectores **no** deben migrarse a este módulo. Los botones pueden conservar sus manejadores inline actuales mientras no se acuerde explícitamente otra estrategia. Tampoco se debe exponer `App` entero en `window`; el controlador llamaría a la API UI cuando corresponda. Antes de implementar, habrá que comprobar que no se dupliquen los listeners responsive y que las llamadas funcionen aunque algún nodo opcional no exista.
+
+Esta propuesta es un contrato de diseño preliminar, no una instrucción para implementarlo literalmente. Debe validarse contra todas las llamadas actuales, el CSS efectivo y pruebas de accesibilidad/responsive.
+
+### Decisión de alcance
+
+La futura extracción debe ser incremental: primero aislar la presentación responsive y las funciones de formato de etiquetas, sin cambiar el markup ni los eventos de los botones. La actualización de progreso puede evaluarse como segundo paso separado, porque hoy forma parte de `renderCourseRoute()` y depende de datos del currículo. No extraer cálculos, persistencia, selección de idioma/nivel, ni flujos de hojas modales.
+
+### Próxima microtarea
+
+**Microtarea 64 — solo lectura:** rastrear todas las referencias a `updateTopbarChipSpacing()`, `applyTopbarChipLabels()` y los IDs de topbar para confirmar si existen consumidores adicionales fuera de los puntos ya revisados. No editar código ni CSS.
+
+
+## Registro de continuidad — microtarea 64 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se buscaron referencias a los métodos de topbar y a sus IDs en `index.html`, otros archivos fuente y pruebas del repositorio. No se modificó código ni CSS.
+
+### Referencias de producción confirmadas
+
+- `updateTopbarChipSpacing()`: solo aparece en su definición y en una llamada dentro de `App.init()`.
+- `applyTopbarChipLabels()`: aparece en su definición, en el callback responsive de `updateTopbarChipSpacing()` y en `App.updateStudyDashboard()`.
+- `studyStreakText` y `studyDailyXpText`: se declaran en el markup y se consultan en las funciones de formato y dashboard; no se identificaron consumidores adicionales de producción.
+- `studyLanguageTrigger`: además del controlador principal, tiene un consumidor externo en `audio-engine.js` (`localizeCourseLabels()`), que actualiza su `aria-label`. Este es un contrato adicional que una extracción debe preservar.
+- `studyLanguageFlag`: se actualiza desde `App.renderStudyLanguageSelector()` y `App.renderCourseRoute()`.
+- `learningLevelTrigger` y los nodos `levelProgressRing`, `levelProgressPercent` y `levelProgressLevel`: su actualización de producción se concentra en `App.renderCourseRoute()`, además de la apertura del selector de nivel.
+- No se encontró una segunda implementación de `updateTopbarChipSpacing()` ni de `applyTopbarChipLabels()` en otros archivos fuente.
+
+### Contratos de pruebas detectados
+
+Las pruebas existentes dependen directamente del markup y de los IDs; por tanto, no son selectores internos prescindibles:
+
+- `tests/learning-screen-phase-4.test.mjs`: comprueba atributos accesibles y el cálculo/representación del progreso.
+- `tests/learning-screen-phase-4.e2e.test.cjs`: comprueba visibilidad, etiqueta accesible, bandera, apertura de selector y persistencia del idioma mostrado.
+- `tests/learning-screen-phase-5b.e2e.test.cjs`: comprueba dimensiones, texto de racha/XP, nivel, foco tras cerrar el selector y presentación responsive.
+- `tests/ui-redesign-phase-1.test.cjs`: comprueba existencia de los nodos y contratos ARIA.
+- `tests/xp-rewards.test.cjs` y `tests/browser-e2e.test.cjs`: comprueban texto XP, racha y atributos del progreso.
+- `tests/language-manager.test.cjs`: comprueba la ubicación del selector, sus relaciones ARIA y la actualización del progreso.
+
+### Implicación para la extracción
+
+La API candidata `window.GuardiTopbar` debe coordinarse también con `audio-engine.js`: no puede asumir que es el único escritor de `aria-label` en el botón de idioma. La extracción no debe cambiar IDs, mover el selector de vista, eliminar nodos ni modificar la semántica de foco/accesibilidad sin actualizar y ejecutar las pruebas pertinentes.
+
+No se ejecutaron pruebas en esta microtarea; solo se inspeccionaron sus contratos en el código fuente.
+
+### Decisión
+
+La extracción de presentación responsive sigue siendo la candidata de menor riesgo, pero aún no debe implementarse. Antes se necesita definir qué función será la única responsable de cada atributo accesible, especialmente el `aria-label` de `studyLanguageTrigger`, y cómo convivirá con `AudioEngine.localizeCourseLabels()`.
+
+### Próxima microtarea
+
+**Microtarea 65 — solo lectura:** inspeccionar el flujo de cambio de idioma y el ciclo de vida de `AudioEngine.localizeCourseLabels()` para documentar cuándo escribe el `aria-label` del selector y establecer una regla de propiedad sin modificar comportamiento.
+
+
+## Registro de continuidad — microtarea 65 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el ciclo de vida de `AudioEngine.localizeCourseLabels()`, su observador y el flujo de selección/cambio de idioma. No se modificó código, CSS ni pruebas.
+
+### Secuencia confirmada
+
+1. Durante `App.init()`, después de resolver el idioma activo, cargar sus currículos y llamar a `renderStudyLanguageSelector()`, se ejecuta `AudioEngine.init()`.
+2. `AudioEngine.init()` llama inmediatamente a `observeCourseLabels()`.
+3. `observeCourseLabels()` ejecuta primero `localizeCourseLabels()` y después instala un `MutationObserver` sobre `#exerciseArea` (childList, subtree y characterData).
+4. Cada localización actualiza el texto de ayuda contextual del área de ejercicios y también escribe el `aria-label` de `#studyLanguageTrigger`.
+5. `App.renderStudyLanguageSelector()` ya escribe ese mismo `aria-label` y actualiza la bandera. Por tanto, existen dos escritores de producción para un único atributo.
+6. Al cambiar idioma, `App.setStudyLanguage(code)` llama a `LanguageManager.setActiveLanguage(code)` y recarga la página. La siguiente inicialización vuelve a resolver el idioma y ejecuta ambos localizadores para el idioma nuevo.
+7. Si el cambio falla antes de recargar, App vuelve a renderizar el selector y la hoja; AudioEngine no es el responsable de ese flujo.
+
+### Propiedad recomendada del contrato
+
+- **Topbar y controles accesibles:** propiedad de App/controlador de idioma (y, tras la futura extracción, de una única API de presentación invocada por App). Esto incluye el `aria-label` de `studyLanguageTrigger`, bandera, nivel y progreso.
+- **AudioEngine:** propiedad exclusiva de las etiquetas de ayuda dentro de `#exerciseArea` y su observación de cambios de contenido. No debería escribir atributos de los controles de topbar.
+- La escritura del `aria-label` desde AudioEngine es redundante: produce el mismo texto que `App.renderStudyLanguageSelector()`, pero el MutationObserver puede repetirla cuando cambia el contenido del área de ejercicios. Conviene eliminar esa responsabilidad solo en una microtarea de implementación separada, con pruebas.
+- La futura API `GuardiTopbar` no debe ser llamada desde el observador del área de ejercicios. App debe pasarle los datos del idioma ya resueltos.
+
+### Límites y verificaciones pendientes
+
+- La selección de idioma actual provoca recarga completa; no hay evidencia en el flujo inspeccionado de una actualización SPA en caliente.
+- Los tests de `audio-engine.test.cjs` verifican actualmente el `aria-label` escrito por AudioEngine. Si se traslada la propiedad a App, habrá que ajustar esa prueba y añadir/verificar una prueba de integración que garantice el nombre accesible del botón después de inicializar la app.
+- No se ejecutaron pruebas en esta microtarea; fue inspección estática de código y contratos.
+
+### Decisión
+
+La regla de propiedad queda definida: **App/GuardiTopbar será el único escritor del `aria-label` de `studyLanguageTrigger`; AudioEngine solo localizará el texto de ayuda del área de ejercicios.** No aplicar todavía el cambio hasta preparar una microtarea pequeña que incluya actualización de pruebas y revisión de posibles escritores adicionales.
+
+### Próxima microtarea
+
+**Microtarea 66 — solo lectura:** inspeccionar las pruebas de AudioEngine y de integración del selector para concretar el cambio mínimo de contrato y los casos de regresión que deben cubrirse antes de separar la responsabilidad del `aria-label`. No editar código ni ejecutar cambios.
+
+
+## Registro de continuidad — microtarea 66 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron pruebas unitarias de AudioEngine y pruebas de integración del selector. No se modificó código ni se ejecutaron pruebas.
+
+### Contratos de pruebas actuales
+
+- `tests/audio-engine.test.cjs`: el helper `createEngine()` simula `#studyLanguageTrigger`; la prueba de localización comprueba tanto el texto de ayuda de `#exerciseArea` como el `aria-label` del selector. Esa segunda aserción acopla una prueba unitaria de audio a la topbar.
+- `tests/learning-screen-phase-4.e2e.test.cjs`: comprueba que el selector está visible, que el nombre accesible contiene el idioma activo y que la bandera coincide. Es el punto de integración adecuado para verificar que App sigue proporcionando el nombre accesible tras inicializarse.
+- `tests/learning-screen-phase-4.test.mjs`: protege el contrato inicial del markup y el progreso accesible del nivel.
+- `tests/language-manager.test.cjs`: protege ubicación, estructura y relaciones ARIA del selector y hoja modal.
+- `tests/browser-e2e.test.cjs`: invoca `AudioEngine.init()` para comprobar reproducción, pero no necesita validar el nombre accesible del selector.
+
+### Detalle importante: App tiene más de un escritor interno
+
+La inspección del código principal encontró dos métodos de App que actualizan el atributo:
+- `renderStudyLanguageSelector()`: establece el nombre accesible con el idioma activo.
+- `renderCourseRoute()`: establece un nombre más completo que también incluye nivel y porcentaje de progreso.
+
+Por tanto, la regla correcta no es que un único método de App escriba siempre el atributo, sino que **App conserva la propiedad exclusiva del atributo**. No simplificar el texto extendido de progreso ni sobrescribirlo desde un módulo visual sin decidir primero cuál es el contrato deseado.
+
+### Cambio mínimo recomendado para una futura microtarea de implementación
+
+1. En `audio-engine.js`, quitar únicamente la búsqueda de `studyLanguageTrigger` y la escritura de su `aria-label` dentro de `localizeCourseLabels()`. Mantener intacta la localización del texto dentro de `exerciseArea` y el `MutationObserver`.
+2. En `tests/audio-engine.test.cjs`, eliminar la dependencia del mock de topbar y las dos aserciones de `aria-label`; conservar las comprobaciones del texto contextual para Portugués e Indonesio.
+3. Mantener como prueba de integración el E2E que verifica el idioma accesible activo y la bandera. Comprobar también el nombre extendido del botón de nivel, sin cambiar el contrato si ya está cubierto por pruebas existentes.
+4. Ejecutar al menos las pruebas unitarias de AudioEngine y los tests de selector/idioma afectados; después ejecutar el conjunto de pruebas relevante antes de fusionar.
+
+### Riesgos y límites
+
+- El E2E de fase 4 espera que el nombre accesible contenga el idioma activo; App debe seguir actualizándolo durante inicialización.
+- El texto final de `aria-label` puede ser el extendido de `renderCourseRoute()`, no solo «Cambiar idioma de estudio. [idioma] actual». Evitar pruebas frágiles de igualdad exacta donde el contrato solo exige incluir el idioma y el progreso.
+- No se ha verificado en ejecución el comportamiento propuesto; esta microtarea solo identifica el cambio y sus pruebas.
+
+### Próxima microtarea
+
+**Microtarea 67 — solo lectura:** revisar el bloque completo de actualización ARIA en `renderCourseRoute()` y las pruebas existentes del nivel para especificar qué atributos deben seguir siendo propiedad de App y cuáles puede recibir la futura API visual. No tocar código.
+
+
+## Registro de continuidad — microtarea 67 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el bloque completo de progreso de nivel en `App.renderCourseRoute()` y sus pruebas existentes. No se modificó código ni se ejecutaron pruebas.
+
+### Contratos ARIA y presentación confirmados
+
+En `renderCourseRoute()`, App calcula `levelTotal`, `levelCompleted` y `levelPercent` a partir de las unidades visibles y su estado de finalización. A continuación actualiza:
+
+- `#levelProgressRing`: propiedad CSS `--level-progress` y `aria-label` descriptivo con nivel, unidades completadas, total y porcentaje.
+- `#levelProgressPercent`: texto visible del porcentaje.
+- `#levelProgressLevel`: identificador del nivel visible.
+- `#learningLevelTrigger`: nombre accesible del botón con nivel seleccionado y progreso de unidades.
+- `#studyLanguageTrigger`: nombre accesible con idioma activo, nivel y porcentaje.
+
+El markup inicial del anillo incluye `role="img"` y `aria-hidden="true"`; el botón exterior `#learningLevelTrigger` conserva el nombre accesible completo y las relaciones de diálogo. No cambiar esta semántica como parte de una extracción visual.
+
+### Pruebas existentes y huecos
+
+- `tests/learning-screen-phase-4.test.mjs` verifica que el anillo se deriva de unidades completadas, se actualiza la propiedad CSS y no persiste progreso desde el renderizado.
+- `tests/learning-screen-phase-4.e2e.test.cjs` verifica que el botón de nivel tiene un nombre accesible que contiene «A1 seleccionado», y que la hoja de idioma y el chip de nivel reflejan el mismo porcentaje.
+- `tests/language-manager.test.cjs` verifica que el porcentaje del chip se actualiza desde el nivel activo y la estructura accesible de la hoja de idioma.
+- No se encontró una aserción E2E explícita del `aria-label` de `#levelProgressRing`, ni del texto completo de `#learningLevelTrigger` con unidades y porcentaje. Son posibles refuerzos futuros, no requisitos para extraer el CSS.
+
+### Propiedad recomendada para modularizar
+
+- **App conserva la autoridad semántica y de datos:** calcula nivel, unidades completadas, total y porcentaje; decide el texto accesible de los botones y el anillo.
+- **GuardiTopbar (futuro módulo de presentación) puede aplicar valores ya calculados:** actualizar la variable CSS de progreso y los textos visibles de porcentaje/nivel, además de estilos responsive.
+- El módulo visual no debe consultar IndexedDB, calcular progreso, cambiar nivel, persistir datos ni escribir nombres accesibles basados en cálculos propios.
+- Para evitar escritores duplicados, App debe seguir siendo responsable de `aria-label` de ambos botones y del anillo; si se delega la escritura DOM de estos atributos a una API, App deberá pasarle los textos accesibles ya construidos y documentar explícitamente esa transferencia. No debe existir doble propiedad.
+
+### Decisión
+
+La futura extracción se limita a presentación responsive y aplicación de valores ya calculados. Los atributos ARIA y el contenido semántico permanecen bajo autoridad de App. Mantener intactos IDs, roles, `aria-hidden`, `aria-haspopup`, `aria-controls` y los contratos de diálogo.
+
+### Próxima microtarea
+
+**Microtarea 68 — solo lectura:** revisar los selectores CSS de anillo, botón de nivel y métricas responsive, identificar reglas duplicadas/sobrescritas entre `styles.css` y los overrides inline, y delimitar un primer bloque CSS extraíble sin alterar la cascada. No editar estilos.
+
+
+## Registro de continuidad — microtarea 68 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se compararon los selectores topbar en `styles.css` y el bloque inline `<style id="learning-phase-5b-overrides">` de `index.html`. No se modificaron estilos ni se ejecutaron pruebas.
+
+### Hallazgos de cascada
+
+1. **Primera capa en `styles.css` (Fase 1):** define `.app-topbar` (min-height 58px, padding 8px 14px, gap 10px), `.app-topbar .logo`, `.topbar-metrics` (gap 9px), racha/XP y un `.daily-goal-ring` de 36px. El breakpoint `max-width:360px` cambia padding, tipografía y tamaño del anillo diario.
+2. **Segunda capa en `styles.css`:** redefine parcialmente `.app-topbar`, logo y métricas; añade `.topbar-chip`, `.level-progress-wrap`, `.level-progress-ring`, su interior y `.level-progress-level`. El breakpoint `max-width:380px` reduce gaps, tipografía, chips y anillo de nivel.
+3. **Capa posterior inline en `index.html`:** `learning-phase-5b-overrides` vuelve a definir color/fondo de topbar, geometría y colores del botón de nivel, anillo y texto interior. También contiene varias reglas `max-width:380px` que vuelven a cambiar padding, gap, tamaños, flexibilidad, truncado y distribución de métricas.
+4. El bloque inline no es exclusivamente de topbar: también contiene reglas de otras partes del camino de aprendizaje, hojas y controles. No debe moverse completo como una unidad.
+5. Hay valores que se pisan de forma material: el anillo de nivel pasa de 36px en `styles.css` a 28px inline; su interior pasa de 27px a 21px. En móvil, las reglas de `max-width:380px` de ambas capas y las reglas inline posteriores vuelven a modificar tamaños y espacios. La cascada final depende del orden y especificidad, no solo del primer valor declarado.
+6. La regla de `max-width:360px` de Fase 1 afecta también `.app-topbar` y `.topbar-metrics`; luego hay reglas `max-width:380px` en la capa de topbar y en el bloque inline. No consolidar breakpoints sin comparar visualmente 360px, 380px y anchos superiores.
+
+### Delimitación del primer bloque extraíble
+
+**No está listo para extraerse directamente.** El candidato más pequeño y coherente para una futura extracción es el conjunto de reglas de presentación de topbar de la segunda capa de `styles.css`:
+- `.brand-mark`
+- `.app-topbar` y `.app-topbar .logo`
+- `.topbar-metrics`, `.topbar-chip` y su icono
+- `.level-progress-wrap`, `.level-progress-ring`, interior y etiqueta
+- su media query `max-width:380px`
+
+Pero primero hay que resolver explícitamente las anulaciones del bloque inline para esos mismos selectores y determinar qué reglas antiguas de Fase 1 siguen siendo necesarias. No mover el bloque inline completo ni borrar reglas aparentemente duplicadas sin una matriz de valores finales por ancho.
+
+### Decisión y límites
+
+- La topbar tiene al menos tres capas de estilo activas; la segunda y la inline se solapan de forma directa.
+- No cambiar ahora CSS, HTML, orden de carga, breakpoints, colores ni dimensiones.
+- Antes de extraer, elaborar una matriz de cascada para 360px, 380px y escritorio, y revisar el markup real de los botones para no confundir `.level-progress-wrap` con `.level-progress-trigger` ni el anillo diario con el anillo del nivel.
+- Mantener el CSS en `styles.css`; no crear una hoja nueva ni añadir dependencias.
+
+### Próxima microtarea
+
+**Microtarea 69 — solo lectura:** inspeccionar el markup exacto de topbar y contrastarlo con las reglas inline y externas para elaborar la matriz de cascada (360px, 380px y escritorio). Identificar reglas activas, anuladas y reglas de otros componentes que comparten el bloque inline. No editar archivos.
+
+
+## Registro de continuidad — microtarea 69 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se contrastó el markup real de `<header class="app-topbar">` con las reglas externas e inline. No se modificó código ni CSS; no se ejecutaron pruebas.
+
+### Markup y contratos confirmados
+
+Orden real dentro de `.app-topbar`:
+1. Marca: `.logo`, imagen `.brand-mark` (atributos HTML width 32 y height 34) y texto Guardi.
+2. Contenedor `.topbar-metrics`, con `aria-label="Tu actividad y progreso"`.
+3. Chip de racha `.topbar-chip.topbar-streak`, icono SVG decorativo y `#studyStreakText`.
+4. Chip XP `.topbar-chip.topbar-xp`, icono SVG decorativo y `#studyDailyXpText`.
+5. Botón idioma `#studyLanguageTrigger.topbar-language-trigger`, con `aria-haspopup="dialog"`, `aria-controls` y bandera decorativa.
+6. Botón nivel `#learningLevelTrigger.level-progress-wrap.level-progress-trigger`, con `aria-haspopup="dialog"`, `aria-controls`, anillo `#levelProgressRing`, porcentaje `#levelProgressPercent`, nivel `#levelProgressLevel` y chevron decorativo.
+
+Esto confirma que `.level-progress-wrap` y `.level-progress-trigger` son el mismo botón; el anillo diario `.daily-goal-ring` de reglas antiguas no aparece en este markup de topbar. No eliminar estilos históricos sin revisar otras pantallas/markup.
+
+### Matriz de cascada (orden de origen y overrides identificados)
+
+| Elemento | Escritorio (>380px) | 380px | 360px |
+|---|---|---|---|
+| `.app-topbar` | Fase 1: padding 8px 14px, gap 10px; segunda capa mantiene min-height 58px; inline fija fondo blanco | Inline: padding horizontal 14px y gap 6px | Igual que 380px; la regla externa max-width 360px fija padding horizontal 9px, pero inline posterior con max-width 380px lo vuelve a 14px |
+| `.app-topbar .logo` | Fase 1 font-size 1rem; segunda capa gap 6px; inline solo color | Inline font-size .9rem, gap 4px y texto truncable | Inline conserva .9rem/gap 4px; max-width 360px externo fija .86rem/gap 4px, pero inline posterior prevalece en font-size |
+| `.topbar-metrics` | Segunda capa gap 6px; inline no cambia gap fuera de móvil | Inline gap 4px !important, flex y min-width 0 | Igual que 380px; max-width 360px externo gap 5px y font-size .68rem, pero gap inline !important prevalece |
+| `.topbar-chip` | Segunda capa: min-height 34px, padding 5px 7px, font-size .72rem | Inline fija min-width 0, gap 3px, font-size .72rem | Igual; reglas max-width 360px externas no redefinen el chip |
+| `.level-progress-trigger` | Inline: min-width 78px, height/min-height 44px, borde, padding, fondo y distribución | Inline: min-width 78px, padding inline 6px y gap 4px | Más adelante, inline max-width 360px reduce min-width a 70px, padding 4px y gap 3px |
+| `.level-progress-ring` / interior | Segunda capa CSS 36px/27px; inline posterior 28px/21px | Igual, no hay reducción adicional de anillo en regla inline max-width 380px | Igual, salvo que no se identificó regla posterior específica de anillo a 360px |
+| `.level-progress-level` | Segunda capa min-width 18px; inline agrega flex/color/peso | Igual | Igual |
+
+*La matriz refleja las declaraciones encontradas y su orden; no sustituye una inspección computada en navegador. Algunas propiedades no están redefinidas en todas las capas.*
+
+### Otras reglas dentro del bloque inline
+
+El bloque `learning-phase-5b-overrides` contiene reglas de camino de aprendizaje, recomendación adaptativa, nodos, barras de progreso, hojas, botones y navegación inferior. No es un archivo de topbar ni se puede extraer íntegramente. Sus reglas responsive max-width 380px y max-width 360px incluyen estilos de otros componentes además de topbar.
+
+### Conclusiones para la extracción
+
+- La topbar real no utiliza `.daily-goal-ring`; ese selector es legado o pertenece a otra vista. No incluirlo en el primer módulo sin comprobar sus otros usos.
+- El primer candidato sigue siendo el bloque específico de topbar de `styles.css`, pero sus valores de anillo y responsive se encuentran anulados o modificados por reglas inline.
+- El bloque inline tiene reglas de topbar dispersas (base, max-width 380px y max-width 360px); no se pueden retirar solo por mover las reglas externas.
+- Mantener todos los IDs, handlers inline, roles, atributos ARIA y el orden del markup. No tocar el SVG ni cambiar dimensiones del logo en esta fase.
+- Para extraer de forma segura, primero se deberá acordar un único conjunto final de valores para escritorio, 380px y 360px y luego consolidar la cascada con pruebas visuales en navegador. La lectura de archivos no permite confirmar estilos computados reales.
+
+### Próxima microtarea
+
+**Microtarea 70 — solo lectura:** localizar todas las apariciones de los selectores de topbar en `index.html` y `styles.css`, incluyendo reglas posteriores y estilos dinámicos JS, y comprobar si los estilos de marca, chips, idioma y nivel se reutilizan fuera del header. Determinar dependencias antes de extraer. No editar código.
+
+
+## Registro de continuidad — microtarea 70 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se rastrearon las clases/IDs de topbar en el HTML, CSS y JavaScript inline. No se modificó código ni se ejecutaron pruebas.
+
+### Reutilización y alcance de selectores
+
+- `.app-topbar`: aparece en el único header principal; sus reglas de `styles.css` son específicas de esa barra, aunque también hay una regla de posición sticky y overrides inline.
+- `.brand-mark`: el markup del header usa una sola imagen de marca. Hay dos bloques de reglas en `styles.css`: uno de tamaño 23×23 y otro posterior de 32×34 con `object-fit`. Además, `App.updateTopbarChipSpacing()` cambia dinámicamente el tamaño a 22×22. No se identificó uso del selector en otros componentes.
+- `.topbar-metrics`, `.topbar-chip`, `.topbar-streak`, `.topbar-xp`: corresponden a los dos chips de actividad dentro del header. No se identificó markup de reutilización fuera de él.
+- `.topbar-language-trigger`: solo se usa en el botón de idioma de la barra; sus reglas están en el bloque inline de `index.html`, no en `styles.css`.
+- `.level-progress-trigger`, `.level-progress-wrap`, `.level-progress-ring`, `.level-progress-ring-inner`, `.level-progress-level` y `.level-progress-chevron`: el markup los usa dentro del botón de nivel. No se identificó otro componente que reutilice esas clases.
+- `.daily-goal-ring` y su interior aparecen en reglas CSS históricas, pero no en el markup actual de topbar; no incluirlos en el futuro módulo sin rastrear por separado sus posibles usos en otras vistas.
+
+### Dependencias JavaScript confirmadas
+
+Los IDs del header tienen usos funcionales, no solo visuales:
+
+- `studyStreakText` y `studyDailyXpText`: `App.applyTopbarChipLabels()` guarda/usa `dataset.fullLabel`, actualiza etiquetas compactas, `title` y `aria-label`. `App.updateStudyDashboard()` escribe los valores de racha y XP. Hay otras vistas que leen el XP para mostrar estadísticas; no extraer ni renombrar estos IDs.
+- `studyLanguageTrigger` y `studyLanguageFlag`: `App.renderStudyLanguageSelector()` actualiza bandera y nombre accesible; el botón abre la hoja y es usado para devolver el foco. `renderCourseRoute()` también actualiza su `aria-label`.
+- `learningLevelTrigger`: abre la hoja de nivel, sirve como destino de retorno de foco y recibe el nombre accesible construido por `renderCourseRoute()`.
+- `levelProgressRing`, `levelProgressPercent`, `levelProgressLevel`: `renderCourseRoute()` actualiza la variable CSS, el porcentaje y el nivel desde progreso calculado.
+- `updateTopbarChipSpacing()`: instala el comportamiento responsive, llama a la lógica de etiquetas compactas y modifica tamaño de la marca. La extracción visual no debe duplicar listeners ni mover cálculos.
+- AudioEngine ya se identificó en la microtarea 65 como escritor histórico del aria-label del selector de idioma; la decisión documentada es que App mantenga propiedad exclusiva del atributo.
+
+### Riesgos y decisión
+
+1. Aunque las clases visuales parecen exclusivas del header, los IDs y los métodos JS participan en navegación, accesibilidad, retorno de foco, estadísticas y progreso.
+2. La marca tiene tres tamaños potenciales entre HTML/CSS/JS (32×34, 23×23 y 22×22). No normalizarla sin prueba visual y revisión del comportamiento responsive.
+3. El módulo futuro puede encapsular solo estilos y presentación, pero no debe sustituir ni duplicar `App.updateTopbarChipSpacing()`, `applyTopbarChipLabels()`, `renderStudyLanguageSelector()` ni `renderCourseRoute()` en esta primera fase.
+4. No se encontró reutilización visual externa suficiente para bloquear una extracción de CSS; sí existen dependencias funcionales fuertes que obligan a preservar markup, IDs, handlers, ARIA y propiedad App.
+5. No crear todavía `ui/topbar.js`; falta definir la estrategia de coexistencia entre estilos externos/inline y el controlador responsive actual.
+
+### Próxima microtarea
+
+**Microtarea 71 — solo lectura:** inspeccionar `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()` completas, con sus listeners y dependencias, para separar qué es formato/presentación de lo que es estado/accesibilidad. Proponer el contrato mínimo de una futura API sin implementarla. No editar código.
+
+
+## Registro de continuidad — microtarea 71 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionaron completas `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()`, sus llamadas y las escrituras de etiquetas. Sin cambios de código ni ejecución de pruebas.
+
+### Comportamiento actual
+
+- `updateTopbarChipSpacing()` se invoca una sola vez desde `App.init()`. Busca `.topbar-metrics`; si no existe, sale. Crea un `MediaQueryList` para 380 px, aplica gap 4 px en compacto y 8 px fuera de compacto, llama a `applyTopbarChipLabels()` y registra listener `change` (con fallback antiguo `addListener`). También fuerza la marca a 22×22 px.
+- No hay limpieza del listener, pero la llamada actual es única durante el init normal. No debe convertirse en una inicialización repetida sin prevenir listeners duplicados.
+- `applyTopbarChipLabels()` lee el estado de media query y los nodos de racha/XP. Conserva el texto completo en `dataset.fullLabel`, escribe `title` y `aria-label` en el chip padre y muestra una versión compacta:
+  - Racha: elimina el sufijo «día/días».
+  - XP: elimina el prefijo «Meta:».
+- La operación es idempotente mientras `dataset.fullLabel` sea la fuente completa: no recorta repetidamente el texto compacto.
+- `App.updateStudyDashboard()` actualiza la racha y escribe `dataset.fullLabel`; también actualiza XP y su etiqueta completa, y después llama a `applyTopbarChipLabels()`.
+- `updateTopbarChipSpacing()` y `applyTopbarChipLabels()` no son llamadas desde otros módulos. El primer método solo se llama en init; el segundo se llama desde el listener responsive y desde la actualización del dashboard.
+
+### Separación de responsabilidades
+
+**Debe permanecer en App:**
+- Cálculo de racha, XP y meta.
+- Producción de las etiquetas completas y su idioma.
+- Momento en que los datos de actividad cambian.
+- Propiedad semántica de los nombres accesibles, si se decide conservar los prefijos actuales.
+
+**Puede pasar a una capa de presentación:**
+- Leer el breakpoint 380 px y reaccionar a cambios.
+- Ajustar el gap visual de métricas.
+- Mostrar etiqueta compacta frente a etiqueta completa.
+- Aplicar el tamaño responsive de la marca, aunque el valor 22×22 requiere resolver antes el conflicto con tamaños CSS/HTML.
+- Mantener el texto completo en tooltip/nombre accesible, sin cambiar sus contratos.
+
+### Contrato mínimo recomendado (propuesta, no implementada)
+
+Una futura API pequeña, independiente de `App`, podría exponer:
+
+1. `init({ metrics, brandMark, streakNode, xpNode })`: conecta una sola vez el breakpoint y aplica el estado inicial. Debe ser segura ante nodos ausentes y evitar listeners duplicados.
+2. `setActivity({ streakLabel, xpLabel })`: recibe etiquetas completas ya calculadas por App y actualiza la presentación según el breakpoint. No calcula racha ni XP.
+3. La capa conserva los textos completos y genera las variantes compactas; App sigue siendo fuente de datos. Los prefijos de accesibilidad y el idioma deben quedar definidos explícitamente, no inferidos de un texto previamente truncado.
+
+No se recomienda exponer métodos globales adicionales ni transferir a la capa de presentación datos de actividad, cálculos o estado persistente. Antes de implementar, confirmar si `title`/ `aria-label` deben vivir en el chip padre y cubrirlo con pruebas unitarias de formato y una prueba responsive/integración.
+
+### Riesgos abiertos
+
+- La marca tiene tamaño HTML 32×34, CSS 23×23 y JS 22×22. No elegir un único valor sin validación visual.
+- `dataset.fullLabel` se escribe en App y se lee/escribe en la función de presentación. La futura API debe evitar dos fuentes de verdad y no perder el texto completo al alternar breakpoints.
+- El gap 4/8 px en JS compite con reglas CSS responsive, algunas con `!important`. La extracción no debe borrar ni mover reglas antes de resolver la cascada.
+- No se inspeccionó navegador real ni se ejecutaron pruebas visuales; el comportamiento descrito deriva de código fuente.
+
+### Próxima microtarea
+
+**Microtarea 72 — solo lectura:** revisar las pruebas existentes de racha/XP y responsive/topbar; determinar qué cubren, qué falta para extraer la presentación con seguridad y proponer pruebas mínimas. No modificar tests ni código.
+
+
+## Registro de continuidad — microtarea 72 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se revisaron pruebas unitarias y E2E que protegen topbar, actividad diaria y XP. No se modificaron tests ni código; no se ejecutó la suite.
+
+### Cobertura existente
+
+1. `tests/ui-redesign-phase-1.test.cjs`
+   - Comprueba estructuralmente header, IDs de racha/XP, botón de nivel y existencia del anillo.
+   - No verifica la transformación compacta, el guardado de etiqueta completa ni el listener responsive.
+
+2. `tests/learning-screen-phase-5b.e2e.test.cjs`
+   - En viewport móvil de 360 px verifica racha/XP compactos, nombres accesibles completos, tamaño mínimo del botón de nivel, ajuste de marca y márgenes.
+   - Añade XP y verifica que los valores compactos y los aria-label se actualicen.
+   - Es la cobertura más directa para la presentación de chips en móvil.
+
+3. `tests/learning-screen-phase-4.e2e.test.cjs`
+   - En 360 px verifica contraste de chips en tema claro/oscuro, contraste de iconos, separación de 4 px y ausencia de desbordamiento horizontal.
+   - También comprueba dimensiones mínimas del selector de idioma.
+
+4. `tests/browser-e2e.test.cjs`
+   - Verifica persistencia de racha, XP y meta diaria tras recargar.
+   - Comprueba que el texto completo de XP se actualiza al cambiar la meta y al superar el objetivo.
+   - Es prueba de estado/datos, no de la capa responsive.
+
+5. `tests/xp-rewards.test.cjs`
+   - Protege el flujo de `App.updateStudyDashboard()`, lectura de XP/meta, escritura de DOM y atributos ARIA del progreso diario.
+   - No cubre el comportamiento visual compacto.
+
+6. `tests/learning-screen-phase-4.test.mjs`
+   - Protege estructura del header y la responsabilidad de `renderCourseRoute()` sobre progreso.
+   - No cubre el cambio de breakpoint ni el comportamiento del listener.
+
+### Evaluación
+
+La cobertura actual es suficiente para afirmar que existen protecciones E2E importantes para el aspecto móvil a 360 px, la accesibilidad de los chips, el contraste y la persistencia de XP/racha. No es suficiente todavía para extraer el controlador responsive sin añadir pruebas específicas.
+
+Huecos concretos:
+- No se encontró una prueba que compare ambos lados del breakpoint (380 px frente a 381 px).
+- No se encontró una prueba que cambie el viewport después del init y verifique que el listener actualiza gap y etiquetas.
+- No se protege explícitamente que `dataset.fullLabel` conserve el valor completo después de compactar, expandir y volver a compactar.
+- No hay prueba unitaria aislada de las transformaciones de racha y XP.
+- No se protege que una segunda llamada a init no registre listeners duplicados; hoy el método se llama una vez desde App.init, pero la futura API debe mantener esa garantía.
+
+### Pruebas mínimas recomendadas antes/durante extracción
+
+1. Prueba unitaria de formato: racha «1 día»/«2 días» y XP «Meta: 10/30 XP» producen «1»/«2» y «10/30 XP», manteniendo intacta la etiqueta completa.
+2. Prueba E2E en 360 px y 381 px: comprobar formato compacto/normal y gap correspondiente (4/8 px según la lógica actual).
+3. Prueba E2E de resize después de inicializar: 381 → 360 → 381; comprobar que se alternan etiquetas sin pérdida ni acumulación de prefijos/sufijos.
+4. Prueba de idempotencia de init: inicializar dos veces la capa de presentación no debe duplicar listeners ni efectos.
+5. Mantener las pruebas existentes de #5b, contraste, accesibilidad, persistencia y XP sin debilitarlas.
+
+Las pruebas 1 y 4 pueden pertenecer al futuro módulo visual si se crea como script clásico; las pruebas 2 y 3 deben ser integración/browser. La persistencia de XP y el cálculo de racha permanecen en los tests de App, fuera del módulo de presentación.
+
+### Decisión y próxima microtarea
+
+No extraer todavía. Antes, concretar el plan de pruebas y revisar cómo se cargan/ejecutan los scripts y harness E2E para incorporar un módulo clásico sin alterar el orden de inicialización. No tocar `package.json`, Service Worker ni scripts en esta fase.
+
+**Microtarea 73 — solo lectura:** inspeccionar el harness de pruebas y los scripts de `index.html` para determinar el punto de carga seguro de un futuro `ui/topbar.js`, la forma de aislarlo en pruebas y si el Service Worker requeriría cambios. No crear archivos ni editar código.
+
+
+## Punto de control anti-repetición (9 dic 2026)
+
+El usuario expresó preocupación por repetir investigaciones ya realizadas. Se confirma que las microtareas 61–72 están registradas en este documento, pero el recorrido reciente ha permanecido demasiado tiempo en la topbar y algunas comprobaciones se solapan.
+
+**Corrección de continuidad:**
+- Microtareas 61–69: auditoría inicial de markup, CSS, carga de scripts, ciclo de vida, ARIA, pruebas y cascada.
+- Microtareas 70–72: profundización de selectores, funciones responsive y cobertura de pruebas.
+- La microtarea 62 ya documentó el orden real de carga de scripts en `index.html`; por tanto, no volver a repetir esa inspección como parte de la microtarea 73.
+- La microtarea 73 queda reducida a revisar únicamente el harness de pruebas para saber cómo aislar una futura prueba del controlador de topbar. Si el harness ya está cubierto por los tests consultados, cerrar la auditoría de topbar sin crear más tareas de análisis redundantes.
+- Después de ese punto, cambiar a la siguiente área prioritaria de UX/modularización identificada en el plan general, no seguir ampliando la auditoría de topbar salvo que aparezca un bloqueo concreto.
+
+**Regla para las próximas microtareas:** antes de iniciar una inspección, consultar este registro y reutilizar los hallazgos previos. Cada tarea nueva debe producir una decisión nueva, una modificación pequeña verificable o cerrar explícitamente una incertidumbre; no repetir inventarios ya documentados.
+
+## Registro de continuidad — microtarea 73 (9 dic 2026)
+
+**Estado:** completada. Se revisó únicamente el harness de pruebas de los dos E2E señalados y la configuración de scripts de prueba. No se inspeccionó de nuevo la carga de scripts de `index.html`, no se modificó código y no se ejecutaron pruebas.
+
+### Resultado del harness
+
+- Los tests usan el runner integrado `node:test` (`node:assert/strict`) y Playwright con Chromium; no hace falta añadir framework ni dependencia.
+- `tests/learning-screen-phase-5b.e2e.test.cjs` levanta un servidor HTTP local, crea contextos con viewports definidos (360×740 y 320×640, entre otros) y contiene pruebas E2E de la UI.
+- `tests/browser-e2e.test.cjs` usa hooks `before/after` para compartir el navegador Chromium y también crea contextos con viewports móviles.
+- En los dos archivos revisados no se encontró una llamada a `page.setViewportSize()` ni otra prueba que cambie activamente el viewport después de inicializar la aplicación. La escucha de `resize` que aparece en el test #5b registra eventos para una comprobación de layout; no demuestra por sí sola que el cambio de breakpoint esté probado.
+- El harness existente permite añadir una prueba aislada con `node:test` y otra de integración con Playwright. La ejecución individual puede hacerse con `node --test <archivo>`; incorporar el nuevo archivo a la lista explícita de `quality:tests` de `package.json` sería una decisión separada de integración CI, no necesaria para diseñar el test.
+
+### Decisión: auditoría de topbar cerrada
+
+La incertidumbre sobre el harness queda resuelta. Se conserva como requisito futuro, si se implementa la extracción, añadir pruebas para el formato completo/compacto, idempotencia y transición real 381 → 360 → 381. No se justifica seguir inspeccionando topbar ni crear más microtareas documentales sobre ella ahora.
+
+La propuesta `ui/topbar.js` sigue sin implementarse. No se cambió `index.html`, `styles.css`, `service-worker.js`, `package.json` ni ningún test.
+
+### Próxima microtarea
+
+**Microtarea 74 — solo lectura, nueva prioridad P0:** inspeccionar únicamente el estado actual de la vista Repasar cuando no hay revisiones pendientes. Determinar qué ve el usuario, qué acción principal ofrece y qué pruebas ya protegen ese estado. No tocar motores SRS, datos de revisión, navegación ni código. La meta es decidir si existe una mejora UX concreta y pequeña, no reabrir la auditoría de topbar.
+
+## Registro de continuidad — microtarea 74 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó el markup de `#view-srs`, `App.updateSrsView()`, `App.renderAdaptiveRecommendation()` y las pruebas SRS/adaptativas relacionadas. No se modificó código ni se ejecutaron pruebas.
+
+### Hallazgo UX concreto
+
+- El dashboard SRS mantiene visibles el selector `#srsSessionSize` y el botón `#startSrsBtn` («Repasar ahora»), incluso cuando `due.length === 0`.
+- `SRSEngine.startSession()` detecta que la cola está vacía, muestra un `alert()` («¡Todo al día! No hay palabras pendientes para repasar…») y retorna sin iniciar sesión.
+- `App.updateSrsView()` ya conoce el número exacto de tarjetas pendientes y actualiza `#srsCountText`; por tanto, la presentación de controles puede adaptarse al estado sin modificar el motor SRS, su cola ni el almacenamiento.
+- El contenedor `#adaptiveRecommendation` ya contempla el estado `dueCount === 0` y crea un mensaje de «Todo al día» con ilustración. **Matiz importante:** las reglas CSS ocultan esa ilustración/mensaje cuando la tarjeta contiene un botón de recomendación accionable. En ese caso la recomendación de continuar aprendiendo puede ocupar correctamente el primer plano.
+- La navegación y la recomendación de siguiente lección son flujos existentes; no deben cambiarse en esta mejora.
+
+### Cobertura de pruebas encontrada
+
+- `tests/adaptive-learning.test.cjs` comprueba el comportamiento del mensaje/ilustración y la separación de recomendaciones; también protege que el resumen compacto de repaso en Aprender se oculte cuando no hay revisiones pendientes.
+- `tests/vocabulary-review.e2e.test.cjs` cubre colas con tarjetas pendientes, inicio/abandono de sesión, límites de tarjetas, reintentos y aislamiento por idioma. En los casos revisados no cubre la interacción de `#startSrsBtn` con cero tarjetas.
+- No se encontró una prueba que compruebe que el selector y el botón del dashboard SRS se ocultan/deshabilitan cuando no hay tarjetas pendientes, ni que pulsar el botón vacío no produzca una alerta redundante.
+
+### Decisión y alcance propuesto
+
+La mejora pequeña es sincronizar los controles de sesión con el contador:
+1. Cuando hay tarjetas pendientes, mantener selector y botón exactamente como hoy.
+2. Cuando no hay tarjetas pendientes, ocultar o deshabilitar los controles que no tienen una acción posible; mantener visible la recomendación de siguiente paso si existe.
+3. No llamar al motor ni mostrar una alerta al usuario desde un botón que la interfaz presenta como no disponible.
+4. No modificar el algoritmo SM-2, `getDueItems()`, datos SRS, backups, navegación ni recomendaciones de Aprender.
+
+La opción preferida para la siguiente microtarea es agrupar visualmente selector y botón en un contenedor controlable, con estado accesible coherente, y verificar ambos estados con una prueba E2E. Antes de editar, revisar el init de `updateSrsView()` y el test harness ya existente para elegir el cambio mínimo. Archivos candidatos: `index.html` y `tests/vocabulary-review.e2e.test.cjs`; `tests/adaptive-learning.test.cjs` solo si hace falta proteger el contrato de markup. No tocar motores ni CSS salvo que el diff demuestre que es imprescindible.
+
+### Próxima microtarea
+
+**Microtarea 75 — implementación pequeña, sujeta a revisión del init:** hacer que los controles de sesión del dashboard SRS solo estén disponibles cuando existan tarjetas pendientes, conservando el CTA de siguiente paso y los contratos actuales. Primero comprobar el ciclo de actualización inicial; después modificar únicamente los archivos imprescindibles y añadir una prueba E2E para cero tarjetas y otra para una cola con tarjetas. No tocar motores, SRS persistente, navegación ni Service Worker.
+
+
+## Registro de continuidad — microtarea 75 (9 dic 2026)
+
+**Estado:** implementación pequeña preparada en PR draft #1247. Se comprobó el ciclo de actualización: `App.init()` invoca `updateSrsView()`, y esta misma función vuelve a ejecutarse al entrar en Repasar, por lo que puede gobernar la visibilidad sin introducir listeners ni tocar el motor.
+
+### Cambio propuesto
+
+- Se agruparon el selector de tarjetas y el botón «Repasar ahora» en `#srsSessionControls`, oculto inicialmente.
+- `App.updateSrsView()` lo muestra cuando `due.length > 0` y lo oculta cuando la cola está vacía.
+- Se conserva el contador, la recomendación adaptativa y el comportamiento de sesión cuando sí hay tarjetas.
+- Se añadió una prueba E2E que comprueba el estado vacío y la reaparición de controles al insertar una tarjeta vencida.
+
+### Alcance y verificación
+
+- PR: https://github.com/luisequeira612-commits/bahasa-studio/pull/1247
+- Rama: `fix/srs-empty-dashboard-controls-20261209`
+- Archivos: `index.html`, `tests/vocabulary-review.e2e.test.cjs`.
+- No se modificó `SRSEngine`, SM-2, datos persistentes, navegación, recomendaciones ni Service Worker.
+- Los archivos se releen desde GitHub y se verificó la presencia del wrapper, la actualización dinámica y el test.
+- **No se ejecutaron pruebas** en este entorno; queda pendiente CI/revisión del PR.
+
+### Próxima microtarea
+
+**Microtarea 76:** revisar el diff de #1247 y comprobar que el wrapper oculto no altera estilos ni accesibilidad del dashboard. Si CI está disponible, comprobar el resultado de la prueba E2E añadida. No ampliar el alcance funcional hasta cerrar esta verificación.
+
+
+## Registro de continuidad — microtarea 76 (9 dic 2026)
+
+**Estado:** revisión del diff completada; CI parcialmente ejecutada, todavía en curso al momento de la consulta.
+
+### Revisión del diff y accesibilidad
+
+- PR #1247 sigue abierta y draft; GitHub informa `mergeable: true`.
+- El diff solo añade el contenedor `#srsSessionControls`, la asignación de su propiedad `hidden` según `due.length`, y una prueba E2E.
+- El contenedor no tiene clase visual propia ni cambia el orden de los elementos internos; los IDs, el label asociado al select y el texto del botón se conservan.
+- Se inspeccionaron los selectores `[hidden]` de `styles.css` y los estilos inline de `index.html`. No se encontró una regla global que fuerce a mostrar este nuevo contenedor; las reglas específicas existentes afectan a otros componentes.
+- El atributo HTML `hidden` mantiene los controles fuera del flujo visual y de navegación accesible mientras no haya tarjetas. Cuando `due.length > 0`, se retira el estado oculto y los controles nativos vuelven a estar disponibles.
+
+### Estado de CI
+
+- **JavaScript type checks:** success.
+- **Regression tests:** workflow en curso; el job principal aún estaba instalando Chromium y no había llegado a ejecutar la batería de pruebas.
+- Por tanto, no declarar la prueba E2E aprobada todavía. No se solicitó re-run ni se alteró el workflow.
+
+### Decisión
+
+No se detectó motivo para ampliar el diff. #1247 queda pendiente de que CI termine y de revisión antes de quitar el estado draft o fusionar. No se ha fusionado ni cerrado.
+
+### Próxima microtarea
+
+**Microtarea 77 — onboarding de primera visita, solo lectura:** localizar el flujo real que ve una persona al abrir Guardi sin progreso previo y determinar si existe un CTA claro para comenzar. Revisar únicamente markup, inicialización y pruebas directamente relacionadas con primera visita. No modificar código ni reabrir la auditoría SRS/topbar. El resultado debe identificar una fricción concreta y una intervención mínima, o cerrar la prioridad si el flujo ya está resuelto.
+
+
+## Registro de continuidad — microtarea 77 (9 dic 2026)
+
+**Estado:** completada en modo solo lectura. Se inspeccionó la experiencia de arranque con datos nuevos, la ruta inicial, el sheet de unidad y los tests existentes. No se modificó código ni se ejecutaron pruebas.
+
+### Flujo de primera visita observado en el código
+
+1. La aplicación inicia con `#view-route` y el destino Aprender seleccionado.
+2. Si no existe progreso guardado, `App.init()` carga `completedUnits` y `completedLessons` como arrays vacíos, luego renderiza el Path.
+3. El primer nodo disponible queda como unidad actual y recibe un botón visible **«EMPEZAR»**, con `aria-label` que indica la unidad y que abre sus detalles.
+4. Ese botón abre el sheet de unidad; allí se muestran descripción, progreso de lecciones y el CTA **«Empezar lección 1»**.
+5. El usuario puede iniciar la primera lección sin configurar cuenta, API key ni perfil. La navegación principal conserva Aprender como destino activo.
+
+### Cobertura existente
+
+- `tests/learning-screen-phase-4.e2e.test.cjs` crea un contexto de navegador nuevo, espera el nodo actual y verifica que existe un único botón de inicio; después lo pulsa y comprueba que abre el sheet.
+- `tests/learning-screen-phase-4.test.mjs` protege la existencia del botón y su vínculo con `openUnitSheet()`.
+- `tests/ui-redesign-phase-1.test.cjs` protege los cuatro destinos de navegación y la estructura del Path.
+- `tests/guardi-assets.test.mjs` protege el mensaje de bienvenida del Tutor y los recursos visuales; no existe una pantalla/tutorial de bienvenida obligatoria para Aprender.
+
+### Decisión UX
+
+No se justifica añadir ahora un modal, carrusel de onboarding o pantalla intermedia. El primer paso ya está contextualizado mediante el CTA «EMPEZAR» en la primera unidad y un segundo CTA explícito «Empezar lección 1» dentro del sheet. Añadir una capa más podría retrasar innecesariamente el acceso al curso, especialmente en móvil.
+
+La prioridad **Onboarding de primera visita queda cerrada sin cambio de runtime**. Como mejora futura opcional, podría reforzarse el microcopy junto al Path, pero no hay evidencia suficiente para introducirlo ahora.
+
+### Próxima microtarea
+
+**Microtarea 78 — lista de lecciones en el sheet de unidad, solo lectura:** revisar cómo `openUnitSheet()` presenta las lecciones antes y después de completar una unidad, identificar si el usuario puede anticipar el contenido de cada lección y qué pruebas protegen el flujo. No modificar el motor de lecciones, progreso, evaluaciones ni navegación. Proponer un ajuste pequeño solo si existe fricción demostrable.
+
+
+## Registro de continuidad — microtarea 78 (9 dic 2026)
+
+**Estado:** auditoría de lista de lecciones completada; no se modificó runtime ni se ejecutaron pruebas.
+
+### Hallazgo
+
+- `buildUnitLessons(unit)` produce objetos con `index` y `title`; en lecciones authored usa el título definido en el curso y fallback `Lección N`. Por tanto, la UI puede mostrar títulos sin alterar contenido, orden ni motor.
+- En `App.openUnitSheet()`, cuando la unidad no está completada, el sheet muestra descripción, progreso y CTA de la siguiente lección, pero no muestra los títulos de las restantes.
+- En unidades completadas sí aparecen títulos en los botones de repaso, mediante `lesson.title`.
+- La prueba E2E `tests/learning-screen-phase-5b.e2e.test.cjs` protege la selección directa de lecciones completadas; `tests/browser-e2e.test.cjs` protege el avance secuencial, el CTA de siguiente lección y la evaluación final. No hay una aserción que exija mostrar el temario antes de completar.
+
+### Fricción y propuesta mínima
+
+**Fricción confirmada:** antes de empezar, el estudiante no puede anticipar los temas/títulos de todas las lecciones de la unidad desde el sheet; solo ve el número de progreso y la siguiente acción.
+
+**Propuesta (no implementada):** añadir una sección nativa plegable, inicialmente cerrada, titulada «Contenido de la unidad», con una lista numerada de `progress.lessons` usando `lesson.title`. Debe ser informativa, no interactiva: sin enlaces ni posibilidad de saltar lecciones. El CTA actual y la secuencia se mantienen intactos. El estado cerrado evita alargar el sheet en móviles; el propio `.unit-bottom-sheet` ya tiene `max-height: min(82dvh, 760px)` y `overflow-y: auto`.
+
+### Protección necesaria si se aprueba implementación
+
+- E2E a 360 px: sección cerrada por defecto, títulos disponibles al expandir, lista completa y CTA secuencial sin cambios.
+- Comprobar que una unidad completada conserva sus botones actuales de repaso y no duplica una lista interactiva.
+- Comprobar accesibilidad nativa del control de expansión y que el sheet sigue siendo desplazable en viewport bajo.
+
+No se propone añadir dependencias, tocar datos de curso, cambiar `buildUnitLessons`, ni alterar progreso o navegación.
+
+### Próxima microtarea
+
+**Microtarea 79:** inspección de la prioridad P0 «reducir espacio vertical del Path móvil 20–30%». Localizar métricas y bloques que más contribuyen a la altura, y verificar si la compresión puede ser localizada sin cambiar geometría de nodos, botones táctiles ni sticky banners. Solo lectura; no editar CSS hasta identificar un objetivo medible y su prueba de no-regresión.
+
+
+## Registro de continuidad — microtarea 79 (9 dic 2026)
+
+**Estado:** inspección de densidad vertical del Path completada en solo lectura. No se modificó CSS ni runtime y no se ejecutaron pruebas.
+
+### Métricas actuales observadas
+
+- Cada sección agrupa hasta 8 unidades.
+- Diámetro base del nodo: 56 px; nodo actual: 56 px inline (con anillo SVG de 76 px).
+- Paso vertical entre nodos: `nodeStep = nodeDiameter + 18`, es decir, 74 px.
+- Reserva extra para el CTA de unidad actual: `currentBubbleClearance = 56` px.
+- Reserva extra para el título de unidad actual: `currentTitleExtra = 38` px.
+- Inicio de la secuencia: `nodeRadius + 24` px; altura final de stage: `stageBottom + 16` px.
+- Margen inferior de cada sección: 22 px.
+- Banner: padding vertical de 13 px por lado.
+- Los nodos tienen área CSS base 56×56 px y mínimo táctil 44×44 px; no conviene reducirla sin prueba específica.
+- La geometría y colisiones a 360 px ya están cubiertas en `tests/learning-screen-phase-4.e2e.test.cjs` para varios niveles y posiciones zigzag. El mismo test protege el sticky banner y el tamaño mínimo de botones de herramientas se verifica en `tests/learning-screen-phase-5b.e2e.test.cjs`.
+
+### Conclusión
+
+La altura dominante está en el paso vertical repetido de 74 px, más las reservas puntuales del CTA y título de la unidad actual. Reducir solo márgenes de sección o padding del banner no puede conseguir una reducción global de 20–30%; el margen de 22 px se paga una vez por cada bloque de ocho unidades, no por cada nodo.
+
+No es seguro perseguir el objetivo del 20–30% encogiendo nodos ni quitando las reservas del CTA/título: se arriesga colisión, legibilidad o zonas táctiles. Un ajuste pequeño de `nodeStep` podría ahorrar altura, pero necesita medir distancias reales entre nodos y repetir las pruebas geométricas en 360 px antes de adoptarlo. No hay todavía evidencia para afirmar que un cambio CSS aislado alcance el objetivo completo.
+
+### Decisión y siguiente paso
+
+Mantener el objetivo 20–30% como aspiración, no como criterio obligatorio que justifique degradar la interacción. Próxima microtarea: crear una comparación medible de alturas del Path en viewport móvil (A1, A2, B1 y B2; primer bloque y bloques intermedios) y evaluar un prototipo temporal de reducción moderada del paso vertical, sin guardar cambios de runtime. Si no mantiene las separaciones y accesibilidad, descartar la compresión global y buscar densidad mediante secciones plegables, no mediante nodos más pequeños.
+
+
+## Registro de continuidad — microtarea 80 (9 dic 2026)
+
+**Estado:** comparación geométrica calculada a partir del algoritmo y de los umbrales E2E existentes; no se alteró runtime y no se ejecutó un navegador local.
+
+### Restricciones geométricas confirmadas
+
+La prueba `tests/learning-screen-phase-4.e2e.test.cjs` cubre 22 escenarios de A1–B2 a 360 px, exige nodos de 56×56 px, evita overflow horizontal, exige al menos 9 px de separación horizontal para CTA/títulos, al menos 10 px entre burbuja y anillo, al menos 15 px entre título actual y siguiente nodo y protege la posición del banner sticky.
+
+También fija las separaciones verticales esperadas entre bordes de nodos: 18 px en pares ordinarios, 74 px antes de la unidad actual y 56 px después de ella. El paso base de centros es 74 px; la reserva de título explica el incremento especial alrededor de la unidad actual.
+
+### Estimación de compresión
+
+En un bloque completo de ocho nodos, la secuencia base ocupa aproximadamente 614 px de alto de stage (sin contar banner ni margen de sección). Reducir el paso entre centros de 74 a 68 px bajaría las separaciones ordinarias de 18 a 12 px. En siete intervalos, el ahorro máximo aproximado sería 42 px, alrededor del 6,8 % de la altura del stage. No se debe reducir la reserva de CTA/título ni los diámetros para aumentar ese ahorro.
+
+Para alcanzar 20 % solo reduciendo las siete separaciones ordinarias habría que eliminar prácticamente los 18 px completos entre nodos, dejando nodos contiguos; no es una opción aceptable. Por tanto, el objetivo 20–30 % no es alcanzable de forma segura mediante un simple ajuste global del paso.
+
+### Decisión
+
+No crear un cambio runtime de compresión global. Se descarta reducir el paso a 68 px sin una ejecución real de las pruebas y se descarta perseguir 20–30 % a costa de separaciones. La geometría actual tiene protecciones específicas y no hay evidencia de que un ajuste menor produzca una mejora suficientemente grande.
+
+Para reducir la altura total del recorrido sin comprimir nodos, la hipótesis con más potencial es permitir plegar secciones completas del Path que no contienen la unidad actual, manteniendo expandida la sección actual y conservando acceso claro al resto. Esto sí requiere diseño y pruebas de navegación/accesibilidad; no se implementa en esta microtarea.
+
+### Estado PR #1247
+
+Durante esta microtarea se volvió a consultar la PR #1247: permanece abierta y draft. Los jobs `test` y `Offline quality reports` finalizaron con éxito; el job de regresión completó todos sus pasos de pruebas y terminó correctamente. JavaScript type checks también había concluido con éxito en la comprobación anterior. No se fusionó ni se quitó el estado draft.
+
+### Próxima microtarea
+
+**Microtarea 81:** auditoría de viabilidad de secciones plegables del Path. Revisar cómo se renderizan los bloques de ocho unidades, qué secciones podrían plegarse sin ocultar la unidad actual ni interferir con sticky banners, saltos de emergencia, navegación por nivel o accesibilidad. Solo lectura y propuesta concreta; no implementar hasta validar todos los puntos.
+
+
+## Registro de continuidad — microtarea 81 (9 dic 2026)
+
+**Estado:** auditoría de viabilidad de secciones plegables completada; solo lectura, sin cambios runtime ni pruebas ejecutadas.
+
+### Estructura y dependencias observadas
+
+- `renderCourseRoute()` crea bloques `.unit-path-section` de hasta ocho unidades. Cada bloque contiene un banner sticky y un `.unit-path-stage` con nodos, CTA y título de la unidad actual.
+- El encabezado de sección actualmente combina título/rango, progreso, botón de herramientas y barra de progreso. No hay estado expandido/plegado ni implementación de colapso encontrada.
+- La unidad actual se calcula globalmente antes de crear los bloques, priorizando el salto de emergencia pendiente; en caso contrario, la primera unidad desbloqueada no completada.
+- `selectLearningLevel()` vuelve a renderizar el Path y después llama `scrollToCurrentUnit(false)`.
+- `scrollToCurrentUnit()` busca la unidad actual y su banner para posicionarla debajo de la barra superior; el bloque que contiene la unidad actual debe permanecer expandido.
+- `updateJumpToCurrentVisibility()` localiza el nodo actual para decidir si muestra el botón flotante «Ir a mi unidad». Si se colapsa el bloque actual, el cálculo deja de representar una posición visible y la acción de salto puede quedar rota.
+- Los banners usan `position: sticky` (override móvil a 58 px) y las pruebas verifican su posición debajo de la topbar. El colapso debe conservar el banner y su botón de herramientas, no ocultar el encabezado entero.
+- El botón de herramientas debe seguir accesible también en secciones plegadas.
+- Los saltos de emergencia influyen en qué unidad se considera actual; por tanto, el bloque correspondiente debe abrirse al renderizar, incluso si no es el primer bloque.
+
+### Diseño viable para prototipo
+
+- Mantener el banner sticky visible en todos los bloques.
+- Convertir solo el control del título/rango en un botón de expansión con `aria-expanded` y `aria-controls`; conservar el botón independiente de herramientas.
+- Renderizar el bloque que contiene la unidad actual expandido; los demás bloques podrían iniciar plegados para reducir el recorrido inicial.
+- Al expandir otro bloque, no colapsar automáticamente el actual: permitir comparación/exploración sin perder la unidad en curso.
+- El contenido plegable debe contener únicamente el stage; el encabezado/progreso y el acceso a herramientas permanecen visibles.
+- Al cambiar de nivel o idioma, reconstruir el estado de expansión con la unidad actual abierta. Evitar persistencia adicional en IndexedDB/localStorage en primera iteración.
+
+### Riesgos y pruebas obligatorias antes de aprobar
+
+1. E2E 360 px: unidad actual visible y expandida al cargar; CTA y título no quedan ocultos.
+2. E2E con salto de emergencia: sección de destino expandida y `scrollToCurrentUnit()` posiciona correctamente el nodo.
+3. E2E botón flotante: al desplazarse, «Ir a mi unidad» sigue apareciendo y llevando a un nodo visible.
+4. E2E accesibilidad: botón con nombre comprensible, `aria-expanded` sincronizado y `aria-controls` apuntando al stage correcto; Enter/Espacio funcionan por semántica nativa.
+5. Sticky: encabezados de secciones sucesivas siguen quedando debajo de la topbar; el botón de herramientas conserva al menos 44 px.
+6. Regresión de cambio de nivel/idioma y navegación: el bloque actual no queda plegado después del rerender.
+7. Contenido: ninguna unidad desaparece de forma permanente; el usuario puede abrir todas las secciones.
+
+### Decisión
+
+La idea es técnicamente viable, pero aún no se implementa. Puede reducir la altura inicial visible y la longitud de desplazamiento necesaria para explorar la unidad actual, aunque no reduce la altura total del curso cuando se expanden todos los bloques. No se debe presentar como ahorro global permanente del 20–30 %.
+
+La implementación futura debe ser una microtarea aislada en rama propia, con pruebas E2E específicas y cambios limitados a markup/render del Path, CSS asociado y tests. Revisar el Service Worker solo si se crea un archivo nuevo; evitar crear archivos nuevos en esta primera iteración.
+
+### Próxima microtarea
+
+**Microtarea 82:** preparar el contrato de comportamiento y la prueba E2E para el prototipo plegable (incluyendo unidad actual, salto de emergencia, sticky y botón flotante). Antes de editar runtime, verificar si el encabezado puede recibir el botón de expansión sin romper el botón de herramientas ni el layout responsive. Presentar alcance exacto y comenzar con test primero en rama separada.
+
+
+## Revisión UX adicional del usuario — 9 dic 2026
+
+**Estado:** observaciones aceptadas para el plan de implementación; todavía no implementadas. Esta sección amplía y concreta el inventario UX existente. No sustituye las auditorías técnicas previas ni autoriza cambios de runtime por sí sola.
+
+### Hallazgos confirmados por revisión visual/funcional
+
+#### Barra superior y progreso
+- En móvil, los chips de racha («0 días») y experiencia («0/30 XP») compiten visualmente con el nombre/selector del idioma.
+- El anillo «0% A1» no aclara si representa progreso del nivel completo o de la sección/unidad.
+- En desktop ancho (referencia: 1920 px), el contenido del Path queda visualmente perdido por el exceso de espacio lateral. La composición debe tener un ancho de lectura controlado y una distribución que aproveche el viewport sin estirar nodos ni textos.
+
+#### Path de unidades
+- Conservar la metáfora de recorrido: resulta familiar y motivadora.
+- Conservar la información de sección (por ejemplo, 0/8), el estado desbloqueado de la primera unidad y el CTA «Empezar».
+- Hay demasiado espacio vertical entre nodos y el usuario debe desplazarse mucho para ver poca información.
+- Las unidades bloqueadas muestran el candado, pero no el título; se pierde orientación sobre lo que viene después.
+- El banner «Continúa con la siguiente lección», el Path y el sheet pueden presentar tres llamadas a la misma acción.
+- En desktop, el Path se percibe como un corredor estrecho rodeado de espacio vacío.
+
+#### Sheet de unidad
+- Mantener título, descripción, progreso de lecciones y acciones claras; «Ver gramática» debe continuar como acción secundaria.
+- Mostrar el itinerario completo de lecciones antes de entrar, en lugar de revelar solo el total (p. ej. 0/5).
+- Añadir una estimación de duración por unidad cuando exista un cálculo fiable (p. ej. «~8 min»); no inventar tiempos.
+
+#### Introducción de lección
+- Mantener explicación en español, vocabulario con ejemplos y audio, y la indicación de que se puede tocar una palabra en indonesio.
+- Reducir la sucesión de bloques de texto antes del primer ejercicio para disminuir fatiga.
+- Diferenciar claramente el speaker global y los controles de audio por tarjeta; evitar controles redundantes o ambiguos.
+- Añadir una acción explícita para saltar la introducción cuando el usuario repite una lección, sin saltar automáticamente contenido pedagógico en la primera visita.
+
+#### Navegación, repaso, tutor y perfil
+- Conservar la bottom nav de cuatro destinos: Aprender, Repasar, Tutor y Perfil.
+- Si Repasar tiene cero pendientes, mostrar un estado educativo: «Nada pendiente · vuelve tras 1 lección» (o copy equivalente validado), explicando cuándo volverán a aparecer tarjetas. No dejar una pantalla vacía ni modificar SM-2.
+- Mantener Tutor/IA/Gemini como funciones disponibles, pero reducir su competencia visual con el flujo básico del principiante; no presentar herramientas avanzadas como paso obligatorio.
+- Dividir Perfil en dos capas: «Progreso» simple para el uso cotidiano y «Ajustes avanzados» para backups, audio, reset, evaluación y herramientas técnicas. Preservar exportación/importación JSON, audio offline, créditos de voces y transparencia sobre Gemini opcional/coste $0.
+
+#### Onboarding
+- Añadir una primera experiencia breve y clara: elegir o confirmar idioma → explicar qué es Guardi y dónde se guarda el progreso → iniciar primera lección.
+- El mensaje de almacenamiento debe ser honesto y explícito: el progreso se guarda en este dispositivo (almacenamiento local); no sugerir sincronización en la nube si no existe.
+- El indonesio puede seguir siendo el idioma predeterminado actual, pero debe quedar visible la posibilidad de cambiarlo desde el selector superior.
+
+### Decisiones de diseño y criterios de aceptación
+
+1. **Jerarquía móvil:** el idioma debe ser el elemento dominante de la topbar; racha y XP pasan a segundo plano mediante tamaño, agrupación o presentación compacta. No eliminar información útil ni cambiar los cálculos de XP/racha.
+2. **Progreso inequívoco:** etiquetar el alcance del indicador (nivel completo, sección o unidad) con texto accesible; no depender solo del anillo o color.
+3. **Densidad del Path:** no reducir los nodos ni sus áreas táctiles por debajo de los contratos ya protegidos por E2E. La compresión global del 20–30 % ya fue descartada como objetivo obligatorio. Evaluar primero el patrón de secciones plegables de las microtareas 81–82 y mantener abierta la sección de la unidad actual.
+4. **Unidades bloqueadas:** mostrar título abreviado y estado bloqueado con contraste/opacity suficiente para lectura; el contenido bloqueado no debe parecer interactivo ni permitir acceso.
+5. **CTA único:** establecer una sola acción primaria coherente («Continuar» o «Empezar», según el estado). Banner, nodo y sheet deben apoyar esa acción sin duplicar botones primarios con el mismo destino.
+6. **Desktop:** definir un ancho máximo de lectura y una composición responsive para 1280–1920 px; evitar tanto el corredor estrecho como el estiramiento de controles. Verificar también tablet y móvil.
+7. **Sheet:** listar todas las lecciones en orden, indicar progreso individual y mostrar duración solo si se puede derivar de datos fiables. «Ver gramática» sigue siendo secundaria.
+8. **Intro:** priorizar el primer ejercicio; condensar texto, clarificar el alcance de cada speaker y permitir «Saltar introducción» solo cuando la lección ya fue iniciada/completada anteriormente (regla exacta por definir con el estado existente).
+9. **Repaso vacío:** enseñar el valor del sistema y la condición para que vuelvan las tarjetas; no cambiar algoritmo, datos ni calendario SM-2.
+10. **Principiante primero:** Tutor y herramientas IA no deben competir con la ruta principal; mantener su acceso sin convertirlas en onboarding ni CTA principal.
+11. **Perfil progresivo:** separar vista resumida de progreso de ajustes avanzados sin eliminar funciones ni alterar formatos de backup/audio.
+12. **Onboarding honesto:** explicar almacenamiento local, idioma activo y cómo cambiarlo; no prometer sincronización entre dispositivos.
+
+### Orden de implementación acordado
+
+- **Bloque 1 — orientación inicial:** onboarding y estado vacío educativo de Repasar; mantener coherencia con la PR #1247 (controles SRS ocultos cuando no hay tarjetas) y evitar cambios al motor SM-2.
+- **Bloque 2 — Aprender:** claridad de topbar/progreso, Path (secciones plegables, títulos bloqueados, CTA único) y layout desktop.
+- **Bloque 3 — preparación de unidad/lección:** lista de lecciones y duración fiable en el sheet; intro breve, audio comprensible y skip para repetición.
+- **Bloque 4 — navegación avanzada:** separar Perfil/Progreso de Ajustes avanzados y reducir prominencia de Tutor/IA para principiantes.
+
+La prioridad concreta de cada microtarea se confirmará tras inspeccionar el estado actual de main, las PR abiertas y las pruebas existentes. No duplicar tests que ya cubren los contratos.
+
+### Límites de implementación
+
+- No tocar currículos, idiomas, manifiestos, audio, IndexedDB v1, backup JSON v3, algoritmo SM-2 ni lógica de motores para resolver problemas puramente visuales.
+- No cambiar index.html, styles.css, service-worker.js, CI ni tests compartidos sin revisar antes las PR abiertas y comunicar los archivos afectados.
+- Mantener compatibilidad offline, bajo consumo, PWA sin dependencias nuevas y uso en Android de gama media.
+- Implementar cada ajuste en una microtarea pequeña, rama propia y PR; verificar móvil y desktop, accesibilidad, navegación y offline según el área afectada.
+- Estado inicial de esta revisión: documentación/planificación únicamente. Ninguna de las mejoras anteriores debe marcarse como implementada hasta que exista cambio, prueba y verificación registrados.
+
+### Continuidad
+
+La revisión visual del usuario queda incorporada al plan. La microtarea técnica siguiente registrada en la secuencia existente sigue siendo la **microtarea 82: preparar contrato de comportamiento y prueba E2E para el prototipo plegable del Path**. Antes de ejecutarla, volver a revisar PR abiertas y sus archivos; #1247 está abierta y modifica index.html y tests/vocabulary-review.e2e.test.cjs, por lo que cualquier solapamiento debe evaluarse primero.
+
+
+## Microtarea 82 — contrato E2E del Path plegable (9 dic 2026)
+
+**Estado:** contrato y pruebas E2E iniciales preparados en modo test-first. No se modificó `index.html`, CSS ni runtime. Las pruebas no se ejecutaron en este entorno; deben ejecutarse en CI/entorno con Playwright y navegador instalado. Se espera que fallen contra la implementación actual porque todavía no existen controles `.unit-section-toggle` ni estado plegable.
+
+### Archivos afectados en esta microtarea
+
+- Nuevo: `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- Documentación: `docs/UX_MODULARIZATION_STATE.md`.
+- Sin cambios a `index.html`, `styles.css`, `service-worker.js`, cursos, almacenamiento, SRS ni manifiestos.
+
+Comando de ejecución aislada:
+`node --test tests/learning-path-collapsible-sections.e2e.test.cjs`
+
+### Contrato de comportamiento acordado
+
+1. Cada `.unit-path-section` conserva siempre visible su `.unit-path-section-banner`; solo se pliega/despliega el `.unit-path-stage`.
+2. El título/rango de sección será un control de divulgación semántico `button.unit-section-toggle`, con `aria-expanded` sincronizado y `aria-controls` apuntando al ID único del stage correspondiente.
+3. La sección que contiene `.learning-unit-node.node-current` inicia expandida y no se puede plegar. El control conserva estado expandido y comunica la restricción con `aria-disabled="true"`; el manejador debe impedir el colapso por ratón, Enter o Espacio.
+4. Las demás secciones del Path oficial inician plegadas. El usuario puede expandir varias secciones; abrir una no obliga a cerrar otra.
+5. El encabezado y su botón `.unit-tools-trigger` permanecen disponibles en secciones plegadas. El control de herramientas es hermano del botón de divulgación, nunca anidado dentro de él.
+6. Cada sección conserva progreso, rango y acceso a herramientas en el banner. El botón de divulgación debe tener nombre accesible que identifique sección y rango.
+7. El salto de emergencia determina la unidad actual antes de decidir qué sección abrir; la sección de destino debe estar expandida antes de ejecutar `scrollToCurrentUnit(false)` y abrir el sheet.
+8. La acción «Ir a mi unidad» debe encontrar una unidad visible: la sección actual nunca puede quedar plegada y el scroll debe seguir posicionando la unidad debajo del banner sticky.
+9. Los estados de expansión se reconstruyen al cambiar de nivel/idioma o volver a renderizar. En esta primera versión no se añade persistencia a localStorage/IndexedDB.
+10. El contenido de todas las unidades sigue disponible al expandir las secciones; plegar no cambia desbloqueo, progreso, currículo ni navegación.
+
+### Cobertura E2E preparada
+
+- Estado inicial: sección actual expandida; secciones no actuales plegadas.
+- Accesibilidad: `aria-expanded`, `aria-controls`, nombre del control y activación por teclado.
+- Restricción: la sección actual no puede plegarse.
+- Herramientas: el botón de herramientas sigue visible y funcional en un banner cuyo stage está plegado.
+- Salto de emergencia: una unidad destino en una sección posterior hace que esa sección sea la actual y permanezca expandida.
+- Salto flotante: «Ir a mi unidad» vuelve a una unidad actual visible y su sección permanece expandida.
+
+### Riesgos y límites detectados
+
+- No se debe aplicar `hidden` al banner ni al contenedor completo de sección: se perderían sticky, progreso y herramientas.
+- El botón de herramientas debe permanecer fuera del botón de divulgación para evitar controles interactivos anidados.
+- El ID de cada stage debe ser único por render y no colisionar con secciones personalizadas IA.
+- `updateJumpToCurrentVisibility()` mide la visibilidad del nodo actual; el estado plegable debe garantizar que ese nodo existe en layout antes de calcular su rectángulo.
+- `confirmUnitJump()` persiste el salto de emergencia en localStorage y vuelve a renderizar; la selección de sección expandida debe derivarse del currentUnit calculado, no de un índice fijo ni de la primera sección.
+- Respetar `prefers-reduced-motion`; el colapso no debe exigir animación.
+- Mantener los nodos de 56×56 px y áreas táctiles actuales. No reducir geometría para lograr densidad.
+
+### Verificación pendiente y siguiente microtarea
+
+Las pruebas nuevas son un contrato test-first y todavía no están verdes. No se afirma que la funcionalidad esté implementada ni verificada. En la microtarea 83 se implementará el mínimo cambio de markup/render y comportamiento para satisfacer el contrato, después de revisar el diff de PR abiertas y confirmar que no hay cambios concurrentes en `index.html`. A continuación se ejecutarán estas pruebas nuevas y la regresión `tests/learning-screen-phase-4.e2e.test.cjs` en CI. Si el test revela que un detalle del contrato contradice el comportamiento real o la accesibilidad, corregir el contrato antes de relajar una protección existente.
+
+
+### Nota de coordinación con PR abierta #1247
+
+Se inspeccionó el diff de #1247. Su cambio en `index.html` se limita al contenedor de controles SRS y a la actualización de `App.updateSrsView()`; también añade una prueba en `tests/vocabulary-review.e2e.test.cjs`. No toca el render del Path ni el test nuevo de secciones plegables. Aun así, como #1247 y la futura microtarea 83 comparten el archivo grande `index.html`, no editar ese archivo en paralelo. Antes de microtarea 83, esperar a que #1247 se integre/cierre o coordinar explícitamente una base actualizada; después volver a inspeccionar el diff y aplicar el cambio mínimo sobre la versión más reciente.
+
+
+### Microtarea 83 — preparación de implementación y bloqueo de concurrencia
+
+Inspección adicional de `index.html` en la rama documental:
+
+- `App.renderCourseRoute()` calcula `currentUnit` antes del bucle que genera secciones de ocho unidades.
+- Cada sección se construye con `.unit-path-section`, un banner `.unit-path-section-banner` y un stage `.unit-path-stage`; el stage se agrega al final mediante `section.appendChild(stage)`.
+- El encabezado actual se crea con `section.innerHTML`; el botón `.unit-tools-trigger` es hermano de los elementos del encabezado y el progreso.
+- Los nodos tienen 56×56 px; el paso vertical se calcula con `nodeStep = nodeDiameter + 18`. No cambiar estas dimensiones en la microtarea 83.
+- La unidad actual se deriva primero del salto de emergencia `bahasaStudioUnitSkipId` y luego de la primera unidad desbloqueada no completada. Por ello, el índice de la sección actual debe calcularse a partir de `currentUnit.id` y del bloque `units` que se está renderizando; nunca asumir que la primera sección es la actual.
+- `App.scrollToCurrentUnit(smooth = true)` y `App.updateJumpToCurrentVisibility()` ya existen. La sección actual debe iniciar expandida en cada render para que ambos métodos midan un nodo visible; no hace falta modificar el algoritmo de scroll salvo que las pruebas demuestren un fallo.
+
+#### Implementación mínima prevista cuando se libere index.html
+
+1. Generar un ID estable y único por sección/render para cada `.unit-path-stage`.
+2. En el encabezado, añadir un `button.unit-section-toggle` accesible que controle el stage con `aria-controls` y `aria-expanded`; conservar el título, rango, contador y barra de progreso.
+3. Mantener `.unit-tools-trigger` como botón hermano, nunca anidado dentro del disclosure.
+4. Marcar la sección que contiene `currentUnit` como expandida; marcar las demás como plegadas inicialmente. No cerrar automáticamente otras secciones al abrir una.
+5. Para la sección actual, exponer `aria-disabled="true"` y rechazar el colapso en el manejador; no usar el atributo HTML `disabled`, para que el motivo pueda explicarse a tecnologías de asistencia.
+6. Cambiar solo la visibilidad del stage con el atributo `hidden`; añadir una regla CSS explícita `.unit-path-stage[hidden] { display: none !important; }` si el CSS existente sobreescribe el comportamiento nativo de `hidden`.
+7. Mantener el comportamiento de expansión transitorio por render; no persistirlo en localStorage/IndexedDB en esta primera versión.
+8. Verificar que secciones de lecciones personalizadas IA, placeholders B2 y banners sticky no reciban accidentalmente el comportamiento de las secciones oficiales si no forman parte del contrato.
+
+#### Bloqueo antes de editar
+
+Al 9 dic 2026, PR #1247 sigue abierta y en draft. Su diff toca `index.html` y `tests/vocabulary-review.e2e.test.cjs`; aunque el cambio de `index.html` se limita al dashboard SRS, editar el mismo archivo grande en paralelo aumenta el riesgo de conflicto y de sobrescribir cambios. Por la regla del proyecto de ramas pequeñas basadas en main actualizado, **no iniciar la modificación de runtime de la microtarea 83 hasta que #1247 se integre/cierre y se vuelva a inspeccionar main y las PR abiertas**. No crear una rama dependiente de la rama de otra PR ni asumir que #1247 ya está integrada.
+
+La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima acción: revisar estado de #1247; si está integrada, actualizar la rama de trabajo desde main y aplicar solo el cambio de markup/render/CSS descrito arriba. Si sigue abierta, continuar únicamente con inspección o tareas aisladas que no requieran `index.html`.
+
+
+#### Revisión de CI — 9 dic 2026 (continuación)
+
+- PR #1247 mantiene estado abierto y draft, con `mergeable: true`; su commit actual es `ac74da0138d5f5788b37a382b90ad523811e9b0b`.
+- Para ese commit, GitHub Actions informa **Regression tests: success** y **JavaScript type checks: success**. Esto reduce el bloqueo técnico, pero no significa que la PR esté integrada.
+- PR #1246 conserva el commit `ae7965b70a24c9ab0e59d547c0089cf160bf5288`; JavaScript type checks: success y Regression tests: in_progress al momento de esta revisión.
+- Decisión de seguridad: no cambiar el estado de draft ni fusionar PRs en nombre del usuario. Tampoco apilar la microtarea 83 sobre la rama de #1247, porque el flujo acordado es crear la implementación desde `main` actualizado después de resolver la PR concurrente.
+- Próxima acción concreta: esperar a que #1247 sea integrada o cerrada; después comparar su resultado con `main`, revisar nuevamente las PR abiertas y crear la rama de runtime desde el nuevo `main`.
+
+
+#### Revisión de continuidad y CI — 9 dic 2026 (actualización)
+
+**Estado comprobado en GitHub:**
+
+- PR abiertas del repositorio en esta consulta: **2** — #1246 y #1247.
+- #1246 sigue abierta, en draft y sin fusionar. HEAD: `d4a58cd7c8b46aa6284bb3b4506b51e6fda5099c`. Checks del HEAD: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 sigue abierta, en draft y sin fusionar. HEAD: `ac74da0138d5f5788b37a382b90ad523811e9b0b`. Checks del HEAD: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 continúa cambiando `index.html` y `tests/vocabulary-review.e2e.test.cjs`; #1246 cambia únicamente este documento y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+
+**Decisión de coordinación:** los checks verdes no equivalen a integración. No se fusiona ni se cambia el estado draft sin autorización. La microtarea 83 (runtime del Path plegable) sigue bloqueada para evitar dos ramas concurrentes sobre `index.html`. Cuando #1247 se integre o cierre, volver a consultar PRs, actualizar `main`, comparar el diff y crear una rama nueva desde el HEAD actualizado.
+
+**Próxima acción:** esperar la resolución de #1247; no crear una microtarea de runtime paralela ni duplicar las pruebas ya preparadas en la microtarea 82.
+
+
+
+#### Revisión de continuidad y CI — 9 dic 2026 (estado actualizado)
+
+**Consulta de GitHub posterior al registro anterior:**
+
+- PR abiertas: **2** — #1246 y #1247; ambas siguen abiertas y en draft.
+- #1246 HEAD: `625dbc1f1745d4322b8fa1a0eb19a6a89312a246`. GitHub Actions: **Regression tests: success** y **JavaScript type checks: success**.
+- #1247 HEAD: `ac74da0138d5f5788b37a382b90ad523811e9b0b`. GitHub Actions: **Regression tests: success** y **JavaScript type checks: success**.
+- #1246 conserva el alcance documental/test-first: `docs/UX_MODULARIZATION_STATE.md` y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- #1247 conserva cambios en `index.html` y `tests/vocabulary-review.e2e.test.cjs`.
+
+**Corrección de continuidad:** el registro anterior indicaba que Regression tests de #1246 seguía en ejecución y citaba el HEAD anterior `d4a58cd7c8b46aa6284bb3b4506b51e6fda5099c`. Ese estado quedó superado por el HEAD `625dbc1...`, cuyos dos checks ya terminaron correctamente.
+
+**Decisión:** CI verde no equivale a merge. No cambiar estado draft ni fusionar PRs sin autorización. La microtarea 83 continúa bloqueada mientras #1247 siga abierta, porque comparte `index.html`; no crear ramas apiladas ni repetir trabajo test-first.
+
+**Siguiente paso real:** esperar a que #1247 se integre o cierre. Después consultar de nuevo PRs, inspeccionar `main` actualizado y el diff exacto antes de crear una rama nueva para la microtarea 83. No se crea trabajo artificial mientras no haya una tarea aislada que aporte valor sin tocar archivos protegidos.
+
+## Microtarea 83 — implementación del Path plegable (9 dic 2026)
+
+**Estado:** implementación inicial preparada en rama nueva desde el `main` actualizado tras fusionar #1247.
+
+- Base: `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753` (merge de #1247).
+- Rama: `feat/guardi-collapsible-learning-path-20261209`.
+- Archivos: `index.html`, `styles.css`, `tests/learning-path-collapsible-sections.e2e.test.cjs` y este documento.
+- El banner y el botón de herramientas permanecen visibles; solo se oculta el stage.
+- La sección que contiene `currentUnit` inicia abierta y no admite colapso; las demás inician cerradas y se pueden abrir/cerrar independientemente.
+- El botón disclosure expone `aria-expanded`, `aria-controls`, nombre accesible con sección/rango y `aria-disabled=true` para la sección actual. Enter y Espacio usan la activación nativa de button.
+- El ID del stage deriva del nivel y número de sección. No se añade persistencia local.
+- Si no hay unidad actual (por ejemplo, nivel completado), la primera sección inicia abierta pero sigue siendo plegable.
+- Se mantienen intactos el cálculo de `currentUnit`, los nodos de 56 px, el salto de emergencia, las herramientas, la navegación y el algoritmo de scroll.
+- Se añade regla CSS explícita para que `hidden` no sea anulado por estilos de layout.
+
+**Verificación:** el E2E específico `learning-path-collapsible-sections.e2e.test.cjs` pasó en CI para el commit `6c0110b`. Typecheck e informes de calidad offline también pasaron. La regresión general detectó un fallo de contrato de hash CSS en `tests/curriculum-extraction.test.js`: los estilos nuevos del disclosure cambiaron el hash de `styles.css` de `7800ca18` a `747e03d2`. Se actualizó el hash esperado en el commit `aa93c7b`; falta esperar y revisar la nueva ejecución completa de CI. No declarar esta microtarea terminada hasta que esa ejecución pase. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
+
+**Coordinación:** #1247 fue fusionada con squash; commit `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`. La consulta posterior mostró #1246 como única PR abierta; no se fusiona ni cierra sin autorización.
+
+- Se añadió un paso explícito en `.github/workflows/regression.yml` para ejecutar `tests/learning-path-collapsible-sections.e2e.test.cjs`. Antes de este cambio, el workflow no incluía ese archivo; por tanto, los checks verdes de #1246 no habían ejecutado el contrato nuevo.
+
+
+## Registro de continuidad — validación de microtarea 83 (9 dic 2026)
+
+**Estado:** corrección de una prueba de integridad; nueva CI pendiente.
+
+- Commit revisado: `6c0110b058757852d8378fbf2e2a668900e91a4a`.
+- Comprobaciones aprobadas en ese commit: `typecheck`, `Offline quality reports` y el paso E2E `Run collapsible learning path browser tests`.
+- La regresión general falló en `tests/curriculum-extraction.test.js`, prueba `the extracted stylesheet stays linked and its canonical content hash remains pinned`.
+- Causa exacta: el test esperaba `7800ca18`, correspondiente al CSS anterior; el CSS de la rama produjo `747e03d2` por las nuevas reglas de disclosure del Path. La comparación de `styles.css` contra `main` confirmó que el cambio de hash corresponde al bloque nuevo `.unit-path-stage[hidden]`, `.unit-section-toggle` y estados de foco/disabled; no se modificó el contenido curricular.
+- Corrección aplicada: commit `aa93c7b6379f49162f93fe1aef9e8defe09f68ff`, actualiza el hash contractual a `747e03d2` en `tests/curriculum-extraction.test.js`. No cambia el CSS ni el comportamiento de la aplicación.
+- PR #1248 permanece abierta y en draft. No fusionar hasta que la nueva ejecución de regresión, typecheck y quality reports quede aprobada.
+- Un workflow separado `compare-tts-en-it-fr.yml` había mostrado un fallo en el mismo head anterior; no se ha establecido que sea causado por esta microtarea. Revisar su estado/alcance antes de considerar la PR lista para integrar.
+
+### Próximo paso
+
+Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar, inspeccionar el error real antes de modificar nada. Si todos los checks requeridos pasan, revisar el diff final, actualizar este registro con resultados y dejar la PR lista para revisión; no fusionarla automáticamente.
+
+## Reconciliación documental — microtarea 84 (9 dic 2026)
+
+**Estado:** historial preservado y actualización de implementación incorporada; validación global de CI aún en curso.
+
+- Se conserva íntegramente el documento de continuidad de la rama #1246 (auditoría UX, microtareas y decisiones históricas).
+- Se incorpora el registro de implementación de la microtarea 83 y la corrección del hash CSS desde la rama #1248, sin sustituir el historial anterior.
+- Las dos ramas quedan con la misma versión reconciliada de este documento para evitar que una futura integración restaure un estado documental antiguo.
+- La prueba E2E compartida se normaliza a la versión de #1248, que comprueba explícitamente que el control de la sección actual está deshabilitado y permanece expandido. Se conserva la cobertura de secciones plegables, teclado, herramientas, salto de emergencia y salto a la unidad actual.
+- En la ejecución de regresión del HEAD `21d75d4fbdfb5d92b4ef4af4c79c0954d1a85df5`, el paso E2E del Path figura como completado con éxito. El job `test` seguía `in_progress`, con el paso `Run local quality tests` en ejecución y pasos posteriores pendientes. El job `Offline quality reports` terminó con éxito. No se declara la regresión completa aprobada.
+- No se fusionó, cerró ni cambió el estado draft de ninguna PR. No se modificaron currículos, audio ni motores de aprendizaje.
+
+**Siguiente paso:** esperar el resultado final de CI en #1248, inspeccionar cualquier fallo por su log y revisar el diff final de ambas PR antes de solicitar revisión o integración.
+
+
+## Coordinación de PR — cierre de #1246 (10 dic 2026)
+
+**Estado:** #1246 cerrada sin fusionar por decisión de mantenimiento; #1248 continúa como PR principal de la implementación del Path plegable.
+
+- Se verificó que #1246 estaba abierta, en draft y contenía únicamente `docs/UX_MODULARIZATION_STATE.md` y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- Esos dos archivos ya estaban reconciliados e idénticos en #1248; la implementación runtime y los cambios de integración de pruebas están en #1248.
+- Se cerró #1246 sin fusionarla. Sus commits e historial siguen disponibles en GitHub; no se borraron ramas ni contenido.
+- #1248 permanece abierta, en draft y sin fusionar. Es la única PR que debe seguirse para esta implementación.
+- No se considera aprobada para merge hasta que finalice la regresión completa y se revisen los checks requeridos.
+
+**Siguiente paso:** continuar supervisando la ejecución de CI de #1248; el job `test` todavía estaba en curso y el paso `Run real-browser end-to-end tests` seguía ejecutándose al registrar esta nota.
+
+
+## Validación de CI — microtarea 85 (10 dic 2026)
+
+**Estado:** checks aprobados en el HEAD `84bf845feb3bee02bafc2ddeb1b61e37caab6dd5`; revisión del diff completada. La PR sigue en draft y no se ha fusionado.
+
+- `typecheck`: success (workflow run `48436409355`).
+- `test`: success (workflow run `48436409424`).
+- `Offline quality reports`: success (workflow run `48436409424`).
+- Dentro de la regresión general también pasaron `Run collapsible learning path browser tests`, `Run real-browser end-to-end tests`, `Run assessment page browser tests` y `Run regression tests`.
+- Se revisaron los siete archivos del diff. El cambio de runtime queda limitado a la creación del control de disclosure y el ocultamiento/visualización del stage; los estilos se limitan al estado oculto y al foco/controles. La prueba E2E cubre estado inicial, accesibilidad, teclado, herramientas en secciones plegadas, salto de emergencia y retorno a la unidad actual.
+- El test Phase 4 existente ahora expande explícitamente la segunda sección antes de verificar el sticky handoff, adaptándose al comportamiento plegado.
+- La rama está 12 commits por delante y 0 por detrás de `main`; base `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`.
+- No se tocaron currículos, audio, IndexedDB, SM-2 ni Service Worker.
+- No se fusiona automáticamente: mantener #1248 en draft hasta revisión final y decisión de integración.
+
+**Siguiente paso:** registrar esta validación y ejecutar nuevamente CI para el nuevo commit documental; después comprobar los checks de ese HEAD antes de cambiar el estado de la PR.

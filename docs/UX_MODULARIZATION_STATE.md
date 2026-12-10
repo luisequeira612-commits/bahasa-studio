@@ -1751,9 +1751,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Type checks y regresión completa aprobados en el HEAD final `abf74db2eb115e9f4e505fd9e60a41ec8382ac7f`.
 
 ### Microtarea 109 — jerarquía secundaria de racha y XP
-- **Estado:** implementación en PR #1258, rama `ux/mobile-quiet-activity-chips-20261210`; type checks aprobados. La primera regresión detectó una aserción de contraste que calculaba el fondo transparente como negro; se corrigió la prueba para medir el texto/icono sobre la superficie real de la cabecera. Pendiente repetir regresión.
+- **Estado:** completada y fusionada en `main` mediante squash. PR #1258; merge commit `21e0b1ee9aaa1a472891df0572a324af0ead0845`.
+- Type checks y regresión completa aprobados en el HEAD `80261fca796bb96e7efc53585dbc907b0328114f`; informes de calidad offline aprobados.
 - Hasta 420 px, los chips de racha y XP pasan a fondo transparente, sin borde ni sombra, con tipografía e iconos más discretos; sus valores siguen visibles.
 - Se amplía E2E para comprobar textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px. La comprobación de contraste ahora compone el fondo transparente con el fondo efectivo de la cabecera.
 - No se cambian los cálculos ni la fuente de datos de XP/racha, ni la presentación del idioma/nivel fuera de la jerarquía acordada.
-- Siguiente: integrar #109 tras CI y abordar #110 (anillo de progreso y estado 0%).
+- Siguiente: microtarea 110 (anillo de progreso y estado 0%), en implementación.
 
+
+### Microtarea 110 — anillo de progreso y estado 0%
+- **Estado:** implementación preparada en rama `ux/mobile-progress-ring-zero-state-20261210`; pendiente CI.
+- Se mantiene el anillo de 28 px, el porcentaje central, el selector de nivel y el tamaño táctil del botón.
+- A 0%, la pista se muestra en gris claro y el porcentaje en gris secundario; el azul de progreso no aparece hasta que existe progreso real.
+- La clase `is-empty` se actualiza a partir de `levelPercent` ya calculado por `renderCourseRouteView()`. No se cambian fórmulas, persistencia, niveles ni datos.
+- E2E cubre 360, 390, 412 y 768 px, verifica 0%, colores, dimensiones, etiquetas accesibles y ausencia de overflow.
+- Archivos: `index.html`, `course-route-view.js`, `tests/learning-screen-phase-4.e2e.test.cjs`, `docs/UX_MOBILE_PHASE.md` y este registro.
+- Próximo: validar CI; si está verde, fusionar #110 y continuar con #111 (estado de usuario nuevo/progreso cero).

@@ -2067,3 +2067,15 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Consumidores: wrapper App llamado desde `scrollToCurrentUnit()`, renderer `course-route-view.js` y test E2E de ruta plegable. Mantener el wrapper y el comportamiento actual.
 - Microtarea 125 incluirá test unitario de nodos ausentes y visibilidad, conservará el E2E actual, añadirá el script al entrypoint, precache y preview, y avanzará solo app-shell cache. Audio cache, CSS, markup, scroll, currículo y persistencia quedan fuera de alcance.
 - Estado: microtarea 124 auditada y cerrada; microtarea 125 lista para implementación. No se modificó runtime en esta auditoría.
+
+
+## Guardi — microtarea 125: extracción de visibilidad del salto a unidad actual (10 dic 2026)
+
+- PR #1282 implementa `current-unit-jump-view.js` para extraer únicamente el cálculo de visibilidad del botón flotante de regreso a la unidad actual.
+- App mantiene `updateJumpToCurrentVisibility()` como wrapper público y conserva scroll/navegación/estado. El renderer de ruta y E2E existentes siguen llamando App.
+- Test nuevo cubre botón/ruta/nodo ausentes, ruta inactiva, nodo dentro y fuera/parcialmente dentro del viewport. El E2E de secciones plegables se mantiene.
+- Módulo en entrypoint, precache y preview; app-shell cache `v3.8.176`; audio cache `guardi-audio-v2` intacta. Siete tests de caché PT-BR alineados a la versión.
+- PR #1280 ya fusionada tras CI verde. PR #1282 abierta y CI en ejecución; no fusionar hasta que regresión, typecheck y quality reports terminen en verde.
+- Sin cambios en CSS, markup, listeners, ARIA, scroll, currículo, SRS, XP ni persistencia.
+
+**Estado:** microtarea 125 implementada, pendiente de validación CI y merge.

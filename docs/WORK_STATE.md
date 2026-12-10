@@ -1524,3 +1524,14 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La primera regresión de #1268 detectó seis pruebas antiguas de caché del currículo pt-BR que aún fijaban `v3.8.172`; el Service Worker ya usa `v3.8.173`.
 - Corrección aislada en #1269: actualizar únicamente esas seis aserciones de B2 U1-U3, B2 U31-U40 y U19-U24. No cambia currículo, runtime ni `AUDIO_CACHE_NAME`.
 - #1268 permanece sin fusionar hasta que la corrección entre en su rama y la regresión completa vuelva a quedar verde.
+
+
+## Continuidad Guardi — cierre PR #1268 y siguiente auditoría (10 dic 2026)
+
+- PR #1268 (vista de recomendaciones adaptativas) fusionada en `main`; merge commit `5f7ef9150c92060a48f95a0497252f05ba2d7a86`. HEAD validado: `c302f1ae8dbd858f46e2d89cf65f3dac0a121667`.
+- PR #1269 corrigió seis guardrails de versión de caché PT-BR y fue integrada en la rama de #1268 antes del merge final. Los tres checks del HEAD final de #1268 pasaron: regresión completa, typecheck y Offline quality reports.
+- La extracción deja el DOM de recomendaciones en `adaptive-recommendation-view.js`; App conserva algoritmo, SRS, XP, visibilidad y orquestación de acciones. App-shell `v3.8.173`; `AUDIO_CACHE_NAME` intacta.
+- Consulta posterior al merge: cero PR abiertas.
+- Próxima auditoría iniciada: frontera de presentación de `App.updateStudyDashboard()`. No extraer el método completo: mantener en App normalización, cálculos, estado y persistencia; evaluar solo un renderer DOM que reciba un view-model. Pruebas estructurales relevantes: `tests/skill-profile-evidence.test.cjs` y `tests/xp-rewards.test.cjs`; lógica de dominio protegida por `tests/study-activity.test.cjs`.
+- Pendiente antes de implementar: inventario de todos los consumidores DOM, estilos, guardrails, carga offline y artefacto preview. No tocar XP, racha, StudyActivity, StudyHistory, IndexedDB, backup ni audio.
+- Fase activa: Fase 2 modularización incremental. Fase 3 UX móvil: revisión visual integrada y mejoras restantes. Fase 4: validación global, rendimiento y preparación Guardi 1.0.

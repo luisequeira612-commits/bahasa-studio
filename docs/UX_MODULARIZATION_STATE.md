@@ -1411,11 +1411,12 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 2. `index.html`.
 3. `service-worker.js`.
 4. `tests/regression.test.cjs`.
-5. `docs/UX_MODULARIZATION_STATE.md`.
+5. `tests/indonesian-language-markup.test.cjs` (actualiza el origen del código del popup para seguir comprobando locale dinámico).
+6. `docs/UX_MODULARIZATION_STATE.md`.
 
 **Rama:** `refactor/guardi-word-meaning-popup-20261210`  
 **Base:** `main` en `685ff99f976e6bc5e2e473cd82244a64da27462f`.
 
 ### Verificación pendiente
 
-Todavía no se declara la microtarea como completada: falta ejecutar la regresión, pruebas E2E del popup, instalación/precache offline y typecheck en CI. No fusionar hasta revisar todos los checks.
+La primera ejecución de CI detectó que `tests/indonesian-language-markup.test.cjs` todavía buscaba el `termNode.lang` dentro de `index.html`. El código ahora vive en el módulo externo; se corrigió el test para incluir `word-meaning-popup.js` en su fuente de análisis, sin eliminar aserciones. La regresión y typecheck sí pasaron en esa ejecución; el workflow general se detuvo por el test antiguo. Pendiente: nueva ejecución completa, E2E del popup y precache offline. No fusionar hasta revisar todos los checks.

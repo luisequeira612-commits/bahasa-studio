@@ -2195,3 +2195,34 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 - El test de extracción `loadInlineB1Curriculum()` devuelve 50 unidades con IDs `b1_u1`–`b1_u50`; `loadInlineB2Curriculum()` devuelve 60 unidades con IDs `b2_u1`–`b2_u60`.
 - El primer recuento de 47/35 vino de contar IDs explícitos en un segmento del HTML; no detectó las unidades que el objeto `CourseData` incorpora mediante spreads/arrays definidos en otras partes del bloque. Se descarta ese recuento.
 - Las notas/documentos separados sobre contenido desplazado U4–U6 no deben utilizarse para declarar esas unidades ausentes: el currículo activo contiene U1–U50.
+
+
+## Microtarea 127 — contrato de implementación lazy B1/B2 (10 dic 2026)
+
+### Confirmaciones del código actual
+- `CurriculumLoader.loadUnits(language, level, unitNumbers)` ya resuelve el manifiesto, selecciona solo los bloques que intersectan las unidades pedidas, carga sus scripts una sola vez y devuelve las unidades en el orden solicitado. No hay que crear un segundo loader.
+- `CurriculumLoader.load()` no es lazy: exige que todas las unidades publicadas estén declaradas y llama a `loadUnits()` con la lista completa. Reservarlo para niveles pequeños/completos que deban cargarse de una vez.
+- Los manifiestos existentes de inglés y portugués brasileño usan `GUARDI_CURRICULUM_MANIFESTS[language][level]` con `id`, `language`, `title`, `totalUnits`, `publishedUnits` y `blocks[]` (`id`, `path`, `units[]`). Cada bloque publica sus unidades en `GUARDI_CURRICULUM_BLOCKS[language][level][blockId].units`.
+- `loadUnits()` exige `unit.unitNumber` en cada unidad cargada. El currículo indonesio inline no lo tiene actualmente: el extractor debe añadirlo al construir la salida, derivándolo del ID original y validándolo contra el número de unidad; no alterar el ID original ni usar el índice de array como fuente no validada.
+- El registro indonesio actual solo contiene A1/A2. No añadir B1/B2 a `LanguageManager` mientras `App.init()` siga haciendo `Object.keys(config.curriculum)` y cargando cada nivel mediante `CurriculumLoader.load()`; eso convertiría ambos niveles en carga eager.
+- `getLevels()`, `getLearningLevels()`, el selector de nivel, progreso, búsqueda/diccionario, SRS, `isA1Complete()`, `isB1Complete()` y las rutas de finalización consultan `CourseData.levels` sincrónicamente. No basta con cambiar `App.init()`: primero hay que introducir una API de disponibilidad/estado de nivel y cargar el nivel antes de seleccionarlo/renderizarlo, manteniendo el contrato sincrónico para los niveles ya cargados.
+
+### Diseño de la siguiente implementación (sin aplicar aún cambios de runtime)
+1. Extraer B1 y B2 como dos manifiestos y bloques independientes. Particionar en bloques pequeños contiguos (preferencia inicial: 5 unidades por bloque; ajustar solo si el tamaño medido aconseja otra cosa). Mantener `publishedUnits` completas: B1 1–50, B2 1–60.
+2. Cada unidad externa conserva exactamente ID, textos, vocabulario, lecciones, ejercicios, respuestas y orden. Añadir solo `unitNumber` derivado y validado a partir del ID para satisfacer el loader existente. Las pruebas de equivalencia comparan el contenido canónico original tras retirar únicamente ese metadato añadido.
+3. Mantener `CourseData.levels` como fachada de compatibilidad: A1/A2 completos; B1/B2 representados inicialmente por descriptores ligeros sin arrays de unidades. No contar un nivel no cargado como completado ni exponerlo a motores que esperan `units[]`.
+4. `App.init()` debe cargar solo los niveles iniciales que la aplicación realmente necesita para abrir la ruta (actualmente A1/A2), no cada clave del registro. Al elegir B1/B2, cargar primero el manifiesto y el bloque que contiene la primera unidad relevante; para la vista de Path decidir con pruebas si se cargan todos los bloques de ese nivel o se virtualiza/carga por bloques. No prometer lazy por unidad si el renderizador exige el array entero.
+5. La selección de nivel pasa a ser asíncrona con protección contra selecciones rápidas (token/solicitud vigente); si falla la red y no hay caché, conservar el nivel actual y mostrar error recuperable. Si el nivel ya está cargado, el cambio sigue siendo inmediato.
+6. La búsqueda/diccionario y SRS deben consultar solo vocabulario de niveles cargados o solicitar su carga de forma explícita; no disparar la descarga silenciosa de B1/B2 durante el arranque. Progreso y desbloqueo se calculan con `publishedUnits` y el total del manifiesto, no con un array parcial.
+7. Service Worker: no incluir manifiestos/bloques B1/B2 en el precache del app shell. Tras una carga exitosa online, los scripts se conservan en la caché normal de la aplicación; probar primera visita online y revisita offline. No tocar `AUDIO_CACHE_NAME=guardi-audio-v2`.
+
+### Gates obligatorios antes de fusionar runtime
+- Inicio limpio de indonesio: cero solicitudes de manifiestos/bloques B1/B2; A1/A2 siguen disponibles.
+- Selección B1 y B2: carga solo manifiesto y bloques necesarios; segunda selección no repite solicitudes.
+- Cambios rápidos de nivel: la respuesta tardía de una selección anterior no reemplaza la selección más reciente.
+- Offline: después de visitar un bloque online, ese bloque se abre sin red; un bloque nunca descargado falla con mensaje recuperable y no deja el curso en estado corrupto.
+- Igualdad canónica: SHA-256 y conteos fijados para B1/B2; IDs, orden, textos, vocabulario, lecciones, ejercicios, opciones y respuestas idénticos salvo `unitNumber` documentado.
+- Regresión: Path, desbloqueos, finalización, SRS, diccionario, backup/restore, evaluación, type checks, E2E y Offline quality reports.
+- Medición: bytes de `index.html`, bytes transferidos en cold start y solicitudes por nivel antes/después.
+
+**Decisión de seguridad:** no iniciar todavía la extracción de producción. Primero hay que desacoplar `App.init()` del supuesto de que todos los niveles están materializados y definir el contrato de nivel ligero; mover 1 MB de datos antes de eso produciría un falso lazy loading o rompería consumidores sincrónicos.

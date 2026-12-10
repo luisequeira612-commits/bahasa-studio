@@ -15,7 +15,7 @@ async function loadStandalone(path, globalName) {
 }
 
 async function loadCurricula() {
-  const [a1, a2, indexSource, tapTranslationSource, courseRouteViewSource, courseRouteViewSource] = await Promise.all([
+  const [a1, a2, indexSource, tapTranslationSource, courseRouteViewSource] = await Promise.all([
     loadStandalone('../curriculum-a1.js', 'BAHASA_CURRICULUM_A1'),
     loadStandalone('../curriculum-a2.js', 'BAHASA_CURRICULUM_A2'),
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
@@ -23,7 +23,7 @@ async function loadCurricula() {
     readFile(new URL('../course-route-view.js', import.meta.url), 'utf8'),
   ]);
   return {
-    a1, a2, indexSource, tapTranslationSource,
+    a1, a2, indexSource, tapTranslationSource, courseRouteViewSource,
     b1: loadInlineB1Curriculum(indexSource, a1, a2),
     b2: loadInlineB2Curriculum(indexSource, a1, a2),
   };
@@ -134,7 +134,7 @@ test('B2 U28 implements five authored lessons with 16 source-bound preference ex
 });
 
 test('B2 keeps its development gate while implemented U1 unlocks sequentially after B1', async () => {
-  const { indexSource } = await loadCurricula();
+  const { indexSource, courseRouteViewSource } = await loadCurricula();
   const assessmentStart = indexSource.indexOf('startUnitAssessment(unitId) {');
   assert.notEqual(assessmentStart, -1);
   assert.ok(indexSource.slice(assessmentStart, assessmentStart + 700).includes("level.id === 'B2'"),

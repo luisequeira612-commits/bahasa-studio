@@ -1789,3 +1789,10 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - **#113 en curso:** rama `ux/topbar-css-consolidation-20261210`. Se elimina un bloque `@media(max-width:380px)` exactamente redundante con el bloque `max-width:420px`; se añade E2E que compara estilos calculados a 360/380/390/412 px.
 - La primera regla `max-width:380px` se mantiene intacta porque contiene propiedades únicas de layout. No se realiza limpieza general ni se toca runtime.
 - **Siguiente:** validar CI de #113; si los estilos calculados y las capturas se mantienen, fusionar y continuar la auditoría de los overrides únicos restantes.
+
+
+### Microtarea UX 114 — auditoría de cascada compacta (10 dic 2026)
+- Rama `ux/topbar-override-audit-20261210`, basada en el merge de #1261.
+- Se eliminan solo declaraciones del primer bloque `max-width:380px` que la cascada posterior ya reemplazaba; se preservan propiedades únicas de distribución y flexibilidad.
+- E2E añadido para fijar estilos calculados de logo, nombre, chip/icono y botón de nivel a 360/380 px.
+- Sin cambios de runtime ni de markup. Esperar CI completa antes de integrar.

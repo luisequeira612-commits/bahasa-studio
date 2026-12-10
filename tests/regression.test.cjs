@@ -97,7 +97,8 @@ test('A2 remains a released beta level, but its first unit waits for A1 completi
     'implemented B2 U1 unlocks after B1 completion');
   assert.match(html, /const A2_RELEASE_ENABLED = true;/);
   assert.match(html, /level\.id !== 'A2' \|\| A2_RELEASE_ENABLED/);
-  assert.match(html, /Disponible en beta sin requisito de completar A1/);
+  const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
+  assert.match(routeSource, /Disponible en beta sin requisito de completar A1/);
   const lessonEntry = html.slice(html.indexOf('startUnitById(id, requestedLessonIndex)'), html.indexOf('startUnit(unit, lessonIndex = 0)'));
   const assessmentEntry = html.slice(html.indexOf('startUnitAssessment(unitId)'), html.indexOf('startUnitById(id, requestedLessonIndex)'));
   assert.match(lessonEntry, /!isUnitUnlocked\(level, unit\)/,
@@ -967,6 +968,7 @@ test('A1 units 9–11 cover numbers, prices, and time with linked exercises', ()
 });
 
 test('B1 follows A2 progression and implemented B2 units keep sequential access', () => {
+  const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
   assert.match(html, /function isUnitUnlocked\(level, unit/);
   assert.match(html, /const previousLevel = levels\[levelIndex - 1\]/);
   assert.match(html, /if \(level\.id === 'B2'\) \{/);
@@ -975,8 +977,8 @@ test('B1 follows A2 progression and implemented B2 units keep sequential access'
   assert.match(html, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
   assert.match(html, /return level\.id === 'B2' \? level\.units\.slice\(0, 60\) : level\.units/);
   assert.match(html, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\)\) \{/);
-  assert.match(html, /unit-path-coming-soon/);
-  assert.match(html, /Las demás unidades B2 todavía no están implementadas/);
+  assert.match(routeSource, /unit-path-coming-soon/);
+  assert.match(routeSource, /Las demás unidades B2 todavía no están implementadas/);
   assert.match(html, /B2 units open sequentially after B1 is complete/);
   assert.doesNotMatch(html, /if \(!isB1Complete\(this\.completedUnits\)\) return;/);
   assert.doesNotMatch(html, /: 'Disponible'/,

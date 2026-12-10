@@ -1498,3 +1498,14 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La revisión corrigió el guardrail de `tests/ui-redesign-phase-1.test.cjs` para que inspeccione el módulo nuevo en lugar de exigir la construcción de filas en `index.html`.
 - La rama quedó sincronizada con el main posterior a #1266 y ambos documentos de continuidad reflejan microtarea 117 (auditoría) y 118 (extracción).
 - CI del HEAD actualizado pendiente. No fusionar hasta que regresión, typecheck, Phase 4/5B, E2E, preview y Offline quality reports estén verdes.
+
+
+## Continuidad Guardi — cierre microtarea 118 y siguiente auditoría (10 dic 2026)
+
+- PR #1265 fusionada mediante squash tras completar regresión (118/118 pasos, SUCCESS) y JavaScript type checks (SUCCESS). No había reviews ni hilos de revisión pendientes; la rama estaba actualizada con main y mergeable.
+- Commit de integración: `f32e152e72e52a27480b32041b5842891007a69e`. #1265 quedó cerrada como merged. La extracción añade `learning-level-sheet.js`, prueba unitaria y guardrails/precache; conserva en App la lógica de progreso, selección y bloqueo A2.
+- El commit de main es el merge anterior. La consulta inmediatamente posterior no mostró todavía runs `push` publicados para ese SHA; verificar los checks post-merge cuando aparezcan antes de dar la validación global por cerrada.
+- Siguiente trabajo: microtarea 119, auditoría de `App.renderAdaptiveRecommendation()`. Se observó que combina cálculo de recomendación/estadísticas, estados de varias tarjetas, construcción DOM y acciones asíncronas. Separar solo presentación en un módulo; mantener cálculos y orquestación de motores en App.
+- No modificar recomendación adaptativa, reglas SRS, XP, currículo, navegación ni motores. Antes de extraer, definir un modelo visual preparado y un callback explícito para acciones; preservar IDs de hosts, estados hidden, textos, accesibilidad y comportamiento de reintento si una acción falla.
+- La auditoría se registra en PR docs-only #1267 (rama `docs/audit-adaptive-recommendation-20261210`); la extracción posterior será una PR separada después de revisar esta frontera.
+- Fase actual: Fase 2, modularización progresiva. Pendiente: extracción 119, más componentes UI acotados, auditoría global de rendimiento/accesibilidad/offline y preparación Guardi 1.0.

@@ -1462,3 +1462,11 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - El Service Worker precachea \`study-history-view.js\` y avanza el cache de app-shell a \`bahasa-studio-v3.8.170\`. Se conserva la API de \`StudyHistory\`; no se altera persistencia ni cálculo de XP.
 - La fase activa siguiente es UX móvil: jerarquía del idioma activo, menor competencia de los chips de racha/XP y claridad del anillo de progreso. Preservar funcionamiento offline, datos, navegación y accesibilidad.
 - La auditoría de topbar de las microtareas 61–73 está cerrada; no repetirla ni reabrirla sin un bloqueo nuevo. La modularización global de \`index.html\` sigue siendo progresiva y no se declara terminada.
+
+
+### Incidencia CI PR #1264 — versión de caché en guardrail PT-BR (10 dic 2026)
+
+- La primera regresión detectó un único test desactualizado: `tests/pt-br-curriculum-a2-u13-u15.test.cjs` seguía exigiendo `bahasa-studio-v3.8.170` después de que la extracción del selector de idioma incrementara correctamente el app-shell a `v3.8.171`.
+- No es un fallo de currículo ni del runtime: el test solo valida que el Service Worker precachea las unidades A2 U13-U15 y además fijaba la versión anterior.
+- Corrección: actualizar únicamente el texto/guardrail de versión de ese test a `v3.8.171`; mantener intactas las aserciones de contenido, disponibilidad y precache.
+- Typecheck y Offline quality reports estaban aprobados; regresión completa debe repetirse en el nuevo HEAD antes de fusionar #1264.

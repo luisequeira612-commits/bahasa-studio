@@ -1412,3 +1412,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Microtarea 101 / PR #1253:** la regresión ejecutó y aprobó 908 tests, pero el job falló en el test de catálogo de idiomas porque una aserción todavía buscaba `levelProgressPercent` dentro de `index.html`; tras la extracción, el renderizador vive en `course-route-view.js`. Se actualizó el test para inspeccionar ese módulo manteniendo la misma aserción. Commit: `43564066f8d804b390e06218f112ad62af2b3bd8`. CI de ese HEAD pendiente; no fusionar hasta que todos los checks requeridos pasen.
+
+
+- **Microtarea 102 / PR #1253:** regresión detectó un segundo test estructural que buscaba el guardrail de liberación A2 solo en `index.html`; la lógica vive ahora en `course-route-view.js`. Se actualizó `tests/a2-curriculum.test.cjs` para inspeccionar ambas fuentes y mantener intactas las aserciones de A2 beta, release flag y progresión secuencial. Commit: `fd0ff7968d02b7b537b151e82784a9e962183a2f`. CI del nuevo HEAD pendiente; no fusionar hasta checks completos.

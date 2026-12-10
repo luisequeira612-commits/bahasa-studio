@@ -451,6 +451,13 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
 
     for (const width of [390, 412]) {
       await page.setViewportSize({ width, height: 800 });
+      await page.waitForFunction(() => {
+        const compact = window.matchMedia('(max-width: 380px)').matches;
+        const streak = document.getElementById('studyStreakText');
+        const xp = document.getElementById('studyDailyXpText');
+        return streak?.textContent.trim() === (compact ? '0' : '0 días') &&
+          xp?.textContent.trim() === (compact ? '0/30 XP' : 'Meta: 0/30 XP');
+      });
       const responsive = await page.locator('.app-topbar').evaluate(el => ({
         width: el.getBoundingClientRect().width,
         scrollWidth: el.scrollWidth,
@@ -558,6 +565,11 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.waitForFunction(() => {
+      const streak = document.getElementById('studyStreakText');
+      const xp = document.getElementById('studyDailyXpText');
+      return streak?.dataset.fullLabel === '0 días' && xp?.dataset.fullLabel === 'Meta: 0/30 XP';
+    });
 
     for (const width of [360, 390, 412]) {
       await page.setViewportSize({ width, height: 800 });
@@ -575,9 +587,17 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
             minHeight: css.minHeight
           };
         };
+        const streakText = document.getElementById('studyStreakText');
+        const xpText = document.getElementById('studyDailyXpText');
+        const streakChip = streakText.closest('.topbar-chip');
+        const xpChip = xpText.closest('.topbar-chip');
         return {
-          streakText: document.getElementById('studyStreakText').textContent.trim(),
-          xpText: document.getElementById('studyDailyXpText').textContent.trim(),
+          streakText: streakText.textContent.trim(),
+          xpText: xpText.textContent.trim(),
+          streakFullLabel: streakText.dataset.fullLabel || '',
+          xpFullLabel: xpText.dataset.fullLabel || '',
+          streakAriaLabel: streakChip?.getAttribute('aria-label') || '',
+          xpAriaLabel: xpChip?.getAttribute('aria-label') || '',
           streakVisible: streak.getBoundingClientRect().width > 0,
           xpVisible: xp.getBoundingClientRect().width > 0,
           streakStyle: style(streak),
@@ -587,9 +607,14 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
         };
       });
 
-      // CSS visually clips long labels on narrow screens; the DOM text stays complete for assistive technology.
-      assert.equal(metrics.streakText, '0 días');
-      assert.equal(metrics.xpText, 'Meta: 0/30 XP');
+      // Narrow screens intentionally shorten visible labels; the complete labels remain available to assistive technology.
+      const compact = width <= 380;
+      assert.equal(metrics.streakText, compact ? '0' : '0 días');
+      assert.equal(metrics.xpText, compact ? '0/30 XP' : 'Meta: 0/30 XP');
+      assert.equal(metrics.streakFullLabel, '0 días');
+      assert.equal(metrics.xpFullLabel, 'Meta: 0/30 XP');
+      assert.equal(metrics.streakAriaLabel, 'Racha actual: 0 días');
+      assert.equal(metrics.xpAriaLabel, 'XP de hoy frente a tu meta: Meta: 0/30 XP');
       assert.equal(metrics.streakVisible, true);
       assert.equal(metrics.xpVisible, true);
       assert.equal(metrics.streakStyle.background, 'rgba(0, 0, 0, 0)',

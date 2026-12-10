@@ -2151,3 +2151,41 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 - Próxima prioridad tras validar #1290: microtarea 127, externalización mecánica de Indonesian B1/B2 con lazy loading real, snapshots/hashes y preservación offline/progreso/SRS. No iniciar otra extracción visual menor.
 
 **Fases:** Fase 2 — microtarea 126 integrada en main; guardrail adicional en PR #1290. Fase 3 — revisión UX móvil pendiente. Fase 4 — rendimiento cold start y validación offline en curso.
+
+
+## Microtarea 127 — auditoría de extracción de Indonesian B1/B2 (10 dic 2026)
+
+### Medición del HEAD de main tras #1290
+- `index.html`: 1,944,659 bytes UTF-8.
+- Bloque inline `CourseData` (B1/B2; A1/A2 ya son referencias a archivos): 1,701,307 bytes.
+- B1: 709,741 bytes; 47 unidades activas: U1–U3 y U7–U50. U4–U6 no forman parte del currículo activo; el contenido desplazado se conserva en documentos separados y no debe reinsertarse.
+- B2: 991,411 bytes; 35 unidades activas (U1–U35). No asumir 60 unidades publicadas: el inventario activo medido contiene 35.
+- Los auxiliares no son el cuello de botella: `GUIDED_WRITING_CHECKLISTS` 1,973 bytes; `SYLLABUS` 2,773 bytes; `LEGACY_SRS_ID_ALIASES` 277 bytes. Mantenerlos fuera de esta extracción.
+
+### Arranque, loader y Service Worker
+- `LanguageManager` registra actualmente para indonesio solo A1/A2 (`./curriculum-a1.js`, `./curriculum-a2.js`). `App.init()` deriva `activeLevelIds` de todas las claves de `config.curriculum` y carga todas; añadir B1/B2 a esa lista sin cambiar el arranque los convertiría en eager.
+- `CurriculumLoader.loadUnits(language, level, unitNumbers)` ya carga los bloques que cubren las unidades solicitadas. `CurriculumLoader.load()` carga todas las unidades publicadas y exige `publishedUnits.length === totalUnits`; no usarlo como si fuera unit-lazy.
+- B1 mantiene números originales 1–50, pero solo 47 unidades activas. El manifiesto debe declarar `totalUnits: 50` y `publishedUnits` con los 47 números presentes; no renumerar ni rellenar U4–U6. Como `load()` rechaza niveles parciales, usar `loadUnits()` o ampliar explícitamente el contrato de nivel parcial.
+- Las unidades inline B1/B2 no contienen actualmente `unitNumber`; `loadUnits()` las indexa por ese campo. La extracción debe añadirlo de forma determinista o el loader debe mapear cada unidad al orden de `block.units`, conservando IDs y numeración originales.
+- El Service Worker precachea currículos externos A1/A2. Las respuestas 200 no-audio solicitadas después se guardan en la caché de app; los bloques B1/B2 pueden quedar offline después de una descarga online. Tras retirar B1/B2 de `index.html`, una instalación limpia sin conexión no tendrá esos bloques si no se precargan. Resolver y probar este contrato antes de merge; no tocar `AUDIO_CACHE_NAME=guardi-audio-v2`.
+
+### Consumidores que deben preservarse
+- `CourseData.levels` es una dependencia global de App y `course-route-view.js`: selector, ruta, IDs de unidad, progreso y búsqueda.
+- `isB1Complete`, `isUnitUnlocked`, `getUnitProgressState`, `buildUnitLessons`, `findCourseUnit` y la progresión B2 dependen de IDs, orden, unidad previa y vocabulario relacionado.
+- `getLearningLevels()` excluye B1 deliberadamente e incorpora solo unidades B2 publicadas. No cambiar esa política ni el alcance de SRS/adaptación.
+- `buildUnitLessons()` resuelve `vocabIds` y `reviewVocabIds` contra el vocabulario combinado de niveles; la carga por unidad necesita un índice de vocabulario para referencias cruzadas.
+- `tap-translation.js` conserva un fallback indonesio síncrono que recorre `CourseData.levels` y ejercicios `translate_es_id`, con filtro específico para B2. No debe desaparecer ni producir resultados incompletos silenciosamente.
+- `App.validateBackup()` es síncrono y construye `knownIds` desde todos los vocabularios de `CourseData.levels`; si B1/B2 no están hidratados, entradas SRS válidas pueden descartarse silenciosamente al restaurar. Los IDs conocidos deben poder validarse desde metadatos sin descargar todo el contenido.
+- `SRSEngine.getDueItems()`, `startSession()`, `getUniqueLearningVocabulary()` y `App.updateSrsView()` también necesitan resolver palabras B2 aunque los ejercicios no estén cargados. Definir un índice de vocabulario compacto o una carga selectiva basada en IDs SRS pendientes.
+- Herramientas de calidad y contenido usan `scripts/load-inline-b1-curriculum.mjs` y `scripts/load-inline-b2-curriculum.mjs`: auditoría curricular, inventario de lecciones, contratos por unidad, exportación de manifiesto de audio, cola editorial y paquetes de revisión. Deben leer la nueva fuente externa, no parsear `index.html`.
+- Pruebas que extraen B1/B2 inline incluyen readiness B1, evaluación progresiva, currículo A2, regresión, multi-lección, progresión, Phase 4/5B y pruebas de lecciones authored. Migrarlas a helpers/fixtures que carguen archivos externos y comparen contra snapshots; no mantener copias curriculares paralelas.
+
+### Diseño requerido antes de editar runtime
+1. Crear snapshots JSON canónicos y SHA-256 separados para B1 y B2; contar unidades, vocabulario, lecciones y ejercicios, preservando aliases y auxiliares.
+2. Diseñar manifiestos pequeños con metadatos suficientes para selector/ruta/progreso parcial (ID, título, orden, lessonCount y requisito de evaluación), sin descargar los bloques completos.
+3. Cambiar el arranque para cargar A1/A2 y metadatos B1/B2; nunca añadir B1/B2 a `activeLevelIds` si eso provoca que se descarguen todos los bloques.
+4. Definir índice de vocabulario y fallback de tap translation para conservar SRS, backup y referencias cruzadas.
+5. Resolver el contrato offline de primera visita: precarga completa (más bytes de instalación) o descarga bajo demanda con disponibilidad offline tras visitar/descargar el nivel. Probar instalación limpia, primera visita offline, primera visita online y regreso offline.
+6. Actualizar scripts de auditoría/paquetes y tests que parsean `CourseData`; verificar igualdad profunda de IDs, textos, orden, respuestas, aliases y checklist antes de fusionar.
+
+**Estado:** auditoría inicial completada; implementación curricular no iniciada. Próximo paso: cerrar diseño de metadatos/vocabulario/offline y generar snapshots/hash de integridad antes de mover datos.

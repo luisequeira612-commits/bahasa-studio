@@ -1232,3 +1232,80 @@ test('completed unit sheet lets the learner open any completed lesson directly',
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('phase 5B responsive header and action sheets remain usable from 360px to tablet width', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.waitForSelector('.learning-unit-node.node-current');
+
+    for (const width of [360, 390, 412, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      const header = await page.evaluate(() => {
+        const topbar = document.querySelector('.app-topbar');
+        const language = document.getElementById('studyLanguageTrigger').getBoundingClientRect();
+        const level = document.getElementById('learningLevelTrigger').getBoundingClientRect();
+        return {
+          viewport: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          topbarWidth: topbar.scrollWidth,
+          topbarClientWidth: topbar.clientWidth,
+          language: { right: language.right, width: language.width, height: language.height },
+          level: { right: level.right, width: level.width, height: level.height },
+          languageNameVisible: getComputedStyle(document.getElementById('studyLanguageName')).display !== 'none'
+        };
+      });
+      assert.ok(header.documentWidth <= width, 'document must not overflow at ' + width + 'px: ' + JSON.stringify(header));
+      assert.ok(header.topbarWidth <= header.topbarClientWidth + 1, 'topbar must not overflow at ' + width + 'px: ' + JSON.stringify(header));
+      assert.ok(header.language.right <= width + 1 && header.language.height >= 44,
+        'language trigger must remain visible and touchable at ' + width + 'px: ' + JSON.stringify(header));
+      assert.ok(header.level.right <= width + 1 && header.level.height >= 44,
+        'level trigger must remain visible and touchable at ' + width + 'px: ' + JSON.stringify(header));
+      if (width <= 420) assert.equal(header.languageNameVisible, true,
+        'active language name must remain visible at compact width ' + width);
+
+      for (const config of [
+        { trigger: '#studyLanguageTrigger', overlay: '#studyLanguageSheetOverlay', sheet: '#studyLanguageSheet' },
+        { trigger: '#learningLevelTrigger', overlay: '#learningLevelSheetOverlay', sheet: '#learningLevelSheet' }
+      ]) {
+        await page.locator(config.trigger).click();
+        await page.waitForFunction(selector => !document.querySelector(selector).hidden, config.overlay);
+        const geometry = await page.locator(config.sheet).evaluate(el => {
+          const box = el.getBoundingClientRect();
+          const close = el.querySelector('.learning-sheet-close').getBoundingClientRect();
+          return {
+            left: box.left, right: box.right, top: box.top, bottom: box.bottom,
+            width: box.width, height: box.height,
+            close: { left: close.left, right: close.right, top: close.top, bottom: close.bottom, width: close.width, height: close.height }
+          };
+        });
+        assert.ok(geometry.width > 0 && geometry.height > 0, 'action sheet must be visible at ' + width + 'px');
+        assert.ok(geometry.left >= -1 && geometry.right <= width + 1,
+          'action sheet must fit horizontally at ' + width + 'px: ' + JSON.stringify(geometry));
+        assert.ok(geometry.top >= -1 && geometry.bottom <= 801,
+          'action sheet must fit the viewport vertically at ' + width + 'px: ' + JSON.stringify(geometry));
+        assert.ok(geometry.close.width >= 44 && geometry.close.height >= 44,
+          'sheet close control must keep a 44px touch target at ' + width + 'px: ' + JSON.stringify(geometry));
+        assert.ok(geometry.close.left >= geometry.left && geometry.close.right <= geometry.right &&
+          geometry.close.top >= geometry.top && geometry.close.bottom <= geometry.bottom,
+          'sheet close control must remain inside its dialog at ' + width + 'px');
+        await page.locator(config.sheet + ' .learning-sheet-close').click();
+        await page.waitForFunction(selector => document.querySelector(selector).hidden, config.overlay);
+      }
+    }
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

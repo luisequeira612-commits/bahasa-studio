@@ -1296,3 +1296,20 @@ Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar,
 ### Próximo paso
 
 Comenzar la fase de modularización real con una microtarea de solo lectura: inventariar la estructura de `index.html`, identificar bloques y dependencias, y proponer el primer límite de extracción sin modificar código. No iniciar extracción hasta documentar riesgos y pruebas de regresión.
+
+
+## Inventario inicial de `index.html` — microtarea 87 (10 dic 2026)
+
+**Estado: auditoría de solo lectura completada; no se modificó código de la aplicación.**
+
+- Versión inspeccionada en `main`: blob `8a7ba56378b2f6066fa6dc7f815bc9f7ebb0e722`.
+- Tamaño: aproximadamente 1,986,182 caracteres y 21,409 líneas.
+- La página ya carga módulos externos para Gemini, gestión de idioma, namespace de progreso, currículos A1/A2 y su loader, audio, pronunciación, conversación, historial, actividad, audio offline, aprendizaje adaptativo y práctica de escritura.
+- Hay una hoja de estilos externa (`styles.css`) y un bloque `<style>` adicional de aproximadamente 14,149 caracteres / 93 líneas.
+- El script inline principal comienza en la línea 589 y ocupa aproximadamente 1,902,306 caracteres / 20,374 líneas; concentra la mayor parte del archivo y contiene lógica de aplicación, lecciones, progreso, evaluación y renderizado.
+- Después del script principal existen dos IIFE inline más pequeños: traducción contextual (aprox. 15,519 caracteres / 256 líneas, desde la línea 20,976) y traducción al tocar palabras (aprox. 9,005 caracteres / 168 líneas, desde la línea 21,233). Aunque están delimitados, consultan APIs globales de idioma, currículo, lecciones y audio; no deben extraerse sin mapear sus dependencias y orden de carga.
+- Se detectaron IDs repetidos en el texto fuente (`actionArea`, `pronunciationStatus`, `textAnswer`). El recuento estático puede incluir plantillas HTML generadas desde JavaScript, por lo que no se declara todavía un defecto DOM. Debe comprobarse en runtime antes de corregirlos.
+
+### Evaluación y siguiente microtarea
+
+No conviene empezar por mover el script principal de casi 1.9 MB: el acoplamiento y el riesgo de regresión son elevados. El primer candidato de extracción a estudiar es el subsistema de traducción contextual/tap-to-translate, por estar agrupado en dos IIFE al final del documento; antes hay que documentar con precisión sus globals, eventos, DOM requerido, orden de inicialización, audio y pruebas existentes. La próxima microtarea será ese mapa de dependencias, todavía sin cambios de runtime.

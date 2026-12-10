@@ -2101,3 +2101,14 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Comparación TTS EN/IT/FR: tres ejecuciones manuales sin jobs/logs accesibles; diagnóstico separado pendiente.
 
 **Fase:** Fase 2 — microtarea 125 integrada; siguiente extracción habilitada bajo CI. Fase 3 — UX móvil pendiente. Fase 4 — validación global en curso.
+
+
+## Microtarea 127 — auditoría de carga diferida del currículo indonesio B1/B2 (10 dic 2026)
+
+- Medición sobre `main`: `index.html` ≈1.94 MB UTF-8; los objetos B1/B2 inline ocupan ≈1.68 MB UTF-8 (B1 ≈710 KB, B2 ≈971 KB).
+- Los bloques siguen dentro de `CourseData.levels` en `index.html`; no basta con crear archivos externos: deben dejar de formar parte del HTML y cargarse solo al requerirse.
+- `CurriculumLoader` ya ofrece carga de manifiestos/bloques, pero `App.init()` itera actualmente por todos los niveles declarados del idioma activo. Añadir B1/B2 al registro sin cambiar esta inicialización provocaría una descarga temprana equivalente.
+- Se identificaron 33 usos de `CourseData.levels` que deben clasificarse antes de cambiar el contrato: construcción de lecciones y vocabulario, diccionario, progresión/desbloqueo, evaluaciones, navegación, generación IA y backup/restauración.
+- Diseño: conservar A1/A2 en arranque; cargar B1/B2 al seleccionar nivel o ante una dependencia explícita; cachear promesas, deduplicar peticiones, recuperar errores y cachear bloques en Service Worker al primer uso para offline posterior.
+- Migrar sin alterar datos ni IDs. No tocar audio, SRS, XP, persistencia, backups ni UX. Pruebas obligatorias de integridad, carga selectiva, concurrencia, retry, tamaño inicial y flujo offline.
+- Estado: auditoría completada; implementación no iniciada. Próximo paso: especificar contratos asíncronos y mapear los 33 consumidores en grupos antes de la primera micro-PR.

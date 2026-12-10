@@ -2113,3 +2113,13 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Antes de abrir PR de runtime, identificar el YAML que define `upload-artifact` preview y añadir el archivo nuevo allí. Mantener PR pequeña y CI completo verde.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 en preparación. Fase 3 — UX móvil pendiente. Fase 4 — CI global verde para #1284; TTS manual separado pendiente.
+
+
+## Microtarea 126 — estado de lecciones locales (10 dic 2026)
+
+- Implementación preparada en rama `refactor/storage-status-view-20261210`.
+- Nuevo `storage-status-view.js` encapsula solo la actualización visual de `#localLessonsStatus`; recibe `document` y el conteo, sin leer `CustomLessons` ni acceder a DB.
+- `App.updateStorageStatus()` permanece como wrapper público. Se preservan los consumidores en `App.checkNetwork()`, `AIGen.save()` y `AIGen.remove()`.
+- Textos singular/plural y `title` conservados literalmente; test cubre conteos 0/1/3, host ausente y delegación de App.
+- Entry point, precache y preview estático incluyen el módulo; app-shell cache `v3.8.177`, audio cache sin cambios.
+- Estado: implementación lista para CI. No fusionar antes de validar regresión, type checks, quality reports, E2E y cobertura del artefacto preview.

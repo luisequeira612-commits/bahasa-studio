@@ -1517,3 +1517,10 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Preserva los tres hosts, estado vacío, repaso singular/plural, foco de habilidad, ARIA, acción disabled y reintento ante error.
 - Añade pruebas unitarias, guardrail adaptado, precache/preview y app-shell cache `v3.8.173`; audio cache intacta.
 - Sin cambios deliberados a algoritmo adaptativo, SRS, XP, currículo, motores, navegación, persistencia ni audio. CI pendiente; no fusionar sin todos los checks verdes.
+
+
+### Seguimiento CI — microtarea 119 (10 dic 2026)
+
+- La primera regresión de #1268 detectó seis pruebas antiguas de caché del currículo pt-BR que aún fijaban `v3.8.172`; el Service Worker ya usa `v3.8.173`.
+- Corrección aislada en #1269: actualizar únicamente esas seis aserciones de B2 U1-U3, B2 U31-U40 y U19-U24. No cambia currículo, runtime ni `AUDIO_CACHE_NAME`.
+- #1268 permanece sin fusionar hasta que la corrección entre en su rama y la regresión completa vuelva a quedar verde.

@@ -1903,3 +1903,9 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se preservan tres hosts, estado vacío de Guardi, singular/plural, punto débil, `aria-describedby`, disabled y reintento tras error.
 - Añadidas pruebas unitarias del módulo y actualización de guardrails estructurales. Integración en HTML, Service Worker, preview; app-shell `v3.8.173`, audio cache intacta.
 - Fuera de alcance: algoritmo adaptativo, SRS, XP, currículo, motores, navegación, persistencia y audio.
+
+
+### Seguimiento CI — guardrails de caché de microtarea 119 (10 dic 2026)
+
+- La CI de #1268 falló en seis aserciones heredadas que esperaban `bahasa-studio-v3.8.172`, aunque el Service Worker correctamente usa `v3.8.173`.
+- #1269 actualiza solo esos seis tests; no toca contenido didáctico ni lógica de caché. Verificar regresión completa tras integrar la corrección en la rama de #1268.

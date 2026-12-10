@@ -247,7 +247,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <button class="learning-sheet-close" type="button" aria-label="Cerrar selector de nivel" onclick="App.closeLearningActionSheet('learningLevelSheetOverlay')">×</button>
                 <h2 id="learningLevelSheetTitle">Elegir nivel <span id="learningLevelLanguageLabel" class="learning-level-language-label"></span></h2>
                 <div id="learningLevelSheetContent" class="learning-level-sheet-list"></div>
-                <p id="learningLevelSheetStatus" role="status" aria-live="polite" class="learning-level-sheet-status"></p>
+                <div id="learningLevelSheetStatus" role="status" aria-live="polite"></div>
             </section>
         </div>
         <div id="learningToolsSheetOverlay" class="learning-action-sheet-overlay" hidden onclick="App.handleLearningSheetBackdrop(event)">
@@ -19878,6 +19878,8 @@ Requisitos:
                 } else {
                     // A new immediate selection invalidates any older pending request.
                     this.learningLevelLoadRequest += 1;
+                    const status = document.getElementById('learningLevelSheetStatus');
+                    if (status) status.textContent = '';
                 }
                 this.selectedLearningLevel = levelId;
                 this.closeLearningActionSheet('learningLevelSheetOverlay');

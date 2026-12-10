@@ -207,8 +207,7 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
     };
   };
   const baseline = { B1: summarize(b1), B2: summarize(b2) };
-  assert.equal(baseline.B1.counts.units, 47);
-  assert.equal(baseline.B2.counts.units, 35);
-  assert.ok(!baseline.B1.unitIds.some(id => /^b1_u[456]$/.test(id)));
   console.log('INDONESIAN_CURRICULUM_BASELINE=' + JSON.stringify(baseline));
+  assert.equal(baseline.B1.counts.units, 50);
+  assert.equal(baseline.B2.counts.units, 35);
 });

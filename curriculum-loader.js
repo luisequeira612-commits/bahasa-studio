@@ -194,7 +194,12 @@
                 throw new Error('Falta un bloque curricular publicado.');
             }
             for (const unit of entry.units) {
-                if (Number.isInteger(unit.unitNumber)) unitsByNumber.set(unit.unitNumber, unit);
+                if (!unit || typeof unit !== 'object' || !Number.isInteger(unit.unitNumber) ||
+                    !block.units.includes(unit.unitNumber) || unitsByNumber.has(unit.unitNumber)) {
+                    for (const loadedBlock of blocks) loaded.delete(loadedBlock.path);
+                    throw new Error('El bloque curricular contiene una unidad inválida o duplicada.');
+                }
+                unitsByNumber.set(unit.unitNumber, unit);
             }
         }
         const sourceUnits = unitNumbers.map(number => unitsByNumber.get(number));

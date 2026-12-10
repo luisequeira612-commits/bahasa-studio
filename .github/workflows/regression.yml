@@ -354,6 +354,7 @@ jobs:
           path: |
             index.html
             word-meaning-popup.js
+            tap-translation.js
             gemini-request.js
             assessment.html
             assessment-engine.js

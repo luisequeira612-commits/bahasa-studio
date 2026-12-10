@@ -15,13 +15,14 @@ async function loadStandalone(path, globalName) {
 }
 
 async function loadCurricula() {
-  const [a1, a2, indexSource] = await Promise.all([
+  const [a1, a2, indexSource, tapTranslationSource] = await Promise.all([
     loadStandalone('../curriculum-a1.js', 'BAHASA_CURRICULUM_A1'),
     loadStandalone('../curriculum-a2.js', 'BAHASA_CURRICULUM_A2'),
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
+    readFile(new URL('../tap-translation.js', import.meta.url), 'utf8'),
   ]);
   return {
-    a1, a2, indexSource,
+    a1, a2, indexSource, tapTranslationSource,
     b1: loadInlineB1Curriculum(indexSource, a1, a2),
     b2: loadInlineB2Curriculum(indexSource, a1, a2),
   };
@@ -178,13 +179,13 @@ test('B2 keeps its development gate while implemented U1 unlocks sequentially af
 });
 
 test('tap translation fallback includes only implemented B2 U1–U60 authored exercises', async () => {
-  const { indexSource } = await loadCurricula();
-  const fallbackStart = indexSource.indexOf("if (isSpanishSource && activeLanguage === 'id'");
-  assert.notEqual(fallbackStart, -1, 'tap translation fallback must remain present');
-  const levelLoop = indexSource.indexOf('for (const level of CourseData.levels) {', fallbackStart);
-  const unitLoop = indexSource.indexOf('for (const unit of level.units || []) {', levelLoop);
+  const { tapTranslationSource } = await loadCurricula();
+  const fallbackStart = tapTranslationSource.indexOf("if (isSpanishSource && activeLanguage === 'id'");
+  assert.notEqual(fallbackStart, -1, 'tap translation fallback must remain present in its extracted module');
+  const levelLoop = tapTranslationSource.indexOf('for (const level of CourseData.levels) {', fallbackStart);
+  const unitLoop = tapTranslationSource.indexOf('for (const unit of level.units || []) {', levelLoop);
   assert.ok(levelLoop > fallbackStart && unitLoop > levelLoop, 'fallback must iterate authored levels and units');
-  const fallbackSource = indexSource.slice(unitLoop, unitLoop + 260);
+  const fallbackSource = tapTranslationSource.slice(unitLoop, unitLoop + 260);
   assert.ok(fallbackSource.includes("level.id === 'B2' && !/^b2_u(?:[1-9]|[1-5]\\d|60)$/.test(unit.id)"),
     'only implemented B2 U1–U60 translation exercises may be used; future B2 units remain excluded');
 });

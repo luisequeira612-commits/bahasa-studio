@@ -1548,3 +1548,37 @@ No extraer aún. Antes de crear la rama de extracción, añadir una prueba de co
 
 #### Decisión / próximo paso
 La extracción está preparada. La siguiente microtarea puede realizar una extracción mecánica en una rama pequeña: crear `tap-translation.js` copiando el IIFE actual sin reescritura; reemplazar el bloque inline por `<script src="./tap-translation.js"></script>` en la misma ubicación; añadir el archivo a `service-worker.js` ASSETS; adaptar únicamente los harnesses que leen el inline; conservar contratos, orden y pruebas existentes. Ejecutar CI completa antes del merge. No mezclar limpieza ni refactor adicional.
+
+
+### Microtarea 95 — extracción mecánica de traducción contextual (10 dic 2026)
+
+**Estado: implementación realizada en PR #1252; CI final pendiente tras corregir el artefacto de preview.**
+
+- PR: https://github.com/luisequeira612-commits/bahasa-studio/pull/1252
+- Rama: `refactor/extract-tap-translation-20261210`.
+- Módulo nuevo: `tap-translation.js`. Se trasladó el IIFE que define los contratos `window.getTapTranslationVocabulary`, `window.renderTapTranslationSentence`, `window.parseTapTranslationPrompt` y `window.parseTapMeaningPrompt`.
+- `index.html` conserva los consumidores inline y carga `tap-translation.js` en la posición original del bloque, inmediatamente antes de `word-meaning-popup.js`; se mantiene el orden de dependencia del proveedor de vocabulario.
+- `service-worker.js` incluye el nuevo archivo en `ASSETS` y actualiza la versión del caché para que la extracción siga disponible offline.
+- Harnesses adaptados: `tests/indonesian-language-markup.test.cjs`, `tests/pt-br-audio-tap.test.cjs`, `tests/regression.test.cjs` y `tests/written-response.test.cjs`. Se conserva la cobertura de fallback legacy indonesio incorporada en #1251.
+- Alcance: extracción mecánica; no se modificaron algoritmos de traducción, contenido curricular, vocabulario, audio, SRS, DOM de la burbuja ni estilos.
+- Archivos de PR: `index.html`, `service-worker.js`, `tap-translation.js`, cuatro harnesses de prueba y `.github/workflows/regression.yml`.
+- Validación inicial del HEAD anterior: `typecheck` y `Offline quality reports` pasaron; el job `test` falló en `preview-artifact.test.cjs` porque el artefacto descargable no incluía el nuevo script. El resto de las pruebas ejecutadas antes de ese paso pasó.
+- Corrección aplicada en el commit `fda7d17c611fb0bdb1070834d3c5e8d071b33f27`: se añadió `tap-translation.js` a la lista de archivos del artefacto estático en `.github/workflows/regression.yml`. La nueva ejecución de CI se encuentra pendiente/en curso; no declarar la PR lista para merge hasta que los checks del HEAD final estén verdes.
+
+#### Siguiente paso
+Esperar la CI del HEAD `fda7d17c`, revisar que regresión, typecheck y reportes offline terminen correctamente y que el PR siga mergeable. Si todo pasa, integrar #1252 con squash. Después, auditar el siguiente bloque de UI candidato antes de extraerlo; no encadenar otra extracción sin inventario de dependencias y pruebas.
+
+
+### Microtarea 96 — adaptación del guardrail B2 al módulo extraído (10 dic 2026)
+
+**Estado: corrección aplicada; CI del HEAD actual pendiente.**
+
+- La segunda CI de #1252 confirmó que el problema del artefacto quedó resuelto y que typecheck y Offline quality reports pasaron.
+- La suite quality:tests encontró un guardrail estructural que todavía buscaba el fallback indonesio dentro de index.html: tests/load-inline-b2-curriculum.test.mjs, prueba «tap translation fallback includes only implemented B2 U1–U60 authored exercises».
+- El comportamiento de runtime no falló. La prueba estaba acoplada a la ubicación física anterior al refactor.
+- Se adaptó loadCurricula() para leer también tap-translation.js, y la prueba ahora inspecciona el módulo extraído manteniendo las mismas garantías: fallback indonesio presente, iteración de niveles/unidades y límite B2 U1–U60.
+- Commit: 4325f9867622dc35954f6b3ecf18d7972755cc79.
+- CI disparada para el HEAD actual: regresión y typecheck en cola al registrar esta nota. No fusionar hasta obtener checks verdes.
+
+#### Próximo paso
+Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicación inline, adaptarlo para inspeccionar el módulo nuevo sin debilitar la cobertura. Cuando todos los checks requeridos pasen, hacer squash merge de #1252 y continuar con la auditoría del siguiente bloque.

@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const dashboardView = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-view.js'), 'utf8');
 
 function methodSource(signature, nextSignature) {
   const start = html.indexOf(signature);
@@ -87,10 +88,11 @@ test('earned XP stays synchronized between lifetime total and the daily goal UI'
   assert.match(updateUI, /this\.updateStudyDashboard\(\)/);
   assert.match(dashboard, /const goal = this\.studyActivity\.dailyGoal/);
   assert.match(dashboard, /const earned = this\.studyActivity\.todayXp/);
-  assert.match(dashboard, /studyDailyXpText/);
-  assert.match(dashboard, /studyDailyXpFill/);
-  assert.match(dashboard, /setAttribute\('aria-valuenow'/);
-  assert.match(dashboard, /studyDailyGoalStatus/);
+  assert.match(dashboard, /StudyDashboardView\.render/);
+  assert.match(dashboardView, /studyDailyXpText/);
+  assert.match(dashboardView, /studyDailyXpFill/);
+  assert.match(dashboardView, /setAttribute\('aria-valuenow'/);
+  assert.match(dashboardView, /studyDailyGoalStatus/);
   assert.match(html, /id="totalExpBadge"/);
   assert.match(html, /id="studyDailyXpText"/);
 });

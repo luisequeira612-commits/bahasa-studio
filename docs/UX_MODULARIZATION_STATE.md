@@ -1928,3 +1928,17 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Evitar extraer `updateStudyDashboard()` como bloque, mover cálculos de `StudyActivity`, alterar XP/racha, tocar IndexedDB/backup o mezclar cambios visuales.
 
 **Fase actual:** Fase 2, modularización incremental; la extracción adaptativa 119 está integrada. Fase 3, UX móvil, tiene implementadas las mejoras principales de jerarquía de cabecera/anillo y cobertura responsive, pero queda revisión visual integrada y otras mejoras UX priorizadas. Fase 4, validación global, rendimiento y preparación Guardi 1.0, pendiente.
+
+
+### Microtarea 120 — extracción de vista del dashboard de estudio (10 dic 2026)
+
+**Implementación propuesta en PR #1271; CI pendiente.**
+
+- Nuevo módulo `study-dashboard-view.js` dedicado exclusivamente a actualizar nodos DOM del panel de actividad: racha, récord, selector de objetivo, XP diario, barra/ARIA, estado de meta, lecciones, repasos, estadísticas de habilidades y resumen de conversación.
+- App mantiene normalización de `StudyActivity`, cálculo de racha, XP/objetivo/porcentaje, umbral de diez intentos, conteos de aciertos/errores, prácticas libres y sesiones de conversación; mantiene `renderStudyHistory()`, `applyTopbarChipLabels()`, persistencia y callbacks.
+- Inventario DOM revisado: `studyStreakText`, `studyLongestStreakText`, `dailyXpGoal`, `studyDailyXpText`, `studyDailyXpFill` y su barra ARIA, `studyDailyGoalStatus`, `studyLessonsTodayText`, `studyReviewsTodayText`, `studySkillRecognitionText`, `studySkillTranslationText`, `studySkillListeningText`, `studySkillSentenceText`, `studySkillWritingText` y `studySkillConversationText`. El chip superior conserva actualización en App mediante `applyTopbarChipLabels()`.
+- `renderStudyHistory()` permanece independiente en `study-history-view.js`; no se duplica ni se incorpora al nuevo renderer.
+- Pruebas nuevas cubren etiquetas, selector de meta, progreso y aria-valuenow, objetivo cumplido, detalles de habilidades/conversación y nodos opcionales ausentes. Guardrails de perfil alineados al umbral real de diez intentos; tests XP comprueban la frontera App/view.
+- Módulo añadido al orden de scripts, precache offline y artefacto de preview. `AUDIO_CACHE_NAME` intacta; sin cambios a StudyActivity, StudyHistory, XP, racha, backup ni currículo.
+
+**Validación pendiente:** regresión completa, accesibilidad/E2E, typecheck, preview y Offline quality reports. No fusionar hasta checks verdes.

@@ -112,6 +112,14 @@ interface GuardiCurriculumBlockDescriptor {
     readonly units: readonly number[];
 }
 
+interface GuardiCurriculumIndexUnit {
+    readonly unitNumber: number;
+    readonly id: string;
+    readonly title: string;
+    readonly lessonCount: number;
+    readonly vocab: readonly GuardiCurriculumVocabulary[];
+}
+
 interface GuardiCurriculumManifest {
     readonly id?: string;
     readonly language?: string;
@@ -119,6 +127,9 @@ interface GuardiCurriculumManifest {
     readonly totalUnits: number;
     readonly publishedUnits: readonly number[];
     readonly blocks: readonly GuardiCurriculumBlockDescriptor[];
+    readonly unitIndex?: readonly GuardiCurriculumIndexUnit[];
+    readonly dataHash?: string;
+    readonly stats?: Readonly<{ lessons: number; vocabulary: number; exercises: number }>;
 }
 
 interface GuardiCurriculumUnit {

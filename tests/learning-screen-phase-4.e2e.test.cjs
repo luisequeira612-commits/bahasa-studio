@@ -451,6 +451,13 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
 
     for (const width of [390, 412]) {
       await page.setViewportSize({ width, height: 800 });
+      await page.waitForFunction(() => {
+        const compact = window.matchMedia('(max-width: 380px)').matches;
+        const streak = document.getElementById('studyStreakText');
+        const xp = document.getElementById('studyDailyXpText');
+        return streak?.textContent.trim() === (compact ? '0' : '0 días') &&
+          xp?.textContent.trim() === (compact ? '0/30 XP' : 'Meta: 0/30 XP');
+      });
       const responsive = await page.locator('.app-topbar').evaluate(el => ({
         width: el.getBoundingClientRect().width,
         scrollWidth: el.scrollWidth,

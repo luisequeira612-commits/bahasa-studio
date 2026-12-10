@@ -2000,3 +2000,22 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Próximo paso: microtarea 122, auditoría de la siguiente frontera de presentación en `index.html`. Primero inventariar candidatos, consumidores DOM, contratos de tests, carga de scripts, precache y preview; después elegir una extracción pequeña. No mezclar con la incidencia TTS.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 121 completada e integrada. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — microtarea 122: auditoría de navegación inferior (10 dic 2026)
+
+**Estado: auditoría completada; sin cambios de runtime.**
+
+- Siguiente candidato recomendado: extraer exclusivamente la presentación de `App.syncNavigationPills()` a `navigation-pills-view.js`. El método actual crea/reutiliza `.nav-pill-content`, envuelve los hijos originales, aplica estilos inline a botón/píldora/icono y ajusta line-height de la etiqueta.
+- Frontera: App conserva el estado activo, `aria-current`, activación de vistas, agrupación de navegación, actualización SRS, render de ruta y scroll dentro de `switchView()`. El módulo visual solo aplica el tratamiento DOM/estilos sobre los botones ya marcados como activos.
+- Call sites confirmados: `App.init()` y `App.switchView()`; ambos deben seguir invocando el wrapper `App.syncNavigationPills()` para conservar el contrato actual. No mover ni reescribir `switchView()`.
+- La función actual es idempotente respecto a la estructura: si existe `.nav-pill-content`, no vuelve a envolver los hijos. La nueva vista debe conservar esa propiedad, tolerar botones/nodos ausentes y actualizar estilos en cada llamada según la clase `.active` actual.
+- Contratos visuales que deben mantenerse: altura y área táctil del botón; alineación centrada; pill con ancho máximo, padding, radio y gap actuales; fondo/texto azul claro solo para activo; icono SVG con dimensiones y stroke actuales; etiqueta con line-height 1.1. No cambiar colores, medidas ni CSS responsive en esta extracción.
+- Tests actuales: `tests/learning-screen-phase-4.test.mjs` inspecciona actualmente el código inline de `index.html` para los estilos activo/inactivo; mover esas aserciones al nuevo módulo sin debilitarlas. `tests/learning-screen-phase-4.e2e.test.cjs` y `tests/learning-screen-phase-5b.e2e.test.cjs` protegen contraste, geometría y navegación en navegador; conservarlos y ejecutar ambos.
+- Pruebas nuevas propuestas: estructura envuelta una sola vez tras dos renderizados; estilos activos/inactivos; estilos de SVG y etiqueta; botones sin SVG/etiqueta; ausencia de `nav-bottom` sin excepción. No usar `innerHTML` ni introducir listeners nuevos.
+- Integración: añadir script clásico antes del controlador inline principal; exponer API visual pequeña bajo `window` sin exponer `App`; añadir el archivo a `service-worker.js` y avanzar solo app-shell cache de `v3.8.174` a `v3.8.175`. Mantener `AUDIO_CACHE_NAME=guardi-audio-v2` intacta. Localizar también el artefacto/preview de UI y añadir el módulo y test si su manifiesto enumera archivos explícitamente.
+- Fuera de alcance: markup de los cuatro botones, eventos inline, rutas/vistas, ARIA de navegación, SRS, scroll, CSS global, progreso, audio y persistencia.
+
+**Decisión:** esta es una extracción pequeña y de bajo acoplamiento, apta para la microtarea 123 tras partir de `main` actualizado. No iniciar todavía cambios de runtime dentro de esta auditoría.
+
+**Fase actual:** Fase 2 — modularización incremental. Microtarea 121 integrada; microtarea 122 auditada. Fase 3 — revisión visual integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

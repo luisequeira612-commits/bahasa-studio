@@ -1793,3 +1793,17 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 - No se han modificado datos curriculares ni runtime. Siguiente: tras CI verde, integrar #1293; después diseñar y probar metadatos de unidades, vocabulario/referencias, orden y contrato offline de la carga diferida. No iniciar aún la extracción mecánica.
 
 **Fases:** Fase 2 — microtarea 127, baseline de integridad fijado en rama y pendiente de CI/merge. Fase 3 — revisión UX móvil pendiente. Fase 4 — carga inicial y contrato offline pendientes de implementación y medición.
+
+
+## Microtarea 127 — contrato lazy confirmado (10 dic 2026)
+
+- Inspección directa del runtime confirma que `CurriculumLoader.loadUnits()` ya implementa carga por bloques y memoiza scripts; reutilizarlo en vez de crear otro loader.
+- Riesgo principal confirmado: `App.init()` carga sincrónicamente todos los niveles de `LanguageManager` mediante `CurriculumLoader.load()`. Añadir B1/B2 al registro sin cambiar ese flujo los descarga en el arranque.
+- Riesgo de integración adicional: `getLevels()`, selector, progreso, diccionario/SRS y reglas de desbloqueo esperan arrays completos en `CourseData.levels`. La próxima PR de runtime debe introducir descriptores ligeros y carga asíncrona al seleccionar B1/B2; el arranque no debe consultar sus bloques.
+- Los manifiestos existentes de EN/PT-BR son el patrón vigente. `loadUnits()` requiere `unitNumber`; las unidades inline ID se identifican por `b1_uN`/`b2_uN` y no incluyen actualmente ese campo. Añadir metadato derivado y validado al empaquetar, sin cambiar los IDs.
+- Se documentó el contrato, estrategia de caché offline y gates en `docs/UX_MODULARIZATION_STATE.md`. No se ha cambiado runtime ni contenido curricular.
+- PR #1293 sigue abierta y mergeable. El conector no reporta runs ni status checks para su HEAD final `5b5b198ba5a072fdcfd16875a5b7d7160daaa743`; no se fusionará hasta obtener validación final real.
+
+**Siguiente microtarea:** preparar una PR separada para el nivel ligero y selección asíncrona, con pruebas primero; después externalizar B1/B2 usando el baseline ya fijado.
+
+**Fases:** Fase 2 — baseline y contrato de carga diferida documentados; PR #1293 pendiente de CI/merge. Fase 3 — UX móvil pendiente. Fase 4 — implementación de lazy loading aún no iniciada; arquitectura y gates definidos.

@@ -1704,3 +1704,35 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - El workflow manual TTS EN/IT/FR sigue sin diagnóstico: tres runs consultados no exponen jobs/logs a través del conector. No alterar muestras ni audio de producción.
 
 **Fase actual:** Fase 2 — microtarea 125 integrada; próxima extracción puede reanudarse con un cambio aislado y CI obligatorio. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global continúa; TTS manual pendiente de diagnóstico.
+
+
+## Guardi — microtarea 127: auditoría de descarga diferida de B1/B2 indonesio (10 dic 2026)
+
+**Estado: auditoría de arquitectura completada; implementación todavía no iniciada.**
+
+### Hallazgo medido
+- En `main`, `index.html` pesa aproximadamente 1.94 MB UTF-8.
+- El objeto `CourseData` contiene B1 y B2 inline desde las líneas 900–17751: aproximadamente 1,680,599 bytes UTF-8 (B1: 709,741; B2: 970,858).
+- Aunque A1/A2 se cargan desde `curriculum-a1.js` y `curriculum-a2.js`, B1/B2 indonesios permanecen embebidos en el HTML. El navegador descarga y analiza esos datos en la carga inicial, incluso antes de que el usuario elija un nivel.
+- `LanguageManager` registra actualmente para `id` solo las rutas A1/A2; B1/B2 no tienen aún rutas externas de manifiesto.
+- `CurriculumLoader` ya soporta manifiestos, bloques y carga de scripts bajo demanda, pero `App.init()` carga con `Promise.all` todos los niveles listados en el registro activo. Por tanto, registrar B1/B2 sin cambiar la estrategia de inicialización solo trasladaría la descarga, no la diferiría.
+- Se localizaron 33 referencias a `CourseData.levels` dentro de `index.html`; algunas requieren niveles cargados de forma síncrona para construir vocabulario, diccionario, progresión, disponibilidad, evaluaciones, backups y datos de tutor. No se debe eliminar el objeto inline sin resolver esos contratos.
+
+### Diseño recomendado para la implementación
+1. Convertir B1/B2 indonesios en manifiestos y bloques externos, preservando exactamente los datos, IDs, orden y relaciones de vocabulario/lecciones/ejercicios.
+2. Mantener A1/A2 como carga inicial y añadir B1/B2 al registro de idioma solo cuando el flujo de carga diferida esté preparado.
+3. Introducir un contrato asíncrono de carga por nivel, con caché de promesas, deduplicación de solicitudes y estados de carga/error/reintento.
+4. Cargar B1/B2 al entrar por primera vez en el nivel o cuando una función realmente necesite sus datos; no precargar ambos niveles durante `App.init()`.
+5. Revisar de forma explícita los 33 consumidores de `CourseData.levels`, en especial diccionario/vocabulario global, progreso, navegación entre niveles, evaluaciones, backup/restauración y tutor IA. Los consumidores globales deben consultar un índice liviano o solicitar el nivel requerido, no forzar la carga de todos los bloques.
+6. Actualizar Service Worker para cachear manifiestos de forma inicial y bloques cuando se soliciten; mantener compatibilidad offline después de la primera descarga de cada bloque. Avanzar solo la app-shell cache; no modificar `AUDIO_CACHE_NAME=guardi-audio-v2`.
+7. Añadir pruebas de tamaño/ausencia de datos inline, carga selectiva, caché de promesas, concurrencia, reintento tras fallo, integridad de IDs/datos y navegación/progreso offline. Comparar bytes descargados en arranque antes/después.
+
+### Restricciones
+- No reescribir, resumir, normalizar ni corregir contenido curricular como parte de la extracción.
+- No cambiar SRS, XP, progreso, IDs, backup JSON, audio, pronunciación ni experiencia visual.
+- No usar `async` en una ruta de UI sin conservar estados de carga, errores recuperables y acceso offline.
+- Implementar en micro-PRs: primero contrato/carga diferida, luego migración B1 y después B2 si la validación lo aconseja.
+
+**Decisión:** la próxima implementación será una refactorización de carga diferida, no una simple mudanza del bloque a otro archivo. La auditoría identifica un cuello de botella real, pero la extracción mecánica por sí sola no reduciría la carga inicial.
+
+**Fases:** Fase 2 — microtarea 126 implementada en PR #1286, CI final pendiente; microtarea 127 auditada y lista para diseño de implementación. Fase 3 — revisión visual UX móvil pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 en curso.

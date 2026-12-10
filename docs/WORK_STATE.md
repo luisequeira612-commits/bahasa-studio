@@ -1717,3 +1717,50 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - PR abiertas: 0 tras fusionar #1284 al último chequeo.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 preparada para extracción aislada. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR sigue separado y sin diagnóstico accesible.
+
+
+## Guardi — microtarea 126: extracción de estado de lecciones locales (10 dic 2026)
+
+- Verificación post-merge de #1282: Regression tests retry run `48504587757` SUCCESS (incluidos Phase 4 E2E y browser E2E); JavaScript type checks SUCCESS; Offline quality reports SUCCESS.
+- La comparación TTS EN/IT/FR continúa fallando en runs independientes `48504585487`, `48505158180` y `48505211947`; el conector no expone jobs/logs útiles. Mantenerla separada: no tocar muestras ni audio de producción.
+- Microtarea 126 implementada en rama `refactor/storage-status-view-20261210`: nuevo `storage-status-view.js` recibe documento y conteo; App conserva `updateStorageStatus()` como wrapper y las llamadas de `checkNetwork()`, `AIGen.save()` y `AIGen.remove()` no se mueven.
+- Se conservan exactamente los textos singular/plural y el título; test nuevo cubre conteos 0/1/3, host ausente y contrato de delegación.
+- Módulo añadido al entrypoint, precache del Service Worker y lista de archivos del preview estático; app-shell cache avanza a `v3.8.177`. `AUDIO_CACHE_NAME=guardi-audio-v2` permanece intacta.
+- No se modifica persistencia, IndexedDB, currículo, SRS, XP, navegación ni audio. PR y CI pendientes; no fusionar hasta regresión completa, type checks, quality reports, E2E y preview verdes.
+
+**Fases:** Fase 2 — microtarea 126 implementada en rama, pendiente de CI y merge. Fase 3 — revisión UX móvil pendiente. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR continúa como incidencia independiente.
+
+
+## Cambio de prioridad arquitectónica — auditoría de peso inicial (10 dic 2026)
+
+El usuario señala correctamente que la modularización de vistas no resuelve el mayor cuello de botella: el payload curricular sigue inline en `index.html`. Se eleva esta deuda por encima de nuevas extracciones menores de UI.
+
+### Hallazgos medidos en main (antes de integrar PR #1287)
+
+- `index.html`: 1,930,113 caracteres y 20,615 líneas.
+- El bloque `CourseData` comienza en línea 895 (offset 75,680) y el bloque B1/B2 termina antes de `/* 3. AUDIO Y AUDIO FALLBACK */` en línea 18,080 (offset 1,762,749): aproximadamente 1,687,069 caracteres permanecen inline.
+- `GUIDED_WRITING_CHECKLISTS` comienza en línea 628. También hay datos auxiliares fuera de `CourseData`, por ejemplo `LEGACY_SRS_ID_ALIASES` después del bloque curricular. Inventariar y clasificar antes de mover; no mezclar contenido didáctico con compatibilidad de SRS.
+- El objeto `App` ocupa aproximadamente 79,040 caracteres desde `const App = {` (línea 19,356) hasta su cierre. Es una segunda prioridad, posterior al currículo.
+- `#learning-phase-5b-overrides` está en el head (línea 26) y fuerza `#0067C6`; `styles.css` todavía declara `--brand-red: #c92a40`. Hay dos fuentes de verdad para el tema.
+- El bootstrap actual obtiene `Object.keys(activeLanguageConfig.curriculum)` y carga todos esos niveles en paralelo con `CurriculumLoader.load()`. Por tanto, añadir B1/B2 al registro sin cambiar la política de carga haría que se descargaran ambos en el arranque. La extracción por sí sola no garantiza lazy loading.
+
+### Orden aprobado para el trabajo siguiente
+
+1. **Microtarea 127 — Indonesian B1/B2 externalization and lazy loading (prioridad máxima).** Reutilizar el patrón manifest/block ya soportado por `CurriculumLoader`: `languages/id/curriculum/b1/index.js`, `b2/index.js` y bloques de unidades. Mantener IDs, orden, textos, ejercicios, aliases, syllabus, checklists y estado de publicación. Diseñar carga bajo demanda para no cargar B1/B2 al iniciar A1/A2 ni descargar el nivel completo si el manifiesto permite cargar bloques por unidades. Primero inventario, snapshots/hash y pruebas de equivalencia; luego extracción mecánica. No regenerar ni corregir contenido en este movimiento.
+2. Revisar `App.init` y las rutas de cambio de nivel para resolver solo el nivel/unidades necesarias; preservar progreso, desbloqueo B1/B2, navegación, búsqueda, diccionario, SRS, backup/restore y modo offline.
+3. Añadir pruebas de carga diferida: inicio indonesio no solicita B1/B2; seleccionar B1/B2 carga manifiesto y solo bloques necesarios; reintentos offline, caché y vuelta a nivel ya cargado; igualdad semántica del currículo extraído.
+4. Actualizar Service Worker/preview de forma que la shell no precargue accidentalmente los grandes bloques B1/B2. Confirmar qué contenido es runtime-cached y qué debe estar disponible offline después de visitarlo; no sacrificar el contrato offline.
+5. **Microtarea 128 — mover el controlador App a `app.js`** después de estabilizar el loader. Mantener dependencias, globals y orden de inicialización; introducir el script externo sin alterar contratos globales.
+6. **Microtarea 129 — consolidar tema.** Mover `#learning-phase-5b-overrides` a `styles.css` (o archivo importado), unificar tokens en azul y retirar `--brand-red`/restos rojos solo tras buscar todos los consumidores y comparar capturas/contraste.
+7. **Microtarea 130 — desacoplar eventos.** Inventariar `onclick` por grupos y migrar a delegación/listeners con data-actions, conservando accesibilidad y handlers de módulos; no hacer reemplazo global masivo.
+8. **Microtarea 131 — UX responsive**: revisar stacking de topbar y chips a 320/360/375 px, y claridad ruta → unidad → lección.
+
+### Gate de seguridad curricular
+
+- Antes de extracción: contar unidades/lecciones/vocabulario/ejercicios y producir hash canónico por nivel y snapshots de los manifiestos y auxiliares.
+- Después: comparar estructura y contenido profundo con la fuente; cero cambios no intencionales en texto, IDs, número/orden de unidades, ejercicios, respuestas, aliases o checklist.
+- Ejecutar validador curricular, regresión, type checks, tests del loader, E2E de ruta/nivel, backup/restore y tests offline. PR pequeño y CI completa verde antes de merge.
+- Medir bytes de `index.html`, bytes iniciales transferidos y solicitudes de red en cold start; el criterio es que B1/B2 no formen parte del payload inicial de A1/A2.
+- No tocar audio de producción ni `AUDIO_CACHE_NAME=guardi-audio-v2` salvo necesidad demostrada por tests offline.
+
+**Fases actualizadas:** Fase 2 — modularización continúa, pero se prioriza la separación de datos curriculares y carga diferida antes de nuevas vistas. Fase 3 — UX móvil pendiente. Fase 4 — rendimiento/cold start y validación offline pasan a ser gates explícitos. #1287 (estado de lecciones locales) sigue siendo una extracción acotada en CI; no debe desplazar la microtarea curricular como siguiente prioridad tras su cierre.

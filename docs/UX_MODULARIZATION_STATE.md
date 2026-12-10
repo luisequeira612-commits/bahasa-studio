@@ -2113,3 +2113,31 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Antes de abrir PR de runtime, identificar el YAML que define `upload-artifact` preview y añadir el archivo nuevo allí. Mantener PR pequeña y CI completo verde.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 en preparación. Fase 3 — UX móvil pendiente. Fase 4 — CI global verde para #1284; TTS manual separado pendiente.
+
+
+## Microtarea 126 — estado de lecciones locales (10 dic 2026)
+
+- Implementación preparada en rama `refactor/storage-status-view-20261210`.
+- Nuevo `storage-status-view.js` encapsula solo la actualización visual de `#localLessonsStatus`; recibe `document` y el conteo, sin leer `CustomLessons` ni acceder a DB.
+- `App.updateStorageStatus()` permanece como wrapper público. Se preservan los consumidores en `App.checkNetwork()`, `AIGen.save()` y `AIGen.remove()`.
+- Textos singular/plural y `title` conservados literalmente; test cubre conteos 0/1/3, host ausente y delegación de App.
+- Entry point, precache y preview estático incluyen el módulo; app-shell cache `v3.8.177`, audio cache sin cambios.
+- Estado: implementación lista para CI. No fusionar antes de validar regresión, type checks, quality reports, E2E y cobertura del artefacto preview.
+
+
+## Nueva prioridad — datos curriculares y cold start (10 dic 2026)
+
+La mayor deuda no está en la vista sino en el peso del HTML. Auditoría de `main`: `index.html` tiene 1,930,113 caracteres; `CourseData` inline abarca aproximadamente 1,687,069 caracteres (líneas 895–18,079), mayormente B1/B2 indonesio. `GUIDED_WRITING_CHECKLISTS` empieza en línea 628; `LEGACY_SRS_ID_ALIASES` está después del bloque curricular y requiere clasificación independiente. El objeto `App` ocupa unos 79 KB.
+
+**Hallazgo crítico de carga:** `App.init` carga actualmente todos los niveles enumerados en `activeLanguageConfig.curriculum` en paralelo. Al registrar B1/B2, ambos se descargarían al inicio salvo que el bootstrap y el cambio de nivel pasen a carga diferida. No basta con mover el objeto a archivos externos.
+
+Orden:
+1. Microtarea 127: Indonesian B1/B2 a `languages/id/curriculum/{b1,b2}/` con manifiestos y bloques, usando el patrón existente. Inventario, hash y pruebas de equivalencia antes de extracción. Carga bajo demanda por nivel/unidad; no cargar B1/B2 al iniciar A1/A2.
+2. Preservar aliases, syllabus, checklists, IDs, progreso, SRS, backup/restore y comportamiento offline. No corregir contenido dentro de la extracción.
+3. Ajustar Service Worker para que precache y cold start no descarguen bloques B1/B2 innecesarios, sin romper offline después de visitar el nivel.
+4. Microtarea 128: extraer App a `app.js` con orden y contratos globales intactos.
+5. Microtarea 129: mover overrides inline a `styles.css`, consolidar tokens azul #0067C6 y limpiar rojo residual tras inventario.
+6. Microtarea 130: migrar onclick a data-actions/listener delegado por grupos pequeños.
+7. Microtarea 131: topbar 320/360/375 px y claridad ruta → unidad → lección.
+
+Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, validador, regresión, typecheck, E2E, backup/restore y offline; medición de bytes HTML y red en cold start. No alterar audio ni caché de audio sin evidencia.

@@ -49,12 +49,13 @@ test('the selected-level ring is derived from unit completion and does not persi
 test('the current node ring is empty until lessons are completed and uses completedLessons counts', async () => {
   const [html, routeSource] = await Promise.all([read('index.html'), read('course-route-view.js')]);
   assert.match(routeSource, /progress\.completedLessonCount \/ progress\.lessons\.length/);
-  assert.match(html, /stroke-dashoffset="?' \+ dashOffset/);
-  assert.match(html, /current-unit-start-bubble/);
-  assert.match(html, /startBubble\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
-  assert.match(html, /node\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
-  assert.ok(html.includes("currentTitle.textContent = String(unit.title || '').replace(/^Unidad\\s+\\d+\\s*:\\s*/i, '').trim();"));
+  assert.match(routeSource, /stroke-dashoffset="?' \+ dashOffset/);
+  assert.match(routeSource, /current-unit-start-bubble/);
+  assert.match(routeSource, /startBubble\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
+  assert.match(routeSource, /node\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
+  assert.ok(routeSource.includes("currentTitle.textContent = String(unit.title || '').replace(/^Unidad\\s+\\d+\\s*:\\s*/i, '').trim();"));
   assert.doesNotMatch(routeSource, /polyline|pathPoints/);
+  assert.match(html, /renderCourseRoute\(\)\s*\{\s*return window\.renderCourseRouteView\.call\(this\);\s*\}/);
 });
 
 test('section banners are sticky, numbered, and report unit-range progress', async () => {

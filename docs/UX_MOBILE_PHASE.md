@@ -82,14 +82,8 @@ Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso,
 - No se cambian navegación, cursos, progreso, persistencia, audio ni Service Worker.
 
 
-### Corrección de regresión detectada en CI — microtarea 112
-- La primera ejecución de #1260 no llegó a la nueva prueba responsive: la suite previa `learning-screen-phase-4.e2e.test.cjs` falló porque esperaba etiquetas largas (`0 días`, `Meta: 0/30 XP`) también a 360 px.
-- El runtime ya compacta intencionalmente esos chips hasta 380 px (`0` y `0/30 XP`) y conserva las etiquetas completas desde 381 px; es el comportamiento acordado para reducir competencia visual en móvil, con el texto completo preservado en `title` y `aria-label`.
-- Se ajusta únicamente la expectativa E2E para distinguir 360 px de 390/412 px. No se cambia runtime ni se debilitan las comprobaciones de visibilidad, estilo secundario, accesibilidad o overflow.
-- Estado: corrección aplicada en la rama de #1260; repetir CI completa. No fusionar hasta que regresión, type checks y Offline quality reports estén aprobados y la nueva prueba 112 haya ejecutado.
-
-
-### Ajuste final de expectativa semántica en #1260
-- La ejecución completa confirmó que el fallo no era el breakpoint: a 360 px el CSS recorta visualmente el espacio disponible, pero `textContent` conserva `0 días` y `Meta: 0/30 XP` completos. La captura `learning-screen-360.png` confirma la presentación compacta sin perder el texto del DOM.
-- Se corrige la expectativa E2E para validar el contenido semántico completo en 360/390/412 px. No se cambia runtime ni se debilita la comprobación de contraste visual, jerarquía, visibilidad u overflow.
-- La ejecución anterior falló solo en el subtest `mobile streak and XP indicators remain readable but visually secondary` (5/6 subtests pasaron). Repetir CI completa; la suite responsive nueva aún debe ejecutarse.
+### Regresión y corrección de expectativa semántica — microtarea 112
+- La ejecución sobre el HEAD `34f1685` falló en el subtest `mobile streak and XP indicators remain readable but visually secondary`: la expectativa de la prueba pedía `0` a 360 px, pero el DOM conservaba correctamente `0 días`.
+- La captura `learning-screen-360.png` muestra que el CSS reduce visualmente el espacio de los indicadores; el contenido semántico completo sigue en el DOM. No se debe confundir el recorte visual con un cambio del texto.
+- En el HEAD `746a6d0` la prueba valida `0 días` y `Meta: 0/30 XP` completos en 360/390/412 px. No se modifica runtime ni se debilitan las comprobaciones de jerarquía, accesibilidad, visibilidad u overflow.
+- Estado: corrección aplicada; typecheck y Offline quality reports aprobados en el HEAD actual. La regresión completa debe terminar y ejecutar también la nueva prueba responsive antes de fusionar.

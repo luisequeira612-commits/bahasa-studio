@@ -1932,7 +1932,11 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 
 ### Microtarea 120 — extracción de vista del dashboard de estudio (10 dic 2026)
 
-**Implementación propuesta en PR #1271; CI pendiente.**
+**Completada e integrada mediante PR #1271.**
+
+- PR #1271 fusionada el 10 dic 2026; merge commit `693f1f951d4e61260f2d8007f9f8ccec18a08d69`; HEAD validado `9ca51d3b39a3ed6b55957a7a4060a640db8aa481`.
+- Regresión completa (119/119 pasos), E2E, evaluación, accesibilidad móvil y preview: SUCCESS. `typecheck` y `Offline quality reports`: SUCCESS.
+- Sin cambios a `AUDIO_CACHE_NAME`, StudyActivity, StudyHistory, XP, racha, backup ni currículo.
 
 - Nuevo módulo `study-dashboard-view.js` dedicado exclusivamente a actualizar nodos DOM del panel de actividad: racha, récord, selector de objetivo, XP diario, barra/ARIA, estado de meta, lecciones, repasos, estadísticas de habilidades y resumen de conversación.
 - App mantiene normalización de `StudyActivity`, cálculo de racha, XP/objetivo/porcentaje, umbral de diez intentos, conteos de aciertos/errores, prácticas libres y sesiones de conversación; mantiene `renderStudyHistory()`, `applyTopbarChipLabels()`, persistencia y callbacks.
@@ -1941,4 +1945,4 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Pruebas nuevas cubren etiquetas, selector de meta, progreso y aria-valuenow, objetivo cumplido, detalles de habilidades/conversación y nodos opcionales ausentes. Guardrails de perfil alineados al umbral real de diez intentos; tests XP comprueban la frontera App/view.
 - Módulo añadido al orden de scripts, precache offline y artefacto de preview. `AUDIO_CACHE_NAME` intacta; sin cambios a StudyActivity, StudyHistory, XP, racha, backup ni currículo.
 
-**Validación pendiente:** regresión completa, accesibilidad/E2E, typecheck, preview y Offline quality reports. No fusionar hasta checks verdes.
+**Validación final:** todos los checks obligatorios del HEAD de la PR pasaron y la extracción quedó integrada. La ejecución post-merge de `.github/workflows/compare-tts-en-it-fr.yml` terminó en failure sin jobs reportados; es un workflow auxiliar separado de la regresión de la PR y requiere diagnóstico independiente, sin atribuirlo a esta extracción.

@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const { loadIndonesianCurriculum } = require('../scripts/load-indonesian-curriculum.cjs');
 
 const root = path.resolve(__dirname, '..');
 const a1Source = fs.readFileSync(path.join(__dirname, '..', 'curriculum-a1.js'), 'utf8');
@@ -11,7 +12,13 @@ const a1Literal = a1Source.slice(a1Source.indexOf(' = ') + 3).trim().replace(/;$
 const a2Literal = a2Source.slice(a2Source.indexOf(' = ') + 3).trim().replace(/;$/, '');
 const htmlSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const courseDataStart = htmlSource.indexOf('const CourseData =');
+const b1UnitsLiteral = JSON.stringify(loadIndonesianCurriculum('B1').units);
+const b2UnitsLiteral = JSON.stringify(loadIndonesianCurriculum('B2').units);
 const htmlBase = htmlSource.slice(0, courseDataStart) + htmlSource.slice(courseDataStart)
+  .replace("id: 'B1',\\n                    title: 'B1 — Intermedio',\\n                    totalUnits: 50,\\n                    units: []",
+    "id: 'B1',\\n                    title: 'B1 — Intermedio',\\n                    totalUnits: 50,\\n                    units: " + b1UnitsLiteral)
+  .replace("id: 'B2',\\n                    title: 'B2 — Intermedio Alto',\\n                    totalUnits: 60,\\n                    units: []",
+    "id: 'B2',\\n                    title: 'B2 — Intermedio Alto',\\n                    totalUnits: 60,\\n                    units: " + b2UnitsLiteral)
   .replace('window.BAHASA_CURRICULUM_A1', a1Literal)
   .replace('window.BAHASA_CURRICULUM_A2', a2Literal);
 const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');

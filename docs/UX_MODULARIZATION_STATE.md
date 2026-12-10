@@ -1946,3 +1946,21 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Módulo añadido al orden de scripts, precache offline y artefacto de preview. `AUDIO_CACHE_NAME` intacta; sin cambios a StudyActivity, StudyHistory, XP, racha, backup ni currículo.
 
 **Validación final:** todos los checks obligatorios del HEAD de la PR pasaron y la extracción quedó integrada. La ejecución post-merge de `.github/workflows/compare-tts-en-it-fr.yml` terminó en failure sin jobs reportados; es un workflow auxiliar separado de la regresión de la PR y requiere diagnóstico independiente, sin atribuirlo a esta extracción.
+
+
+### Microtarea 121 — auditoría de la vista del diccionario (10 dic 2026)
+
+**Estado: auditoría inicial completada; sin cambios de runtime.**
+
+- Candidato recomendado: `App.renderDict()` en `index.html`. Actualmente obtiene el idioma activo, resuelve el locale, recorre `getUniqueLearningVocabulary()`, adapta cada entrada mediante `CurriculumLoader.adaptVocabulary()`, filtra registros incompletos, escapa contenido y construye tarjetas HTML con palabra, traducción, ejemplo y botón de pronunciación.
+- Frontera segura: App conserva selección del idioma, obtención/adaptación del vocabulario y validación de registros. Un futuro módulo `dictionary-view.js` recibe entradas ya preparadas, locale y callback `onSpeak`, y se ocupa exclusivamente de crear/actualizar el DOM.
+- El renderer no debe leer `LanguageManager`, `CurriculumLoader`, `getUniqueLearningVocabulary()`, `App`, almacenamiento ni estado global. No debe adaptar currículo ni decidir qué palabras se incluyen.
+- Preservar el host `dictContainer`, tarjetas/clases y estilos actuales, atributos `lang`, escape de texto, traducción, ejemplo y traducción de ejemplo opcionales, botón de pronunciación y su accesibilidad. Preferir nodos DOM/textContent y callback explícito en vez de interpolar texto del currículo en HTML o depender de `onclick` inline.
+- `App.filterDict()` y el input `dictSearch` quedan fuera de esta extracción: mantener filtrado por palabra o traducción, evento `oninput`, y comportamiento de mostrar/ocultar tarjetas.
+- Call sites que deben conservar actualización del diccionario: guardado y eliminación de lecciones personalizadas (`CustomLessons.save/remove`), además de cualquier navegación/cambio de idioma que ya invoque `App.renderDict()`. Antes de implementar, confirmar todos los call sites con búsqueda global y probar idioma activo y vocabulario personalizado.
+- Pruebas propuestas: entradas completas e incompletas; HTML peligroso en palabra/traducción/ejemplo; locale/atributo `lang`; ejemplo sin traducción y viceversa; callback de audio y ausencia de inline handlers; host ausente; filtrado que sigue funcionando tras renderizar.
+- Integración offline: añadir el módulo al orden de scripts y precache de Service Worker, sumar test y cobertura al artefacto preview. Incrementar solo app-shell cache y mantener `AUDIO_CACHE_NAME` intacta.
+- Fuera de alcance: cambios a currículo, traducciones, motor de audio, `AudioEngine`, búsqueda/filtro UX, estilos globales, SRS, XP o persistencia.
+- No se inicia la implementación en esta auditoría. La futura PR runtime debe partir del `main` actualizado y ser independiente.
+
+**Incidencia auxiliar pendiente:** el run `48476074127` de `compare-tts-en-it-fr.yml` terminó con conclusión `failure` y cero jobs expuestos por el endpoint de GitHub; el workflow actual declara `workflow_dispatch` y no se obtuvo evidencia de un paso fallido. No ejecutar ni reintentar la generación pesada de TTS sin investigar primero el motivo/evento. Mantenerla separada de la extracción UX.

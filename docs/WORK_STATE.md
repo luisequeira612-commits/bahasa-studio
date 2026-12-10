@@ -1704,3 +1704,16 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - El workflow manual TTS EN/IT/FR sigue sin diagnóstico: tres runs consultados no exponen jobs/logs a través del conector. No alterar muestras ni audio de producción.
 
 **Fase actual:** Fase 2 — microtarea 125 integrada; próxima extracción puede reanudarse con un cambio aislado y CI obligatorio. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global continúa; TTS manual pendiente de diagnóstico.
+
+
+## Actualización — cierre CI #1284 y selección de microtarea 126 (10 dic 2026)
+
+- PR #1284 fusionada mediante squash tras CI completo verde. Merge commit `cd5577f2ce16d91f8145954ddc867a238da02692`. Regression `test` SUCCESS; Offline quality reports SUCCESS; JavaScript type checks SUCCESS. E2E Phase 4 y E2E general completaron satisfactoriamente en este run.
+- La incidencia E2E observada después de #1282 pasó en el retry y también en la CI de #1284. Se conserva como intermitencia probable, sin causa raíz probada; no cambiar la aserción ni el runtime por ese incidente.
+- **Microtarea 126 seleccionada:** extraer solo la presentación de `App.updateStorageStatus()` a `storage-status-view.js`. La función actual actualiza `#localLessonsStatus` con el conteo de `CustomLessons.units` y el título explicativo. App conserva el wrapper y el acceso al estado.
+- Consumidores confirmados: `App.checkNetwork()`; `AIGen.save()` y `AIGen.remove()` llaman explícitamente `App.updateStorageStatus()` después de persistir cambios. No mover esas llamadas ni la gestión de CustomLessons/DB.
+- Alcance previsto: nuevo módulo de vista, script tag después de los módulos visuales, entrada en precache del Service Worker, incremento app-shell `v3.8.177`, pruebas unitarias del módulo y guardrail de `tests/regression.test.cjs`; incluir el archivo en el artefacto de preview PR. No tocar audio, audio cache, IndexedDB, backups, currículo, SRS ni lógica de persistencia.
+- Antes de implementar: localizar el workflow que define la lista del artefacto preview y añadir el módulo a esa lista. CI completa será obligatoria antes de merge.
+- PR abiertas: 0 tras fusionar #1284 al último chequeo.
+
+**Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 preparada para extracción aislada. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR sigue separado y sin diagnóstico accesible.

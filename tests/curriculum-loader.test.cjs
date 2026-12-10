@@ -264,3 +264,96 @@ test('adapts neutral vocabulary fields for SRS while preserving legacy Indonesia
     assert.deepEqual(JSON.parse(JSON.stringify(neutral)), { id: 'pt-1', text: 'bom dia', translation: 'buenos días', example: 'Bom dia!', exampleTranslation: '¡Buenos días!' });
     assert.deepEqual(JSON.parse(JSON.stringify(legacy)), { id: 'id-1', text: 'selamat pagi', translation: 'buenos días', example: 'Selamat pagi!', exampleTranslation: '¡Buenos días!' });
 });
+
+
+
+test('loadUnits rejects block data whose unitNumber is missing, undeclared or duplicated', async () => {
+    async function runWithUnits(units) {
+        const window = {
+            GUARDI_CURRICULUM_MANIFESTS: {
+                'pt-BR': { B1: {
+                    title: 'Português B1',
+                    totalUnits: 2,
+                    publishedUnits: [1, 2],
+                    blocks: [{ id: 'b1-01', path: './languages/pt-BR/curriculum/b1/units-01-02.js', units: [1, 2] }]
+                } }
+            },
+            GUARDI_CURRICULUM_BLOCKS: {},
+            LanguageManager: {
+                getLanguage(code) {
+                    return code === 'pt-BR'
+                        ? { curriculum: { B1: './languages/pt-BR/curriculum/b1/index.js' } }
+                        : null;
+                },
+                isSupported(code) { return code === 'pt-BR'; }
+            },
+            document: {
+                createElement() { return {}; },
+                head: {
+                    appendChild(script) {
+                        window.GUARDI_CURRICULUM_BLOCKS['pt-BR'] = {
+                            B1: { 'b1-01': { units } }
+                        };
+                        script.onload();
+                    }
+                }
+            }
+        };
+        const sandbox = { window, Object, Map, Promise, Error, String, Set, Array, Number };
+        vm.runInNewContext(loaderSource, sandbox);
+        return window.CurriculumLoader.loadUnits('pt-BR', 'B1', [1, 2]);
+    }
+
+    await assert.rejects(runWithUnits([
+        { id: 'ptbr_b1_u1', unitNumber: 1 },
+        { id: 'ptbr_b1_u2' }
+    ]), /unidad inválida o duplicada/);
+    await assert.rejects(runWithUnits([
+        { id: 'ptbr_b1_u1', unitNumber: 1 },
+        { id: 'ptbr_b1_u2', unitNumber: 3 }
+    ]), /unidad inválida o duplicada/);
+    await assert.rejects(runWithUnits([
+        { id: 'ptbr_b1_u1', unitNumber: 1 },
+        { id: 'ptbr_b1_u2', unitNumber: 1 }
+    ]), /unidad inválida o duplicada/);
+});
+
+test('loadUnits returns requested units in caller order after validating block unit numbers', async () => {
+    const window = {
+        GUARDI_CURRICULUM_MANIFESTS: {
+            'pt-BR': { B1: {
+                title: 'Português B1',
+                totalUnits: 2,
+                publishedUnits: [1, 2],
+                blocks: [{ id: 'b1-01', path: './languages/pt-BR/curriculum/b1/units-01-02.js', units: [1, 2] }]
+            } }
+        },
+        GUARDI_CURRICULUM_BLOCKS: {},
+        LanguageManager: {
+            getLanguage(code) {
+                return code === 'pt-BR'
+                    ? { curriculum: { B1: './languages/pt-BR/curriculum/b1/index.js' } }
+                    : null;
+            },
+            isSupported(code) { return code === 'pt-BR'; }
+        },
+        document: {
+            createElement() { return {}; },
+            head: {
+                appendChild(script) {
+                    window.GUARDI_CURRICULUM_BLOCKS['pt-BR'] = {
+                        B1: { 'b1-01': { units: [
+                            { id: 'ptbr_b1_u1', unitNumber: 1 },
+                            { id: 'ptbr_b1_u2', unitNumber: 2 }
+                        ] } }
+                    };
+                    script.onload();
+                }
+            }
+        }
+    };
+    const sandbox = { window, Object, Map, Promise, Error, String, Set, Array, Number };
+    vm.runInNewContext(loaderSource, sandbox);
+    const result = await window.CurriculumLoader.loadUnits('pt-BR', 'B1', [2, 1]);
+    assert.deepEqual(result.units.map(unit => unit.id), ['ptbr_b1_u2', 'ptbr_b1_u1']);
+});

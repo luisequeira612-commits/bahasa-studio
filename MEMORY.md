@@ -2082,3 +2082,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - 10 dic 2026: PR #1280 fusionada tras CI verde (auditoría 124 cerrada). PR #1282 implementa microtarea 125 extrayendo la visibilidad del botón de salto a `current-unit-jump-view.js`; App conserva el wrapper y la lógica de scroll. Cache app-shell `v3.8.176`, audio cache `guardi-audio-v2` sin cambios. CI de #1282 en ejecución.
+
+
+- 10 dic 2026: PR #1282 de Guardi fusionada en main (merge commit b469474323c9df18c38fa0fcdb2fc68cca619f9d); microtarea 125 integrada. Post-merge type checks y Offline quality reports SUCCESS; Regression FAILURE por E2E “Learn pending review card fits one compact row…”: `#adaptiveRecommendationLearn.isVisible()` false con `dueCount:18`, línea 643 de `tests/learning-screen-phase-4.e2e.test.cjs`. Cinco otras pruebas Phase 4 pasan; quality local 908/908 y autonomous 21/21. Retry de job fallido solicitado, pendiente de resultado al registrar. No se ha confirmado causa raíz: instrumentar globals AdaptiveLearning/AdaptiveRecommendationView, hidden del host, estado activo de #view-route y consola antes de cambiar runtime. Workflow manual TTS EN/IT/FR independiente terminó FAILURE, sin jobs/logs accesibles; investigar aparte. PR abiertas: 0 al último chequeo. No iniciar siguiente extracción hasta cerrar la incidencia.

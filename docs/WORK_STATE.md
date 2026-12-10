@@ -1369,3 +1369,15 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Tras generar, Whisper base CPU revisa cada idioma y produce artifacts/whisper/en|it|fr/whisper-review.csv y summary.json separados. No aplica cambios automáticos al texto curricular.
 - docs/AUDIO.md y Ajustes documentan las tres voces, licencias y atribuciones. No se generaron audios finales ni se fusionó PR #1192. No modificar IndexedDB v1, backup JSON v3 ni runtime PWA.
 - PR #1192 abierta, requiere CI y revisión del dueño antes de cualquier merge.
+
+
+## Continuidad Guardi — UX y modularización (10 dic 2026)
+
+- Estado global verificado tras la integración de la extracción del popup de significado: PR #1250 fusionada mediante squash; commit en `main`: `139076775210990c29c15a6bb773365659cba0be`.
+- PR #1249 cerrada sin merge por duplicar el trabajo de #1250.
+- La CI final del HEAD de #1250 (`57c2ad386a83e473504bedc0a1b261d0106e96c6`) pasó completamente: `test` y `Offline quality reports`, incluyendo regresión, currículo, Service Worker, accesibilidad, interacción móvil, E2E y artefacto de vista previa.
+- `docs/UX_MODULARIZATION_STATE.md` contiene el registro detallado de las microtareas 87–91, fallos intermedios, correcciones, validación final y merge. Ese documento es la fuente principal para continuar el plan UX.
+- Fase de trabajo: modularización de `index.html`. El bloque B (popup de significado) ya está extraído a `word-meaning-popup.js`; el archivo está referenciado en `index.html`, precargado por `service-worker.js` y cubierto por pruebas.
+- Siguiente candidato documentado: subsistema A de traducción contextual/frase interactiva y burbuja. **No extraer todavía**: primero realizar una auditoría específica de globals consumidos desde el script principal, listeners/DOM, audio, orden de carga y pruebas `pt-br-audio-tap`, `learning-screen-phase-5b.e2e`, `browser-e2e` y `vocabulary-review.e2e`. Mantener el límite pequeño y no tocar el script principal masivo.
+- Al consultar GitHub después del merge, no había PR abiertas en el repositorio. Revalidar antes de cualquier nuevo trabajo que dependa del estado de PR.
+- Próximas fases: completar modularización incremental; luego optimización y validación global; finalmente preparar la versión Guardi 1.0. El cambio de nombre del repositorio sigue pospuesto hasta cerrar el plan actual.

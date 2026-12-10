@@ -1645,3 +1645,15 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se incorpora el nuevo módulo al artefacto estático de preview para que la descarga reproducible incluya todos los scripts requeridos.
 - Alcance limitado a extracción mecánica; sin cambios intencionales a markup generado, CSS, texto, desbloqueo, progreso, currículo, audio, SRS o almacenamiento.
 - No fusionar hasta que regresión, typecheck, Offline quality reports y cobertura del artefacto preview estén verdes.
+
+
+### Microtarea 100 — adaptación de contratos de pruebas tras extracción (10 dic 2026)
+
+**Estado: correcciones aplicadas en PR #1253; nueva ejecución de CI pendiente.**
+
+- La primera regresión del branch detectó acoplamientos estructurales que todavía buscaban el renderizador dentro de `index.html`; se actualizan los harnesses para leer `course-route-view.js` y mantener las mismas aserciones de progresión, UI y geometría.
+- `tests/regression.test.cjs` incorpora el nuevo módulo al entorno de sintaxis/inspección y verifica su referencia en HTML y Service Worker.
+- `tests/load-inline-b2-curriculum.test.mjs` inspecciona el módulo extraído para conservar los guardrails de B2 U1–U60.
+- `tests/learning-screen-phase-4.test.mjs` comprueba el contrato del módulo, el anillo y la delegación de App sin depender de su antigua ubicación física.
+- Los tests PT-BR A2 dejan de fijar la versión exacta del cache namespace y aceptan cualquier patch version `3.8.x`; continúan comprobando la presencia de los assets de currículo.
+- La extracción de runtime permanece mecánica; no se relajan reglas de progreso ni currículo. No fusionar hasta CI completo en el HEAD final.

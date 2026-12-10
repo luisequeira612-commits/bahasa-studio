@@ -199,6 +199,7 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
     const vocab = level.units.flatMap(unit => unit.vocab || []);
     return {
       sha256: crypto.createHash('sha256').update(JSON.stringify(canonical(level)), 'utf8').digest('hex'),
+      canonicalJsonBytes: Buffer.byteLength(JSON.stringify(canonical(level)), 'utf8'),
       counts: counts(level),
       uniqueVocabularyIds: new Set(vocab.map(word => word.id)).size,
       translateEsIdExercises: translateEsId,
@@ -209,5 +210,7 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
   const baseline = { B1: summarize(b1), B2: summarize(b2) };
   console.log('INDONESIAN_CURRICULUM_BASELINE=' + JSON.stringify(baseline));
   assert.equal(baseline.B1.counts.units, 50);
-  assert.equal(baseline.B2.counts.units, 35);
+  assert.equal(baseline.B2.counts.units, 60);
+  assert.deepEqual(baseline.B1.unitIds, Array.from({ length: 50 }, (_, index) => 'b1_u' + (index + 1)));
+  assert.deepEqual(baseline.B2.unitIds, Array.from({ length: 60 }, (_, index) => 'b2_u' + (index + 1)));
 });

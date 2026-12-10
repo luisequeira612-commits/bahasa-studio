@@ -1280,3 +1280,19 @@ Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar,
 - No se fusiona automáticamente: mantener #1248 en draft hasta revisión final y decisión de integración.
 
 **Siguiente paso:** registrar esta validación y ejecutar nuevamente CI para el nuevo commit documental; después comprobar los checks de ese HEAD antes de cambiar el estado de la PR.
+
+
+## Integración de Path plegable — microtarea 86 (10 dic 2026)
+
+**Estado: completada e integrada en `main`.**
+
+- Se verificó nuevamente la PR #1248 antes de integrar: abierta, mergeable y con 13 commits sobre la base revisada.
+- Los workflows del HEAD `377ec1585436b6211c61f4b8c4916a23b003388a` terminaron con éxito: `JavaScript type checks` y `Regression tests`. La regresión incluyó las pruebas E2E del Path plegable, navegador real y evaluación.
+- Se cambió la PR de draft a ready-for-review y se integró mediante squash merge, usando el HEAD esperado para evitar integrar una revisión distinta.
+- GitHub confirmó `merged: true`. Commit de integración: `a5af7c141f3f75a95b6a4037c7e7ea761c9e1850`.
+- PR #1248 queda cerrada y fusionada. La PR #1246 continúa cerrada sin merge.
+- El comportamiento plegable queda en `main`. No se modificaron currículos, audio, IndexedDB, SM-2 ni Service Worker en esta integración.
+
+### Próximo paso
+
+Comenzar la fase de modularización real con una microtarea de solo lectura: inventariar la estructura de `index.html`, identificar bloques y dependencias, y proponer el primer límite de extracción sin modificar código. No iniciar extracción hasta documentar riesgos y pruebas de regresión.

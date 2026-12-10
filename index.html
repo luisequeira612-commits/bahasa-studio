@@ -1603,6 +1603,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     found = App.findCourseUnit(id);
                     if (!found) return;
                 }
+                if (LanguageManager.getActiveLanguage() === 'id') {
+                    try { await App.ensureTapTranslationIndexLoaded(); }
+                    catch (error) { console.warn('No se pudo cargar el índice global de traducción:', error); }
+                }
                 const { level, unit } = found;
                 // B2 units open sequentially after B1 is complete; the existing emergency-skip rules remain unchanged.
                 if (!isUnitUnlocked(level, unit)) return;
@@ -3124,12 +3128,28 @@ Requisitos:
                 const requiredLevels = levelId === 'B2' ? ['B1', 'B2'] : ['B1'];
                 const registry = window.GUARDI_CURRICULA && window.GUARDI_CURRICULA[language] || {};
                 const missing = requiredLevels.filter(level => !registry[level]);
-                const loaded = await Promise.all(missing.map(level => CurriculumLoader.load(language, level)));
-                if (loaded.length) {
-                    const byId = new Map(loaded.map(curriculum => [curriculum.id, curriculum]));
-                    CourseData.levels = CourseData.levels.map(level => byId.get(level.id) || level);
-                }
+                await Promise.all(missing.map(level => CurriculumLoader.load(language, level)));
+                const currentRegistry = window.GUARDI_CURRICULA && window.GUARDI_CURRICULA[language] || {};
+                const byId = new Map(requiredLevels.filter(level => currentRegistry[level]).map(level => [level, currentRegistry[level]]));
+                CourseData.levels = CourseData.levels.map(level => byId.get(level.id) || level);
                 return CourseData.levels.find(level => level.id === levelId) || null;
+            },
+            ensureTapTranslationIndexLoaded() {
+                if (Array.isArray(window.GUARDI_TAP_TRANSLATION_INDEX)) return Promise.resolve(true);
+                if (this.tapTranslationIndexPromise) return this.tapTranslationIndexPromise;
+                this.tapTranslationIndexPromise = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = './languages/id/tap-translation-index.js';
+                    script.onload = () => Array.isArray(window.GUARDI_TAP_TRANSLATION_INDEX)
+                        ? resolve(true)
+                        : reject(new Error('El índice de traducción no se registró.'));
+                    script.onerror = () => {
+                        this.tapTranslationIndexPromise = null;
+                        reject(new Error('No se pudo cargar el índice de traducción.'));
+                    };
+                    (document.head || document.body).appendChild(script);
+                });
+                return this.tapTranslationIndexPromise;
             },
             getUnitUnlockMessage(level, unit) {
                 if (level.id === 'B2') return 'B2 continúa en desarrollo.';

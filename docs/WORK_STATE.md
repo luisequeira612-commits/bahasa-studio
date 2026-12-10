@@ -1383,3 +1383,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Próximas fases: completar modularización incremental; luego optimización y validación global; finalmente preparar la versión Guardi 1.0. El cambio de nombre del repositorio sigue pospuesto hasta cerrar el plan actual.
 
 - Continuidad actualizada: microtarea 92 iniciada y registrada en `docs/UX_MODULARIZATION_STATE.md`. La siguiente auditoría es del subsistema A de traducción contextual (proveedor/renderizador/burbuja); se identificaron sus cuatro APIs globales y acoplamientos principales, pero **no se debe extraer aún** hasta completar inventario de consumidores y fallback indonesio.
+
+
+- **Microtarea 92 — auditoría ampliada:** confirmados los consumidores inline de los cuatro contratos del subsistema A y la dependencia de `word-meaning-popup.js` respecto a `getTapTranslationVocabulary`; el fallback `CourseData.levels` es exclusivo de indonesio y filtra `translate_es_id`/B2 U1–U60. La prueba actual solo verifica la condición de forma estructural: falta una prueba de comportamiento que cubra el fallback y su aislamiento de otros idiomas. No se modificó runtime. Detalle y matriz de pruebas en `docs/UX_MODULARIZATION_STATE.md`. Siguiente paso: diseñar/añadir esa cobertura antes de extraer el bloque A.

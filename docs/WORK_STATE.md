@@ -1442,3 +1442,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Se conserva `study-history.js` como almacenamiento/API; no se modifica persistencia, cálculo de actividad, XP ni progreso.
 - La nueva vista se añade al orden de scripts, al precache del Service Worker (versión `v3.8.170`) y al artefacto de preview. Se actualiza la prueba de historial para inspeccionar el nuevo módulo y mantener los guardrails existentes.
 - Rama de trabajo: `refactor/extract-study-history-view-20261210`. PR y CI pendientes.
+
+
+
+## Continuidad Guardi — cierre de modularización actual y UX móvil (10 dic 2026)
+
+- PR #1253 fusionada en \`main\`: commit \`de3ec34b275c07db09e0a563865db1e8925e854b\`; GitHub mostró tres checks aprobados en el merge.
+- PR #1254 fusionada por squash: commit \`bcd0e2636262d7b4309b76d7de28b10bb37ebb59\`. Se extrajo \`App.renderStudyHistory()\` a \`study-history-view.js\`; regresión, typecheck y Offline quality reports pasaron en el HEAD final \`c3fc37762d1aa38837333157bf09b350fc17c25b\`.
+- El Service Worker precachea \`study-history-view.js\` y avanza el cache de app-shell a \`bahasa-studio-v3.8.170\`. Se conserva la API de \`StudyHistory\`; no se altera persistencia ni cálculo de XP.
+- La fase activa siguiente es UX móvil: jerarquía del idioma activo, menor competencia de los chips de racha/XP y claridad del anillo de progreso. Preservar funcionamiento offline, datos, navegación y accesibilidad.
+- La auditoría de topbar de las microtareas 61–73 está cerrada; no repetirla ni reabrirla sin un bloqueo nuevo. La modularización global de \`index.html\` sigue siendo progresiva y no se declara terminada.

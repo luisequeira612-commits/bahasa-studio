@@ -132,3 +132,77 @@ test('el popup de significado usa texto, traducción y ejemplos con locale diná
     assert.match(html, /termNode\.lang = matches\[0\]\.locale/);
     assert.match(html, /original\.lang = example\.locale/);
 });
+
+
+function createTapTranslationHarness(activeLanguage, courseLevels) {
+    const htmlSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const tapScript = [...htmlSource.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g)]
+        .map(match => match[1])
+        .find(source => source.includes('window.getTapTranslationVocabulary'));
+    assert.ok(tapScript, 'the tap-translation inline module is available');
+
+    const languageManager = {
+        getActiveLanguage: () => activeLanguage,
+        getLocale: language => language === 'id' ? 'id-ID' : language === 'pt-BR' ? 'pt-BR' : 'en-US'
+    };
+    const window = { LanguageManager: languageManager, addEventListener() {} };
+    const document = {
+        readyState: 'complete',
+        getElementById() { return null; },
+        addEventListener() {}
+    };
+    const sandbox = {
+        window,
+        document,
+        LanguageManager: languageManager,
+        CurriculumLoader: { adaptVocabulary() { return null; } },
+        getLearningLevels: () => [],
+        CourseData: { levels: courseLevels },
+        LessonEngine: { currentUnit: null },
+        Set, Array, String, Object, Number, Math, RegExp
+    };
+    require('node:vm').runInNewContext(tapScript, sandbox);
+    return window;
+}
+
+test('el fallback legacy ofrece respuestas authored de traducción solo en indonesio', () => {
+    const levels = [{
+        id: 'A1',
+        units: [{
+            id: 'a1_u1',
+            exercises: [
+                { type: 'translate_es_id', prompt: 'Traduce: esto', answer: 'Ini' },
+                { type: 'mc', prompt: 'Traduce: aquello', answer: 'Itu' },
+                { type: 'translate_es_id', prompt: 'Traduce: aquello', answer: '' }
+            ]
+        }]
+    }];
+
+    const indonesian = createTapTranslationHarness('id', levels);
+    const idMarkup = indonesian.renderTapTranslationSentence('esto aquello', 'es');
+    assert.match(idMarkup, /data-translation="Ini"/,
+        'Indonesian authored translate_es_id answers remain available as tap meanings');
+    assert.doesNotMatch(idMarkup, /data-translation="Itu"/,
+        'non-translation exercise types are excluded');
+    assert.doesNotMatch(idMarkup, /data-translation="undefined"|data-translation=""/,
+        'exercises without an answer are excluded');
+
+    const portuguese = createTapTranslationHarness('pt-BR', levels);
+    const ptMarkup = portuguese.renderTapTranslationSentence('esto', 'es');
+    assert.doesNotMatch(ptMarkup, /class="tap-translation-word"/,
+        'legacy Indonesian exercises do not leak into Portuguese');
+});
+
+test('el fallback legacy respeta el límite de unidades B2 publicadas', () => {
+    const levels = [{
+        id: 'B2',
+        units: [
+            { id: 'b2_u60', exercises: [{ type: 'translate_es_id', prompt: 'Traduce: esto', answer: 'Ini sesenta' }] },
+            { id: 'b2_u61', exercises: [{ type: 'translate_es_id', prompt: 'Traduce: aquello', answer: 'Itu sesenta y uno' }] }
+        ]
+    }];
+    const indonesian = createTapTranslationHarness('id', levels);
+    const markup = indonesian.renderTapTranslationSentence('esto aquello', 'es');
+    assert.match(markup, /data-translation="Ini sesenta"/);
+    assert.doesNotMatch(markup, /data-translation="Itu sesenta y uno"/);
+});

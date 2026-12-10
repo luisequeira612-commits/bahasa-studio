@@ -169,12 +169,14 @@ declare var LanguageManager: GuardiLanguageManagerApi;
 declare var GUARDI_CURRICULA: Record<string, Partial<Record<GuardiCefrLevel, GuardiCurriculum>>> | undefined;
 declare var GUARDI_CURRICULUM_MANIFESTS: Record<string, Partial<Record<GuardiCefrLevel, GuardiCurriculumManifest>>> | undefined;
 declare var GUARDI_CURRICULUM_BLOCKS: Record<string, Partial<Record<GuardiCefrLevel, Record<string, GuardiCurriculumBlock>>>> | undefined;
+declare var GUARDI_TAP_TRANSLATION_INDEX: readonly Readonly<{ source: string; target: string }>[] | undefined;
 
 interface Window {
     LanguageManager: GuardiLanguageManagerApi;
     GUARDI_CURRICULA?: Record<string, Partial<Record<GuardiCefrLevel, GuardiCurriculum>>>;
     GUARDI_CURRICULUM_MANIFESTS?: Record<string, Partial<Record<GuardiCefrLevel, GuardiCurriculumManifest>>>;
     GUARDI_CURRICULUM_BLOCKS?: Record<string, Partial<Record<GuardiCefrLevel, Record<string, GuardiCurriculumBlock>>>>;
+    GUARDI_TAP_TRANSLATION_INDEX?: readonly Readonly<{ source: string; target: string }>[];
 }
 
 interface GuardiProgressNamespaceApi {

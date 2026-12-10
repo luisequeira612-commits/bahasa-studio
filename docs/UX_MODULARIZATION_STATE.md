@@ -1711,3 +1711,35 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Siguiente extracción pequeña: `App.renderStudyHistory()` pasa a `study-history-view.js`; el método App delega sin cambiar la interfaz pública.
 - Se preservan el gráfico de 14 días, totales de los últimos 7 días, precisión, sesiones de escritura/conversación, estados vacíos y atributos accesibles. El módulo de persistencia `study-history.js` no se toca.
 - Integración offline prevista mediante Service Worker `v3.8.170`, script explícito y artefacto de preview. UX móvil visual y validación global siguen pendientes.
+
+
+
+### Microtarea 107 — cierre de la extracción del historial y transición a UX móvil (10 dic 2026)
+
+**Estado: PR #1254 fusionada; validación completa aprobada.**
+
+#### Cierre de PR #1253 — ruta del curso
+- Merge commit en \`main\`: \`de3ec34b275c07db09e0a563865db1e8925e854b\`.
+- GitHub muestra tres checks aprobados en el evento de merge.
+- El último HEAD validado quedó documentado como \`0e3bfaed432d7b216688bc292718d30b41e71b2e\`; no usar los commits intermedios fallidos de las microtareas 100–105 como estado final.
+
+#### Cierre de PR #1254 — historial de estudio
+- PR: https://github.com/luisequeira612-commits/bahasa-studio/pull/1254
+- Rama: \`refactor/extract-study-history-view-20261210\`.
+- HEAD revisado: \`c3fc37762d1aa38837333157bf09b350fc17c25b\`.
+- Squash merge: \`bcd0e2636262d7b4309b76d7de28b10bb37ebb59\`; GitHub confirma PR cerrada y fusionada.
+- CI del HEAD final: \`JavaScript type checks\` SUCCESS, \`Regression tests\` SUCCESS y \`Offline quality reports\` SUCCESS. La regresión incluye pruebas de historial local, pruebas E2E móviles, currículo, Service Worker y cobertura del artefacto de preview.
+- Nuevo módulo \`study-history-view.js\`; \`App.renderStudyHistory()\` queda como delegador y se conserva la API \`StudyHistory\`.
+- Se conserva gráfico de 14 días, resumen de 7 días, precisión, sesiones, estado vacío y atributos accesibles.
+- \`service-worker.js\` precachea el nuevo módulo y usa caché \`bahasa-studio-v3.8.170\`; el artefacto de preview también lo incluye.
+- No se modificó persistencia, cálculo de XP, SRS ni contenido curricular. Los tests PT-BR que verifican la versión del caché se actualizaron a 3.8.170 sin alterar sus validaciones de currículo.
+
+#### Estado de fases y siguiente foco
+- Fase 1 — auditoría arquitectónica/contratos: completada en lo esencial.
+- Fase 2 — modularización incremental: dos extracciones consecutivas recientes integradas (\`course-route-view.js\` y \`study-history-view.js\`); la modularización global de \`index.html\` no se declara terminada.
+- Fase 3 — UX móvil: siguiente foco activo. Implementar las mejoras acordadas para jerarquía del idioma, menor competencia visual de los chips de días/XP y claridad del anillo de progreso, preservando los cálculos, contratos accesibles y funcionamiento offline.
+- Fase 4 — validación global, rendimiento y preparación de Guardi 1.0: pendiente.
+- La auditoría arquitectónica de topbar (microtareas 61–73) está cerrada. No repetirla ni reabrir la extracción \`ui/topbar.js\` como tarea automática; el trabajo UX pendiente es visual y debe tratarse por separado.
+- Se consultó el endpoint de PR abiertas después de fusionar #1254: no había PR abiertas en ese momento. Volver a comprobar antes de editar archivos compartidos.
+
+**Siguiente microtarea:** especificar el cambio visual móvil con criterios de aceptación concretos y después implementarlo en un diff pequeño, sin cambiar el motor de progreso, datos, navegación ni accesibilidad.

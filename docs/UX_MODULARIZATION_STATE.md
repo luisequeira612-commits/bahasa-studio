@@ -2058,3 +2058,24 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Próximo trabajo de auditoría: identificar otra frontera puramente visual con un único propietario DOM y sin escritores externos; comprobar call sites, tests, carga de scripts, precache y preview antes de elegirla. No repetir diccionario ni navegación inferior.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 123 integrada; microtarea 124 en auditoría. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Continuidad Guardi — microtarea 124 completada; microtarea 125 definida (10 dic 2026)
+
+- El selector de idioma de estudio se aplaza por propiedad compartida de `aria-label` y bandera entre App y AudioEngine; no tocarlo aún.
+- Candidato elegido: extraer exclusivamente `App.updateJumpToCurrentVisibility()` a `current-unit-jump-view.js`. Es una operación de presentación DOM sin estado propio: alterna `#jumpToCurrentUnitBtn.hidden` según ruta activa, existencia del nodo actual y su rectángulo frente al viewport.
+- Consumidores: wrapper App llamado desde `scrollToCurrentUnit()`, renderer `course-route-view.js` y test E2E de ruta plegable. Mantener el wrapper y el comportamiento actual.
+- Microtarea 125 incluirá test unitario de nodos ausentes y visibilidad, conservará el E2E actual, añadirá el script al entrypoint, precache y preview, y avanzará solo app-shell cache. Audio cache, CSS, markup, scroll, currículo y persistencia quedan fuera de alcance.
+- Estado: microtarea 124 auditada y cerrada; microtarea 125 lista para implementación. No se modificó runtime en esta auditoría.
+
+
+## Guardi — microtarea 125: extracción de visibilidad del salto a unidad actual (10 dic 2026)
+
+- PR #1281 implementa `current-unit-jump-view.js` para extraer únicamente el cálculo de visibilidad del botón flotante de regreso a la unidad actual.
+- App mantiene `updateJumpToCurrentVisibility()` como wrapper público y conserva scroll/navegación/estado. El renderer de ruta y E2E existentes siguen llamando App.
+- Test nuevo cubre botón/ruta/nodo ausentes, ruta inactiva, nodo dentro y fuera/parcialmente dentro del viewport. El E2E de secciones plegables se mantiene.
+- Módulo en entrypoint, precache y preview; app-shell cache `v3.8.176`; audio cache `guardi-audio-v2` intacta. Siete tests de caché PT-BR alineados a la versión.
+- PR #1280 ya fusionada tras CI verde. PR #1281 abierta y CI en ejecución; no fusionar hasta que regresión, typecheck y quality reports terminen en verde.
+- Sin cambios en CSS, markup, listeners, ARIA, scroll, currículo, SRS, XP ni persistencia.
+
+**Estado:** microtarea 125 implementada, pendiente de validación CI y merge.

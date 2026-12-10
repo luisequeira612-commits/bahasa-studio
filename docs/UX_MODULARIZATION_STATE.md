@@ -1655,5 +1655,5 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - `tests/regression.test.cjs` incorpora el nuevo módulo al entorno de sintaxis/inspección y verifica su referencia en HTML y Service Worker.
 - `tests/load-inline-b2-curriculum.test.mjs` inspecciona el módulo extraído para conservar los guardrails de B2 U1–U60.
 - `tests/learning-screen-phase-4.test.mjs` comprueba el contrato del módulo, el anillo y la delegación de App sin depender de su antigua ubicación física.
-- Los tests PT-BR A2 dejan de fijar la versión exacta del cache namespace y aceptan cualquier patch version `3.8.x`; continúan comprobando la presencia de los assets de currículo.
+- Los tests PT-BR A2 y B1 dejan de fijar la versión exacta del cache namespace y aceptan cualquier patch version `3.8.x`; continúan comprobando la presencia de los assets de currículo.
 - La extracción de runtime permanece mecánica; no se relajan reglas de progreso ni currículo. No fusionar hasta CI completo en el HEAD final.

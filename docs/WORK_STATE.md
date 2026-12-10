@@ -1535,3 +1535,12 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Próxima auditoría iniciada: frontera de presentación de `App.updateStudyDashboard()`. No extraer el método completo: mantener en App normalización, cálculos, estado y persistencia; evaluar solo un renderer DOM que reciba un view-model. Pruebas estructurales relevantes: `tests/skill-profile-evidence.test.cjs` y `tests/xp-rewards.test.cjs`; lógica de dominio protegida por `tests/study-activity.test.cjs`.
 - Pendiente antes de implementar: inventario de todos los consumidores DOM, estilos, guardrails, carga offline y artefacto preview. No tocar XP, racha, StudyActivity, StudyHistory, IndexedDB, backup ni audio.
 - Fase activa: Fase 2 modularización incremental. Fase 3 UX móvil: revisión visual integrada y mejoras restantes. Fase 4: validación global, rendimiento y preparación Guardi 1.0.
+
+
+## Guardi — microtarea 120: renderer del dashboard de estudio (10 dic 2026)
+
+- PR #1271 extrae escrituras DOM de `App.updateStudyDashboard()` a `study-dashboard-view.js`.
+- App conserva normalización, cálculos, umbral de diez intentos, resúmenes de habilidades/conversación, chip superior, historial, estado y persistencia. El módulo aplica el view-model al DOM.
+- `study-history-view.js` continúa independiente; no se modifican StudyActivity/StudyHistory ni XP/racha.
+- Módulo añadido a script loading, precache offline y preview; `AUDIO_CACHE_NAME` intacta. Tests unitarios del renderer y guardrails estructurales actualizados.
+- CI pendiente; no fusionar hasta regresión, typecheck, E2E, preview y offline verdes.

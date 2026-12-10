@@ -1313,3 +1313,47 @@ Comenzar la fase de modularización real con una microtarea de solo lectura: inv
 ### Evaluación y siguiente microtarea
 
 No conviene empezar por mover el script principal de casi 1.9 MB: el acoplamiento y el riesgo de regresión son elevados. El primer candidato de extracción a estudiar es el subsistema de traducción contextual/tap-to-translate, por estar agrupado en dos IIFE al final del documento; antes hay que documentar con precisión sus globals, eventos, DOM requerido, orden de inicialización, audio y pruebas existentes. La próxima microtarea será ese mapa de dependencias, todavía sin cambios de runtime.
+
+
+## Mapa de dependencias de traducción contextual — microtarea 88 (10 dic 2026)
+
+**Estado: mapa estático completado; no se modificó código de runtime.**
+
+### Subsistema A: frase interactiva y burbuja de traducción (primer bloque inline, aprox. líneas 20,976–21,231)
+
+- API global expuesta: `window.getTapTranslationVocabulary`, `window.renderTapTranslationSentence`, `window.parseTapTranslationPrompt`, `window.parseTapMeaningPrompt`.
+- Dependencias de idioma/currículo: `LanguageManager.getActiveLanguage/getLocale`, `getLearningLevels`, `CurriculumLoader.adaptVocabulary`, `CourseData.levels` (fallback legacy solo para indonesio), `LessonEngine.currentUnit`.
+- DOM requerido: `#tapTranslationBubble`, `#tapTranslationText`, `#tapTranslationSave`; la frase renderizada usa `.tap-translation-word` y `.tap-translation-speaker`.
+- Interacciones: click delegado, Enter/Espacio, Escape, pointerdown en `#actionArea`, resize/scroll, posicionamiento con viewport y restauración de foco. El botón de guardar llama `SRSEngine.markForReview` y opcionalmente `App.updateSrsView`; el audio llama `AudioEngine.speak`.
+- La burbuja registra listeners una sola vez con `data-initialized` al DOMContentLoaded (o inmediatamente si el documento ya está listo).
+
+### Subsistema B: popup de significado al tocar texto (segundo bloque inline, aprox. líneas 21,233–21,400)
+
+- Dependencias de idioma/currículo: `LanguageManager`, `window.getTapTranslationVocabulary`, `CurriculumLoader.adaptVocabulary` a través del proveedor compartido; reconstruye el índice antes de buscar.
+- DOM requerido: `#wordMeaningPopup`, `#wordMeaningTerm`, `#wordMeaningText`, `#wordMeaningExample`, `#wordMeaningClose`, `#wordMeaningSave`.
+- Captura texto con `document.caretRangeFromPoint` o `caretPositionFromPoint`; usa `Node.TEXT_NODE`, zonas `#exerciseArea, #dictContainer, #chatBox, .flashcard` y elementos textuales concretos.
+- Interacciones: click en texto, cierre con Escape/botón, foco/restauración, actualización del índice; expone `window.refreshWordTranslationIndex` para vocabulario añadido dinámicamente. Guardar usa `SRSEngine.markForReview` y opcionalmente `App.updateSrsView`.
+
+### Orden de carga y riesgos
+
+- Los dos bloques son IIFE inline al final de `index.html`, después del script principal y antes de los scripts externos de conversación/historial/actividad/audio offline/aprendizaje adaptativo/escritura.
+- La inicialización se aplaza a DOMContentLoaded mientras el parser sigue cargando los scripts externos posteriores. No cambiar el orden sin pruebas de arranque: el popup puede consultar globals y la interfaz puede crear contenido dinámico.
+- El primer bloque contiene las funciones de renderizado usadas por el script principal; el segundo consume el proveedor global del primero y publica el hook de refresco. Por eso no son dos módulos completamente independientes.
+- Los dos subsistemas comparten SRS, App y LanguageManager de forma opcional o directa. El audio solo pertenece al renderizado de frase del subsistema A; no debe arrastrarse al módulo del popup B.
+- El popup B construye su índice al iniciar y lo refresca al click y mediante `refreshWordTranslationIndex`; no eliminar ni renombrar ese contrato sin localizar los consumidores.
+
+### Pruebas existentes localizadas
+
+- `tests/pt-br-audio-tap.test.cjs`: prueba aislada del proveedor de vocabulario, renderizado de frases PT-BR y apertura de la burbuja.
+- `tests/learning-screen-phase-5b.e2e.test.cjs`: interacción real, teclado, foco y actualización de índice para contenido dinámico.
+- `tests/browser-e2e.test.cjs`: cobertura de frase interactiva y popup de significado.
+- `tests/vocabulary-review.e2e.test.cjs`: guardar palabra desde la frase y flujo SRS.
+- `tests/regression.test.cjs`: contratos estructurales de popup, caret API y hook de refresco.
+- `tests/indonesian-language-markup.test.cjs`: locale neutral, traducción y ejemplos multilingües.
+- `tests/curriculum-extraction.test.js`: protege explícitamente código de traducción/SRS durante extracción curricular.
+
+### Límite recomendado para la primera extracción
+
+Extraer primero el bloque B (popup de significado al tocar texto) a un archivo dedicado, conservando exactamente el contrato `window.refreshWordTranslationIndex` y la inicialización DOMContentLoaded. No mover todavía el proveedor `getTapTranslationVocabulary`, el renderizador de frases ni la burbuja A, porque B depende de ese proveedor y el bloque A contiene APIs consumidas desde el script principal. La extracción debe ser un movimiento mecánico sin cambios de lógica, con inclusión explícita del nuevo script en `index.html` y revisión del Service Worker/precache para que funcione offline. Antes de abrir PR, localizar el manifiesto/precache y los tests que asumen bloques inline.
+
+**Siguiente microtarea 89:** auditoría de solo lectura del Service Worker/precache, scripts incluidos en el despliegue y fixtures de pruebas que leen `index.html`; confirmar cómo registrar un nuevo archivo JS sin romper offline ni CI. No extraer código todavía.

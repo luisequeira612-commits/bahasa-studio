@@ -1403,3 +1403,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Microtarea 98: auditoría del siguiente candidato completada. Se seleccionó `App.renderCourseRoute()` (aprox. 207 líneas) con dependencias y pruebas inventariadas en `docs/UX_MODULARIZATION_STATE.md`.
 - Microtarea 99: extracción mecánica de `App.renderCourseRoute()` a `course-route-view.js` en PR en curso. Se conserva contexto mediante `.call(this)`, se registra precache SW/cache version y se actualizan guardrails/artefacto preview. No fusionar hasta CI verde.
 - Fases: Fase 1 auditoría/contratos completada en lo esencial; Fase 2 modularización incremental en curso; Fase 3 UX móvil pendiente (jerarquía del idioma, chips de días/XP y anillo); Fase 4 validación global, rendimiento y preparación de Guardi 1.0 pendiente. No renombrar el repositorio hasta completar el plan actual.
+
+
+- **Microtarea 100:** CI de #1253 detectó harnesses acoplados a la ubicación antigua de `App.renderCourseRoute()` y expectativas de versión SW fija. Corregidos en el branch: regression harness incorpora `course-route-view.js`, B2/Phase 4 inspeccionan el módulo, tests PT-BR A2 aceptan patch version dinámica. Pendiente nueva ejecución de CI del HEAD final; #1253 permanece abierta y no se fusiona hasta checks verdes.

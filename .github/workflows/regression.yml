@@ -125,6 +125,8 @@ jobs:
         run: node --test tests/language-manager.test.cjs
       - name: Run study language sheet module tests
         run: node --test tests/study-language-sheet.test.cjs
+      - name: Run learning level sheet module tests
+        run: node --test tests/learning-level-sheet.test.cjs
       - name: Run curriculum loader tests
         run: node --test tests/curriculum-loader.test.cjs
       - name: Run progress namespace tests
@@ -366,6 +368,7 @@ jobs:
             study-history.js
             study-history-view.js
             study-language-sheet.js
+            learning-level-sheet.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

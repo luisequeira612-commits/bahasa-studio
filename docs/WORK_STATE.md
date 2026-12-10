@@ -1763,4 +1763,14 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 - Medir bytes de `index.html`, bytes iniciales transferidos y solicitudes de red en cold start; el criterio es que B1/B2 no formen parte del payload inicial de A1/A2.
 - No tocar audio de producción ni `AUDIO_CACHE_NAME=guardi-audio-v2` salvo necesidad demostrada por tests offline.
 
-**Fases actualizadas:** Fase 2 — modularización continúa, pero se prioriza la separación de datos curriculares y carga diferida antes de nuevas vistas. Fase 3 — UX móvil pendiente. Fase 4 — rendimiento/cold start y validación offline pasan a ser gates explícitos. La extracción visual de estado de lecciones locales ya está integrada en main (commit bd7f5098). #1286 y #1287 se cerraron sin merge por duplicidad/divergencia; #1289 se cerró al detectar que repetía esos cambios. PR #1290 contiene solo el guardrail adicional de integración. La microtarea 127 (currículo indonesio y lazy loading) sigue siendo la siguiente prioridad técnica.
+**Fases actualizadas:** Fase 2 — modularización continúa, pero se prioriza la separación de datos curriculares y carga diferida antes de nuevas vistas. Fase 3 — UX móvil pendiente. Fase 4 — rendimiento/cold start y validación offline pasan a ser gates explícitos. La extracción visual de estado de lecciones locales ya está integrada en main (commit bd7f5098). #1287 fue fusionada mediante squash (commit `bd7f5098`); #1286 y #1288 se cerraron como duplicadas sin merge; #1289 se cerró al detectar que repetía esos cambios. PR #1290 contiene solo el guardrail adicional de integración. La microtarea 127 (currículo indonesio y lazy loading) sigue siendo la siguiente prioridad técnica.
+
+
+## Corrección de continuidad — PR #1287, guardrail y regresión móvil (10 dic 2026)
+
+- Estado confirmado por GitHub: **#1287 sí está fusionada** en `main`, commit `bd7f5098b6192262647eb4fce391dcef3fb5dd8c`. #1286 y #1288 quedaron cerradas como duplicadas, sin merge. PR #1290 añadió el guardrail de integración y se fusionó en `main` mediante `6c40148787f9ca747195f9d9a507964c6590025c`.
+- La validación post-merge inicial `48513328958` tuvo una única falla Phase 4: el E2E móvil leyó el texto inicial de racha antes de que el dashboard terminara de renderizar. El retry `48513411669` y otro retry `48514361002` terminaron SUCCESS; no hubo regresión de runtime confirmada.
+- Se prepara una espera determinista en `tests/learning-screen-phase-4.e2e.test.cjs`: esperar los `dataset.fullLabel` finales de racha y XP antes de medir el topbar. Se conservan las aserciones visuales y de texto. PR de seguimiento abierta; no fusionar sin CI verde en el HEAD final.
+- Microtarea 127 continúa como siguiente prioridad. La auditoría inicial cuantificó el bloque B1/B2 y registró dependencias de ruta, SRS, backup, tap translation, tooling y offline en `docs/UX_MODULARIZATION_STATE.md`. Todavía no hay cambios curriculares de runtime.
+
+**Fases:** Fase 2 — microtarea 126 integrada; microtarea 127 en diseño/auditoría. Fase 3 — UX móvil pendiente de cierre. Fase 4 — rendimiento/cold start y validación offline en curso; la corrección de sincronización E2E está pendiente de CI.

@@ -1781,3 +1781,11 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - La captura `learning-screen-360.png` muestra que el CSS reduce visualmente el espacio de los indicadores; el contenido semántico completo sigue en el DOM. No se debe confundir el recorte visual con un cambio del texto.
 - En el HEAD `746a6d0` la prueba valida `0 días` y `Meta: 0/30 XP` completos en 360/390/412 px. No se modifica runtime ni se debilitan las comprobaciones de jerarquía, accesibilidad, visibilidad u overflow.
 - Estado: corrección aplicada; typecheck y Offline quality reports aprobados en el HEAD actual. La regresión completa debe terminar y ejecutar también la nueva prueba responsive antes de fusionar.
+
+
+### Cierre de microtarea UX 112 y avance de 113 (10 dic 2026)
+- **#112 completada:** PR #1260 fusionada mediante squash en `fe9c0ea0abfaa4551dc3c3db7b7c5a1733a5c4c4`. Typecheck, regresión completa, Phase 4, Phase 5B, E2E real e informes offline aprobados en el HEAD final.
+- Se validaron selectores de idioma/nivel, overflow, viewport, targets táctiles y cierre de action sheets en 360, 390, 412 y 768 px.
+- **#113 en curso:** rama `ux/topbar-css-consolidation-20261210`. Se elimina un bloque `@media(max-width:380px)` exactamente redundante con el bloque `max-width:420px`; se añade E2E que compara estilos calculados a 360/380/390/412 px.
+- La primera regla `max-width:380px` se mantiene intacta porque contiene propiedades únicas de layout. No se realiza limpieza general ni se toca runtime.
+- **Siguiente:** validar CI de #113; si los estilos calculados y las capturas se mantienen, fusionar y continuar la auditoría de los overrides únicos restantes.

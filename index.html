@@ -20227,7 +20227,8 @@ Requisitos:
             },
             renderCourseRoute() {
                 return window.renderCourseRouteView.call(this);
-            },async updateSrsView() {
+            },
+            async updateSrsView() {
                 const due = await SRSEngine.getDueItems();
                 document.getElementById('srsCountText').innerText = due.length;
                 const sessionControls = document.getElementById('srsSessionControls');

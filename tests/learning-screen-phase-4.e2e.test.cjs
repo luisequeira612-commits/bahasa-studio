@@ -587,8 +587,9 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
         };
       });
 
-      assert.equal(metrics.streakText, '0 días');
-      assert.equal(metrics.xpText, 'Meta: 0/30 XP');
+      const compactHeader = width <= 380;
+      assert.equal(metrics.streakText, compactHeader ? '0' : '0 días');
+      assert.equal(metrics.xpText, compactHeader ? '0/30 XP' : 'Meta: 0/30 XP');
       assert.equal(metrics.streakVisible, true);
       assert.equal(metrics.xpVisible, true);
       assert.equal(metrics.streakStyle.background, 'rgba(0, 0, 0, 0)',

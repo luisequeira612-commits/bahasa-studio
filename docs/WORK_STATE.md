@@ -1717,3 +1717,15 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - PR abiertas: 0 tras fusionar #1284 al último chequeo.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 preparada para extracción aislada. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR sigue separado y sin diagnóstico accesible.
+
+
+## Guardi — microtarea 126: extracción de estado de lecciones locales (10 dic 2026)
+
+- Verificación post-merge de #1282: Regression tests retry run `48504587757` SUCCESS (incluidos Phase 4 E2E y browser E2E); JavaScript type checks SUCCESS; Offline quality reports SUCCESS.
+- La comparación TTS EN/IT/FR continúa fallando en runs independientes `48504585487`, `48505158180` y `48505211947`; el conector no expone jobs/logs útiles. Mantenerla separada: no tocar muestras ni audio de producción.
+- Microtarea 126 implementada en rama `refactor/storage-status-view-20261210`: nuevo `storage-status-view.js` recibe documento y conteo; App conserva `updateStorageStatus()` como wrapper y las llamadas de `checkNetwork()`, `AIGen.save()` y `AIGen.remove()` no se mueven.
+- Se conservan exactamente los textos singular/plural y el título; test nuevo cubre conteos 0/1/3, host ausente y contrato de delegación.
+- Módulo añadido al entrypoint, precache del Service Worker y lista de archivos del preview estático; app-shell cache avanza a `v3.8.177`. `AUDIO_CACHE_NAME=guardi-audio-v2` permanece intacta.
+- No se modifica persistencia, IndexedDB, currículo, SRS, XP, navegación ni audio. PR y CI pendientes; no fusionar hasta regresión completa, type checks, quality reports, E2E y preview verdes.
+
+**Fases:** Fase 2 — microtarea 126 implementada en rama, pendiente de CI y merge. Fase 3 — revisión UX móvil pendiente. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR continúa como incidencia independiente.

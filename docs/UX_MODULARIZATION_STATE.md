@@ -2158,14 +2158,14 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 ### Medición del HEAD de main tras #1290
 - `index.html`: 1,944,659 bytes UTF-8.
 - Bloque inline `CourseData` (B1/B2; A1/A2 ya son referencias a archivos): 1,701,307 bytes.
-- B1: 709,741 bytes; 47 unidades activas: U1–U3 y U7–U50. U4–U6 no forman parte del currículo activo; el contenido desplazado se conserva en documentos separados y no debe reinsertarse.
-- B2: 991,411 bytes; 35 unidades activas (U1–U35). No asumir 60 unidades publicadas: el inventario activo medido contiene 35.
+- El extractor oficial devuelve **50 unidades B1 (U1–U50)** y **60 unidades B2 (U1–U60)**. Los IDs de ambos niveles son secuenciales; se están fijando en el test de baseline. U4–U6 y U36–U60 sí están presentes en el currículo activo.
+- Las estimaciones anteriores de bytes separados por nivel (709,741/991,411) no son fiables: parte de las unidades se compone mediante spreads/arrays dentro del bloque `CourseData`, por lo que cortar el HTML por la primera aparición de `id: 'B1'`/`id: 'B2'` subcuenta. Solo se considera confirmado el tamaño conjunto de 1,701,307 bytes; el test de baseline calculará el tamaño JSON canónico por nivel.
 - Los auxiliares no son el cuello de botella: `GUIDED_WRITING_CHECKLISTS` 1,973 bytes; `SYLLABUS` 2,773 bytes; `LEGACY_SRS_ID_ALIASES` 277 bytes. Mantenerlos fuera de esta extracción.
 
 ### Arranque, loader y Service Worker
 - `LanguageManager` registra actualmente para indonesio solo A1/A2 (`./curriculum-a1.js`, `./curriculum-a2.js`). `App.init()` deriva `activeLevelIds` de todas las claves de `config.curriculum` y carga todas; añadir B1/B2 a esa lista sin cambiar el arranque los convertiría en eager.
 - `CurriculumLoader.loadUnits(language, level, unitNumbers)` ya carga los bloques que cubren las unidades solicitadas. `CurriculumLoader.load()` carga todas las unidades publicadas y exige `publishedUnits.length === totalUnits`; no usarlo como si fuera unit-lazy.
-- B1 mantiene números originales 1–50, pero solo 47 unidades activas. El manifiesto debe declarar `totalUnits: 50` y `publishedUnits` con los 47 números presentes; no renumerar ni rellenar U4–U6. Como `load()` rechaza niveles parciales, usar `loadUnits()` o ampliar explícitamente el contrato de nivel parcial.
+- B1 y B2 aparecen completos en el extractor oficial: 50/50 y 60/60 unidades. No declarar B1 parcial ni excluir U4–U6. El manifiesto debe conservar `totalUnits` y `publishedUnits` como 50/50 y 60/60, respectivamente. `CurriculumLoader.load()` podrá cargar el nivel completo; `loadUnits()` seguirá siendo la vía para cargar bloques bajo demanda.
 - Las unidades inline B1/B2 no contienen actualmente `unitNumber`; `loadUnits()` las indexa por ese campo. La extracción debe añadirlo de forma determinista o el loader debe mapear cada unidad al orden de `block.units`, conservando IDs y numeración originales.
 - El Service Worker precachea currículos externos A1/A2. Las respuestas 200 no-audio solicitadas después se guardan en la caché de app; los bloques B1/B2 pueden quedar offline después de una descarga online. Tras retirar B1/B2 de `index.html`, una instalación limpia sin conexión no tendrá esos bloques si no se precargan. Resolver y probar este contrato antes de merge; no tocar `AUDIO_CACHE_NAME=guardi-audio-v2`.
 
@@ -2189,3 +2189,9 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 6. Actualizar scripts de auditoría/paquetes y tests que parsean `CourseData`; verificar igualdad profunda de IDs, textos, orden, respuestas, aliases y checklist antes de fusionar.
 
 **Estado:** auditoría inicial completada; implementación curricular no iniciada. Próximo paso: cerrar diseño de metadatos/vocabulario/offline y generar snapshots/hash de integridad antes de mover datos.
+
+
+### Corrección del inventario — fuente oficial (10 dic 2026)
+- El test de extracción `loadInlineB1Curriculum()` devuelve 50 unidades con IDs `b1_u1`–`b1_u50`; `loadInlineB2Curriculum()` devuelve 60 unidades con IDs `b2_u1`–`b2_u60`.
+- El primer recuento de 47/35 vino de contar IDs explícitos en un segmento del HTML; no detectó las unidades que el objeto `CourseData` incorpora mediante spreads/arrays definidos en otras partes del bloque. Se descarta ese recuento.
+- Las notas/documentos separados sobre contenido desplazado U4–U6 no deben utilizarse para declarar esas unidades ausentes: el currículo activo contiene U1–U50.

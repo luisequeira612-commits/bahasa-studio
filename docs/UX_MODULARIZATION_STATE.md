@@ -1,8 +1,14 @@
 # Continuidad de modularización UX de Guardi
 
 **Actualizado:** 10 de diciembre de 2026  
-**Estado:** modularización incremental en curso; microtarea 116 (selector de idioma) en implementación.  
+**Estado:** modularización incremental en curso; microtarea 116 integrada y microtarea 129 (selección asíncrona de niveles) en validación.  
 **Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
+
+## Continuidad técnica — 10 de diciembre de 2026
+
+- La PR #1295 integró el contrato `initialLevels` con CI completo en verde. La microtarea 129 prepara el selector para descriptores de niveles aún no cargados: carga mediante `CurriculumLoader.load()`, evita que respuestas antiguas cambien la selección y presenta errores recuperables.
+- Esta preparación no equivale todavía a lazy loading efectivo de B1/B2: el currículo indonesio continúa embebido en `index.html` y el registro indonesio solo declara A1/A2. La extracción curricular se mantiene como fase separada para poder verificar integridad antes de retirar el contenido inline.
+- No cambiar el contrato de navegación, los motores de aprendizaje, el Service Worker ni la caché de audio en esta microtarea.
 
 ## Objetivo
 

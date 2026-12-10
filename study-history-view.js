@@ -5,7 +5,7 @@
                         const chart = document.getElementById('studyHistoryChart');
                         const summary = document.getElementById('studyHistorySummary');
                         const empty = document.getElementById('studyHistoryEmpty');
-                        if (!chart || typeof StudyHistory === 'undefined') return;
+                        if (!chart || !StudyHistory) return;
                         const days = StudyHistory.getRecentDays(14, new Date());
                         const activeDays = days.filter(day => day.xp || day.lessons || day.reviews || day.attempts || day.sessions);
                         chart.replaceChildren();

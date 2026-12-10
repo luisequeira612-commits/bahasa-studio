@@ -19757,28 +19757,9 @@ Requisitos:
                 this.studyActivity = StudyActivity.normalize(this.studyActivity, new Date());
                 this.renderStudyHistory();
                 const streak = StudyActivity.currentStreak(this.studyActivity, new Date());
-                const streakNode = document.getElementById('studyStreakText');
-                const recordNode = document.getElementById('studyLongestStreakText');
-                const goalSelect = document.getElementById('dailyXpGoal');
-                const xpText = document.getElementById('studyDailyXpText');
-                const xpFill = document.getElementById('studyDailyXpFill');
-                const xpBar = xpFill && xpFill.parentElement;
-                const status = document.getElementById('studyDailyGoalStatus');
-                const lessons = document.getElementById('studyLessonsTodayText');
-                const reviews = document.getElementById('studyReviewsTodayText');
                 const goal = this.studyActivity.dailyGoal;
                 const earned = this.studyActivity.todayXp;
                 const percent = goal > 0 ? Math.min(100, Math.round(earned / goal * 100)) : 0;
-                if (streakNode) { const label = streak + (streak === 1 ? ' día' : ' días'); streakNode.dataset.fullLabel = label; streakNode.textContent = label; }
-                if (recordNode) recordNode.textContent = 'Récord: ' + this.studyActivity.longestStreak + (this.studyActivity.longestStreak === 1 ? ' día' : ' días');
-                if (goalSelect && goalSelect.value !== String(goal)) goalSelect.value = String(goal);
-                if (xpText) { const label = earned >= goal ? 'Meta: ' + earned + ' XP hoy' : 'Meta: ' + earned + '/' + goal + ' XP'; xpText.dataset.fullLabel = label; xpText.textContent = label; }
-                this.applyTopbarChipLabels();
-                if (xpFill) xpFill.style.width = percent + '%';
-                if (xpBar) xpBar.setAttribute('aria-valuenow', String(percent));
-                if (status) status.textContent = earned >= goal ? '¡Objetivo diario cumplido!' : 'Te faltan ' + (goal - earned) + ' XP para alcanzar tu objetivo.';
-                if (lessons) lessons.textContent = this.studyActivity.todayLessons + (this.studyActivity.todayLessons === 1 ? ' lección hoy' : ' lecciones hoy');
-                if (reviews) reviews.textContent = this.studyActivity.todayReviews + (this.studyActivity.todayReviews === 1 ? ' tarjeta repasada hoy' : ' tarjetas repasadas hoy');
                 const skillStats = this.studyActivity.skillStats || {};
                 const skillLabels = [
                     ['recognition', 'studySkillRecognitionText'],
@@ -19786,11 +19767,8 @@ Requisitos:
                     ['listening', 'studySkillListeningText'],
                     ['sentenceBuilding', 'studySkillSentenceText'],
                     ['writing', 'studySkillWritingText']
-                ];
-                skillLabels.forEach(([key, id]) => {
-                    const node = document.getElementById(id);
-                    if (!node) return;
-                    const stats = skillStats[key] || { attempts: 0, correct: 0, sessions: 0 };
+                ].map(([key, id]) => {
+                    const stats = skillStats[key] || { attempts: 0, correct: 0, incorrect: 0, sessions: 0 };
                     const accuracy = stats.attempts ? Math.round(stats.correct / stats.attempts * 100) : 0;
                     const resultCounts = stats.attempts
                         ? stats.attempts + (stats.attempts === 1 ? ' intento · ' : ' intentos · ') +
@@ -19801,28 +19779,46 @@ Requisitos:
                             ? resultCounts + ' · datos iniciales (mínimo 10)'
                             : resultCounts + ' · ' + accuracy + '% acierto')
                         : 'Sin intentos';
-                    node.textContent = key === 'writing' && stats.sessions ? base + ' · ' + stats.sessions + ' prácticas libres' : base;
+                    return {
+                        id,
+                        text: key === 'writing' && stats.sessions ? base + ' · ' + stats.sessions + ' prácticas libres' : base
+                    };
                 });
-                const conversationNode = document.getElementById('studySkillConversationText');
-                if (conversationNode) {
-                    const conversation = skillStats.conversation || { attempts: 0, correct: 0, incorrect: 0, sessions: 0 };
-                    const attempts = conversation.attempts || 0;
-                    const sessions = conversation.sessions || 0;
-                    const accuracy = attempts ? Math.round(conversation.correct / attempts * 100) : 0;
-                    const resultCounts = attempts
-                        ? attempts + (attempts === 1 ? ' respuesta guiada · ' : ' respuestas guiadas · ') +
-                            conversation.correct + ' aciertos · ' + conversation.incorrect + ' errores'
-                        : '';
-                    const resultSummary = attempts
-                        ? (attempts < 10
-                            ? resultCounts + ' · datos iniciales (mínimo 10)'
-                            : resultCounts + ' · ' + accuracy + '% acierto')
-                        : 'Sin respuestas guiadas';
-                    const sessionSummary = sessions
-                        ? sessions + (sessions === 1 ? ' sesión completada' : ' sesiones completadas')
-                        : 'Sin sesiones completadas';
-                    conversationNode.textContent = resultSummary + ' · ' + sessionSummary;
+                const conversation = skillStats.conversation || { attempts: 0, correct: 0, incorrect: 0, sessions: 0 };
+                const attempts = conversation.attempts || 0;
+                const sessions = conversation.sessions || 0;
+                const accuracy = attempts ? Math.round(conversation.correct / attempts * 100) : 0;
+                const resultCounts = attempts
+                    ? attempts + (attempts === 1 ? ' respuesta guiada · ' : ' respuestas guiadas · ') +
+                        conversation.correct + ' aciertos · ' + conversation.incorrect + ' errores'
+                    : '';
+                const resultSummary = attempts
+                    ? (attempts < 10
+                        ? resultCounts + ' · datos iniciales (mínimo 10)'
+                        : resultCounts + ' · ' + accuracy + '% acierto')
+                    : 'Sin respuestas guiadas';
+                const sessionSummary = sessions
+                    ? sessions + (sessions === 1 ? ' sesión completada' : ' sesiones completadas')
+                    : 'Sin sesiones completadas';
+                if (typeof window.StudyDashboardView !== 'undefined') {
+                    window.StudyDashboardView.render({
+                        streakLabel: streak + (streak === 1 ? ' día' : ' días'),
+                        recordLabel: 'Récord: ' + this.studyActivity.longestStreak +
+                            (this.studyActivity.longestStreak === 1 ? ' día' : ' días'),
+                        goal,
+                        earned,
+                        percent,
+                        goalStatus: earned >= goal ? '¡Objetivo diario cumplido!' :
+                            'Te faltan ' + (goal - earned) + ' XP para alcanzar tu objetivo.',
+                        lessonsLabel: this.studyActivity.todayLessons +
+                            (this.studyActivity.todayLessons === 1 ? ' lección hoy' : ' lecciones hoy'),
+                        reviewsLabel: this.studyActivity.todayReviews +
+                            (this.studyActivity.todayReviews === 1 ? ' tarjeta repasada hoy' : ' tarjetas repasadas hoy'),
+                        skills: skillLabels,
+                        conversationLabel: resultSummary + ' · ' + sessionSummary
+                    });
                 }
+                this.applyTopbarChipLabels();
             },
             async markUnitCompleted(unitId) {
                 if (!this.completedUnits.includes(unitId)) {
@@ -20650,6 +20646,7 @@ Requisitos:
     <script src="./study-language-sheet.js"></script>
     <script src="./learning-level-sheet.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
+<script src="./study-dashboard-view.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>

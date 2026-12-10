@@ -109,6 +109,7 @@ test('published English en-US can be restored and selected from local storage', 
 test('main learning screen exposes the catalog in an accessible language sheet', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
+    const languageSheetSource = fs.readFileSync(path.join(__dirname, '..', 'study-language-sheet.js'), 'utf8');
     assert.doesNotMatch(indexSource, /id="studyLanguageSelect"/,
         'the oversized select must be removed');
     assert.match(indexSource, /id="studyLanguageTrigger"/);
@@ -125,12 +126,15 @@ test('main learning screen exposes the catalog in an accessible language sheet',
     assert.match(route, /aria-modal="true"/);
     assert.ok(profileStart >= 0 && !indexSource.slice(profileStart, profileEnd).includes('studyLanguageTrigger'),
         'profile should not contain the primary language selector');
-    assert.match(indexSource, /const languages = LanguageManager\.list\(\)/);
-    assert.match(indexSource, /const available = languages\.filter\(language => language\.available\)/);
-    assert.match(indexSource, /const upcoming = languages\.filter\(language => !language\.available\)/);
-    assert.match(indexSource, /availableSection\.hidden = available\.length < 2/);
-    assert.match(indexSource, /row\.setAttribute\('aria-disabled', 'true'\)/);
-    assert.match(indexSource, /soon\.textContent = 'Pronto'/);
+    assert.match(indexSource, /window\.renderStudyLanguageSheetView\(\{/);
+    assert.match(indexSource, /onSelect: code => this\.setStudyLanguage\(code\)/);
+    assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
+    assert.match(indexSource, /study-language-sheet\.js/);
+    assert.match(languageSheetSource, /const available = languages\.filter\(language => language\.available\)/);
+    assert.match(languageSheetSource, /const upcoming = languages\.filter\(language => !language\.available\)/);
+    assert.match(languageSheetSource, /availableSection\.hidden = available\.length < 2/);
+    assert.match(languageSheetSource, /row\.setAttribute\('aria-disabled', 'true'\)/);
+    assert.match(languageSheetSource, /soon\.textContent = 'Pronto'/);
     assert.match(indexSource, /async setStudyLanguage\(code\)/);
     assert.match(indexSource, /await LanguageManager\.setActiveLanguage\(code\)/);
     assert.match(indexSource, /window\.location\.reload\(\)/);

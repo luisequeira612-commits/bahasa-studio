@@ -721,7 +721,7 @@ test('mobile level progress ring presents zero as a quiet, accessible starting s
 
       assert.equal(ring.percent, '0%');
       assert.equal(ring.empty, true, 'zero progress must use the quiet empty-state treatment');
-      assert.match(ring.background, /221, 227, 234/);
+      assert.match(ring.background, /138, 148, 163/);
       assert.doesNotMatch(ring.background, /0, 103, 198/,
         'zero progress must not display a misleading filled accent segment');
       assert.equal(ring.textColor, 'rgb(123, 132, 146)');

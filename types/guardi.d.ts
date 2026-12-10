@@ -66,6 +66,8 @@ interface GuardiLanguageConfig {
     readonly voiceStatus: GuardiVoiceStatus;
     readonly audioPath: string;
     readonly curriculum: Readonly<Partial<Record<GuardiCefrLevel, string>>>;
+    /** Levels required before the app shell and study engines initialize. */
+    readonly initialLevels?: readonly GuardiCefrLevel[];
     readonly audioMode?: 'recorded' | 'speechSynthesis';
     readonly voiceFallbackLocales?: readonly string[];
     readonly testPhrase?: string;

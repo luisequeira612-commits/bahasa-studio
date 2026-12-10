@@ -1978,3 +1978,12 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Sin cambios a currículo, traducciones, audio almacenado, SRS, XP ni persistencia. La extracción no mueve adaptación de vocabulario ni lógica de búsqueda.
 
 **Validación pendiente:** test específico, regresión completa, typecheck, accesibilidad/E2E, preview y Offline quality reports en el HEAD final. No fusionar sin checks verdes.
+
+
+**Diagnóstico y corrección de CI (10 dic 2026):**
+
+- La primera regresión del HEAD inicial pasó 896/908 pruebas; los 12 fallos fueron aserciones heredadas que aún exigían la app-shell cache `v3.8.173`, no fallos del renderer.
+- Corregidos los 12 guardrails afectados: seis bloques A2, cuatro bloques B2 y dos bloques U19-U24. Todos apuntan ahora a `v3.8.174`.
+- HEAD corregido: `f2b38e64d015ec285e6a39377c090855cd4d7ad0`. Los 12 archivos afectados fueron releídos y verificados.
+- Type checks y Offline quality reports fueron SUCCESS en el HEAD previo. Aún falta una ejecución de regresión/E2E en el HEAD corregido; mantener #1274 sin fusionar hasta que todos los checks obligatorios estén verdes.
+- No se modificó `AUDIO_CACHE_NAME`, contenido curricular ni archivos de audio.

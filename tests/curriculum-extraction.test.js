@@ -189,7 +189,7 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
     const visit = value => {
       if (!value || typeof value !== 'object') return;
       if (Array.isArray(value)) { value.forEach(visit); return; }
-      if (typeof value.type === 'string' && Array.isArray(value.options) || typeof value.type === 'string') {
+      if (typeof value.type === 'string') {
         exercisesByType[value.type] = (exercisesByType[value.type] || 0) + 1;
         if (value.type === 'translate_es_id') translateEsId++;
       }
@@ -208,10 +208,23 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
     };
   };
   const baseline = { B1: summarize(b1), B2: summarize(b2) };
-  // Official extractors must preserve the complete U1-U50 and U1-U60 sequences.
-  console.log('INDONESIAN_CURRICULUM_BASELINE=' + JSON.stringify(baseline));
-  assert.equal(baseline.B1.counts.units, 50);
-  assert.equal(baseline.B2.counts.units, 60);
-  assert.deepEqual(baseline.B1.unitIds, Array.from({ length: 50 }, (_, index) => 'b1_u' + (index + 1)));
-  assert.deepEqual(baseline.B2.unitIds, Array.from({ length: 60 }, (_, index) => 'b2_u' + (index + 1)));
+  // Pin the canonical inline source before extraction; any content drift must be reviewed.
+  assert.deepEqual(baseline.B1, {
+    sha256: '08399aca0a3da4cf7bf76df250ac7394694fdc07c27324523e864b97afa44510',
+    canonicalJsonBytes: 448433,
+    counts: { units: 50, lessons: 250, exercises: 1022, vocabulary: 241 },
+    uniqueVocabularyIds: 224,
+    translateEsIdExercises: 229,
+    exerciseTypes: { mc: 258, translate_es_id: 229, listen: 164, write: 201, order: 170 },
+    unitIds: Array.from({ length: 50 }, (_, index) => 'b1_u' + (index + 1))
+  });
+  assert.deepEqual(baseline.B2, {
+    sha256: '992b9a4ccfa4f21da79f7480ac46e781e02923b9d7781e47af4b39fa71739a1b',
+    canonicalJsonBytes: 562544,
+    counts: { units: 60, lessons: 300, exercises: 990, vocabulary: 74 },
+    uniqueVocabularyIds: 70,
+    translateEsIdExercises: 256,
+    exerciseTypes: { mc: 335, translate_es_id: 256, order: 199, listen: 39, write: 117, fill: 44 },
+    unitIds: Array.from({ length: 60 }, (_, index) => 'b2_u' + (index + 1))
+  });
 });

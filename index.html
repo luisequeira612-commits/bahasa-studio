@@ -621,6 +621,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 <script src="./audio-engine.js"></script>
 <script src="./pronunciation-engine.js"></script>
 <script src="./course-route-view.js"></script>
+    <script src="./navigation-pills-view.js"></script>
     <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -19526,37 +19527,7 @@ Requisitos:
             },
             toggleTheme() { document.body.classList.toggle('dark-mode'); try { localStorage.setItem('bs_dark', document.body.classList.contains('dark-mode') ? '1' : '0'); } catch (e) {} },
             syncNavigationPills() {
-                document.querySelectorAll('.nav-bottom .nav-btn').forEach(button => {
-                    let pill = button.querySelector('.nav-pill-content');
-                    if (!pill) {
-                        pill = document.createElement('span');
-                        pill.className = 'nav-pill-content';
-                        while (button.firstChild) pill.appendChild(button.firstChild);
-                        button.appendChild(pill);
-                    }
-                    const active = button.classList.contains('active');
-                    Object.assign(button.style, {
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        height: '100%', minHeight: '44px', padding: '0'
-                    });
-                    Object.assign(pill.style, {
-                        display: 'flex', flexDirection: 'column', alignItems: 'center',
-                        justifyContent: 'center', gap: '3px', width: 'calc(100% - 10px)',
-                        maxWidth: '104px', minHeight: '48px', padding: '5px 8px',
-                        boxSizing: 'border-box', borderRadius: '16px',
-                        background: active ? '#E6F1FB' : 'transparent',
-                        color: active ? '#004A91' : ''
-                    });
-                    const icon = pill.querySelector('svg');
-                    if (icon) Object.assign(icon.style, {
-                        width: '21px', height: '21px', padding: '0',
-                        background: 'transparent', borderRadius: '0',
-                        boxSizing: 'border-box', color: active ? '#004A91' : '',
-                        stroke: 'currentColor'
-                    });
-                    const label = pill.querySelector('span');
-                    if (label) label.style.lineHeight = '1.1';
-                });
+                return window.NavigationPillsView.render(document);
             },
             updateTopbarChipSpacing() {
                 const metrics = document.querySelector('.topbar-metrics');

@@ -27,8 +27,9 @@ test('phase four section banner, chips and active tab preserve readable contrast
   assert.ok(contrast('#004A91', '#E6F1FB') >= 4.5, 'active navigation pill text must meet AA on the Phase 5B blue tint');
   const html = await read('index.html');
   assert.match(html, /\.unit-path-section-banner\s*\{[^}]*background:#004E9A !important[^}]*color:#ffffff/s);
-  assert.match(html, /background: active \? '#E6F1FB' : 'transparent'/);
-  assert.match(html, /color: active \? '#004A91' : ''/);
+  const navigationView = await read('navigation-pills-view.js');
+  assert.match(navigationView, /background: active \? '#E6F1FB' : 'transparent'/);
+  assert.match(navigationView, /color: active \? '#004A91' : ''/);
   assert.match(html, /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
 });
 
@@ -144,11 +145,12 @@ test('topbar uses the approved Guardi mascot mark and flame SVG; navigation pill
   assert.match(header, /class="brand-mark"/);
   assert.match(header, /width="32" height="34"/);
   assert.match(header, /M12 22c-4\.1 0-7-2\.8/);
-  assert.match(html, /nav-pill-content/);
-  assert.match(html, /background: active \? '#E6F1FB' : 'transparent'/);
-  assert.match(html, /color: active \? '#004A91' : ''/);
-  assert.match(html, /height: '100%'/);
-  assert.match(html, /padding: '0'/);
+  const navigationView = await read('navigation-pills-view.js');
+  assert.match(navigationView, /nav-pill-content/);
+  assert.match(navigationView, /background: active \? '#E6F1FB' : 'transparent'/);
+  assert.match(navigationView, /color: active \? '#004A91' : ''/);
+  assert.match(navigationView, /height: '100%'/);
+  assert.match(navigationView, /padding: '0'/);
   assert.match(html, /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
 });
 

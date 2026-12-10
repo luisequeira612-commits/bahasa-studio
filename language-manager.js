@@ -14,7 +14,7 @@
         ru: Object.freeze({ code: 'ru', locale: 'ru-RU', name: 'Ruso', flag: '🇷🇺', writingSystem: 'cyrillic', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ru_RU-ruslan-medium', repository: 'rhasspy/piper-voices', modelPath: 'ru/ru_RU/ruslan/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Russian Ruslan voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioPath: './audio/ru/', curriculum: Object.freeze({}), available: false }),
         ja: Object.freeze({ code: 'ja', locale: 'ja-JP', name: 'Japonés', flag: '🇯🇵', writingSystem: 'japanese', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ja_JP-hi_fi_captain-medium', repository: 'rhasspy/piper-voices', modelPath: 'ja/ja_JP/hi_fi_captain/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Japanese Hi-Fi Captain voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ja/', curriculum: Object.freeze({}), available: false }),
         ko: Object.freeze({ code: 'ko', locale: 'ko-KR', name: 'Coreano', flag: '🇰🇷', writingSystem: 'hangul', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ko_KR-kss-medium', repository: 'rhasspy/piper-voices', modelPath: 'ko/ko_KR/kss/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Korean KSS voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ko/', curriculum: Object.freeze({}), available: false }),
-        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'recorded', piper: Object.freeze({ engine: 'piper', model: 'id_ID-news_tts-medium', repository: 'rhasspy/piper-voices', modelPath: 'id/id_ID/news_tts/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Indonesian news_tts voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'configured', audioPath: './audio/id/', audioMode: 'recorded', testPhrase: 'Selamat pagi!', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), available: true })
+        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'recorded', piper: Object.freeze({ engine: 'piper', model: 'id_ID-news_tts-medium', repository: 'rhasspy/piper-voices', modelPath: 'id/id_ID/news_tts/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Indonesian news_tts voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'configured', audioPath: './audio/id/', audioMode: 'recorded', testPhrase: 'Selamat pagi!', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), initialLevels: Object.freeze(['A1', 'A2']), available: true })
     });;
     /**
      * Validate one language registry entry without requiring every CEFR level to exist.
@@ -61,6 +61,14 @@
             for (const [level, path] of Object.entries(curriculum)) {
                 if (!['A1', 'A2', 'B1', 'B2'].includes(level)) errors.push('curriculum_level_invalid:' + level);
                 if (typeof path !== 'string' || !path.startsWith('./') || path.includes('..')) errors.push('curriculum_path_invalid:' + level);
+            }
+            if (config.initialLevels !== undefined) {
+                if (!Array.isArray(config.initialLevels) || config.initialLevels.length === 0 ||
+                    config.initialLevels.some(level => !['A1', 'A2', 'B1', 'B2'].includes(level)) ||
+                    new Set(config.initialLevels).size !== config.initialLevels.length ||
+                    config.initialLevels.some(level => !Object.prototype.hasOwnProperty.call(curriculum, level))) {
+                    errors.push('initialLevels_invalid');
+                }
             }
             if (config.available === true && Object.keys(curriculum).length === 0) errors.push('available_without_curriculum');
         }

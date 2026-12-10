@@ -362,22 +362,28 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
       const active=document.querySelector('.nav-btn.active');
       const bannerStyle=getComputedStyle(banner);
       const chipStyle=getComputedStyle(chip);
+      const topbarBackground=getComputedStyle(document.querySelector('.app-topbar')).backgroundColor;
+      const effectiveChipBackground=style => style.backgroundColor === 'rgba(0, 0, 0, 0)'
+        ? topbarBackground
+        : style.backgroundColor;
+      const chipBackground=effectiveChipBackground(chipStyle);
       const pill=active.querySelector('.nav-pill-content');
       const pillStyle=getComputedStyle(pill);
       const result={
         banner:ratio(bannerStyle.color,bannerStyle.backgroundColor),
-        chip:ratio(chipStyle.color,chipStyle.backgroundColor),
+        chip:ratio(chipStyle.color,chipBackground),
         activePill:ratio(pillStyle.color,pillStyle.backgroundColor),
         activeIcon:ratio(getComputedStyle(pill.querySelector('svg')).color,pillStyle.backgroundColor),
         navHeight:active.getBoundingClientRect().height,
         navHeights:[...document.querySelectorAll('.nav-btn')].map(button => button.getBoundingClientRect().height),
-        chipIcon:ratio(getComputedStyle(chip.querySelector('svg')).color,chipStyle.backgroundColor),
+        chipIcon:ratio(getComputedStyle(chip.querySelector('svg')).color,chipBackground),
         chipGap:getComputedStyle(document.querySelector('.topbar-metrics')).gap
       };
       document.body.classList.add('dark-mode');
       const darkChip=getComputedStyle(chip);
-      result.darkChip=ratio(darkChip.color,darkChip.backgroundColor);
-      result.darkChipIcon=ratio(getComputedStyle(chip.querySelector('svg')).color,darkChip.backgroundColor);
+      const darkChipBackground=effectiveChipBackground(darkChip);
+      result.darkChip=ratio(darkChip.color,darkChipBackground);
+      result.darkChipIcon=ratio(getComputedStyle(chip.querySelector('svg')).color,darkChipBackground);
       document.body.classList.remove('dark-mode');
       return result;
     });

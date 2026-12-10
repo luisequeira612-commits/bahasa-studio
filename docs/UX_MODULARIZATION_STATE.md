@@ -2141,3 +2141,13 @@ Orden:
 7. Microtarea 131: topbar 320/360/375 px y claridad ruta → unidad → lección.
 
 Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, validador, regresión, typecheck, E2E, backup/restore y offline; medición de bytes HTML y red en cold start. No alterar audio ni caché de audio sin evidencia.
+
+## Actualización de continuidad — microtarea 126 (10 dic 2026)
+
+- La extracción de storage-status-view.js ya está integrada en main (commit bd7f5098b6192262647eb4fce391dcef3fb5dd8c). Módulo, entrypoint, Service Worker, prueba unitaria y workflow ya están presentes en main.
+- PR #1286 y #1287 se cerraron sin merge; PR #1289 se cerró porque su rama repetía el contenido ya incorporado a main y tenía historial divergente.
+- PR #1290 contiene solo un guardrail adicional en tests/regression.test.cjs para preservar el wrapper de App, sus call sites y la separación de responsabilidades del módulo.
+- Las pruebas unitarias existentes cubren conteos 0/1/3, host ausente y delegación de App. El guardrail adicional no cambia runtime.
+- Próxima prioridad tras validar #1290: microtarea 127, externalización mecánica de Indonesian B1/B2 con lazy loading real, snapshots/hashes y preservación offline/progreso/SRS. No iniciar otra extracción visual menor.
+
+**Fases:** Fase 2 — microtarea 126 integrada en main; guardrail adicional en PR #1290. Fase 3 — revisión UX móvil pendiente. Fase 4 — rendimiento cold start y validación offline en curso.

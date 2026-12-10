@@ -1565,3 +1565,11 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - App-shell `v3.8.174`; `AUDIO_CACHE_NAME` no cambia. Sin modificación de audio ni currículo.
 - CI pendiente; no fusionar hasta regresión, typecheck, E2E, preview y Offline quality reports verdes.
 - Fase activa: Fase 2 modularización estructural, microtarea 121 en implementación/validación.
+
+### Seguimiento de CI — microtarea 121 (10 dic 2026)
+
+- Primera regresión del HEAD inicial de #1274: 896/908 pruebas aprobadas; 12 fallos únicamente por aserciones de caché obsoletas (`v3.8.173`).
+- Causa aislada en 12 guardrails: seis bloques A2, cuatro bloques B2 y dos bloques U19-U24. Se actualizaron para comprobar `v3.8.174`, coherente con `service-worker.js`.
+- HEAD corregido: `f2b38e64d015ec285e6a39377c090855cd4d7ad0`. Verificación por lectura de los 12 archivos: todos comprueban `v3.8.174`; no quedan referencias antiguas en esos guardrails.
+- Type checks y Offline quality reports pasaron en el HEAD anterior. Falta ejecutar regresión y E2E sobre el HEAD corregido; no fusionar #1274 hasta disponer de CI verde en el HEAD definitivo.
+- `AUDIO_CACHE_NAME` sigue siendo `guardi-audio-v2`; no se cambió audio, currículo ni comportamiento didáctico.

@@ -49,6 +49,8 @@ test('Indonesian and the complete Brazilian Portuguese curriculum are selectable
     const { api } = createManager();
     assert.equal(await api.init(), 'id');
     assert.equal(api.isAvailable('id'), true);
+    assert.deepEqual(Array.from(api.getLanguage('id').initialLevels), ['A1', 'A2']);
+    assert.equal(api.getLanguage('pt-BR').initialLevels, undefined);
     assert.equal(api.isAvailable('pt-BR'), true);
     await api.setActiveLanguage('pt-BR');
     assert.equal(api.getActiveLanguage(), 'pt-BR');

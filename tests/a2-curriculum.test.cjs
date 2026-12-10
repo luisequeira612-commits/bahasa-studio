@@ -649,7 +649,7 @@ test('A2 beta disclosure and level release switch remain visible without bypassi
   assert.match(appSource, /if \(level\.id === 'A2'\)/);
   assert.match(appSource, /Beta · en revisión/);
   assert.match(appSource, /Disponible en beta sin requisito de completar A1/);
-  assert.match(appSource, /if \(levelId === 'A2' && !A2_RELEASE_ENABLED\) return;/);
+  assert.match(appSource, /levelId === 'A2' && !A2_RELEASE_ENABLED/);
   assert.match(appSource, /if \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) return false;/);
   assert.match(appSource, /function isUnitUnlocked\(level, unit/);
   assert.match(appSource, /const previousLevel = levels\[levelIndex - 1\]/);

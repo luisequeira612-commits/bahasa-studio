@@ -103,6 +103,8 @@ jobs:
         run: node --test tests/learning-screen-phase-4.e2e.test.cjs
       - name: Run navigation pills view tests
         run: node --test tests/navigation-pills-view.test.cjs
+      - name: Run current unit jump view tests
+        run: node --test tests/current-unit-jump-view.test.cjs
       - name: Run collapsible learning path browser tests
         run: node --test tests/learning-path-collapsible-sections.e2e.test.cjs
       - name: Upload phase 4 mobile screenshots
@@ -379,6 +381,7 @@ jobs:
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js
+            current-unit-jump-view.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

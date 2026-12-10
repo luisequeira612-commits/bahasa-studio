@@ -1415,3 +1415,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Microtarea 102 / PR #1253:** regresión detectó un segundo test estructural que buscaba el guardrail de liberación A2 solo en `index.html`; la lógica vive ahora en `course-route-view.js`. Se actualizó `tests/a2-curriculum.test.cjs` para inspeccionar ambas fuentes y mantener intactas las aserciones de A2 beta, release flag y progresión secuencial. Commit: `fd0ff7968d02b7b537b151e82784a9e962183a2f`. CI del nuevo HEAD pendiente; no fusionar hasta checks completos.
+
+
+- **Microtarea 103 / PR #1253:** CI del HEAD `275b99c662d759d9e6c544e9f682be7bc5824efb`: JavaScript type checks success; Offline quality reports success; regresión 34/35, con un fallo en `tests/b1-curriculum-readiness.test.cjs` porque el aviso de B2 incompleto ya se renderiza desde `course-route-view.js`, no desde `index.html`. Se adaptó únicamente la fuente del guardrail, preservando la condición exacta y los tests de desbloqueo secuencial. Commit `bf4b6e730e8d32d4c2801c0b6e8d1c16c6693f17`. CI del nuevo HEAD pendiente; #1253 sigue abierta y no se fusiona.

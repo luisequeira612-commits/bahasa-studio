@@ -1,12 +1,10 @@
-## 2026-12-10 — Continuidad Guardi: microtarea 116 integrada y 117 iniciada
+## 2026-12-10 — Guardi: estado de ejecución tras la auditoría de selector de nivel
 
-- Microtarea 116: PR #1264 fusionada por squash en `217090d378f90060bdaacd525b309b27214694a2`; regresión completa, typecheck y calidad offline aprobados. También pasaron Phase 5B, E2E real y empaquetado de preview.
-- Microtarea 117: rama `refactor/extract-learning-level-sheet-20261210`, basada en el nuevo `main`. Extraer solo la presentación DOM del selector de niveles a `learning-level-sheet.js`.
-- Contrato: App conserva `getLearningLevelProgress`, `selectedLearningLevel`, bloqueo A2 mediante `A2_RELEASE_ENABLED` y callback `selectLearningLevel`; módulo nuevo solo crea filas y atributos de presentación.
-- Preservar A1/A2/B1/B2, progreso singular/plural, clase selected, `aria-current`, botón táctil y estado disabled. Usar `textContent` en vez de interpolar HTML.
-- Añadir pruebas unitarias, guardrail de integración, precache offline, preview, bump app-shell `v3.8.171` a `v3.8.172`; no tocar `AUDIO_CACHE_NAME` ni contenidos curriculares/audio.
-- Pendiente: validar CI completa, revisar diff y fusionar #117 solo con todos los checks verdes.
-- Usuario autorizó fusión autónoma tras validación; mantener las tareas y decisiones registradas en estos documentos.
+- La PR #1266 fusionó la auditoría de solo lectura de microtarea 117; la extracción real del selector de nivel corresponde a microtarea 118.
+- Microtarea 118: implementación en PR #1265, rama `refactor/extract-learning-level-sheet-20261210`, basada en #1264 y actualizada para incorporar el nuevo registro de auditoría de #1266.
+- Se extrae la presentación DOM a `learning-level-sheet.js`; App mantiene cálculo de progreso, nivel activo, bloqueo A2 y selección.
+- App-shell cache avanza a `v3.8.172`; caché de audio intacta. Guardrails PT-BR actualizados solo en sus expectativas de versión.
+- Pendiente CI completa y revisión final de PR #1265. No fusionar hasta que regresión, typecheck, E2E, preview y calidad offline estén verdes.
 
 ## 2026-12-10 — Guardi: continuidad de UX y modularización
 
@@ -1488,3 +1486,14 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Se actualizan exclusivamente las expectativas de versión a `v3.8.171`; se mantienen las aserciones de los assets y bloques curriculares. No se altera currículo, contenido, runtime ni audio.
 - La primera corrección había actualizado el nombre del test A2 U13-U15, pero no su regex; esta segunda corrección alinea esa aserción y los once guardrails adicionales detectados por la ejecución completa.
 - Repetir la regresión completa en el HEAD resultante; no fusionar hasta obtener todos los checks requeridos en verde.
+
+
+## Continuidad Guardi — modularización y UX (10 dic 2026, actualización)
+
+- PR #1248 integrada: secciones plegables accesibles del Path. Merge `a5af7c141f3f75a95b6a4037c7e7ea761c9e1850`; regresión y type checks SUCCESS.
+- PR #1264 integrada: extracción del selector de idioma a `study-language-sheet.js`. Main en `217090d378f90060bdaacd525b309b27214694a2`; CI post-merge de regresión, type checks y Offline quality reports SUCCESS.
+- PR #1263 dejó documentada la auditoría de #1264. Consulta actual: cero PR abiertas.
+- La comparación manual TTS EN/IT/FR tuvo ejecuciones fallidas independientes; no confundirlas con la CI de las extracciones UX ni cambiar audio sin una tarea específica.
+- Fase activa: Fase 2, modularización incremental de UI en `index.html`; UX móvil P0/P1 acordada ya implementada en varias microtareas. Fase 4, validación global/rendimiento/preparación Guardi 1.0, sigue pendiente.
+- Microtarea 117: auditoría de solo lectura del selector de nivel completada. Siguiente microtarea 118: extraer `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, preservando cálculo/selección en App, contratos ARIA, CSS y funcionamiento offline. Detalles y archivos afectados en `docs/UX_MODULARIZATION_STATE.md`.
+- No renombrar el repositorio todavía; no modificar currículos, motores, audio, IndexedDB ni backup en esta extracción.

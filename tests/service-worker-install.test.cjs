@@ -82,6 +82,7 @@ test('precarga el popup de significado para disponibilidad offline', () => {
 test('precarga el selector de idioma para disponibilidad offline', () => {
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./study-language-sheet.js'));
+    assert.ok(worker.assets.includes('./learning-level-sheet.js'));
 });
 
 test('precarga el índice y los metadatos de la biblioteca de audio', () => {

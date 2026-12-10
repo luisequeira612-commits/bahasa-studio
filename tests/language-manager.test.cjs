@@ -141,3 +141,16 @@ test('main learning screen exposes the catalog in an accessible language sheet',
     assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
     assert.match(routeViewSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
 });
+
+
+test('learning level selector delegates DOM rendering to its isolated module', () => {
+    const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const moduleSource = fs.readFileSync(path.join(__dirname, '..', 'learning-level-sheet.js'), 'utf8');
+    assert.match(indexSource, /window\.renderLearningLevelSheetView\(\{/);
+    assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
+    assert.match(indexSource, /disabled: level\.id === 'A2' && !A2_RELEASE_ENABLED/);
+    assert.match(indexSource, /onSelect: levelId => this\.selectLearningLevel\(levelId\)/);
+    assert.match(indexSource, /learning-level-sheet\.js/);
+    assert.match(moduleSource, /learning-level-sheet-row/);
+    assert.match(moduleSource, /aria-current/);
+});

@@ -19894,20 +19894,19 @@ Requisitos:
                     languageLabel.textContent = STUDY_LANGUAGE_LABEL;
                     languageLabel.setAttribute('aria-label', 'Idioma: ' + STUDY_LANGUAGE_LABEL);
                 }
-                const content = document.getElementById('learningLevelSheetContent');
-                if (!content) return;
-                content.replaceChildren();
-                CourseData.levels.forEach(level => {
-                    const progress = this.getLearningLevelProgress(level);
-                    const row = document.createElement('button');
-                    row.type = 'button';
-                    row.className = 'learning-level-sheet-row' + (level.id === this.selectedLearningLevel ? ' selected' : '');
-                    row.setAttribute('aria-current', level.id === this.selectedLearningLevel ? 'true' : 'false');
-                    row.disabled = level.id === 'A2' && !A2_RELEASE_ENABLED;
-                    const progressLabel = progress.completed + ' de ' + progress.total + ' ' + (progress.total === 1 ? 'unidad' : 'unidades');
-                    row.innerHTML = '<span><strong>' + App.escapeHtml(level.id) + '</strong><small>' + progressLabel + '</small></span><span class="learning-level-sheet-check" aria-hidden="true">' + (level.id === this.selectedLearningLevel ? '✓' : '') + '</span>';
-                    row.addEventListener('click', () => this.selectLearningLevel(level.id));
-                    content.appendChild(row);
+                window.renderLearningLevelSheetView({
+                    content: document.getElementById('learningLevelSheetContent'),
+                    levels: CourseData.levels.map(level => {
+                        const progress = this.getLearningLevelProgress(level);
+                        return {
+                            id: level.id,
+                            completed: progress.completed,
+                            total: progress.total,
+                            selected: level.id === this.selectedLearningLevel,
+                            disabled: level.id === 'A2' && !A2_RELEASE_ENABLED
+                        };
+                    }),
+                    onSelect: levelId => this.selectLearningLevel(levelId)
                 });
             },
             openLearningLevelSheet() {
@@ -20712,6 +20711,7 @@ Requisitos:
     <script src="./study-history.js"></script>
     <script src="./study-history-view.js"></script>
     <script src="./study-language-sheet.js"></script>
+    <script src="./learning-level-sheet.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>

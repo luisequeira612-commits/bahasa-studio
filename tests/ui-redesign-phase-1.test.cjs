@@ -55,8 +55,10 @@ test('learning route exposes compact access buttons for the three original tool 
 test('compact level button opens a sheet for all course levels and defaults from current progress', () => {
     assert.match(html, /id="learningLevelTrigger"[^>]*aria-haspopup="dialog"[^>]*aria-controls="learningLevelSheetOverlay"/);
     assert.match(html, /id="learningLevelSheetOverlay"/);
-    assert.match(html, /CourseData\.levels\.forEach\(level =>/);
-    assert.match(html, /className = 'learning-level-sheet-row'/);
+    const levelSheetSource = fs.readFileSync(path.join(root, 'learning-level-sheet.js'), 'utf8');
+    assert.match(html, /CourseData\.levels\.map\(level =>/);
+    assert.match(levelSheetSource, /learning-level-sheet-row/);
+    assert.match(levelSheetSource, /aria-current/);
     assert.match(html, /selectedLearningLevel = getCurrentLearningLevelId\(\)/);
     assert.match(html, /\.level-progress-trigger\s*\{[^}]*min-width:78px[^}]*min-height:44px/);
     assert.match(html, /const A2_RELEASE_ENABLED = true/);

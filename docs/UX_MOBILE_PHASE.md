@@ -26,7 +26,7 @@
 6. La regresión E2E de pantalla de aprendizaje pasa sin eliminar guardrails existentes.
 
 ### Siguientes microtareas
-- 109: reducir competencia visual de racha/XP sin ocultar su información accesible. (implementación preparada en PR; pendiente CI)
+- 109: reducir competencia visual de racha/XP sin ocultar su información accesible. (completada y fusionada en PR #1258)
 - 110: ajustar jerarquía del anillo de progreso; mantenerlo como indicador secundario y aclarar el estado 0%.
 - 111: revisar estados de usuario nuevo/progreso cero.
 - 112: ejecutar responsive y accesibilidad en anchos compactos y normales.
@@ -35,7 +35,7 @@
 
 ## Microtarea 109 — indicadores de racha y XP secundarios
 
-**Estado: implementación en PR #1258; type checks aprobados y corrección de una aserción de contraste pendiente de nueva regresión.**
+**Estado: completada y fusionada en PR #1258; type checks y regresión E2E aprobados.**
 
 - En anchos de hasta 420 px, los indicadores dejan de usar la apariencia de píldoras rellenas y pasan a una presentación transparente, sin borde ni sombra.
 - Se reduce moderadamente el tamaño y peso tipográfico y se atenúa el color de los iconos; los valores siguen visibles y conservan contraste legible.
@@ -46,3 +46,16 @@
 
 ### Regla de seguridad
 Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso, XP, racha, niveles o persistencia.
+
+
+## Microtarea 110 — anillo de progreso y estado 0%
+
+**Estado: implementación preparada en rama `ux/mobile-progress-ring-zero-state-20261210`; pendiente CI.**
+
+- Se conserva el anillo circular, su tamaño de 28 px y el porcentaje central.
+- El estado 0% usa una pista gris clara y el porcentaje en gris secundario; no muestra un segmento azul que pueda sugerir progreso inexistente.
+- Cuando el porcentaje es mayor que cero, el segmento de progreso conserva el azul de marca y el resto usa una pista gris clara.
+- La clase visual `is-empty` se deriva del porcentaje ya calculado por `renderCourseRouteView()`; no se modifican cálculos, datos, niveles ni persistencia.
+- E2E verifica 0%, estilo neutral, dimensiones, etiquetas accesibles y ausencia de overflow a 360, 390, 412 y 768 px.
+- Se mantiene el objetivo táctil del botón de nivel y su selector.
+

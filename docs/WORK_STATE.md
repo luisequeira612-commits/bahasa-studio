@@ -1,3 +1,13 @@
+## 2026-12-10 — Guardi: continuidad de UX y modularización
+
+- Fase 3 UX móvil: microtareas 108–115 completadas; jerarquía de idioma, chips racha/XP, anillo 0%, responsive/accesibilidad y limpieza de cascada CSS están integrados en #1257–#1263.
+- Fase 2 modularización incremental: continúan las extracciones pequeñas; `course-route-view.js` y `study-history-view.js` están integrados. No declarar terminada la modularización global de `index.html`.
+- Microtarea 115 auditó `App.renderStudyLanguageSheet()` y delimitó una extracción mecánica de presentación, manteniendo en App el cálculo del progreso y el cambio de idioma.
+- Microtarea 116: extracción de la vista a `study-language-sheet.js`, rama `refactor/extract-study-language-sheet-20261210`; pendiente CI y revisión. Debe conservar IDs/ARIA, selección a través de `App.setStudyLanguage()`, disponibilidad offline y preview. Cache app-shell pasa a `v3.8.171`; no cambiar caché de audio.
+- PR abiertas: 0 al inicio de esta tarea; #1263 ya fusionada. Reconsultar antes de cada modificación compartida.
+- Límites permanentes: no tocar cursos, currículos, audio, IndexedDB v1, backup JSON v3 ni motores de aprendizaje dentro de estas microtareas UX. No añadir dependencias/frameworks/backend.
+- El usuario autorizó fusionar o cerrar PR cuando la revisión técnica y todos los checks lo justifiquen, sin pedir autorización adicional. Mantener microtareas y decisiones documentadas.
+
 ## 2026-12-04 — Publicación italiano/francés confirmada; estado vigente de Guardi
 
 - `main` integra PR [#1205](https://github.com/luisequeira612-commits/bahasa-studio/pull/1205), commit `5eb758abad5ad35e4f736ddc384f86a6c0c9e55d`. Italiano y francés están habilitados en A1–B2, con audio pregenerado incluido; el usuario confirmó que ambos aparecen en la aplicación.

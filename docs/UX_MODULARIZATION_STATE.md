@@ -1710,25 +1710,25 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 **Estado: #1253 figura fusionada; auditoría de topbar iniciada en solo lectura. Sin cambios de runtime.**
 
 #### PR #1253 — extracción de la ruta del curso
-- GitHub devuelve la PR #1253 (\`refactor: extract learning course route renderer\`) como cerrada y fusionada.
-- La extracción de \`App.renderCourseRoute()\` a \`course-route-view.js\` queda integrada según el estado de la PR.
-- Precaución de validación: el último SHA de trabajo anotado en la microtarea 105 (\`786c7dc70fb6eb10b5c739c3a646503ab89acbc9\`) tiene typecheck SUCCESS, pero su ejecución de Regression tests terminó FAILURE. No se debe presentar ese SHA como validación final de merge; falta identificar el HEAD exacto fusionado y sus checks asociados antes de afirmar CI verde.
+- GitHub devuelve la PR #1253 (`refactor: extract learning course route renderer`) como cerrada y fusionada.
+- La extracción de `App.renderCourseRoute()` a `course-route-view.js` queda integrada según el estado de la PR.
+- Precaución de validación: el último SHA de trabajo anotado en la microtarea 105 (`786c7dc70fb6eb10b5c739c3a646503ab89acbc9`) tiene typecheck SUCCESS, pero su ejecución de Regression tests terminó FAILURE. No se debe presentar ese SHA como validación final de merge; falta identificar el HEAD exacto fusionado y sus checks asociados antes de afirmar CI verde.
 - La consulta de PR abiertas no devolvió resultados en esta sesión; repetir la comprobación antes de cualquier cambio que pueda solaparse.
 
 #### Auditoría inicial del siguiente bloque — topbar
-- HEAD de \`index.html\` inspeccionado: blob \`1dc32aeea3d9565427a871c7657ed6774c32e730\`; archivo de aproximadamente 1.94 MB.
-- La topbar continúa dentro de \`index.html\`. El marcado contiene marca Guardi, chips de racha y XP, selector de idioma y selector de nivel.
-- Métodos actuales de presentación dentro de \`App\`:
-  - \`updateTopbarChipSpacing()\` (aprox. línea 19527): ajusta el gap según \`matchMedia('(max-width: 380px)')\`, llama a \`applyTopbarChipLabels()\` y también reduce la marca a 22×22 px. Este último efecto contradice el contrato visual documentado de 32×34 px y debe tratarse como hallazgo, no perpetuarse en una extracción.
-  - \`applyTopbarChipLabels()\` (aprox. línea 19538): acorta etiquetas en móvil y actualiza \`title\`/ARIA; no calcula racha ni XP.
-  - \`renderStudyLanguageSelector()\` (aprox. línea 19659): actualiza bandera y etiqueta accesible desde \`LanguageManager\`; por ahora mantenerlo en \`App\`, porque forma parte de la sincronización del idioma activo.
+- HEAD de `index.html` inspeccionado: blob `1dc32aeea3d9565427a871c7657ed6774c32e730`; archivo de aproximadamente 1.94 MB.
+- La topbar continúa dentro de `index.html`. El marcado contiene marca Guardi, chips de racha y XP, selector de idioma y selector de nivel.
+- Métodos actuales de presentación dentro de `App`:
+  - `updateTopbarChipSpacing()` (aprox. línea 19527): ajusta el gap según `matchMedia('(max-width: 380px)')`, llama a `applyTopbarChipLabels()` y también reduce la marca a 22×22 px. Este último efecto contradice el contrato visual documentado de 32×34 px y debe tratarse como hallazgo, no perpetuarse en una extracción.
+  - `applyTopbarChipLabels()` (aprox. línea 19538): acorta etiquetas en móvil y actualiza `title`/ARIA; no calcula racha ni XP.
+  - `renderStudyLanguageSelector()` (aprox. línea 19659): actualiza bandera y etiqueta accesible desde `LanguageManager`; por ahora mantenerlo en `App`, porque forma parte de la sincronización del idioma activo.
 - Consumidores/ciclo de vida observados:
-  - \`App.init()\` llama a \`renderStudyLanguageSelector()\`, \`updateUI()\` y después \`updateTopbarChipSpacing()\`.
-  - \`updateStudyDashboard()\` calcula racha/XP y actualiza los nodos de datos; después llama a \`applyTopbarChipLabels()\`.
-  - El cambio de idioma vuelve a llamar a \`renderStudyLanguageSelector()\` y actualiza el dashboard.
-- Límite recomendado para la futura extracción: separar únicamente el comportamiento presentacional responsive de espaciado y etiquetas; dejar cálculos de racha/XP, persistencia, idioma activo, selector de idioma, selector de nivel y renderizado del progreso dentro de sus módulos/contratos actuales. No mover \`App.updateStudyDashboard()\` ni \`App.updateUI()\`.
-- La topbar comparte CSS inline en \`<style id="learning-phase-5b-overrides">\`; esta auditoría no autoriza todavía mover CSS ni modificar el layout. La mejora UX móvil de jerarquía del idioma, chips 0 días / 0/30 XP y anillo de progreso debe conservarse como trabajo separado y verificable.
-- No se modificó \`index.html\`, \`styles.css\`, \`service-worker.js\`, pruebas ni runtime en esta microtarea.
+  - `App.init()` llama a `renderStudyLanguageSelector()`, `updateUI()` y después `updateTopbarChipSpacing()`.
+  - `updateStudyDashboard()` calcula racha/XP y actualiza los nodos de datos; después llama a `applyTopbarChipLabels()`.
+  - El cambio de idioma vuelve a llamar a `renderStudyLanguageSelector()` y actualiza el dashboard.
+- Límite recomendado para la futura extracción: separar únicamente el comportamiento presentacional responsive de espaciado y etiquetas; dejar cálculos de racha/XP, persistencia, idioma activo, selector de idioma, selector de nivel y renderizado del progreso dentro de sus módulos/contratos actuales. No mover `App.updateStudyDashboard()` ni `App.updateUI()`.
+- La topbar comparte CSS inline en `<style id="learning-phase-5b-overrides">`; esta auditoría no autoriza todavía mover CSS ni modificar el layout. La mejora UX móvil de jerarquía del idioma, chips 0 días / 0/30 XP y anillo de progreso debe conservarse como trabajo separado y verificable.
+- No se modificó `index.html`, `styles.css`, `service-worker.js`, pruebas ni runtime en esta microtarea.
 
 #### Siguiente microtarea
 **Microtarea 107 — solo lectura:** inventariar las pruebas y contratos de topbar (responsive a 380 px, marca 32×34, labels/title/ARIA, selector de idioma/nivel, inicio de App y cambios de actividad/idioma), confirmar si existe cobertura E2E móvil y revisar el estado de archivos compartidos/PRs. Después preparar una extracción mínima con límites exactos y lista de archivos; no implementar hasta cerrar ese inventario.

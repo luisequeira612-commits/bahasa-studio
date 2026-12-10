@@ -150,7 +150,7 @@ test('learning level selector delegates DOM rendering to its isolated module', (
     const moduleSource = fs.readFileSync(path.join(__dirname, '..', 'learning-level-sheet.js'), 'utf8');
     assert.match(indexSource, /window\.renderLearningLevelSheetView\(\{/);
     assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
-    assert.match(indexSource, /disabled: level\.id === 'A2' && !A2_RELEASE_ENABLED/);
+    assert.match(indexSource, /disabled: \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) \|\| this\.learningLevelLoads\.has\(level\.id\)/);
     assert.match(indexSource, /onSelect: levelId => this\.selectLearningLevel\(levelId\)/);
     assert.match(indexSource, /learning-level-sheet\.js/);
     assert.match(moduleSource, /learning-level-sheet-row/);

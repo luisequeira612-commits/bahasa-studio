@@ -22,10 +22,11 @@ async function loadCurricula() {
     readFile(new URL('../tap-translation.js', import.meta.url), 'utf8'),
     readFile(new URL('../course-route-view.js', import.meta.url), 'utf8'),
   ]);
+  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);
+  const b2 = loadInlineB2Curriculum(indexSource, a1, a2);
+  // Keep code assertions against index.html while making moved curriculum text visible to source-bound content assertions.
   return {
-    a1, a2, indexSource, tapTranslationSource, courseRouteViewSource,
-    b1: loadInlineB1Curriculum(indexSource, a1, a2),
-    b2: loadInlineB2Curriculum(indexSource, a1, a2),
+    a1, a2, indexSource: indexSource + '\\n' + JSON.stringify({ b1, b2 }), tapTranslationSource, courseRouteViewSource, b1, b2,
   };
 }
 
@@ -139,7 +140,7 @@ test('B2 keeps its development gate while implemented U1 unlocks sequentially af
   assert.notEqual(assessmentStart, -1);
   assert.ok(indexSource.slice(assessmentStart, assessmentStart + 700).includes("level.id === 'B2'"),
     'B2 does not expose a final assessment');
-  const byIdStart = indexSource.indexOf('startUnitById(id, requestedLessonIndex) {');
+  const byIdStart = indexSource.indexOf('async startUnitById(id, requestedLessonIndex) {');
   const startUnitStart = indexSource.indexOf('startUnit(unit, lessonIndex = 0) {');
   assert.ok(indexSource.slice(byIdStart, byIdStart + 700).includes('!isUnitUnlocked(level, unit)'),
     'direct lesson entry must use the derived unit gate');

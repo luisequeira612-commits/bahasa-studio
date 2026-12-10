@@ -362,6 +362,7 @@ jobs:
             conversation-engine.js
             study-activity.js
             study-history.js
+            study-history-view.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

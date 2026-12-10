@@ -1868,3 +1868,28 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Sin cambios en currículo, idiomas, audio, persistencia, IndexedDB, backup, motores ni cálculos.
 
 **Validación pendiente:** regresión completa, type checks, Phase 4/5B, E2E, preview y Offline quality reports en el HEAD final.
+
+
+### Cierre microtarea 118 — selector de nivel (PR #1265, 10 dic 2026)
+
+**Estado: fusionada.**
+
+- PR #1265 fusionada por squash; commit `f32e152e72e52a27480b32041b5842891007a69e`.
+- Regresión completa: 118/118 pasos, SUCCESS. JavaScript type checks: SUCCESS. PR mergeable, sin reviews ni hilos pendientes y base actualizada.
+- La extracción deja el cálculo del progreso, selección, liberación A2 y callback en App; `learning-level-sheet.js` se ocupa de construir la vista. Se preservan ARIA, botones, CSS, precache y pruebas.
+- La consulta inmediata posterior al merge aún no devolvió ejecuciones `push` para el nuevo SHA; comprobar CI post-merge en una consulta posterior. No confundir ese retraso de publicación con un fallo.
+
+### Microtarea 119 — auditoría de App.renderAdaptiveRecommendation() (10 dic 2026)
+
+**Estado: auditoría inicial completada; extracción todavía no iniciada.**
+
+- Candidato: `App.renderAdaptiveRecommendation(input)` en `index.html`; el método se invoca desde el flujo que prepara `dueCount`, `weakWords`, `isolatedWords`, `nextLesson`, `nextAssessment`, `skillLesson`, idioma, estadísticas y XP/objetivo diario.
+- El método actual mezcla cuatro capas: cálculo mediante `AdaptiveLearning.recommend()`, normalización de repasos y selección de habilidad débil; decisiones de visibilidad para los hosts `adaptiveRecommendation`, `adaptiveRecommendationLearn` y `adaptiveLearningRecommendationLearn`; construcción DOM de tarjetas; y acciones asíncronas que invocan SRS, LessonEngine, WritingPractice y ConversationEngine.
+- Frontera recomendada: App conserva todo el cálculo y la orquestación asíncrona de acciones. Un futuro módulo `adaptive-recommendation-view.js` recibe un view-model ya resuelto (estado visible por tarjeta, título, descripción, texto del botón, recuento de repaso, foco/habilidad débil y metadatos de recomendación) y un callback explícito `onAction(action, recommendation)`.
+- El módulo visual no debe leer `AdaptiveLearning`, `App`, `SRSEngine`, `LessonEngine`, `WritingPractice`, `ConversationEngine`, almacenamiento ni estado global. No debe decidir qué recomendación corresponde ni iniciar acciones.
+- Preservar IDs de los tres hosts, condición de visibilidad de cada tarjeta, ilustración vacía de Guardi en la tarjeta general cuando `dueCount === 0`, mensajes de repaso singular/plural, descripción de habilidad débil, `aria-describedby`, botón disabled para acción none y callback de acción.
+- Preservar la semántica de error: al fallar una acción, la capa App registra el error y permite reintentar habilitando el botón; la vista puede recibir el estado disabled/reenable mediante callback o actualización de view-model sin duplicar lógica de negocio.
+- Pruebas: añadir unit tests del módulo para las tres variantes de host, estados ocultos, tarjeta vacía, singular/plural, atributos ARIA, acción none y callback. Mantener las pruebas E2E actuales de flujo de aprendizaje/SRS y adaptar únicamente guardrails estructurales si apuntan al HTML.
+- Integración offline: añadir script al orden de carga, precache del Service Worker y artefacto preview; incrementar solo app-shell cache y no `AUDIO_CACHE_NAME`. Revisar todos los tests que fijan versión de caché.
+- Fuera de alcance: cambiar el algoritmo adaptativo, SRS, XP, estadísticas, currículo, motores, navegación, persistencia, audio o diseño visual.
+- Rama de documentación: `docs/audit-adaptive-recommendation-20261210`; PR docs-only #1267. La implementación de microtarea 119 debe partir del main actualizado en una PR independiente tras cerrar esta auditoría documental.

@@ -1545,3 +1545,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Módulo añadido a script loading, precache offline y preview; `AUDIO_CACHE_NAME` intacta. Tests unitarios del renderer y guardrails estructurales actualizados.
 - PR #1271 fusionada el 10 dic 2026 (merge `693f1f951d4e61260f2d8007f9f8ccec18a08d69`). Regresión completa 119/119, E2E, evaluación, accesibilidad móvil, preview, typecheck y Offline quality reports: SUCCESS.
 - Workflow auxiliar post-merge `compare-tts-en-it-fr.yml` reportó failure sin jobs devueltos por GitHub; queda como incidencia separada para diagnosticar, no como fallo de la validación de #1271.
+
+
+## Guardi — auditoría microtarea 121: diccionario (10 dic 2026)
+
+- Siguiente candidato: extraer solo la construcción DOM de `App.renderDict()` a `dictionary-view.js`; App mantiene idioma activo, adaptación y filtrado.
+- Preservar `dictContainer`, `dictSearch`, idioma/locale, traducciones, ejemplos, pronunciación, escape y refresco tras guardar/eliminar lecciones personalizadas.
+- Añadir tests del renderer, script loading, precache y preview; no modificar audio ni currículo. `AUDIO_CACHE_NAME` intacta.
+- La microtarea 121 es solo auditoría; no hay implementación runtime ni PR de extracción todavía.
+- Incidencia separada: workflow TTS `compare-tts-en-it-fr.yml` falló tras el merge de #1271 con cero jobs expuestos; investigar sin reejecutar generación pesada hasta conocer causa.
+- Fase actual: Fase 2 modularización incremental; microtarea 120 integrada. Próximo paso: implementar extracción acotada del diccionario después de confirmar call sites y contratos de prueba.

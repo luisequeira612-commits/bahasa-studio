@@ -1678,3 +1678,19 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - En PR #1282, CI: Regression y JavaScript type checks en ejecución; Offline quality reports en ejecución al registrar esta actualización. No fusionar hasta CI verde y revisión del diff final.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 124 cerrada; microtarea 125 implementada y en validación. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — cierre PR #1282 y diagnóstico post-merge (10 dic 2026)
+
+### Microtarea 125 — estado actualizado
+
+- PR #1282 está fusionada en `main` mediante squash; merge commit `b469474323c9df18c38fa0fcdb2fc68cca619f9d`. El módulo `current-unit-jump-view.js` ya forma parte de main.
+- Estado de PRs abiertas del repositorio al revisar: 0.
+- Validaciones post-merge asociadas al HEAD: JavaScript type checks SUCCESS; Offline quality reports SUCCESS; Regression tests FAILURE. La ejecución de retry de jobs fallidos fue solicitada y quedó en cola; verificar su resultado antes de cerrar la incidencia.
+- Diagnóstico de Regression: en `tests/learning-screen-phase-4.e2e.test.cjs:643`, la prueba “Learn pending review card fits one compact row and disappears when the queue is empty” falla porque `#adaptiveRecommendationLearn.isVisible()` devuelve false tras llamar `App.renderAdaptiveRecommendation({ dueCount: 18, ... })`. Las otras cinco pruebas de este archivo pasan; los tests de calidad local reportan 908/908 y el conjunto autónomo 21/21.
+- El código de App calcula la visibilidad de esa tarjeta a partir de `AdaptiveLearning.normalizeSrsCount(input.dueCount) > 0` y delega el render a `AdaptiveRecommendationView`. El renderizador consulta `[data-adaptive-recommendation]`, actualiza `host.hidden` y construye el contenido. El host existe dentro de `#view-route`, que es el destino de la navegación “Aprender”.
+- Causa raíz aún no confirmada. Próximo paso: instrumentar/reproducir la prueba aislando disponibilidad de globals, estado del host (`hidden`), estado de `#view-route.active` y errores de consola. No cambiar el renderizador ni debilitar la aserción hasta localizar la causa.
+- El workflow manual de comparación TTS EN/IT/FR también terminó FAILURE en una ejecución independiente; el conector no devolvió jobs para ese run, por lo que su causa no está diagnosticada. No atribuirlo a PR #1282 ni a la extracción de UI.
+- No iniciar otra extracción del frontend hasta cerrar la validación de la tarjeta y revisar el workflow TTS por separado. No tocar audio de producción, Service Worker, caché de audio, IndexedDB ni backups.
+
+**Fase actual:** Fase 2 — modularización incremental; microtarea 125 integrada. Fase 3 — revisión visual UX móvil pendiente de cierre. Fase 4 — validación global en curso, con incidencia E2E pendiente y comparación TTS por diagnosticar.

@@ -2079,3 +2079,15 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Sin cambios en CSS, markup, listeners, ARIA, scroll, currículo, SRS, XP ni persistencia.
 
 **Estado:** microtarea 125 implementada, pendiente de validación CI y merge.
+
+
+## Guardi — microtarea 125 fusionada; validación post-merge pendiente (10 dic 2026)
+
+- PR #1282 fusionada en `main` (merge commit `b469474323c9df18c38fa0fcdb2fc68cca619f9d`). La extracción `current-unit-jump-view.js` está integrada; App conserva el wrapper público y la lógica de scroll.
+- Post-merge: type checks SUCCESS y Offline quality reports SUCCESS; Regression tests FAILURE. En Phase 4 E2E falla una única prueba: tarjeta de repasos Learn oculta con `dueCount: 18`, assertion `isVisible()` en línea 643 de `tests/learning-screen-phase-4.e2e.test.cjs`. Las otras cinco pruebas de ese archivo pasan.
+- La suite de calidad reportó 908/908 y pruebas del loop autónomo 21/21. Se solicitó retry de jobs fallidos; verificar estado y resultado del nuevo intento.
+- No hay evidencia suficiente para atribuir el fallo a la extracción de la unidad actual. La tarjeta está dentro de `#view-route`; App calcula `visible` usando el recuento normalizado y delega en `AdaptiveRecommendationView.render()`, que alterna `host.hidden`. Instrumentar globals, `hidden`, clase activa de la vista y errores de consola antes de corregir.
+- La comparación TTS EN/IT/FR fue una ejecución manual independiente con resultado FAILURE; sin jobs/logs accesibles en la consulta actual. Diagnosticar por separado, sin tocar audios de producción.
+- Mantener congelada la siguiente extracción de App/init hasta resolver la regresión E2E. No reducir el rigor de las aserciones ni modificar CSS/markup por conjetura.
+
+**Fase actual:** Fase 2 — microtarea 125 integrada; próxima extracción en espera de validación. Fase 3 — UX móvil pendiente. Fase 4 — validación global en curso.

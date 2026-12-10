@@ -1987,3 +1987,16 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - HEAD corregido: `f2b38e64d015ec285e6a39377c090855cd4d7ad0`. Los 12 archivos afectados fueron releídos y verificados.
 - Type checks y Offline quality reports fueron SUCCESS en el HEAD previo. Aún falta una ejecución de regresión/E2E en el HEAD corregido; mantener #1274 sin fusionar hasta que todos los checks obligatorios estén verdes.
 - No se modificó `AUDIO_CACHE_NAME`, contenido curricular ni archivos de audio.
+
+
+## Continuidad Guardi — cierre microtarea 121 (10 dic 2026)
+
+- La extracción de la vista del diccionario quedó integrada en `main` mediante PR #1275; PR #1274 fue cerrada como sustituida. No repetir esta extracción.
+- `dictionary-view.js` construye las tarjetas con nodos DOM y `textContent`; App conserva idioma activo, adaptación/filtrado del vocabulario y orquestación de pronunciación. Se mantienen búsqueda, ejemplos, traducciones, locale y refresco tras guardar/eliminar lecciones personalizadas.
+- La rama corregida usa app-shell cache `v3.8.174`; `AUDIO_CACHE_NAME=guardi-audio-v2` permanece intacta. Sin cambios a currículo, audio almacenado, SRS, XP ni persistencia.
+- Corrección de CI: 12 guardrails de caché que aún esperaban `v3.8.173` fueron alineados con `v3.8.174`. En el HEAD corregido, regresión y type checks fueron SUCCESS; Offline quality reports también SUCCESS. La validación PR de #1275 reportó SUCCESS para test y Offline quality reports. Tras el merge, los workflows de regresión y type checks en push fueron SUCCESS.
+- Incidencia separada: `compare-tts-en-it-fr.yml` volvió a terminar en failure sin jobs expuestos, en el push post-merge. No atribuirlo al renderer ni lanzar generación TTS pesada; investigar el trigger, configuración y logs disponibles primero.
+- PR abiertas observadas al cerrar la microtarea: cero.
+- Próximo paso: microtarea 122, auditoría de la siguiente frontera de presentación en `index.html`. Primero inventariar candidatos, consumidores DOM, contratos de tests, carga de scripts, precache y preview; después elegir una extracción pequeña. No mezclar con la incidencia TTS.
+
+**Fase actual:** Fase 2 — modularización incremental. Microtarea 121 completada e integrada. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

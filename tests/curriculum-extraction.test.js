@@ -209,6 +209,7 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
   };
   const baseline = { B1: summarize(b1), B2: summarize(b2) };
   // Official extractors must preserve the complete U1-U50 and U1-U60 sequences.
+  // Run on a fix/* branch to make the baseline output available in CI logs.
   console.log('INDONESIAN_CURRICULUM_BASELINE=' + JSON.stringify(baseline));
   assert.equal(baseline.B1.counts.units, 50);
   assert.equal(baseline.B2.counts.units, 60);

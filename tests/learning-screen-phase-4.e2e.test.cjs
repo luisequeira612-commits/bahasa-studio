@@ -573,6 +573,13 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
 
     for (const width of [360, 390, 412]) {
       await page.setViewportSize({ width, height: 800 });
+      await page.waitForFunction(() => {
+        const compact = window.matchMedia('(max-width: 380px)').matches;
+        const streak = document.getElementById('studyStreakText');
+        const xp = document.getElementById('studyDailyXpText');
+        return streak?.textContent.trim() === (compact ? '0' : '0 días') &&
+          xp?.textContent.trim() === (compact ? '0/30 XP' : 'Meta: 0/30 XP');
+      });
       const metrics = await page.evaluate(() => {
         const streak = document.querySelector('.topbar-streak');
         const xp = document.querySelector('.topbar-xp');

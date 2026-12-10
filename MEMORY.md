@@ -2081,4 +2081,4 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - 10 dic 2026: microtarea 124 de modularización cerrada como auditoría; se aplazó el selector de idioma por escritores compartidos entre App y AudioEngine y se seleccionó `App.updateJumpToCurrentVisibility()` como microtarea 125 (extracción visual aislada a `current-unit-jump-view.js`). Sin cambios de runtime; plan y límites documentados en `docs/WORK_STATE.md` y `docs/UX_MODULARIZATION_STATE.md`.
 
 
-- 10 dic 2026: PR #1280 fusionada tras CI verde (auditoría 124 cerrada). PR #1281 implementa microtarea 125 extrayendo la visibilidad del botón de salto a `current-unit-jump-view.js`; App conserva el wrapper y la lógica de scroll. Cache app-shell `v3.8.176`, audio cache `guardi-audio-v2` sin cambios. CI de #1281 en ejecución.
+- 10 dic 2026: PR #1280 fusionada tras CI verde (auditoría 124 cerrada). PR #1282 implementa microtarea 125 extrayendo la visibilidad del botón de salto a `current-unit-jump-view.js`; App conserva el wrapper y la lógica de scroll. Cache app-shell `v3.8.176`, audio cache `guardi-audio-v2` sin cambios. CI de #1282 en ejecución.

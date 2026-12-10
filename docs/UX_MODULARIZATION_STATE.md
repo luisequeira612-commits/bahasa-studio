@@ -1743,3 +1743,17 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se consultó el endpoint de PR abiertas después de fusionar #1254: no había PR abiertas en ese momento. Volver a comprobar antes de editar archivos compartidos.
 
 **Siguiente microtarea:** especificar el cambio visual móvil con criterios de aceptación concretos y después implementarlo en un diff pequeño, sin cambiar el motor de progreso, datos, navegación ni accesibilidad.
+
+### Microtarea 108 — jerarquía del idioma activo (PR #1257)
+- **Estado:** fusionada en `main`; merge commit `306543ad1ab8d96366eac073a0c58a6e7e6cf722`.
+- La cabecera muestra bandera + nombre activo, sincronizado desde `LanguageManager`; se conserva el diálogo y su etiqueta accesible.
+- En móvil hasta 420 px se prioriza el idioma sobre el texto de marca, conservando el isotipo 32×34 px.
+- Type checks y regresión completa aprobados en el HEAD final `abf74db2eb115e9f4e505fd9e60a41ec8382ac7f`.
+
+### Microtarea 109 — jerarquía secundaria de racha y XP
+- **Estado:** implementación en rama `ux/mobile-quiet-activity-chips-20261210`; PR pendiente de crear y CI pendiente.
+- Hasta 420 px, los chips de racha y XP pasan a fondo transparente, sin borde ni sombra, con tipografía e iconos más discretos; sus valores siguen visibles.
+- Se amplía E2E para comprobar textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px.
+- No se cambian los cálculos ni la fuente de datos de XP/racha, ni la presentación del idioma/nivel fuera de la jerarquía acordada.
+- Siguiente: integrar #109 tras CI y abordar #110 (anillo de progreso y estado 0%).
+

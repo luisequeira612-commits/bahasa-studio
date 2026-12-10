@@ -1439,3 +1439,18 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 - Se añadió la lectura explícita del módulo con `fs.readFileSync(require.resolve('../word-meaning-popup.js'), 'utf8')`; no se cambió el código de producción ni se debilitó la aserción.
 - Commit correctivo: `7f7b720f416a92eb9c1b3fc3b94099fed7587a01`.
 - **Estado:** nueva ejecución de CI pendiente. La PR #1250 permanece en draft y no debe fusionarse hasta que todas las pruebas omitidas por el fallo anterior se ejecuten y pasen, incluidas accesibilidad, interacción móvil, E2E y paquete de vista previa.
+
+
+### Cierre confirmado de microtarea 91 — PR #1250 integrada (10 dic 2026)
+
+**Estado: COMPLETADA Y FUSIONADA.**
+
+- La CI final del commit `57c2ad386a83e473504bedc0a1b261d0106e96c6` terminó con éxito en ambos trabajos: `test` y `Offline quality reports`.
+- Se ejecutaron y aprobaron todos los pasos del job `test`, incluidos regresión, marcado multilingüe, instalación offline, integridad curricular, accesibilidad/interacción móvil, E2E de navegador y empaquetado de vista previa.
+- La revisión de hilos no encontró comentarios pendientes.
+- La PR #1250 se marcó como lista y se integró mediante squash.
+- Commit de merge en `main`: `139076775210990c29c15a6bb773365659cba0be`.
+- La PR #1249 permanece cerrada como duplicada; #1250 queda cerrada como integrada.
+- Se conserva el alcance: extracción del popup de significado a `word-meaning-popup.js`, con precache offline y sin cambios curriculares, audio, IndexedDB o SRS.
+
+**Siguiente paso:** verificar `main` tras la integración y auditar el siguiente límite modular candidato antes de crear otra microtarea. No extraer otro bloque grande sin revisar dependencias y pruebas acopladas.

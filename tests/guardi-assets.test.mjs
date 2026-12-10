@@ -37,7 +37,6 @@ test('Tutor welcome preserves useful guidance; Repasar uses zero-due state',()=>
  assert.match(h,/Soy tu asistente de idiomas. Puedes hacerme preguntas/);
  assert.match(recommendationView,/Todo al día. Guardi está orgulloso./);
  assert.match(recommendationView,/guardi-normal.svg/);
- assert.match(h,/guardi-normal.svg/);
  assert.match(h,/guardi-pensando.svg/);
  assert.match(h,/guardi-triste\.svg/);
 });

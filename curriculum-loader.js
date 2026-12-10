@@ -131,6 +131,38 @@
             }
         }
         for (const unit of published) if (!covered.has(unit)) errors.push('publishedUnit_uncovered:' + unit);
+        if (manifest.unitIndex !== undefined) {
+            if (!Array.isArray(manifest.unitIndex) || manifest.unitIndex.length !== totalUnits) {
+                errors.push('unitIndex_incomplete');
+            } else {
+                const indexed = new Set();
+                for (const unitValue of manifest.unitIndex) {
+                    if (!unitValue || typeof unitValue !== 'object' || Array.isArray(unitValue)) {
+                        errors.push('unitIndex_entry_invalid');
+                        continue;
+                    }
+                    const unit = /** @type {Record<string, unknown>} */ (unitValue);
+                    if (!Number.isInteger(unit.unitNumber) || /** @type {number} */ (unit.unitNumber) < 1 ||
+                        /** @type {number} */ (unit.unitNumber) > totalUnits) errors.push('unitIndex_number_invalid');
+                    else {
+                        if (indexed.has(unit.unitNumber)) errors.push('unitIndex_number_duplicate:' + unit.unitNumber);
+                        indexed.add(/** @type {number} */ (unit.unitNumber));
+                    }
+                    if (typeof unit.id !== 'string' || !unit.id.trim()) errors.push('unitIndex_id_required');
+                    if (typeof unit.title !== 'string' || !unit.title.trim()) errors.push('unitIndex_title_required');
+                    if (!Number.isInteger(unit.lessonCount) || /** @type {number} */ (unit.lessonCount) < 1 ||
+                        /** @type {number} */ (unit.lessonCount) > 20) errors.push('unitIndex_lessonCount_invalid');
+                    if (!Array.isArray(unit.vocab) || /** @type {unknown[]} */ (unit.vocab).some(word =>
+                        !word || typeof word !== 'object' || Array.isArray(word) ||
+                        typeof /** @type {Record<string, unknown>} */ (word).id !== 'string'
+                    )) errors.push('unitIndex_vocab_invalid');
+                }
+                for (const unit of published) if (!indexed.has(unit)) errors.push('unitIndex_uncovered:' + unit);
+            }
+        }
+        if (manifest.dataHash !== undefined && (typeof manifest.dataHash !== 'string' || !/^[a-f0-9]{64}$/i.test(manifest.dataHash))) {
+            errors.push('dataHash_invalid');
+        }
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
 

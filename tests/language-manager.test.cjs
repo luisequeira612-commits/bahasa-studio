@@ -135,5 +135,5 @@ test('main learning screen exposes the catalog in an accessible language sheet',
     assert.match(indexSource, /await LanguageManager\.setActiveLanguage\(code\)/);
     assert.match(indexSource, /window\.location\.reload\(\)/);
     assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
-    assert.match(indexSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
+    assert.match(routeViewSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
 });

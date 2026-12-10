@@ -2181,3 +2181,12 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 6. Actualizar los scripts de auditoría/paquetes y las pruebas que parsean `CourseData`; comparar los objetos extraídos profundamente contra los snapshots antes de fusionar.
 
 **Estado:** auditoría inicial completada; implementación curricular todavía no iniciada. Próximo paso: cerrar el diseño del contrato de metadatos/offline y añadir los snapshots de integridad antes de mover datos.
+
+
+### Addendum de medición y contratos de datos
+- Medición UTF-8 del mismo HEAD: `index.html` = 1,944,659 bytes; bloque B1/B2 = 1,701,307 bytes; B1 = 709,741 bytes; B2 = 991,411 bytes.
+- Los auxiliares mencionados en el reporte inicial no son el cuello de botella por tamaño: `GUIDED_WRITING_CHECKLISTS` = 1,973 bytes, `SYLLABUS` = 2,773 bytes y `LEGACY_SRS_ID_ALIASES` = 277 bytes. Mantenerlos fuera del alcance de la extracción curricular evita dispersar el cambio.
+- `App.validateBackup()` es síncrono y construye `knownIds` a partir de todos los vocabularios de `CourseData.levels`; si B1/B2 ya no están hidratados, las entradas SRS válidas de esos niveles se descartan silenciosamente al restaurar. El nuevo contrato debe validar IDs desde metadatos/manifiestos sin descargar todo el contenido.
+- `SRSEngine.getDueItems()`, `startSession()`, `getUniqueLearningVocabulary()` y `App.updateSrsView()` también necesitan resolver palabras B2 aunque sus ejercicios no estén cargados. Debe definirse un índice de vocabulario compacto o una carga selectiva basada en los IDs SRS pendientes.
+- `buildUnitLessons()` resuelve `vocabIds` y `reviewVocabIds` contra el vocabulario de todos los niveles; la carga por unidad debe conservar un índice de vocabulario para referencias cruzadas. `tap-translation.js` requiere además preservar su fallback síncrono de frases `translate_es_id`.
+- La ruta usa metadatos de cada unidad antes de abrirla (ID, título, orden y estado); un diseño unit-lazy necesita metadatos ligeros y un conteo de lecciones para progreso parcial, y debe hidratar el bloque antes de iniciar la lección.

@@ -1,7 +1,7 @@
 # Continuidad de modularización UX de Guardi
 
 **Actualizado:** 10 de diciembre de 2026  
-**Estado:** auditoría y planificación; no se ha implementado ningún cambio de código.  
+**Estado:** modularización incremental en curso; microtarea 90 preparada en PR draft #1249, pendiente de validación.  
 **Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
 
 ## Objetivo
@@ -56,6 +56,8 @@ La prioridad es mantener la aplicación ligera, móvil-first, gratuita y funcion
 - Microcopy de bloqueos.
 
 ## Primera extracción candidata: topbar
+
+> Nota de continuidad: esta fue la primera propuesta arquitectónica. La prioridad actual cambió después de las auditorías posteriores; la primera extracción implementada es el popup de significado, registrada en la microtarea 90 al final de este documento. No reabrir la topbar sin una decisión nueva.
 
 Propuesta técnica pendiente de implementación:
 

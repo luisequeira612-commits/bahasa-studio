@@ -622,6 +622,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 <script src="./pronunciation-engine.js"></script>
 <script src="./course-route-view.js"></script>
     <script src="./current-unit-jump-view.js"></script>
+    <script src="./storage-status-view.js"></script>
     <script src="./navigation-pills-view.js"></script>
     <script>
 
@@ -19522,9 +19523,7 @@ Requisitos:
             updateStorageStatus() {
                 const local = document.getElementById('localLessonsStatus');
                 if (!local) return;
-                const count = CustomLessons.units.length;
-                local.textContent = `${count} ${count === 1 ? 'lección guardada' : 'lecciones guardadas'}`;
-                local.title = 'Lecciones generadas guardadas en este dispositivo; no indica el estado de la conexión.';
+                return window.StorageStatusView.render(local, CustomLessons.units.length);
             },
             toggleTheme() { document.body.classList.toggle('dark-mode'); try { localStorage.setItem('bs_dark', document.body.classList.contains('dark-mode') ? '1' : '0'); } catch (e) {} },
             syncNavigationPills() {

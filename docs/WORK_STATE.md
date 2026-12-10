@@ -1555,3 +1555,23 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La microtarea 121 es solo auditoría; no hay implementación runtime ni PR de extracción todavía.
 - Incidencia separada: workflow TTS `compare-tts-en-it-fr.yml` falló tras el merge de #1271 con cero jobs expuestos; investigar sin reejecutar generación pesada hasta conocer causa.
 - Fase actual: Fase 2 modularización incremental; microtarea 120 integrada. Próximo paso: implementar extracción acotada del diccionario después de confirmar call sites y contratos de prueba.
+
+
+## Guardi — microtarea 121: extracción del diccionario (10 dic 2026)
+
+- Implementación en rama `refactor/extract-dictionary-view-20261210`: `dictionary-view.js` renderiza tarjetas mediante nodos DOM y `textContent`, con callback de pronunciación.
+- App mantiene idioma, adaptación de currículo, filtrado y callback a AudioEngine. Los call sites de guardar/eliminar lecciones personalizadas permanecen.
+- Test `tests/dictionary-view.test.cjs` cubre render, ejemplos, entradas incompletas, payload HTML tratado como texto y callback; workflow añade test, preview y precache.
+- App-shell `v3.8.174`; `AUDIO_CACHE_NAME` no cambia. Sin modificación de audio ni currículo.
+- CI pendiente; no fusionar hasta regresión, typecheck, E2E, preview y Offline quality reports verdes.
+- Fase activa: Fase 2 modularización estructural, microtarea 121 en implementación/validación.
+
+### Seguimiento de CI — microtarea 121 (10 dic 2026)
+
+- Primera regresión del HEAD inicial de #1274: 896/908 pruebas aprobadas; 12 fallos únicamente por aserciones de caché obsoletas (`v3.8.173`).
+- Causa aislada en 12 guardrails: seis bloques A2, cuatro bloques B2 y dos bloques U19-U24. Se actualizaron para comprobar `v3.8.174`, coherente con `service-worker.js`.
+- HEAD corregido: `f2b38e64d015ec285e6a39377c090855cd4d7ad0`. Verificación por lectura de los 12 archivos: todos comprueban `v3.8.174`; no quedan referencias antiguas en esos guardrails.
+- Type checks y Offline quality reports pasaron en el HEAD anterior. Falta ejecutar regresión y E2E sobre el HEAD corregido; no fusionar #1274 hasta disponer de CI verde en el HEAD definitivo.
+- `AUDIO_CACHE_NAME` sigue siendo `guardi-audio-v2`; no se cambió audio, currículo ni comportamiento didáctico.
+
+- Para validar el árbol corregido sin alterar la rama de trabajo de #1274, se creó la rama de validación `fix/dictionary-view-ci-validation-20261210` desde el HEAD corregido. La CI de regresión está configurada para ejecutarse en ramas `fix/**`; registrar aquí su resultado antes de integrar.

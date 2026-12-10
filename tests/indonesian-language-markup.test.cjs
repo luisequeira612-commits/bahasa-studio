@@ -27,22 +27,21 @@ test('las tarjetas de lección usan el adaptador común y el locale objetivo', (
     assert.doesNotMatch(renderer, /v\.idn|lang="id"/);
 });
 
-test('el diccionario usa vocabulario y locale neutrales del curso activo', () => {
+test('el diccionario delega el render sin mover la adaptación de vocabulario fuera de App', () => {
     const start = html.indexOf('renderDict() {');
     const end = html.indexOf('filterDict() {', start);
     const renderer = html.slice(start, end);
     assert.match(renderer, /const language = LanguageManager\.getActiveLanguage\(\)/);
     assert.match(renderer, /const locale = LanguageManager\.getLocale\(language\)/);
     assert.match(renderer, /CurriculumLoader\.adaptVocabulary\(rawWord, language\)/);
-    assert.match(renderer, /word\.text/);
-    assert.match(renderer, /word\.translation/);
-    assert.match(renderer, /word\.example/);
-    assert.match(renderer, /AudioEngine\.speak\(this\.dataset\.word\)/);
+    assert.match(renderer, /DictionaryView\.render\(/);
+    assert.match(renderer, /onSpeak:[\s\S]*AudioEngine\.speak\(word\)/);
+    assert.doesNotMatch(renderer, /innerHTML\s*=/);
+    assert.doesNotMatch(renderer, /AudioEngine\.speak\(this\.dataset\.word\)/);
     assert.doesNotMatch(renderer, /v\.idn|v\.esp|lang="id"/);
     assert.match(html, /class="word-chip" lang="\$\{App\.escapeHtml\(ex\.targetLocale \|\| 'und'\)\}" data-word=/);
     assert.match(html, /chip\.lang = this\.queue\[this\.stepIndex\]\?\.targetLocale/);
 });
-
 test('el matching usa el locale activo y pares con campos neutrales', () => {
     assert.match(html, /CurriculumLoader\.adaptMatchingPairs\(/);
     assert.match(html, /class="match-option-btn" lang="\$\{App\.escapeHtml\(ex\.targetLocale \|\| 'und'\)\}" data-side="target"/);

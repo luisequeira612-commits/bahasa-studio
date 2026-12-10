@@ -1,0 +1,137 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+
+class FakeElement {
+    constructor(tagName = 'div') {
+        this.tagName = tagName;
+        this.children = [];
+        this.style = {};
+        this.attributes = {};
+        this.dataset = {};
+        this.listeners = {};
+        this.className = '';
+        this.textContent = '';
+        this.type = '';
+        this.ownerDocument = null;
+    }
+    appendChild(child) { this.children.push(child); return child; }
+    replaceChildren(...children) { this.children = children; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    addEventListener(name, callback) { this.listeners[name] = callback; }
+    click() { if (this.listeners.click) this.listeners.click(); }
+}
+
+function setup() {
+    const document = {
+        createElement(tagName) {
+            const element = new FakeElement(tagName);
+            element.ownerDocument = document;
+            return element;
+        },
+        createElementNS(_namespace, tagName) {
+            const element = new FakeElement(tagName);
+            element.ownerDocument = document;
+            return element;
+        },
+        createTextNode(text) { return { nodeType: 3, textContent: String(text) }; }
+    };
+    const container = document.createElement('div');
+    const window = { document };
+    vm.runInNewContext(
+        fs.readFileSync(path.join(__dirname, '..', 'dictionary-view.js'), 'utf8'),
+        { window }
+    );
+    return { view: window.DictionaryView, container };
+}
+
+function textContent(node) {
+    if (!node) return '';
+    return (node.textContent || '') + (node.children || []).map(textContent).join('');
+}
+
+test('dictionary renderer builds localized cards with translation and optional examples', () => {
+    const { view, container } = setup();
+    view.render({
+        container,
+        locale: 'pt-BR',
+        entries: [
+            { text: 'obrigado', translation: 'gracias', example: 'Muito obrigado', exampleTranslation: 'Muchas gracias' },
+            { text: 'bom dia', translation: 'buenos días', exampleTranslation: 'Saludo de la mañana' },
+            { text: 'boa noite', translation: 'buenas noches', example: 'Boa noite' }
+        ]
+    });
+
+    assert.equal(container.children.length, 3);
+    const [first, second, third] = container.children;
+    assert.equal(first.className, 'card');
+    assert.equal(first.style.marginBottom, '8px');
+    assert.equal(first.children[0].children[0].textContent, 'obrigado');
+    assert.equal(first.children[0].children[0].attributes.lang, 'pt-BR');
+    assert.equal(first.children[1].textContent, 'gracias');
+    assert.equal(textContent(first.children[2]), 'Ejemplo: Muito obrigado (Muchas gracias)');
+    assert.equal(textContent(second.children[2]), 'Ejemplo: (Saludo de la mañana)');
+    assert.equal(textContent(third.children[2]), 'Ejemplo: Boa noite');
+});
+
+test('dictionary renderer uses text nodes for untrusted vocabulary and exposes a speak callback', () => {
+    const { view, container } = setup();
+    const spoken = [];
+    view.render({
+        container,
+        locale: 'en',
+        onSpeak: word => spoken.push(word),
+        entries: [{ text: '<img src=x onerror=alert(1)>', translation: '<script>bad()</script>' }]
+    });
+
+    const [card] = container.children;
+    const [header, meaning] = card.children;
+    const [term, button] = header.children;
+    assert.equal(term.textContent, '<img src=x onerror=alert(1)>');
+    assert.equal(meaning.textContent, '<script>bad()</script>');
+    assert.equal(term.attributes.lang, 'en');
+    assert.equal(button.type, 'button');
+    assert.equal(button.dataset.word, '<img src=x onerror=alert(1)>');
+    assert.equal(button.attributes['aria-label'], 'Escuchar <img src=x onerror=alert(1)>');
+    assert.equal(button.attributes.onclick, undefined);
+    button.click();
+    assert.deepEqual(spoken, ['<img src=x onerror=alert(1)>']);
+});
+
+test('dictionary renderer clears old cards, skips incomplete entries and tolerates missing host', () => {
+    const { view, container } = setup();
+    view.render({ container, entries: [{ text: 'hola', translation: 'hello' }] });
+    assert.equal(container.children.length, 1);
+    view.render({
+        container,
+        entries: [
+            { text: 'incompleta' },
+            { translation: 'missing word' },
+            null,
+            { text: 'adiós', translation: 'goodbye' }
+        ]
+    });
+    assert.equal(container.children.length, 1);
+    assert.equal(container.children[0].children[0].children[0].textContent, 'adiós');
+    assert.doesNotThrow(() => view.render({ container: null, entries: [] }));
+});
+
+test('dictionary integration keeps vocabulary adaptation in App and preserves filter and refresh call sites', () => {
+    const root = path.join(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const appRender = html.match(/renderDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}filterDict\(\)/);
+    assert.ok(appRender, 'App.renderDict remains present');
+    assert.match(appRender[1], /LanguageManager\.getActiveLanguage\(\)/);
+    assert.match(appRender[1], /CurriculumLoader\.adaptVocabulary\(rawWord, language\)/);
+    assert.match(appRender[1], /DictionaryView\.render\(/);
+    assert.doesNotMatch(appRender[1], /innerHTML\s*=/);
+    assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
+    assert.match(html, /oninput="App\.filterDict\(\)"/);
+    assert.match(html, /filterDict\(\)\s*\{[\s\S]*?dictSearch[\s\S]*?dictContainer/);
+    assert.equal((html.match(/App\.renderDict\(\)/g) || []).length, 2,
+        'custom lesson save and remove continue refreshing the dictionary');
+});

@@ -47,6 +47,8 @@ test('inline application JavaScript and service worker parse', () => {
   assert.match(htmlSource, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/audio-engine\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/pronunciation-engine\.js"><\/script>/);
+  assert.match(htmlSource, /<script src="\.\/storage-status-view\.js"><\/script>/);
+  assert.match(serviceWorker, /'\.\/storage-status-view\.js'/);
 });
 
 test('PWA version is consistent across HTML, manifest and cache', () => {
@@ -59,7 +61,7 @@ assert.equal(manifest.description, 'Aprende idiomas');
   assert.equal(manifest.background_color, '#ffffff');
   assert.match(fs.readFileSync(path.join(root, 'icon.svg'), 'utf8'), /<svg[^>]+viewBox="0 0 120 120"/);
   assert.match(serviceWorker, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
-  for (const asset of ['./', './index.html', './manifest.json', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-activity.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './styles.css', './icon.svg', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './navigation-pills-view.js', './word-meaning-popup.js', './writing-practice.js']) {
+  for (const asset of ['./', './index.html', './manifest.json', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-activity.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './styles.css', './icon.svg', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './navigation-pills-view.js', './storage-status-view.js', './word-meaning-popup.js', './writing-practice.js']) {
     assert.ok(serviceWorker.includes("'" + asset + "'"), asset + ' must be precached for offline use');
   }
   assert.doesNotMatch(html + serviceWorker + JSON.stringify(manifest), /3\.5\.1/);
@@ -2160,4 +2162,14 @@ test('merged SRS manual-save state follows the latest explicit mark or grade', (
     'an older manual-save marker must not override a later successful grade');
   assert.equal(merged.lastQuality, 3,
     'the merged record must expose the latest grade even when SM-2 scheduling takes its fast path');
+});
+
+test('App preserves its storage status wrapper and delegates only the presentation', () => {
+  const moduleSource = fs.readFileSync(path.join(root, 'storage-status-view.js'), 'utf8');
+  assert.match(htmlSource, /updateStorageStatus\(\)\s*\{\s*const local = document\.getElementById\('localLessonsStatus'\);\s*if \(!local\) return;\s*return window\.StorageStatusView\.render\(local, CustomLessons\.units\.length\);\s*\}/);
+  assert.equal((htmlSource.match(/App\.updateStorageStatus\(\);/g) || []).length, 3,
+    'network and AI save/remove call sites must remain unchanged');
+  assert.match(moduleSource, /element\.textContent/);
+  assert.match(moduleSource, /element\.title/);
+  assert.doesNotMatch(moduleSource, /CustomLessons|DB\.|localStorage|App\./);
 });

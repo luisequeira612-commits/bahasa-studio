@@ -2,7 +2,7 @@
 
 ## Microtarea 108 — jerarquía del idioma activo
 
-**Estado: implementación preparada en PR; pendiente CI E2E y revisión del viewport de 360 px.**
+**Estado: completada y fusionada en PR #1257; type checks y regresión E2E aprobados.**
 
 ### Decisión visual
 - El idioma activo aparece en la barra superior con bandera y nombre, no solo con una bandera.
@@ -26,11 +26,23 @@
 6. La regresión E2E de pantalla de aprendizaje pasa sin eliminar guardrails existentes.
 
 ### Siguientes microtareas
-- 109: reducir competencia visual de racha/XP sin ocultar su información accesible.
+- 109: reducir competencia visual de racha/XP sin ocultar su información accesible. (implementación preparada en PR; pendiente CI)
 - 110: ajustar jerarquía del anillo de progreso; mantenerlo como indicador secundario y aclarar el estado 0%.
 - 111: revisar estados de usuario nuevo/progreso cero.
 - 112: ejecutar responsive y accesibilidad en anchos compactos y normales.
 - 113: revisión visual integrada de toda la cabecera.
+
+
+## Microtarea 109 — indicadores de racha y XP secundarios
+
+**Estado: implementación preparada en PR; pendiente CI de regresión.**
+
+- En anchos de hasta 420 px, los indicadores dejan de usar la apariencia de píldoras rellenas y pasan a una presentación transparente, sin borde ni sombra.
+- Se reduce moderadamente el tamaño y peso tipográfico y se atenúa el color de los iconos; los valores siguen visibles y conservan contraste legible.
+- Se mantiene el contenido original: días de racha y XP acumulados frente a la meta diaria. No se cambian etiquetas, cálculos ni actualizaciones.
+- El objetivo es que idioma y nivel sean los controles principales; racha y XP quedan como información contextual secundaria.
+- E2E nuevo comprueba ambos textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px.
+- Archivos previstos: `index.html`, `tests/learning-screen-phase-4.e2e.test.cjs`, esta documentación y el registro general de modularización.
 
 ### Regla de seguridad
 Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso, XP, racha, niveles o persistencia.

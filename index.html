@@ -19704,68 +19704,17 @@ Requisitos:
             renderStudyLanguageSheet() {
                 const languages = LanguageManager.list();
                 const active = LanguageManager.getLanguage(LanguageManager.getActiveLanguage());
-                const currentFlag = document.getElementById('studyLanguageCurrentFlag');
-                const currentName = document.getElementById('studyLanguageCurrentName');
-                const currentProgress = document.getElementById('studyLanguageCurrentProgress');
-                const progressBar = document.getElementById('studyLanguageCurrentProgressBar');
-                const availableSection = document.getElementById('studyLanguageAvailableSection');
-                const availableList = document.getElementById('studyLanguageAvailableList');
-                const upcomingList = document.getElementById('studyLanguageUpcomingList');
-                const status = document.getElementById('studyLanguageSheetStatus');
-                if (!active || !availableList || !upcomingList) return;
+                if (!active) return;
                 const level = CourseData.levels.find(entry => entry.id === this.selectedLearningLevel) || CourseData.levels[0];
                 const progress = level ? this.getLearningLevelProgress(level) : { total: 0, completed: 0, percent: 0 };
-                if (currentFlag) currentFlag.textContent = active.flag;
-                if (currentName) currentName.textContent = active.name;
-                if (currentProgress) currentProgress.textContent = (level ? level.id : '—') + ' · ' + progress.percent + '% completado · ' + progress.completed + '/' + progress.total + ' unidades';
-                if (progressBar) progressBar.style.width = progress.percent + '%';
-                availableList.replaceChildren();
-                upcomingList.replaceChildren();
-                const available = languages.filter(language => language.available);
-                const upcoming = languages.filter(language => !language.available);
-                if (availableSection) availableSection.hidden = available.length < 2;
-                available.forEach(language => {
-                    const row = document.createElement('button');
-                    row.type = 'button';
-                    row.className = 'language-picker-row' + (language.code === active.code ? ' is-current' : '');
-                    row.setAttribute('aria-current', language.code === active.code ? 'true' : 'false');
-                    row.setAttribute('aria-label', language.name + (language.code === active.code ? ', idioma actual' : ', seleccionar idioma'));
-                    const name = document.createElement('span');
-                    name.className = 'language-picker-name';
-                    const flag = document.createElement('span');
-                    flag.className = 'language-picker-flag';
-                    flag.setAttribute('aria-hidden', 'true');
-                    flag.textContent = language.flag;
-                    const label = document.createElement('strong');
-                    label.textContent = language.name;
-                    name.append(flag, label);
-                    const state = document.createElement('span');
-                    state.className = 'language-picker-state';
-                    state.textContent = language.code === active.code ? 'Actual' : 'Listo';
-                    row.append(name, state);
-                    row.addEventListener('click', () => this.setStudyLanguage(language.code));
-                    availableList.appendChild(row);
+                if (typeof window.renderStudyLanguageSheetView !== 'function') return;
+                window.renderStudyLanguageSheetView({
+                    languages,
+                    active,
+                    level,
+                    progress,
+                    onSelect: code => this.setStudyLanguage(code)
                 });
-                upcoming.forEach(language => {
-                    const row = document.createElement('div');
-                    row.className = 'language-picker-row is-upcoming';
-                    row.setAttribute('aria-disabled', 'true');
-                    const name = document.createElement('span');
-                    name.className = 'language-picker-name';
-                    const flag = document.createElement('span');
-                    flag.className = 'language-picker-flag';
-                    flag.setAttribute('aria-hidden', 'true');
-                    flag.textContent = language.flag;
-                    const label = document.createElement('strong');
-                    label.textContent = language.name;
-                    name.append(flag, label);
-                    const soon = document.createElement('span');
-                    soon.className = 'language-picker-soon';
-                    soon.textContent = 'Pronto';
-                    row.append(name, soon);
-                    upcomingList.appendChild(row);
-                });
-                if (status) status.textContent = '';
             },
             openStudyLanguageSheet() {
                 const trigger = document.getElementById('studyLanguageTrigger');
@@ -20762,6 +20711,7 @@ Requisitos:
     <script src="./conversation-engine.js"></script>
     <script src="./study-history.js"></script>
     <script src="./study-history-view.js"></script>
+    <script src="./study-language-sheet.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>

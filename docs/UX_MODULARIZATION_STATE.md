@@ -2190,3 +2190,10 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 - `SRSEngine.getDueItems()`, `startSession()`, `getUniqueLearningVocabulary()` y `App.updateSrsView()` también necesitan resolver palabras B2 aunque sus ejercicios no estén cargados. Debe definirse un índice de vocabulario compacto o una carga selectiva basada en los IDs SRS pendientes.
 - `buildUnitLessons()` resuelve `vocabIds` y `reviewVocabIds` contra el vocabulario de todos los niveles; la carga por unidad debe conservar un índice de vocabulario para referencias cruzadas. `tap-translation.js` requiere además preservar su fallback síncrono de frases `translate_es_id`.
 - La ruta usa metadatos de cada unidad antes de abrirla (ID, título, orden y estado); un diseño unit-lazy necesita metadatos ligeros y un conteo de lecciones para progreso parcial, y debe hidratar el bloque antes de iniciar la lección.
+
+
+### Restricciones adicionales del loader y progresión
+- B1 conserva números originales 1–50, pero solo hay 47 unidades activas (faltan U4–U6, que siguen desplazadas). Un manifiesto correcto debe usar `totalUnits: 50` y `publishedUnits` con los 47 números existentes; no renumerar las unidades ni rellenar huecos.
+- `CurriculumLoader.load()` exige actualmente que `publishedUnits.length === totalUnits`; por tanto, rechaza un B1 deliberadamente parcial. Para B1 se debe usar `loadUnits()` sobre los números publicados o ampliar el contrato de `load()` con una declaración explícita de nivel parcial, sin debilitar la validación.
+- Las unidades B1/B2 inline actuales no tienen `unitNumber`. `loadUnits()` indexa las unidades devueltas por `unit.unitNumber`; la extracción debe añadir ese metadato de forma determinista o el loader debe mapear el orden del bloque con `block.units`. No se debe inferir un número distinto del ID original.
+- El manifiesto actual solo describe bloques y números, no títulos, IDs, lessonCount, requisitos de evaluación ni vocabulario. Para mantener el selector y la ruta antes de descargar contenido se necesita un índice ligero de metadatos; la hidratación del bloque debe ocurrir antes de abrir una unidad.

@@ -32,10 +32,11 @@ test('PWA icon purposes are separated and mascot assets are precached',()=>{
 });
 test('Tutor welcome preserves useful guidance; Repasar uses zero-due state',()=>{
  const h=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const recommendationView=fs.readFileSync(path.join(root,'adaptive-recommendation-view.js'),'utf8');
  assert.match(h,/¿Qué quieres practicar hoy?/);
  assert.match(h,/Soy tu asistente de idiomas. Puedes hacerme preguntas/);
- assert.match(h,/Todo al día. Guardi está orgulloso./);
- assert.match(h,/guardi-normal.svg/);
+ assert.match(recommendationView,/Todo al día. Guardi está orgulloso./);
+ assert.match(recommendationView,/guardi-normal.svg/);
  assert.match(h,/guardi-pensando.svg/);
  assert.match(h,/guardi-triste\.svg/);
 });

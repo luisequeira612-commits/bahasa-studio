@@ -369,6 +369,7 @@ jobs:
             study-history-view.js
             study-language-sheet.js
             learning-level-sheet.js
+            adaptive-recommendation-view.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

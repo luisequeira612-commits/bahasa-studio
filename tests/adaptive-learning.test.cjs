@@ -133,7 +133,7 @@ test('SRS dashboard wires adaptive recommendations to existing learner actions',
   assert.match(html, /this\.renderAdaptiveRecommendation\(/);
   assert.match(html, /SRSEngine\.startSession\(\)/);
   assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
-  assert.match(html, /LessonEngine\.startUnitById\(recommendation\.unitId, recommendation\.lessonIndex\)/);
+  assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
   assert.match(html, /ConversationEngine\.open\(\)/);
 });
 
@@ -414,10 +414,10 @@ test('adaptive vocabulary ranking balances error rate, repetition and review age
 });
 
 test('adaptive recommendation action is programmatically associated with its explanation in each view', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /description\.id = host\.id \+ 'Description'/);
-  assert.match(html, /button\.setAttribute\('aria-describedby', description\.id\)/);
-  assert.match(html, /host\.append\(heading, description, button\)/);
+  const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
+  assert.match(view, /description\.id = card\.hostId \+ 'Description'/);
+  assert.match(view, /button\.setAttribute\('aria-describedby', description\.id\)/);
+  assert.match(view, /host\.append\(heading, description, button\)/);
 });
 
 test('adaptive recommendation is visible on Aprender and refreshes on initial load and tab entry', () => {
@@ -426,7 +426,8 @@ test('adaptive recommendation is visible on Aprender and refreshes on initial lo
   const routeEnd = html.indexOf('</main>', routeStart);
   const routeMarkup = html.slice(routeStart, routeEnd);
   assert.match(routeMarkup, /id="adaptiveRecommendationLearn"[^>]*data-adaptive-recommendation/);
-  assert.match(html, /document\.querySelectorAll\('\[data-adaptive-recommendation\]'\)/);
+  const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
+  assert.match(view, /root\.document\.querySelectorAll\('\[data-adaptive-recommendation\]'\)/);
   assert.match(html, /this\.renderCourseRoute\(\);\s*this\.updateSrsView\(\);/);
   assert.match(html, /viewId === 'srs' \|\| viewId === 'profile' \|\| viewId === 'route'/);
   assert.ok(html.includes('#adaptiveRecommendationLearn { margin:12px 12px 14px; padding:10px 12px; min-height:64px;'));
@@ -635,14 +636,14 @@ test('Learn shows a compact SRS-only row with live counts and hides it when no r
   assert.match(html, /adaptive-review-card-title/);
   assert.match(html, /adaptive-review-card-focus/);
   assert.match(html, /min-height:64px/);
+  const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
   assert.match(html, /const reviewCount = AdaptiveLearning\.normalizeSrsCount\(input\.dueCount\)/);
   assert.match(html, /const weakestSkill = AdaptiveLearning\.weakestSkill\(skillStats\)/);
-  assert.match(html, /Punto débil: /);
-  assert.match(html, /button\.textContent = isLearnReviewCard \? 'Repasar'/);
-  assert.match(html, /if \(reviewCount === 0\) \{\s*host\.hidden = true;/);
-  assert.match(html, /const action = isLearnReviewCard \? 'review' : recommendation\.action;/);
+  assert.match(view, /Punto débil: /);
+  assert.match(view, /button\.textContent = isReview \? 'Repasar'/);
+  assert.match(html, /visible: isLearnReviewCard \? reviewCount > 0/);
   assert.match(html, /if \(action === 'review'\) \{\s*App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
-  assert.match(html, /reviewCount \+ \(reviewCount === 1/);
+  assert.match(view, /card\.reviewCount \+ \(card\.reviewCount === 1/);
 });
 
 
@@ -650,9 +651,9 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="adaptiveRecommendationLearn"[^>]*aria-label="Repaso pendiente" hidden/);
   assert.match(html, /id="adaptiveLearningRecommendationLearn"[^>]*aria-label="Tu siguiente paso recomendado" hidden/);
-  assert.match(html, /const isLearnRecommendationCard = host\.id === 'adaptiveLearningRecommendationLearn'/);
-  assert.match(html, /reviewCount > 0 \|\| recommendation\.action === 'none'/);
-  assert.match(html, /host\.id === 'adaptiveRecommendation' && input\.dueCount === 0/);
+  assert.match(html, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);
+  assert.match(html, /reviewCount === 0 && recommendation\.action !== 'none'/);
+  assert.match(html, /hostId === 'adaptiveRecommendation' && input\.dueCount === 0/);
   assert.match(html, /App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
 });
 
@@ -702,7 +703,7 @@ test('reinforcement recommendations start a session limited to their selected wo
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /async startSession\(wordIds = null\)/);
   assert.match(html, /const sessionDue = selectedIds\s*\?/);
-  assert.match(html, /await SRSEngine\.startSession\(recommendation\.wordIds\)/);
+  assert.match(html, /await SRSEngine\.startSession\(actionRecommendation\.wordIds\)/);
 });
 
 test('a successful same-day SRS reinforcement advances the next review date', () => {

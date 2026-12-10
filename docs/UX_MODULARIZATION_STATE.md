@@ -1893,3 +1893,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Integración offline: añadir script al orden de carga, precache del Service Worker y artefacto preview; incrementar solo app-shell cache y no `AUDIO_CACHE_NAME`. Revisar todos los tests que fijan versión de caché.
 - Fuera de alcance: cambiar el algoritmo adaptativo, SRS, XP, estadísticas, currículo, motores, navegación, persistencia, audio o diseño visual.
 - Rama de documentación: `docs/audit-adaptive-recommendation-20261210`; PR docs-only #1267. La implementación de microtarea 119 debe partir del main actualizado en una PR independiente tras cerrar esta auditoría documental.
+
+
+### Microtarea 119 — extracción de vista de recomendaciones adaptativas (10 dic 2026)
+
+**Estado: implementación en rama `refactor/extract-adaptive-recommendation-view-20261210`; CI pendiente.**
+
+- Nuevo módulo `adaptive-recommendation-view.js` dedicado a DOM y presentación. App conserva `AdaptiveLearning.recommend()`, normalización SRS, estadísticas, reglas de visibilidad y orquestación de SRSEngine/LessonEngine/WritingPractice/ConversationEngine.
+- Se preservan tres hosts, estado vacío de Guardi, singular/plural, punto débil, `aria-describedby`, disabled y reintento tras error.
+- Añadidas pruebas unitarias del módulo y actualización de guardrails estructurales. Integración en HTML, Service Worker, preview; app-shell `v3.8.173`, audio cache intacta.
+- Fuera de alcance: algoritmo adaptativo, SRS, XP, currículo, motores, navegación, persistencia y audio.
+
+
+### Seguimiento CI — guardrails de caché de microtarea 119 (10 dic 2026)
+
+- La CI de #1268 falló en seis aserciones heredadas que esperaban `bahasa-studio-v3.8.172`, aunque el Service Worker correctamente usa `v3.8.173`.
+- #1269 actualiza solo esos seis tests; no toca contenido didáctico ni lógica de caché. Verificar regresión completa tras integrar la corrección en la rama de #1268.

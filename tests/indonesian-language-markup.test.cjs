@@ -136,7 +136,7 @@ test('el popup de significado usa texto, traducción y ejemplos con locale diná
 
 function createTapTranslationHarness(activeLanguage, courseLevels) {
     const htmlSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    const tapScript = [...htmlSource.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g)]
+    const tapScript = [...htmlSource.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
         .map(match => match[1])
         .find(source => source.includes('window.getTapTranslationVocabulary'));
     assert.ok(tapScript, 'the tap-translation inline module is available');

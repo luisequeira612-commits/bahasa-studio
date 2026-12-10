@@ -87,3 +87,18 @@ Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso,
 - La captura `learning-screen-360.png` muestra que el CSS reduce visualmente el espacio de los indicadores; el contenido semántico completo sigue en el DOM. No se debe confundir el recorte visual con un cambio del texto.
 - En el HEAD `746a6d0` la prueba valida `0 días` y `Meta: 0/30 XP` completos en 360/390/412 px. No se modifica runtime ni se debilitan las comprobaciones de jerarquía, accesibilidad, visibilidad u overflow.
 - Estado: corrección aplicada; typecheck y Offline quality reports aprobados en el HEAD actual. La regresión completa debe terminar y ejecutar también la nueva prueba responsive antes de fusionar.
+
+
+## Microtarea 112 — responsive y accesibilidad integrada
+**Estado: completada y fusionada en PR #1260.**
+- Squash merge en `main`: `fe9c0ea0abfaa4551dc3c3db7b7c5a1733a5c4c4`.
+- JavaScript type checks, regresión completa, Phase 4, Phase 5B, E2E real e informes de calidad offline: SUCCESS.
+- La corrección de la prueba conserva las etiquetas semánticas completas (`0 días`, `Meta: 0/30 XP`) mientras el CSS limita su espacio visual en móvil. No se modificó runtime.
+
+## Microtarea 113 — consolidación CSS segura de cabecera
+**Estado: en curso; rama `ux/topbar-css-consolidation-20261210`.**
+- Auditoría identificó un segundo bloque `@media (max-width:380px)` que repetía exactamente reglas ya activas dentro de `@media (max-width:420px)` para logo, isotipo, selector de idioma y nombre del idioma.
+- Se elimina únicamente ese bloque redundante; se conservan intactos el primer bloque de 380 px y todas las reglas únicas de layout.
+- Se añade E2E para comprobar que los estilos calculados del header son idénticos a 360, 380, 390 y 412 px tras retirar el override duplicado.
+- No se modifican markup, navegación, cursos, progreso, persistencia, audio, Service Worker ni fuentes de datos.
+- Pendiente: type checks, regresión completa, Phase 5B y comparación de artefactos/capturas antes de fusionar.

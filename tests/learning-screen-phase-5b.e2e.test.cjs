@@ -1309,3 +1309,61 @@ test('phase 5B responsive header and action sheets remain usable from 360px to t
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('compact topbar styles remain consistent after redundant 380px override removal', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+
+    const compactStyles = [];
+    for (const width of [360, 380, 390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      compactStyles.push(await page.evaluate(() => {
+        const logo = getComputedStyle(document.querySelector('.app-topbar .logo'));
+        const mark = getComputedStyle(document.querySelector('.app-topbar .brand-mark'));
+        const trigger = getComputedStyle(document.getElementById('studyLanguageTrigger'));
+        const name = getComputedStyle(document.getElementById('studyLanguageName'));
+        return {
+          logoFlexBasis: logo.flexBasis,
+          logoMinWidth: logo.minWidth,
+          logoGap: logo.gap,
+          markWidth: mark.width,
+          markHeight: mark.height,
+          languageMinWidth: trigger.minWidth,
+          languagePaddingLeft: trigger.paddingLeft,
+          languagePaddingRight: trigger.paddingRight,
+          languageGap: trigger.gap,
+          languageNameMaxWidth: name.maxWidth,
+          languageNameFontSize: name.fontSize
+        };
+      }));
+    }
+
+    for (const styles of compactStyles.slice(1)) {
+      assert.deepEqual(styles, compactStyles[0],
+        'the 360–412px header must use one consistent compact style set');
+    }
+    assert.equal(compactStyles[0].logoFlexBasis, '32px');
+    assert.equal(compactStyles[0].markWidth, '32px');
+    assert.equal(compactStyles[0].markHeight, '34px');
+    assert.equal(compactStyles[0].languageMinWidth, '92px');
+    assert.equal(compactStyles[0].languagePaddingLeft, '7px');
+    assert.equal(compactStyles[0].languagePaddingRight, '7px');
+    assert.equal(compactStyles[0].languageGap, '5px');
+    assert.equal(compactStyles[0].languageNameMaxWidth, '54px');
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

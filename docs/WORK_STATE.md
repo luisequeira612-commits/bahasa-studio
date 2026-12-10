@@ -1,11 +1,3 @@
-## 2026-12-10 — Guardi: estado de ejecución tras la auditoría de selector de nivel
-
-- La PR #1266 fusionó la auditoría de solo lectura de microtarea 117; la extracción real del selector de nivel corresponde a microtarea 118.
-- Microtarea 118: implementación en PR #1265, rama `refactor/extract-learning-level-sheet-20261210`, basada en #1264 y actualizada para incorporar el nuevo registro de auditoría de #1266.
-- Se extrae la presentación DOM a `learning-level-sheet.js`; App mantiene cálculo de progreso, nivel activo, bloqueo A2 y selección.
-- App-shell cache avanza a `v3.8.172`; caché de audio intacta. Guardrails PT-BR actualizados solo en sus expectativas de versión.
-- Pendiente CI completa y revisión final de PR #1265. No fusionar hasta que regresión, typecheck, E2E, preview y calidad offline estén verdes.
-
 ## 2026-12-10 — Guardi: continuidad de UX y modularización
 
 - Fase 3 UX móvil: microtareas 108–115 completadas; jerarquía de idioma, chips racha/XP, anillo 0%, responsive/accesibilidad y limpieza de cascada CSS están integrados en #1257–#1263.
@@ -1495,5 +1487,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - PR #1263 dejó documentada la auditoría de #1264. Consulta actual: cero PR abiertas.
 - La comparación manual TTS EN/IT/FR tuvo ejecuciones fallidas independientes; no confundirlas con la CI de las extracciones UX ni cambiar audio sin una tarea específica.
 - Fase activa: Fase 2, modularización incremental de UI en `index.html`; UX móvil P0/P1 acordada ya implementada en varias microtareas. Fase 4, validación global/rendimiento/preparación Guardi 1.0, sigue pendiente.
-- Microtarea 117: auditoría de solo lectura del selector de nivel completada. Siguiente microtarea 118: extraer `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, preservando cálculo/selección en App, contratos ARIA, CSS y funcionamiento offline. Detalles y archivos afectados en `docs/UX_MODULARIZATION_STATE.md`.
+- Preparación de microtarea 117: auditoría de solo lectura del selector de nivel completada. La extracción está en revisión en PR #1265 (`learning-level-sheet.js`); mantener cálculo/selección en App, contratos ARIA, CSS y funcionamiento offline. Detalles y archivos afectados en `docs/UX_MODULARIZATION_STATE.md`.
 - No renombrar el repositorio todavía; no modificar currículos, motores, audio, IndexedDB ni backup en esta extracción.
+
+
+## Continuidad Guardi — microtarea 117 (10 dic 2026)
+
+- PR #1265 extrae el selector de nivel a `learning-level-sheet.js`; rama `refactor/extract-learning-level-sheet-20261210`, HEAD `1b5b40cda23fb943140f134ed6c577a7fa36c5b8`.
+- Revisión encontró un guardrail estructural desactualizado en `tests/ui-redesign-phase-1.test.cjs`: todavía exige que la creación de filas esté dentro de `index.html`. Adaptarlo para inspeccionar el módulo extraído y conservar las comprobaciones de selección/progreso.
+- La rama de #1265 parte del main anterior a #1266. Incorporar la continuidad de #1266 y dejar la documentación sin contradicciones de numeración antes del merge.
+- CI completa pendiente. No fusionar hasta regresión, typecheck, Phase 4/5B, E2E, preview y Offline quality reports verdes en el HEAD final.

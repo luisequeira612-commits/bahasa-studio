@@ -1409,3 +1409,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Actualización microtarea 100:** #1253 conserva la extracción mecánica de `App.renderCourseRoute()` a `course-route-view.js`. Se corrigieron los tests que dependían del método dentro de `index.html`: harness de regresión, guardrail B2 U1–U60 y pruebas Phase 4. Se adaptaron expectativas de cache version `3.8.168` en tests PT-BR A2/B1 a una patch version dinámica `3.8.x`, sin retirar comprobaciones de assets. El CI de una revisión anterior del branch falló por esas referencias estructurales antiguas; no representa la validación del HEAD corregido. A fecha de esta actualización no hay runs ni status checks visibles asociados al HEAD más reciente de la rama; PR #1253 sigue abierta, no fusionar hasta obtener CI completo del HEAD final.
+
+
+- **Microtarea 101 / PR #1253:** la regresión ejecutó y aprobó 908 tests, pero el job falló en el test de catálogo de idiomas porque una aserción todavía buscaba `levelProgressPercent` dentro de `index.html`; tras la extracción, el renderizador vive en `course-route-view.js`. Se actualizó el test para inspeccionar ese módulo manteniendo la misma aserción. Commit: `43564066f8d804b390e06218f112ad62af2b3bd8`. CI de ese HEAD pendiente; no fusionar hasta que todos los checks requeridos pasen.

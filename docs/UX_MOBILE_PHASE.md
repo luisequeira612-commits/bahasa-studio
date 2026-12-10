@@ -9,7 +9,7 @@
 - El control conserva su acción de abrir el selector de idioma y su objetivo táctil mínimo de 48 px.
 - El nombre se mantiene sincronizado desde `LanguageManager`; no se introduce una segunda fuente de datos.
 - El texto visible es decorativo para tecnologías de asistencia porque el botón conserva un `aria-label` descriptivo y actualizado con el idioma activo.
-- En anchos de hasta 380 px se oculta el texto de marca “Guardi” para priorizar el idioma, pero se conserva el isotipo a 32×34 px. Se elimina el ajuste JavaScript que lo reducía a 22×22 px.
+- En anchos de hasta 420 px se oculta el texto de marca “Guardi” para priorizar el idioma, pero se conserva el isotipo a 32×34 px. Se elimina el ajuste JavaScript que lo reducía a 22×22 px.
 - El nombre puede truncarse visualmente en pantallas estrechas; el nombre completo permanece en el atributo accesible/title.
 
 ### Alcance técnico
@@ -18,7 +18,7 @@
 - No cambia cálculos de progreso, racha o XP; tampoco selector de nivel, persistencia, currículo, audio ni Service Worker. No hay nuevos assets ni módulos que precachear.
 
 ### Criterios de aceptación
-1. A 360 px el nombre del idioma activo se ve junto a la bandera.
+1. A 360, 390 y 412 px el nombre del idioma activo se ve junto a la bandera y la cabecera no desborda.
 2. El botón sigue abriendo el mismo diálogo y conserva `aria-haspopup`, `aria-controls` y etiqueta accesible completa.
 3. El idioma mostrado se obtiene del catálogo activo de `LanguageManager`.
 4. El header no genera overflow horizontal a 360 px.

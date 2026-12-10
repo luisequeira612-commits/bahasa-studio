@@ -1522,3 +1522,29 @@ No extraer aún. Antes de crear la rama de extracción, añadir una prueba de co
 - Revisar orden de carga respecto a `word-meaning-popup.js`, registro/precache del Service Worker y pruebas de navegador.
 - Definir cambios mínimos a los harnesses `pt-br-audio-tap`, `indonesian-language-markup` y `written-response`; preservar las aserciones existentes.
 - Todavía no modificar runtime en esta preparación. La extracción posterior debe ser mecánica, conservar APIs, comportamiento, DOM, listeners, audio y orden de carga; no mezclar refactor de algoritmo ni cambios de contenido/UI.
+
+
+### Microtarea 94 — preparación final de extracción del subsistema A (10 dic 2026)
+
+**Estado: auditoría de solo lectura completada; no se modificó runtime.**
+
+#### Inventario de contratos y consumidores
+- Definiciones dentro de `index.html`: `getTapTranslationVocabulary` (línea aprox. 20985), `renderTapTranslationSentence` (21046), `parseTapTranslationPrompt` (21095) y `parseTapMeaningPrompt` (21104).
+- Consumidores del motor principal: ejercicios de significado (aprox. 18575–18577) y ejercicios de traducción (18614–18618). Ambos permanecerán en `index.html` y usarán las mismas APIs globales.
+- `word-meaning-popup.js` consume `window.getTapTranslationVocabulary`; en HTML se carga inmediatamente después del bloque A. No invertir ese orden.
+- E2E `tests/learning-screen-phase-5b.e2e.test.cjs` usa el renderizador real y prueba frase, palabras, speaker y locale. `tests/vocabulary-review.e2e.test.cjs` también consume el contrato. Mantener pruebas E2E como consumidoras de API, sin atarlas a la ruta del módulo.
+
+#### Archivos de prueba que requieren adaptación
+- `tests/pt-br-audio-tap.test.cjs`: extrae el bloque inline por regex y ejecuta el script en VM; deberá leer `tap-translation.js` directamente. Conservar harness de vocabulario PT-BR y apertura de burbuja.
+- `tests/indonesian-language-markup.test.cjs`: actualmente concatena `index.html` y `word-meaning-popup.js`; sus aserciones de `translationCandidates` y constructor de índice usan offsets del HTML. Tras extraer, concatenar el módulo nuevo en el texto de inspección o inspeccionar explícitamente ese archivo. El harness VM debe cargar el archivo externo, no buscar un script inline. Mantener la cobertura nueva de fallback #1251.
+- `tests/written-response.test.cjs`: su aserción de presencia de `renderTapTranslationSentence` está en la línea aprox. 144; debe inspeccionar el archivo del módulo nuevo o verificar el consumidor/contrato sin eliminar la protección.
+- Los tests de navegador ya cargan la aplicación completa; comprobar que el módulo externo se carga correctamente en la misma posición.
+
+#### Carga offline y alcance de la extracción
+- El Service Worker real es `service-worker.js` (no existe `sw.js`). El array `ASSETS` está declarado cerca de la línea 81 y contiene `./word-meaning-popup.js`; añadir `./tap-translation.js` en ese mismo inventario para precache offline.
+- El bloque A ocupa aproximadamente líneas 20980–21230 y termina justo antes de `<script src="./word-meaning-popup.js"></script>`. El nuevo archivo debe ser una IIFE autocontenida con los mismos contratos `window.*`, preservando dependencias globales y la inicialización DOMContentLoaded/readyState.
+- CSS y markup de la burbuja permanecen en `index.html`; no moverlos en esta microtarea. No cambiar estilos, textos, vocabulario, algoritmos, audio, SRS ni comportamiento del popup.
+- `package.json` ya incluye las pruebas unitarias y E2E correspondientes; no se requiere añadir un script de test nuevo.
+
+#### Decisión / próximo paso
+La extracción está preparada. La siguiente microtarea puede realizar una extracción mecánica en una rama pequeña: crear `tap-translation.js` copiando el IIFE actual sin reescritura; reemplazar el bloque inline por `<script src="./tap-translation.js"></script>` en la misma ubicación; añadir el archivo a `service-worker.js` ASSETS; adaptar únicamente los harnesses que leen el inline; conservar contratos, orden y pruebas existentes. Ejecutar CI completa antes del merge. No mezclar limpieza ni refactor adicional.

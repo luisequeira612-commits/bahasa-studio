@@ -2058,3 +2058,12 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Próximo trabajo de auditoría: identificar otra frontera puramente visual con un único propietario DOM y sin escritores externos; comprobar call sites, tests, carga de scripts, precache y preview antes de elegirla. No repetir diccionario ni navegación inferior.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 123 integrada; microtarea 124 en auditoría. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Continuidad Guardi — microtarea 124 completada; microtarea 125 definida (10 dic 2026)
+
+- El selector de idioma de estudio se aplaza por propiedad compartida de `aria-label` y bandera entre App y AudioEngine; no tocarlo aún.
+- Candidato elegido: extraer exclusivamente `App.updateJumpToCurrentVisibility()` a `current-unit-jump-view.js`. Es una operación de presentación DOM sin estado propio: alterna `#jumpToCurrentUnitBtn.hidden` según ruta activa, existencia del nodo actual y su rectángulo frente al viewport.
+- Consumidores: wrapper App llamado desde `scrollToCurrentUnit()`, renderer `course-route-view.js` y test E2E de ruta plegable. Mantener el wrapper y el comportamiento actual.
+- Microtarea 125 incluirá test unitario de nodos ausentes y visibilidad, conservará el E2E actual, añadirá el script al entrypoint, precache y preview, y avanzará solo app-shell cache. Audio cache, CSS, markup, scroll, currículo y persistencia quedan fuera de alcance.
+- Estado: microtarea 124 auditada y cerrada; microtarea 125 lista para implementación. No se modificó runtime en esta auditoría.

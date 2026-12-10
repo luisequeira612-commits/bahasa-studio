@@ -7,6 +7,8 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
+const appAndRouteSource = html + '\n' + routeSource;
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('primary navigation exposes exactly four requested destinations', () => {
@@ -29,7 +31,7 @@ test('compact top bar keeps study activity values and selected-level progress ri
     assert.match(html, /id="studyStreakText"/);
     assert.match(html, /id="studyDailyXpText"/);
     assert.match(html, /id="learningLevelTrigger"[^>]*aria-label="Cambiar nivel/);
-    assert.match(html, /levelProgressRing\.style\.setProperty\(/);
+    assert.match(appAndRouteSource, /levelProgressRing\.style\.setProperty\(/);
     assert.match(html, /id="studyLongestStreakText"/);
     assert.match(html, /id="totalExpBadge"/);
 });
@@ -61,8 +63,8 @@ test('compact level button opens a sheet for all course levels and defaults from
 });
 
 test('unit path groups official levels in sections of eight and draws numbered, completed and locked nodes', () => {
-    assert.match(html, /offset \+= 8/);
-    assert.match(html, /visibleUnits\.slice\(offset, offset \+ 8\)/);
+    assert.match(appAndRouteSource, /offset \+= 8/);
+    assert.match(appAndRouteSource, /visibleUnits\.slice\(offset, offset \+ 8\)/);
     assert.match(html, /node\.dataset\.pathState = state/);
     assert.match(html, /node\.innerHTML = '<svg class="node-state-icon"/);
     assert.match(html, /node\.innerHTML = '<svg class="node-progress-ring"/);

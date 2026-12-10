@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') + '\\n' +
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') + '\n' +
     fs.readFileSync(path.join(__dirname, '..', 'word-meaning-popup.js'), 'utf8');
 
 test('mantiene el idioma principal de la interfaz en español', () => {

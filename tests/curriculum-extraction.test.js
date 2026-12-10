@@ -164,5 +164,6 @@ test('the extraction does not alter IndexedDB, SRS, backup, or word-translation 
   assert.match(html, /const SRSEngine =/);
   assert.match(html, /exportProgress\s*\(/);
   assert.match(html, /importProgress\s*\(/);
-  assert.match(html, /buildTapTranslationIndex/);
+  assert.match(html, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
+  assert.match(wordMeaningPopupSource, /buildTapTranslationIndex/);
 });

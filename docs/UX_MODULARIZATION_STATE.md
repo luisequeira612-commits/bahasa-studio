@@ -1422,3 +1422,12 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 - Diagnóstico: pruebas desactualizadas por la extracción, no un fallo del comportamiento del módulo. La prueba se actualizó para inspeccionar el contenido combinado de `index.html` y `word-meaning-popup.js`, conservando la verificación del locale dinámico.
 - El job se detuvo tras ese fallo, por lo que varias pruebas posteriores quedaron omitidas y aún deben ejecutarse en la siguiente ronda de CI.
 - No integrar hasta que la nueva ejecución confirme regresión completa, suite de marcado multilingüe, instalación offline y pruebas de navegador.
+
+
+### Ajuste de artefacto de vista previa — microtarea 91 (10 dic 2026)
+
+- La nueva ejecución de regresión superó sintaxis, regresión principal, marcado multilingüe, instalación del Service Worker y las pruebas de Path plegable.
+- Falló únicamente el contrato de cobertura del artefacto de vista previa: el workflow empaquetaba los scripts referenciados por `index.html`, pero no incluía el nuevo `word-meaning-popup.js`.
+- Se corrigió `.github/workflows/regression.yml` en esta misma rama para incluir el módulo en la lista del artefacto descargable. Commit: `f563908b27cc6904e3b74a9786ef002c29866b04`.
+- La suite se detuvo en ese fallo, por lo que los pasos posteriores quedaron omitidos. La nueva CI del commit correctivo debe confirmar la suite completa, pruebas E2E y paquete de vista previa antes de integrar.
+- No se modificó el comportamiento de la aplicación ni el contenido curricular.

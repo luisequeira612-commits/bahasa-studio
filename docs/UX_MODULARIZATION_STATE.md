@@ -1357,3 +1357,27 @@ No conviene empezar por mover el script principal de casi 1.9 MB: el acoplamient
 Extraer primero el bloque B (popup de significado al tocar texto) a un archivo dedicado, conservando exactamente el contrato `window.refreshWordTranslationIndex` y la inicialización DOMContentLoaded. No mover todavía el proveedor `getTapTranslationVocabulary`, el renderizador de frases ni la burbuja A, porque B depende de ese proveedor y el bloque A contiene APIs consumidas desde el script principal. La extracción debe ser un movimiento mecánico sin cambios de lógica, con inclusión explícita del nuevo script en `index.html` y revisión del Service Worker/precache para que funcione offline. Antes de abrir PR, localizar el manifiesto/precache y los tests que asumen bloques inline.
 
 **Siguiente microtarea 89:** auditoría de solo lectura del Service Worker/precache, scripts incluidos en el despliegue y fixtures de pruebas que leen `index.html`; confirmar cómo registrar un nuevo archivo JS sin romper offline ni CI. No extraer código todavía.
+
+
+## Auditoría de despliegue offline y pruebas consumidoras — microtarea 89 (10 dic 2026)
+
+**Estado: auditoría de solo lectura completada; sin cambios en runtime ni Service Worker.**
+
+- El Service Worker activo es `service-worker.js`; la lista `ASSETS` precarga los scripts de aplicación y currículos. Actualmente incluye `conversation-engine.js`, `study-history.js`, `study-activity.js`, `adaptive-learning.js`, `writing-practice.js`, `audio-engine.js` y `pronunciation-engine.js`, pero no existe aún un archivo dedicado para el popup de significado.
+- La prueba `tests/service-worker-install.test.cjs` comprueba que todos los recursos locales de `ASSETS` existen en el repositorio. Si se crea el nuevo JS, deberá añadirse al precache y esta prueba verificará su existencia.
+- `tests/regression.test.cjs` carga y analiza los scripts inline extraídos de `index.html`; también protege la lista de assets precargados. Hay que añadir una comprobación del nuevo `<script src>` y mantener el parseo del resto de bloques.
+- `tests/pt-br-audio-tap.test.cjs` encuentra el script inline que contiene `window.getTapTranslationVocabulary`; no se debe mover ese proveedor ni el primer subsistema en esta extracción.
+- `tests/learning-screen-phase-5b.e2e.test.cjs` verifica apertura, teclado, foco y refresco de vocabulario dinámico. `tests/browser-e2e.test.cjs` y `tests/vocabulary-review.e2e.test.cjs` cubren interacción y guardado SRS. `tests/indonesian-language-markup.test.cjs` verifica locale y ejemplos dinámicos.
+- `tests/curriculum-extraction.test.js` protege explícitamente IndexedDB, SRS, backup y código de traducción; debe seguir pasando sin cambios funcionales.
+- El Service Worker usa caché versionada (`bahasa-studio-v3.8.168` en la versión inspeccionada). No cambiar la versión/cache name salvo que la política de despliegue lo requiera; el nuevo archivo sí debe estar en `ASSETS` para disponibilidad offline.
+- La prueba de instalación usa una lista ASSETS dinámica y comprueba cada ruta, mientras que `tests/regression.test.cjs` mantiene una lista explícita de assets críticos; ambos contratos deben actualizarse de forma coherente.
+
+### Secuencia segura propuesta para la extracción
+
+1. Crear `word-meaning-popup.js` copiando mecánicamente el segundo IIFE, manteniendo la misma API global `window.refreshWordTranslationIndex`, selectores DOM, eventos, comportamiento de foco y dependencias.
+2. Sustituir solo ese bloque inline por `<script src="./word-meaning-popup.js"></script>` en la misma posición relativa (después del script principal y antes de scripts externos posteriores), para preservar el orden de carga.
+3. Añadir `./word-meaning-popup.js` a `service-worker.js` dentro de `ASSETS` y actualizar las aserciones explícitas de `tests/regression.test.cjs`.
+4. Adaptar las pruebas que extraen código inline: la nueva lógica debe cargarse desde el archivo externo en los harnesses pertinentes; no debilitar ni borrar pruebas existentes.
+5. Ejecutar suite específica, regresión completa, typecheck y pruebas E2E; revisar que el nuevo JS se sirve y funciona tras instalar/actualizar la app offline.
+
+**Decisión:** el primer candidato sigue siendo el subsistema B (popup de significado). La auditoría confirma que el riesgo offline es controlable, pero también que los tests tienen acoplamiento al HTML inline. La próxima microtarea puede preparar la extracción en una rama/PR pequeña, sin mezclar cambios de currículo, SRS ni audio.

@@ -1764,3 +1764,15 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 - No tocar audio de producción ni `AUDIO_CACHE_NAME=guardi-audio-v2` salvo necesidad demostrada por tests offline.
 
 **Fases actualizadas:** Fase 2 — modularización continúa, pero se prioriza la separación de datos curriculares y carga diferida antes de nuevas vistas. Fase 3 — UX móvil pendiente. Fase 4 — rendimiento/cold start y validación offline pasan a ser gates explícitos. #1287 (estado de lecciones locales) sigue siendo una extracción acotada en CI; no debe desplazar la microtarea curricular como siguiente prioridad tras su cierre.
+
+
+## 10 dic 2026 — cierre de microtarea 126 y validación posterior
+
+- PR #1287, extracción de presentación de estado de lecciones locales, fusionada mediante squash en `main`; merge commit `bd7f5098b6192262647eb4fce391dcef3fb5dd8c`.
+- `storage-status-view.js` queda integrado. App conserva `App.updateStorageStatus()` y sus consumidores. App-shell cache: `v3.8.177`; `AUDIO_CACHE_NAME=guardi-audio-v2` sin cambios.
+- PR #1286 cerrada como duplicada, sin fusionar.
+- Validación post-merge run `48513328958`: JavaScript type checks SUCCESS y Offline quality reports SUCCESS. Regression falló únicamente en `tests/learning-screen-phase-4.e2e.test.cjs`, prueba «mobile streak and XP indicators remain readable but visually secondary»: leyó `0` antes de que el panel terminara de renderizar `0 días`.
+- Causa identificada: la prueba esperaba `DB.db`, pero esa condición no garantiza que `StudyDashboardView.render()` haya escrito las etiquetas finales. Se añadió una espera explícita sobre `dataset.fullLabel` de racha y XP; no se cambia el UI ni se debilitan las aserciones. Corrección pendiente de CI en PR de seguimiento.
+- La siguiente prioridad sigue siendo la **microtarea 127: externalizar y cargar bajo demanda Indonesian B1/B2**. La primera auditoría está registrada en `docs/UX_MODULARIZATION_STATE.md`. No iniciar extracción de datos hasta completar inventario/hash canónico, resolver el contrato offline y preparar las pruebas de equivalencia.
+
+**Fases:** Fase 2 — microtarea 126 integrada; microtarea 127 en auditoría previa a implementación. Fase 3 — UX móvil pendiente de cierre. Fase 4 — rendimiento/cold start y validación offline en curso; la prueba Phase 4 tiene una corrección de sincronización pendiente de CI.

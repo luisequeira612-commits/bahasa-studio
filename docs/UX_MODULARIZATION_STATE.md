@@ -1250,3 +1250,16 @@ Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar,
 - No se fusionó, cerró ni cambió el estado draft de ninguna PR. No se modificaron currículos, audio ni motores de aprendizaje.
 
 **Siguiente paso:** esperar el resultado final de CI en #1248, inspeccionar cualquier fallo por su log y revisar el diff final de ambas PR antes de solicitar revisión o integración.
+
+
+## Coordinación de PR — cierre de #1246 (10 dic 2026)
+
+**Estado:** #1246 cerrada sin fusionar por decisión de mantenimiento; #1248 continúa como PR principal de la implementación del Path plegable.
+
+- Se verificó que #1246 estaba abierta, en draft y contenía únicamente `docs/UX_MODULARIZATION_STATE.md` y `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- Esos dos archivos ya estaban reconciliados e idénticos en #1248; la implementación runtime y los cambios de integración de pruebas están en #1248.
+- Se cerró #1246 sin fusionarla. Sus commits e historial siguen disponibles en GitHub; no se borraron ramas ni contenido.
+- #1248 permanece abierta, en draft y sin fusionar. Es la única PR que debe seguirse para esta implementación.
+- No se considera aprobada para merge hasta que finalice la regresión completa y se revisen los checks requeridos.
+
+**Siguiente paso:** continuar supervisando la ejecución de CI de #1248; el job `test` todavía estaba en curso y el paso `Run real-browser end-to-end tests` seguía ejecutándose al registrar esta nota.

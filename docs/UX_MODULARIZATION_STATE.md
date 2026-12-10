@@ -1767,3 +1767,17 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - E2E cubre 360, 390, 412 y 768 px, verifica 0%, colores, dimensiones, etiquetas accesibles y ausencia de overflow.
 - Archivos: `index.html`, `course-route-view.js`, `tests/learning-screen-phase-4.e2e.test.cjs`, `docs/UX_MOBILE_PHASE.md` y este registro.
 - Próximo: validar CI; si está verde, fusionar #110 y continuar con #111 (estado de usuario nuevo/progreso cero).
+
+
+### Microtareas UX móvil 110–112 (10 dic 2026)
+- **#110 completada:** PR #1259 fusionada en `main`, squash `d4e5a60b0224fe1dbb5d1bff497f9ff0814655b1`. Type checks, regresión completa e informes offline aprobados. El anillo a 0% usa estilo neutral y mantiene el contraste gráfico mínimo.
+- **#111 cerrada sin cambio de runtime:** se reutiliza la auditoría previa de primera visita (microtarea 77). La primera unidad ya ofrece `EMPEZAR` y su sheet `Empezar lección 1`; los niveles sin contenido muestran `Próximamente`. No añadir onboarding redundante.
+- **#112 en curso:** se amplía la cobertura E2E en rama `test/ux-responsive-sheets-20261210` para 360/390/412/768 px, cabecera y selectores de idioma/nivel, límites del viewport y targets de cierre de 44×44 px. Sin cambios de runtime.
+- **Siguiente:** completar CI de #112; después realizar revisión visual integrada #113 y continuar extracciones modulares pequeñas.
+
+
+### Regresión y corrección de expectativa semántica — microtarea 112
+- La ejecución sobre el HEAD `34f1685` falló en el subtest `mobile streak and XP indicators remain readable but visually secondary`: la expectativa de la prueba pedía `0` a 360 px, pero el DOM conservaba correctamente `0 días`.
+- La captura `learning-screen-360.png` muestra que el CSS reduce visualmente el espacio de los indicadores; el contenido semántico completo sigue en el DOM. No se debe confundir el recorte visual con un cambio del texto.
+- En el HEAD `746a6d0` la prueba valida `0 días` y `Meta: 0/30 XP` completos en 360/390/412 px. No se modifica runtime ni se debilitan las comprobaciones de jerarquía, accesibilidad, visibilidad u overflow.
+- Estado: corrección aplicada; typecheck y Offline quality reports aprobados en el HEAD actual. La regresión completa debe terminar y ejecutar también la nueva prueba responsive antes de fusionar.

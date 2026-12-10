@@ -587,6 +587,7 @@ test('mobile streak and XP indicators remain readable but visually secondary', a
         };
       });
 
+      // CSS visually clips long labels on narrow screens; the DOM text stays complete for assistive technology.
       assert.equal(metrics.streakText, '0 días');
       assert.equal(metrics.xpText, 'Meta: 0/30 XP');
       assert.equal(metrics.streakVisible, true);

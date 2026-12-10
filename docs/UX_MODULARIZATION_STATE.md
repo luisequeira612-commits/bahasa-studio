@@ -1687,3 +1687,10 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - La condición vive en `course-route-view.js` tras la extracción de `App.renderCourseRoute()`. Se cambió solo la fuente inspeccionada por esa aserción; se conserva la expresión completa y la comprobación del selector `unit-path-coming-soon`, junto con las pruebas de desbloqueo secuencial B1/B2.
 - No se modificó runtime, currículo ni reglas de progresión. Commit: `bf4b6e730e8d32d4c2801c0b6e8d1c16c6693f17`.
 - En el HEAD anterior, typecheck y Offline quality reports estaban verdes; la regresión falló solo por este guardrail estructural. Esperar nueva CI completa del HEAD actualizado antes de fusionar.
+
+
+### Microtarea 104 — precisión del patrón B2 en guardrail B1 (10 dic 2026)
+
+- La CI del HEAD `757dd86881d48ead121d5c7c3a378ce714d0da8b` confirmó typecheck y Offline quality reports verdes; regresión falló solo en la aserción del aviso B2 del test B1.
+- El test ya inspeccionaba `course-route-view.js`, pero la regex introducida en microtarea 103 tenía un paréntesis de cierre y un espacio extra respecto a la condición real `... : 60)) {`. Se corrigió únicamente el patrón para reflejar exactamente el código fuente; no se cambió ni omitió ninguna aserción de progresión ni runtime.
+- Commit: `7cfa80019ef1abf16788b427243310f6dcf6eff0`. Esperar CI completa del HEAD resultante antes de fusionar #1253.

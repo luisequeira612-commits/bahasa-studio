@@ -50,6 +50,11 @@ test('phase four learning screen works at 360px, preserves controls, sticky sect
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.waitForFunction(() => {
+      const streak = document.getElementById('studyStreakText');
+      const xp = document.getElementById('studyDailyXpText');
+      return streak?.dataset.fullLabel === '0 días' && xp?.dataset.fullLabel === 'Meta: 0/30 XP';
+    });
     await page.waitForSelector('.learning-unit-node.node-current');
 
     assert.equal(await page.locator('.current-unit-start-bubble').count(), 1);

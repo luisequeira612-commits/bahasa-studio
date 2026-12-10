@@ -974,7 +974,7 @@ test('B1 follows A2 progression and implemented B2 units keep sequential access'
   assert.match(html, /if \(level\.id === 'B2'\) \{/);
   assert.match(html, /if \(unitIndex === 0\) return Boolean\(previousUnit/);
   assert.match(html, /return unitIndex > 0 && getUnitProgressState\(level, level\.units\[unitIndex - 1\]/);
-  assert.match(html, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
+  assert.match(routeSource, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
   assert.match(html, /return level\.id === 'B2' \? level\.units\.slice\(0, 60\) : level\.units/);
   assert.match(html, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\)\) \{/);
   assert.match(routeSource, /unit-path-coming-soon/);

@@ -1394,3 +1394,12 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Microtarea 94 completada (auditoría de solo lectura):** inventario final del subsistema A listo para extracción. Contratos públicos y consumidores confirmados; dependencias de pruebas identificadas (`pt-br-audio-tap`, `indonesian-language-markup`, `written-response`); E2E de aprendizaje/revisión deben permanecer consumidores de API; `service-worker.js` usa `ASSETS` y requiere precache de `tap-translation.js`. No se modificó runtime. Siguiente microtarea 95: extracción mecánica del IIFE, sustitución por script externo en la misma posición, precache y adaptación de harnesses, sin alterar lógica/UI/audio/SRS. Ver detalles en `docs/UX_MODULARIZATION_STATE.md`.
+
+
+## Continuidad Guardi — modularización UX (10 dic 2026, actualización)
+
+- PR #1251 fusionada: cobertura de comportamiento del fallback legacy indonesio, aislamiento frente a PT-BR y límite B2 U1–U60. Merge `2fbff2653c7bdaa82638d8cdfbfab6f585d33692`; CI `test` y `typecheck` success. La nota detallada está en `docs/UX_MODULARIZATION_STATE.md`.
+- PR #1252 fusionada: extracción de `tap-translation.js`; merge `b2529796366a708c4ec26ec07f97cac7eee10eaa`. CI regresión, typecheck y Offline quality reports success. El workflow manual de comparación TTS fallido es independiente y no bloqueó esa PR.
+- Microtarea 98: auditoría del siguiente candidato completada. Se seleccionó `App.renderCourseRoute()` (aprox. 207 líneas) con dependencias y pruebas inventariadas en `docs/UX_MODULARIZATION_STATE.md`.
+- Microtarea 99: extracción mecánica de `App.renderCourseRoute()` a `course-route-view.js` en PR en curso. Se conserva contexto mediante `.call(this)`, se registra precache SW/cache version y se actualizan guardrails/artefacto preview. No fusionar hasta CI verde.
+- Fases: Fase 1 auditoría/contratos completada en lo esencial; Fase 2 modularización incremental en curso; Fase 3 UX móvil pendiente (jerarquía del idioma, chips de días/XP y anillo); Fase 4 validación global, rendimiento y preparación de Guardi 1.0 pendiente. No renombrar el repositorio hasta completar el plan actual.

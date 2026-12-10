@@ -1582,3 +1582,27 @@ Esperar la CI del HEAD `fda7d17c`, revisar que regresión, typecheck y reportes 
 
 #### Próximo paso
 Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicación inline, adaptarlo para inspeccionar el módulo nuevo sin debilitar la cobertura. Cuando todos los checks requeridos pasen, hacer squash merge de #1252 y continuar con la auditoría del siguiente bloque.
+
+
+
+### Microtarea 97 — integración de traducción contextual y cierre de #1252 (10 dic 2026)
+
+**Estado: completada e integrada en `main`.**
+
+- PR #1252: https://github.com/luisequeira612-commits/bahasa-studio/pull/1252
+- Rama: `refactor/extract-tap-translation-20261210`.
+- HEAD validado: `adfd6384fe447158cab3225c74ef73b476acbf23`.
+- Squash merge: `b2529796366a708c4ec26ec07f97cac7eee10eaa`.
+- GitHub confirma PR cerrada con `merged=true`; el HEAD de `main` coincide con el commit de integración.
+- Checks del HEAD final: `test` (regresión) SUCCESS, `typecheck` SUCCESS y `Offline quality reports` SUCCESS.
+- Se conservan los contratos globales y el orden de carga de `tap-translation.js` antes de `word-meaning-popup.js`; el Service Worker precachea el módulo.
+- Las notas de las microtareas 95 y 96 describen correctamente los problemas encontrados durante el trabajo, pero sus estados «pendiente» quedaron superados por este cierre.
+- El workflow `.github/workflows/compare-tts-en-it-fr.yml` es manual (`workflow_dispatch`), no forma parte de los tres checks de esta PR. Su ejecución separada terminó en failure y no debe confundirse con la validación de #1252; revisar ese run por separado antes de volver a usar la comparación TTS.
+
+#### Estado de fases actualizado
+- Fase 1 — auditoría arquitectónica y contratos: completada en lo esencial.
+- Fase 2 — extracción progresiva de componentes: en curso; #1252 integrada. Siguiente paso: inventariar el siguiente bloque UI y sus dependencias antes de abrir otra extracción pequeña.
+- Fase 3 — UX móvil: pendiente; aplicar las mejoras acordadas para jerarquía visual del idioma, chips de días/XP y anillo de progreso.
+- Fase 4 — validación global, documentación, rendimiento y preparación para escalar: pendiente.
+
+**Regla para la siguiente microtarea:** no mover lógica de aprendizaje, currículo, audio o SRS; seleccionar un bloque UI autocontenido, mapear sus consumidores y pruebas, extraer mecánicamente y conservar el comportamiento. No iniciar otra extracción hasta registrar su alcance y riesgos.

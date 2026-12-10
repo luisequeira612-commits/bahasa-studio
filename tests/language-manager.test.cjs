@@ -49,6 +49,8 @@ test('Indonesian and the complete Brazilian Portuguese curriculum are selectable
     const { api } = createManager();
     assert.equal(await api.init(), 'id');
     assert.equal(api.isAvailable('id'), true);
+    assert.deepEqual(Array.from(api.getLanguage('id').initialLevels), ['A1', 'A2']);
+    assert.equal(api.getLanguage('pt-BR').initialLevels, undefined);
     assert.equal(api.isAvailable('pt-BR'), true);
     await api.setActiveLanguage('pt-BR');
     assert.equal(api.getActiveLanguage(), 'pt-BR');
@@ -153,4 +155,15 @@ test('learning level selector delegates DOM rendering to its isolated module', (
     assert.match(indexSource, /learning-level-sheet\.js/);
     assert.match(moduleSource, /learning-level-sheet-row/);
     assert.match(moduleSource, /aria-current/);
+});
+
+
+test('validates explicit initial curriculum levels as a unique subset of registered levels', () => {
+    const { api } = createManager();
+    const config = api.getLanguage('id');
+    assert.equal(api.validateLanguageConfig(config).valid, true);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'B1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'A1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: [] }).valid, false);
 });

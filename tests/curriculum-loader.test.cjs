@@ -145,7 +145,7 @@ test('App.init resolves the active A1/A2 curricula through CurriculumLoader befo
     assert.ok(loaderPosition > initPosition, 'App loads each active level through CurriculumLoader');
     assert.ok(courseAssignmentPosition > loaderPosition, 'loaded curricula replace only matching CourseData levels');
     assert.ok(audioPosition > courseAssignmentPosition, 'audio and subsequent app initialization run after course resolution');
-    assert.match(indexSource.slice(initPosition, audioPosition), /Object\.keys\(activeLanguageConfig\.curriculum\)/);
+    assert.match(indexSource.slice(initPosition, audioPosition), /Array\.isArray\(activeLanguageConfig\.initialLevels\) \? activeLanguageConfig\.initialLevels : Object\.keys\(activeLanguageConfig\.curriculum\)/);
     assert.match(indexSource.slice(initPosition, audioPosition), /activeLevelIds\.map\(level => CurriculumLoader\.load\(activeLanguage, level\)\)/);
     assert.match(indexSource.slice(loaderPosition, audioPosition), /curriculaByLevel\.get\(level\.id\) \|\| level/);
     assert.match(indexSource.slice(loaderPosition, audioPosition), /activeLevelIds\.some\(level => !curriculaByLevel\.has\(level\)\)/);

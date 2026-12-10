@@ -2076,3 +2076,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Configuración por idioma en audio/tts-config.json; Piper fallback solo EN/FR. Italiano usa Piper como motor principal sin fallback Piper adicional. Un solo generador selecciona motor/voz desde esa configuración y permite regenerar por idioma.
 - Se añade revisión Whisper CPU posterior a la generación, con CSV y summary separados por idioma; artefacto GitHub Actions temporal. Whisper es filtro, no certificación; no modifica texto ni corrige automáticamente.
 - Sin generación final todavía, sin merge y sin cambios de IndexedDB v1, backup JSON v3 o runtime PWA. Fuente: decisión del dueño y auditoría primaria del commit Piper/guía OHF; 1 dic 2026.
+
+
+- 10 dic 2026: microtarea 124 de modularización cerrada como auditoría; se aplazó el selector de idioma por escritores compartidos entre App y AudioEngine y se seleccionó `App.updateJumpToCurrentVisibility()` como microtarea 125 (extracción visual aislada a `current-unit-jump-view.js`). Sin cambios de runtime; plan y límites documentados en `docs/WORK_STATE.md` y `docs/UX_MODULARIZATION_STATE.md`.

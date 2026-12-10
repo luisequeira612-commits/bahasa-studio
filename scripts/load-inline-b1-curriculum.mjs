@@ -34,7 +34,7 @@ export function loadInlineB1Curriculum(indexSource, a1, a2) {
   const source = indexSource.slice(start, end)
     .replaceAll('window.BAHASA_CURRICULUM_A1', JSON.stringify(a1))
     .replaceAll('window.BAHASA_CURRICULUM_A2', JSON.stringify(a2));
-  const course = vm.runInNewContext(source + '\\n;CourseData', {}, {
+  const course = vm.runInNewContext(source + '\n;CourseData', {}, {
     filename: 'index.html#CourseData',
     timeout: 5000,
   });

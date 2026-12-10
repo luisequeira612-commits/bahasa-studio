@@ -1780,3 +1780,16 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 
 - Se añadió un test temporal de diagnóstico en `tests/curriculum-extraction.test.js` que extrae B1/B2 mediante los helpers actuales y emite SHA-256 canónicos, conteos, IDs y tipos de ejercicios.
 - Objetivo inmediato: capturar fingerprints del currículo inline antes de moverlo; fijar hashes/conteos en un archivo pequeño de baseline y convertir el test diagnóstico en aserciones permanentes. No se ha modificado ningún dato curricular ni código de runtime.
+
+
+## Microtarea 127 — baseline B1/B2 fijado (10 dic 2026)
+
+- En PR #1293, la prueba de extracción deja de imprimir fingerprints temporales y fija SHA-256, bytes JSON canónicos, conteos, IDs secuenciales, vocabulario único, ejercicios de traducción y distribución de tipos.
+- Baseline fuente inline (antes de externalizar):
+  - B1: SHA-256 `08399aca0a3da4cf7bf76df250ac7394694fdc07c27324523e864b97afa44510`; 448,433 bytes JSON canónicos; 50 unidades, 250 lecciones, 1,022 ejercicios, 241 entradas de vocabulario (224 IDs únicos), 229 ejercicios `translate_es_id`.
+  - B2: SHA-256 `992b9a4ccfa4f21da79f7480ac46e781e02923b9d7781e47af4b39fa71739a1b`; 562,544 bytes JSON canónicos; 60 unidades, 300 lecciones, 990 ejercicios, 74 entradas de vocabulario (70 IDs únicos), 256 ejercicios `translate_es_id`.
+- Distribución de tipos también queda fijada en `tests/curriculum-extraction.test.js`; los IDs deben ser exactamente `b1_u1..b1_u50` y `b2_u1..b2_u60`.
+- La CI del HEAD previo de #1293 (antes de fijar los valores) pasó Regression y JavaScript type checks; el commit que fija los hashes requiere una nueva CI en su HEAD exacto antes de merge.
+- No se han modificado datos curriculares ni runtime. Siguiente: tras CI verde, integrar #1293; después diseñar y probar metadatos de unidades, vocabulario/referencias, orden y contrato offline de la carga diferida. No iniciar aún la extracción mecánica.
+
+**Fases:** Fase 2 — microtarea 127, baseline de integridad fijado en rama y pendiente de CI/merge. Fase 3 — revisión UX móvil pendiente. Fase 4 — carga inicial y contrato offline pendientes de implementación y medición.

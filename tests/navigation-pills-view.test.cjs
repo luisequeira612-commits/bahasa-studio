@@ -36,9 +36,11 @@ class FakeElement {
         return child;
     }
     querySelector(selector) {
-        const matches = node => selector === 'svg'
-            ? node.tagName === 'svg'
-            : selector === 'span' && node.tagName === 'span';
+        const matches = node => selector === '.nav-pill-content'
+            ? node.className === 'nav-pill-content'
+            : selector === 'svg'
+                ? node.tagName === 'svg'
+                : selector === 'span' && node.tagName === 'span';
         const visit = node => {
             for (const child of node.children) {
                 if (matches(child)) return child;

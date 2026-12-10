@@ -115,6 +115,26 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 /* La ruta de unidades comienza inmediatamente bajo la barra superior. */
 #view-route { padding-top:0; }
 
+
+/* Fase 3 · el idioma activo gana jerarquía sin alterar datos ni navegación. */
+.topbar-language-trigger { width:auto; min-width:96px; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding-inline:10px; }
+.topbar-language-name { max-width:78px; overflow:hidden; color:#1F2937; font-size:.74rem; font-weight:750; line-height:1.1; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:420px) {
+ .app-topbar .logo { flex:0 0 32px; min-width:32px; gap:0; }
+ .app-topbar .logo span { display:none; }
+ .app-topbar .brand-mark { width:32px !important; height:34px !important; }
+ .topbar-metrics { gap:4px !important; }
+ .topbar-chip { padding-inline:4px; font-size:.66rem; }
+ .topbar-language-trigger { min-width:92px; padding-inline:7px; gap:5px; }
+ .topbar-language-name { max-width:54px; font-size:.68rem; }
+}
+@media (max-width:380px) {
+ .app-topbar .logo { flex:0 0 32px; min-width:32px; gap:0; }
+ .app-topbar .logo span { display:none; }
+ .app-topbar .brand-mark { width:32px !important; height:34px !important; }
+ .topbar-language-trigger { min-width:92px; padding-inline:7px; gap:5px; }
+ .topbar-language-name { max-width:54px; font-size:.68rem; }
+}
 </style>
     <script src="./gemini-request.js"></script>
 </head>
@@ -125,7 +145,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <div class="topbar-metrics" aria-label="Tu actividad y progreso">
             <span class="topbar-chip topbar-streak" title="Racha actual"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4.1 0-7-2.8-7-6.7 0-2.8 1.4-5 3.5-6.9.1 2.4.9 3.8 2.2 4.6-.2-4 1.2-7.1 4.3-10.2.2 3.3 1.4 5.1 3.1 6.8 1.4 1.5 2.4 3.2 2.4 5.7 0 3.8-2.8 6.7-6.5 6.7Z"/><path d="M12.2 18.7c-1.5 0-2.5-1-2.5-2.4 0-1.1.7-2.1 1.8-3.1.2 1.1.7 1.7 1.4 2.1.7.5 1.1 1 1.1 1.8 0 .9-.8 1.6-1.8 1.6Z"/></svg><strong id="studyStreakText">0 días</strong></span>
             <span class="topbar-chip topbar-xp" title="XP de hoy frente a tu meta"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.2 2.5-8 11h5.6l-.5 8 8.5-12h-5.7l.1-7Z"/></svg><strong id="studyDailyXpText">Meta: 0/30 XP</strong></span>
-            <button class="topbar-language-trigger" id="studyLanguageTrigger" type="button" title="Cambiar idioma de estudio" aria-label="Cambiar idioma de estudio" aria-haspopup="dialog" aria-controls="studyLanguageSheetOverlay" onclick="App.openStudyLanguageSheet()"><span id="studyLanguageFlag" aria-hidden="true">🇮🇩</span></button>
+            <button class="topbar-language-trigger" id="studyLanguageTrigger" type="button" title="Cambiar idioma de estudio" aria-label="Cambiar idioma de estudio" aria-haspopup="dialog" aria-controls="studyLanguageSheetOverlay" onclick="App.openStudyLanguageSheet()"><span id="studyLanguageFlag" aria-hidden="true">🇮🇩</span><span id="studyLanguageName" class="topbar-language-name" aria-hidden="true">Indonesio</span></button>
             <button class="level-progress-wrap level-progress-trigger" id="learningLevelTrigger" type="button" title="Cambiar nivel" aria-label="Cambiar nivel. A1 seleccionado, 0 de 32 unidades completadas" aria-haspopup="dialog" aria-controls="learningLevelSheetOverlay" onclick="App.openLearningLevelSheet()">
                 <span class="level-progress-ring" id="levelProgressRing" role="img" aria-hidden="true"><span class="level-progress-ring-inner" id="levelProgressPercent">0%</span></span>
                 <span class="level-progress-level" id="levelProgressLevel">A1</span>
@@ -19532,8 +19552,6 @@ Requisitos:
                 apply();
                 if (compact && compact.addEventListener) compact.addEventListener('change', apply);
                 else if (compact && compact.addListener) compact.addListener(apply);
-                const flag = document.querySelector('.app-topbar .brand-mark');
-                if (flag) { flag.style.width = '22px'; flag.style.height = '22px'; }
             },
             applyTopbarChipLabels() {
                 const compact = window.matchMedia && window.matchMedia('(max-width: 380px)').matches;
@@ -19660,9 +19678,14 @@ Requisitos:
                 const active = LanguageManager.getLanguage(LanguageManager.getActiveLanguage());
                 const trigger = document.getElementById('studyLanguageTrigger');
                 const flag = document.getElementById('studyLanguageFlag');
+                const name = document.getElementById('studyLanguageName');
                 if (!active) return;
                 if (flag) flag.textContent = active.flag;
-                if (trigger) trigger.setAttribute('aria-label', 'Cambiar idioma de estudio. ' + active.name + ' actual');
+                if (name) name.textContent = active.name;
+                if (trigger) {
+                    trigger.setAttribute('aria-label', 'Cambiar idioma de estudio. ' + active.name + ' actual');
+                    trigger.setAttribute('title', 'Cambiar idioma de estudio. ' + active.name + ' actual');
+                }
             },
             renderStudyLanguageSheet() {
                 const languages = LanguageManager.list();

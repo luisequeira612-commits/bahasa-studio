@@ -1411,3 +1411,14 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 - Confirmar que el archivo nuevo se solicita correctamente y está disponible tras instalar la app offline.
 
 **Siguiente microtarea 91:** revisar resultados CI y, si todo pasa, integrar esta extracción; luego elegir el siguiente límite modular pequeño sin tocar el script principal masivo.
+
+
+### Resultado CI inicial y corrección — microtarea 91
+
+- Typecheck: aprobado.
+- Regresión principal: 86/86 aprobadas.
+- Informes offline: aprobados.
+- Suite `indonesian-language-markup`: detectó dos aserciones que aún buscaban `termNode.lang` y `original.lang` dentro de `index.html`.
+- Diagnóstico: pruebas desactualizadas por la extracción, no un fallo del comportamiento del módulo. La prueba se actualizó para inspeccionar el contenido combinado de `index.html` y `word-meaning-popup.js`, conservando la verificación del locale dinámico.
+- El job se detuvo tras ese fallo, por lo que varias pruebas posteriores quedaron omitidas y aún deben ejecutarse en la siguiente ronda de CI.
+- No integrar hasta que la nueva ejecución confirme regresión completa, suite de marcado multilingüe, instalación offline y pruebas de navegador.

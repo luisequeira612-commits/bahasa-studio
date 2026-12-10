@@ -1454,3 +1454,26 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 - Se conserva el alcance: extracción del popup de significado a `word-meaning-popup.js`, con precache offline y sin cambios curriculares, audio, IndexedDB o SRS.
 
 **Siguiente paso:** verificar `main` tras la integración y auditar el siguiente límite modular candidato antes de crear otra microtarea. No extraer otro bloque grande sin revisar dependencias y pruebas acopladas.
+
+
+## Microtarea 92 — auditoría inicial del subsistema A de traducción contextual (10 dic 2026)
+
+**Estado: auditoría de solo lectura iniciada; no se modificó runtime.**
+
+### Confirmaciones
+- Tras integrar #1250, el único bloque contextual inline restante es el subsistema A, de unas 250 líneas: proveedor de vocabulario, selección de candidatos, renderizado de frases, parseo de prompts y burbuja interactiva.
+- Expone cuatro contratos globales: `window.getTapTranslationVocabulary`, `window.renderTapTranslationSentence`, `window.parseTapTranslationPrompt` y `window.parseTapMeaningPrompt`.
+- El proveedor depende de `LanguageManager`, `getLearningLevels` y `CurriculumLoader.adaptVocabulary`; la selección de candidatos añade `LessonEngine.currentUnit` y un fallback legacy limitado a indonesio (`CourseData.levels`).
+- El renderizado produce botones accesibles `.tap-translation-word`, control de audio `.tap-translation-speaker` y llama a `AudioEngine.speak` desde el markup generado.
+- La burbuja requiere `#tapTranslationBubble`, `#tapTranslationText` y `#tapTranslationSave`; gestiona click delegado, Enter/Espacio, Escape, pointerdown en `#actionArea`, resize/scroll, posicionamiento y restauración de foco. El guardado depende de `SRSEngine.markForReview` y opcionalmente `App.updateSrsView`.
+- La inicialización depende de DOMContentLoaded y del orden de carga; el script externo de `word-meaning-popup.js` ya se carga inmediatamente después de este bloque, por lo que su proveedor global debe seguir disponible antes de inicializar el popup.
+
+### Acoplamientos de pruebas detectados
+- `tests/pt-br-audio-tap.test.cjs` extrae el módulo buscando el `<script>` inline que contiene `window.getTapTranslationVocabulary`; habrá que cambiar el harness para leer el archivo externo.
+- `tests/indonesian-language-markup.test.cjs` localiza por offsets dentro de `index.html` `function translationCandidates(sourceLanguage)` y `window.parseTapTranslationPrompt`; deberá inspeccionar el módulo externo sin perder sus aserciones de idioma neutral y fallback indonesio.
+- `tests/learning-screen-phase-5b.e2e.test.cjs` y `tests/vocabulary-review.e2e.test.cjs` consumen `window.renderTapTranslationSentence` en Chromium; deben seguir probando el contrato público y la carga del archivo.
+- `tests/written-response.test.cjs` también protege la presencia/uso de `renderTapTranslationSentence`.
+- La búsqueda de código encontró consumidores adicionales en pruebas, pero no se considera inventario completo: antes de mover el bloque hay que buscar todos los cuatro símbolos y revisar referencias dinámicas/plantillas dentro de `index.html`.
+
+### Decisión provisional
+No extraer todavía. La siguiente microtarea debe completar el inventario de consumidores de los cuatro contratos, confirmar el orden de carga y revisar si el fallback indonesio está protegido por pruebas dedicadas. Mantener la extracción mecánica; no refactorizar algoritmo, vocabulario, audio ni UI en el mismo PR.

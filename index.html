@@ -19855,6 +19855,7 @@ Requisitos:
                         if (!pending) {
                             pending = CurriculumLoader.load(LanguageManager.getActiveLanguage(), levelId);
                             this.learningLevelLoads.set(levelId, pending);
+                            this.renderLearningLevelSheet();
                         }
                         const curriculum = await pending;
                         if (!curriculum || !Array.isArray(curriculum.units) || !curriculum.units.length) {

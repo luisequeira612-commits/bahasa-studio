@@ -87,3 +87,9 @@ Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso,
 - El runtime ya compacta intencionalmente esos chips hasta 380 px (`0` y `0/30 XP`) y conserva las etiquetas completas desde 381 px; es el comportamiento acordado para reducir competencia visual en móvil, con el texto completo preservado en `title` y `aria-label`.
 - Se ajusta únicamente la expectativa E2E para distinguir 360 px de 390/412 px. No se cambia runtime ni se debilitan las comprobaciones de visibilidad, estilo secundario, accesibilidad o overflow.
 - Estado: corrección aplicada en la rama de #1260; repetir CI completa. No fusionar hasta que regresión, type checks y Offline quality reports estén aprobados y la nueva prueba 112 haya ejecutado.
+
+
+### Ajuste final de expectativa semántica en #1260
+- La ejecución completa confirmó que el fallo no era el breakpoint: a 360 px el CSS recorta visualmente el espacio disponible, pero `textContent` conserva `0 días` y `Meta: 0/30 XP` completos. La captura `learning-screen-360.png` confirma la presentación compacta sin perder el texto del DOM.
+- Se corrige la expectativa E2E para validar el contenido semántico completo en 360/390/412 px. No se cambia runtime ni se debilita la comprobación de contraste visual, jerarquía, visibilidad u overflow.
+- La ejecución anterior falló solo en el subtest `mobile streak and XP indicators remain readable but visually secondary` (5/6 subtests pasaron). Repetir CI completa; la suite responsive nueva aún debe ejecutarse.

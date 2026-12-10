@@ -1263,3 +1263,20 @@ Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar,
 - No se considera aprobada para merge hasta que finalice la regresión completa y se revisen los checks requeridos.
 
 **Siguiente paso:** continuar supervisando la ejecución de CI de #1248; el job `test` todavía estaba en curso y el paso `Run real-browser end-to-end tests` seguía ejecutándose al registrar esta nota.
+
+
+## Validación de CI — microtarea 85 (10 dic 2026)
+
+**Estado:** checks aprobados en el HEAD `84bf845feb3bee02bafc2ddeb1b61e37caab6dd5`; revisión del diff completada. La PR sigue en draft y no se ha fusionado.
+
+- `typecheck`: success (workflow run `48436409355`).
+- `test`: success (workflow run `48436409424`).
+- `Offline quality reports`: success (workflow run `48436409424`).
+- Dentro de la regresión general también pasaron `Run collapsible learning path browser tests`, `Run real-browser end-to-end tests`, `Run assessment page browser tests` y `Run regression tests`.
+- Se revisaron los siete archivos del diff. El cambio de runtime queda limitado a la creación del control de disclosure y el ocultamiento/visualización del stage; los estilos se limitan al estado oculto y al foco/controles. La prueba E2E cubre estado inicial, accesibilidad, teclado, herramientas en secciones plegadas, salto de emergencia y retorno a la unidad actual.
+- El test Phase 4 existente ahora expande explícitamente la segunda sección antes de verificar el sticky handoff, adaptándose al comportamiento plegado.
+- La rama está 12 commits por delante y 0 por detrás de `main`; base `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`.
+- No se tocaron currículos, audio, IndexedDB, SM-2 ni Service Worker.
+- No se fusiona automáticamente: mantener #1248 en draft hasta revisión final y decisión de integración.
+
+**Siguiente paso:** registrar esta validación y ejecutar nuevamente CI para el nuevo commit documental; después comprobar los checks de ese HEAD antes de cambiar el estado de la PR.

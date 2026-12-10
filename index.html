@@ -247,6 +247,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <button class="learning-sheet-close" type="button" aria-label="Cerrar selector de nivel" onclick="App.closeLearningActionSheet('learningLevelSheetOverlay')">×</button>
                 <h2 id="learningLevelSheetTitle">Elegir nivel <span id="learningLevelLanguageLabel" class="learning-level-language-label"></span></h2>
                 <div id="learningLevelSheetContent" class="learning-level-sheet-list"></div>
+                <p id="learningLevelSheetStatus" role="status" aria-live="polite" class="learning-level-sheet-status"></p>
             </section>
         </div>
         <div id="learningToolsSheetOverlay" class="learning-action-sheet-overlay" hidden onclick="App.handleLearningSheetBackdrop(event)">
@@ -19357,6 +19358,8 @@ Requisitos:
         const App = {
             xp: 0,
             selectedLearningLevel: null,
+            learningLevelLoadRequest: 0,
+            learningLevelLoads: new Map(),
             unitSheetTouchStart: 0,
             unitSheetReturnFocus: null,
             learningSheetReturnFocus: null,
@@ -19838,13 +19841,49 @@ Requisitos:
 
                 this.updateStudyDashboard();
             },
-            selectLearningLevel(levelId) {
-                if (!CourseData.levels.some(level => level.id === levelId)) return;
-                if (levelId === 'A2' && !A2_RELEASE_ENABLED) return;
+            async selectLearningLevel(levelId) {
+                const levelIndex = CourseData.levels.findIndex(level => level.id === levelId);
+                if (levelIndex < 0 || (levelId === 'A2' && !A2_RELEASE_ENABLED)) return false;
+                const level = CourseData.levels[levelIndex];
+                const units = Array.isArray(level.units) ? level.units : [];
+                if (!units.length) {
+                    const requestId = ++this.learningLevelLoadRequest;
+                    const status = document.getElementById('learningLevelSheetStatus');
+                    if (status) status.textContent = 'Cargando el nivel ' + levelId + '…';
+                    try {
+                        let pending = this.learningLevelLoads.get(levelId);
+                        if (!pending) {
+                            pending = CurriculumLoader.load(LanguageManager.getActiveLanguage(), levelId);
+                            this.learningLevelLoads.set(levelId, pending);
+                        }
+                        const curriculum = await pending;
+                        if (!curriculum || !Array.isArray(curriculum.units) || !curriculum.units.length) {
+                            throw new Error('El nivel no contiene unidades disponibles.');
+                        }
+                        CourseData.levels[levelIndex] = curriculum;
+                        this.learningLevelLoads.delete(levelId);
+                        if (requestId !== this.learningLevelLoadRequest) return false;
+                        if (status) status.textContent = '';
+                    } catch (error) {
+                        this.learningLevelLoads.delete(levelId);
+                        if (requestId === this.learningLevelLoadRequest && status) {
+                            status.textContent = error && error.message
+                                ? error.message + ' Puedes intentarlo de nuevo.'
+                                : 'No se pudo cargar el nivel. Puedes intentarlo de nuevo.';
+                            this.renderLearningLevelSheet();
+                        }
+                        return false;
+                    }
+                    if (requestId !== this.learningLevelLoadRequest) return false;
+                } else {
+                    // A new immediate selection invalidates any older pending request.
+                    this.learningLevelLoadRequest += 1;
+                }
                 this.selectedLearningLevel = levelId;
                 this.closeLearningActionSheet('learningLevelSheetOverlay');
                 this.renderCourseRoute();
                 this.scrollToCurrentUnit(false);
+                return true;
             },
             getVisibleLearningUnits(level) {
                 if (!level) return [];
@@ -19864,13 +19903,16 @@ Requisitos:
                 window.renderLearningLevelSheetView({
                     content: document.getElementById('learningLevelSheetContent'),
                     levels: CourseData.levels.map(level => {
-                        const progress = this.getLearningLevelProgress(level);
+                        const hasUnits = Array.isArray(level.units) && level.units.length > 0;
+                        const progress = hasUnits
+                            ? this.getLearningLevelProgress(level)
+                            : { total: Number.isInteger(level.totalUnits) ? level.totalUnits : 0, completed: 0, percent: 0 };
                         return {
                             id: level.id,
                             completed: progress.completed,
                             total: progress.total,
                             selected: level.id === this.selectedLearningLevel,
-                            disabled: level.id === 'A2' && !A2_RELEASE_ENABLED
+                            disabled: (level.id === 'A2' && !A2_RELEASE_ENABLED) || this.learningLevelLoads.has(level.id)
                         };
                     }),
                     onSelect: levelId => this.selectLearningLevel(levelId)
@@ -19881,6 +19923,8 @@ Requisitos:
                 const trigger = document.getElementById('learningLevelTrigger');
                 if (!overlay) return;
                 this.learningSheetReturnFocus = trigger;
+                const status = document.getElementById('learningLevelSheetStatus');
+                if (status && !this.learningLevelLoads.size) status.textContent = '';
                 this.renderLearningLevelSheet();
                 this.openLearningActionSheet('learningLevelSheetOverlay');
             },

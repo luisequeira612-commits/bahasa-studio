@@ -539,6 +539,70 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
 });
 
 
+test('mobile streak and XP indicators remain readable but visually secondary', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+
+    for (const width of [360, 390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      const metrics = await page.evaluate(() => {
+        const streak = document.querySelector('.topbar-streak');
+        const xp = document.querySelector('.topbar-xp');
+        const style = el => {
+          const css = getComputedStyle(el);
+          return {
+            background: css.backgroundColor,
+            border: css.borderTopColor,
+            color: css.color,
+            fontSize: css.fontSize,
+            fontWeight: css.fontWeight,
+            minHeight: css.minHeight
+          };
+        };
+        return {
+          streakText: document.getElementById('studyStreakText').textContent.trim(),
+          xpText: document.getElementById('studyDailyXpText').textContent.trim(),
+          streakVisible: streak.getBoundingClientRect().width > 0,
+          xpVisible: xp.getBoundingClientRect().width > 0,
+          streakStyle: style(streak),
+          xpStyle: style(xp),
+          topbarWidth: document.querySelector('.app-topbar').scrollWidth,
+          viewport: window.innerWidth
+        };
+      });
+
+      assert.equal(metrics.streakText, '0 días');
+      assert.equal(metrics.xpText, 'Meta: 0/30 XP');
+      assert.equal(metrics.streakVisible, true);
+      assert.equal(metrics.xpVisible, true);
+      assert.equal(metrics.streakStyle.background, 'rgba(0, 0, 0, 0)',
+        'streak must not look like a prominent filled pill');
+      assert.equal(metrics.xpStyle.background, 'rgba(0, 0, 0, 0)',
+        'XP must not look like a prominent filled pill');
+      assert.equal(metrics.streakStyle.color, 'rgb(91, 100, 114)');
+      assert.equal(metrics.xpStyle.color, 'rgb(91, 100, 114)');
+      assert.equal(metrics.streakStyle.fontWeight, '600');
+      assert.equal(metrics.xpStyle.fontWeight, '600');
+      assert.ok(metrics.topbarWidth <= width, 'activity indicators must not cause header overflow: ' + JSON.stringify(metrics));
+    }
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
 test('Learn pending review card fits one compact row and disappears when the queue is empty', async () => {
   const { server, url } = await startServer();
   const browser = await chromium.launch({ headless: true });

@@ -1555,3 +1555,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - La microtarea 121 es solo auditoría; no hay implementación runtime ni PR de extracción todavía.
 - Incidencia separada: workflow TTS `compare-tts-en-it-fr.yml` falló tras el merge de #1271 con cero jobs expuestos; investigar sin reejecutar generación pesada hasta conocer causa.
 - Fase actual: Fase 2 modularización incremental; microtarea 120 integrada. Próximo paso: implementar extracción acotada del diccionario después de confirmar call sites y contratos de prueba.
+
+
+## Guardi — microtarea 121: extracción del diccionario (10 dic 2026)
+
+- Implementación en rama `refactor/extract-dictionary-view-20261210`: `dictionary-view.js` renderiza tarjetas mediante nodos DOM y `textContent`, con callback de pronunciación.
+- App mantiene idioma, adaptación de currículo, filtrado y callback a AudioEngine. Los call sites de guardar/eliminar lecciones personalizadas permanecen.
+- Test `tests/dictionary-view.test.cjs` cubre render, ejemplos, entradas incompletas, payload HTML tratado como texto y callback; workflow añade test, preview y precache.
+- App-shell `v3.8.174`; `AUDIO_CACHE_NAME` no cambia. Sin modificación de audio ni currículo.
+- CI pendiente; no fusionar hasta regresión, typecheck, E2E, preview y Offline quality reports verdes.
+- Fase activa: Fase 2 modularización estructural, microtarea 121 en implementación/validación.

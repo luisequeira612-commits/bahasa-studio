@@ -1838,7 +1838,7 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - La comparación manual TTS EN/IT/FR falló en dos ejecuciones independientes y no forma parte de los checks de esta extracción. No modificar ni reabrir el pipeline de audio como efecto colateral.
 - App-shell cache actualizado a `bahasa-studio-v3.8.171`; `AUDIO_CACHE_NAME` permanece intacto.
 
-### Microtarea 117 — auditoría del selector de nivel (10 dic 2026)
+### Preparación de microtarea 117 — auditoría del selector de nivel (10 dic 2026)
 
 **Estado: auditoría de solo lectura completada; candidata aprobada para extracción mecánica en microtarea 118.**
 
@@ -1852,18 +1852,17 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Fuera de alcance: currículos, datos de idioma, liberación de cursos, motores, navegación, audio, IndexedDB, backup, XP/SRS y estilos visuales.
 - Estado de PR: la consulta del 10 dic 2026 devolvió cero PR abiertas. La microtarea 118 debe partir del `main` actualizado y volver a comprobar solapamientos antes de tocar archivos compartidos.
 
-**Siguiente microtarea:** 118 — extracción mecánica de `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, en rama propia y PR pequeña; no fusionar hasta CI completa verde.
+**Siguiente microtarea:** 117 — extracción mecánica de `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, en rama propia y PR pequeña; no fusionar hasta CI completa verde.
 
 
-### Microtarea 118 — implementación del selector de niveles (10 dic 2026)
+### Microtarea 117 — extracción del selector de nivel (PR #1265, 10 dic 2026)
 
-**Estado:** implementación en PR #1265, rama `refactor/extract-learning-level-sheet-20261210`; pendiente CI completa.
+**Estado:** implementación en revisión; no fusionar hasta completar CI y resolver el desfase de base.
 
-- Ejecuta la extracción aprobada en la auditoría de microtarea 117: `App.renderLearningLevelSheet()` delega la presentación a `learning-level-sheet.js`.
-- App conserva cálculo del progreso, nivel seleccionado, bloqueo A2 mediante `A2_RELEASE_ENABLED` y callback `selectLearningLevel`; el módulo solo crea botones y contenido visual.
-- Preserva A1/A2/B1/B2, clases, `aria-current`, estado disabled, checkmark decorativo, progreso singular/plural y mínimo táctil mediante CSS existente.
-- Añade pruebas unitarias y guardrails; script incluido en HTML, Service Worker y artefacto preview.
-- App-shell cache pasa de `v3.8.171` a `v3.8.172`; `AUDIO_CACHE_NAME` no cambia.
-- Guardrails PT-BR que fijan la versión del app-shell se actualizan sin alterar contenido ni asserts curriculares.
-- Sin cambios en currículo, datos de idioma, audio, motores, navegación, IndexedDB, backup ni persistencia.
-- Pendiente: regresión completa, typecheck, accesibilidad móvil, E2E, preview y calidad offline. Fusionar solo con todos los checks verdes.
+- Rama: `refactor/extract-learning-level-sheet-20261210`; HEAD revisado: `1b5b40cda23fb943140f134ed6c577a7fa36c5b8`.
+- Extrae la construcción DOM a `learning-level-sheet.js`; App conserva cálculo de progreso, nivel activo, bloqueo A2 y selección mediante `selectLearningLevel`.
+- Usa nodos DOM y `textContent` para los IDs/progreso; conserva botones, clase, `aria-current`, check decorativo y callback explícito.
+- Añade prueba unitaria, precache de Service Worker, artefacto preview y caché de app-shell `v3.8.172`; audio cache no cambia.
+- Revisión detectó una aserción estructural antigua en `tests/ui-redesign-phase-1.test.cjs` que sigue buscando la construcción de filas dentro de `index.html`. Debe apuntar al módulo nuevo antes de considerar la regresión verde.
+- La rama se creó desde el main anterior al merge de la documentación #1266; sincronizar los docs con el main actual y conservar este registro antes de fusionar.
+- Sin cambios previstos en currículo, idiomas, audio, persistencia, IndexedDB, backup, motores ni cálculos.

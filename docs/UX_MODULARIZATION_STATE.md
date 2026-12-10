@@ -1751,9 +1751,9 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Type checks y regresión completa aprobados en el HEAD final `abf74db2eb115e9f4e505fd9e60a41ec8382ac7f`.
 
 ### Microtarea 109 — jerarquía secundaria de racha y XP
-- **Estado:** implementación en rama `ux/mobile-quiet-activity-chips-20261210`; PR pendiente de crear y CI pendiente.
+- **Estado:** implementación en PR #1258, rama `ux/mobile-quiet-activity-chips-20261210`; type checks aprobados. La primera regresión detectó una aserción de contraste que calculaba el fondo transparente como negro; se corrigió la prueba para medir el texto/icono sobre la superficie real de la cabecera. Pendiente repetir regresión.
 - Hasta 420 px, los chips de racha y XP pasan a fondo transparente, sin borde ni sombra, con tipografía e iconos más discretos; sus valores siguen visibles.
-- Se amplía E2E para comprobar textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px.
+- Se amplía E2E para comprobar textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px. La comprobación de contraste ahora compone el fondo transparente con el fondo efectivo de la cabecera.
 - No se cambian los cálculos ni la fuente de datos de XP/racha, ni la presentación del idioma/nivel fuera de la jerarquía acordada.
 - Siguiente: integrar #109 tras CI y abordar #110 (anillo de progreso y estado 0%).
 

@@ -2189,3 +2189,13 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 6. Actualizar scripts de auditoría/paquetes y tests que parsean `CourseData`; verificar igualdad profunda de IDs, textos, orden, respuestas, aliases y checklist antes de fusionar.
 
 **Estado:** auditoría inicial completada; implementación curricular no iniciada. Próximo paso: cerrar diseño de metadatos/vocabulario/offline y generar snapshots/hash de integridad antes de mover datos.
+
+
+## Microtarea 128 — lista de niveles de arranque
+
+- Se añade el campo opcional `initialLevels` al contrato de `LanguageManager`. La validación exige niveles CEFR admitidos, sin duplicados, y que cada nivel exista en `curriculum`.
+- Indonesio fija A1/A2 como conjunto inicial. `App.init()` usa ese conjunto cuando está declarado y conserva el fallback anterior (`Object.keys(curriculum)`) para el resto de idiomas.
+- La intención es que añadir B1/B2 al registro indonesio no los haga eager en el arranque. El contrato no reemplaza aún los arrays inline ni cambia el selector: esos pasos pertenecen a las siguientes microtareas.
+- No se modifica contenido curricular, loader, Service Worker, audio, SRS ni backup.
+
+**Validación pendiente:** type checks y regresión en la rama `perf/lazy-level-selection-20261210`.

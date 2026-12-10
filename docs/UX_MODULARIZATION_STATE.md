@@ -1774,3 +1774,10 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - **#111 cerrada sin cambio de runtime:** se reutiliza la auditoría previa de primera visita (microtarea 77). La primera unidad ya ofrece `EMPEZAR` y su sheet `Empezar lección 1`; los niveles sin contenido muestran `Próximamente`. No añadir onboarding redundante.
 - **#112 en curso:** se amplía la cobertura E2E en rama `test/ux-responsive-sheets-20261210` para 360/390/412/768 px, cabecera y selectores de idioma/nivel, límites del viewport y targets de cierre de 44×44 px. Sin cambios de runtime.
 - **Siguiente:** completar CI de #112; después realizar revisión visual integrada #113 y continuar extracciones modulares pequeñas.
+
+
+### Corrección de regresión detectada en CI — microtarea 112
+- La primera ejecución de #1260 no llegó a la nueva prueba responsive: la suite previa `learning-screen-phase-4.e2e.test.cjs` falló porque esperaba etiquetas largas (`0 días`, `Meta: 0/30 XP`) también a 360 px.
+- El runtime ya compacta intencionalmente esos chips hasta 380 px (`0` y `0/30 XP`) y conserva las etiquetas completas desde 381 px; es el comportamiento acordado para reducir competencia visual en móvil, con el texto completo preservado en `title` y `aria-label`.
+- Se ajusta únicamente la expectativa E2E para distinguir 360 px de 390/412 px. No se cambia runtime ni se debilitan las comprobaciones de visibilidad, estilo secundario, accesibilidad o overflow.
+- Estado: corrección aplicada en la rama de #1260; repetir CI completa. No fusionar hasta que regresión, type checks y Offline quality reports estén aprobados y la nueva prueba 112 haya ejecutado.

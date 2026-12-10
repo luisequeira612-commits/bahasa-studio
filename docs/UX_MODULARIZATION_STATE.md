@@ -1431,3 +1431,11 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 - Se corrigió `.github/workflows/regression.yml` en esta misma rama para incluir el módulo en la lista del artefacto descargable. Commit: `f563908b27cc6904e3b74a9786ef002c29866b04`.
 - La suite se detuvo en ese fallo, por lo que los pasos posteriores quedaron omitidos. La nueva CI del commit correctivo debe confirmar la suite completa, pruebas E2E y paquete de vista previa antes de integrar.
 - No se modificó el comportamiento de la aplicación ni el contenido curricular.
+
+
+### Corrección adicional de pruebas — microtarea 91 (10 dic 2026)
+
+- La CI posterior superó 104 pasos y falló en `tests/curriculum-extraction.test.js`: la prueba ya comprobaba el nuevo `<script src>` y `buildTapTranslationIndex`, pero el archivo de prueba no había cargado `word-meaning-popup.js` en una variable local.
+- Se añadió la lectura explícita del módulo con `fs.readFileSync(require.resolve('../word-meaning-popup.js'), 'utf8')`; no se cambió el código de producción ni se debilitó la aserción.
+- Commit correctivo: `7f7b720f416a92eb9c1b3fc3b94099fed7587a01`.
+- **Estado:** nueva ejecución de CI pendiente. La PR #1250 permanece en draft y no debe fusionarse hasta que todas las pruebas omitidas por el fallo anterior se ejecuten y pasen, incluidas accesibilidad, interacción móvil, E2E y paquete de vista previa.

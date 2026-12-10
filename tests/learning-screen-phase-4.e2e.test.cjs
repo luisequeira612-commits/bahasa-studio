@@ -416,10 +416,14 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(await page.locator('#studyLanguageTrigger').isVisible(), true);
     assert.equal(await page.locator('#studyLanguageTrigger').getAttribute('aria-label').then(value => /Indonesio actual/.test(value)), true);
     assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇮🇩');
+    assert.equal(await page.locator('#studyLanguageName').innerText(), 'Indonesio',
+      'the active language name must be visible beside its flag');
+    assert.equal(await page.locator('#studyLanguageName').isVisible(), true);
 
     const header = await page.locator('.app-topbar').evaluate(el => {
       const metrics = el.querySelector('.topbar-metrics').getBoundingClientRect();
       const trigger = el.querySelector('#studyLanguageTrigger').getBoundingClientRect();
+      const brandMark = el.querySelector('.brand-mark').getBoundingClientRect();
       return {
         width: el.getBoundingClientRect().width,
         scrollWidth: el.scrollWidth,
@@ -427,13 +431,17 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
         languageRight: trigger.right,
         languageWidth: trigger.width,
         languageHeight: trigger.height,
+        brandMarkWidth: brandMark.width,
+        brandMarkHeight: brandMark.height,
         viewport: window.innerWidth
       };
     });
     assert.ok(header.width <= header.viewport, 'topbar must fit the viewport: ' + JSON.stringify(header));
     assert.ok(header.scrollWidth <= header.viewport, 'topbar must not overflow horizontally: ' + JSON.stringify(header));
     assert.ok(header.languageRight <= header.viewport, 'language chip must remain visible: ' + JSON.stringify(header));
-    assert.ok(header.languageWidth >= 48 && header.languageHeight >= 48, 'language chip must have a comfortable touch target');
+    assert.ok(header.languageWidth >= 88 && header.languageHeight >= 48, 'language chip must show the language name and keep a comfortable touch target');
+    assert.equal(header.brandMarkWidth, 32, 'the brand mark must retain its documented 32px width on compact screens');
+    assert.equal(header.brandMarkHeight, 34, 'the brand mark must retain its documented 34px height on compact screens');
 
     const route = await page.locator('.unit-path-section-banner').first().evaluate(el => {
       const recommendationElement = document.getElementById('adaptiveRecommendationLearn');

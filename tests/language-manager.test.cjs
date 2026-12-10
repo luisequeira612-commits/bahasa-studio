@@ -156,3 +156,13 @@ test('learning level selector delegates DOM rendering to its isolated module', (
     assert.match(moduleSource, /learning-level-sheet-row/);
     assert.match(moduleSource, /aria-current/);
 });
+
+
+test('validates explicit initial curriculum levels as a unique subset of registered levels', () => {
+    const { api } = createManager();
+    const config = api.getLanguage('id');
+    assert.equal(api.validateLanguageConfig(config).valid, true);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'B1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'A1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: [] }).valid, false);
+});

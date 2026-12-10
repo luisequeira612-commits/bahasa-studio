@@ -1632,3 +1632,16 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Fase 2 — extracción progresiva: en curso; #1252 integrada. Siguiente bloque auditado y acotado: `App.renderCourseRoute()`.
 - Fase 3 — UX móvil: pendiente; después de estabilizar las extracciones, aplicar la jerarquía visual acordada para idioma, chips de días/XP y anillo de progreso.
 - Fase 4 — validación global, documentación y rendimiento: pendiente.
+
+
+### Microtarea 99 — extracción mecánica de `App.renderCourseRoute()` (10 dic 2026)
+
+**Estado: implementación preparada en PR en curso; validación CI pendiente.**
+
+- Se extrae únicamente el cuerpo de `App.renderCourseRoute()` a `course-route-view.js`, expuesto como `window.renderCourseRouteView`; el método de `App` queda como delegador mediante `.call(this)` para conservar el contexto y las dependencias existentes.
+- El nuevo script se carga antes del script inline principal, sin cambiar la secuencia de inicialización de `App` ni los consumidores.
+- `service-worker.js` precachea `course-route-view.js` y avanza la versión de caché a `bahasa-studio-v3.8.169`.
+- `tests/learning-screen-phase-4.test.mjs` inspecciona el módulo extraído para conservar los guardrails del anillo de progreso, geometría, nodos, burbuja, secciones y ausencia de escrituras de progreso. Las E2E mantienen el comportamiento real de navegador.
+- Se incorpora el nuevo módulo al artefacto estático de preview para que la descarga reproducible incluya todos los scripts requeridos.
+- Alcance limitado a extracción mecánica; sin cambios intencionales a markup generado, CSS, texto, desbloqueo, progreso, currículo, audio, SRS o almacenamiento.
+- No fusionar hasta que regresión, typecheck, Offline quality reports y cobertura del artefacto preview estén verdes.

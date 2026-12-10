@@ -1717,3 +1717,27 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - PR abiertas: 0 tras fusionar #1284 al último chequeo.
 
 **Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 preparada para extracción aislada. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global en curso; workflow TTS manual EN/IT/FR sigue separado y sin diagnóstico accesible.
+
+
+## Guardi — microtarea 126 implementada; validación final pendiente (10 dic 2026)
+
+- Extracción de la presentación del conteo de lecciones locales a `storage-status-view.js`; App conserva `updateStorageStatus()` como wrapper y CustomLessons/DB siguen bajo propiedad de App.
+- Se mantienen los call sites de `App.checkNetwork()`, `AIGen.save()` y `AIGen.remove()`; la vista recibe documento y conteo y conserva textos singular/plural y título.
+- Módulo integrado en scripts HTML, precache del Service Worker y artefacto preview; app-shell pasa a `v3.8.177`, audio cache `guardi-audio-v2` intacta.
+- Añadidas pruebas de renderizado, host ausente, contrato del wrapper y guardrails de regresión. Alineadas las referencias de caché de 12 pruebas PT-BR y la E2E offline.
+- PR de trabajo: rama `refactor/storage-status-view-final-20261210`, basada directamente en el HEAD actual de `main`; PR #1286/#1287 se descartaron como ramas duplicadas/obsoletas. No fusionar hasta validar CI completa sobre esta rama.
+- Sin cambios de currículo, audio, SRS, XP, IndexedDB, backups, CSS o markup.
+
+## Guardi — microtarea 127: auditoría de descarga diferida de B1/B2 indonesio (10 dic 2026)
+
+**Estado: auditoría de arquitectura completada; implementación todavía no iniciada.**
+
+- Medición sobre `main`: `index.html` ≈1.94 MB UTF-8; B1/B2 inline dentro de `CourseData` ocupan ≈1,680,599 bytes (B1 ≈709,741; B2 ≈970,858).
+- A1/A2 ya se cargan desde archivos externos, pero B1/B2 siguen embebidos en el HTML, por lo que se descargan y analizan en el arranque.
+- El registro `LanguageManager` de indonesio solo declara A1/A2. `CurriculumLoader` ya soporta manifiestos/bloques, pero `App.init()` carga todos los niveles registrados con `Promise.all`; añadir B1/B2 al registro sin rediseñar init solo movería la descarga, no la diferiría.
+- Se localizaron 33 referencias a `CourseData.levels`; deben clasificarse antes de extraer porque cubren lecciones/vocabulario, diccionario, progresión, desbloqueo, evaluaciones, navegación, tutor IA y backup/restauración.
+- Diseño recomendado: mantener A1/A2 en el arranque; cargar B1/B2 al seleccionar el nivel o ante una dependencia explícita; cachear promesas y deduplicar solicitudes; recuperar errores; cachear bloques en Service Worker al primer uso para offline posterior.
+- Migrar datos e IDs sin modificación. Pruebas obligatorias de integridad, carga selectiva, concurrencia, retry, bytes iniciales y flujo offline. No tocar audio, SRS, XP, persistencia ni UX.
+- Próximo paso: mapear los 33 consumidores en grupos y definir contrato asíncrono antes de la primera micro-PR.
+
+**Fases:** Fase 2 — microtarea 126 en validación CI; microtarea 127 auditada. Fase 3 — revisión visual UX móvil pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 en curso.

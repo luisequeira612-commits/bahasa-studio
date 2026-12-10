@@ -696,6 +696,7 @@ test('mobile level progress ring presents zero as a quiet, accessible starting s
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.evaluate(() => App.renderCourseRoute());
 
     for (const width of [360, 390, 412, 768]) {
       await page.setViewportSize({ width, height: 800 });

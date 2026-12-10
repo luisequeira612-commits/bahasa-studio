@@ -1381,3 +1381,61 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 5. Ejecutar suite específica, regresión completa, typecheck y pruebas E2E; revisar que el nuevo JS se sirve y funciona tras instalar/actualizar la app offline.
 
 **Decisión:** el primer candidato sigue siendo el subsistema B (popup de significado). La auditoría confirma que el riesgo offline es controlable, pero también que los tests tienen acoplamiento al HTML inline. La próxima microtarea puede preparar la extracción en una rama/PR pequeña, sin mezclar cambios de currículo, SRS ni audio.
+
+
+## Extracción del popup de significado — microtarea 90 (10 dic 2026)
+
+**Estado: implementación preparada en rama; pendiente de CI y revisión antes de integrar.**
+
+- Se crea `word-meaning-popup.js` mediante extracción mecánica del segundo IIFE inline de `index.html`; no se cambia la lógica, los selectores, el contrato `window.refreshWordTranslationIndex`, el flujo SRS, ni la inicialización DOMContentLoaded.
+- `index.html` carga el nuevo archivo en la misma posición relativa: después del proveedor/renderizador de traducción interactiva y antes de `conversation-engine.js` y los demás módulos posteriores.
+- `service-worker.js` incorpora el nuevo recurso a `ASSETS` para instalación y disponibilidad offline. Se conserva la versión de caché existente; la instalación ya actualiza los recursos con recarga de red.
+- Las pruebas de regresión pasan a analizar el archivo extraído como JavaScript independiente y mantienen las aserciones de comportamiento. La prueba de extracción curricular comprueba ahora el nuevo archivo sin afirmar que el código permanezca inline. La prueba de instalación verifica el precache del módulo.
+- No se mueve `getTapTranslationVocabulary`, `renderTapTranslationSentence`, la burbuja de frase interactiva ni código de audio. No se modifican currículos, IndexedDB, SRS ni motores de audio.
+
+### Archivos afectados
+
+- `index.html`
+- `word-meaning-popup.js` (nuevo)
+- `service-worker.js`
+- `tests/regression.test.cjs`
+- `tests/curriculum-extraction.test.js`
+- `tests/service-worker-install.test.cjs`
+- `docs/UX_MODULARIZATION_STATE.md`
+
+### Verificación pendiente
+
+- Typecheck y validación sintáctica.
+- Regresión completa y prueba de instalación del Service Worker.
+- Pruebas Chromium de traducción al tocar palabras, guardado SRS, teclado/foco y contenido dinámico.
+- Confirmar que el archivo nuevo se solicita correctamente y está disponible tras instalar la app offline.
+
+**Siguiente microtarea 91:** revisar resultados CI y, si todo pasa, integrar esta extracción; luego elegir el siguiente límite modular pequeño sin tocar el script principal masivo.
+
+
+### Resultado CI inicial y corrección — microtarea 91
+
+- Typecheck: aprobado.
+- Regresión principal: 86/86 aprobadas.
+- Informes offline: aprobados.
+- Suite `indonesian-language-markup`: detectó dos aserciones que aún buscaban `termNode.lang` y `original.lang` dentro de `index.html`.
+- Diagnóstico: pruebas desactualizadas por la extracción, no un fallo del comportamiento del módulo. La prueba se actualizó para inspeccionar el contenido combinado de `index.html` y `word-meaning-popup.js`, conservando la verificación del locale dinámico.
+- El job se detuvo tras ese fallo, por lo que varias pruebas posteriores quedaron omitidas y aún deben ejecutarse en la siguiente ronda de CI.
+- No integrar hasta que la nueva ejecución confirme regresión completa, suite de marcado multilingüe, instalación offline y pruebas de navegador.
+
+
+### Ajuste de artefacto de vista previa — microtarea 91 (10 dic 2026)
+
+- La nueva ejecución de regresión superó sintaxis, regresión principal, marcado multilingüe, instalación del Service Worker y las pruebas de Path plegable.
+- Falló únicamente el contrato de cobertura del artefacto de vista previa: el workflow empaquetaba los scripts referenciados por `index.html`, pero no incluía el nuevo `word-meaning-popup.js`.
+- Se corrigió `.github/workflows/regression.yml` en esta misma rama para incluir el módulo en la lista del artefacto descargable. Commit: `f563908b27cc6904e3b74a9786ef002c29866b04`.
+- La suite se detuvo en ese fallo, por lo que los pasos posteriores quedaron omitidos. La nueva CI del commit correctivo debe confirmar la suite completa, pruebas E2E y paquete de vista previa antes de integrar.
+- No se modificó el comportamiento de la aplicación ni el contenido curricular.
+
+
+### Corrección adicional de pruebas — microtarea 91 (10 dic 2026)
+
+- La CI posterior superó 104 pasos y falló en `tests/curriculum-extraction.test.js`: la prueba ya comprobaba el nuevo `<script src>` y `buildTapTranslationIndex`, pero el archivo de prueba no había cargado `word-meaning-popup.js` en una variable local.
+- Se añadió la lectura explícita del módulo con `fs.readFileSync(require.resolve('../word-meaning-popup.js'), 'utf8')`; no se cambió el código de producción ni se debilitó la aserción.
+- Commit correctivo: `7f7b720f416a92eb9c1b3fc3b94099fed7587a01`.
+- **Estado:** nueva ejecución de CI pendiente. La PR #1250 permanece en draft y no debe fusionarse hasta que todas las pruebas omitidas por el fallo anterior se ejecuten y pasen, incluidas accesibilidad, interacción móvil, E2E y paquete de vista previa.

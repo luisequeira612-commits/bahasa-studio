@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+const wordMeaningPopupSource = fs.readFileSync(require.resolve('../word-meaning-popup.js'), 'utf8');
 const a1Source = fs.readFileSync(require.resolve('../curriculum-a1.js'), 'utf8');
 const a2Source = fs.readFileSync(require.resolve('../curriculum-a2.js'), 'utf8');
 const context = { window: {} };
@@ -164,5 +165,6 @@ test('the extraction does not alter IndexedDB, SRS, backup, or word-translation 
   assert.match(html, /const SRSEngine =/);
   assert.match(html, /exportProgress\s*\(/);
   assert.match(html, /importProgress\s*\(/);
-  assert.match(html, /buildTapTranslationIndex/);
+  assert.match(html, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
+  assert.match(wordMeaningPopupSource, /buildTapTranslationIndex/);
 });

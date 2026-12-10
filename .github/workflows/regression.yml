@@ -353,6 +353,7 @@ jobs:
           name: bahasa-studio-pr-${{ github.event.pull_request.number }}-preview
           path: |
             index.html
+            word-meaning-popup.js
             gemini-request.js
             assessment.html
             assessment-engine.js

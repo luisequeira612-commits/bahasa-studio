@@ -2019,3 +2019,20 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 **Decisión:** esta es una extracción pequeña y de bajo acoplamiento, apta para la microtarea 123 tras partir de `main` actualizado. No iniciar todavía cambios de runtime dentro de esta auditoría.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 121 integrada; microtarea 122 auditada. Fase 3 — revisión visual integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — microtarea 123: extracción de navegación inferior (10 dic 2026)
+
+**Estado: implementación en PR; CI pendiente.**
+
+- Rama: `refactor/extract-navigation-pills-view-20261210`.
+- Nuevo módulo `navigation-pills-view.js`: conserva exclusivamente el render visual de las píldoras de navegación inferior. `App.syncNavigationPills()` queda como wrapper y delega al módulo.
+- App conserva estado activo, `aria-current`, `switchView()`, selección de vista, actualización SRS y scroll. No se cambia markup ni listeners de navegación.
+- El renderer conserva el wrapper idempotente `.nav-pill-content`, estilos de botón/píldora/icono/etiqueta y reevalúa la clase `.active` en cada render.
+- Script cargado antes del controlador inline principal; módulo incluido en Service Worker y preview estático. App-shell cache sube de `v3.8.174` a `v3.8.175`; `AUDIO_CACHE_NAME=guardi-audio-v2` intacta.
+- Añadido `tests/navigation-pills-view.test.cjs`; las aserciones de presentación de `tests/learning-screen-phase-4.test.mjs` se trasladan al módulo, manteniendo los E2E existentes de Phase 4/5B. Se añade el test al workflow y el módulo al manifiesto de preview y guardrail de precache.
+- Alineadas las expectativas de versión de caché de los 12 guardrails PT-BR y la prueba E2E de caché offline; no se cambia contenido curricular ni audio.
+- Pendiente: CI completa sobre el HEAD final, incluida regresión, typecheck, Phase 4/5B, browser E2E, preview y Offline quality reports. No fusionar hasta verificar los checks verdes y el diff final.
+- Sin cambios a SRS, XP, progreso, datos de navegación, currículo, archivos de audio ni persistencia.
+
+**Fase actual:** Fase 2 — modularización incremental; microtarea 123 en implementación/validación. Fase 3 — revisión visual integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

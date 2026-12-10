@@ -20357,26 +20357,20 @@ Requisitos:
             },
             renderDict() {
                 const container = document.getElementById('dictContainer');
+                if (!container || typeof DictionaryView === 'undefined') return;
                 const language = LanguageManager.getActiveLanguage();
                 const locale = LanguageManager.getLocale(language) || 'und';
-                let html = '';
-                getUniqueLearningVocabulary().forEach(rawWord => {
-                    const word = CurriculumLoader.adaptVocabulary(rawWord, language);
-                    if (!word || !word.text || !word.translation) return;
-                    const example = word.example || '';
-                    const exampleTranslation = word.exampleTranslation || '';
-                    html += `
-                        <div class="card" style="margin-bottom:8px; padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <strong lang="${App.escapeHtml(locale)}">${App.escapeHtml(word.text)}</strong>
-                                <button class="btn btn-outline btn-sm" data-word="${App.escapeHtml(word.text)}" onclick="AudioEngine.speak(this.dataset.word)" aria-label="Escuchar ${App.escapeHtml(word.text)}"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>
-                            </div>
-                            <p style="color:var(--accent); font-size:0.9rem;">${App.escapeHtml(word.translation)}</p>
-                            ${example || exampleTranslation ? `<p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Ejemplo: ${example ? '<span lang="' + App.escapeHtml(locale) + '">' + App.escapeHtml(example) + '</span>' : ''}${example && exampleTranslation ? ' ' : ''}${exampleTranslation ? '(' + App.escapeHtml(exampleTranslation) + ')' : ''}</p>` : ''}
-                        </div>
-                    `;
+                const entries = getUniqueLearningVocabulary()
+                    .map(rawWord => CurriculumLoader.adaptVocabulary(rawWord, language))
+                    .filter(word => word && word.text && word.translation);
+                DictionaryView.render({
+                    container,
+                    entries,
+                    locale,
+                    onSpeak: word => {
+                        if (typeof AudioEngine !== 'undefined') AudioEngine.speak(word);
+                    }
                 });
-                container.innerHTML = html;
             },
             filterDict() {
                 const q = document.getElementById('dictSearch').value.toLowerCase();
@@ -20647,6 +20641,7 @@ Requisitos:
     <script src="./learning-level-sheet.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
 <script src="./study-dashboard-view.js"></script>
+<script src="./dictionary-view.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>

@@ -1394,3 +1394,42 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Microtarea 94 completada (auditoría de solo lectura):** inventario final del subsistema A listo para extracción. Contratos públicos y consumidores confirmados; dependencias de pruebas identificadas (`pt-br-audio-tap`, `indonesian-language-markup`, `written-response`); E2E de aprendizaje/revisión deben permanecer consumidores de API; `service-worker.js` usa `ASSETS` y requiere precache de `tap-translation.js`. No se modificó runtime. Siguiente microtarea 95: extracción mecánica del IIFE, sustitución por script externo en la misma posición, precache y adaptación de harnesses, sin alterar lógica/UI/audio/SRS. Ver detalles en `docs/UX_MODULARIZATION_STATE.md`.
+
+
+## Continuidad Guardi — modularización UX (10 dic 2026, actualización)
+
+- PR #1251 fusionada: cobertura de comportamiento del fallback legacy indonesio, aislamiento frente a PT-BR y límite B2 U1–U60. Merge `2fbff2653c7bdaa82638d8cdfbfab6f585d33692`; CI `test` y `typecheck` success. La nota detallada está en `docs/UX_MODULARIZATION_STATE.md`.
+- PR #1252 fusionada: extracción de `tap-translation.js`; merge `b2529796366a708c4ec26ec07f97cac7eee10eaa`. CI regresión, typecheck y Offline quality reports success. El workflow manual de comparación TTS fallido es independiente y no bloqueó esa PR.
+- Microtarea 98: auditoría del siguiente candidato completada. Se seleccionó `App.renderCourseRoute()` (aprox. 207 líneas) con dependencias y pruebas inventariadas en `docs/UX_MODULARIZATION_STATE.md`.
+- Microtarea 99: extracción mecánica de `App.renderCourseRoute()` a `course-route-view.js` en PR en curso. Se conserva contexto mediante `.call(this)`, se registra precache SW/cache version y se actualizan guardrails/artefacto preview. No fusionar hasta CI verde.
+- Fases: Fase 1 auditoría/contratos completada en lo esencial; Fase 2 modularización incremental en curso; Fase 3 UX móvil pendiente (jerarquía del idioma, chips de días/XP y anillo); Fase 4 validación global, rendimiento y preparación de Guardi 1.0 pendiente. No renombrar el repositorio hasta completar el plan actual.
+
+
+- **Microtarea 100:** CI de #1253 detectó harnesses acoplados a la ubicación antigua de `App.renderCourseRoute()` y expectativas de versión SW fija. Corregidos en el branch: regression harness incorpora `course-route-view.js`, B2/Phase 4 inspeccionan el módulo, tests PT-BR A2 aceptan patch version dinámica. Pendiente nueva ejecución de CI del HEAD final; #1253 permanece abierta y no se fusiona hasta checks verdes.
+
+
+- **Actualización microtarea 100:** #1253 conserva la extracción mecánica de `App.renderCourseRoute()` a `course-route-view.js`. Se corrigieron los tests que dependían del método dentro de `index.html`: harness de regresión, guardrail B2 U1–U60 y pruebas Phase 4. Se adaptaron expectativas de cache version `3.8.168` en tests PT-BR A2/B1 a una patch version dinámica `3.8.x`, sin retirar comprobaciones de assets. El CI de una revisión anterior del branch falló por esas referencias estructurales antiguas; no representa la validación del HEAD corregido. A fecha de esta actualización no hay runs ni status checks visibles asociados al HEAD más reciente de la rama; PR #1253 sigue abierta, no fusionar hasta obtener CI completo del HEAD final.
+
+
+- **Microtarea 101 / PR #1253:** la regresión ejecutó y aprobó 908 tests, pero el job falló en el test de catálogo de idiomas porque una aserción todavía buscaba `levelProgressPercent` dentro de `index.html`; tras la extracción, el renderizador vive en `course-route-view.js`. Se actualizó el test para inspeccionar ese módulo manteniendo la misma aserción. Commit: `43564066f8d804b390e06218f112ad62af2b3bd8`. CI de ese HEAD pendiente; no fusionar hasta que todos los checks requeridos pasen.
+
+
+- **Microtarea 102 / PR #1253:** regresión detectó un segundo test estructural que buscaba el guardrail de liberación A2 solo en `index.html`; la lógica vive ahora en `course-route-view.js`. Se actualizó `tests/a2-curriculum.test.cjs` para inspeccionar ambas fuentes y mantener intactas las aserciones de A2 beta, release flag y progresión secuencial. Commit: `fd0ff7968d02b7b537b151e82784a9e962183a2f`. CI del nuevo HEAD pendiente; no fusionar hasta checks completos.
+
+
+- **Microtarea 103 / PR #1253:** CI del HEAD `275b99c662d759d9e6c544e9f682be7bc5824efb`: JavaScript type checks success; Offline quality reports success; regresión 34/35, con un fallo en `tests/b1-curriculum-readiness.test.cjs` porque el aviso de B2 incompleto ya se renderiza desde `course-route-view.js`, no desde `index.html`. Se adaptó únicamente la fuente del guardrail, preservando la condición exacta y los tests de desbloqueo secuencial. Commit `bf4b6e730e8d32d4c2801c0b6e8d1c16c6693f17`. CI del nuevo HEAD pendiente; #1253 sigue abierta y no se fusiona.
+
+
+### Microtarea 104 — precisión del patrón B2 en guardrail B1 (10 dic 2026)
+
+- La CI del HEAD `757dd86881d48ead121d5c7c3a378ce714d0da8b` confirmó typecheck y Offline quality reports verdes; regresión falló solo en la aserción del aviso B2 del test B1.
+- El test ya inspeccionaba `course-route-view.js`, pero la regex introducida en microtarea 103 tenía un paréntesis de cierre y un espacio extra respecto a la condición real `... : 60)) {`. Se corrigió únicamente el patrón para reflejar exactamente el código fuente; no se cambió ni omitió ninguna aserción de progresión ni runtime.
+- Commit: `7cfa80019ef1abf16788b427243310f6dcf6eff0`. Esperar CI completa del HEAD resultante antes de fusionar #1253.
+
+
+### Microtarea 105 — guardrail de catálogo tras extraer la ruta de curso (10 dic 2026)
+
+- La CI del HEAD anterior completó las pruebas E2E de la ruta y de secciones plegables, typecheck y Offline quality reports; falló el test de regresión `tests/curriculum-release-gates.test.cjs` en la aserción que buscaba `const visibleUnits = ...` dentro de `index.html`.
+- La declaración forma parte de `App.renderCourseRoute()` y ahora reside en `course-route-view.js`. Se actualizó únicamente la fuente de inspección de esa aserción para leer el módulo extraído. Se mantienen la expresión exacta y las demás comprobaciones de liberación B2 y progresión.
+- No se modificó runtime, currículo, reglas de desbloqueo ni progreso. Commit de corrección: `786c7dc70fb6eb10b5c739c3a646503ab89acbc9`.
+- La CI del nuevo HEAD queda pendiente. #1253 permanece abierta; no fusionar hasta que regresión, typecheck y Offline quality reports pasen en el HEAD final.

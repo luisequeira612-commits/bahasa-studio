@@ -108,6 +108,7 @@ test('published English en-US can be restored and selected from local storage', 
 
 test('main learning screen exposes the catalog in an accessible language sheet', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
     assert.doesNotMatch(indexSource, /id="studyLanguageSelect"/,
         'the oversized select must be removed');
     assert.match(indexSource, /id="studyLanguageTrigger"/);
@@ -134,5 +135,5 @@ test('main learning screen exposes the catalog in an accessible language sheet',
     assert.match(indexSource, /await LanguageManager\.setActiveLanguage\(code\)/);
     assert.match(indexSource, /window\.location\.reload\(\)/);
     assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
-    assert.match(indexSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
+    assert.match(routeViewSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
 });

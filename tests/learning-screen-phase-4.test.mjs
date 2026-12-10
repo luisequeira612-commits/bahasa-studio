@@ -33,12 +33,12 @@ test('phase four section banner, chips and active tab preserve readable contrast
 });
 
 test('the selected-level ring is derived from unit completion and does not persist progress', async () => {
-  const html = await read('index.html');
+  const [html, routeSource] = await Promise.all([read('index.html'), read('course-route-view.js')]);
   assert.match(html, /id="learningLevelTrigger"[^>]*aria-label="Cambiar nivel\. A1 seleccionado/);
-  const routeStart = html.indexOf('renderCourseRoute() {');
-  const ringStart = html.indexOf('const levelProgressRing =', routeStart);
-  const emptyStart = html.indexOf('if (!level || !level.units.length)', ringStart);
-  const ringBlock = html.slice(ringStart, emptyStart);
+  const routeStart = routeSource.indexOf('window.renderCourseRouteView = function () {');
+  const ringStart = routeSource.indexOf('const levelProgressRing =', routeStart);
+  const emptyStart = routeSource.indexOf('if (!level || !level.units.length)', ringStart);
+  const ringBlock = routeSource.slice(ringStart, emptyStart);
   assert.ok(ringBlock.includes('visibleUnits.filter(unit => getUnitProgressState(level, unit).completed)'));
   assert.ok(ringBlock.includes("levelProgressRing.style.setProperty('--level-progress'"));
   assert.equal(ringBlock.includes('DB.set'), false);
@@ -47,20 +47,23 @@ test('the selected-level ring is derived from unit completion and does not persi
 });
  
 test('the current node ring is empty until lessons are completed and uses completedLessons counts', async () => {
-  const html = await read('index.html');
-  assert.match(html, /progress\.completedLessonCount \/ progress\.lessons\.length/);
-  assert.match(html, /stroke-dashoffset="?' \+ dashOffset/);
-  assert.match(html, /current-unit-start-bubble/);
-  assert.match(html, /startBubble\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
-  assert.match(html, /node\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
-  assert.ok(html.includes("currentTitle.textContent = String(unit.title || '').replace(/^Unidad\\s+\\d+\\s*:\\s*/i, '').trim();"));
-  assert.doesNotMatch(html.slice(html.indexOf('renderCourseRoute() {'), html.indexOf('async updateSrsView()')), /polyline|pathPoints/);
+  const [html, routeSource] = await Promise.all([read('index.html'), read('course-route-view.js')]);
+  assert.ok(routeSource.includes('window.renderCourseRouteView = function ()'));
+  assert.match(routeSource, /progress\.completedLessonCount \/ progress\.lessons\.length/);
+  assert.ok(routeSource.includes("stroke-dashoffset=\"' + dashOffset + '\""));
+  assert.match(routeSource, /current-unit-start-bubble/);
+  assert.match(routeSource, /startBubble\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
+  assert.match(routeSource, /node\.addEventListener\('click', event => this\.openUnitSheet\(unit\.id, event\.currentTarget\)\)/);
+  assert.ok(routeSource.includes("currentTitle.textContent = String(unit.title || '').replace(/^Unidad\\s+\\d+\\s*:\\s*/i, '').trim();"));
+  assert.doesNotMatch(routeSource, /polyline|pathPoints/);
+  assert.match(html, /renderCourseRoute\(\)\s*\{\s*return window\.renderCourseRouteView\.call\(this\);\s*\}/);
 });
 
 test('section banners are sticky, numbered, and report unit-range progress', async () => {
-  const [html, css] = await Promise.all([read('index.html'), read('styles.css')]);
-  assert.match(html, /Sección ' \+ sectionNumber/);
-  assert.match(html, /unit-section-progress/);
+  const [routeSource, css] = await Promise.all([read('course-route-view.js'), read('styles.css')]);
+  assert.ok(routeSource.includes('window.renderCourseRouteView = function ()'));
+  assert.match(routeSource, /Sección ' \+ sectionNumber/);
+  assert.match(routeSource, /unit-section-progress/);
   assert.match(css, /\.unit-path-section-banner\s*\{[^}]*position:sticky[^}]*top:118px[^}]*background:#285a78/s);
   assert.match(css, /\.unit-section-progress span\s*\{[^}]*background:#fff/);
 });
@@ -102,8 +105,8 @@ test('phase four increments the offline cache without changing the storage schem
 });
 
 test('phase four layout uses one spacing rule, a separated red progress ring and bounded title', async () => {
-  const html = await read('index.html');
-  const route = html.slice(html.indexOf('renderCourseRoute() {'), html.indexOf('async updateSrsView()'));
+  const [html, routeSource] = await Promise.all([read('index.html'), read('course-route-view.js')]);
+  const route = routeSource;
   assert.match(route, /stage\.style\.marginTop = '0px'/);
   assert.match(route, /const nodeStep = nodeDiameter \+ 18/);
   assert.match(route, /const currentTitleExtra = 38/);

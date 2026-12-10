@@ -1632,3 +1632,73 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Fase 2 — extracción progresiva: en curso; #1252 integrada. Siguiente bloque auditado y acotado: `App.renderCourseRoute()`.
 - Fase 3 — UX móvil: pendiente; después de estabilizar las extracciones, aplicar la jerarquía visual acordada para idioma, chips de días/XP y anillo de progreso.
 - Fase 4 — validación global, documentación y rendimiento: pendiente.
+
+
+### Microtarea 99 — extracción mecánica de `App.renderCourseRoute()` (10 dic 2026)
+
+**Estado: implementación preparada en PR en curso; validación CI pendiente.**
+
+- Se extrae únicamente el cuerpo de `App.renderCourseRoute()` a `course-route-view.js`, expuesto como `window.renderCourseRouteView`; el método de `App` queda como delegador mediante `.call(this)` para conservar el contexto y las dependencias existentes.
+- El nuevo script se carga antes del script inline principal, sin cambiar la secuencia de inicialización de `App` ni los consumidores.
+- `service-worker.js` precachea `course-route-view.js` y avanza la versión de caché a `bahasa-studio-v3.8.169`.
+- `tests/learning-screen-phase-4.test.mjs` inspecciona el módulo extraído para conservar los guardrails del anillo de progreso, geometría, nodos, burbuja, secciones y ausencia de escrituras de progreso. Las E2E mantienen el comportamiento real de navegador.
+- Se incorpora el nuevo módulo al artefacto estático de preview para que la descarga reproducible incluya todos los scripts requeridos.
+- Alcance limitado a extracción mecánica; sin cambios intencionales a markup generado, CSS, texto, desbloqueo, progreso, currículo, audio, SRS o almacenamiento.
+- No fusionar hasta que regresión, typecheck, Offline quality reports y cobertura del artefacto preview estén verdes.
+
+
+### Microtarea 100 — adaptación de contratos de pruebas tras extracción (10 dic 2026)
+
+**Estado: correcciones aplicadas en PR #1253; nueva ejecución de CI pendiente.**
+
+- La primera regresión del branch detectó acoplamientos estructurales que todavía buscaban el renderizador dentro de `index.html`; se actualizan los harnesses para leer `course-route-view.js` y mantener las mismas aserciones de progresión, UI y geometría.
+- `tests/regression.test.cjs` incorpora el nuevo módulo al entorno de sintaxis/inspección y verifica su referencia en HTML y Service Worker.
+- `tests/load-inline-b2-curriculum.test.mjs` inspecciona el módulo extraído para conservar los guardrails de B2 U1–U60.
+- `tests/learning-screen-phase-4.test.mjs` comprueba el contrato del módulo, el anillo y la delegación de App sin depender de su antigua ubicación física.
+- Los tests PT-BR A2 y B1 dejan de fijar la versión exacta del cache namespace y aceptan cualquier patch version `3.8.x`; continúan comprobando la presencia de los assets de currículo.
+- La extracción de runtime permanece mecánica; no se relajan reglas de progreso ni currículo. No fusionar hasta CI completo en el HEAD final.
+
+
+### Microtarea 101 — adaptación del guardrail del selector de idioma (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; CI del nuevo HEAD pendiente.**
+
+- La ejecución completa de regresión del HEAD anterior pasó sus 908 pruebas, pero el job falló después en `tests/language-manager.test.cjs`: el guardrail de la pantalla principal buscaba en `index.html` la actualización de `levelProgressPercent`, cuyo código ahora vive correctamente en `course-route-view.js` tras la extracción.
+- Se actualizó el test para leer el módulo extraído y comprobar allí la misma expresión; se conserva la expectativa funcional, sin relajarla ni cambiar runtime.
+- Commit de corrección: `43564066f8d804b390e06218f112ad62af2b3bd8` (HEAD de PR #1253).
+- Typecheck y Offline quality reports del HEAD anterior estaban verdes; la regresión quedó bloqueada únicamente por este guardrail estructural. Esperar CI completa del nuevo HEAD antes de fusionar.
+
+
+### Microtarea 102 — guardrails de liberación A2 tras extracción (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; CI del HEAD actualizado pendiente.**
+
+- La nueva regresión encontró otra dependencia estructural en `tests/a2-curriculum.test.cjs`: el test de divulgación beta y liberación A2 buscaba el bloque `if (level.id === 'A2')` solo en `index.html`.
+- Ese bloque está ahora en `course-route-view.js`. Se añadió el módulo extraído a la fuente inspeccionada por el test y se mantuvieron todas las aserciones originales (release flag, selector, etiqueta beta, requisitos de desbloqueo y secuencia de unidades).
+- No se modificó currículo, progreso ni runtime. Commit de adaptación: `fd0ff7968d02b7b537b151e82784a9e962183a2f`.
+- Repetir CI completa en el nuevo HEAD; no fusionar hasta que todos los checks requeridos estén verdes.
+
+
+### Microtarea 103 — guardrail B1 del aviso de desarrollo B2 (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; pendiente CI del nuevo HEAD.**
+
+- La regresión del HEAD `275b99c662d759d9e6c544e9f682be7bc5824efb` completó 34/35 grupos del job de tests. Falló únicamente `tests/b1-curriculum-readiness.test.cjs`: el test de progresión B1/B2 buscaba en `index.html` la condición que muestra el aviso cuando B2 está incompleto.
+- La condición vive en `course-route-view.js` tras la extracción de `App.renderCourseRoute()`. Se cambió solo la fuente inspeccionada por esa aserción; se conserva la expresión completa y la comprobación del selector `unit-path-coming-soon`, junto con las pruebas de desbloqueo secuencial B1/B2.
+- No se modificó runtime, currículo ni reglas de progresión. Commit: `bf4b6e730e8d32d4c2801c0b6e8d1c16c6693f17`.
+- En el HEAD anterior, typecheck y Offline quality reports estaban verdes; la regresión falló solo por este guardrail estructural. Esperar nueva CI completa del HEAD actualizado antes de fusionar.
+
+
+### Microtarea 104 — precisión del patrón B2 en guardrail B1 (10 dic 2026)
+
+- La CI del HEAD `757dd86881d48ead121d5c7c3a378ce714d0da8b` confirmó typecheck y Offline quality reports verdes; regresión falló solo en la aserción del aviso B2 del test B1.
+- El test ya inspeccionaba `course-route-view.js`, pero la regex introducida en microtarea 103 tenía un paréntesis de cierre y un espacio extra respecto a la condición real `... : 60)) {`. Se corrigió únicamente el patrón para reflejar exactamente el código fuente; no se cambió ni omitió ninguna aserción de progresión ni runtime.
+- Commit: `7cfa80019ef1abf16788b427243310f6dcf6eff0`. Esperar CI completa del HEAD resultante antes de fusionar #1253.
+
+
+### Microtarea 105 — guardrail de catálogo tras extracción de ruta (10 dic 2026)
+
+- La regresión falló en `tests/curriculum-release-gates.test.cjs`: una aserción buscaba la declaración `visibleUnits` dentro de `index.html`, aunque la función renderizadora ya fue extraída a `course-route-view.js`.
+- Se cambió solo el archivo inspeccionado por esa aserción. Se conserva la expresión completa `const visibleUnits = level ? this.getVisibleLearningUnits(level) : [];` y el resto de las protecciones de liberación curricular.
+- No se alteró comportamiento de runtime ni contenido. Commit: `786c7dc70fb6eb10b5c739c3a646503ab89acbc9`.
+- Esperar CI completa del nuevo HEAD antes de integrar #1253.

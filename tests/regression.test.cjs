@@ -22,7 +22,8 @@ const audioMetadata = JSON.parse(fs.readFileSync(path.join(root, 'audio', 'metad
 const pronunciationEngineSource = fs.readFileSync(path.join(root, 'pronunciation-engine.js'), 'utf8');
 const tapTranslationSource = fs.readFileSync(path.join(root, 'tap-translation.js'), 'utf8');
 const wordMeaningPopupSource = fs.readFileSync(path.join(root, 'word-meaning-popup.js'), 'utf8');
-const html = htmlBase + '\n' + audioEngineSource + '\n' + pronunciationEngineSource + '\n' + tapTranslationSource + '\n' + wordMeaningPopupSource;
+const courseRouteViewSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
+const html = htmlBase + '\n' + audioEngineSource + '\n' + pronunciationEngineSource + '\n' + tapTranslationSource + '\n' + courseRouteViewSource + '\n' + wordMeaningPopupSource;
 const studyActivitySandbox = { window: {} };
 vm.runInNewContext(studyActivitySource, studyActivitySandbox);
 const StudyActivity = studyActivitySandbox.window.StudyActivity;
@@ -36,8 +37,11 @@ test('inline application JavaScript and service worker parse', () => {
   new vm.Script(audioEngineSource);
   new vm.Script(pronunciationEngineSource);
   new vm.Script(tapTranslationSource);
+  new vm.Script(courseRouteViewSource);
   new vm.Script(wordMeaningPopupSource);
   assert.match(htmlSource, /<script src="\.\/tap-translation\.js"><\/script>/);
+  assert.match(htmlSource, /<script src="\.\/course-route-view\.js"><\/script>/);
+  assert.match(serviceWorker, /'\.\/course-route-view\.js'/);
   assert.match(serviceWorker, /'\.\/tap-translation\.js'/);
   assert.match(htmlSource, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/audio-engine\.js"><\/script>/);
@@ -54,7 +58,7 @@ assert.equal(manifest.description, 'Aprende idiomas');
   assert.equal(manifest.background_color, '#ffffff');
   assert.match(fs.readFileSync(path.join(root, 'icon.svg'), 'utf8'), /<svg[^>]+viewBox="0 0 120 120"/);
   assert.match(serviceWorker, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
-  for (const asset of ['./', './index.html', './manifest.json', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-activity.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './styles.css', './icon.svg', './audio-engine.js', './pronunciation-engine.js', './word-meaning-popup.js', './writing-practice.js']) {
+  for (const asset of ['./', './index.html', './manifest.json', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-activity.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './styles.css', './icon.svg', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js']) {
     assert.ok(serviceWorker.includes("'" + asset + "'"), asset + ' must be precached for offline use');
   }
   assert.doesNotMatch(html + serviceWorker + JSON.stringify(manifest), /3\.5\.1/);
@@ -93,7 +97,8 @@ test('A2 remains a released beta level, but its first unit waits for A1 completi
     'implemented B2 U1 unlocks after B1 completion');
   assert.match(html, /const A2_RELEASE_ENABLED = true;/);
   assert.match(html, /level\.id !== 'A2' \|\| A2_RELEASE_ENABLED/);
-  assert.match(html, /Disponible en beta sin requisito de completar A1/);
+  const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
+  assert.match(routeSource, /Disponible en beta sin requisito de completar A1/);
   const lessonEntry = html.slice(html.indexOf('startUnitById(id, requestedLessonIndex)'), html.indexOf('startUnit(unit, lessonIndex = 0)'));
   const assessmentEntry = html.slice(html.indexOf('startUnitAssessment(unitId)'), html.indexOf('startUnitById(id, requestedLessonIndex)'));
   assert.match(lessonEntry, /!isUnitUnlocked\(level, unit\)/,
@@ -963,16 +968,17 @@ test('A1 units 9–11 cover numbers, prices, and time with linked exercises', ()
 });
 
 test('B1 follows A2 progression and implemented B2 units keep sequential access', () => {
+  const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
   assert.match(html, /function isUnitUnlocked\(level, unit/);
   assert.match(html, /const previousLevel = levels\[levelIndex - 1\]/);
   assert.match(html, /if \(level\.id === 'B2'\) \{/);
   assert.match(html, /if \(unitIndex === 0\) return Boolean\(previousUnit/);
   assert.match(html, /return unitIndex > 0 && getUnitProgressState\(level, level\.units\[unitIndex - 1\]/);
-  assert.match(html, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
+  assert.match(routeSource, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
   assert.match(html, /return level\.id === 'B2' \? level\.units\.slice\(0, 60\) : level\.units/);
   assert.match(html, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\)\) \{/);
-  assert.match(html, /unit-path-coming-soon/);
-  assert.match(html, /Las demás unidades B2 todavía no están implementadas/);
+  assert.match(routeSource, /unit-path-coming-soon/);
+  assert.match(routeSource, /Las demás unidades B2 todavía no están implementadas/);
   assert.match(html, /B2 units open sequentially after B1 is complete/);
   assert.doesNotMatch(html, /if \(!isB1Complete\(this\.completedUnits\)\) return;/);
   assert.doesNotMatch(html, /: 'Disponible'/,

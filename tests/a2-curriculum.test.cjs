@@ -11,6 +11,8 @@ const a2Source = fs.readFileSync(path.join(__dirname, '..', 'curriculum-a2.js'),
 const a1Literal = a1Source.slice(a1Source.indexOf(' = ') + 3).trim().replace(/;$/, '');
 const a2Literal = a2Source.slice(a2Source.indexOf(' = ') + 3).trim().replace(/;$/, '');
 const htmlSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
+const appSource = htmlSource + '\n' + routeViewSource;
 const courseDataStart = htmlSource.indexOf('const CourseData =');
 const html = htmlSource.slice(0, courseDataStart) + htmlSource.slice(courseDataStart)
   .replace('window.BAHASA_CURRICULUM_A1', a1Literal)
@@ -642,16 +644,16 @@ test('A2 level release is independent and A2/B1/B2 unit entry follows sequential
 });
 
 test('A2 beta disclosure and level release switch remain visible without bypassing unit sequence', () => {
-  assert.match(htmlSource, /const A2_RELEASE_ENABLED = true;/);
-  assert.match(htmlSource, /return getLevels\(\)\.filter\(level =>[\s\S]*?level\.id !== 'A2' \|\| A2_RELEASE_ENABLED/);
-  assert.match(htmlSource, /if \(level\.id === 'A2'\)/);
-  assert.match(htmlSource, /Beta · en revisión/);
-  assert.match(htmlSource, /Disponible en beta sin requisito de completar A1/);
-  assert.match(htmlSource, /if \(levelId === 'A2' && !A2_RELEASE_ENABLED\) return;/);
-  assert.match(htmlSource, /if \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) return false;/);
-  assert.match(htmlSource, /function isUnitUnlocked\(level, unit/);
-  assert.match(htmlSource, /const previousLevel = levels\[levelIndex - 1\]/);
-  assert.match(htmlSource, /!isUnitUnlocked\(level, unit\)/);
+  assert.match(appSource, /const A2_RELEASE_ENABLED = true;/);
+  assert.match(appSource, /return getLevels\(\)\.filter\(level =>[\s\S]*?level\.id !== 'A2' \|\| A2_RELEASE_ENABLED/);
+  assert.match(appSource, /if \(level\.id === 'A2'\)/);
+  assert.match(appSource, /Beta · en revisión/);
+  assert.match(appSource, /Disponible en beta sin requisito de completar A1/);
+  assert.match(appSource, /if \(levelId === 'A2' && !A2_RELEASE_ENABLED\) return;/);
+  assert.match(appSource, /if \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) return false;/);
+  assert.match(appSource, /function isUnitUnlocked\(level, unit/);
+  assert.match(appSource, /const previousLevel = levels\[levelIndex - 1\]/);
+  assert.match(appSource, /!isUnitUnlocked\(level, unit\)/);
 });
 
 test('A2 date production and sequence context practice are explicitly taught', () => {

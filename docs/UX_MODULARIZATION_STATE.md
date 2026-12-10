@@ -1,6 +1,6 @@
 # Continuidad de modularización UX de Guardi
 
-**Actualizado:** 9 de diciembre de 2026  
+**Actualizado:** 10 de diciembre de 2026  
 **Estado:** auditoría y planificación; no se ha implementado ningún cambio de código.  
 **Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
 
@@ -1381,3 +1381,39 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 5. Ejecutar suite específica, regresión completa, typecheck y pruebas E2E; revisar que el nuevo JS se sirve y funciona tras instalar/actualizar la app offline.
 
 **Decisión:** el primer candidato sigue siendo el subsistema B (popup de significado). La auditoría confirma que el riesgo offline es controlable, pero también que los tests tienen acoplamiento al HTML inline. La próxima microtarea puede preparar la extracción en una rama/PR pequeña, sin mezclar cambios de currículo, SRS ni audio.
+
+
+## Registro de continuidad — microtarea 90 (10 dic 2026)
+
+**Estado: implementación preparada en rama propia; pendiente de CI y revisión.** La extracción se realizó como movimiento mecánico del segundo IIFE inline (popup de significado al tocar texto). No se modificó la lógica interna.
+
+### Cambio realizado
+
+- Nuevo archivo clásico `word-meaning-popup.js`, con el IIFE original, sus dependencias y el mismo orden de inicialización.
+- `index.html` carga el archivo externo exactamente en la posición que ocupaba el bloque inline: después del script principal y antes de los motores externos finales.
+- `service-worker.js` incorpora `./word-meaning-popup.js` a `ASSETS`. Se conserva `CACHE_NAME` porque el cambio del propio Service Worker fuerza su actualización y la instalación vuelve a precargar la lista completa; no se toca `AUDIO_CACHE_NAME`.
+- `tests/regression.test.cjs` analiza sintácticamente el nuevo módulo, verifica su referencia desde HTML y lo incorpora a las aserciones existentes del popup y de la precarga offline.
+- `tests/service-worker-install.test.cjs` ya valida dinámicamente que todos los recursos declarados en `ASSETS` existan; no necesita una aserción duplicada.
+- Las pruebas E2E de navegador siguen ejercitando el popup a través de la carga real de `index.html`; el proveedor del primer bloque inline no se movió.
+
+### Contratos preservados
+
+- `window.refreshWordTranslationIndex`.
+- Selectores DOM `#wordMeaningPopup`, `#wordMeaningTerm`, `#wordMeaningText`, `#wordMeaningExample`, `#wordMeaningClose`, `#wordMeaningSave`.
+- Inicialización en `DOMContentLoaded`, actualización dinámica del índice, caret API, cierre Escape/botón, foco y restauración, ejemplos multilingües y guardado SRS.
+- No se modificaron currículos, contenido de idiomas, motores SRS/SM-2, IndexedDB, audio ni el proveedor de traducción contextual.
+
+### Archivos de la microtarea
+
+1. `word-meaning-popup.js` (nuevo).
+2. `index.html`.
+3. `service-worker.js`.
+4. `tests/regression.test.cjs`.
+5. `docs/UX_MODULARIZATION_STATE.md`.
+
+**Rama:** `refactor/guardi-word-meaning-popup-20261210`  
+**Base:** `main` en `685ff99f976e6bc5e2e473cd82244a64da27462f`.
+
+### Verificación pendiente
+
+Todavía no se declara la microtarea como completada: falta ejecutar la regresión, pruebas E2E del popup, instalación/precache offline y typecheck en CI. No fusionar hasta revisar todos los checks.

@@ -439,7 +439,7 @@ test('B1 follows A2 sequential progression while partial B2 levels keep the deve
   assert.doesNotMatch(html, /const isAdvanced = lvl\.id === 'B2'/);
   assert.doesNotMatch(html, /if \(!isB1Complete\(this\.completedUnits\)\) return;/);
   assert.match(routeSource, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
-  assert.match(routeSource, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\) \) \{/);
+  assert.match(routeSource, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\)\) \{/);
   assert.match(routeSource, /unit-path-coming-soon/);
 
   const start = html.indexOf('const CourseData =');

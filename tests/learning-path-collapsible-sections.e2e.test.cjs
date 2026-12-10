@@ -97,7 +97,7 @@ test('collapsible path keeps the current section open and exposes accessible con
     await page.locator('.learning-sheet-close[aria-label="Cerrar herramientas"]').click();
     await page.waitForFunction(() => document.getElementById('learningToolsSheetOverlay').hidden);
 
-    await currentToggle.click();
+    assert.equal(await currentToggle.isDisabled(), true, 'the current section control remains disabled');
     assert.equal(await currentToggle.getAttribute('aria-expanded'), 'true', 'the current section remains expanded');
     assert.equal(await page.locator('#' + currentStageId).isVisible(), true);
   } finally {

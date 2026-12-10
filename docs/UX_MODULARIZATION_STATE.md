@@ -1964,3 +1964,17 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - No se inicia la implementación en esta auditoría. La futura PR runtime debe partir del `main` actualizado y ser independiente.
 
 **Incidencia auxiliar pendiente:** el run `48476074127` de `compare-tts-en-it-fr.yml` terminó con conclusión `failure` y cero jobs expuestos por el endpoint de GitHub; el workflow actual declara `workflow_dispatch` y no se obtuvo evidencia de un paso fallido. No ejecutar ni reintentar la generación pesada de TTS sin investigar primero el motivo/evento. Mantenerla separada de la extracción UX.
+
+
+### Microtarea 121 — implementación de dictionary view (10 dic 2026)
+
+**Estado: implementación en PR pendiente de CI.**
+
+- Nuevo módulo `dictionary-view.js` construye las tarjetas del diccionario con nodos DOM y `textContent`; evita interpolar vocabulario o traducciones dentro de `innerHTML` y elimina el `onclick` inline del botón de pronunciación.
+- App conserva `LanguageManager`, `getUniqueLearningVocabulary()`, adaptación mediante `CurriculumLoader.adaptVocabulary()`, filtrado de entradas y callback a `AudioEngine.speak()`. `App.filterDict()` y `dictSearch` no se modifican.
+- Se mantienen `dictContainer`, clases/estilos, `lang`, traducción, ejemplos opcionales, botón accesible y refresco tras guardar/eliminar lecciones personalizadas.
+- Añadidas pruebas de render, entradas incompletas, contenido HTML como texto, callback de audio, ausencia de handlers inline, filtro y los dos call sites de refresco.
+- Módulo incluido en carga de `index.html`, precache de Service Worker, pruebas de precache y artefacto preview. App-shell cache cambia de `v3.8.173` a `v3.8.174`; `AUDIO_CACHE_NAME` permanece `guardi-audio-v2`.
+- Sin cambios a currículo, traducciones, audio almacenado, SRS, XP ni persistencia. La extracción no mueve adaptación de vocabulario ni lógica de búsqueda.
+
+**Validación pendiente:** test específico, regresión completa, typecheck, accesibilidad/E2E, preview y Offline quality reports en el HEAD final. No fusionar sin checks verdes.

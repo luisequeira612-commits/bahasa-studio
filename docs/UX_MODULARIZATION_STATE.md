@@ -1504,3 +1504,21 @@ No extraer todavía. La siguiente microtarea debe completar el inventario de con
 
 #### Decisión técnica actualizada
 No extraer aún. Antes de crear la rama de extracción, añadir una prueba de comportamiento del fallback legacy indonesio y una prueba de aislamiento que demuestre que no se filtra a PT-BR/otros idiomas. Después, preparar una extracción mecánica del bloque A con carga en la misma posición relativa, precache del Service Worker y actualización de los harnesses que hoy leen el script inline. No cambiar algoritmo, contenido, audio, UI ni contratos públicos en esa PR.
+
+
+### Microtarea 93 — cobertura de comportamiento del fallback legacy indonesio (10 dic 2026)
+
+**Estado: completada; PR #1251 fusionada.**
+
+- PR: https://github.com/luisequeira612-commits/bahasa-studio/pull/1251
+- Rama: `test/indonesian-tap-legacy-fallback-20261210`.
+- Commit de corrección de harness: `4d962db69aee9dbe809ff62ad462d0f6ac998bc9`; merge squash en `main`: `2fbff2653c7bdaa82638d8cdfbfab6f585d33692`.
+- Único archivo modificado: `tests/indonesian-language-markup.test.cjs`; runtime y datos curriculares sin cambios.
+- La prueba ejecuta el script inline de traducción contextual en un contexto VM aislado y verifica: respuestas authored `translate_es_id` disponibles en indonesio; exclusión de otros tipos y respuestas vacías; aislamiento del fallback frente a PT-BR; y límite B2 U1–U60 (U61 excluida).
+- Se corrigió la expresión regular del harness para reconocer correctamente etiquetas `<script>` y sus cierres. La CI del HEAD final aprobó los tres checks: `test`, `typecheck` y `Offline quality reports`. No quedaron hilos de revisión pendientes; la rama estaba actualizada respecto a `main` y mergeable.
+
+#### Siguiente microtarea 94 — preparación final de extracción del subsistema A
+- Auditar los cuatro contratos públicos y todos sus consumidores, incluyendo pruebas que hoy extraen el script desde `index.html`.
+- Revisar orden de carga respecto a `word-meaning-popup.js`, registro/precache del Service Worker y pruebas de navegador.
+- Definir cambios mínimos a los harnesses `pt-br-audio-tap`, `indonesian-language-markup` y `written-response`; preservar las aserciones existentes.
+- Todavía no modificar runtime en esta preparación. La extracción posterior debe ser mecánica, conservar APIs, comportamiento, DOM, listeners, audio y orden de carga; no mezclar refactor de algoritmo ni cambios de contenido/UI.

@@ -15,11 +15,12 @@ async function loadStandalone(path, globalName) {
 }
 
 async function loadCurricula() {
-  const [a1, a2, indexSource, tapTranslationSource] = await Promise.all([
+  const [a1, a2, indexSource, tapTranslationSource, courseRouteViewSource, courseRouteViewSource] = await Promise.all([
     loadStandalone('../curriculum-a1.js', 'BAHASA_CURRICULUM_A1'),
     loadStandalone('../curriculum-a2.js', 'BAHASA_CURRICULUM_A2'),
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../tap-translation.js', import.meta.url), 'utf8'),
+    readFile(new URL('../course-route-view.js', import.meta.url), 'utf8'),
   ]);
   return {
     a1, a2, indexSource, tapTranslationSource,
@@ -164,10 +165,8 @@ test('B2 keeps its development gate while implemented U1 unlocks sequentially af
   assert.ok(learningSource.includes("level.id !== 'A2' || A2_RELEASE_ENABLED"),
     'the existing A2 release condition remains intact');
 
-  const routeStart = indexSource.indexOf('renderCourseRoute() {');
-  const routeEnd = indexSource.indexOf('async updateSrsView() {', routeStart);
-  assert.ok(routeEnd > routeStart, 'learning route renderer must exist');
-  const route = indexSource.slice(routeStart, routeEnd);
+  const route = courseRouteViewSource;
+  assert.ok(route.includes('window.renderCourseRouteView = function ()'), 'learning route renderer must exist');
   const visibleUnitsStart = indexSource.indexOf('getVisibleLearningUnits(level) {');
   assert.notEqual(visibleUnitsStart, -1);
   assert.ok(indexSource.slice(visibleUnitsStart, visibleUnitsStart + 250).includes("level.units.slice(0, 60)"),

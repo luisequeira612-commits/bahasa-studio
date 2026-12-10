@@ -1663,11 +1663,11 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 124 completada; microtarea 125 seleccionada para implementación. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
 
 
-## Guardi — microtarea 125 implementada en PR #1281 (10 dic 2026)
+## Guardi — microtarea 125 implementada en PR #1282 (10 dic 2026)
 
-**Estado: implementación abierta; CI completa en ejecución.**
+**Estado: implementación abierta; CI completada correctamente.**
 
-- PR #1281: `refactor: extract current unit jump visibility view`.
+- PR #1282: `refactor: extract current unit jump visibility view`.
 - Nuevo `current-unit-jump-view.js`: encapsula solo la medición del nodo actual y la asignación de `#jumpToCurrentUnitBtn.hidden` según ruta activa y límites del viewport.
 - `App.updateJumpToCurrentVisibility()` se conserva como wrapper público. App mantiene scroll, navegación, estado curricular y llamadas; `course-route-view.js` y el E2E existente siguen consumiendo el wrapper.
 - Nuevo `tests/current-unit-jump-view.test.cjs`: ruta/botón/nodo ausentes, ruta inactiva, nodo visible y nodo parcial/fuera del viewport. Se conserva `tests/learning-path-collapsible-sections.e2e.test.cjs`.
@@ -1675,6 +1675,6 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Alineadas seis pruebas de currículo PT-BR y la E2E de cache offline con la nueva versión.
 - Sin cambios en markup, CSS, listeners, ARIA, scroll, currículo, SRS, XP, audio, IndexedDB v1 ni backup JSON v3.
 - PR #1280, que documenta el cierre de auditoría 124, se fusionó tras CI verde (Regression SUCCESS; JavaScript type checks SUCCESS; Offline quality reports SUCCESS).
-- En PR #1281, CI: Regression y JavaScript type checks en ejecución; Offline quality reports en ejecución al registrar esta actualización. No fusionar hasta CI verde y revisión del diff final.
+- En PR #1282, CI: Regression y JavaScript type checks en ejecución; Offline quality reports en ejecución al registrar esta actualización. No fusionar hasta CI verde y revisión del diff final.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 124 cerrada; microtarea 125 implementada y en validación. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

@@ -1909,3 +1909,22 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 
 - La CI de #1268 falló en seis aserciones heredadas que esperaban `bahasa-studio-v3.8.172`, aunque el Service Worker correctamente usa `v3.8.173`.
 - #1269 actualiza solo esos seis tests; no toca contenido didáctico ni lógica de caché. Verificar regresión completa tras integrar la corrección en la rama de #1268.
+
+
+### Cierre microtarea 119 y auditoría inicial siguiente — 10 dic 2026
+
+**Microtarea 119 completada e integrada.** PR #1268 se fusionó en `main` con el HEAD validado `c302f1ae8dbd858f46e2d89cf65f3dac0a121667`; commit de integración `5f7ef9150c92060a48f95a0497252f05ba2d7a86`. La corrección #1269 quedó integrada previamente en la rama de #1268. En el HEAD final pasaron los tres checks: regresión completa (incluye Phase 4/5B, accesibilidad, E2E y preview), typecheck y Offline quality reports. No se modificó `AUDIO_CACHE_NAME`, currículo, SRS ni persistencia.
+
+**Estado de coordinación:** consulta posterior al merge: cero PR abiertas. La rama principal estaba en el mismo commit de integración; no queda una extracción UX pendiente de validación.
+
+### Microtarea 120 — auditoría inicial de la frontera de presentación del dashboard de estudio
+
+**Estado:** inspección inicial completada; sin cambios de runtime.
+
+- Candidato a estudiar: `App.updateStudyDashboard()` en `index.html`. La función combina normalización/estado mediante `StudyActivity`, cálculo de racha/objetivo/XP/estadísticas, llamada a `renderStudyHistory()` y escritura de textos/valores ARIA en varios nodos del dashboard.
+- La frontera segura no es extraer el método completo. App debe conservar normalización, cálculos, estado, persistencia y llamadas a `StudyHistory`; solo la presentación DOM podría recibir un view-model explícito en un módulo pequeño.
+- `study-activity.js` y su API de dominio no deben modificarse. Las pruebas `tests/study-activity.test.cjs` protegen la lógica de actividad; `tests/skill-profile-evidence.test.cjs` y `tests/xp-rewards.test.cjs` contienen aserciones estructurales que hoy inspeccionan `updateStudyDashboard()` dentro de `index.html` y requerirían adaptación sin perder las garantías sobre mínimos de intentos, aciertos/errores, sesiones, XP y progreso diario.
+- No se implementa todavía: falta inventariar todos los consumidores de los IDs del dashboard, estilos responsive, guardrails adicionales, orden de scripts, precache de Service Worker y artefacto de preview. La siguiente microtarea debe cerrar ese mapa y definir las pruebas del view-model antes de crear una rama de runtime.
+- Evitar extraer `updateStudyDashboard()` como bloque, mover cálculos de `StudyActivity`, alterar XP/racha, tocar IndexedDB/backup o mezclar cambios visuales.
+
+**Fase actual:** Fase 2, modularización incremental; la extracción adaptativa 119 está integrada. Fase 3, UX móvil, tiene implementadas las mejoras principales de jerarquía de cabecera/anillo y cobertura responsive, pero queda revisión visual integrada y otras mejoras UX priorizadas. Fase 4, validación global, rendimiento y preparación Guardi 1.0, pendiente.

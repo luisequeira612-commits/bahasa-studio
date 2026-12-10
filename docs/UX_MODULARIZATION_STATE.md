@@ -1381,3 +1381,33 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 5. Ejecutar suite específica, regresión completa, typecheck y pruebas E2E; revisar que el nuevo JS se sirve y funciona tras instalar/actualizar la app offline.
 
 **Decisión:** el primer candidato sigue siendo el subsistema B (popup de significado). La auditoría confirma que el riesgo offline es controlable, pero también que los tests tienen acoplamiento al HTML inline. La próxima microtarea puede preparar la extracción en una rama/PR pequeña, sin mezclar cambios de currículo, SRS ni audio.
+
+
+## Extracción del popup de significado — microtarea 90 (10 dic 2026)
+
+**Estado: implementación preparada en rama; pendiente de CI y revisión antes de integrar.**
+
+- Se crea `word-meaning-popup.js` mediante extracción mecánica del segundo IIFE inline de `index.html`; no se cambia la lógica, los selectores, el contrato `window.refreshWordTranslationIndex`, el flujo SRS, ni la inicialización DOMContentLoaded.
+- `index.html` carga el nuevo archivo en la misma posición relativa: después del proveedor/renderizador de traducción interactiva y antes de `conversation-engine.js` y los demás módulos posteriores.
+- `service-worker.js` incorpora el nuevo recurso a `ASSETS` para instalación y disponibilidad offline. Se conserva la versión de caché existente; la instalación ya actualiza los recursos con recarga de red.
+- Las pruebas de regresión pasan a analizar el archivo extraído como JavaScript independiente y mantienen las aserciones de comportamiento. La prueba de extracción curricular comprueba ahora el nuevo archivo sin afirmar que el código permanezca inline. La prueba de instalación verifica el precache del módulo.
+- No se mueve `getTapTranslationVocabulary`, `renderTapTranslationSentence`, la burbuja de frase interactiva ni código de audio. No se modifican currículos, IndexedDB, SRS ni motores de audio.
+
+### Archivos afectados
+
+- `index.html`
+- `word-meaning-popup.js` (nuevo)
+- `service-worker.js`
+- `tests/regression.test.cjs`
+- `tests/curriculum-extraction.test.js`
+- `tests/service-worker-install.test.cjs`
+- `docs/UX_MODULARIZATION_STATE.md`
+
+### Verificación pendiente
+
+- Typecheck y validación sintáctica.
+- Regresión completa y prueba de instalación del Service Worker.
+- Pruebas Chromium de traducción al tocar palabras, guardado SRS, teclado/foco y contenido dinámico.
+- Confirmar que el archivo nuevo se solicita correctamente y está disponible tras instalar la app offline.
+
+**Siguiente microtarea 91:** revisar resultados CI y, si todo pasa, integrar esta extracción; luego elegir el siguiente límite modular pequeño sin tocar el script principal masivo.

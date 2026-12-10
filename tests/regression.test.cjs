@@ -34,6 +34,8 @@ test('inline application JavaScript and service worker parse', () => {
   new vm.Script(serviceWorker);
   new vm.Script(audioEngineSource);
   new vm.Script(pronunciationEngineSource);
+  new vm.Script(wordMeaningPopupSource);
+  assert.match(htmlSource, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/audio-engine\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/pronunciation-engine\.js"><\/script>/);
 });

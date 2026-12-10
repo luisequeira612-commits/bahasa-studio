@@ -46,20 +46,30 @@
 
             // Preserve authored Indonesian-to-Spanish phrase fallbacks without applying
             // legacy exercise types to other languages.
-            if (isSpanishSource && activeLanguage === 'id' && typeof CourseData !== 'undefined' && Array.isArray(CourseData.levels)) {
-                for (const level of CourseData.levels) {
-                    for (const unit of level.units || []) {
-                        if (level.id === 'B2' && !/^b2_u(?:[1-9]|[1-5]\d|60)$/.test(unit.id)) continue;
-                        const authoredExercises = [
-                            ...(unit.exercises || []),
-                            ...(unit.lessons || []).flatMap(lesson => lesson.exercises || [])
-                        ];
-                        for (const exercise of authoredExercises) {
-                            if (exercise.type !== 'translate_es_id' || !exercise.prompt || !exercise.answer) continue;
-                            const parsed = window.parseTapTranslationPrompt(exercise.prompt, 'es');
-                            const source = String(parsed.phrase || '').trim();
-                            const tokens = wordTokens(source).map(match => normToken(match[0], 'es')).filter(Boolean);
-                            if (tokens.length) candidates.push({ source, target: String(exercise.answer), tokens, priority: 2 });
+            if (isSpanishSource && activeLanguage === 'id') {
+                const indexedPhrases = window.GUARDI_TAP_TRANSLATION_INDEX;
+                if (Array.isArray(indexedPhrases)) {
+                    for (const phrase of indexedPhrases) {
+                        const source = String(phrase.source || '').trim();
+                        const target = String(phrase.target || '');
+                        const tokens = wordTokens(source).map(match => normToken(match[0], 'es')).filter(Boolean);
+                        if (tokens.length && target) candidates.push({ source, target, tokens, priority: 2 });
+                    }
+                } else if (typeof CourseData !== 'undefined' && Array.isArray(CourseData.levels)) {
+                    // Compatibility fallback for test harnesses and sessions where the small index could not load.
+                    for (const level of CourseData.levels) {
+                        for (const unit of level.units || []) {
+                            const authoredExercises = [
+                                ...(unit.exercises || []),
+                                ...(unit.lessons || []).flatMap(lesson => lesson.exercises || [])
+                            ];
+                            for (const exercise of authoredExercises) {
+                                if (exercise.type !== 'translate_es_id' || !exercise.prompt || !exercise.answer) continue;
+                                const parsed = window.parseTapTranslationPrompt(exercise.prompt, 'es');
+                                const source = String(parsed.phrase || '').trim();
+                                const tokens = wordTokens(source).map(match => normToken(match[0], 'es')).filter(Boolean);
+                                if (tokens.length) candidates.push({ source, target: String(exercise.answer), tokens, priority: 2 });
+                            }
                         }
                     }
                 }

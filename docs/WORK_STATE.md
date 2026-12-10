@@ -1543,4 +1543,5 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - App conserva normalización, cálculos, umbral de diez intentos, resúmenes de habilidades/conversación, chip superior, historial, estado y persistencia. El módulo aplica el view-model al DOM.
 - `study-history-view.js` continúa independiente; no se modifican StudyActivity/StudyHistory ni XP/racha.
 - Módulo añadido a script loading, precache offline y preview; `AUDIO_CACHE_NAME` intacta. Tests unitarios del renderer y guardrails estructurales actualizados.
-- CI pendiente; no fusionar hasta regresión, typecheck, E2E, preview y offline verdes.
+- PR #1271 fusionada el 10 dic 2026 (merge `693f1f951d4e61260f2d8007f9f8ccec18a08d69`). Regresión completa 119/119, E2E, evaluación, accesibilidad móvil, preview, typecheck y Offline quality reports: SUCCESS.
+- Workflow auxiliar post-merge `compare-tts-en-it-fr.yml` reportó failure sin jobs devueltos por GitHub; queda como incidencia separada para diagnosticar, no como fallo de la validación de #1271.

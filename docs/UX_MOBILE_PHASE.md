@@ -102,3 +102,13 @@ Cambios visuales primero; no modificar fuentes de verdad ni motores de progreso,
 - Se añade E2E para comprobar que los estilos calculados del header son idénticos a 360, 380, 390 y 412 px tras retirar el override duplicado.
 - No se modifican markup, navegación, cursos, progreso, persistencia, audio, Service Worker ni fuentes de datos.
 - Pendiente: type checks, regresión completa, Phase 5B y comparación de artefactos/capturas antes de fusionar.
+
+
+## Microtarea 114 — auditoría de cascada compacta (≤380 px)
+**Estado: en validación; rama `ux/topbar-override-audit-20261210`.**
+- Se detectaron declaraciones en el primer bloque `@media(max-width:380px)` que quedaban sobrescritas por reglas posteriores del mismo breakpoint o por reglas más recientes de `max-width:420px` y microtarea 109.
+- Se retiraron únicamente declaraciones redundantes: layout/texto del logo sustituido después, font-size e icono de chip sustituidos después, y min-width/padding/gap del botón de nivel sustituidos después.
+- Se conservaron las reglas únicas de padding horizontal, distribución de métricas, mínimo/ancho flexible de chips y flexibilidad de racha/XP.
+- Se añadió E2E para proteger los valores calculados efectivos a 360 y 380 px.
+- No se modifica markup, JS, navegación, contenido, progreso, persistencia, audio ni Service Worker.
+- Pendiente: type checks, regresión completa y comparación visual antes de fusionar.

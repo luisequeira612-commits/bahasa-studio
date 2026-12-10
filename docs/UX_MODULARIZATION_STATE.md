@@ -1796,3 +1796,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se eliminan solo declaraciones del primer bloque `max-width:380px` que la cascada posterior ya reemplazaba; se preservan propiedades únicas de distribución y flexibilidad.
 - E2E añadido para fijar estilos calculados de logo, nombre, chip/icono y botón de nivel a 360/380 px.
 - Sin cambios de runtime ni de markup. Esperar CI completa antes de integrar.
+
+
+
+### Microtarea 115 — auditoría del siguiente módulo de presentación (10 dic 2026)
+
+**Estado: auditoría completada; extracción propuesta para la microtarea 116.**
+
+- Tras cerrar #1262, se verificó que no hay PR abiertas y que `main` parte del merge `f07747aa9d74f24079d897fd29677febfec7298d`.
+- Se revisó `App.renderStudyLanguageSheet()` como candidato siguiente. La función construye la lista de idiomas disponibles y próximos, sincroniza el idioma activo y el progreso del nivel, asigna etiquetas ARIA y conecta las filas disponibles con `App.setStudyLanguage()`.
+- Límites de extracción: mover solo la construcción/presentación DOM a `study-language-sheet.js`; conservar `App.renderStudyLanguageSheet()` como wrapper y mantener en `App` la selección/cambio de idioma, recarga y apertura/cierre del action sheet.
+- Dependencias explícitas del módulo: instancia `App` (nivel seleccionado, progreso y callback de selección), `LanguageManager` (catálogo/idioma activo) y `CourseData` (niveles). No acceder a IndexedDB ni modificar datos.
+- Contratos a preservar: IDs `studyLanguageCurrentFlag`, `studyLanguageCurrentName`, `studyLanguageCurrentProgress`, `studyLanguageCurrentProgressBar`, `studyLanguageAvailableSection`, `studyLanguageAvailableList`, `studyLanguageUpcomingList`, `studyLanguageSheetStatus`; filas disponibles como botones; filas próximas con `aria-disabled="true"`; sección de disponibles oculta si hay menos de dos idiomas.
+- Cobertura existente: `tests/language-manager.test.cjs` comprueba la estructura y el catálogo; `tests/learning-screen-phase-4.e2e.test.cjs` y `tests/learning-screen-phase-5b.e2e.test.cjs` verifican el diálogo, accesibilidad y uso móvil. Se adaptarán las aserciones estructurales a la ubicación externa y se añadirá guardrail de precache/preview.
+- Integración offline: añadir el nuevo script al orden de carga, `service-worker.js` (`ASSETS`) y artefacto de preview; revisar los tests que fijan la versión del app-shell cache antes de incrementarla. No tocar `AUDIO_CACHE_NAME`.
+- No se selecciona `App.updateStudyDashboard()`: combina normalización/estado, cálculo de racha/XP y presentación, por lo que su extracción ahora aumentaría el riesgo y el acoplamiento.
+- Sin cambios de runtime en esta auditoría. La microtarea 116 será una extracción mecánica, pequeña y protegida por regresión completa; no mover el gestor de idiomas, currículos, progreso, audio ni persistencia.

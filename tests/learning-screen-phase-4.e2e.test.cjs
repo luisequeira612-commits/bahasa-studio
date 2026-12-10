@@ -681,3 +681,59 @@ test('Learn pending review card fits one compact row and disappears when the que
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('mobile level progress ring presents zero as a quiet, accessible starting state', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    await page.evaluate(() => App.renderCourseRoute());
+
+    for (const width of [360, 390, 412, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      const ring = await page.evaluate(() => {
+        const element = document.getElementById('levelProgressRing');
+        const inner = document.getElementById('levelProgressPercent');
+        const style = getComputedStyle(element);
+        const innerStyle = getComputedStyle(inner);
+        return {
+          percent: inner.textContent.trim(),
+          empty: element.classList.contains('is-empty'),
+          background: style.backgroundImage,
+          textColor: innerStyle.color,
+          width: element.getBoundingClientRect().width,
+          height: element.getBoundingClientRect().height,
+          label: element.getAttribute('aria-label'),
+          triggerLabel: document.getElementById('learningLevelTrigger').getAttribute('aria-label'),
+          topbarWidth: document.querySelector('.app-topbar').scrollWidth,
+          viewport: window.innerWidth
+        };
+      });
+
+      assert.equal(ring.percent, '0%');
+      assert.equal(ring.empty, true, 'zero progress must use the quiet empty-state treatment');
+      assert.match(ring.background, /138, 148, 163/);
+      assert.doesNotMatch(ring.background, /0, 103, 198/,
+        'zero progress must not display a misleading filled accent segment');
+      assert.equal(ring.textColor, 'rgb(123, 132, 146)');
+      assert.equal(ring.width, 28);
+      assert.equal(ring.height, 28);
+      assert.match(ring.label, /0%/);
+      assert.match(ring.triggerLabel, /0%/);
+      assert.ok(ring.topbarWidth <= width, 'progress ring must not cause header overflow: ' + JSON.stringify(ring));
+    }
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

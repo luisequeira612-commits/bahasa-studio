@@ -152,6 +152,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
  .app-topbar .topbar-streak strong { max-width:44px; }
  .app-topbar .topbar-xp strong { max-width:74px; }
 }
+/* Microtarea 110 · el 0% se presenta como estado inicial, no como alerta. */
+.level-progress-ring { background:conic-gradient(#0067C6 var(--level-progress),#8A94A3 0); }
+.level-progress-ring.is-empty { background:conic-gradient(#8A94A3 0 100%); }
+.level-progress-ring.is-empty .level-progress-ring-inner { color:#7B8492; }
 </style>
     <script src="./gemini-request.js"></script>
 </head>

@@ -1828,3 +1828,28 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Validar type checks, regresión completa, Phase 4, Phase 5B, pruebas E2E, preview y calidad offline antes de fusionar.
 
 **Siguiente microtarea:** esperar CI; si todo pasa, fusionar #1264 y auditar el siguiente bloque aislado sin reabrir la auditoría de topbar.
+
+
+### Cierre de microtarea 116 — selector de idioma extraído (10 dic 2026)
+
+- PR #1264 fusionada mediante squash en `main`; commit de integración `217090d378f90060bdaacd525b309b27214694a2`.
+- Nuevo módulo `study-language-sheet.js`; `App.renderStudyLanguageSheet()` conserva el wrapper y la selección/cambio de idioma permanece en `App.setStudyLanguage()`.
+- CI del HEAD de PR `db109e67493b554e0f5f70eb3455321bc2dc1364`: JavaScript type checks y Regression tests SUCCESS. CI post-merge en `main`: test/regresión y Offline quality reports SUCCESS; type checks SUCCESS.
+- La comparación manual TTS EN/IT/FR falló en dos ejecuciones independientes y no forma parte de los checks de esta extracción. No modificar ni reabrir el pipeline de audio como efecto colateral.
+- App-shell cache actualizado a `bahasa-studio-v3.8.171`; `AUDIO_CACHE_NAME` permanece intacto.
+
+### Microtarea 117 — auditoría del selector de nivel (10 dic 2026)
+
+**Estado: auditoría de solo lectura completada; candidata aprobada para extracción mecánica en microtarea 118.**
+
+- Candidato: `App.renderLearningLevelSheet()` en `index.html` (aprox. 18 líneas), actualmente responsable de actualizar la etiqueta del idioma y construir los botones de nivel.
+- Separación propuesta: crear `learning-level-sheet-view.js` con una API global pequeña `window.renderLearningLevelSheetView(data)`; el módulo recibe datos ya preparados y un callback explícito, sin acceder a `App`, `CourseData`, persistencia ni motores globales.
+- `App` conserva el cálculo de progreso mediante `getLearningLevelProgress(level)`, el nivel seleccionado, la regla de liberación A2 (`A2_RELEASE_ENABLED`) y la acción `selectLearningLevel(level.id)`. El wrapper prepara las filas y pasa `languageLabel`, `levels`, `selectedLevelId`, `onSelect` y el estado `disabled` ya resuelto.
+- Contratos DOM: mantener `#learningLevelLanguageLabel`, `#learningLevelSheetContent`, clase `.learning-level-sheet-row`, botones de 44 px mínimo, `aria-current`, disabled para A2 cuando la bandera de liberación lo exija, texto de progreso con singular/plural y checkmark decorativo `aria-hidden`. El overlay, foco, apertura/cierre y selección continúan en `App`.
+- CSS de las filas permanece donde está; no se introduce un segundo sistema de estilos. El módulo no necesita cambiar markup del shell ni navegación.
+- Pruebas afectadas: `tests/ui-redesign-phase-1.test.cjs` contiene aserciones estructurales que hoy buscan el bucle y la construcción de filas dentro de `index.html`; deberán inspeccionar el nuevo módulo manteniendo la misma cobertura. `tests/learning-screen-phase-5b.e2e.test.cjs` ya cubre interacción real y cambio de nivel; conservarla como prueba de integración. Añadir prueba unitaria del módulo para idioma, lista vacía, seleccionado, A2 deshabilitado, singular/plural y callback.
+- Integración offline para la microtarea 118: incluir el script en `index.html` antes del uso, añadirlo a `service-worker.js` (`ASSETS`) e incrementar app-shell cache de `v3.8.171` a `v3.8.172`; nunca cambiar `AUDIO_CACHE_NAME`. Revisar el artefacto preview en `.github/workflows/regression.yml` y las pruebas que fijan la versión anterior.
+- Fuera de alcance: currículos, datos de idioma, liberación de cursos, motores, navegación, audio, IndexedDB, backup, XP/SRS y estilos visuales.
+- Estado de PR: la consulta del 10 dic 2026 devolvió cero PR abiertas. La microtarea 118 debe partir del `main` actualizado y volver a comprobar solapamientos antes de tocar archivos compartidos.
+
+**Siguiente microtarea:** 118 — extracción mecánica de `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, en rama propia y PR pequeña; no fusionar hasta CI completa verde.

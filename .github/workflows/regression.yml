@@ -355,6 +355,7 @@ jobs:
             index.html
             word-meaning-popup.js
             tap-translation.js
+            course-route-view.js
             gemini-request.js
             assessment.html
             assessment-engine.js

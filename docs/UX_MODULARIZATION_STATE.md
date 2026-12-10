@@ -1477,3 +1477,30 @@ Extraer primero el bloque B (popup de significado al tocar texto) a un archivo d
 
 ### Decisión provisional
 No extraer todavía. La siguiente microtarea debe completar el inventario de consumidores de los cuatro contratos, confirmar el orden de carga y revisar si el fallback indonesio está protegido por pruebas dedicadas. Mantener la extracción mecánica; no refactorizar algoritmo, vocabulario, audio ni UI en el mismo PR.
+
+
+### Microtarea 92 — segunda pasada: inventario de contratos y fallback (10 dic 2026)
+
+**Estado: auditoría ampliada; runtime sin cambios.**
+
+#### Consumidores confirmados en `index.html`
+- El script principal consume `window.parseTapMeaningPrompt` y `window.renderTapTranslationSentence` al renderizar ejercicios con significado (aprox. líneas 18575–18577).
+- También consume `window.parseTapTranslationPrompt` y `window.renderTapTranslationSentence` al renderizar ejercicios de traducción (aprox. líneas 18614–18618).
+- Los cuatro contratos se definen en el bloque A (aprox. líneas 20985–21104). El archivo `word-meaning-popup.js` se carga inmediatamente después del bloque A (línea 21233); por tanto, el proveedor `getTapTranslationVocabulary` debe existir antes de que el popup inicialice y construya su índice.
+- El contrato `window.parseTapMeaningPrompt` no aparece en resultados de búsqueda de código fuera de `index.html`/documentación, pero su consumidor inline sí está confirmado; la búsqueda de GitHub no sustituye la inspección completa del archivo.
+
+#### Fallback legacy indonesio
+- `translationCandidates('es')` agrega ejercicios authored de `CourseData.levels` solo cuando el idioma activo es `id`; filtra el tipo `translate_es_id`, parsea el prompt y usa `answer` como destino.
+- El filtro especial de B2 conserva únicamente IDs `b2_u1`–`b2_u60`. No se aplica a otros idiomas.
+- El fallback existe para frases cuyo texto fuente no está representado como una entrada exacta de vocabulario. El registro histórico relacionado está en `docs/TAP_TRANSLATION_PENDING_REVIEW.md`; sus equivalencias están descritas como pendientes de revisión lingüística, no como traducciones certificadas.
+- No se encontró una prueba dedicada que ejecute `translationCandidates` y demuestre que una frase legacy indonesa se convierte en un botón traducible, ni que el mismo fallback quede excluido para otros idiomas. La prueba actual `tests/indonesian-language-markup.test.cjs` solo comprueba estructuralmente que existe la condición `activeLanguage === 'id'` y los campos neutrales; no valida el comportamiento del fallback.
+
+#### Matriz de consumidores/pruebas
+- `tests/pt-br-audio-tap.test.cjs`: extrae el script inline por `window.getTapTranslationVocabulary`; el harness valida vocabulario PT-BR, renderizado y apertura de burbuja. Debe pasar a cargar el módulo externo cuando se extraiga.
+- `tests/indonesian-language-markup.test.cjs`: corta el texto de `index.html` por offsets de `translationCandidates` y `parseTapTranslationPrompt`; habrá que inspeccionar el archivo del módulo externo conservando las aserciones actuales y añadiendo una prueba de comportamiento del fallback.
+- `tests/learning-screen-phase-5b.e2e.test.cjs` y `tests/vocabulary-review.e2e.test.cjs`: consumidores Chromium del contrato público; no deben acoplarse al archivo físico, sino comprobar que la API está disponible tras cargar la aplicación. La segunda prueba además valida guardado SRS de una palabra.
+- `tests/written-response.test.cjs`: aserción estructural de presencia de `renderTapTranslationSentence`; debe apuntar a la fuente modular después de la extracción, sin eliminar la protección.
+- `word-meaning-popup.js`: dependencia de runtime directa del proveedor global `window.getTapTranslationVocabulary`; su orden de carga debe mantenerse.
+
+#### Decisión técnica actualizada
+No extraer aún. Antes de crear la rama de extracción, añadir una prueba de comportamiento del fallback legacy indonesio y una prueba de aislamiento que demuestre que no se filtra a PT-BR/otros idiomas. Después, preparar una extracción mecánica del bloque A con carga en la misma posición relativa, precache del Service Worker y actualización de los harnesses que hoy leen el script inline. No cambiar algoritmo, contenido, audio, UI ni contratos públicos en esa PR.

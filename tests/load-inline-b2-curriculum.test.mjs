@@ -37,6 +37,7 @@ test('B2 U1 implements five authored lessons with 26 exercises and five types', 
   const { b2 } = await loadCurricula();
   const unit = b2.units.find((item) => item.id === 'b2_u1');
   assert.ok(unit, 'B2 U1 must exist');
+  assert.equal(unit.unitNumber, 1);
   assert.match(unit.title, /voz.*agente.*foco/i);
   assert.equal(unit.lessons.length, 5);
   const exercises = allExercises(unit);

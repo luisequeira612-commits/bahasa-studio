@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -50,8 +51,10 @@ export function loadIndonesianCurriculum(level) {
       throw new Error('The Indonesian ' + normalized + ' block ' + block.id + ' is incomplete.');
     }
     return entry.units.map((unit, index) => {
-      if (!unit || typeof unit !== 'object' || !block.units.includes(index + block.units[0])) {
-        throw new Error('The Indonesian ' + normalized + ' block ' + block.id + ' contains an invalid unit.');
+      const expectedUnitNumber = block.units[index];
+      if (!unit || typeof unit !== 'object' || !Number.isInteger(expectedUnitNumber) ||
+          unit.id !== normalized.toLowerCase() + '_u' + expectedUnitNumber) {
+        throw new Error('The Indonesian ' + normalized + ' block ' + block.id + ' contains an invalid or reordered unit.');
       }
       return JSON.parse(JSON.stringify(unit));
     });
@@ -59,6 +62,10 @@ export function loadIndonesianCurriculum(level) {
 
   if (units.length !== manifest.totalUnits || manifest.unitIndex.length !== manifest.totalUnits) {
     throw new Error('The Indonesian ' + normalized + ' curriculum does not match its manifest totals.');
+  }
+  const dataHash = createHash('sha256').update(JSON.stringify(units)).digest('hex');
+  if (manifest.dataHash && dataHash !== manifest.dataHash) {
+    throw new Error('The Indonesian ' + normalized + ' curriculum data hash does not match its manifest.');
   }
   return {
     id: normalized,

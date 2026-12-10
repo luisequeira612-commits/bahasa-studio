@@ -35,13 +35,13 @@
 
 ## Microtarea 109 — indicadores de racha y XP secundarios
 
-**Estado: implementación preparada en PR; pendiente CI de regresión.**
+**Estado: implementación en PR #1258; type checks aprobados y corrección de una aserción de contraste pendiente de nueva regresión.**
 
 - En anchos de hasta 420 px, los indicadores dejan de usar la apariencia de píldoras rellenas y pasan a una presentación transparente, sin borde ni sombra.
 - Se reduce moderadamente el tamaño y peso tipográfico y se atenúa el color de los iconos; los valores siguen visibles y conservan contraste legible.
 - Se mantiene el contenido original: días de racha y XP acumulados frente a la meta diaria. No se cambian etiquetas, cálculos ni actualizaciones.
 - El objetivo es que idioma y nivel sean los controles principales; racha y XP quedan como información contextual secundaria.
-- E2E nuevo comprueba ambos textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px.
+- E2E nuevo comprueba ambos textos, presencia, estilo secundario y ausencia de overflow a 360, 390 y 412 px. La prueba de contraste existente se ajusta para evaluar los chips transparentes sobre la superficie real de la cabecera, en lugar de tratar transparencia como negro.
 - Archivos previstos: `index.html`, `tests/learning-screen-phase-4.e2e.test.cjs`, esta documentación y el registro general de modularización.
 
 ### Regla de seguridad

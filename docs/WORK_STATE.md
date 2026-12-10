@@ -1774,3 +1774,16 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 - Microtarea 127 continúa como siguiente prioridad. La auditoría inicial cuantificó el bloque B1/B2 y registró dependencias de ruta, SRS, backup, tap translation, tooling y offline en `docs/UX_MODULARIZATION_STATE.md`. Todavía no hay cambios curriculares de runtime.
 
 **Fases:** Fase 2 — microtarea 126 integrada; microtarea 127 en diseño/auditoría. Fase 3 — UX móvil pendiente de cierre. Fase 4 — rendimiento/cold start y validación offline en curso; la corrección de sincronización E2E está pendiente de CI.
+
+
+## Microtarea 128 — contrato explícito de niveles iniciales (10 dic 2026)
+
+- Se creó la rama `perf/lazy-level-selection-20261210` desde `main` para separar la preparación de carga diferida de la PR #1293 (baseline curricular).
+- `LanguageManager` permite ahora declarar `initialLevels`, validando que sea una lista no vacía, sin duplicados y contenida en los niveles registrados.
+- Indonesio declara explícitamente A1/A2 como niveles de arranque. `App.init()` respeta esa lista; los demás idiomas conservan el comportamiento anterior de cargar todos los niveles registrados si no declaran `initialLevels`.
+- Esto prepara la futura incorporación de rutas B1/B2 indonesias sin convertirlas accidentalmente en solicitudes de arranque. Todavía no externaliza B1/B2 ni reduce por sí solo los bytes de `index.html`.
+- Pruebas añadidas para el contrato de configuración y la selección de niveles de arranque. CI de esta rama pendiente.
+
+**Límite deliberado:** esta microtarea es una protección de arquitectura, no se presenta como optimización de cold start terminada. La reducción real de transferencia llegará al reemplazar los arrays B1/B2 inline por descriptores y cargarlos al seleccionar el nivel.
+
+**Fases:** Fase 1 — baseline B1/B2 preparado en #1293. Fase 2 — contrato de niveles iniciales implementado en rama; selección asíncrona y estados de carga aún pendientes. Fase 3 — extracción curricular aún pendiente. Fase 4 — caché offline y medición pendientes.

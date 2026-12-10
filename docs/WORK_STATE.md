@@ -1,3 +1,13 @@
+## 2026-12-10 — Lazy loading de niveles: contrato integrado y selección asíncrona
+
+- PR [#1295](https://github.com/luisequeira612-commits/bahasa-studio/pull/1295) integrada mediante squash; commit de merge `c643adb4c69765f54fc0d23c666d75417d0d027a`. El HEAD validado fue `92a22a4a182147f19c0d0e3ecfd3f3e802cdefb2`; Type checks, Regression tests y Offline quality reports finalizaron `success`, incluyendo accesibilidad móvil, E2E y evaluación.
+- Microtarea 129 en rama `perf/async-learning-level-selection-20261210`: `App.selectLearningLevel()` pasa a ser asíncrono para descriptores sin unidades; reutiliza `CurriculumLoader.load()`, deduplica solicitudes simultáneas por nivel, versiona las selecciones para ignorar respuestas tardías, y solo cambia el nivel activo después de obtener unidades válidas.
+- La hoja de nivel muestra progreso sin asumir que un descriptor descargado tiene `units`; anuncia carga/errores mediante una región `role=status` y permite reintentar. Las selecciones inmediatas de niveles ya cargados invalidan solicitudes anteriores.
+- Pruebas estáticas añadidas en `tests/learning-level-sheet.test.cjs` para carga previa a selección, protección contra respuestas obsoletas, error recuperable y presentación de descriptores sin unidades.
+- **Límite conocido y deliberado:** el currículo indonesio B1/B2 sigue embebido en `index.html` y el registro `id` todavía solo declara rutas A1/A2. Por tanto, el camino asíncrono queda preparado, pero no puede validarse contra B1/B2 reales hasta completar la extracción y registrar sus manifiestos/rutas. No declarar aún reducción de bytes ni lazy loading real de B1/B2.
+- Orden restante: (1) terminar y validar la selección asíncrona; (2) extraer B1/B2 conservando equivalencia canónica y `unitNumber`; (3) adaptar consumidores que requieren todos los niveles (Path, progreso, desbloqueos, diccionario y SRS); (4) probar precache/cache offline y medir arranque frío. No precargar B1/B2 en el shell ni modificar `AUDIO_CACHE_NAME`.
+- Fases: integridad curricular completada (#1293); contrato inicial integrado (#1295); microtarea 129 en validación; extracción B1/B2, adaptación de consumidores, offline y mediciones pendientes.
+
 ## 2026-12-10 — Guardi: continuidad de UX y modularización
 
 - Fase 3 UX móvil: microtareas 108–115 completadas; jerarquía de idioma, chips racha/XP, anillo 0%, responsive/accesibilidad y limpieza de cascada CSS están integrados en #1257–#1263.

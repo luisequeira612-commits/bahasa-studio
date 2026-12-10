@@ -1,7 +1,7 @@
 # Continuidad de modularización UX de Guardi
 
-**Actualizado:** 9 de diciembre de 2026  
-**Estado:** auditoría y planificación; no se ha implementado ningún cambio de código.  
+**Actualizado:** 10 de diciembre de 2026  
+**Estado:** modularización incremental en curso; microtarea 116 (selector de idioma) en implementación.  
 **Alcance:** modularización de `index.html` y mejoras UX. Esta hoja no sustituye las reglas generales de `AGENTS.md`, `SKILL.md` ni el estado curricular.
 
 ## Objetivo
@@ -1812,3 +1812,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Integración offline: añadir el nuevo script al orden de carga, `service-worker.js` (`ASSETS`) y artefacto de preview; revisar los tests que fijan la versión del app-shell cache antes de incrementarla. No tocar `AUDIO_CACHE_NAME`.
 - No se selecciona `App.updateStudyDashboard()`: combina normalización/estado, cálculo de racha/XP y presentación, por lo que su extracción ahora aumentaría el riesgo y el acoplamiento.
 - Sin cambios de runtime en esta auditoría. La microtarea 116 será una extracción mecánica, pequeña y protegida por regresión completa; no mover el gestor de idiomas, currículos, progreso, audio ni persistencia.
+
+
+### Microtarea 116 — extracción del selector de idioma de estudio (10 dic 2026)
+
+**Estado:** implementación en rama `refactor/extract-study-language-sheet-20261210`; pendiente CI completa y revisión del diff.
+
+- Se extrae la construcción/presentación DOM de `App.renderStudyLanguageSheet()` a `study-language-sheet.js`.
+- `App.renderStudyLanguageSheet()` permanece como wrapper: obtiene catálogo/idioma activo, nivel y progreso, y entrega esos datos junto con el callback `setStudyLanguage`.
+- El módulo no accede a IndexedDB, no cambia el idioma activo y no recarga la aplicación; la selección sigue en `App.setStudyLanguage()`.
+- Se preservan los IDs de DOM, texto de progreso, lista de idiomas disponibles/próximos, ocultamiento de sección con menos de dos idiomas, botones accesibles, `aria-current`, `aria-disabled` y estado de error.
+- Se añade prueba unitaria de renderizado, selección por callback, estado vacío y disponibilidad; se adapta la prueba de catálogo a la ubicación nueva.
+- Integración offline: nuevo script en HTML, precache Service Worker y artefacto preview; caché de app-shell avanza de `v3.8.170` a `v3.8.171`. `AUDIO_CACHE_NAME` no cambia.
+- No se modifican catálogo de idiomas, cursos, currículo, progreso, navegación, audio, IndexedDB, backup ni persistencia.
+- Validar type checks, regresión completa, Phase 4, Phase 5B, pruebas E2E, preview y calidad offline antes de fusionar.
+
+**Siguiente microtarea:** esperar CI; si todo pasa, fusionar #1264 y auditar el siguiente bloque aislado sin reabrir la auditoría de topbar.

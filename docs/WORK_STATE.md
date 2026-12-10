@@ -1,3 +1,13 @@
+## 2026-12-10 — Guardi: continuidad de UX y modularización
+
+- Fase 3 UX móvil: microtareas 108–115 completadas; jerarquía de idioma, chips racha/XP, anillo 0%, responsive/accesibilidad y limpieza de cascada CSS están integrados en #1257–#1263.
+- Fase 2 modularización incremental: continúan las extracciones pequeñas; `course-route-view.js` y `study-history-view.js` están integrados. No declarar terminada la modularización global de `index.html`.
+- Microtarea 115 auditó `App.renderStudyLanguageSheet()` y delimitó una extracción mecánica de presentación, manteniendo en App el cálculo del progreso y el cambio de idioma.
+- Microtarea 116: extracción de la vista a `study-language-sheet.js`, rama `refactor/extract-study-language-sheet-20261210`; pendiente CI y revisión. Debe conservar IDs/ARIA, selección a través de `App.setStudyLanguage()`, disponibilidad offline y preview. Cache app-shell pasa a `v3.8.171`; no cambiar caché de audio.
+- PR abiertas: 0 al inicio de esta tarea; #1263 ya fusionada. Reconsultar antes de cada modificación compartida.
+- Límites permanentes: no tocar cursos, currículos, audio, IndexedDB v1, backup JSON v3 ni motores de aprendizaje dentro de estas microtareas UX. No añadir dependencias/frameworks/backend.
+- El usuario autorizó fusionar o cerrar PR cuando la revisión técnica y todos los checks lo justifiquen, sin pedir autorización adicional. Mantener microtareas y decisiones documentadas.
+
 ## 2026-12-04 — Publicación italiano/francés confirmada; estado vigente de Guardi
 
 - `main` integra PR [#1205](https://github.com/luisequeira612-commits/bahasa-studio/pull/1205), commit `5eb758abad5ad35e4f736ddc384f86a6c0c9e55d`. Italiano y francés están habilitados en A1–B2, con audio pregenerado incluido; el usuario confirmó que ambos aparecen en la aplicación.
@@ -1452,3 +1462,19 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - El Service Worker precachea \`study-history-view.js\` y avanza el cache de app-shell a \`bahasa-studio-v3.8.170\`. Se conserva la API de \`StudyHistory\`; no se altera persistencia ni cálculo de XP.
 - La fase activa siguiente es UX móvil: jerarquía del idioma activo, menor competencia de los chips de racha/XP y claridad del anillo de progreso. Preservar funcionamiento offline, datos, navegación y accesibilidad.
 - La auditoría de topbar de las microtareas 61–73 está cerrada; no repetirla ni reabrirla sin un bloqueo nuevo. La modularización global de \`index.html\` sigue siendo progresiva y no se declara terminada.
+
+
+### Incidencia CI PR #1264 — versión de caché en guardrail PT-BR (10 dic 2026)
+
+- La primera regresión detectó un único test desactualizado: `tests/pt-br-curriculum-a2-u13-u15.test.cjs` seguía exigiendo `bahasa-studio-v3.8.170` después de que la extracción del selector de idioma incrementara correctamente el app-shell a `v3.8.171`.
+- No es un fallo de currículo ni del runtime: el test solo valida que el Service Worker precachea las unidades A2 U13-U15 y además fijaba la versión anterior.
+- Corrección: actualizar únicamente el texto/guardrail de versión de ese test a `v3.8.171`; mantener intactas las aserciones de contenido, disponibilidad y precache.
+- Typecheck y Offline quality reports estaban aprobados; regresión completa debe repetirse en el nuevo HEAD antes de fusionar #1264.
+
+
+### Segunda incidencia CI PR #1264 — guardrails PT-BR con versión fija (10 dic 2026)
+
+- La regresión completa reveló que la referencia antigua no estaba aislada en un solo test: doce pruebas de precache PT-BR (A2 U13-U30, B2 U1-U40 y bloques U19-U24) seguían exigiendo `bahasa-studio-v3.8.170`.
+- Se actualizan exclusivamente las expectativas de versión a `v3.8.171`; se mantienen las aserciones de los assets y bloques curriculares. No se altera currículo, contenido, runtime ni audio.
+- La primera corrección había actualizado el nombre del test A2 U13-U15, pero no su regex; esta segunda corrección alinea esa aserción y los once guardrails adicionales detectados por la ejecución completa.
+- Repetir la regresión completa en el HEAD resultante; no fusionar hasta obtener todos los checks requeridos en verde.

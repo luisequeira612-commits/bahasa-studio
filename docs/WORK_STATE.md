@@ -1694,3 +1694,13 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - No iniciar otra extracción del frontend hasta cerrar la validación de la tarjeta y revisar el workflow TTS por separado. No tocar audio de producción, Service Worker, caché de audio, IndexedDB ni backups.
 
 **Fase actual:** Fase 2 — modularización incremental; microtarea 125 integrada. Fase 3 — revisión visual UX móvil pendiente de cierre. Fase 4 — validación global en curso, con incidencia E2E pendiente y comparación TTS por diagnosticar.
+
+
+## Actualización — retry de regresión y cierre documental (10 dic 2026)
+
+- El retry del workflow `Regression tests` (run `48504587757`) terminó **SUCCESS**: job `test` completado y job `Offline quality reports` también SUCCESS. El retry ejecutó satisfactoriamente la prueba Phase 4 que había fallado en el primer intento, junto con los demás pasos del job.
+- PR #1283 (documentación de hallazgos) fue fusionada mediante squash; merge commit `9724327235ddc17ea64e426e5180a2bc6e6672f4`. Repositorio sin PR abiertas al último chequeo.
+- Interpretación actual: fallo inicial probablemente intermitente, pero no se declara causa raíz ni se modifica el test. Mantener observación en la siguiente ejecución de Regression; si reaparece, instrumentar DOM/globals/consola antes de tocar runtime.
+- El workflow manual TTS EN/IT/FR sigue sin diagnóstico: tres runs consultados no exponen jobs/logs a través del conector. No alterar muestras ni audio de producción.
+
+**Fase actual:** Fase 2 — microtarea 125 integrada; próxima extracción puede reanudarse con un cambio aislado y CI obligatorio. Fase 3 — UX móvil pendiente de cierre. Fase 4 — validación global continúa; TTS manual pendiente de diagnóstico.

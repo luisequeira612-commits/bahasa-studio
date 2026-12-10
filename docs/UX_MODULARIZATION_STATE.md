@@ -2091,3 +2091,13 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Mantener congelada la siguiente extracción de App/init hasta resolver la regresión E2E. No reducir el rigor de las aserciones ni modificar CSS/markup por conjetura.
 
 **Fase actual:** Fase 2 — microtarea 125 integrada; próxima extracción en espera de validación. Fase 3 — UX móvil pendiente. Fase 4 — validación global en curso.
+
+
+## Actualización — resultado del retry (10 dic 2026)
+
+- El retry de `Regression tests` run `48504587757` finalizó SUCCESS en todos sus jobs, incluyendo `test` y `Offline quality reports`; la prueba Phase 4 previamente fallida pasó en este intento.
+- PR #1283, que documentó la primera observación, fue fusionada (squash) en `main`, merge commit `9724327235ddc17ea64e426e5180a2bc6e6672f4`.
+- No se cambia la aserción ni el runtime: clasificar el fallo inicial como intermitencia probable, pendiente de observar una ejecución futura. La extracción de la siguiente microtarea puede continuar en una rama pequeña, manteniendo CI completo como gate.
+- Comparación TTS EN/IT/FR: tres ejecuciones manuales sin jobs/logs accesibles; diagnóstico separado pendiente.
+
+**Fase:** Fase 2 — microtarea 125 integrada; siguiente extracción habilitada bajo CI. Fase 3 — UX móvil pendiente. Fase 4 — validación global en curso.

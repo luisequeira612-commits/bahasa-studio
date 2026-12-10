@@ -164,5 +164,6 @@ test('validates explicit initial curriculum levels as a unique subset of registe
     assert.equal(api.validateLanguageConfig(config).valid, true);
     assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'B1'] }).valid, false);
     assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'A1'] }).valid, false);
+    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1'] }).valid, false);
     assert.equal(api.validateLanguageConfig({ ...config, initialLevels: [] }).valid, false);
 });

@@ -61,7 +61,7 @@ test('the current node ring is empty until lessons are completed and uses comple
 test('section banners are sticky, numbered, and report unit-range progress', async () => {
   const [routeSource, css] = await Promise.all([read('course-route-view.js'), read('styles.css')]);
   assert.match(routeSource, /Sección ' \+ sectionNumber/);
-  assert.match(html, /unit-section-progress/);
+  assert.match(routeSource, /unit-section-progress/);
   assert.match(css, /\.unit-path-section-banner\s*\{[^}]*position:sticky[^}]*top:118px[^}]*background:#285a78/s);
   assert.match(css, /\.unit-section-progress span\s*\{[^}]*background:#fff/);
 });

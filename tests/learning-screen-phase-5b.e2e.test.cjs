@@ -1367,3 +1367,52 @@ test('compact topbar styles remain consistent after redundant 380px override rem
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('380px topbar cascade keeps only effective compact declarations', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+    for (const width of [360, 380]) {
+      await page.setViewportSize({ width, height: 800 });
+      const styles = await page.evaluate(() => {
+        const logo = getComputedStyle(document.querySelector('.app-topbar .logo'));
+        const logoName = getComputedStyle(document.querySelector('.app-topbar .logo span'));
+        const chip = getComputedStyle(document.querySelector('.topbar-chip'));
+        const chipIcon = getComputedStyle(document.querySelector('.topbar-chip .ui-icon'));
+        const level = getComputedStyle(document.getElementById('learningLevelTrigger'));
+        return {
+          logoFlexBasis: logo.flexBasis,
+          logoMinWidth: logo.minWidth,
+          logoNameDisplay: logoName.display,
+          chipFontSize: chip.fontSize,
+          chipIconWidth: chipIcon.width,
+          levelMinWidth: level.minWidth,
+          levelPaddingLeft: level.paddingLeft,
+          levelGap: level.gap
+        };
+      });
+      assert.equal(styles.logoFlexBasis, '32px');
+      assert.equal(styles.logoMinWidth, '32px');
+      assert.equal(styles.logoNameDisplay, 'none');
+      assert.equal(styles.chipFontSize, '10.24px');
+      assert.equal(styles.chipIconWidth, '12px');
+      assert.equal(styles.levelMinWidth, '70px');
+      assert.equal(styles.levelPaddingLeft, '4px');
+      assert.equal(styles.levelGap, '3px');
+    }
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

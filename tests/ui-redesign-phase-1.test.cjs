@@ -65,9 +65,9 @@ test('compact level button opens a sheet for all course levels and defaults from
 test('unit path groups official levels in sections of eight and draws numbered, completed and locked nodes', () => {
     assert.match(appAndRouteSource, /offset \+= 8/);
     assert.match(appAndRouteSource, /visibleUnits\.slice\(offset, offset \+ 8\)/);
-    assert.match(html, /node\.dataset\.pathState = state/);
-    assert.match(html, /node\.innerHTML = '<svg class="node-state-icon"/);
-    assert.match(html, /node\.innerHTML = '<svg class="node-progress-ring"/);
+    assert.match(appAndRouteSource, /node\.dataset\.pathState = state/);
+    assert.match(appAndRouteSource, /node\.innerHTML = '<svg class="node-state-icon"/);
+    assert.match(appAndRouteSource, /node\.innerHTML = '<svg class="node-progress-ring"/);
     assert.match(html, /function getUnitProgressState/);
     assert.match(html, /function isUnitUnlocked/);
     assert.match(css, /\.learning-unit-node\.node-completed[\s\S]*?background: #16834b/);

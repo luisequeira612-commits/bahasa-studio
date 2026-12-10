@@ -20316,109 +20316,46 @@ Requisitos:
                 });
             },
             renderAdaptiveRecommendation(input) {
-                const hosts = document.querySelectorAll('[data-adaptive-recommendation]');
-                if (!hosts.length || typeof AdaptiveLearning === 'undefined') return;
+                if (typeof AdaptiveLearning === 'undefined' || typeof AdaptiveRecommendationView === 'undefined') return;
                 const recommendation = AdaptiveLearning.recommend(input);
                 const reviewCount = AdaptiveLearning.normalizeSrsCount(input.dueCount);
                 const skillStats = AdaptiveLearning.skillStatsForLanguage(
                     input.skillStatsByLanguage, input.language, input.supportedLanguages
                 );
                 const weakestSkill = AdaptiveLearning.weakestSkill(skillStats);
-                hosts.forEach(host => {
-                    host.replaceChildren();
-                    const isLearnReviewCard = host.id === 'adaptiveRecommendationLearn';
-                    const isLearnRecommendationCard = host.id === 'adaptiveLearningRecommendationLearn';
-                    if (isLearnReviewCard) {
-                        if (reviewCount === 0) {
-                            host.hidden = true;
-                            return;
+                const hostIds = ['adaptiveRecommendation', 'adaptiveRecommendationLearn', 'adaptiveLearningRecommendationLearn'];
+                const cards = hostIds.map(hostId => {
+                    const isLearnReviewCard = hostId === 'adaptiveRecommendationLearn';
+                    const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn';
+                    return {
+                        hostId,
+                        visible: isLearnReviewCard ? reviewCount > 0
+                            : isLearnRecommendationCard ? reviewCount === 0 && recommendation.action !== 'none' : true,
+                        variant: isLearnReviewCard ? 'review' : 'recommendation',
+                        showEmptyState: hostId === 'adaptiveRecommendation' && input.dueCount === 0,
+                        reviewCount, weakestSkill, recommendation
+                    };
+                });
+                AdaptiveRecommendationView.render({
+                    cards,
+                    onAction: async (action, actionRecommendation) => {
+                        if (action === 'review') {
+                            App.switchView('srs');
+                            await SRSEngine.startSession();
+                        } else if (actionRecommendation.action === 'reinforce') {
+                            for (const wordId of actionRecommendation.wordIds) await SRSEngine.markForReview(wordId);
+                            await this.updateSrsView();
+                            App.switchView('srs');
+                            await SRSEngine.startSession(actionRecommendation.wordIds);
+                        } else if (actionRecommendation.action === 'assessment') {
+                            LessonEngine.startUnitAssessment(actionRecommendation.unitId);
+                        } else if (actionRecommendation.action === 'writing') {
+                            WritingPractice.open();
+                        } else if (actionRecommendation.action === 'lesson') {
+                            LessonEngine.startUnitById(actionRecommendation.unitId, actionRecommendation.lessonIndex);
+                        } else if (actionRecommendation.action === 'conversation') {
+                            ConversationEngine.open();
                         }
-                        host.hidden = false;
-                    } else if (isLearnRecommendationCard) {
-                        if (reviewCount > 0 || recommendation.action === 'none') {
-                            host.hidden = true;
-                            return;
-                        }
-                        host.hidden = false;
-                    } else {
-                        host.hidden = false;
-                        if (host.id === 'adaptiveRecommendation' && input.dueCount === 0) {
-                            const mascot = document.createElement('img');
-                            mascot.src = './assets/guardi/guardi-normal.svg';
-                            mascot.width = 100;
-                            mascot.height = 100;
-                            mascot.alt = '';
-                            mascot.className = 'guardi-empty-illustration';
-                            const message = document.createElement('p');
-                            message.className = 'guardi-empty-message';
-                            message.textContent = 'Todo al día. Guardi está orgulloso.';
-                            host.append(mascot, message);
-                        }
-                    }
-                    let reviewRow = null;
-                    const heading = document.createElement('h3');
-                    heading.textContent = recommendation.title;
-                    const description = document.createElement('p');
-                    description.id = host.id + 'Description';
-                    if (isLearnReviewCard) {
-                        reviewRow = document.createElement('div');
-                        reviewRow.className = 'adaptive-review-card-row';
-                        const copy = document.createElement('div');
-                        copy.className = 'adaptive-review-card-copy';
-                        const primary = document.createElement('p');
-                        primary.className = 'adaptive-review-card-title';
-                        const strong = document.createElement('strong');
-                        strong.textContent = reviewCount + (reviewCount === 1
-                            ? ' palabra lista para repasar'
-                            : ' palabras listas para repasar');
-                        primary.append(strong);
-                        description.className = 'adaptive-review-card-focus';
-                        description.textContent = weakestSkill
-                            ? 'Punto débil: ' + weakestSkill.label + ' (' + weakestSkill.accuracy + '%)'
-                            : 'Punto débil: aún sin datos suficientes';
-                        copy.append(primary, description);
-                        reviewRow.append(copy);
-                    } else {
-                        description.textContent = recommendation.description;
-                        description.style.color = 'var(--text-muted)';
-                    }
-                    const button = document.createElement('button');
-                    button.type = 'button';
-                    button.setAttribute('aria-describedby', description.id);
-                    button.className = 'btn';
-                    button.textContent = isLearnReviewCard ? 'Repasar' : recommendation.label;
-                    const action = isLearnReviewCard ? 'review' : recommendation.action;
-                    button.disabled = action === 'none';
-                    button.addEventListener('click', async () => {
-                        button.disabled = true;
-                        try {
-                            if (action === 'review') {
-                                App.switchView('srs');
-                                await SRSEngine.startSession();
-                            } else if (recommendation.action === 'reinforce') {
-                                for (const wordId of recommendation.wordIds) await SRSEngine.markForReview(wordId);
-                                await this.updateSrsView();
-                                App.switchView('srs');
-                                await SRSEngine.startSession(recommendation.wordIds);
-                            } else if (recommendation.action === 'assessment') {
-                                LessonEngine.startUnitAssessment(recommendation.unitId);
-                            } else if (recommendation.action === 'writing') {
-                                WritingPractice.open();
-                            } else if (recommendation.action === 'lesson') {
-                                LessonEngine.startUnitById(recommendation.unitId, recommendation.lessonIndex);
-                            } else if (recommendation.action === 'conversation') {
-                                ConversationEngine.open();
-                            }
-                        } catch (error) {
-                            console.error('No se pudo iniciar la actividad recomendada:', error);
-                            button.disabled = false;
-                        }
-                    });
-                    if (isLearnReviewCard) {
-                        reviewRow.append(button);
-                        host.append(reviewRow);
-                    } else {
-                        host.append(heading, description, button);
                     }
                 });
             },
@@ -20712,6 +20649,7 @@ Requisitos:
     <script src="./study-history-view.js"></script>
     <script src="./study-language-sheet.js"></script>
     <script src="./learning-level-sheet.js"></script>
+    <script src="./adaptive-recommendation-view.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>

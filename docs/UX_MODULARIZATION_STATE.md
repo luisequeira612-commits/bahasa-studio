@@ -1828,3 +1828,19 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Validar type checks, regresión completa, Phase 4, Phase 5B, pruebas E2E, preview y calidad offline antes de fusionar.
 
 **Siguiente microtarea:** esperar CI; si todo pasa, fusionar #1264 y auditar el siguiente bloque aislado sin reabrir la auditoría de topbar.
+
+
+### Microtarea 116 — selector de idioma (10 dic 2026)
+
+**Estado: integrada en main.** PR #1264 fusionada por squash en commit `217090d378f90060bdaacd525b309b27214694a2`. CI: regresión completa, typecheck y calidad offline aprobados; incluidas pruebas Phase 5B, navegador real y preview. App-shell cache `v3.8.171`; audio cache intacta.
+
+### Microtarea 117 — selector de niveles (10 dic 2026)
+
+**Estado: implementación iniciada** en `refactor/extract-learning-level-sheet-20261210`.
+
+- Extraer exclusivamente la construcción DOM de `App.renderLearningLevelSheet()` a `learning-level-sheet.js`.
+- App mantiene cálculo de progreso, nivel activo, regla de bloqueo A2 y selección vía `selectLearningLevel`.
+- Preservar cuatro niveles, progreso, estado seleccionado, disabled, `aria-current`, clases CSS y comportamiento del action sheet.
+- Añadir pruebas unitarias del módulo y guardrails; registrar script en HTML, Service Worker y preview. App-shell cache pasa a `v3.8.172`; no cambiar cache de audio.
+- Sin cambios en cursos, currículo, motor, progreso, audio ni persistencia.
+- Validar regresión completa, Phase 4/5B, E2E, preview y calidad offline antes de fusionar.

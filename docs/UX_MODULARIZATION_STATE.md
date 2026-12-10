@@ -1199,3 +1199,54 @@ La microtarea 83 queda preparada técnicamente, pero no implementada. Próxima a
 **Decisión:** CI verde no equivale a merge. No cambiar estado draft ni fusionar PRs sin autorización. La microtarea 83 continúa bloqueada mientras #1247 siga abierta, porque comparte `index.html`; no crear ramas apiladas ni repetir trabajo test-first.
 
 **Siguiente paso real:** esperar a que #1247 se integre o cierre. Después consultar de nuevo PRs, inspeccionar `main` actualizado y el diff exacto antes de crear una rama nueva para la microtarea 83. No se crea trabajo artificial mientras no haya una tarea aislada que aporte valor sin tocar archivos protegidos.
+
+## Microtarea 83 — implementación del Path plegable (9 dic 2026)
+
+**Estado:** implementación inicial preparada en rama nueva desde el `main` actualizado tras fusionar #1247.
+
+- Base: `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753` (merge de #1247).
+- Rama: `feat/guardi-collapsible-learning-path-20261209`.
+- Archivos: `index.html`, `styles.css`, `tests/learning-path-collapsible-sections.e2e.test.cjs` y este documento.
+- El banner y el botón de herramientas permanecen visibles; solo se oculta el stage.
+- La sección que contiene `currentUnit` inicia abierta y no admite colapso; las demás inician cerradas y se pueden abrir/cerrar independientemente.
+- El botón disclosure expone `aria-expanded`, `aria-controls`, nombre accesible con sección/rango y `aria-disabled=true` para la sección actual. Enter y Espacio usan la activación nativa de button.
+- El ID del stage deriva del nivel y número de sección. No se añade persistencia local.
+- Si no hay unidad actual (por ejemplo, nivel completado), la primera sección inicia abierta pero sigue siendo plegable.
+- Se mantienen intactos el cálculo de `currentUnit`, los nodos de 56 px, el salto de emergencia, las herramientas, la navegación y el algoritmo de scroll.
+- Se añade regla CSS explícita para que `hidden` no sea anulado por estilos de layout.
+
+**Verificación:** el E2E específico `learning-path-collapsible-sections.e2e.test.cjs` pasó en CI para el commit `6c0110b`. Typecheck e informes de calidad offline también pasaron. La regresión general detectó un fallo de contrato de hash CSS en `tests/curriculum-extraction.test.js`: los estilos nuevos del disclosure cambiaron el hash de `styles.css` de `7800ca18` a `747e03d2`. Se actualizó el hash esperado en el commit `aa93c7b`; falta esperar y revisar la nueva ejecución completa de CI. No declarar esta microtarea terminada hasta que esa ejecución pase. El contrato E2E se incorporó desde la rama documental #1246; dicha PR queda abierta y desfasada un commit, sin modificarla ni cerrarla.
+
+**Coordinación:** #1247 fue fusionada con squash; commit `5842b60e3ee0bb9e8e7eef8cdb1519ef39a84753`. La consulta posterior mostró #1246 como única PR abierta; no se fusiona ni cierra sin autorización.
+
+- Se añadió un paso explícito en `.github/workflows/regression.yml` para ejecutar `tests/learning-path-collapsible-sections.e2e.test.cjs`. Antes de este cambio, el workflow no incluía ese archivo; por tanto, los checks verdes de #1246 no habían ejecutado el contrato nuevo.
+
+
+## Registro de continuidad — validación de microtarea 83 (9 dic 2026)
+
+**Estado:** corrección de una prueba de integridad; nueva CI pendiente.
+
+- Commit revisado: `6c0110b058757852d8378fbf2e2a668900e91a4a`.
+- Comprobaciones aprobadas en ese commit: `typecheck`, `Offline quality reports` y el paso E2E `Run collapsible learning path browser tests`.
+- La regresión general falló en `tests/curriculum-extraction.test.js`, prueba `the extracted stylesheet stays linked and its canonical content hash remains pinned`.
+- Causa exacta: el test esperaba `7800ca18`, correspondiente al CSS anterior; el CSS de la rama produjo `747e03d2` por las nuevas reglas de disclosure del Path. La comparación de `styles.css` contra `main` confirmó que el cambio de hash corresponde al bloque nuevo `.unit-path-stage[hidden]`, `.unit-section-toggle` y estados de foco/disabled; no se modificó el contenido curricular.
+- Corrección aplicada: commit `aa93c7b6379f49162f93fe1aef9e8defe09f68ff`, actualiza el hash contractual a `747e03d2` en `tests/curriculum-extraction.test.js`. No cambia el CSS ni el comportamiento de la aplicación.
+- PR #1248 permanece abierta y en draft. No fusionar hasta que la nueva ejecución de regresión, typecheck y quality reports quede aprobada.
+- Un workflow separado `compare-tts-en-it-fr.yml` había mostrado un fallo en el mismo head anterior; no se ha establecido que sea causado por esta microtarea. Revisar su estado/alcance antes de considerar la PR lista para integrar.
+
+### Próximo paso
+
+Consultar los checks del nuevo HEAD `aa93c7b`. Si la regresión vuelve a fallar, inspeccionar el error real antes de modificar nada. Si todos los checks requeridos pasan, revisar el diff final, actualizar este registro con resultados y dejar la PR lista para revisión; no fusionarla automáticamente.
+
+## Reconciliación documental — microtarea 84 (9 dic 2026)
+
+**Estado:** historial preservado y actualización de implementación incorporada; validación global de CI aún en curso.
+
+- Se conserva íntegramente el documento de continuidad de la rama #1246 (auditoría UX, microtareas y decisiones históricas).
+- Se incorpora el registro de implementación de la microtarea 83 y la corrección del hash CSS desde la rama #1248, sin sustituir el historial anterior.
+- Las dos ramas quedan con la misma versión reconciliada de este documento para evitar que una futura integración restaure un estado documental antiguo.
+- La prueba E2E compartida se normaliza a la versión de #1248, que comprueba explícitamente que el control de la sección actual está deshabilitado y permanece expandido. Se conserva la cobertura de secciones plegables, teclado, herramientas, salto de emergencia y salto a la unidad actual.
+- En la ejecución de regresión del HEAD `21d75d4fbdfb5d92b4ef4af4c79c0954d1a85df5`, el paso E2E del Path figura como completado con éxito. El job `test` seguía `in_progress`, con el paso `Run local quality tests` en ejecución y pasos posteriores pendientes. El job `Offline quality reports` terminó con éxito. No se declara la regresión completa aprobada.
+- No se fusionó, cerró ni cambió el estado draft de ninguna PR. No se modificaron currículos, audio ni motores de aprendizaje.
+
+**Siguiente paso:** esperar el resultado final de CI en #1248, inspeccionar cualquier fallo por su log y revisar el diff final de ambas PR antes de solicitar revisión o integración.

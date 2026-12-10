@@ -430,6 +430,7 @@ test('B1 U10-U12 follow the approved nominalization and ke-an sequence without d
 });
 
 test('B1 follows A2 sequential progression while partial B2 levels keep the development notice', () => {
+  const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
   assert.match(html, /level\.id !== 'B2'/);
   assert.doesNotMatch(html, /!\['B1', 'B2'\]\.includes\(level\.id\)/);
   assert.doesNotMatch(html, /if \(\['B1', 'B2'\]\.includes\(level\.id\)/);
@@ -439,7 +440,7 @@ test('B1 follows A2 sequential progression while partial B2 levels keep the deve
   assert.doesNotMatch(html, /if \(!isB1Complete\(this\.completedUnits\)\) return;/);
   assert.match(html, /const visibleUnits = level \? this\.getVisibleLearningUnits\(level\) : \[\]/);
   assert.match(html, /if \(level\.id === 'B2' && visibleUnits\.length < \(Number\.isInteger\(level\.totalUnits\) \? level\.totalUnits : 60\)\) \{/);
-  assert.match(html, /unit-path-coming-soon/);
+  assert.match(routeSource, /unit-path-coming-soon/);
 
   const start = html.indexOf('const CourseData =');
   const end = html.indexOf('/* 3. AUDIO Y AUDIO FALLBACK */', start);

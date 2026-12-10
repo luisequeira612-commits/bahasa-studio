@@ -82,3 +82,38 @@ test('handles singular unit counts and missing containers without throwing', () 
     assert.equal(render({ content: null, levels: [] }), false);
     assert.equal(render({ content, levels: null }), false);
 });
+
+
+test('App loads an unloaded level before changing the selected route and ignores stale requests', () => {
+    const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const selectionStart = indexSource.indexOf('async selectLearningLevel(levelId)');
+    const selectionEnd = indexSource.indexOf('getVisibleLearningUnits(level)', selectionStart);
+    assert.ok(selectionStart >= 0 && selectionEnd > selectionStart,
+        'level selection must be an asynchronous App method');
+    const selection = indexSource.slice(selectionStart, selectionEnd);
+    assert.match(selection, /CurriculumLoader\.load\(LanguageManager\.getActiveLanguage\(\), levelId\)/,
+        'an unloaded level must use the shared curriculum loader');
+    assert.match(selection, /learningLevelLoadRequest/,
+        'selection requests must be versioned to reject stale responses');
+    assert.match(selection, /requestId !== this\.learningLevelLoadRequest/,
+        'a stale load must not replace the current selection');
+    assert.ok(selection.indexOf('await pending') < selection.indexOf('this.selectedLearningLevel = levelId'),
+        'the selected level changes only after its curriculum is available');
+    assert.match(selection, /Puedes intentarlo de nuevo/,
+        'load failures must offer a recoverable retry');
+    assert.match(indexSource, /id="learningLevelSheetStatus" role="status" aria-live="polite"/,
+        'loading and error feedback must be announced accessibly');
+});
+
+test('learning level selector shows metadata for unloaded levels without calculating progress from missing units', () => {
+    const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const renderStart = indexSource.indexOf('renderLearningLevelSheet() {');
+    const renderEnd = indexSource.indexOf('openLearningLevelSheet() {', renderStart);
+    assert.ok(renderStart >= 0 && renderEnd > renderStart);
+    const render = indexSource.slice(renderStart, renderEnd);
+    assert.match(render, /const hasUnits = Array\.isArray\(level\.units\) && level\.units\.length > 0/);
+    assert.match(render, /Number\.isInteger\(level\.totalUnits\)/,
+        'unloaded descriptors may expose their published unit count');
+    assert.match(render, /this\.learningLevelLoads\.has\(level\.id\)/,
+        'the level currently loading cannot be requested repeatedly from the sheet');
+});

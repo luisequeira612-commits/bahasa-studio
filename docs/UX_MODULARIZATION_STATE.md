@@ -1677,3 +1677,13 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Ese bloque está ahora en `course-route-view.js`. Se añadió el módulo extraído a la fuente inspeccionada por el test y se mantuvieron todas las aserciones originales (release flag, selector, etiqueta beta, requisitos de desbloqueo y secuencia de unidades).
 - No se modificó currículo, progreso ni runtime. Commit de adaptación: `fd0ff7968d02b7b537b151e82784a9e962183a2f`.
 - Repetir CI completa en el nuevo HEAD; no fusionar hasta que todos los checks requeridos estén verdes.
+
+
+### Microtarea 103 — guardrail B1 del aviso de desarrollo B2 (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; pendiente CI del nuevo HEAD.**
+
+- La regresión del HEAD `275b99c662d759d9e6c544e9f682be7bc5824efb` completó 34/35 grupos del job de tests. Falló únicamente `tests/b1-curriculum-readiness.test.cjs`: el test de progresión B1/B2 buscaba en `index.html` la condición que muestra el aviso cuando B2 está incompleto.
+- La condición vive en `course-route-view.js` tras la extracción de `App.renderCourseRoute()`. Se cambió solo la fuente inspeccionada por esa aserción; se conserva la expresión completa y la comprobación del selector `unit-path-coming-soon`, junto con las pruebas de desbloqueo secuencial B1/B2.
+- No se modificó runtime, currículo ni reglas de progresión. Commit: `bf4b6e730e8d32d4c2801c0b6e8d1c16c6693f17`.
+- En el HEAD anterior, typecheck y Offline quality reports estaban verdes; la regresión falló solo por este guardrail estructural. Esperar nueva CI completa del HEAD actualizado antes de fusionar.

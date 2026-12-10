@@ -2167,8 +2167,9 @@ test('merged SRS manual-save state follows the latest explicit mark or grade', (
 test('App preserves its storage status wrapper and delegates only the presentation', () => {
   const moduleSource = fs.readFileSync(path.join(root, 'storage-status-view.js'), 'utf8');
   assert.match(htmlSource, /updateStorageStatus\(\)\s*\{\s*const local = document\.getElementById\('localLessonsStatus'\);\s*if \(!local\) return;\s*return window\.StorageStatusView\.render\(local, CustomLessons\.units\.length\);\s*\}/);
-  assert.equal((htmlSource.match(/App\.updateStorageStatus\(\);/g) || []).length, 3,
-    'network and AI save/remove call sites must remain unchanged');
+  assert.equal((htmlSource.match(/App\.updateStorageStatus\(\);/g) || []).length, 2,
+    'AI save/remove call sites must remain unchanged');
+  assert.match(htmlSource, /checkNetwork\(\)\s*\{[\s\S]*?this\.updateStorageStatus\(\);/);
   assert.match(moduleSource, /element\.textContent/);
   assert.match(moduleSource, /element\.title/);
   assert.doesNotMatch(moduleSource, /CustomLessons|DB\.|localStorage|App\./);

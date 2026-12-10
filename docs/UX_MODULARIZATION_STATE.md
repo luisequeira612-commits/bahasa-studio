@@ -1667,3 +1667,13 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se actualizó el test para leer el módulo extraído y comprobar allí la misma expresión; se conserva la expectativa funcional, sin relajarla ni cambiar runtime.
 - Commit de corrección: `43564066f8d804b390e06218f112ad62af2b3bd8` (HEAD de PR #1253).
 - Typecheck y Offline quality reports del HEAD anterior estaban verdes; la regresión quedó bloqueada únicamente por este guardrail estructural. Esperar CI completa del nuevo HEAD antes de fusionar.
+
+
+### Microtarea 102 — guardrails de liberación A2 tras extracción (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; CI del HEAD actualizado pendiente.**
+
+- La nueva regresión encontró otra dependencia estructural en `tests/a2-curriculum.test.cjs`: el test de divulgación beta y liberación A2 buscaba el bloque `if (level.id === 'A2')` solo en `index.html`.
+- Ese bloque está ahora en `course-route-view.js`. Se añadió el módulo extraído a la fuente inspeccionada por el test y se mantuvieron todas las aserciones originales (release flag, selector, etiqueta beta, requisitos de desbloqueo y secuencia de unidades).
+- No se modificó currículo, progreso ni runtime. Commit de adaptación: `fd0ff7968d02b7b537b151e82784a9e962183a2f`.
+- Repetir CI completa en el nuevo HEAD; no fusionar hasta que todos los checks requeridos estén verdes.

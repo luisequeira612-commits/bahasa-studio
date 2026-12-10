@@ -2226,3 +2226,13 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 - Medición: bytes de `index.html`, bytes transferidos en cold start y solicitudes por nivel antes/después.
 
 **Decisión de seguridad:** no iniciar todavía la extracción de producción. Primero hay que desacoplar `App.init()` del supuesto de que todos los niveles están materializados y definir el contrato de nivel ligero; mover 1 MB de datos antes de eso produciría un falso lazy loading o rompería consumidores sincrónicos.
+
+
+## Microtarea 128 — lista de niveles de arranque
+
+- Se añade el campo opcional `initialLevels` al contrato de `LanguageManager`, también declarado en `types/guardi.d.ts`. La validación exige A1/A2, niveles CEFR admitidos, sin duplicados, y que cada nivel exista en `curriculum`.
+- Indonesio fija A1/A2 como conjunto inicial. `App.init()` usa ese conjunto cuando está declarado y conserva el fallback anterior (`Object.keys(curriculum)`) para el resto de idiomas.
+- La intención es que añadir B1/B2 al registro indonesio no los haga eager en el arranque. El contrato no reemplaza aún los arrays inline ni cambia el selector: esos pasos pertenecen a las siguientes microtareas.
+- No se modifica contenido curricular, loader, Service Worker, audio, SRS ni backup.
+
+**Validación:** type checks y regresión de esta PR deben ejecutarse sobre el HEAD final.

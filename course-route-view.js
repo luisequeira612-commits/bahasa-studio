@@ -28,6 +28,7 @@
                 const levelPercent = levelTotal ? Math.round(levelCompleted / levelTotal * 100) : 0;
                 if (levelProgressRing) {
                     levelProgressRing.style.setProperty('--level-progress', levelPercent + '%');
+                    levelProgressRing.classList.toggle('is-empty', levelPercent === 0);
                     levelProgressRing.setAttribute('aria-label', 'Progreso del nivel ' + (level ? level.id : 'seleccionado') + ' seleccionado: ' + levelCompleted + ' de ' + levelTotal + ' unidades completadas (' + levelPercent + '%)');
                 }
                 if (levelProgressPercent) levelProgressPercent.textContent = levelPercent + '%';

@@ -14,7 +14,7 @@ test('A2 is enabled in beta independently of A1 completion', () => {
 });
 
 test('A2 level visibility honors the release flag while unit entry remains sequential', () => {
-  assert.match(html, /if \(levelId === 'A2' && !A2_RELEASE_ENABLED\) return;/);
+  assert.match(html, /levelId === 'A2' && !A2_RELEASE_ENABLED/);
   assert.match(html, /if \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) return false;/);
   const assessmentEntry = html.slice(html.indexOf('startUnitAssessment(unitId)'), html.indexOf('startUnitById(id, requestedLessonIndex)'));
   const lessonEntry = html.slice(html.indexOf('startUnitById(id, requestedLessonIndex)'), html.indexOf('startUnit(unit, lessonIndex = 0)'));

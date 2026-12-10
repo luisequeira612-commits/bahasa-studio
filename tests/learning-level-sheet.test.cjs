@@ -97,6 +97,8 @@ test('App loads an unloaded level before changing the selected route and ignores
         'selection requests must be versioned to reject stale responses');
     assert.match(selection, /requestId !== this\.learningLevelLoadRequest/,
         'a stale load must not replace the current selection');
+    assert.match(selection, /this\.learningLevelLoads\.set\(levelId, pending\);\s*this\.renderLearningLevelSheet\(\);/,
+        'the selector must immediately disable the row and expose its loading state');
     assert.ok(selection.indexOf('await pending') < selection.indexOf('this.selectedLearningLevel = levelId'),
         'the selected level changes only after its curriculum is available');
     assert.match(selection, /Puedes intentarlo de nuevo/,

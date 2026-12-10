@@ -135,6 +135,23 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
  .topbar-language-trigger { min-width:92px; padding-inline:7px; gap:5px; }
  .topbar-language-name { max-width:54px; font-size:.68rem; }
 }
+/* Microtarea 109 · racha y XP como contexto secundario, sin perder sus valores. */
+@media (max-width:420px) {
+ .app-topbar .topbar-chip {
+   min-height:28px !important;
+   padding:2px 3px !important;
+   border-color:transparent !important;
+   background:transparent !important;
+   color:#5B6472 !important;
+   font-size:.64rem !important;
+   font-weight:600 !important;
+   box-shadow:none !important;
+ }
+ .app-topbar .topbar-chip .ui-icon { width:12px !important; height:12px !important; color:#7B8492 !important; }
+ .app-topbar .topbar-chip strong { font-weight:600 !important; }
+ .app-topbar .topbar-streak strong { max-width:44px; }
+ .app-topbar .topbar-xp strong { max-width:74px; }
+}
 </style>
     <script src="./gemini-request.js"></script>
 </head>

@@ -1590,13 +1590,23 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.renderStep();
             },
 
-            startUnitById(id, requestedLessonIndex) {
-                for (const level of getLevels()) {
-                    const unit = level.units.find(entry => entry.id === id);
-                    if (!unit) continue;
-                    // B2 units open sequentially after B1 is complete; the existing emergency-skip rules remain unchanged.
-                    if (!isUnitUnlocked(level, unit)) return;
-                    const lessons = buildUnitLessons(unit);
+            async startUnitById(id, requestedLessonIndex) {
+                let found = App.findCourseUnit(id);
+                if (!found) return;
+                if (LanguageManager.getActiveLanguage() === 'id' && ['B1', 'B2'].includes(found.level.id)) {
+                    try {
+                        await App.ensureCurriculumLoaded(found.level.id);
+                    } catch (error) {
+                        App.showUnitPathNotice('Conéctate una vez para descargar el nivel ' + found.level.id + '. Después podrás usarlo sin conexión.');
+                        return;
+                    }
+                    found = App.findCourseUnit(id);
+                    if (!found) return;
+                }
+                const { level, unit } = found;
+                // B2 units open sequentially after B1 is complete; the existing emergency-skip rules remain unchanged.
+                if (!isUnitUnlocked(level, unit)) return;
+                const lessons = buildUnitLessons(unit);
                     const nextIndex = lessons.findIndex(lesson => !App.completedLessons.includes(unitLessonProgressKey(id, lesson.index)));
                     const firstIncomplete = nextIndex < 0 ? lessons.length : nextIndex;
                     const lessonIndex = Number.isInteger(requestedLessonIndex)
@@ -1609,7 +1619,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                         return this.startUnit(unit, 0);
                     }
                     return this.startUnit(unit, lessonIndex);
-                }
             },
             startUnit(unit, lessonIndex = 0) {
                 const level = getLevels().find(entry => entry.units.some(candidate => candidate.id === unit.id));
@@ -3109,6 +3118,19 @@ Requisitos:
                 }
                 return null;
             },
+            async ensureCurriculumLoaded(levelId) {
+                const language = LanguageManager.getActiveLanguage();
+                if (language !== 'id' || !['B1', 'B2'].includes(levelId)) return null;
+                const requiredLevels = levelId === 'B2' ? ['B1', 'B2'] : ['B1'];
+                const registry = window.GUARDI_CURRICULA && window.GUARDI_CURRICULA[language] || {};
+                const missing = requiredLevels.filter(level => !registry[level]);
+                const loaded = await Promise.all(missing.map(level => CurriculumLoader.load(language, level)));
+                if (loaded.length) {
+                    const byId = new Map(loaded.map(curriculum => [curriculum.id, curriculum]));
+                    CourseData.levels = CourseData.levels.map(level => byId.get(level.id) || level);
+                }
+                return CourseData.levels.find(level => level.id === levelId) || null;
+            },
             getUnitUnlockMessage(level, unit) {
                 if (level.id === 'B2') return 'B2 continúa en desarrollo.';
                 const levelIndex = CourseData.levels.findIndex(entry => entry.id === level.id);
@@ -3119,9 +3141,24 @@ Requisitos:
                 const previousNumber = previousLevel ? previousLevel.units.findIndex(entry => entry.id === previousUnit.id) + 1 : 1;
                 return previousUnit ? 'Completa la Unidad ' + previousNumber + ' para desbloquear esta' : 'Esta unidad todavía está bloqueada.';
             },
-            openUnitSheet(unitId, trigger) {
-                const found = this.findCourseUnit(unitId);
+            async openUnitSheet(unitId, trigger) {
+                let found = this.findCourseUnit(unitId);
                 if (!found) return;
+                if (!isUnitUnlocked(found.level, found.unit)) {
+                    this.showUnitPathNotice(this.getUnitUnlockMessage(found.level, found.unit));
+                    return;
+                }
+                if (LanguageManager.getActiveLanguage() === 'id' && ['B1', 'B2'].includes(found.level.id)) {
+                    this.showUnitPathNotice('Descargando el contenido del nivel ' + found.level.id + '…');
+                    try {
+                        await this.ensureCurriculumLoaded(found.level.id);
+                    } catch (error) {
+                        this.showUnitPathNotice('Conéctate una vez para descargar el nivel ' + found.level.id + '. Después podrás usarlo sin conexión.');
+                        return;
+                    }
+                    found = this.findCourseUnit(unitId);
+                    if (!found) return;
+                }
                 const level = found.level;
                 const unit = found.unit;
                 if (!isUnitUnlocked(level, unit)) {

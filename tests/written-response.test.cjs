@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')+'\\n'+fs.readFileSync(path.join(__dirname,'..','tap-translation.js'),'utf8');
 const start=html.indexOf('const WrittenResponse = (() => {');
 const endMarker='window.WrittenResponse = WrittenResponse;';
 const end=html.indexOf(endMarker,start);

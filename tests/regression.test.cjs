@@ -2161,3 +2161,16 @@ test('merged SRS manual-save state follows the latest explicit mark or grade', (
   assert.equal(merged.lastQuality, 3,
     'the merged record must expose the latest grade even when SM-2 scheduling takes its fast path');
 });
+
+test('App preserves its storage status wrapper and delegates only the presentation', () => {
+  const moduleSource = fs.readFileSync(path.join(root, 'storage-status-view.js'), 'utf8');
+  assert.match(htmlSource, /<script src="\.\/storage-status-view\.js"><\/script>/);
+  assert.match(serviceWorker, /'\.\/storage-status-view\.js'/);
+  assert.match(htmlSource, /updateStorageStatus\(\)\s*\{\s*return window\.StorageStatusView\.render\(document, CustomLessons\.units\.length\);\s*\}/);
+  assert.equal((htmlSource.match(/App\.updateStorageStatus\(\);/g) || []).length, 2,
+    'AI save/remove call sites must remain unchanged');
+  assert.match(htmlSource, /checkNetwork\(\)\s*\{[\s\S]*?this\.updateStorageStatus\(\);/);
+  assert.match(moduleSource, /local\.textContent/);
+  assert.match(moduleSource, /local\.title/);
+  assert.doesNotMatch(moduleSource, /CustomLessons|DB\.|localStorage|App\./);
+});

@@ -1770,20 +1770,53 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 
 - Estado confirmado por GitHub: **#1287 sí está fusionada** en `main`, commit `bd7f5098b6192262647eb4fce391dcef3fb5dd8c`. #1286 y #1288 quedaron cerradas como duplicadas, sin merge. PR #1290 añadió el guardrail de integración y se fusionó en `main` mediante `6c40148787f9ca747195f9d9a507964c6590025c`.
 - La validación post-merge inicial `48513328958` falló en Phase 4 porque la prueba esperaba que el texto visible fuese siempre `0 días` y `Meta: 0/30 XP`. El runtime compacta intencionalmente esos chips a `0` y `0/30 XP` en anchos de hasta 380 px; `applyTopbarChipLabels()` conserva las etiquetas completas en `data-full-label`, `aria-label` y `title`. Los retries `48513411669` y `48514361002` terminaron SUCCESS, pero no corrigen que la aserción original no representaba el comportamiento compacto.
-- PR de seguimiento actualiza `tests/learning-screen-phase-4.e2e.test.cjs` para comprobar texto compacto a 360 px, texto completo a 390/412 px y etiquetas accesibles completas en todos los tamaños. También espera a que se publiquen `dataset.fullLabel` antes de medir. No cambia el UI ni debilita los gates visuales; CI pendiente en el HEAD final.
+- PR #1292 quedó fusionada (commit `19e7c867373a6fac83919be4379800bc4210412e`). `tests/learning-screen-phase-4.e2e.test.cjs` ahora comprueba texto compacto a 360 px, texto completo a 390/412 px y etiquetas accesibles completas en todos los tamaños; espera también a que se actualice el texto tras cada cambio de viewport. No cambia el UI ni debilita los gates visuales. Type checks, Regression y Offline quality reports: SUCCESS en el HEAD final.
 - Microtarea 127 continúa como siguiente prioridad. La auditoría inicial cuantificó el bloque B1/B2 y registró dependencias de ruta, SRS, backup, tap translation, tooling y offline en `docs/UX_MODULARIZATION_STATE.md`. Todavía no hay cambios curriculares de runtime.
 
-**Fases:** Fase 2 — microtarea 126 integrada; microtarea 127 en diseño/auditoría. Fase 3 — UX móvil pendiente de cierre. Fase 4 — rendimiento/cold start y validación offline en curso; la corrección de sincronización E2E está pendiente de CI.
+**Fases:** Fase 2 — microtarea 126 integrada; microtarea 127 en auditoría de integridad y diseño de carga diferida. Fase 3 — UX móvil pendiente de cierre. Fase 4 — rendimiento/cold start y validación offline en curso.
+
+
+## Microtarea 127 — baseline de integridad en preparación (10 dic 2026)
+
+- Se añadió un test temporal de diagnóstico en `tests/curriculum-extraction.test.js` que extrae B1/B2 mediante los helpers actuales y emite SHA-256 canónicos, conteos, IDs y tipos de ejercicios.
+- Objetivo inmediato: capturar fingerprints del currículo inline antes de moverlo; fijar hashes/conteos en un archivo pequeño de baseline y convertir el test diagnóstico en aserciones permanentes. No se ha modificado ningún dato curricular ni código de runtime.
+
+
+## Microtarea 127 — baseline B1/B2 fijado (10 dic 2026)
+
+- En PR #1293, la prueba de extracción deja de imprimir fingerprints temporales y fija SHA-256, bytes JSON canónicos, conteos, IDs secuenciales, vocabulario único, ejercicios de traducción y distribución de tipos.
+- Baseline fuente inline (antes de externalizar):
+  - B1: SHA-256 `08399aca0a3da4cf7bf76df250ac7394694fdc07c27324523e864b97afa44510`; 448,433 bytes JSON canónicos; 50 unidades, 250 lecciones, 1,022 ejercicios, 241 entradas de vocabulario (224 IDs únicos), 229 ejercicios `translate_es_id`.
+  - B2: SHA-256 `992b9a4ccfa4f21da79f7480ac46e781e02923b9d7781e47af4b39fa71739a1b`; 562,544 bytes JSON canónicos; 60 unidades, 300 lecciones, 990 ejercicios, 74 entradas de vocabulario (70 IDs únicos), 256 ejercicios `translate_es_id`.
+- Distribución de tipos también queda fijada en `tests/curriculum-extraction.test.js`; los IDs deben ser exactamente `b1_u1..b1_u50` y `b2_u1..b2_u60`.
+- La CI del HEAD previo de #1293 (antes de fijar los valores) pasó Regression y JavaScript type checks; el commit que fija los hashes requiere una nueva CI en su HEAD exacto antes de merge.
+- No se han modificado datos curriculares ni runtime. Siguiente: tras CI verde, integrar #1293; después diseñar y probar metadatos de unidades, vocabulario/referencias, orden y contrato offline de la carga diferida. No iniciar aún la extracción mecánica.
+
+**Fases:** Fase 2 — microtarea 127, baseline de integridad fijado en rama y pendiente de CI/merge. Fase 3 — revisión UX móvil pendiente. Fase 4 — carga inicial y contrato offline pendientes de implementación y medición.
+
+
+## Microtarea 127 — contrato lazy confirmado (10 dic 2026)
+
+- Inspección directa del runtime confirma que `CurriculumLoader.loadUnits()` ya implementa carga por bloques y memoiza scripts; reutilizarlo en vez de crear otro loader.
+- Riesgo principal confirmado: `App.init()` carga sincrónicamente todos los niveles de `LanguageManager` mediante `CurriculumLoader.load()`. Añadir B1/B2 al registro sin cambiar ese flujo los descarga en el arranque.
+- Riesgo de integración adicional: `getLevels()`, selector, progreso, diccionario/SRS y reglas de desbloqueo esperan arrays completos en `CourseData.levels`. La próxima PR de runtime debe introducir descriptores ligeros y carga asíncrona al seleccionar B1/B2; el arranque no debe consultar sus bloques.
+- Los manifiestos existentes de EN/PT-BR son el patrón vigente. `loadUnits()` requiere `unitNumber`; las unidades inline ID se identifican por `b1_uN`/`b2_uN` y no incluyen actualmente ese campo. Añadir metadato derivado y validado al empaquetar, sin cambiar los IDs.
+- Se documentó el contrato, estrategia de caché offline y gates en `docs/UX_MODULARIZATION_STATE.md`. No se ha cambiado runtime ni contenido curricular.
+- PR #1293 sigue abierta y mergeable. El conector no reporta runs ni status checks para su HEAD final `5b5b198ba5a072fdcfd16875a5b7d7160daaa743`; no se fusionará hasta obtener validación final real.
+
+**Siguiente microtarea:** preparar una PR separada para el nivel ligero y selección asíncrona, con pruebas primero; después externalizar B1/B2 usando el baseline ya fijado.
+
+**Fases:** Fase 2 — baseline y contrato de carga diferida documentados; PR #1293 pendiente de CI/merge. Fase 3 — UX móvil pendiente. Fase 4 — implementación de lazy loading aún no iniciada; arquitectura y gates definidos.
 
 
 ## Microtarea 128 — contrato explícito de niveles iniciales (10 dic 2026)
 
 - Se creó la rama `perf/lazy-level-selection-20261210` desde `main` para separar la preparación de carga diferida de la PR #1293 (baseline curricular).
-- `LanguageManager` permite ahora declarar `initialLevels`, validando que sea una lista no vacía, sin duplicados y contenida en los niveles registrados.
+- `LanguageManager` permite declarar `initialLevels`, validando que sea una lista no vacía, sin duplicados, que incluya A1/A2 y esté contenida en los niveles registrados.
 - Indonesio declara explícitamente A1/A2 como niveles de arranque. `App.init()` respeta esa lista; los demás idiomas conservan el comportamiento anterior de cargar todos los niveles registrados si no declaran `initialLevels`.
 - Esto prepara la futura incorporación de rutas B1/B2 indonesias sin convertirlas accidentalmente en solicitudes de arranque. Todavía no externaliza B1/B2 ni reduce por sí solo los bytes de `index.html`.
-- Pruebas añadidas para el contrato de configuración y la selección de niveles de arranque. CI de esta rama pendiente.
+- Pruebas añadidas para el contrato de configuración y la selección de niveles de arranque. La primera ejecución de tipos detectó la inferencia de `string[]`; se corrigió con el tipo CEFR explícito. La CI del HEAD actual sigue en curso.
 
 **Límite deliberado:** esta microtarea es una protección de arquitectura, no se presenta como optimización de cold start terminada. La reducción real de transferencia llegará al reemplazar los arrays B1/B2 inline por descriptores y cargarlos al seleccionar el nivel.
 
-**Fases:** Fase 1 — baseline B1/B2 preparado en #1293. Fase 2 — contrato de niveles iniciales implementado en rama; selección asíncrona y estados de carga aún pendientes. Fase 3 — extracción curricular aún pendiente. Fase 4 — caché offline y medición pendientes.
+**Fases:** Fase 1 — baseline B1/B2 fusionado en #1293. Fase 2 — contrato de niveles iniciales implementado; selección asíncrona y estados de carga aún pendientes. Fase 3 — extracción curricular aún pendiente. Fase 4 — caché offline y medición pendientes.

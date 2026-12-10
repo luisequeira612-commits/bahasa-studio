@@ -2141,3 +2141,43 @@ Orden:
 7. Microtarea 131: topbar 320/360/375 px y claridad ruta → unidad → lección.
 
 Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, validador, regresión, typecheck, E2E, backup/restore y offline; medición de bytes HTML y red en cold start. No alterar audio ni caché de audio sin evidencia.
+
+
+## Microtarea 126 integrada y auditoría inicial de microtarea 127 (10 dic 2026)
+
+### Cierre de microtarea 126
+- PR #1287 fusionada en `main` mediante squash (`bd7f5098b6192262647eb4fce391dcef3fb5dd8c`); #1286 cerrada como duplicada.
+- `storage-status-view.js` separa únicamente la presentación; App conserva el wrapper y los call sites. Cache de app `v3.8.177`; cache de audio intacta.
+- La Regression post-merge encontró una carrera en el E2E móvil: esperar `DB.db` no espera el render del dashboard. Se añadió una espera por `dataset.fullLabel` de racha y XP en una PR de seguimiento; no se cambia el UI. CI pendiente.
+
+### Microtarea 127 — auditoría previa, sin cambios curriculares
+
+**Tamaño medido en el HEAD de main tras #1287:**
+- `index.html`: 1,929,861 caracteres.
+- Bloque `CourseData` desde su declaración hasta el marcador de Audio: 1,687,069 caracteres, con B1/B2 como datos inline (A1/A2 ya se referencian desde sus archivos externos).
+- B1: 704,785 caracteres y 47 unidades activas: U1–U3 y U7–U50. U4–U6 no están en el currículo activo; su contenido desplazado se conserva en documentos separados y no debe reintroducirse durante esta extracción.
+- B2: 982,129 caracteres y 35 unidades activas (U1–U35). No asumir 60 unidades publicadas: el inventario activo medido contiene 35.
+
+**Carga actual y riesgo de falsa lazy loading:**
+- `LanguageManager` registra para indonesio únicamente A1 y A2 (`./curriculum-a1.js`, `./curriculum-a2.js`). `App.init()` deriva `activeLevelIds` de todas las claves de `config.curriculum` y carga todas; añadir B1/B2 a esa lista sin cambiar `App.init` los haría eager y anularía el objetivo.
+- `CurriculumLoader` ya soporta manifiestos y bloques: `loadUnits(language, level, unitNumbers)` carga solo los bloques que cubren las unidades solicitadas. En cambio, `load(language, level)` carga todas las unidades publicadas; no usarlo como si fuera unit-lazy.
+- El Service Worker precachea los currículos externos A1/A2. Las respuestas 200 no-audio que se solicitan después se guardan en la caché de app, por lo que los bloques B1/B2 podrían quedar disponibles offline después de una descarga online. Al retirar los datos inline, una instalación limpia offline ya no tendría B1/B2 si sus bloques no se precargan; esta diferencia debe resolverse explícitamente y probarse antes de merge.
+- No cambiar `AUDIO_CACHE_NAME=guardi-audio-v2`.
+
+**Consumidores que deben conservarse:**
+- `CourseData.levels` es una dependencia global de App y `course-route-view.js`: selector, ruta, unidades, progresión y búsqueda de unidad.
+- `isB1Complete`, `isUnitUnlocked`, `getUnitProgressState`, `buildUnitLessons`, `findCourseUnit` y los flujos de B2 dependen de IDs, unidades previas y vocabulario relacionado. `buildUnitLessons` resuelve `vocabIds` contra el vocabulario combinado de los niveles cargados.
+- `getLearningLevels()` excluye B1 deliberadamente y solo incorpora unidades B2 publicadas; no modificar esta política ni los agregados de SRS/adaptación.
+- `tap-translation.js` conserva un fallback indonesio síncrono que recorre `CourseData.levels` y ejercicios `translate_es_id`, con filtro específico para B2. La extracción no debe hacerlo desaparecer ni convertirlo silenciosamente en un resultado incompleto.
+- Herramientas de calidad y contenido usan `scripts/load-inline-b1-curriculum.mjs` y `scripts/load-inline-b2-curriculum.mjs`: auditoría de currículo, inventario de lecciones, contratos por unidad, exportación de manifiesto de audio, cola editorial y paquetes de revisión. Deben leer la nueva fuente externa, no seguir parseando `index.html`.
+- Hay pruebas que extraen B1/B2 del bloque inline (entre ellas readiness B1, evaluación progresiva, currículo A2, regresión, multi-lección, progresión, Phase 4/5B y paquetes de lecciones). Deben migrarse a fixtures/helpers que carguen los archivos externos y validar equivalencia; no mantener una copia curricular paralela en tests.
+
+**Diseño previo requerido antes de editar runtime:**
+1. Crear snapshots JSON canónicos y SHA-256 separados para B1 y B2, con conteos de unidades, vocabulario, lecciones, ejercicios, aliases, syllabus y checklists donde correspondan.
+2. Diseñar manifiestos pequeños con metadatos suficientes para el selector/ruta y la progresión sin descargar los bloques de contenido; definir cómo se hidrata una unidad antes de abrirla.
+3. Cambiar el arranque para cargar A1/A2 y solo los metadatos B1/B2, nunca los bloques B1/B2 por añadirlos a `activeLevelIds`.
+4. Mantener los IDs y la lista de unidades activas exactamente igual; U4–U6 desplazadas no se reinsertan. Resolver el fallback de tap translation y el acceso a vocabulario/SRS sin forzar una descarga inicial.
+5. Decidir y documentar el contrato offline de primera visita: precarga completa (más bytes de instalación) o descarga bajo demanda con disponibilidad offline después de visitar/descargar el nivel. No afirmar equivalencia offline hasta cubrir instalación limpia, primera visita offline, primera visita online y regreso offline.
+6. Actualizar los scripts de auditoría/paquetes y las pruebas que parsean `CourseData`; comparar los objetos extraídos profundamente contra los snapshots antes de fusionar.
+
+**Estado:** auditoría inicial completada; implementación curricular todavía no iniciada. Próximo paso: cerrar el diseño del contrato de metadatos/offline y añadir los snapshots de integridad antes de mover datos.

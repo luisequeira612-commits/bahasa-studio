@@ -1646,3 +1646,35 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - Próximo trabajo de auditoría: identificar otra frontera puramente visual con un único propietario DOM y sin escritores externos; comprobar call sites, tests, carga de scripts, precache y preview antes de elegirla. No repetir diccionario ni navegación inferior.
 
 **Fase actual:** Fase 2 — modularización incremental. Microtarea 123 integrada; microtarea 124 en auditoría. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — cierre de microtarea 124 y selección de microtarea 125 (10 dic 2026)
+
+### Microtarea 124 — auditoría completada
+
+- Se aplazó la extracción de `App.renderStudyLanguageSelector()`: `#studyLanguageTrigger` tiene escritores externos de `aria-label` en App y AudioEngine; `#studyLanguageFlag` también se actualiza desde más de un flujo. No modificar ese selector ni AudioEngine hasta definir propiedad única de atributos.
+- Se inspeccionaron las fronteras ya extraídas y sus contratos. No repetir diccionario (#1275) ni navegación inferior (#1278).
+- Siguiente frontera segura identificada: `App.updateJumpToCurrentVisibility()`, actualmente en `index.html`. Solo consulta el nodo actual, el estado activo de `#view-route` y su rectángulo para alternar `hidden` en `#jumpToCurrentUnitBtn`; no cambia estado curricular ni navegación.
+- Consumidores confirmados: `App.scrollToCurrentUnit()`, `course-route-view.js` y el E2E `tests/learning-path-collapsible-sections.e2e.test.cjs`. El wrapper público de App debe conservarse.
+- La extracción debe mover únicamente esa decisión/presentación DOM a `current-unit-jump-view.js`; no mover scroll, selección de unidad, apertura de secciones ni `switchView()`.
+- Microtarea 125: implementar módulo puro/idempotente, prueba unitaria de casos con nodo/route/button ausentes y nodo visible/fuera de viewport; mantener el E2E de ruta plegable. Añadir script antes del controlador inline, incluir módulo en precache de Service Worker y en la lista explícita del artefacto preview; avanzar app-shell cache una versión y conservar `AUDIO_CACHE_NAME=guardi-audio-v2`.
+- No tocar CSS, markup, eventos de scroll, currículo, audio, SRS, XP, IndexedDB v1 ni backup JSON v3. Sin dependencias nuevas.
+
+**Fase actual:** Fase 2 — modularización incremental. Microtarea 124 completada; microtarea 125 seleccionada para implementación. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — microtarea 125 implementada en PR #1281 (10 dic 2026)
+
+**Estado: implementación abierta; CI completa en ejecución.**
+
+- PR #1281: `refactor: extract current unit jump visibility view`.
+- Nuevo `current-unit-jump-view.js`: encapsula solo la medición del nodo actual y la asignación de `#jumpToCurrentUnitBtn.hidden` según ruta activa y límites del viewport.
+- `App.updateJumpToCurrentVisibility()` se conserva como wrapper público. App mantiene scroll, navegación, estado curricular y llamadas; `course-route-view.js` y el E2E existente siguen consumiendo el wrapper.
+- Nuevo `tests/current-unit-jump-view.test.cjs`: ruta/botón/nodo ausentes, ruta inactiva, nodo visible y nodo parcial/fuera del viewport. Se conserva `tests/learning-path-collapsible-sections.e2e.test.cjs`.
+- Añadido el test al workflow, módulo al artefacto preview y al precache del Service Worker. App-shell cache pasa a `bahasa-studio-v3.8.176`; `AUDIO_CACHE_NAME=guardi-audio-v2` no cambia.
+- Alineadas seis pruebas de currículo PT-BR y la E2E de cache offline con la nueva versión.
+- Sin cambios en markup, CSS, listeners, ARIA, scroll, currículo, SRS, XP, audio, IndexedDB v1 ni backup JSON v3.
+- PR #1280, que documenta el cierre de auditoría 124, se fusionó tras CI verde (Regression SUCCESS; JavaScript type checks SUCCESS; Offline quality reports SUCCESS).
+- En PR #1281, CI: Regression y JavaScript type checks en ejecución; Offline quality reports en ejecución al registrar esta actualización. No fusionar hasta CI verde y revisión del diff final.
+
+**Fase actual:** Fase 2 — modularización incremental. Microtarea 124 cerrada; microtarea 125 implementada y en validación. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

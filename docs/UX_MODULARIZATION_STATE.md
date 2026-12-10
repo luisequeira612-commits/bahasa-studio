@@ -1657,3 +1657,13 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - `tests/learning-screen-phase-4.test.mjs` comprueba el contrato del módulo, el anillo y la delegación de App sin depender de su antigua ubicación física.
 - Los tests PT-BR A2 y B1 dejan de fijar la versión exacta del cache namespace y aceptan cualquier patch version `3.8.x`; continúan comprobando la presencia de los assets de currículo.
 - La extracción de runtime permanece mecánica; no se relajan reglas de progreso ni currículo. No fusionar hasta CI completo en el HEAD final.
+
+
+### Microtarea 101 — adaptación del guardrail del selector de idioma (10 dic 2026)
+
+**Estado: corrección aplicada en PR #1253; CI del nuevo HEAD pendiente.**
+
+- La ejecución completa de regresión del HEAD anterior pasó sus 908 pruebas, pero el job falló después en `tests/language-manager.test.cjs`: el guardrail de la pantalla principal buscaba en `index.html` la actualización de `levelProgressPercent`, cuyo código ahora vive correctamente en `course-route-view.js` tras la extracción.
+- Se actualizó el test para leer el módulo extraído y comprobar allí la misma expresión; se conserva la expectativa funcional, sin relajarla ni cambiar runtime.
+- Commit de corrección: `43564066f8d804b390e06218f112ad62af2b3bd8` (HEAD de PR #1253).
+- Typecheck y Offline quality reports del HEAD anterior estaban verdes; la regresión quedó bloqueada únicamente por este guardrail estructural. Esperar CI completa del nuevo HEAD antes de fusionar.

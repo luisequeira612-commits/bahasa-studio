@@ -2101,3 +2101,15 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Comparación TTS EN/IT/FR: tres ejecuciones manuales sin jobs/logs accesibles; diagnóstico separado pendiente.
 
 **Fase:** Fase 2 — microtarea 125 integrada; siguiente extracción habilitada bajo CI. Fase 3 — UX móvil pendiente. Fase 4 — validación global en curso.
+
+
+## Microtarea 126 — extracción de presentación del estado de lecciones locales (10 dic 2026)
+
+- PR #1284 fusionada tras CI completo verde (Regression `test`, Offline quality reports y JavaScript type checks SUCCESS; E2E Phase 4 y browser E2E general completados).
+- Candidato seleccionado: `App.updateStorageStatus()` en `index.html`. Solo localiza `#localLessonsStatus`, muestra el conteo singular/plural de `CustomLessons.units.length` y escribe un `title` explicativo.
+- Consumidores: `App.checkNetwork()` y `AIGen.save()`/`AIGen.remove()`. Mantener las tres rutas y el wrapper público sin cambios de comportamiento; el módulo recibirá documento y conteo, no accederá a CustomLessons ni DB.
+- Extraer mecánicamente a `storage-status-view.js`; script tras módulos de vistas; añadir a precache y a lista de preview PR; app-shell pasa de `v3.8.176` a `v3.8.177`. Añadir pruebas singular/plural/host ausente y contrato de delegación dentro de `tests/regression.test.cjs`, que CI ejecuta explícitamente.
+- Riesgos bajos y acotados: orden de carga, precache/preview y preservar exactamente los textos actuales. No tocar guardado de lecciones, DB, IA, audio ni navegación.
+- Antes de abrir PR de runtime, identificar el YAML que define `upload-artifact` preview y añadir el archivo nuevo allí. Mantener PR pequeña y CI completo verde.
+
+**Fases:** Fase 2 — microtarea 125 integrada; microtarea 126 en preparación. Fase 3 — UX móvil pendiente. Fase 4 — CI global verde para #1284; TTS manual separado pendiente.

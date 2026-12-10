@@ -2036,3 +2036,25 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Sin cambios a SRS, XP, progreso, datos de navegación, currículo, archivos de audio ni persistencia.
 
 **Fase actual:** Fase 2 — modularización incremental; microtarea 123 en implementación/validación. Fase 3 — revisión visual integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.
+
+
+## Guardi — cierre microtarea 123 y auditoría microtarea 124 (10 dic 2026)
+
+### Microtarea 123 — completada e integrada
+
+- PR #1278 `refactor: extract navigation pills view` fusionada mediante squash en `main`; merge commit `fca4b81fc7f24f8d50f8a65ea2722db23ccea5d7`.
+- HEAD validado: `f7817c6448ac10f3cd4bf101029cd69dd18142e5`. Regresión: SUCCESS (121/121 pasos); JavaScript type checks: SUCCESS; Offline quality reports: SUCCESS. Sin fallos ni review threads pendientes.
+- `navigation-pills-view.js` posee solo el render visual de las píldoras. App conserva navegación, estado activo, ARIA, `switchView()`, SRS y scroll.
+- App-shell cache `v3.8.175`; `AUDIO_CACHE_NAME=guardi-audio-v2` intacta. No se modificó audio, currículo, SRS, XP ni persistencia.
+
+### Microtarea 124 — auditoría de la siguiente frontera
+
+**Estado: auditoría inicial; no se autoriza extracción todavía.**
+
+- Se revisó `App.renderStudyLanguageSelector()` como candidato visual. No es una extracción segura todavía: el botón `#studyLanguageTrigger` tiene dos escritores de producción para `aria-label`: App actualiza el nombre accesible y `audio-engine.js` (`localizeCourseLabels()`) también lo escribe desde su localización/observación del área de ejercicios.
+- `studyLanguageFlag` también tiene más de un escritor: `App.renderStudyLanguageSelector()` y `App.renderCourseRoute()`. Además, `studyLanguageTrigger` tiene un consumidor externo en AudioEngine. Una extracción sin resolver propiedad de atributos podría introducir regresiones de accesibilidad o carreras de actualización.
+- Decisión: aplazar este candidato. Antes de moverlo, mapear todos los escritores/lectores de `studyLanguageTrigger`, `studyLanguageFlag`, su `aria-label`, `title`, `aria-haspopup` y `aria-controls`; definir un único propietario para cada atributo y preservar los tests de `audio-engine.test.cjs` y Phase 4 E2E.
+- No tocar aún AudioEngine ni cambiar su responsabilidad de localización. Tampoco modificar el selector, markup, estilos, idioma activo o recarga.
+- Próximo trabajo de auditoría: identificar otra frontera puramente visual con un único propietario DOM y sin escritores externos; comprobar call sites, tests, carga de scripts, precache y preview antes de elegirla. No repetir diccionario ni navegación inferior.
+
+**Fase actual:** Fase 2 — modularización incremental. Microtarea 123 integrada; microtarea 124 en auditoría. Fase 3 — revisión visual UX móvil integrada — pendiente. Fase 4 — validación global, rendimiento y preparación Guardi 1.0 — pendiente.

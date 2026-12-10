@@ -168,3 +168,47 @@ test('the extraction does not alter IndexedDB, SRS, backup, or word-translation 
   assert.match(html, /<script src="\.\/word-meaning-popup\.js"><\/script>/);
   assert.match(wordMeaningPopupSource, /buildTapTranslationIndex/);
 });
+
+
+test('prints canonical Indonesian B1/B2 baseline fingerprints before externalization', async () => {
+  const [{ loadInlineB1Curriculum }, { loadInlineB2Curriculum }, crypto] = await Promise.all([
+    import('../scripts/load-inline-b1-curriculum.mjs'),
+    import('../scripts/load-inline-b2-curriculum.mjs'),
+    import('node:crypto')
+  ]);
+  const b1 = loadInlineB1Curriculum(html, a1, a2);
+  const b2 = loadInlineB2Curriculum(html, a1, a2);
+  const canonical = value => {
+    if (Array.isArray(value)) return value.map(canonical);
+    if (!value || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+  };
+  const summarize = level => {
+    const exercisesByType = {};
+    let translateEsId = 0;
+    const visit = value => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value)) { value.forEach(visit); return; }
+      if (typeof value.type === 'string' && Array.isArray(value.options) || typeof value.type === 'string') {
+        exercisesByType[value.type] = (exercisesByType[value.type] || 0) + 1;
+        if (value.type === 'translate_es_id') translateEsId++;
+      }
+      for (const child of Object.values(value)) visit(child);
+    };
+    visit(level);
+    const vocab = level.units.flatMap(unit => unit.vocab || []);
+    return {
+      sha256: crypto.createHash('sha256').update(JSON.stringify(canonical(level)), 'utf8').digest('hex'),
+      counts: counts(level),
+      uniqueVocabularyIds: new Set(vocab.map(word => word.id)).size,
+      translateEsIdExercises: translateEsId,
+      exerciseTypes: exercisesByType,
+      unitIds: level.units.map(unit => unit.id)
+    };
+  };
+  const baseline = { B1: summarize(b1), B2: summarize(b2) };
+  assert.equal(baseline.B1.counts.units, 47);
+  assert.equal(baseline.B2.counts.units, 35);
+  assert.ok(!baseline.B1.unitIds.some(id => /^b1_u[456]$/.test(id)));
+  console.log('INDONESIAN_CURRICULUM_BASELINE=' + JSON.stringify(baseline));
+});

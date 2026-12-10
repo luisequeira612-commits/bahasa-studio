@@ -1509,3 +1509,11 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - No modificar recomendación adaptativa, reglas SRS, XP, currículo, navegación ni motores. Antes de extraer, definir un modelo visual preparado y un callback explícito para acciones; preservar IDs de hosts, estados hidden, textos, accesibilidad y comportamiento de reintento si una acción falla.
 - La auditoría se registra en PR docs-only #1267 (rama `docs/audit-adaptive-recommendation-20261210`); la extracción posterior será una PR separada después de revisar esta frontera.
 - Fase actual: Fase 2, modularización progresiva. Pendiente: extracción 119, más componentes UI acotados, auditoría global de rendimiento/accesibilidad/offline y preparación Guardi 1.0.
+
+
+### Microtarea 119 — implementación de vista adaptativa (10 dic 2026)
+
+- Rama `refactor/extract-adaptive-recommendation-view-20261210`; extrae el DOM a `adaptive-recommendation-view.js`; App conserva el cálculo, visibilidad y ejecución de acciones.
+- Preserva los tres hosts, estado vacío, repaso singular/plural, foco de habilidad, ARIA, acción disabled y reintento ante error.
+- Añade pruebas unitarias, guardrail adaptado, precache/preview y app-shell cache `v3.8.173`; audio cache intacta.
+- Sin cambios deliberados a algoritmo adaptativo, SRS, XP, currículo, motores, navegación, persistencia ni audio. CI pendiente; no fusionar sin todos los checks verdes.

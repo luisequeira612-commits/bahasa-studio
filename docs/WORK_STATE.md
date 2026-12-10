@@ -1807,3 +1807,16 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 **Siguiente microtarea:** preparar una PR separada para el nivel ligero y selección asíncrona, con pruebas primero; después externalizar B1/B2 usando el baseline ya fijado.
 
 **Fases:** Fase 2 — baseline y contrato de carga diferida documentados; PR #1293 pendiente de CI/merge. Fase 3 — UX móvil pendiente. Fase 4 — implementación de lazy loading aún no iniciada; arquitectura y gates definidos.
+
+
+## Microtarea 128 — contrato explícito de niveles iniciales (10 dic 2026)
+
+- PR #1293 (baseline SHA-256 B1/B2) ya está fusionada en `main`.
+- `LanguageManager` permite declarar `initialLevels`, validando que sea una lista no vacía, sin duplicados, que incluya A1/A2 y esté contenida en los niveles registrados.
+- Indonesio declara explícitamente A1/A2 como niveles de arranque. `App.init()` respeta esa lista; los demás idiomas conservan el comportamiento anterior de cargar todos los niveles registrados si no declaran `initialLevels`.
+- Esto prepara la futura incorporación de rutas B1/B2 indonesias sin convertirlas accidentalmente en solicitudes de arranque. Todavía no externaliza B1/B2 ni reduce por sí solo los bytes de `index.html`.
+- Pruebas añadidas para el contrato de configuración y la selección de niveles de arranque. Se corrigió una inferencia de tipos inicial y la nueva rama está basada directamente en el `main` actualizado para evitar conflictos con el merge del baseline.
+
+**Límite deliberado:** esta microtarea es una protección de arquitectura, no se presenta como optimización de cold start terminada. La reducción real de transferencia llegará al reemplazar los arrays B1/B2 inline por descriptores y cargarlos al seleccionar el nivel.
+
+**Fases:** Fase 1 — baseline B1/B2 fusionado en #1293. Fase 2 — contrato de niveles iniciales implementado; selección asíncrona y estados de carga aún pendientes. Fase 3 — extracción curricular aún pendiente. Fase 4 — caché offline y medición pendientes.

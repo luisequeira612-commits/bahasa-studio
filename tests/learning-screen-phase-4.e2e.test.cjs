@@ -362,22 +362,28 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
       const active=document.querySelector('.nav-btn.active');
       const bannerStyle=getComputedStyle(banner);
       const chipStyle=getComputedStyle(chip);
+      const topbarBackground=getComputedStyle(document.querySelector('.app-topbar')).backgroundColor;
+      const effectiveChipBackground=style => style.backgroundColor === 'rgba(0, 0, 0, 0)'
+        ? topbarBackground
+        : style.backgroundColor;
+      const chipBackground=effectiveChipBackground(chipStyle);
       const pill=active.querySelector('.nav-pill-content');
       const pillStyle=getComputedStyle(pill);
       const result={
         banner:ratio(bannerStyle.color,bannerStyle.backgroundColor),
-        chip:ratio(chipStyle.color,chipStyle.backgroundColor),
+        chip:ratio(chipStyle.color,chipBackground),
         activePill:ratio(pillStyle.color,pillStyle.backgroundColor),
         activeIcon:ratio(getComputedStyle(pill.querySelector('svg')).color,pillStyle.backgroundColor),
         navHeight:active.getBoundingClientRect().height,
         navHeights:[...document.querySelectorAll('.nav-btn')].map(button => button.getBoundingClientRect().height),
-        chipIcon:ratio(getComputedStyle(chip.querySelector('svg')).color,chipStyle.backgroundColor),
+        chipIcon:ratio(getComputedStyle(chip.querySelector('svg')).color,chipBackground),
         chipGap:getComputedStyle(document.querySelector('.topbar-metrics')).gap
       };
       document.body.classList.add('dark-mode');
       const darkChip=getComputedStyle(chip);
-      result.darkChip=ratio(darkChip.color,darkChip.backgroundColor);
-      result.darkChipIcon=ratio(getComputedStyle(chip.querySelector('svg')).color,darkChip.backgroundColor);
+      const darkChipBackground=effectiveChipBackground(darkChip);
+      result.darkChip=ratio(darkChip.color,darkChipBackground);
+      result.darkChipIcon=ratio(getComputedStyle(chip.querySelector('svg')).color,darkChipBackground);
       document.body.classList.remove('dark-mode');
       return result;
     });
@@ -531,6 +537,70 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(await page.evaluate(() => LanguageManager.getActiveLanguage()), 'id',
       'active Indonesian selection must persist after reload');
     assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇮🇩');
+  } finally {
+    await context.close();
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('mobile streak and XP indicators remain readable but visually secondary', async () => {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
+
+    for (const width of [360, 390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      const metrics = await page.evaluate(() => {
+        const streak = document.querySelector('.topbar-streak');
+        const xp = document.querySelector('.topbar-xp');
+        const style = el => {
+          const css = getComputedStyle(el);
+          return {
+            background: css.backgroundColor,
+            border: css.borderTopColor,
+            color: css.color,
+            fontSize: css.fontSize,
+            fontWeight: css.fontWeight,
+            minHeight: css.minHeight
+          };
+        };
+        return {
+          streakText: document.getElementById('studyStreakText').textContent.trim(),
+          xpText: document.getElementById('studyDailyXpText').textContent.trim(),
+          streakVisible: streak.getBoundingClientRect().width > 0,
+          xpVisible: xp.getBoundingClientRect().width > 0,
+          streakStyle: style(streak),
+          xpStyle: style(xp),
+          topbarWidth: document.querySelector('.app-topbar').scrollWidth,
+          viewport: window.innerWidth
+        };
+      });
+
+      assert.equal(metrics.streakText, '0 días');
+      assert.equal(metrics.xpText, 'Meta: 0/30 XP');
+      assert.equal(metrics.streakVisible, true);
+      assert.equal(metrics.xpVisible, true);
+      assert.equal(metrics.streakStyle.background, 'rgba(0, 0, 0, 0)',
+        'streak must not look like a prominent filled pill');
+      assert.equal(metrics.xpStyle.background, 'rgba(0, 0, 0, 0)',
+        'XP must not look like a prominent filled pill');
+      assert.equal(metrics.streakStyle.color, 'rgb(91, 100, 114)');
+      assert.equal(metrics.xpStyle.color, 'rgb(91, 100, 114)');
+      assert.equal(metrics.streakStyle.fontWeight, '600');
+      assert.equal(metrics.xpStyle.fontWeight, '600');
+      assert.ok(metrics.topbarWidth <= width, 'activity indicators must not cause header overflow: ' + JSON.stringify(metrics));
+    }
   } finally {
     await context.close();
     await browser.close();

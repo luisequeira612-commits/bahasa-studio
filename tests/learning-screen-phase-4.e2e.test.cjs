@@ -443,6 +443,21 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(header.brandMarkWidth, 32, 'the brand mark must retain its documented 32px width on compact screens');
     assert.equal(header.brandMarkHeight, 34, 'the brand mark must retain its documented 34px height on compact screens');
 
+    for (const width of [390, 412]) {
+      await page.setViewportSize({ width, height: 800 });
+      const responsive = await page.locator('.app-topbar').evaluate(el => ({
+        width: el.getBoundingClientRect().width,
+        scrollWidth: el.scrollWidth,
+        languageRight: document.getElementById('studyLanguageTrigger').getBoundingClientRect().right,
+        viewport: window.innerWidth
+      }));
+      assert.ok(responsive.scrollWidth <= width && responsive.languageRight <= width,
+        'language-first topbar must fit at ' + width + 'px: ' + JSON.stringify(responsive));
+      assert.equal(await page.locator('#studyLanguageName').isVisible(), true,
+        'active language name must remain visible at ' + width + 'px');
+    }
+    await page.setViewportSize({ width: 360, height: 800 });
+
     const route = await page.locator('.unit-path-section-banner').first().evaluate(el => {
       const recommendationElement = document.getElementById('adaptiveRecommendationLearn');
       const recommendation = recommendationElement.getBoundingClientRect();

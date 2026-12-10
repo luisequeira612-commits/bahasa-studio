@@ -1487,13 +1487,14 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 - PR #1263 dejó documentada la auditoría de #1264. Consulta actual: cero PR abiertas.
 - La comparación manual TTS EN/IT/FR tuvo ejecuciones fallidas independientes; no confundirlas con la CI de las extracciones UX ni cambiar audio sin una tarea específica.
 - Fase activa: Fase 2, modularización incremental de UI en `index.html`; UX móvil P0/P1 acordada ya implementada en varias microtareas. Fase 4, validación global/rendimiento/preparación Guardi 1.0, sigue pendiente.
-- Preparación de microtarea 117: auditoría de solo lectura del selector de nivel completada. La extracción está en revisión en PR #1265 (`learning-level-sheet.js`); mantener cálculo/selección en App, contratos ARIA, CSS y funcionamiento offline. Detalles y archivos afectados en `docs/UX_MODULARIZATION_STATE.md`.
+- Microtarea 117: auditoría de solo lectura del selector de nivel completada. Siguiente microtarea 118: extraer `App.renderLearningLevelSheet()` a `learning-level-sheet-view.js`, preservando cálculo/selección en App, contratos ARIA, CSS y funcionamiento offline. Detalles y archivos afectados en `docs/UX_MODULARIZATION_STATE.md`.
 - No renombrar el repositorio todavía; no modificar currículos, motores, audio, IndexedDB ni backup en esta extracción.
 
 
-## Continuidad Guardi — microtarea 117 (10 dic 2026)
+## Continuidad Guardi — microtarea 118 (10 dic 2026)
 
-- PR #1265 extrae el selector de nivel a `learning-level-sheet.js`; rama `refactor/extract-learning-level-sheet-20261210`, HEAD `1b5b40cda23fb943140f134ed6c577a7fa36c5b8`.
-- Revisión encontró un guardrail estructural desactualizado en `tests/ui-redesign-phase-1.test.cjs`: todavía exige que la creación de filas esté dentro de `index.html`. Adaptarlo para inspeccionar el módulo extraído y conservar las comprobaciones de selección/progreso.
-- La rama de #1265 parte del main anterior a #1266. Incorporar la continuidad de #1266 y dejar la documentación sin contradicciones de numeración antes del merge.
-- CI completa pendiente. No fusionar hasta regresión, typecheck, Phase 4/5B, E2E, preview y Offline quality reports verdes en el HEAD final.
+- PR #1265 extrae el selector de nivel a `learning-level-sheet.js`; rama `refactor/extract-learning-level-sheet-20261210`.
+- Mantiene en App cálculo de progreso, nivel seleccionado, regla A2 y callback `selectLearningLevel`; conserva ARIA, disabled, CSS y action sheet.
+- La revisión corrigió el guardrail de `tests/ui-redesign-phase-1.test.cjs` para que inspeccione el módulo nuevo en lugar de exigir la construcción de filas en `index.html`.
+- La rama quedó sincronizada con el main posterior a #1266 y ambos documentos de continuidad reflejan microtarea 117 (auditoría) y 118 (extracción).
+- CI del HEAD actualizado pendiente. No fusionar hasta que regresión, typecheck, Phase 4/5B, E2E, preview y Offline quality reports estén verdes.

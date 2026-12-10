@@ -41,6 +41,7 @@ test('inline application JavaScript and service worker parse', () => {
   new vm.Script(wordMeaningPopupSource);
   assert.match(htmlSource, /<script src="\.\/tap-translation\.js"><\/script>/);
   assert.match(htmlSource, /<script src="\.\/course-route-view\.js"><\/script>/);
+  assert.match(htmlSource, /<script src="\.\/dictionary-view\.js"><\/script>/);
   assert.match(serviceWorker, /'\.\/course-route-view\.js'/);
   assert.match(serviceWorker, /'\.\/tap-translation\.js'/);
   assert.match(htmlSource, /<script src="\.\/word-meaning-popup\.js"><\/script>/);

@@ -1702,3 +1702,12 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - Se cambió solo el archivo inspeccionado por esa aserción. Se conserva la expresión completa `const visibleUnits = level ? this.getVisibleLearningUnits(level) : [];` y el resto de las protecciones de liberación curricular.
 - No se alteró comportamiento de runtime ni contenido. Commit: `786c7dc70fb6eb10b5c739c3a646503ab89acbc9`.
 - Esperar CI completa del nuevo HEAD antes de integrar #1253.
+
+
+### Microtarea 106 — historial de estudio desacoplado (10 dic 2026)
+
+- **Estado:** implementación en rama `refactor/extract-study-history-view-20261210`; pendiente CI y revisión antes de integrar.
+- PR #1253 ya está integrada: `course-route-view.js` separa la ruta del curso y el wrapper conserva `App.renderCourseRoute()`.
+- Siguiente extracción pequeña: `App.renderStudyHistory()` pasa a `study-history-view.js`; el método App delega sin cambiar la interfaz pública.
+- Se preservan el gráfico de 14 días, totales de los últimos 7 días, precisión, sesiones de escritura/conversación, estados vacíos y atributos accesibles. El módulo de persistencia `study-history.js` no se toca.
+- Integración offline prevista mediante Service Worker `v3.8.170`, script explícito y artefacto de preview. UX móvil visual y validación global siguen pendientes.

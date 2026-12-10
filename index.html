@@ -19379,7 +19379,9 @@ Requisitos:
                 // any screen or study engine consumes CourseData.
                 const activeLanguage = LanguageManager.getActiveLanguage();
                 const activeLanguageConfig = LanguageManager.getLanguage(activeLanguage);
-                const activeLevelIds = activeLanguageConfig ? Object.keys(activeLanguageConfig.curriculum) : [];
+                const activeLevelIds = activeLanguageConfig
+                    ? (Array.isArray(activeLanguageConfig.initialLevels) ? activeLanguageConfig.initialLevels : Object.keys(activeLanguageConfig.curriculum))
+                    : [];
                 if (!Array.isArray(CourseData.levels) ||
                     !activeLevelIds.includes('A1') || !activeLevelIds.includes('A2') ||
                     activeLevelIds.some(level => !CourseData.levels.some(entry => entry.id === level))) {

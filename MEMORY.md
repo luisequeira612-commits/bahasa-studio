@@ -2088,3 +2088,7 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - 10 dic 2026: el retry de Regression tests run `48504587757` terminó SUCCESS en jobs `test` y `Offline quality reports`; la prueba Phase 4 que falló inicialmente pasó en el retry. PR #1283 fusionada (merge commit `9724327235ddc17ea64e426e5180a2bc6e6672f4`). Fallo inicial clasificado como intermitencia probable, sin causa raíz demostrada; no debilitar test ni cambiar runtime. Workflow manual TTS EN/IT/FR continúa sin logs/jobs accesibles en tres runs consultados. Próxima extracción frontend permitida como microtarea aislada con CI completo obligatorio.
+
+
+- 10 dic 2026: PR #1284 de Guardi fusionada tras CI completo verde, merge commit `cd5577f2ce16d91f8145954ddc867a238da02692`. Regression test job, Offline quality reports y type checks SUCCESS; Phase 4 y browser E2E general completaron. Fallo E2E inicial de #1282 tratado como intermitencia probable sin causa raíz demostrada.
+- Microtarea 126 seleccionada: extraer exclusivamente presentación de `App.updateStorageStatus()` a `storage-status-view.js`; App conserva wrapper/estado. Consumidores identificados: `checkNetwork()`, `AIGen.save()` y `AIGen.remove()`. Requiere script, precache SW, app-shell `v3.8.177`, pruebas en `tests/regression.test.cjs` y actualizar lista de archivos del preview PR. No tocar DB, CustomLessons, audio, SRS, currículo ni backups.

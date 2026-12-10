@@ -1386,3 +1386,8 @@ Siguiente brecha técnica recomendada: añadir una prueba de integración local 
 
 
 - **Microtarea 92 — auditoría ampliada:** confirmados los consumidores inline de los cuatro contratos del subsistema A y la dependencia de `word-meaning-popup.js` respecto a `getTapTranslationVocabulary`; el fallback `CourseData.levels` es exclusivo de indonesio y filtra `translate_es_id`/B2 U1–U60. La prueba actual solo verifica la condición de forma estructural: falta una prueba de comportamiento que cubra el fallback y su aislamiento de otros idiomas. No se modificó runtime. Detalle y matriz de pruebas en `docs/UX_MODULARIZATION_STATE.md`. Siguiente paso: diseñar/añadir esa cobertura antes de extraer el bloque A.
+
+
+- **Microtarea 93 completada:** PR #1251 añadió pruebas de comportamiento para el fallback legacy de traducción indonesio, su aislamiento frente a PT-BR y el límite B2 U1–U60. Fusionada por squash en `main`, commit `2fbff2653c7bdaa82638d8cdfbfab6f585d33692`. CI final aprobada: `test`, `typecheck` y `Offline quality reports`; sin hilos de revisión pendientes. Solo cambió `tests/indonesian-language-markup.test.cjs`; runtime intacto.
+- **Fase activa:** fase 4, modularización incremental de `index.html`. El siguiente paso es microtarea 94: preparación final de la extracción mecánica del subsistema A de traducción contextual. Revisar consumidores, harnesses, orden de carga y precache SW antes de tocar runtime. Detalle y criterios de seguridad en `docs/UX_MODULARIZATION_STATE.md`.
+- **Estado de PRs:** consulta posterior al merge de #1251 devolvió cero PR abiertas. Revalidar este estado al retomar.

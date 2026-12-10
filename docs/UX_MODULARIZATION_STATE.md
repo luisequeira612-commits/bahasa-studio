@@ -1816,7 +1816,7 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 
 ### Microtarea 116 — extracción del selector de idioma de estudio (10 dic 2026)
 
-**Estado:** implementación en rama `refactor/extract-study-language-sheet-20261210`; pendiente CI completa y revisión del diff.
+**Estado: integrada en main** mediante PR #1264 (squash `217090d378f90060bdaacd525b309b27214694a2`); CI completa aprobada.
 
 - Se extrae la construcción/presentación DOM de `App.renderStudyLanguageSheet()` a `study-language-sheet.js`.
 - `App.renderStudyLanguageSheet()` permanece como wrapper: obtiene catálogo/idioma activo, nivel y progreso, y entrega esos datos junto con el callback `setStudyLanguage`.
@@ -1827,7 +1827,7 @@ Verificar la CI de 4325f98. Si aparece otro guardrail que dependa de la ubicaci�
 - No se modifican catálogo de idiomas, cursos, currículo, progreso, navegación, audio, IndexedDB, backup ni persistencia.
 - Validar type checks, regresión completa, Phase 4, Phase 5B, pruebas E2E, preview y calidad offline antes de fusionar.
 
-**Siguiente microtarea:** esperar CI; si todo pasa, fusionar #1264 y auditar el siguiente bloque aislado sin reabrir la auditoría de topbar.
+**Siguiente microtarea:** #117, extracción del selector de niveles a `learning-level-sheet.js`; no reabrir la auditoría de topbar.
 
 
 ### Microtarea 116 — selector de idioma (10 dic 2026)

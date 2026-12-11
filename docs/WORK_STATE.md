@@ -13,13 +13,13 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 ## Cambios implementados en la rama
 - Eliminado id del catálogo activo, los defaults de runtime, los adaptadores de vocabulario, la práctica de conversación y la evaluación independiente.
 - Quitados clips, modelo de voz, muestras antiguas, manifiestos y cachés legacy de indonesio. El Service Worker ya no precarga esos recursos.
-- Retirados los módulos y entradas de UI exclusivos del curso indonesio. tap-translation y curriculum-loader ya no tienen fallback idn/translate_id_es.
+- Retirados el panel, temario y código del generador de lecciones con IA; también desapareció el runtime de lecciones personalizadas exclusivo del curso antiguo. El motor de ejercicios y los repasos de fallback ahora usan vocabulario adaptado por idioma (`target`/traducción), con tipos genéricos `mc` y `fill`; no queda lógica activa `idn`/`translate_es_id`.
 - Los ejemplos de escritura se sustituyeron por portugués; la práctica independiente solo está habilitada para pt-BR hasta disponer de prompts localizados para otros idiomas.
-- Los archivos de currículo/tracker indonesios que todavía existan en el repo son históricos y no están conectados al runtime.
+- Las herramientas de auditoría, contrato por unidad y cola editorial ahora leen los currículos publicados de PT-BR mediante `loadAuthoredLessonLevels`. Se retiraron los extractores inline B1/B2 y el workflow diagnóstico de audio que dependían del currículo indonesio. Los archivos históricos restantes no están conectados al runtime.
 - README.md y docs/AUDIO.md están sincronizados. MEMORY.md y este documento reflejan la decisión actual.
 
 ## Medición
-- index.html: 263.116 bytes frente a 1.947.906 en main; reducción de 1.684.790 bytes (86,5 %).
+- index.html: 225.150 bytes frente a 1.947.906 en main; reducción de 1.722.756 bytes (88,4 %).
 - audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819; reducción de 79,3 %.
 - Se eliminaron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz asociado y 30 muestras antiguas.
 - Manifiesto restante: 16.575 entradas: EN 7.175, FR 3.595, IT 3.195 y PT-BR 2.610. Comparación por ID confirma que no se perdió ninguna entrada de esos cuatro idiomas.
@@ -31,14 +31,14 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - La clave histórica bahasaStudioStudyHistoryV1 se conserva, pero no se importa en el historial pt-BR; todas las lenguas actuales usan claves namespaced.
 
 ## Verificación pendiente
-- La PR sigue draft; CI completo del HEAD final todavía no está confirmado.
+- La PR sigue draft. En el HEAD `6ae42dc0fa54ab2d81e3b53cc022a2560743afbc`, type checks = success y offline quality reports = success; regression #48745856869 sigue en ejecución y audio batch safety #48745856861 está pendiente.
 - Ejecutar Regression, JavaScript type checks, pruebas de audio/manifiesto, offline cache y calidad de cursos al marcarla lista.
 - Corregir cualquier fallo en la misma rama. No fusionar sin aprobación explícita del dueño.
 
 ## Próximos pasos
-1. Completar la auditoría de referencias y pruebas de la retirada.
-2. Activar los checks de GitHub Actions y verificar el HEAD exacto.
-3. Revisar la PR y presentar el resumen al dueño.
+1. Terminar Regression #48745856869 y Audio batch safety #48745856861; corregir cualquier fallo en la misma rama.
+2. Confirmar los checks sobre el HEAD final después de la última corrección.
+3. Revisar PR #1309 y presentar el resumen al dueño.
 4. Tratar la incorporación de zh-Hans como una fase independiente, con contenido, audio y licencias verificadas.
 
 ## Histórico supersedido

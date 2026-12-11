@@ -161,7 +161,7 @@
     /** @param {string} code @returns {boolean} */
     function isAvailable(code) { return supported(code) && LANGUAGES[code].available; }
     /** @returns {readonly GuardiLanguageConfig[]} */
-    function list() { return Object.values(LANGUAGES).filter(language => language.legacy !== true);
+    function list() { return Object.values(LANGUAGES).filter(language => language.legacy !== true); }
 
     root.LanguageManager = Object.freeze({
         STORAGE_KEY, LANGUAGES, init, setActiveLanguage, getActiveLanguage,

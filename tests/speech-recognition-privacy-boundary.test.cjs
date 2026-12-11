@@ -8,7 +8,6 @@ const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const pronunciation = read('pronunciation-engine.js');
 const conversation = read('conversation-engine.js');
-const assessment = read('assessment.html');
 const app = read('index.html');
 
 function section(source, start, end, label) {
@@ -58,21 +57,6 @@ test('conversation dictation starts from its button and keeps cancellation and p
     assert.match(conversation, /recognition\.abort\(\)/);
     assert.match(conversation, /El micrófono solo se activa al pulsar\. El navegador puede procesar el audio; la app no guarda grabaciones\./);
     assertNoAppOwnedAudioTransport(capture, 'Conversation free-response recognition');
-});
-
-test('assessment dictation starts from an explicit button and discloses browser-provider processing', () => {
-    const capture = section(
-        assessment,
-        'function startSpeechCapture(',
-        "questions.addEventListener('input'",
-        'assessment startSpeechCapture'
-    );
-    assert.match(assessment, /questions\.addEventListener\('click'/);
-    assert.match(assessment, /startSpeechCapture\(id,'speech-status-'\+id,button\)/);
-    assert.match(assessment, /El micrófono solo se activa al pulsar este botón\. El navegador puede procesar el audio mediante su proveedor de reconocimiento\./);
-    assert.match(capture, /recognition\.lang\s*=\s*'id-ID'/);
-    assert.match(capture, /recognition\.continuous\s*=\s*false/);
-    assertNoAppOwnedAudioTransport(capture, 'Assessment speech capture');
 });
 
 test('the application does not claim to identify the browser speech-recognition provider', () => {

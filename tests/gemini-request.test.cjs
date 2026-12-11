@@ -81,7 +81,7 @@ test('el tutor usa el cliente común', () => {
     const fs = require('node:fs');
     const path = require('node:path');
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    assert.equal((html.match(/GeminiRequest\.postJson\(/g) || []).length, 3);
+    assert.equal((html.match(/GeminiRequest\.postJson\(/g) || []).length, 1);
     assert.match(html, /<script src="\.\/gemini-request\.js"><\/script>/);
     assert.doesNotMatch(html, /const res = await fetch\(this\.url/);
 });

@@ -27,7 +27,7 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio pregenerado incluido para portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
+- Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano y francés. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

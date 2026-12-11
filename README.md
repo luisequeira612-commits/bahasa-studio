@@ -11,14 +11,13 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Idioma | Estado |
 |---|---|
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
-| Indonesio (id) | Disponible: A1, A2, B1 y B2 |
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Alemán (de) | Siguiente curso en planificación; no habilitado; diseño pendiente del usuario |
 | Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán es el siguiente curso en planificación, pero su diseño curricular aún no ha comenzado: primero se definirá con el usuario cómo estructurarlo y cómo aplicar BS-ADS. El objetivo estratégico a largo plazo contempla chino mandarín simplificado en lugar de indonesio; esto no retira el curso de indonesio, que sigue disponible hoy. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán es el siguiente curso en planificación, pero su diseño curricular aún no ha comenzado: primero se definirá con el usuario cómo estructurarlo y cómo aplicar BS-ADS. El indonesio fue retirado del catálogo activo; el objetivo estratégico contempla chino mandarín simplificado como posible sustituto futuro. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
 
 No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 
@@ -28,7 +27,7 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio pregenerado incluido para indonesio, portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
+- Audio pregenerado incluido para portugués brasileño, italiano y francés; inglés estadounidense se ofrece sin audio. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

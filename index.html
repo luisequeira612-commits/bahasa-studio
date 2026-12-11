@@ -641,7 +641,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         const WrittenResponse = (() => {
             const STORAGE_KEY = 'bahasaStudioWrittenAnswerReviewLog';
             const LIMIT = 300;
-            function normalize(value, language = 'id') {
+            function normalize(value, language = 'pt-BR') {
                 let text = String(value ?? '').normalize('NFKC').toLowerCase();
                 text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
                 text = text.replace(/[‘’‛ʼ＇\x60]/g, "'").replace(/[“”„‟«»"]/g, ' ');
@@ -686,7 +686,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return variants;
             }
             function compare(input, exercise) {
-                const language=exercise.answerLanguage||exercise.answerLocale||(exercise.type==='translate_id_es'?'es':'id');
+                const language=exercise.answerLanguage||exercise.answerLocale||(exercise.type==='translate_target_es'?'es':(LanguageManager.getLocale(LanguageManager.getActiveLanguage())||'pt-BR'));
                 const normalizedInput=normalize(input,language);
                 const alternatives=Array.isArray(exercise.acceptedAnswers)?exercise.acceptedAnswers
                     .filter(item=>typeof item==='string'||(item&&typeof item.text==='string'&&(!item.status||item.status==='approved')))
@@ -828,7 +828,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     const tx = this.db.transaction(['srs', 'settings'], 'readwrite');
                     const srsStore = tx.objectStore('srs');
                     const settingsStore = tx.objectStore('settings');
-                    const language = LanguageManager.isSupported(data.language) ? data.language : 'id';
+                    const language = LanguageManager.isSupported(data.language) ? data.language : 'pt-BR';
                     const putSetting = (key, val) => {
                         const scoped = this.scopedKey('settings', key, language);
                         settingsStore.put({ id: scoped, wordId: scoped, key: scoped, val });

@@ -71,4 +71,7 @@ test('backup validation explicitly refuses to import old Indonesian backups as a
     assert.doesNotMatch(read('pronunciation-engine.js'), /id-ID/);
     assert.doesNotMatch(read('index.html'), /translate_id_es|\| 'id'/);
     assert.doesNotMatch(read('adaptive-learning.js'), /conversation|translate_es_id/);
+    assert.doesNotMatch(read('curriculum-loader.js'), /idn|translate_id_es|translate_es_id/);
+    assert.doesNotMatch(read('tap-translation.js'), /activeLanguage === 'id'|translate_es_id|Indonesian/);
+    assert.doesNotMatch(read('writing-practice.js'), /Bahasa Indonesia|Saya |Hari ini|indonesio/);
 });

@@ -68,6 +68,7 @@ function collectTranslationCandidates(levels) {
       for (const item of exercises) {
         const exercise = item.exercise;
         if (exercise?.type !== 'translate_es_id' || !exercise.prompt || !exercise.answer) continue;
+        if (level.id === 'B2' && !/^b2_u(?:[1-9]|[1-5]\\d|60)$/.test(String(unit.id || ''))) continue;
         const source = parseSpanishPrompt(exercise.prompt);
         if (!source) continue;
         candidates.push({

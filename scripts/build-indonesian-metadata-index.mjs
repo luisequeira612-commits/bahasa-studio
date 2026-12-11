@@ -17,6 +17,7 @@ function mergeMetadataValue(left, right) {
   for (const value of values) {
     if (!unique.some(existing => JSON.stringify(existing) === JSON.stringify(value))) unique.push(value);
   }
+  if (Array.isArray(left) || Array.isArray(right)) return unique;
   return unique.length === 1 ? unique[0] : unique;
 }
 
@@ -49,12 +50,27 @@ function compactVocabulary(levels) {
         if (previous) {
           const canonical = value => JSON.stringify({
             text: value.text,
-            translation: value.translation,
-            example: value.example,
-            exampleTranslation: value.exampleTranslation
+            translation: value.translation
           });
           if (canonical(previous) !== canonical(record)) {
             throw new Error('Conflicting Indonesian vocabulary metadata for ID: ' + word.id);
+          }
+          if (previous.example !== record.example || previous.exampleTranslation !== record.exampleTranslation) {
+            previous.examples ||= [{
+              level: previous.level,
+              unitId: previous.unitId,
+              example: previous.example,
+              exampleTranslation: previous.exampleTranslation
+            }];
+            const variant = {
+              level: level.id,
+              unitId: unit.id,
+              example: record.example,
+              exampleTranslation: record.exampleTranslation
+            };
+            if (!previous.examples.some(item => JSON.stringify(item) === JSON.stringify(variant))) {
+              previous.examples.push(variant);
+            }
           }
           for (const key of aliasKeys) {
             if (record[key] === undefined) continue;

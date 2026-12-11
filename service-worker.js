@@ -321,7 +321,7 @@ async function migrateLegacyAudioCache() {
                     hashesByLanguage.set(language, await readAudioHashes(appCache, language));
                 }
                 const currentHashes = hashesByLanguage.get(language);
-                const clipMatch = new URL(request.url).pathname.match(/\\/audio\\/[a-z]{2}(?:-[A-Z]{2})?\\/([a-f0-9]{12})\\.(?:mp3|opus)$/i);
+                const clipMatch = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
                 const expectedHash = clipMatch && currentHashes ? currentHashes[clipMatch[1].toLowerCase()] : null;
                 const existing = await audioCache.match(request);
                 if (existing) {

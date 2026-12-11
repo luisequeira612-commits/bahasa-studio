@@ -18,7 +18,7 @@ function loadLanguages() {
 
 test('the runtime catalog contains the retained nine languages and defaults to Brazilian Portuguese', () => {
     const manager = loadLanguages();
-    assert.deepEqual(manager.list().map(language => language.code), ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
+    assert.deepEqual(Array.from(manager.list(), language => language.code), ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
     assert.equal(manager.isSupported('id'), false);
     assert.equal(manager.isAvailable('id'), false);
     assert.equal(manager.getActiveLanguage(), 'pt-BR');

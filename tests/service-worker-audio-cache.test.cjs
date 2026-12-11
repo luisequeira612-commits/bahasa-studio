@@ -94,6 +94,34 @@ test('el Service Worker deriva los idiomas de audio del catálogo central', () =
     assert.ok(!worker.supportedAudioLanguages.includes('xx'));
 });
 
+test('la activación elimina solo las cachés de audio de idiomas retirados', async () => {
+    const retired = new MemoryCache([
+        [audioUrl('0123456789ab', 'id'), new Response('retired Indonesian audio', { status: 200 })]
+    ]);
+    const english = new MemoryCache([
+        [audioUrl('abcdef012345', 'en'), new Response('English audio', { status: 200 })]
+    ]);
+    const portuguese = new MemoryCache([
+        [audioUrl('fedcba987654', 'pt-BR'), new Response('Portuguese audio', { status: 200 })]
+    ]);
+    const worker = createWorker(new Map([
+        [CURRENT_CACHE_NAME, new MemoryCache()],
+        ['guardi-audio-v2-id', retired],
+        ['guardi-audio-v2-en', english],
+        ['guardi-audio-v2-pt-BR', portuguese]
+    ]));
+
+    let activation;
+    worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
+    await activation;
+
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-id'), false, 'retired Indonesian cache is purged');
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-en'), true, 'English cache is preserved');
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-pt-BR'), true, 'Brazilian Portuguese cache is preserved');
+    assert.equal(worker.cacheStore.has(CURRENT_CACHE_NAME), true, 'the app shell cache is preserved');
+    assert.equal(worker.claimCalls, 1);
+});
+
 test('migra MP3 completos de todas las cachés antiguas antes de borrarlas', async () => {
     const firstId = '0123456789ab';
     const secondId = 'abcdef012345';

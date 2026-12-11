@@ -295,7 +295,7 @@ test('warns when later-unit vocabulary appears in examples, dialogue, prompts an
       {
         id: 'u1', title: 'First',
         vocab: [{ id: 'first', target: 'um', esp: 'uno', ex: 'Eu vou viajar para a escola.', exEsp: 'Voy a la escuela.' }],
-        exercises: [{ type: 'listen', prompt: 'Traduce: «mañana»', hint: 'Usa también «viajar».', audioText: 'Amanhã eu vou viajar.', answer: 'Amanhã eu vou viajar.' }],
+        exercises: [{ type: 'listen', prompt: 'Traduce: «amanhã»', hint: 'Usa también «viajar».', audioText: 'Amanhã eu vou viajar.', answer: 'Amanhã eu vou viajar.' }],
       },
       { id: 'u2', title: 'Second', vocab: [
         { id: 'later', target: 'viajar', esp: 'viajar' },

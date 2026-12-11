@@ -132,6 +132,6 @@ test('dictionary integration keeps vocabulary adaptation in App and preserves fi
     assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
     assert.match(html, /oninput="App\.filterDict\(\)"/);
     assert.match(html, /filterDict\(\)\s*\{[\s\S]*?dictSearch[\s\S]*?dictContainer/);
-    assert.equal((html.match(/App\.renderDict\(\)/g) || []).length, 2,
-        'custom lesson save and remove continue refreshing the dictionary');
+    assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
+        'application initialization continues loading the dictionary');
 });

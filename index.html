@@ -837,8 +837,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             }
         };
 
-        /* 2. CURRICULO COMPLETO A1 CON ESTRUCTURA A2-B2 */
-                /* 2. CURRICULO A1/A2 EXTERNO; B1/B2 SE CONSERVAN AQUI */
+        /* 2. CURRÍCULOS POR IDIOMA: se cargan bajo demanda desde el registro activo. */
         const CourseData = {
             // Curriculum data is loaded from the active language registry at startup.
             levels: ['A1', 'A2', 'B1', 'B2'].map(id => ({ id, units: [] }))
@@ -1275,7 +1274,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const current = this.activeQueue[this.currentIndex];
                 if (current.direction === 'es-id') {
                     document.getElementById('srsAnswerText').innerText = current.vocab.text + (current.vocab.example ? ' (' + current.vocab.example + ')' : '');
-                    if (LanguageManager.getActiveLanguage() === 'id') AudioEngine.speak(current.vocab.text);
                 } else {
                     document.getElementById('srsAnswerText').innerText = current.vocab.translation + (current.vocab.exampleTranslation ? ' (' + current.vocab.exampleTranslation + ')' : '');
                 }

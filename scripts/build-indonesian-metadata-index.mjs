@@ -244,7 +244,7 @@ async function main() {
       vocabulary: index.counts.vocabulary,
       translationCandidates: index.counts.translationCandidates,
       levels: index.levels
-    }) + String.fromCharCode(10));
+  }) + '\n');
     return;
   }
   const output = resolve(root, process.argv[2] || 'artifacts/indonesian-metadata-index.json');

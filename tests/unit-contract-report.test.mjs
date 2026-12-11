@@ -26,7 +26,7 @@ test('counts B1 direct and lesson exercises together for the unit contract', () 
   assert.equal(rows.length, 1);
   assert.equal(rows[0].level, 'B1');
   assert.equal(rows[0].count, 5);
-  assert.deepEqual(rows[0].types, ['listen', 'mc', 'order', 'fill', 'write']);
+  assert.deepEqual(rows[0].types, ['fill', 'listen', 'mc', 'order', 'write']);
   assert.equal(rows[0].full, 5);
   assert.equal(rows[0].own, 1);
   assert.equal(rows[0].review, true);

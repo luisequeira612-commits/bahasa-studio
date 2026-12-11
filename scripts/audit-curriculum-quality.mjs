@@ -220,12 +220,12 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
           issues.push(issue('error', 'VOCAB_ID_MISSING', wordPath, 'La entrada necesita un ID.'));
         } else if (vocabIds.has(word.id)) {
           const previous = vocabIds.get(word.id);
-          const sametarget-languageTerm = String(previous.target ?? '').trim().toLocaleLowerCase() === String(word.target ?? '').trim().toLocaleLowerCase();
-          if (sametarget-languageTerm) {
-            issues.push(issue('info', 'VOCAB_ID_REUSED_SAME_TERM', wordPath, `El ID ${word.id} vuelve a aparecer para el mismo término idioma objetivo; primera aparición en ${previous.path}.`));
+          const sameTargetTerm = String(previous.target ?? '').trim().toLocaleLowerCase() === String(word.target ?? '').trim().toLocaleLowerCase();
+          if (sameTargetTerm) {
+            issues.push(issue('info', 'VOCAB_ID_REUSED_SAME_TERM', wordPath, `El ID ${word.id} vuelve a aparecer para el mismo término en el idioma objetivo; primera aparición en ${previous.path}.`));
             const normalizeGloss = (value) => String(value ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
             if (normalizeGloss(previous.esp) && normalizeGloss(word.esp) && normalizeGloss(previous.esp) !== normalizeGloss(word.esp)) {
-              issues.push(issue('warning', 'VOCAB_TRANSLATION_INCONSISTENT', wordPath, `El ID ${word.id} mantiene el término idioma objetivo, pero cambia la glosa española respecto a ${previous.path}; revisar si es una diferencia contextual o una inconsistencia.`));
+              issues.push(issue('warning', 'VOCAB_TRANSLATION_INCONSISTENT', wordPath, `El ID ${word.id} mantiene el término en el idioma objetivo, pero cambia la glosa española respecto a ${previous.path}; revisar si es una diferencia contextual o una inconsistencia.`));
             }
           } else {
             issues.push(issue('error', 'VOCAB_ID_DUPLICATE', wordPath, `El ID ${word.id} identifica términos distintos; primera aparición en ${previous.path}.`));
@@ -238,7 +238,7 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
           }
         }
         if (!word.ex || !word.exEsp) {
-          issues.push(issue('warning', 'VOCAB_EXAMPLE_INCOMPLETE', wordPath, 'Falta el ejemplo idioma objetivo o su traducción española.'));
+          issues.push(issue('warning', 'VOCAB_EXAMPLE_INCOMPLETE', wordPath, 'Falta el ejemplo en el idioma objetivo o su traducción española.'));
         }
       });
     }
@@ -775,7 +775,7 @@ export function auditCurricula(curricula) {
           'info',
           'VOCAB_TERM_REUSED_WITH_DIFFERENT_ID',
           `${curriculum.id}.units[${unitIndex}].vocab[${wordIndex}]`,
-          `El término idioma objetivo “${word.target}” ya aparece en un nivel anterior con ID ${references.map((item) => `${item.id} (${item.sourcePath})`).join('; ')}. Revisar si corresponde reutilizar el ID canónico o si se está enseñando un sentido distinto.`
+          `El término en el idioma objetivo “${word.target}” ya aparece en un nivel anterior con ID ${references.map((item) => `${item.id} (${item.sourcePath})`).join('; ')}. Revisar si corresponde reutilizar el ID canónico o si se está enseñando un sentido distinto.`
         ));
       });
     });

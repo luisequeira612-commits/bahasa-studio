@@ -307,9 +307,9 @@ test('warns when later-unit vocabulary appears in examples, dialogue, prompts an
   const textIssues = report.issues.filter((item) => item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION');
   assert.ok(textIssues.some((item) => item.path.endsWith('.vocab[0].ex') && item.message.includes('viajar')));
   assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].prompt#quoted[0]') && item.message.includes('amanhã')));
-  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].hint#quoted[0]') && item.message.includes('ir')));
-  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].audioText') && item.message.includes('ir')));
-  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].answer') && item.message.includes('ir')));
+  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].hint#quoted[0]') && item.message.includes('viajar')));
+  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].audioText') && item.message.includes('viajar')));
+  assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].answer') && item.message.includes('viajar')));
 });
 
 test('warns when a lesson prompt or dialogue contains vocabulary introduced in a later lesson', () => {
@@ -370,13 +370,13 @@ test('continues scanning model answers written entirely in target-language', () 
     id: 'A1',
     units: [
       { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ type: 'write', modelAnswer: 'Eu vou viajar.' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'ir', esp: 'ir' }], exercises: [] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'viajar', esp: 'viajar' }], exercises: [] },
     ],
   });
 
   assert.ok(report.issues.some((item) =>
     item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION' &&
-    item.path.endsWith('.modelAnswer') && item.message.includes('ir')
+    item.path.endsWith('.modelAnswer') && item.message.includes('viajar')
   ));
 });
 
@@ -390,10 +390,10 @@ test('counts a component as introduced through an earlier multiword vocabulary e
     ],
   });
 
-  assert.ok(!report.issues.some((item) => item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION' && item.message.includes('Apa')));
+  assert.ok(!report.issues.some((item) => item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION' && item.message.includes('Como')));
 });
 
-test('keeps the specific Di sini warning without a duplicate Sini warning', () => {
+test('keeps the specific aqui mesmo warning without a duplicate mesmo warning', () => {
   const report = auditCurriculum({
     id: 'A1',
     units: [
@@ -447,7 +447,7 @@ test('lesson text scan allows future vocabulary explicitly declared as review', 
     id: 'A1',
     units: [{
       id: 'u1', title: 'One',
-      vocab: [{ id: 'first', target: 'um', esp: 'uno' }, { id: 'later', target: 'ir', esp: 'ir' }],
+      vocab: [{ id: 'first', target: 'um', esp: 'uno' }, { id: 'later', target: 'viajar', esp: 'viajar' }],
       lessons: [
         { vocabIds: ['first'], reviewVocabIds: ['later'], exercises: [{ type: 'listen', prompt: 'Escucha «Eu vou»', audioText: 'Eu vou.' }] },
         { vocabIds: ['later'], exercises: [] },

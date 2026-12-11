@@ -171,29 +171,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <!-- CURSO / RUTA -->
     <main id="view-route" class="app-view active">
 
-        <details class="feature-drawer learning-tool-panel" id="aiGeneratorDrawer">
-            <summary>Generador de lecciones con IA</summary>
-            <div class="feature-drawer-content">
-        <div class="card" style="margin-bottom:12px; padding:12px;">
-            <div id="nextTopicLine" style="font-size:0.9rem; margin-bottom:8px;"></div>
-            <label for="syllabusSelector" style="display:block; font-size:0.85rem; margin:8px 0 4px;">Empezar desde un tema del temario</label>
-            <select id="syllabusSelector" class="input-field" aria-label="Elegir tema inicial"></select>
-            <div style="display:flex; gap:8px; margin-top:8px;">
-                <button class="btn btn-outline" onclick="AIGen.skipTopic()">Saltar tema</button>
-                <button class="btn btn-outline" onclick="AIGen.chooseTopic()">Usar tema elegido</button>
-            </div>
-            <button class="btn" style="margin-top:8px;" onclick="AIGen.next(1)">✨ Generar siguiente lección</button>
-            <button class="btn btn-outline" style="margin-top:8px;" onclick="AIGen.next(5)">Preparar 5 lecciones seguidas</button>
-            <div id="batchStatus" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;"></div>
-            <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="AIGen.toggle()">Elegir tema propio</button>
-            <div id="aiGenPanel" style="display:none; margin-top:10px;">
-                <input type="text" id="aiTopic" class="input-field" placeholder="Tema (ej: en el mercado, pedir comida, números)">
-                <button class="btn" id="aiGenBtn" style="margin-top:8px;" onclick="AIGen.generate()">Generar</button>
-                <div id="aiPreview" style="margin-top:10px;"></div>
-            </div>
-        </div>
-            </div>
-        </details>
 
         <details class="feature-drawer learning-tool-panel" id="writingPracticeDrawer">
             <summary>Cuaderno de escritura</summary>
@@ -249,7 +226,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <button class="learning-sheet-close" type="button" aria-label="Cerrar herramientas" onclick="App.closeLearningActionSheet('learningToolsSheetOverlay')">×</button>
                 <h2 id="learningToolsSheetTitle">Herramientas</h2>
                 <div class="learning-tools-sheet-list">
-                    <button type="button" class="learning-tool-sheet-row" onclick="App.openLearningToolFromSheet('aiGeneratorDrawer')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 16Z"/></svg><span><strong>Generador</strong><small>Genera lecciones desde un tema del temario.</small></span></button>
                     <button type="button" class="learning-tool-sheet-row" onclick="App.openLearningToolFromSheet('writingPracticeDrawer')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11l3 3V21H5z"/><path d="M15.5 3.5V7H19M8 11h8M8 15h8M8 18h5"/></svg><span><strong>Cuaderno</strong><small>Escribe mensajes y textos breves con vocabulario de A1.</small></span></button>
                 </div>
             </section>
@@ -2200,274 +2176,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
         }
 
-        const SYLLABUS = [
-            'Saludos y despedidas|selamat + momento del día', 'Presentarse: nombre y origen|saya + nama / dari', 'Pronombres personales|saya, kamu, dia, kami, kita, mereka',
-            'Números del 0 al 10|contar', 'Números del 11 al 100|belas, puluh, ratus', 'Preguntar el nombre|siapa, apa', 'Esto y eso|ini, itu, ada',
-            'Cortesía básica|terima kasih, maaf, tolong, silakan', 'Negación|tidak y bukan', 'La familia|posesión: orden sustantivo + dueño, -nya',
-            'Comida y bebida|makan, minum, mau', 'En el restaurante|minta, mau, berapa', 'Precios y dinero|berapa, harga, ribu, juta', 'Colores|el adjetivo va después del sustantivo',
-            'Adjetivos comunes|besar, kecil, sangat, agak', 'La casa y los objetos|di, ada', 'Lugares de la ciudad|di, ke, dari', 'Direcciones|kiri, kanan, lurus, dekat, jauh',
-            'Transporte|naik, turun, pergi, pulang', 'Hoy, ayer y mañana|hari ini, kemarin, besok', 'Días de la semana y meses|nombres de días y meses', 'La hora|jam, pukul, setengah',
-            'Rutina diaria|verbos sin conjugar', 'Trabajo y profesiones|bekerja, guru, dokter', 'Verbos de acción comunes|makan, tidur, baca, tulis', 'Preguntas|apa, siapa, di mana, kapan, mengapa, bagaimana',
-            'Querer y poder|mau, bisa, boleh, harus', 'Gustos|suka, tidak suka', 'Cantidades|banyak, sedikit, semua, beberapa', 'Plurales y reduplicación|buku-buku, orang-orang',
-            'Prefijo meN-: leer y escribir|membaca, menulis', 'Prefijo ber-|bekerja, berjalan, berbicara', 'Pasado y futuro|sudah, belum, akan, sedang', 'Comparaciones|lebih, daripada, paling',
-            'En el mercado|tawar, murah, mahal', 'Salud|sakit, obat, dokter', 'El clima|hujan, panas, dingin', 'El cuerpo|kepala, tangan, kaki', 'La ropa|baju, celana, sepatu',
-            'Pasatiempos|main, olahraga, musik', 'Viajes y alojamiento|hotel, kamar, pesan', 'Pedir ayuda|bisa tolong, bagaimana cara', 'Conjunciones|dan, atau, tetapi, karena, jadi',
-            'Frecuencia|selalu, sering, kadang-kadang, jarang', 'Sufijo -kan|membuka / membukakan', 'Sufijo -i|mengunjungi', 'Voz pasiva con di-|dibaca, ditulis', 'Imperativos|jangan, ayo, silakan',
-            'Teléfono y mensajes|halo, pesan, hubungi', 'Cultura y festividades|Lebaran, Nyepi, Bali', 'Sustantivos derivados|pe-, -an', 'Cláusulas con yang|buku yang saya baca',
-            'Opiniones|menurut, saya pikir, setuju', 'Noticias y medios|berita, pemerintah', 'Educación|sekolah, universitas, belajar', 'Medio ambiente|alam, sampah, lingkungan',
-            'Condicionales|kalau, jika, seandainya', 'Narrar el pasado|ketika, setelah, sebelum, kemudian', 'Emociones|senang, sedih, kesal', 'Registro formal e informal|Anda, gue / lu, bahasa gaul'
-        ];
 
-        const AIGen = {
-            draft: null,
-            url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-            schema: {
-                type: 'OBJECT',
-                required: ['title', 'desc', 'grammar', 'vocab', 'exercises'],
-                properties: {
-                    title: { type: 'STRING' }, desc: { type: 'STRING' }, grammar: { type: 'STRING' },
-                    vocab: { type: 'ARRAY', items: { type: 'OBJECT', required: ['idn', 'esp', 'ex', 'exEsp'],
-                        properties: { idn: { type: 'STRING' }, esp: { type: 'STRING' }, ex: { type: 'STRING' }, exEsp: { type: 'STRING' } } } },
-                    exercises: { type: 'ARRAY', items: { type: 'OBJECT', required: ['type', 'prompt', 'explanation', 'vocabIndex'],
-                        properties: {
-                            type: { type: 'STRING', enum: ['mc', 'translate_es_id', 'listen', 'order'] },
-                            prompt: { type: 'STRING' }, explanation: { type: 'STRING' }, vocabIndex: { type: 'INTEGER' },
-                            options: { type: 'ARRAY', items: { type: 'STRING' } }, answerIndex: { type: 'INTEGER' },
-                            answerText: { type: 'STRING' },
-                            words: { type: 'ARRAY', items: { type: 'STRING' } },
-                            correctOrder: { type: 'ARRAY', items: { type: 'STRING' } }
-                        } } }
-                }
-            },
-            toggle() {
-                const p = document.getElementById('aiGenPanel');
-                p.style.display = p.style.display === 'none' ? 'block' : 'none';
-            },
-            async fetchUnit(topic) {
-                if (LanguageManager.getActiveLanguage() !== 'id') throw new Error('El generador de lecciones aún no está adaptado al curso activo.');
-                const data = await GeminiRequest.postJson(this.url, App.apiKey, {
-                    contents: [{ parts: [{ text: await this.buildPrompt(topic) }] }],
-                    generationConfig: { responseMimeType: 'application/json', responseSchema: this.schema, temperature: 0.7 }
-                }, { timeoutMs: 45000 });
-                const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-                if (!parts) throw new Error('Gemini no devolvió contenido utilizable.');
-                return this.validate(JSON.parse(parts.map(p => p.text || '').join('')));
-            },
-            showNext() {
-                const el = document.getElementById('nextTopicLine');
-                if (!el) return;
-                const selector = document.getElementById('syllabusSelector');
-                if (LanguageManager.getActiveLanguage() !== 'id') {
-                    el.textContent = 'El generador de lecciones aún no está adaptado al curso activo.';
-                    if (selector) selector.disabled = true;
-                    return;
-                }
-                if (selector) selector.disabled = false;
-                const t = SYLLABUS[CustomLessons.pos];
-                el.innerHTML = t ? `<strong>Siguiente tema:</strong> ${t.split('|')[0]}` : 'Temario completado 🎉 Elige un tema propio para seguir.';
-                if (selector) {
-                    const selected = selector.value;
-                    if (selector.options.length !== SYLLABUS.length) {
-                        selector.innerHTML = SYLLABUS.map((topic, index) => `<option value="${index}">${index + 1}. ${topic.split('|')[0]}</option>`).join('');
-                    }
-                    selector.value = String(Math.min(CustomLessons.pos, SYLLABUS.length - 1));
-                    if (selected && Number(selected) === CustomLessons.pos) selector.value = selected;
-                }
-            },
-            async skipTopic() {
-                if (LanguageManager.getActiveLanguage() !== 'id') {
-                    const status = document.getElementById('batchStatus');
-                    if (status) status.innerText = 'El generador de lecciones aún no está adaptado al curso activo.';
-                    return;
-                }
-                if (CustomLessons.pos >= SYLLABUS.length) {
-                    document.getElementById('batchStatus').innerText = 'El temario ya está completo.';
-                    return;
-                }
-                CustomLessons.pos = Math.min(CustomLessons.pos + 1, SYLLABUS.length);
-                await DB.set('settings', 'syllabusPos', CustomLessons.pos);
-                this.showNext();
-                document.getElementById('batchStatus').innerText = 'Tema saltado. La posición se guardó en este dispositivo.';
-            },
-            async chooseTopic() {
-                if (LanguageManager.getActiveLanguage() !== 'id') {
-                    const status = document.getElementById('batchStatus');
-                    if (status) status.innerText = 'El generador de lecciones aún no está adaptado al curso activo.';
-                    return;
-                }
-                const selector = document.getElementById('syllabusSelector');
-                const selected = Number(selector && selector.value);
-                if (!Number.isInteger(selected) || selected < 0 || selected >= SYLLABUS.length) return;
-                CustomLessons.pos = selected;
-                await DB.set('settings', 'syllabusPos', CustomLessons.pos);
-                this.showNext();
-                document.getElementById('batchStatus').innerText = 'Tema inicial actualizado y guardado.';
-            },
-            async next(n) {
-                const st = document.getElementById('batchStatus');
-                if (LanguageManager.getActiveLanguage() !== 'id') {
-                    if (st) st.innerText = 'El generador de lecciones aún no está adaptado al curso activo.';
-                    return;
-                }
-                if (!App.apiKey) return alert('Primero guarda tu clave de Gemini en la pestaña Tutor.');
-                if (!navigator.onLine) return alert('Necesitas internet para generar lecciones.');
-                for (let i = 0; i < n; i++) {
-                    const t = SYLLABUS[CustomLessons.pos];
-                    if (!t) { st.innerText = 'Temario completado.'; return; }
-                    const [name, gram] = t.split('|');
-                    st.innerText = `Generando ${i + 1}/${n}: ${name}...`;
-                    try {
-                        const u = await this.fetchUnit(`${name} — gramática: ${gram}`);
-                        u.title = `${CustomLessons.pos + 1}. ${name}`;
-                        this.draft = u;
-                        await this.save(true);
-                        CustomLessons.pos++;
-                        await DB.set('settings', 'syllabusPos', CustomLessons.pos);
-                        this.showNext();
-                        if (i < n - 1) await new Promise(r => setTimeout(r, 4000));
-                    } catch (e) {
-                        st.innerText = 'Se detuvo: ' + e.message + '. Vuelve a intentarlo.';
-                        return;
-                    }
-                }
-                st.innerText = 'Listo. Las lecciones ya funcionan sin internet.';
-            },
-            clean(s, strict) {
-                s = String(s == null ? '' : s).replace(/[<>`]/g, '').trim();
-                return strict ? s.replace(/['"’]/g, '') : s;
-            },
-            async buildPrompt(topic) {
-                const known = getUniqueLearningVocabulary();
-                const srs = await DB.getAll('srs');
-                const weak = srs.filter(i => i.val && i.val.efactor < 2.3)
-                    .map(i => known.find(v => v.id === i.key)).filter(Boolean).slice(0, 10).map(v => v.idn);
-                const lvl = CourseData.levels.filter(l => l.units.some(u =>
-                    (l.id !== 'B2' || /^b2_u(?:[1-9]|[1-5]\d|60)$/.test(u.id)) && App.completedUnits.includes(u.id)
-                )).map(l => l.id).pop() || 'A1';
-                return `Eres un profesor de indonesio estándar (bahasa baku) para hispanohablantes. Crea UNA unidad sobre el tema: "${topic}".
-Nivel del alumno: ${lvl}, empezó de cero absoluto (unidades completadas: ${App.completedUnits.length}). Sé gradual y no asumas conocimientos previos.
-Palabras que el alumno ya conoce (no las uses como vocabulario nuevo, pero sí puedes usarlas en frases): ${known.slice(-200).map(v => v.idn).join(', ') || 'ninguna'}.
-${weak.length ? 'Palabras débiles que conviene reforzar en ejemplos y ejercicios: ' + weak.join(', ') + '.' : ''}
-Requisitos:
-- 8 palabras o frases nuevas (vocab), muy básicas y útiles, cada una con ejemplo corto en indonesio (2 a 5 palabras) y su traducción al español.
-- "grammar": explicación breve en español (2 o 3 frases) de un punto gramatical relacionado.
-- 14 ejercicios: 4 mc (4 opciones, answerIndex desde 0), 3 translate_es_id (answerText con UNA respuesta canónica corta), 4 listen (el alumno escucha answerText en indonesio y lo escribe; el prompt dice "Escribe lo que escuchas"), 3 order (4 a 6 palabras; "words" y "correctOrder" con las mismas palabras).
-- En cada mc, las cuatro opciones deben pertenecer a la misma categoría semántica y gramatical (por ejemplo, cuatro alimentos, cuatro verbos o cuatro expresiones de tiempo). Usa distractores plausibles, del mismo nivel y claramente incorrectos; no mezcles comida con pronombres, verbos con lugares ni palabras con frases. La respuesta correcta debe aparecer una sola vez.
-- Cada palabra debe aparecer en al menos 2 ejercicios, en contextos distintos.
-- "vocabIndex" es la posición (desde 0) de la palabra del vocab que practica el ejercicio.
-- Prompts y explicaciones en español; respuestas en indonesio. No uses comillas ni apóstrofes dentro del texto en indonesio.
-- No inventes palabras ni reglas; si dudas, elige algo más simple.`;
-            },
-            async generate() {
-                const topic = this.clean(document.getElementById('aiTopic').value, true);
-                if (LanguageManager.getActiveLanguage() !== 'id') {
-                    const languageName = (LanguageManager.getLanguage(LanguageManager.getActiveLanguage()) || {}).name || 'este idioma';
-                    document.getElementById('aiPreview').innerText = 'La generación de lecciones personalizadas aún no está adaptada al curso de ' + languageName + '.';
-                    return;
-                }
-                if (!topic) return alert('Escribe un tema para la lección.');
-                if (!App.apiKey) return alert('Primero guarda tu clave de Gemini en la pestaña de IA.');
-                if (!navigator.onLine) return alert('Necesitas internet para generar una lección.');
-                const btn = document.getElementById('aiGenBtn');
-                const prev = document.getElementById('aiPreview');
-                btn.disabled = true;
-                prev.innerText = 'Generando...';
-                try {
-                    const data = await GeminiRequest.postJson(this.url, App.apiKey, {
-                        contents: [{ parts: [{ text: await this.buildPrompt(topic) }] }],
-                        generationConfig: { responseMimeType: 'application/json', responseSchema: this.schema, temperature: 0.7 }
-                    }, { timeoutMs: 45000 });
-                    const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-                    if (!parts) throw new Error('Gemini no devolvió contenido utilizable.');
-                    this.draft = this.validate(JSON.parse(parts.map(p => p.text || '').join('')));
-                    this.renderPreview();
-                } catch (e) {
-                    this.draft = null;
-                    prev.innerText = 'No se pudo generar: ' + e.message;
-                } finally {
-                    btn.disabled = false;
-                }
-            },
-            validate(d) {
-                const c = (s, strict) => this.clean(s, strict);
-                const vocab = (d.vocab || []).map(v => ({ idn: c(v.idn, true), esp: c(v.esp), ex: c(v.ex), exEsp: c(v.exEsp) }));
-                if (vocab.length < 3 || vocab.some(v => !v.idn || !v.esp || !v.ex || !v.exEsp)) throw new Error('vocabulario incompleto');
-                const id = 'ai_' + Date.now().toString(36);
-                vocab.forEach((v, i) => v.id = `${id}_v${i}`);
-                const exercises = [];
-                for (const e of d.exercises || []) {
-                    const vi = e.vocabIndex;
-                    if (!Number.isInteger(vi) || vi < 0 || vi >= vocab.length) continue;
-                    const base = { vocabId: vocab[vi].id, type: e.type, prompt: c(e.prompt), explanation: c(e.explanation) };
-                    if (!base.prompt) continue;
-                    if (e.type === 'mc') {
-                        const options = (e.options || []).map(o => c(o, true));
-                        const uniq = new Set(options.map(o => o.toLowerCase())).size === options.length;
-                        if (options.length < 3 || options.length > 4 || options.some(o => !o) || !uniq) continue;
-                        if (!Number.isInteger(e.answerIndex) || e.answerIndex < 0 || e.answerIndex >= options.length) continue;
-                        exercises.push({ ...base, options, answer: e.answerIndex });
-                    } else if (e.type === 'translate_es_id' || e.type === 'listen') {
-                        const answer = c(e.answerText, true);
-                        if (answer) exercises.push({ ...base, answer });
-                    } else if (e.type === 'order') {
-                        const words = (e.words || []).map(w => c(w, true));
-                        const order = (e.correctOrder || []).map(w => c(w, true));
-                        if (words.length < 2 || words.length > 8 || words.some(w => !w)) continue;
-                        if ([...words].sort().join('|') !== [...order].sort().join('|')) continue;
-                        exercises.push({ ...base, words, correctOrder: order });
-                    }
-                }
-                if (exercises.length < 8) throw new Error('la IA devolvió pocos ejercicios válidos, intenta de nuevo');
-                const known = new Set();
-                getLevels().forEach(l => l.units.forEach(u => u.vocab.forEach(v => known.add(v.idn.toLowerCase()))));
-                return {
-                    id, custom: true, title: c(d.title) || 'Lección IA', desc: c(d.desc), grammar: c(d.grammar), vocab, exercises,
-                    skipped: (d.exercises || []).length - exercises.length,
-                    repeated: vocab.filter(v => known.has(v.idn.toLowerCase())).map(v => v.idn)
-                };
-            },
-            renderPreview() {
-                const d = this.draft;
-                document.getElementById('aiPreview').innerHTML = `
-                    <h3>${App.escapeHtml(d.title)}</h3>
-                    <p style="font-size:0.85rem; color:var(--text-muted);">${App.escapeHtml(d.desc)}</p>
-                    <div style="background:var(--bg-card); padding:8px; border-radius:6px; font-size:0.8rem; margin:8px 0;">💡 ${App.escapeHtml(d.grammar)}</div>
-                    <ul style="font-size:0.85rem; padding-left:18px;">
-                        ${d.vocab.map(v => `<li><strong>${App.escapeHtml(v.idn)}</strong> — ${App.escapeHtml(v.esp)}<br><small>${App.escapeHtml(v.ex)} (${App.escapeHtml(v.exEsp)})</small></li>`).join('')}
-                    </ul>
-                    <p style="font-size:0.8rem; margin-top:6px;">${d.exercises.length} ejercicios${d.skipped ? ` (${d.skipped} descartados por formato inválido)` : ''}${d.repeated.length ? ` · Ya conocías: ${d.repeated.join(', ')}` : ''}</p>
-                    <div style="display:flex; gap:8px; margin-top:8px;">
-                        <button class="btn" onclick="AIGen.save()">Guardar</button>
-                        <button class="btn btn-outline" onclick="AIGen.generate()">Regenerar</button>
-                        <button class="btn btn-outline" onclick="AIGen.discard()">Descartar</button>
-                    </div>`;
-            },
-            async save(quiet) {
-                const u = this.draft;
-                if (!u) return;
-                delete u.skipped; delete u.repeated;
-                CustomLessons.units.push(u);
-                await DB.set('settings', 'customUnits', CustomLessons.units);
-                App.updateStorageStatus();
-                this.discard();
-                document.getElementById('aiTopic').value = '';
-                App.renderCourseRoute();
-                App.renderDict();
-                if (!quiet) alert('Lección guardada. Ya está disponible sin internet.');
-            },
-            discard() {
-                this.draft = null;
-                document.getElementById('aiPreview').innerText = '';
-            },
-            async remove(id) {
-                if (!confirm('¿Eliminar esta lección generada?')) return;
-                CustomLessons.units = CustomLessons.units.filter(u => u.id !== id);
-                await DB.set('settings', 'customUnits', CustomLessons.units);
-                App.updateStorageStatus();
-                App.renderCourseRoute();
-                App.renderDict();
-            }
-        };
 
         /* 6. CONTROLADOR PRINCIPAL Y TUTOR SECUNDARIO */
         let STUDY_LANGUAGE_LABEL = (LanguageManager.getLanguage(LanguageManager.getActiveLanguage()) || {}).name || 'Idioma del curso';
@@ -2530,7 +2239,6 @@ Requisitos:
                 this.apiKey = (await DB.get('settings', 'geminiApiKey')) || '';
                 CustomLessons.units = (await DB.get('settings', 'customUnits')) || [];
                 CustomLessons.pos = (await DB.get('settings', 'syllabusPos')) || 0;
-                AIGen.showNext();
                 try { if (localStorage.getItem('bs_dark') === '1') document.body.classList.add('dark-mode'); } catch (e) {}
                 try {
                     if (navigator.storage && typeof navigator.storage.persist === 'function') {
@@ -3683,7 +3391,7 @@ Requisitos:
                     }});
                 }
                 if (parsed.syllabusPos !== undefined &&
-                    (!Number.isSafeInteger(parsed.syllabusPos) || parsed.syllabusPos < 0 || parsed.syllabusPos > SYLLABUS.length)) fail();
+                    (!Number.isSafeInteger(parsed.syllabusPos) || parsed.syllabusPos < 0 || parsed.syllabusPos > 1000)) fail();
                 const syllabusPos = parsed.syllabusPos === undefined ? 0 : parsed.syllabusPos;
                 const studyActivity = StudyActivity.validateBackup(parsed.studyActivity, new Date());
                 return { version: 3, language, xp: parsed.xp, completedUnits, completedLessons, customUnits, syllabusPos, srs, studyActivity };

@@ -150,7 +150,7 @@ test('optional interactive audio export covers every static playback surface', a
     assert.equal(countSource('conversation-turn'), 27, 'all unique conversation turns must be collected');
     assert.equal(countSource('conversation-example'), 27, 'all unique speakable conversation examples must be collected');
     assert.equal(staticEntries.length, 93, 'remaining static playback sources must deduplicate to 93 distinct texts');
-    assert.equal(staticEntries.filter((entry) => baseIds.has(entry.id)).length, 29, '29 static texts are already covered by the existing library');
+    assert.equal(staticEntries.filter((entry) => baseIds.has(entry.id)).length, 28, '28 static texts are already covered by the remaining language library');
     assert.deepEqual(missingBySource, {
       'exercise-audioText': 15,
       'conversation-turn': 26,

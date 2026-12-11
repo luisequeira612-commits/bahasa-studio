@@ -1830,3 +1830,8 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 **Límite deliberado:** esta microtarea es una protección de arquitectura, no se presenta como optimización de cold start terminada. La reducción real de transferencia llegará al reemplazar los arrays B1/B2 inline por descriptores y cargarlos al seleccionar el nivel.
 
 **Fases:** Fase 1 — baseline B1/B2 fusionado en #1293. Fase 2 — contrato de niveles iniciales implementado; selección asíncrona y estados de carga aún pendientes. Fase 3 — extracción curricular aún pendiente. Fase 4 — caché offline y medición pendientes.
+
+
+## Update 2026-12-10 — Indonesian B1/B2 extraction handoff
+
+PR #1296, #1297 and #1298 are merged. B1/B2 are still inline in `index.html`; extraction and initial-payload reduction are not complete. The verified compatibility blockers, file layout, safe execution order and extraction invariants are documented in [INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md](./INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md). Do not remove inline data until the SRS, progress, dictionary, tap-translation, backup and offline consumers have been migrated and tested.

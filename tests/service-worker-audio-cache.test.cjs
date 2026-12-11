@@ -488,6 +488,7 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
         }))]
     ]);
     const worker = createWorker(new Map([[CURRENT_CACHE_NAME, appCache]]), undefined, { [id]: hash('network audio') });
+    appCache.entries.set(ORIGIN + '/bahasa-studio/audio/en/metadata.json', new Response(JSON.stringify({ audio_hashes: { [id]: hash('network audio') } })));
     for (const [language, id] of [['en', 'a1b2c3d4e5f6'], ['pt-BR', 'a1b2c3d4e5f6']]) {
         const request = new Request(audioUrl(id, language));
         let responsePromise;
@@ -500,7 +501,7 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
         assert.equal((await responsePromise).status, 200);
         await lifetimePromise;
     }
-    assert.ok(worker.cacheStore.has('guardi-audio-v2-pt-BR'));
+    assert.ok(worker.cacheStore.has('guardi-audio-v2-en'));
     assert.ok(worker.cacheStore.has('guardi-audio-v2-pt-BR'));
     assert.ok(await worker.cacheStore.get('guardi-audio-v2-en').match(new Request(audioUrl('a1b2c3d4e5f6', 'en'))));
     assert.ok(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(new Request(audioUrl('a1b2c3d4e5f6', 'pt-BR'))));

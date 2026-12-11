@@ -29,6 +29,22 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   ]);
 });
 
+test('preserves capitalization variants for shared Indonesian vocabulary IDs', () => {
+  const index = buildIndonesianMetadataIndex([
+    { id: 'A2', units: [{ id: 'a2_u20', unitNumber: 20, vocab: [
+      { id: 'a2u20_kebersihan', idn: 'kebersihan', esp: 'Limpieza' }
+    ] }] },
+    { id: 'B1', units: [{ id: 'b1_u12', unitNumber: 12, vocab: [
+      { id: 'a2u20_kebersihan', idn: 'Kebersihan', esp: 'Limpieza' }
+    ] }] }
+  ]);
+  assert.equal(index.vocabulary[0].text, 'kebersihan');
+  assert.deepEqual(index.vocabulary[0].textVariants, [
+    { level: 'A2', unitId: 'a2_u20', text: 'kebersihan' },
+    { level: 'B1', unitId: 'b1_u12', text: 'Kebersihan' }
+  ]);
+});
+
 test('preserves level-specific Spanish translation variants for shared Indonesian vocabulary IDs', () => {
   const index = buildIndonesianMetadataIndex([
     { id: 'A1', units: [{ id: 'a1_u1', unitNumber: 1, vocab: [
@@ -64,7 +80,7 @@ test('rejects conflicting canonical vocabulary records that reuse an ID', () => 
   assert.throws(() => buildIndonesianMetadataIndex([
     { id: 'B1', units: [{ id: 'b1_u1', unitNumber: 1, vocab: [{ id: 'v1', idn: 'rumah', esp: 'casa' }] }] },
     { id: 'B2', units: [{ id: 'b2_u1', unitNumber: 1, vocab: [{ id: 'v1', idn: 'gedung', esp: 'edificio' }] }] }
-  ]), /Conflicting Indonesian vocabulary metadata/);
+  ]), /Conflicting Indonesian vocabulary text/);
 });
 
 test('matches the runtime Indonesian B2 fallback boundary at U60', () => {

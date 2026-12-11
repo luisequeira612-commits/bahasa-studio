@@ -236,7 +236,7 @@ test('warns when a reused vocabulary ID keeps the target-language term but chang
     id: 'A1',
     units: [
       { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'bueno' }], exercises: [] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'Baik', esp: 'bien' }], exercises: [] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'bom', esp: 'bem' }], exercises: [] },
     ],
   });
   assert.equal(report.error_count, 0);
@@ -252,7 +252,7 @@ test('classifies same-term vocabulary ID reuse with the same gloss as informatio
     id: 'A1',
     units: [
       { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'Bueno', ex: 'Dia bom', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BAIK', esp: '  bueno  ', ex: 'Dia bom', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BOM', esp: '  bueno  ', ex: 'Dia bom', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
     ],
   });
 
@@ -268,7 +268,7 @@ test('does not warn for harmless case and whitespace differences in reused gloss
     id: 'A1',
     units: [
       { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'Bueno' }], exercises: [] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BAIK', esp: '  bueno  ' }], exercises: [] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BOM', esp: '  bueno  ' }], exercises: [] },
     ],
   });
   assert.ok(!report.issues.some((item) => item.code === 'VOCAB_TRANSLATION_INCONSISTENT'));
@@ -294,18 +294,18 @@ test('warns when later-unit vocabulary appears in examples, dialogue, prompts an
     units: [
       {
         id: 'u1', title: 'First',
-        vocab: [{ id: 'first', target: 'um', esp: 'uno', ex: 'Eu vou ke sekolah.', exEsp: 'Voy a la escuela.' }],
-        exercises: [{ type: 'listen', prompt: 'Traduce: «amanhã»', hint: 'Usa también «ir».', audioText: 'Besok saya ir.', answer: 'Besok saya ir.' }],
+        vocab: [{ id: 'first', target: 'um', esp: 'uno', ex: 'Eu vou viajar para a escola.', exEsp: 'Voy a la escuela.' }],
+        exercises: [{ type: 'listen', prompt: 'Traduce: «mañana»', hint: 'Usa también «viajar».', audioText: 'Amanhã eu vou viajar.', answer: 'Amanhã eu vou viajar.' }],
       },
       { id: 'u2', title: 'Second', vocab: [
-        { id: 'later', target: 'ir', esp: 'ir' },
+        { id: 'later', target: 'viajar', esp: 'viajar' },
         { id: 'tomorrow', target: 'amanhã', esp: 'mañana' },
       ], exercises: [] },
     ],
   });
 
   const textIssues = report.issues.filter((item) => item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION');
-  assert.ok(textIssues.some((item) => item.path.endsWith('.vocab[0].ex') && item.message.includes('ir')));
+  assert.ok(textIssues.some((item) => item.path.endsWith('.vocab[0].ex') && item.message.includes('viajar')));
   assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].prompt#quoted[0]') && item.message.includes('amanhã')));
   assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].hint#quoted[0]') && item.message.includes('ir')));
   assert.ok(textIssues.some((item) => item.path.endsWith('.exercises[0].audioText') && item.message.includes('ir')));
@@ -319,10 +319,10 @@ test('warns when a lesson prompt or dialogue contains vocabulary introduced in a
       id: 'u1', title: 'One',
       vocab: [
         { id: 'first', target: 'um', esp: 'uno' },
-        { id: 'later', target: 'ir', esp: 'ir' },
+        { id: 'later', target: 'viajar', esp: 'viajar' },
       ],
       lessons: [
-        { title: 'First lesson', vocabIds: ['first'], exercises: [{ type: 'listen', prompt: 'Escucha: «Eu vou»', audioText: 'Eu vou.' }] },
+        { title: 'First lesson', vocabIds: ['first'], exercises: [{ type: 'listen', prompt: 'Escucha: «Eu vou viajar»', audioText: 'Eu vou viajar.' }] },
         { title: 'Second lesson', vocabIds: ['later'], exercises: [] },
       ],
     }],
@@ -369,7 +369,7 @@ test('continues scanning model answers written entirely in target-language', () 
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ type: 'write', modelAnswer: 'Eu vou.' }] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ type: 'write', modelAnswer: 'Eu vou viajar.' }] },
       { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'ir', esp: 'ir' }], exercises: [] },
     ],
   });
@@ -384,9 +384,9 @@ test('counts a component as introduced through an earlier multiword vocabulary e
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', target: 'Apa kabar?', esp: '¿Qué tal?' }], exercises: [] },
-      { id: 'u2', title: 'Second', vocab: [], exercises: [{ type: 'listen', audioText: 'Apa ya?' }] },
-      { id: 'u3', title: 'Third', vocab: [{ id: 'apa', target: 'Apa', esp: 'qué' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', target: 'Como vai?', esp: '¿Qué tal?' }], exercises: [] },
+      { id: 'u2', title: 'Second', vocab: [], exercises: [{ type: 'listen', audioText: 'Como assim?' }] },
+      { id: 'u3', title: 'Third', vocab: [{ id: 'apa', target: 'Como', esp: 'cómo' }], exercises: [] },
     ],
   });
 
@@ -397,15 +397,15 @@ test('keeps the specific Di sini warning without a duplicate Sini warning', () =
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [], exercises: [{ type: 'listen', audioText: 'Estou aqui.' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'di_sini', target: 'Di sini', esp: 'aquí' }], exercises: [] },
-      { id: 'u3', title: 'Third', vocab: [{ id: 'sini', target: 'Sini', esp: 'aquí' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [], exercises: [{ type: 'listen', audioText: 'Estou aqui mesmo.' }] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'di_sini', target: 'aqui mesmo', esp: 'aquí' }], exercises: [] },
+      { id: 'u3', title: 'Third', vocab: [{ id: 'sini', target: 'mesmo', esp: 'mesmo' }], exercises: [] },
     ],
   });
 
   const issues = report.issues.filter((item) => item.code === 'TEXT_VOCAB_USED_BEFORE_INTRODUCTION');
-  assert.equal(issues.filter((item) => item.message.includes('Di sini')).length, 1);
-  assert.ok(!issues.some((item) => item.message.includes('Sini')));
+  assert.equal(issues.filter((item) => item.message.includes('aqui mesmo')).length, 1);
+  assert.ok(!issues.some((item) => item.message.includes('«mesmo»')));
 });
 
 test('does not treat Spanish glosses, prose or translated options as target-language segments', () => {
@@ -659,14 +659,14 @@ test('warns when accepted alternatives duplicate each other or the canonical ans
         type: 'fill',
         prompt: 'Translate',
         answer: 'Obrigado',
-        acceptedAnswers: ['Valeu', ' makasih ', '  TERIMA   KASIH  '],
+        acceptedAnswers: ['Valeu', ' valeu ', '  OBRIGADO  '],
       }],
       lessons: [{
         exercises: [{
           type: 'fill',
           prompt: 'Translate',
           answer: 'Até logo',
-          acceptedAnswers: [{ text: 'Até logo' }, { text: ' sampai   jumpa ' }],
+          acceptedAnswers: [{ text: 'Até logo' }, { text: ' até   logo ' }],
         }],
       }],
     }],

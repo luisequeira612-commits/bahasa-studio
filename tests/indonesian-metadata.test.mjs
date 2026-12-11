@@ -37,8 +37,8 @@ test('resolves vocabulary IDs synchronously with level and unit-specific variant
   assert.equal(lookup.hasVocabularyId('shared'), true);
   assert.equal(lookup.hasVocabularyId('missing'), false);
   assert.equal(lookup.getVocabulary('shared', { level: 'B1', unitId: 'b1_u12' }).translation, 'vivienda');
-  assert.deepEqual(lookup.getVocabularyIds({ level: 'B1', unitId: 'b1_u12' }), ['shared']);
-  assert.deepEqual(lookup.getVocabularyIds({ level: 'B2' }), []);
+  assert.equal(JSON.stringify(lookup.getVocabularyIds({ level: 'B1', unitId: 'b1_u12' })), JSON.stringify(['shared']));
+  assert.equal(JSON.stringify(lookup.getVocabularyIds({ level: 'B2' })), JSON.stringify([]));
   assert.equal(lookup.getVocabulary('missing'), null);
 });
 
@@ -53,8 +53,8 @@ test('filters authored phrase-translation candidates by level, unit and normaliz
       { source: 'Hasta luego', target: 'Sampai jumpa', level: 'B2', unitId: 'b2_u60', unitNumber: 60 }
     ]
   });
-  assert.deepEqual(lookup.findTranslationCandidates('  BUENOS DÍAS ', { level: 'B1' }).map(item => item.target), ['Selamat pagi']);
-  assert.deepEqual(lookup.getTranslationCandidates({ level: 'B2', unitId: 'b2_u60' }).map(item => item.target), ['Sampai jumpa']);
+  assert.equal(JSON.stringify(lookup.findTranslationCandidates('  BUENOS DÍAS ', { level: 'B1' }).map(item => item.target)), JSON.stringify(['Selamat pagi']));
+  assert.equal(JSON.stringify(lookup.getTranslationCandidates({ level: 'B2', unitId: 'b2_u60' }).map(item => item.target)), JSON.stringify(['Sampai jumpa']));
 });
 
 test('rejects malformed indexes and duplicate vocabulary IDs', async () => {

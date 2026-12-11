@@ -24,7 +24,7 @@ const editorial = {
   review_status: 'pending',
   by_item_type: { vocabulary: 640, exercise: 1200 },
   candidate_flags: { open_response_review: 45, accepted_alternatives_review: 12 },
-  missing_fields: { example_indonesian: 4 },
+  missing_fields: { example_target_language: 4 },
   editorial_status: 'not_reviewed',
   linguistic_certification: false,
 };

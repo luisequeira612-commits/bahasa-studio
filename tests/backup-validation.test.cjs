@@ -8,8 +8,11 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const registrySandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, 'indonesian-vocabulary-ids.js'), 'utf8'), registrySandbox);
+const registryIds = Array.from(registrySandbox.window.INDONESIAN_VOCABULARY_IDS);
 
-function loadValidator() {
+function loadValidator(ids = registryIds) {
     const match = html.match(/validateBackup\(parsed\) \{([\s\S]*?)\n\s{12}\},\n\s{12}importProgress\(e\)/);
     assert.ok(match, 'App.validateBackup must be present');
     const source = `({ validateBackup(parsed) {${match[1]}\n} })`;
@@ -17,6 +20,7 @@ function loadValidator() {
         CourseData: { levels: [] },
         LanguageManager: { isAvailable(code) { return code === 'id'; } },
         LEGACY_SRS_ID_ALIASES: {},
+        INDONESIAN_VOCABULARY_IDS: ids,
         SYLLABUS: [],
         StudyActivity: { validateBackup(value) { return value === undefined ? { legacy: true } : { valid: true }; } },
         Date, Number, Set, Map, JSON, Array, Object, String, RegExp, Math
@@ -88,4 +92,19 @@ test('backup replacement remains a single IndexedDB v1 transaction', () => {
     assert.match(html, /tx\.oncomplete/);
     assert.match(html, /await LanguageManager\.setActiveLanguage\(backup\.language, \{ persist: false \}\)/,
         'after the backup transaction commits, synchronize in-memory language state without a second IndexedDB write');
+});
+
+
+test('backup v3 retains B2 SRS records while higher levels are not hydrated', () => {
+    const validator = loadValidator();
+    const result = validator.validateBackup({ ...validLegacyBackup(), srs: [
+        { key: 'a2u14_perjalanan', val: {} },
+        { key: 'not-a-curriculum-id', val: {} }
+    ] });
+    assert.deepEqual(result.srs.map(item => item.key), ['a2u14_perjalanan']);
+});
+
+test('backup validation fails closed when the synchronous vocabulary registry is unavailable or malformed', () => {
+    assert.throws(() => loadValidator(null).validateBackup(validLegacyBackup()));
+    assert.throws(() => loadValidator(['duplicate', 'duplicate']).validateBackup(validLegacyBackup()));
 });

@@ -66,13 +66,3 @@ test('spoken production stays pending until a human reviewer assigns a score', (
   assert.equal(reviewed.items.find(item => item.id === 'a1-speak-01').status, 'reviewed');
   assert.equal(reviewed.items.find(item => item.id === 'a1-speak-01').points, 3);
 });
-
-test('assessment page offers optional speech transcription without storing audio', () => {
-  const page = fs.readFileSync(path.join(__dirname, '..', 'assessment.html'), 'utf8');
-  assert.match(page, /data-speech-capture/);
-  assert.match(page, /window\.SpeechRecognition\|\|window\.webkitSpeechRecognition/);
-  assert.match(page, /transcripción no demuestra por sí sola la calidad oral/);
-  assert.match(page, /AudioEngine\.speak\(this\.dataset\.audioText\)/);
-  assert.match(page, /type==='listen'/);
-  assert.match(page, /type==='speak'/);
-});

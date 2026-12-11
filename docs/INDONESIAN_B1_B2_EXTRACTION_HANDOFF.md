@@ -88,3 +88,14 @@ Repository: `luisequeira612-commits/bahasa-studio`
 7. Keep manifests/blocks out of app-shell precache. Verify successful online caching and reopening a previously visited block offline. Do not modify `AUDIO_CACHE_NAME=guardi-audio-v2`.
 
 **Non-negotiable:** do not delete the inline B1/B2 source while any synchronous consumer can still mistake an unloaded descriptor for a complete curriculum. The metadata JSON is a preparation artifact, not a substitute for the full lesson curriculum.
+
+
+## Metadata inventory measured — 2026-12-11
+
+PR #1303 merged: `61b8ec75e1dd873fa2b3b09867b518d257f7397b`. The generated artifact from exact HEAD `1589d74809107c5e3f83227c396c80691fe594d4` was downloaded and inspected:
+- JSON bytes: 468,044 uncompressed; artifact ZIP: 77,497 bytes.
+- Vocabulary: 1,047 unique stable IDs (A1 309, A2 492, B1 194, B2 52).
+- Translation candidates: 1,105 (A1 364, A2 256, B1 229, B2 256); 800 distinct source/target pairs; zero candidates with blank source/target.
+- 47 vocabulary IDs appear in more than one level; 74 records have multiple references. Preserve all references and level-specific text/translation/example variants.
+- The JSON index is not a runtime asset. Do not fetch the full 468 KB index at startup. Design a compact synchronous ID registry for backup validation and a separate on-demand lookup for SRS/dictionary/translation. Keep authored lesson bodies separate.
+- No curriculum extraction has happened; B1/B2 remain inline and index.html size has not decreased.

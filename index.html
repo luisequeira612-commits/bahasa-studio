@@ -966,7 +966,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             if (level.id === 'A2' && !A2_RELEASE_ENABLED) return false;
             const progress = getUnitProgressState(level, unit, completedUnits, completedLessons);
             if (progress.completed || (level.id !== 'B2' && Array.isArray(skipIds) && skipIds.includes(unit.id))) return true;
-            if (level.id === 'IA') return true;
             const levels = CourseData.levels;
             const levelIndex = levels.findIndex(entry => entry.id === level.id);
             const unitIndex = level.units.findIndex(entry => entry.id === unit.id);
@@ -1893,7 +1892,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
                 const unit = this.currentUnit;
                 const level = getLevels().find(entry => entry.units.some(candidate => candidate.id === unit.id));
-                if (!level || level.id === 'IA') {
+                if (!level) {
                     await App.markUnitCompleted(unit.id);
                     for (const word of unit.vocab || []) {
                         if (!(await DB.get('srs', word.id))) await SRSEngine.recordAttempt(word.id, 4);
@@ -3064,8 +3063,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 // Si no hay API Key o estamos offline, usar fallback gramatical local
                 if (!this.apiKey || !navigator.onLine) {
                     let responseText = "Modo Tutor Local: ";
-                    const lower = text.toLowerCase();
-                    const activeLanguage = LanguageManager.getActiveLanguage();
                     responseText += "El modo local todavía no tiene explicaciones específicas para " + STUDY_LANGUAGE_LABEL + ". Consulta el Diccionario o configura la API para respuestas sobre este curso.";
                     aiDiv.innerText = responseText;
                     box.appendChild(aiDiv);

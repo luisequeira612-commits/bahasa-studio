@@ -294,19 +294,13 @@
     }
 
 
-    // Read-only common view for legacy and language-neutral vocabulary records.
-    // Indonesian's historical "idn" field is isolated here; new courses use "target".
     /** @param {Record<string, unknown> | null} word @param {string} language @returns {GuardiAdaptedVocabulary | null} */
     function adaptVocabulary(word, language) {
         const manager = root.LanguageManager;
         if (!manager || typeof manager.isSupported !== 'function' || !manager.isSupported(language)) return null;
         if (!word || typeof word !== 'object' || Array.isArray(word)) return null;
 
-        const text = typeof word.target === 'string'
-            ? word.target
-            : language === 'id' && typeof word.idn === 'string'
-                ? word.idn
-                : null;
+        const text = typeof word.target === 'string' ? word.target : null;
         const adapted = {
             id: typeof word.id === 'string' ? word.id : null,
             text,
@@ -358,9 +352,9 @@
         adapted.targetLocale = manager.getLocale(language) || 'und';
         const answerLanguage = typeof exercise.answerLanguage === 'string' && exercise.answerLanguage
             ? exercise.answerLanguage
-            : exercise.type === 'translate_id_es'
+            : exercise.type === 'translate_target_es'
                 ? 'es'
-                : typeof exercise.type === 'string' && ['fill', 'translate_es_id', 'translate_es_target', 'listen', 'write', 'order'].includes(exercise.type)
+                : typeof exercise.type === 'string' && ['fill', 'translate_es_target', 'listen', 'write', 'order'].includes(exercise.type)
                     ? language
                     : null;
         if (answerLanguage) {

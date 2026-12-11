@@ -59,3 +59,11 @@ Repository: `luisequeira612-commits/bahasa-studio`
 - Do not regenerate authored content, IDs, exercise answers, or vocabulary IDs.
 - Do not change validated Portuguese or English content.
 - Do not claim performance improvement until `index.html` has actually become smaller and measurements are recorded.
+
+## Metadata-index preparation — 2026-12-10
+
+- Added `scripts/build-indonesian-metadata-index.mjs` as a reproducible builder. It reads A1/A2 from their canonical standalone scripts and B1/B2 through the existing validated inline extractors; it does not evaluate the app runtime.
+- The output schema (v1) contains stable vocabulary IDs, Indonesian/Spanish forms, example pairs, recognized alias fields, level references for reused IDs, and every authored `translate_es_id` prompt/answer candidate from unit-level and lesson-level exercise arrays.
+- Reused vocabulary IDs are deduplicated only when their canonical forms/examples/alias metadata agree. Conflicting records fail the build instead of silently choosing one.
+- Behavior tests cover ID preservation, repeated B1/B2 references, alias/example retention, both exercise locations, and conflicting-ID rejection. The test is included in `quality:tests`.
+- This is a preparation step only: the generated JSON is not yet loaded by the app, no runtime consumer has been migrated, and no initial-payload reduction is claimed. The next step is to run the builder against the full canonical data, record real counts/bytes, and compare the output against the existing extraction fingerprints before defining consumer adapters.

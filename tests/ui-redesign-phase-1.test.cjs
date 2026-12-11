@@ -19,11 +19,12 @@ test('primary navigation exposes exactly four requested destinations', () => {
     assert.equal((nav[0].match(/class="nav-btn/g) || []).length, 4);
 });
 
-test('dictionary, pilot assessment and settings remain reachable from their parent areas', () => {
+test('dictionary and settings remain reachable while the Indonesian pilot assessment is retired', () => {
     assert.match(html, /onclick="App\.switchView\('dict'\)">📖 Diccionario/);
     assert.match(html, /id="view-dict"[\s\S]*?onclick="App\.switchView\('ai'\)">← Tutor/);
-    assert.match(html, /id="view-profile"[\s\S]*?switchView\('assessment'(?:, this)?\)[\s\S]*?Evaluación piloto/);
     assert.match(html, /id="view-profile"[\s\S]*?switchView\('settings'\)[\s\S]*?Ajustes y datos/);
+    assert.doesNotMatch(html, /switchView\('assessment'/);
+    assert.doesNotMatch(html, /id="view-assessment"/);
 });
 
 test('compact top bar keeps study activity values and selected-level progress ring', () => {

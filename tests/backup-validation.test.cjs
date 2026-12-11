@@ -15,7 +15,7 @@ function loadValidator() {
     const source = `({ validateBackup(parsed) {${match[1]}\n} })`;
     const context = {
         CourseData: { levels: [] },
-        LanguageManager: { isAvailable(code) { return code === 'id'; } },
+        LanguageManager: { isAvailable(code) { return code === 'pt-BR'; } },
         LEGACY_SRS_ID_ALIASES: {},
         SYLLABUS: [],
         StudyActivity: { validateBackup(value) { return value === undefined ? { legacy: true } : { valid: true }; } },
@@ -29,17 +29,15 @@ const validLegacyBackup = () => ({
     customUnits: [], syllabusPos: 0, srs: []
 });
 
-test('valid legacy v3 backups without language remain Indonesian', () => {
-    const result = loadValidator().validateBackup(validLegacyBackup());
-    assert.equal(result.version, 3);
-    assert.equal(result.language, 'id');
-    assert.equal(result.xp, 25);
+test('legacy v3 backups without a language are recognized as retired Indonesian and rejected', () => {
+    const validator = loadValidator();
+    assert.throws(() => validator.validateBackup(validLegacyBackup()), /curso todavía no está disponible/);
 });
 
-test('v3 backups explicitly identify Indonesian and reject unsupported languages', () => {
+test('v3 backups accept available Portuguese and reject retired or unsupported languages', () => {
     const validator = loadValidator();
-    assert.equal(validator.validateBackup({ ...validLegacyBackup(), language: 'id' }).language, 'id');
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), language: 'pt-BR' }), /curso todavía no está disponible/);
+    assert.equal(validator.validateBackup({ ...validLegacyBackup(), language: 'pt-BR' }).language, 'pt-BR');
+    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), language: 'id' }), /curso todavía no está disponible/);
     assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), language: 'xx' }), /curso todavía no está disponible/);
 });
 

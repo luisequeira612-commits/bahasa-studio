@@ -1543,19 +1543,15 @@ test('U24–U32 audit tracker vocabulary and examples stay synchronized with the
 });
 
 
-test('bundled Indonesian recordings work without an installed device voice', () => {
-  assert.match(html, /id="voiceTestStatus"/);
-  assert.doesNotMatch(html, /grabaciones de voz Piper/);
-  assert.equal(audioMetadata.engine, 'piper');
-  assert.match(audioMetadata.model_attribution, /Piper Indonesian news_tts voice/);
-  assert.ok(audioEngineSource.includes("language.voiceStatus === 'configured'") && audioEngineSource.includes('La app incluye grabaciones Piper para'));
-  assert.ok(audioEngineSource.includes("audioPath: './audio/id/'") && audioEngineSource.includes('playRecorded(text)'));
-  assert.ok(audioEngineSource.includes("const manifestEntry = this.audioManifest.get(language.code + ':' + id)") && audioEngineSource.includes("new Audio(audioPath || (language.audioPath + id + '.mp3'))"));
-  assert.ok(audioEngineSource.includes("fetch(\'./audio/manifest-multilingual.json\'"), "AudioEngine must use the central manifest without replacing offline inventories");
-  assert.ok(audioEngineSource.includes("const phrase = String(language.testPhrase || '').trim()") && audioEngineSource.includes('return this.speak(phrase)'));
-  assert.doesNotMatch(audioEngineSource, /voz predeterminada del sistema con el idioma id-ID/);
+test('retired Indonesian is unavailable and excluded from active audio fallback', () => {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'language-manager.js'), 'utf8'), sandbox);
+  const manager = sandbox.window.LanguageManager;
+  assert.equal(manager.isAvailable('id'), false);
+  assert.equal(manager.getActiveLanguage(), 'pt-BR');
+  assert.match(audioEngineSource, /: 'pt-BR'/);
+  assert.doesNotMatch(audioEngineSource, /audioPath: '\.\/audio\/id\//);
 });
-
 test('listen-and-type exercises also offer optional pronunciation practice using the expected phrase', () => {
   const start = html.indexOf("                } else if (ex.type === 'listen') {");
   const end = html.indexOf("                } else if (ex.type === 'write') {", start);

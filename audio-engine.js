@@ -230,7 +230,7 @@ window.AudioEngine = {
         const voice = this.selectedVoice || this.activeLanguageVoice;
         this.synth.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = voice && this.matchesActiveLanguage(voice) ? voice.lang : (language.locale || 'id-ID');
+        utter.lang = voice && this.matchesActiveLanguage(voice) ? voice.lang : (language.locale || 'pt-BR');
         if (voice && this.matchesActiveLanguage(voice)) {
             // A Portuguese (pt-PT) device voice is also a valid fallback for pt-BR.
             utter.voice = voice;

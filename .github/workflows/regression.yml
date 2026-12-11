@@ -99,8 +99,6 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_audio_generation.py'
       - name: Check Python audio audit syntax
         run: python -m py_compile scripts/audit_audio_technical.py
-      - name: Run assessment speech recognition lifecycle tests
-        run: node --test tests/assessment-speech-recognition.test.cjs
       - name: Run speech recognition privacy boundary tests
         run: node --test tests/speech-recognition-privacy-boundary.test.cjs
       - name: Run phase 1 UI navigation tests
@@ -368,8 +366,6 @@ jobs:
         run: node --test tests/learning-screen-phase-5b.e2e.test.cjs
       - name: Run real-browser end-to-end tests
         run: node --test tests/browser-e2e.test.cjs
-      - name: Run assessment page browser tests
-        run: node --test tests/assessment-page.e2e.test.cjs
       - name: Package a downloadable static preview for pull requests
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -381,7 +377,6 @@ jobs:
             tap-translation.js
             course-route-view.js
             gemini-request.js
-            assessment.html
             assessment-engine.js
             conversation-engine.js
             study-activity.js

@@ -464,7 +464,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <section class="card">
             <h2>Herramientas</h2>
             <button class="btn btn-outline" type="button" onclick="App.switchView('settings')">⚙️ Ajustes y datos</button>
-            <div class="profile-device-status"><span id="connectionStatus" class="connection-indicator online">Online</span><span id="localLessonsStatus" class="local-lessons-indicator">0 guardadas</span></div>
+            <div class="profile-device-status"><span id="connectionStatus" class="connection-indicator online">Online</span></div>
             <button class="btn btn-outline" type="button" onclick="App.toggleTheme()">🌓 Cambiar tema</button>
         </section>
                 <div class="card" style="margin-top:16px;">
@@ -568,7 +568,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 <script src="./audio-engine.js"></script>
 <script src="./pronunciation-engine.js"></script>
 <script src="./course-route-view.js"></script>
-    <script src="./storage-status-view.js"></script>
     <script src="./current-unit-jump-view.js"></script>
     <script src="./navigation-pills-view.js"></script>
     <script>
@@ -2177,10 +2176,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     status.textContent = navigator.onLine ? 'Online' : 'Sin conexión';
                     status.title = navigator.onLine ? 'El dispositivo tiene conexión' : 'El dispositivo no tiene conexión';
                 }
-                this.updateStorageStatus();
-            },
-            updateStorageStatus() {
-                return window.StorageStatusView.render(document, 0);
             },
             toggleTheme() { document.body.classList.toggle('dark-mode'); try { localStorage.setItem('bs_dark', document.body.classList.contains('dark-mode') ? '1' : '0'); } catch (e) {} },
             syncNavigationPills() {

@@ -118,9 +118,9 @@
                         if (isCurrent) {
                             node.style.outline = 'none';
                             node.style.outlineOffset = '0';
-                            const lessonPercent = progress.lessons.length ? Math.round(progress.completedLessonCount / progress.lessons.length * 100) : 0;
+                            const lessonProgress = progress.lessons.length ? progress.completedLessonCount / progress.lessons.length : 0;
                             const circumference = 207.35;
-                            const dashOffset = (circumference * (1 - lessonPercent / 100)).toFixed(2);
+                            const dashOffset = (circumference * (1 - lessonProgress)).toFixed(2);
                             node.innerHTML = '<svg class="node-progress-ring" viewBox="0 0 76 76" aria-hidden="true" style="position:absolute;left:50%;top:calc(50% + 2.5px);width:76px;height:76px;right:auto;bottom:auto;overflow:visible;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none"><circle class="node-progress-track" cx="38" cy="38" r="33" style="fill:none;stroke:#d1d5db;stroke-width:5"/><circle class="node-progress-value" cx="38" cy="38" r="33" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + dashOffset + '" style="fill:none;stroke:#0067C6;stroke-width:5;stroke-linecap:round"/></svg><span class="node-number" style="position:relative;z-index:1">' + (offset + index + 1) + '</span>';
                         } else if (progress.completed) {
                             node.innerHTML = '<svg class="node-state-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>';

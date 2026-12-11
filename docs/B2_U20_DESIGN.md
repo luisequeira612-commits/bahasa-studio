@@ -1,3 +1,5 @@
+> **ARCHIVADO — 11 dic 2026:** el dueño retiró el idioma indonesio por falta de claridad sobre los derechos de audio. Este documento es histórico; sus tareas, modelos, clips y planes quedan supersedidos. No reanudar ni reutilizar el contenido como parte del runtime.
+
 # B2 U20 — Coordinación correlativa baik … maupun
 
 **Estado:** implementada en la rama de trabajo; cinco lecciones authored, 16 ejercicios y cuatro tipos (mc, translate_es_id, order, write). Sin vocabulario nuevo ni IDs léxicos. Cinco frases fuente ya tienen clips Piper generados en MP3 y Opus; la unidad permanece oculta/no publicada hasta que termine CI.

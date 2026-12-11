@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 function loadShuffleHelpers() {
   const start = html.indexOf('        function shuffleArray(');
-  const end = html.indexOf('        function appendActiveRecallLessons(', start);
+  const end = html.indexOf('        function buildUnitLessons(', start);
   assert.ok(start >= 0 && end > start, 'shuffle helpers must exist before lesson generation');
   return vm.runInNewContext(
     html.slice(start, end) + '\n({ shuffleArray, shuffleOrderWords })'
@@ -53,7 +53,7 @@ test('order exercises never render the canonical answer when a different arrange
 });
 
 test('all exercise shuffle call sites use Fisher–Yates and order-specific protection', () => {
-  assert.match(html, /const options = shuffleArray\(\[word\.esp, \.\.\.distractors\]\);/);
+  assert.match(html, /const options = shuffleArray([translation, ...meanings]);/);
   assert.match(html, /const shuffled = shuffleOrderWords\(ex\.words, ex\.correctOrder\);/);
   assert.match(html, /const targetOptions = shuffleArray\(ex\.pairs\.map/);
   assert.match(html, /const espOptions = shuffleArray\(ex\.pairs\.map/);

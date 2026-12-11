@@ -11,6 +11,15 @@ const canonicalVocabularyKeys = new Set([
   'exampleTranslation', ...aliasKeys
 ]);
 
+function mergeMetadataValue(left, right) {
+  const values = [...(Array.isArray(left) ? left : [left]), ...(Array.isArray(right) ? right : [right])];
+  const unique = [];
+  for (const value of values) {
+    if (!unique.some(existing => JSON.stringify(existing) === JSON.stringify(value))) unique.push(value);
+  }
+  return unique.length === 1 ? unique[0] : unique;
+}
+
 function compactVocabulary(levels) {
   const records = new Map();
   for (const level of levels) {
@@ -38,13 +47,28 @@ function compactVocabulary(levels) {
         if (Object.keys(metadata).length) record.metadata = metadata;
         const previous = records.get(word.id);
         if (previous) {
-          const comparable = value => JSON.stringify({
-            text: value.text, translation: value.translation, example: value.example,
-            exampleTranslation: value.exampleTranslation,
-            aliases: aliasKeys.map(key => value[key] ?? null), metadata: value.metadata ?? null
+          const canonical = value => JSON.stringify({
+            text: value.text,
+            translation: value.translation,
+            example: value.example,
+            exampleTranslation: value.exampleTranslation
           });
-          if (comparable(previous) !== comparable(record)) {
+          if (canonical(previous) !== canonical(record)) {
             throw new Error('Conflicting Indonesian vocabulary metadata for ID: ' + word.id);
+          }
+          for (const key of aliasKeys) {
+            if (record[key] === undefined) continue;
+            previous[key] = previous[key] === undefined
+              ? record[key]
+              : mergeMetadataValue(previous[key], record[key]);
+          }
+          if (record.metadata) {
+            previous.metadata ||= {};
+            for (const [key, value] of Object.entries(record.metadata)) {
+              previous.metadata[key] = previous.metadata[key] === undefined
+                ? value
+                : mergeMetadataValue(previous.metadata[key], value);
+            }
           }
           if (!previous.levels.includes(level.id)) previous.levels.push(level.id);
           continue;

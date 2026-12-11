@@ -30,7 +30,7 @@ const futureLanguage = {
     available: false
 };
 
-test('the existing ten-language catalog satisfies the shared structural contract', () => {
+test('the existing nine-language public catalog satisfies the shared structural contract', () => {
     const manager = createManager();
     const result = manager.validateLanguageCatalog(manager.list());
     assert.equal(result.valid, true, result.errors.join(', '));

@@ -72,6 +72,8 @@ interface GuardiLanguageConfig {
     readonly voiceFallbackLocales?: readonly string[];
     readonly testPhrase?: string;
     readonly available: boolean;
+    /** Legacy-only entries remain readable for migration but are excluded from list(). */
+    readonly legacy?: boolean;
 }
 
 interface GuardiLanguageManagerOptions {

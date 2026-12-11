@@ -12,7 +12,7 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
       { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'], partOfSpeech: 'noun' }
     ] }] },
     { id: 'B2', units: [{ id: 'b2_u1', unitNumber: 1, vocab: [
-      { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'] }
+      { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Rumah itu besar.', exEsp: 'Esa casa es grande.', aliases: ['rumahku'] }
     ] }] }
   ];
   const index = buildIndonesianMetadataIndex(levels);
@@ -24,7 +24,8 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   assert.deepEqual(index.vocabulary[0].metadata, { partOfSpeech: 'noun' });
   assert.equal(index.vocabulary[0].exampleTranslation, 'Esta es una casa.');
   assert.deepEqual(index.vocabulary[0].examples, [
-    { level: 'B1', unitId: 'b1_u1', example: 'Ini rumah.', exampleTranslation: 'Esta es una casa.' }
+    { level: 'B1', unitId: 'b1_u1', example: 'Ini rumah.', exampleTranslation: 'Esta es una casa.' },
+    { level: 'B2', unitId: 'b2_u1', example: 'Rumah itu besar.', exampleTranslation: 'Esa casa es grande.' }
   ]);
 });
 

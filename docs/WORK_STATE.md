@@ -1848,3 +1848,14 @@ PR #1296, #1297 and #1298 are merged. B1/B2 are still inline in `index.html`; ex
 - Próximo orden: (1) medir y registrar conteos/bytes del índice completo en una ejecución reproducible; (2) añadir API/fixture de metadata de vocabulario con pruebas de IDs y variantes; (3) adaptar backup y SRS para lookup síncrono sobre metadata ya disponible; (4) adaptar tap-translation con índice de frases y preservar fallback B2 U1–U60; (5) solo entonces reemplazar B1/B2 inline por descriptores y bloques externos, con baseline SHA-256 intacto.
 
 **Fases actualizadas:** Fase 1 contratos e integridad — completada. Fase 2 loader y selección asíncrona — preparada, falta contrato de nivel ligero para todos los consumidores. Fase 3 índice compacto — builder y tests integrados; consumo runtime pendiente. Fase 4 adaptación SRS/diccionario/backups/traducción — pendiente. Fase 5 extracción física B1/B2 — pendiente. Fase 6 caché offline — pendiente. Fase 7 medición de cold start y regresión integral — pendiente.
+
+
+## 2026-12-11 — Índice canónico A1–B2 medido; PR #1303 integrada
+
+- PR [#1303](https://github.com/luisequeira612-commits/bahasa-studio/pull/1303) fusionada por squash en `main`, commit `61b8ec75e1dd873fa2b3b09867b518d257f7397b`. Se corrigió la instalación npm del workflow para no depender de un lockfile inexistente.
+- CI del HEAD exacto `1589d74809107c5e3f83227c396c80691fe594d4`: generación del índice, JavaScript type checks y Regression tests finalizaron `success`; Regression incluyó pruebas browser E2E y Offline quality reports.
+- Artefacto real `indonesian-metadata-index.json`: 468.044 bytes sin comprimir (ZIP de 77.497 bytes), 1.047 IDs de vocabulario únicos y 1.105 candidatos `translate_es_id`. Pares origen-destino distintos: 800; candidatos con origen/destino vacío: 0.
+- Distribución de vocabulario: A1 309, A2 492, B1 194, B2 52. Distribución de candidatos: A1 364, A2 256, B1 229, B2 256.
+- Hay 47 IDs referenciados desde más de un nivel y 74 registros con referencias múltiples; deben preservarse las referencias, variantes de traducción y ejemplos. El artefacto es inventario de metadatos, no contenido de lecciones ni runtime.
+- Sin cambio en `index.html`: reducción real de payload inicial = 0 bytes. B1/B2 siguen inline. Próximo trabajo: definir e implementar un lookup de metadatos compacto con ID lookup síncrono para backup, lookup por ID para SRS y acceso separado a candidatos de traducción. No cargar 468 KB completos en el arranque ni cambiar todavía consumidores.
+- PR #1303 está fusionada y no quedan PR abiertas en la consulta posterior al merge.

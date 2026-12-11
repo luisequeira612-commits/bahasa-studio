@@ -37,10 +37,10 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
     'https://guardi.example/app/audio/pt-BR/' + id + '.mp3'
   );
   assert.equal(manager.audioContentType('https://guardi.example/app/audio/it/' + id + '.opus'), 'audio/ogg; codecs=opus');
-  assert.equal(manager.audioContentType('https://guardi.example/app/audio/id/' + id + '.mp3'), 'audio/mpeg');
+  assert.equal(manager.audioContentType('https://guardi.example/app/audio/pt-BR/' + id + '.mp3'), 'audio/mpeg');
   const ids = manager.idsFromCacheKeys([
     'https://guardi.example/app/audio/it/' + id + '.opus',
-    'https://guardi.example/app/audio/id/' + id + '.mp3'
+    'https://guardi.example/app/audio/pt-BR/' + id + '.mp3'
   ], 'it');
   assert.deepEqual([...ids], [id]);
 });
@@ -71,7 +71,7 @@ test('service worker routes MP3 and Opus and supplies the correct MIME type', as
   assert.equal(context.audioLanguageFromRequest({ url: 'https://guardi.example/audio/it/' + id + '.wav' }), null);
   assert.equal(context.audioClipIdFromRequest({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), id);
   assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), 'audio/ogg; codecs=opus');
-  assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/id/' + id + '.mp3' }), 'audio/mpeg');
+  assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/pt-BR/' + id + '.mp3' }), 'audio/mpeg');
   const normalized = await context.normalizeAudioResponse(
     new Response('opus bytes', { headers: { 'Content-Type': 'application/octet-stream' } }),
     new Request('https://guardi.example/audio/fr/' + id + '.opus')
@@ -95,7 +95,6 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without ret
   assert.match(generator, /"-f", "ogg", str\(destination\)/);
   assert.match(generator, /relative = f"audio\/\{code\}\/\{digest\}\.opus"/);
   assert.match(generator, /"formats":\["opus"\]/);
-  assert.match(generator, /args\.language or \["en", "it", "fr"\]/);
   assert.match(generator, /selected = set\(args\.language or \[\"en\", \"it\", \"fr\"\]\)/);
   assert.match(whisper, /entry\.get\("file"\) or f"audio\/\{code\}\/\{entry\['id'\]\}\.opus"/);
 });

@@ -2242,3 +2242,8 @@ Gates: comparación semántica y hashes curriculares; tests loader/manifiestos, 
 - No se modifica contenido curricular, loader, Service Worker, audio, SRS ni backup.
 
 **Validación:** type checks y regresión de esta PR deben ejecutarse sobre el HEAD final.
+
+
+## Update 2026-12-10 — Indonesian B1/B2 extraction handoff
+
+PR #1296, #1297 and #1298 are merged. B1/B2 are still inline in `index.html`; extraction and initial-payload reduction are not complete. The verified compatibility blockers, file layout, safe execution order and extraction invariants are documented in [INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md](./INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md). Do not remove inline data until the SRS, progress, dictionary, tap-translation, backup and offline consumers have been migrated and tested.

@@ -2,7 +2,7 @@
     'use strict';
 
     const CACHE_NAME = 'guardi-audio-v2';
-    let activeLanguage = 'id';
+    let activeLanguage = 'pt-BR';
     const LEVELS = ['A1', 'A2', 'B1', 'B2'];
     const elements = {};
     let manifestEntries = [];
@@ -75,7 +75,7 @@
         const requested = typeof language === 'string' ? language : '';
         const code = manager && typeof manager.isSupported === 'function' && manager.isSupported(requested)
             ? requested
-            : 'id';
+            : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
         const expectedPath = './audio/' + code + '/';
         const path = config && config.audioPath === expectedPath ? config.audioPath : expectedPath;

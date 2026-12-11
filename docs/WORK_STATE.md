@@ -32,7 +32,7 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 
 ## Verificación pendiente
 - Se detectó una diferencia previa entre el exportador de textos curriculares y el manifiesto runtime publicado para los idiomas conservados. No se regeneraron clips ni se alteraron sus manifiestos en esta PR; el desfase debe auditarse como tarea independiente antes de cualquier nueva generación de audio. La prueba de esta retirada valida el catálogo y la estructura de ambos manifiestos, sin confundir ese desfase editorial/audio con la eliminación de `id`.
-- La PR sigue draft. En el HEAD `6ae42dc0fa54ab2d81e3b53cc022a2560743afbc`, type checks = success y offline quality reports = success; regression #48745856869 sigue en ejecución y audio batch safety #48745856861 está pendiente.
+- La PR sigue draft. En HEADs anteriores, type checks, audio batch safety y offline quality reports pasaron; Regression #48745856869 detectó desfase previo entre el exportador de currículo y el manifiesto runtime publicado. La prueba se ajustó para separar ese seguimiento del retiro de idioma. El HEAD `3b6586b125a8be3390c3857b9a1010c8353127ef` tiene Regression #48747107631, type checks y offline quality reports en ejecución; audio batch safety pasó.
 - Ejecutar Regression, JavaScript type checks, pruebas de audio/manifiesto, offline cache y calidad de cursos al marcarla lista.
 - Corregir cualquier fallo en la misma rama. No fusionar sin aprobación explícita del dueño.
 

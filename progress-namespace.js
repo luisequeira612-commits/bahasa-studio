@@ -14,7 +14,7 @@
 
     /** @param {string} store @param {unknown} key @param {string | undefined} language @returns {string} */
     function storageKey(store, key, language) {
-        const code = assertLanguage(language || 'id');
+        const code = assertLanguage(language || root.LanguageManager.getActiveLanguage());
         const value = String(key);
         if ((store === 'srs' || store === 'progress') && code !== 'id') return code + '::' + value;
         if (store === 'settings' && PROGRESS_SETTINGS.includes(value) && code !== 'id') return code + '::' + value;
@@ -23,7 +23,7 @@
 
     /** @param {string} store @param {unknown} key @param {string | undefined} language @returns {boolean} */
     function belongsToLanguage(store, key, language) {
-        const code = assertLanguage(language || 'id');
+        const code = assertLanguage(language || root.LanguageManager.getActiveLanguage());
         const value = String(key);
         if (store !== 'srs' && store !== 'progress') return true;
         if (code === 'id') return !SUPPORTED.some(other => other !== 'id' && value.startsWith(other + '::'));
@@ -32,7 +32,7 @@
 
     /** @param {string} store @param {unknown} key @param {string | undefined} language @returns {string} */
     function logicalKey(store, key, language) {
-        const code = assertLanguage(language || 'id');
+        const code = assertLanguage(language || root.LanguageManager.getActiveLanguage());
         const value = String(key);
         if ((store === 'srs' || store === 'progress') && code !== 'id' && value.startsWith(code + '::')) {
             return value.slice(code.length + 2);
@@ -42,7 +42,7 @@
 
     /** @param {string} store @param {unknown} records @param {string | undefined} language @returns {unknown[]} */
     function filterRecords(store, records, language) {
-        const code = assertLanguage(language || 'id');
+        const code = assertLanguage(language || root.LanguageManager.getActiveLanguage());
         if (store !== 'srs' && store !== 'progress') return Array.isArray(records) ? records.slice() : [];
         return (Array.isArray(records) ? records : [])
             .filter(record => record && belongsToLanguage(store, record.key, code))

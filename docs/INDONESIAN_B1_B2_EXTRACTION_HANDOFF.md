@@ -1,3 +1,5 @@
+> **ARCHIVADO — 11 dic 2026:** el dueño retiró el idioma indonesio por falta de claridad sobre los derechos de audio. Este documento es histórico; sus tareas, modelos, clips y planes quedan supersedidos. No reanudar ni reutilizar el contenido como parte del runtime.
+
 # Indonesian B1/B2 externalization handoff
 
 Last verified: 2026-12-10  

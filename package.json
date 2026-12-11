@@ -51,6 +51,7 @@
     "autonomous:reviewed-batch-assemble": "node scripts/assemble-reviewed-curriculum-batch.mjs",
     "autonomous:curriculum-handoff": "node scripts/build-curriculum-human-integration-handoff.mjs",
     "autonomous:reviewed-batch-finalize": "node scripts/finalize-reviewed-curriculum-batch.mjs",
-    "autonomous:author-batch-assemble": "node scripts/assemble-agent-authored-curriculum-batch.mjs"
+    "autonomous:author-batch-assemble": "node scripts/assemble-agent-authored-curriculum-batch.mjs",
+    "curriculum:id-metadata-assets": "node scripts/build-indonesian-metadata-index.mjs --split-dir artifacts/indonesian-metadata-assets"
   }
 }

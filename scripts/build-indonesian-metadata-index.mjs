@@ -182,6 +182,34 @@ export function buildIndonesianMetadataIndex(levels) {
   };
 }
 
+
+export function buildIndonesianMetadataAssets(index) {
+  if (!index || index.schemaVersion !== 1 || index.language !== 'id' ||
+      !Array.isArray(index.levels) || !Array.isArray(index.vocabulary) ||
+      !Array.isArray(index.translationCandidates)) {
+    throw new Error('A valid Indonesian metadata index v1 is required.');
+  }
+  const ids = index.vocabulary.map(record => {
+    if (!record || typeof record.id !== 'string' || !record.id.trim()) {
+      throw new Error('Metadata vocabulary IDs must be non-empty strings.');
+    }
+    return record.id;
+  });
+  if (new Set(ids).size !== ids.length) throw new Error('Metadata vocabulary IDs must be unique.');
+  return {
+    vocabularyIdsScript: 'window.INDONESIAN_VOCABULARY_IDS = Object.freeze(' + JSON.stringify(ids) + ');' + String.fromCharCode(10),
+    vocabularyIndex: {
+      schemaVersion: 1, language: 'id', levels: [...index.levels],
+      counts: { vocabulary: index.vocabulary.length }, vocabulary: index.vocabulary
+    },
+    translationIndex: {
+      schemaVersion: 1, language: 'id',
+      counts: { translationCandidates: index.translationCandidates.length },
+      translationCandidates: index.translationCandidates
+    }
+  };
+}
+
 async function loadLevelScript(path, globalName) {
   const source = await readFile(resolve(root, path), 'utf8');
   const sandbox = { window: {} };
@@ -200,6 +228,25 @@ async function main() {
   const b1 = loadInlineB1Curriculum(indexSource, a1, a2);
   const b2 = loadInlineB2Curriculum(indexSource, a1, a2);
   const index = buildIndonesianMetadataIndex([a1, a2, b1, b2]);
+  if (process.argv[2] === '--split-dir') {
+    const directory = resolve(root, process.argv[3] || 'artifacts/indonesian-metadata-assets');
+    const assets = buildIndonesianMetadataAssets(index);
+    await mkdir(directory, { recursive: true });
+    const outputs = [
+      ['indonesian-vocabulary-ids.js', assets.vocabularyIdsScript],
+      ['indonesian-vocabulary-index.json', JSON.stringify(assets.vocabularyIndex)],
+      ['indonesian-translation-candidates.json', JSON.stringify(assets.translationIndex)]
+    ];
+    for (const [name, content] of outputs) await writeFile(resolve(directory, name), content);
+    process.stdout.write(JSON.stringify({
+      directory: directory.slice(root.length + 1),
+      files: outputs.map(([name, content]) => ({ name, bytes: Buffer.byteLength(content) })),
+      vocabulary: index.counts.vocabulary,
+      translationCandidates: index.counts.translationCandidates,
+      levels: index.levels
+  }) + '\n');
+    return;
+  }
   const output = resolve(root, process.argv[2] || 'artifacts/indonesian-metadata-index.json');
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(index));

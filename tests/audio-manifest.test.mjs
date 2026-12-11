@@ -208,7 +208,7 @@ test('all-language export follows the central language registry and includes eve
     assert.equal(result.status, 0, result.stderr || result.stdout);
     const entries = JSON.parse(await readFile(output, 'utf8'));
     const languages = new Set(entries.map((entry) => entry.language));
-    assert.ok(languages.has('id'), 'Indonesian course must be exported');
+    assert.equal(languages.has('id'), false, 'retired Indonesian must be excluded from the active audio registry');
     assert.ok(languages.has('pt-BR'), 'Brazilian Portuguese course must be discovered from LanguageManager');
     for (const level of ['A1', 'A2', 'B1', 'B2']) {
       assert.ok(entries.some((entry) => entry.language === 'pt-BR' &&
@@ -228,9 +228,9 @@ test('all-language export follows the central language registry and includes eve
   }
 });
 
-test('all ten Piper voices are pinned and their model cards are preserved for attribution', async () => {
+test('all nine active Piper voices are pinned and their model cards are preserved for attribution', async () => {
   const voices = JSON.parse(await readFile(path.join(root, 'tools/audio-voices.json'), 'utf8'));
-  assert.equal(Object.keys(voices).length, 10);
+  assert.equal(Object.keys(voices).length, 9);
   for (const [code, voice] of Object.entries(voices)) {
     assert.equal(voice.repository, 'rhasspy/piper-voices', code);
     assert.match(voice.revision, /^[a-f0-9]{40}$/, code + ' must use an immutable upstream revision');

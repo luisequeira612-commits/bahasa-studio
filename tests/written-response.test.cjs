@@ -32,8 +32,8 @@ test('normalization handles case, spaces, punctuation and opening Spanish signs'
  const api=load();
  assert.equal(api.normalize('  Quanto   custa?!  ','pt-BR'),'quanto custa');
  assert.equal(api.normalize('¿ ¡HOLA,   MUNDO! .','es'),'hola mundo');
- assert.equal(api.normalize('“Halo”','pt-BR'),'halo');
- assert.equal(api.normalize('’Halo‘','pt-BR'),'halo');
+ assert.equal(api.normalize('“Olá”','pt-BR'),'halo');
+ assert.equal(api.normalize('’Olá‘','pt-BR'),'halo');
 });
 test('Spanish answers accept omitted accents',()=>{
  const api=load();
@@ -114,7 +114,7 @@ test('exercise issue reports are stored in the existing response log and counted
 test('same exercise and rejected answer increments counter and updates date',()=>{
  const api=load(makeStorage());
  const item={exerciseId:'e1',unit:'a1_u1',lesson:'Lección 1',direction:'es→pt-BR',
-  expectedAnswer:'Halo',originalText:'Hlao',normalizedText:'hlao',type:'rejected'};
+  expectedAnswer:'Olá',originalText:'Hlao',normalizedText:'hlao',type:'rejected'};
  api.record(item);api.record({...item,originalText:' hlao '});
  assert.equal(api.read().length,1);
  assert.equal(api.read()[0].count,2);

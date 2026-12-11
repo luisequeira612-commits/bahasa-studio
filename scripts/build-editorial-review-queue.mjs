@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build a KBBI-independent editorial review queue from published curricula.
+ * Build an external-dictionary-independent editorial review queue from published curricula.
  * Queue items are pending human review candidates, never linguistic verdicts.
  */
 import { mkdir, writeFile } from 'node:fs/promises';

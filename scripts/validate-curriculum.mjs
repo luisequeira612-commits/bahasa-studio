@@ -256,11 +256,7 @@ function insideLanguages(relativePath, root = ROOT) {
 }
 
 export function resolveCurriculumManifestPath(relativePath, language, root = ROOT) {
-  // Only the two known Indonesian legacy manifests live outside languages/.
-  if (language === 'id' &&
-      (relativePath === './curriculum-a1.js' || relativePath === './curriculum-a2.js')) {
-    return { legacy: true, file: null };
-  }
+  // All active curriculum manifests must live under languages/<code>/.
   return { legacy: false, file: insideLanguages(relativePath, root) };
 }
 

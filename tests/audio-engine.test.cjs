@@ -165,7 +165,7 @@ test('el botón de prueba no reproduce una frase portuguesa para un idioma sin f
 test('usa la ruta y el locale de la configuración del idioma activo', () => {
     const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
     const voice = { name: 'Portuguese voice', lang: 'pt-BR' };
-    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'pt-BR' }, voice] });
+    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'es-ES' }, voice] });
     setup.engine.speak('bom dia');
     const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
@@ -334,7 +334,7 @@ test('PT-BR no usa voces de otros idiomas y mantiene el locale solicitado si no 
         audioPath: './audio/pt-BR/', audioMode: 'speechSynthesis',
         voiceFallbackLocales: ['pt-PT']
     };
-    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'pt-BR' }] });
+    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'es-ES' }] });
     assert.equal(setup.engine.speak('bom dia'), true);
     assert.equal(setup.createdAudio.length, 0);
     assert.equal(setup.spoken.length, 1);

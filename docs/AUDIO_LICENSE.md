@@ -1,32 +1,25 @@
 # Licencia y procedencia del audio
 
-Revisión: 21 nov 2026.
+Revisión: 11 dic 2026.
 
-## Decisión de producción
+## Decisión sobre indonesio
+La biblioteca indonesia se retiró por decisión del dueño porque no había claridad suficiente sobre los derechos del dataset de voz y del modelo Piper id_ID-news_tts-medium. Los clips, el modelo y las muestras antiguas se retiraron del árbol activo. No regenerar, redistribuir ni volver a integrar ese audio sin una revisión independiente de licencias y derechos.
 
-La voz principal de producción es **Piper Indonesian — id_ID-news_tts-medium**. Edge TTS queda como alternativa/fallback cuando el flujo lo permita. MMS Indonesian queda fuera de la producción: en las pruebas del dueño su pronunciación no resultó satisfactoria, mientras que Piper y Edge sí fueron aceptados para el uso previsto.
+La licencia del código de un motor TTS no concede automáticamente derechos sobre los pesos, los datos de entrenamiento o las salidas. La condición gratuita y no comercial del proyecto tampoco resuelve esa incertidumbre.
 
-La elección de Piper fue explícita del dueño después de escuchar las muestras. La app sigue siendo gratuita y no comercial; no distribuye los pesos del modelo dentro de la PWA. El pipeline genera y distribuye únicamente archivos MP3.
+## Voces actualmente utilizadas
+- Inglés: Kokoro af_heart. Los pesos de Kokoro-82M declaran Apache 2.0; la configuración no especifica una licencia independiente del dataset de esa voz. No afirmar que toda su procedencia por voz esté plenamente documentada.
+- Francés: Kokoro ff_siwis. Los pesos declaran Apache 2.0 y el corpus SIWIS requiere atribución CC BY 4.0; conservar la referencia completa en audio/VOICE_ATTRIBUTION.md.
+- Italiano: Piper it_IT-paola-medium. La procedencia de Paola indica OHF-Voice/voice-datasets CC0 y ajuste fino desde Hi-Fi TTS reader 92 bajo CC BY 4.0; conservar ambas atribuciones y la revisión fijada.
+- Portugués brasileño: Piper pt_BR-faber-medium. La procedencia y revisión de la voz están registradas en audio/VOICE_ATTRIBUTION.md; consultar también su MODEL_CARD antes de regenerar.
 
-## Procedencia y límites de licencia
+## Voces futuras
+Las entradas de atribución para de, nl, ru, ja y ko son metadatos de voces previstas; no significan que esos cursos o sus bibliotecas de audio estén publicados. Verificar la disponibilidad real en LanguageManager y los manifiestos.
 
-- Proyecto/repositorio de voces: [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium).
-- Voz: id_ID-news_tts-medium.
-- El repositorio del modelo declara MIT; la licencia y procedencia del conjunto de datos de entrenamiento no están documentadas de forma suficiente en la ficha consultada.
-- La revisión anterior identificó una posible procedencia CC BY-NC-SA 4.0 del dataset y fine-tuning desde en_US-lessac-medium. La documentación de Piper advierte que la licencia del código no concede automáticamente derechos sobre los modelos o los datos de voz.
-- Por tanto, **no se afirma que todos los derechos de los audios generados estén jurídicamente despejados**. El dueño decidió asumir esta incertidumbre para un proyecto personal, gratuito y no comercial. Esta decisión de producto no es asesoría ni garantía legal.
+## Fuentes de verdad
+- audio/tts-config.json: configuración del motor y metadatos de procedencia usados por el generador.
+- tools/audio-voices.json: catálogo de voces y rutas por idioma.
+- audio/VOICE_ATTRIBUTION.md: atribuciones visibles.
+- docs/AUDIO.md: estado de la biblioteca y comportamiento de reproducción.
 
-## Pipeline
-
-- Motor de producción: piper.
-- Voz: id_ID-news_tts-medium.
-- Motor alternativo: Edge TTS, sujeto a conectividad y disponibilidad del servicio.
-- MMS: no usar para generar nuevas voces ni clips de producción.
-- Workflow principal: .github/workflows/generate-audio.yml.
-- Para lotes pequeños se utiliza .github/workflows/dispatch-selected-piper-audio.yml con una solicitud JSON que enumera textos exactos e IDs resueltos desde el manifiesto B2.
-- No regenerar la biblioteca completa para añadir unas pocas frases. Generar solo los IDs seleccionados y verificar MP3, manifiesto, índice y hashes.
-
-## Atribución
-
-Atribución del motor/modelo: Piper, rhasspy/piper-voices, voz Indonesian id_ID-news_tts-medium. El repositorio del proyecto Piper y la ficha de la voz deben mantenerse como referencias de procedencia. La atribución no sustituye la verificación de los derechos del dataset ni determina por sí sola el estatus legal de cada salida.
-
+Los metadatos no constituyen asesoría legal ni garantizan por sí solos los derechos de todos los audios generados.

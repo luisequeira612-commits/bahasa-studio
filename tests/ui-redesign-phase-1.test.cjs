@@ -36,18 +36,19 @@ test('compact top bar keeps study activity values and selected-level progress ri
     assert.match(html, /id="totalExpBadge"/);
 });
 
-test('learning route exposes compact access buttons for the three original tool drawers', () => {
+test('learning route keeps the two localized tool drawers and retires the Indonesian AI generator', () => {
     const route = html.match(/<main id="view-route"[\s\S]*?<\/main>/);
     assert.ok(route);
-    const targets = ['aiGeneratorDrawer', 'writingPracticeDrawer', 'conversationPracticeDrawer'];
+    const targets = ['writingPracticeDrawer', 'conversationPracticeDrawer'];
     for (const target of targets) {
         assert.ok(html.includes("App.openLearningToolFromSheet('" + target + "')"), target + ' has a compact sheet entry');
         assert.ok(route[0].includes('id="' + target + '"'), target + ' keeps its original panel');
     }
-    for (const label of ['Generador de lecciones con IA', 'Cuaderno de escritura', 'Conversaciones prácticas']) {
+    for (const label of ['Cuaderno de escritura', 'Conversaciones prácticas']) {
         assert.ok(route[0].includes(label), label + ' remains available');
     }
-    assert.equal((route[0].match(/<details class="feature-drawer learning-tool-panel"/g) || []).length, 3);
+    assert.equal((route[0].match(/<details class="feature-drawer learning-tool-panel"/g) || []).length, 2);
+    assert.doesNotMatch(html, /aiGeneratorDrawer|Generador de lecciones con IA|AIGen|SYLLABUS/);
     assert.match(route[0], /id="courseContainer"/);
     assert.match(html, /openLearningToolFromSheet\(id\)/);
 });

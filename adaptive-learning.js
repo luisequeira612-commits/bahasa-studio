@@ -40,7 +40,6 @@
         listening: 'escucha',
         sentenceBuilding: 'construcción de frases',
         writing: 'escritura',
-        conversation: 'conversación'
     };
 
     function skillStatsForLanguage(profiles, language, supportedLanguages) {

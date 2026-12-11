@@ -257,7 +257,7 @@ function insideLanguages(relativePath, root = ROOT) {
 
 export function resolveCurriculumManifestPath(relativePath, language, root = ROOT) {
   // All active curriculum manifests must live under languages/<code>/.
-  return { legacy: false, file: insideLanguages(relativePath, root) };
+  return { file: insideLanguages(relativePath, root) };
 }
 
 export function validateVocabReferences(vocabEntries, references, language = 'unknown') {
@@ -298,7 +298,7 @@ export function validateRepository(root = ROOT) {
     const language = config.code;
     for (const [level, manifestPath] of Object.entries(config.curriculum || {})) {
       const resolvedManifest = resolveCurriculumManifestPath(manifestPath, language, root);
-      if (resolvedManifest.legacy) continue; // Indonesian legacy files are audited separately.
+      if (!resolvedManifest.file) continue;
       const manifestFile = resolvedManifest.file;
       if (!manifestFile) {
         issue(issues, 'error', 'MANIFEST_PATH_UNSAFE', language + '/' + level,

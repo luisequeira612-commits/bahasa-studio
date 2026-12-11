@@ -64,7 +64,7 @@ test('the retired Indonesian-only conversation and standalone assessment files a
     }
 });
 
-test('backup validation explicitly refuses to import old Indonesian backups as another language', () => {
+test('backup validation refuses legacy Indonesian backups and audio never falls back to Indonesian', () => {
     assert.match(read('index.html'), /El curso de indonesio fue retirado/);
     assert.doesNotMatch(read('audio-engine.js'), /id-ID/);
     assert.doesNotMatch(read('offline-audio-manager.js'), /audio\/id/);

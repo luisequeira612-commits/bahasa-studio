@@ -385,7 +385,7 @@ self.addEventListener('activate', (e) => {
             // Activation must remain available even if storage migration fails.
         }
         // Remove only per-language audio caches whose language is no longer supported.
-        // Keep every retained language cache intact; this also reclaims retired Indonesian audio.
+        // Keep every retained language cache intact while pruning unsupported caches.
         try {
             const audioCachePrefix = AUDIO_CACHE_NAME + '-';
             const cacheNames = await caches.keys();

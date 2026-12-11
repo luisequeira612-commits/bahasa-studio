@@ -255,7 +255,7 @@ async function main() {
     bytes: Buffer.byteLength(JSON.stringify(index)),
     ...index.counts,
     levels: index.levels
-  }) + '\\n');
+  }) + '\n');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(root, 'scripts/build-indonesian-metadata-index.mjs')) {

@@ -11,7 +11,7 @@ const languageManagerSource = fs.readFileSync(path.join(__dirname, '..', 'langua
 const CURRENT_CACHE_NAME = source.match(/const CACHE_NAME = '([^']+)'/)[1];
 const ORIGIN = 'https://example.test';
 const CLIP_ID = '0123456789ab';
-const clipUrl = `${ORIGIN}/bahasa-studio/audio/id/${CLIP_ID}.mp3`;
+const clipUrl = `${ORIGIN}/bahasa-studio/audio/pt-BR/${CLIP_ID}.mp3`;
 
 class MemoryCache {
     constructor(entries = [], options = {}) {
@@ -71,8 +71,8 @@ function createWorker({ audioEntries = [], failPut = false, fetchImpl } = {}) {
     return { handlers, cacheStore, audioCache };
 }
 
-async function dispatchFetch(worker, range, language = 'id') {
-    const requestUrl = language === 'id' ? clipUrl : `${ORIGIN}/bahasa-studio/audio/${language}/${CLIP_ID}.mp3`;
+async function dispatchFetch(worker, range, language = 'pt-BR') {
+    const requestUrl = `${ORIGIN}/bahasa-studio/audio/${language}/${CLIP_ID}.mp3`;
     const request = new Request(requestUrl, range ? { headers: { Range: range } } : undefined);
     let responsePromise;
     let lifetimePromise;

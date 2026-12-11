@@ -27,6 +27,10 @@ test('the runtime catalog contains the retained nine languages and defaults to B
 test('the app shell no longer embeds or loads Indonesian curriculum or practice modules', () => {
     const index = read('index.html');
     assert.ok(Buffer.byteLength(index, 'utf8') < 300_000, 'index.html should stay below 300 KB after curriculum extraction');
+    assert.doesNotMatch(index, /AIGen|aiGeneratorDrawer|SYLLABUS|aiTopic|aiPreview|aiGenBtn/);
+    assert.doesNotMatch(index, /word\\.idn|\\bidn\\b|translate_es_id|translate_id_es|Selamat pagi|tidak makan|bukan air/);
+    assert.match(index, /customUnits:\\s*\\[\\]/);
+    assert.match(index, /syllabusPos:\\s*0/);
     for (const retiredMarker of [
         'Indonesio', 'Bahasa Indonesia', 'id-ID', './audio/id/', 'curriculum-a1.js',
         'curriculum-a2.js', 'conversation-engine.js', 'ConversationEngine',

@@ -197,7 +197,7 @@ export function buildIndonesianMetadataAssets(index) {
   });
   if (new Set(ids).size !== ids.length) throw new Error('Metadata vocabulary IDs must be unique.');
   return {
-    vocabularyIdsScript: 'window.INDONESIAN_VOCABULARY_IDS = Object.freeze(' + JSON.stringify(ids) + ');\\n',
+    vocabularyIdsScript: 'window.INDONESIAN_VOCABULARY_IDS = Object.freeze(' + JSON.stringify(ids) + ');' + String.fromCharCode(10),
     vocabularyIndex: {
       schemaVersion: 1, language: 'id', levels: [...index.levels],
       counts: { vocabulary: index.vocabulary.length }, vocabulary: index.vocabulary
@@ -244,7 +244,7 @@ async function main() {
       vocabulary: index.counts.vocabulary,
       translationCandidates: index.counts.translationCandidates,
       levels: index.levels
-    }) + '\\n');
+    }) + String.fromCharCode(10));
     return;
   }
   const output = resolve(root, process.argv[2] || 'artifacts/indonesian-metadata-index.json');

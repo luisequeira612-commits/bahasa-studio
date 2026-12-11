@@ -9,12 +9,12 @@ test('accepts a structurally consistent curriculum without external dictionary a
     units: [{
       id: 'u1',
       title: 'Unit 1',
-      vocab: [{ id: 'v1', idn: 'makan', esp: 'comer', ex: 'Saya makan.', exEsp: 'Yo como.' }],
+      vocab: [{ id: 'v1', target: 'olá', esp: 'comer', ex: 'Saya olá.', exEsp: 'Yo como.' }],
       exercises: [
-        { vocabId: 'v1', type: 'mc', prompt: 'Choose', options: ['comer', 'beber'], answer: 0, audioText: 'Saya makan.' },
-        { vocabId: 'v1', type: 'order', prompt: 'Order', words: ['Saya', 'makan'], correctOrder: ['Saya', 'makan'] },
+        { vocabId: 'v1', type: 'mc', prompt: 'Choose', options: ['comer', 'beber'], answer: 0, audioText: 'Saya olá.' },
+        { vocabId: 'v1', type: 'order', prompt: 'Order', words: ['Saya', 'olá'], correctOrder: ['Saya', 'olá'] },
       ],
-      lessons: [{ vocabIds: ['v1'], exercises: [{ vocabId: 'v1', type: 'listen', prompt: 'Listen', answer: 'makan' }] }],
+      lessons: [{ vocabIds: ['v1'], exercises: [{ vocabId: 'v1', type: 'listen', prompt: 'Listen', answer: 'olá' }] }],
     }],
   });
   assert.equal(report.error_count, 0);
@@ -37,8 +37,8 @@ test('detects duplicate IDs and unresolved vocabulary references', () => {
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'One', vocab: [{ id: 'same', idn: 'satu', esp: 'uno' }], exercises: [{ vocabId: 'missing', type: 'write', prompt: 'Write' }] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'same', idn: 'dua', esp: 'dos' }], exercises: [] },
+      { id: 'u1', title: 'One', vocab: [{ id: 'same', target: 'um', esp: 'uno' }], exercises: [{ vocabId: 'missing', type: 'write', prompt: 'Write' }] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'same', target: 'dois', esp: 'dos' }], exercises: [] },
     ],
   });
   assert.ok(report.issues.some((item) => item.code === 'VOCAB_ID_DUPLICATE'));
@@ -66,7 +66,7 @@ test('detects invalid multiple-choice and ordering structures', () => {
 test('reports incomplete examples as warnings, not linguistic verdicts', () => {
   const report = auditCurriculum({
     id: 'A1',
-    units: [{ id: 'u1', title: 'One', vocab: [{ id: 'v1', idn: 'baik', esp: 'bueno' }], exercises: [] }],
+    units: [{ id: 'u1', title: 'One', vocab: [{ id: 'v1', target: 'bom', esp: 'bueno' }], exercises: [] }],
   });
   assert.equal(report.error_count, 0);
   assert.equal(report.warning_count, 2);
@@ -74,12 +74,12 @@ test('reports incomplete examples as warnings, not linguistic verdicts', () => {
   assert.ok(report.issues.some((item) => item.code === 'VOCAB_NOT_EXPLICITLY_ASSESSED'));
 });
 
-test('classifies a shared vocabulary ID for the same Indonesian term as informational', () => {
+test('classifies a shared vocabulary ID for the same target-language term as informational', () => {
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'One', vocab: [{ id: 'makan', idn: 'Makan', esp: 'Comer', ex: 'Saya makan', exEsp: 'Yo como' }], exercises: [{ vocabId: 'makan', type: 'listen', prompt: 'Listen' }] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'makan', idn: 'makan', esp: 'Comer', ex: 'Saya makan', exEsp: 'Yo como' }], exercises: [{ vocabId: 'makan', type: 'listen', prompt: 'Listen' }] },
+      { id: 'u1', title: 'One', vocab: [{ id: 'olá', target: 'olá', esp: 'Comer', ex: 'Saya olá', exEsp: 'Yo como' }], exercises: [{ vocabId: 'olá', type: 'listen', prompt: 'Listen' }] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'olá', target: 'olá', esp: 'Comer', ex: 'Saya olá', exEsp: 'Yo como' }], exercises: [{ vocabId: 'olá', type: 'listen', prompt: 'Listen' }] },
     ],
   });
   assert.equal(report.error_count, 0);
@@ -96,7 +96,7 @@ test('resolves cumulative review references against vocabulary from another leve
     units: [{
       id: 'u1',
       title: 'One',
-      vocab: [{ id: 'a2_word', idn: 'jadwal', esp: 'horario' }],
+      vocab: [{ id: 'a2_word', target: 'horário', esp: 'horario' }],
       lessons: [{
         vocabIds: ['a2_word'],
         reviewVocabIds: ['a1_word'],
@@ -114,7 +114,7 @@ test('checks reviewVocabIds and reports missing explicit exercise coverage insid
     units: [{
       id: 'u1',
       title: 'One',
-      vocab: [{ id: 'a2_word', idn: 'jadwal', esp: 'horario', ex: 'Jadwal saya penuh.', exEsp: 'Mi horario está lleno.' }],
+      vocab: [{ id: 'a2_word', target: 'horário', esp: 'horario', ex: 'Jadwal saya penuh.', exEsp: 'Mi horario está lleno.' }],
       lessons: [{ vocabIds: ['a2_word'], reviewVocabIds: ['missing'], exercises: [] }],
     }],
   });
@@ -134,7 +134,7 @@ test('validates lesson-level exercise prompts and answer structures', () => {
         exercises: [
           { type: 'mc', prompt: 'Pick one', options: ['a', 'b'], answer: 3 },
           { type: 'order', prompt: 'Order', words: ['a', 'b'], correctOrder: ['a', 'c'] },
-          { type: 'listen', answer: 'Saya makan.' },
+          { type: 'listen', answer: 'Saya olá.' },
         ],
       }],
     }],
@@ -173,8 +173,8 @@ test('detects duplicate lesson introductions and contradictory new-versus-review
       id: 'u1',
       title: 'One',
       vocab: [
-        { id: 'new_word', idn: 'berbicara', esp: 'hablar' },
-        { id: 'review_word', idn: 'makan', esp: 'comer' },
+        { id: 'new_word', target: 'berbicara', esp: 'hablar' },
+        { id: 'review_word', target: 'olá', esp: 'comer' },
       ],
       lessons: [{
         vocabIds: ['new_word', 'new_word', 'review_word'],
@@ -196,7 +196,7 @@ test('allows cumulative references from A2 to A1 but rejects references from A1 
       units: [{
         id: 'a1_u1',
         title: 'A1 unit',
-        vocab: [{ id: 'a1_word', idn: 'makan', esp: 'comer' }],
+        vocab: [{ id: 'a1_word', target: 'olá', esp: 'comer' }],
         lessons: [{
           vocabIds: ['a2_word'],
           reviewVocabIds: [],
@@ -209,7 +209,7 @@ test('allows cumulative references from A2 to A1 but rejects references from A1 
       units: [{
         id: 'a2_u1',
         title: 'A2 unit',
-        vocab: [{ id: 'a2_word', idn: 'jadwal', esp: 'horario' }],
+        vocab: [{ id: 'a2_word', target: 'horário', esp: 'horario' }],
         lessons: [{
           vocabIds: ['a2_word'],
           reviewVocabIds: ['a1_word'],
@@ -235,8 +235,8 @@ test('warns when a reused vocabulary ID keeps the Indonesian term but changes it
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'One', vocab: [{ id: 'shared', idn: 'baik', esp: 'bueno' }], exercises: [] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', idn: 'Baik', esp: 'bien' }], exercises: [] },
+      { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'bueno' }], exercises: [] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'Baik', esp: 'bien' }], exercises: [] },
     ],
   });
   assert.equal(report.error_count, 0);
@@ -251,8 +251,8 @@ test('classifies same-term vocabulary ID reuse with the same gloss as informatio
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'One', vocab: [{ id: 'shared', idn: 'baik', esp: 'Bueno', ex: 'Dia baik', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', idn: 'BAIK', esp: '  bueno  ', ex: 'Dia baik', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
+      { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'Bueno', ex: 'Dia bom', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BAIK', esp: '  bueno  ', ex: 'Dia bom', exEsp: 'Él es bueno' }], exercises: [{ vocabId: 'shared', type: 'listen', prompt: 'Listen' }] },
     ],
   });
 
@@ -267,8 +267,8 @@ test('does not warn for harmless case and whitespace differences in reused gloss
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'One', vocab: [{ id: 'shared', idn: 'baik', esp: 'Bueno' }], exercises: [] },
-      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', idn: 'BAIK', esp: '  bueno  ' }], exercises: [] },
+      { id: 'u1', title: 'One', vocab: [{ id: 'shared', target: 'bom', esp: 'Bueno' }], exercises: [] },
+      { id: 'u2', title: 'Two', vocab: [{ id: 'shared', target: 'BAIK', esp: '  bueno  ' }], exercises: [] },
     ],
   });
   assert.ok(!report.issues.some((item) => item.code === 'VOCAB_TRANSLATION_INCONSISTENT'));
@@ -279,8 +279,8 @@ test('warns when a unit exercise assesses vocabulary introduced only in a later 
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'first', idn: 'satu', esp: 'uno' }], exercises: [{ vocabId: 'later', type: 'mc', prompt: 'Choose', options: ['dos', 'uno'], answer: 0 }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'later', idn: 'dua', esp: 'dos' }], exercises: [{ vocabId: 'later', type: 'mc', prompt: 'Choose', options: ['dos', 'uno'], answer: 0 }] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ vocabId: 'later', type: 'mc', prompt: 'Choose', options: ['dos', 'uno'], answer: 0 }] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'dois', esp: 'dos' }], exercises: [{ vocabId: 'later', type: 'mc', prompt: 'Choose', options: ['dos', 'uno'], answer: 0 }] },
     ],
   });
   assert.equal(report.error_count, 0);
@@ -294,12 +294,12 @@ test('warns when later-unit vocabulary appears in examples, dialogue, prompts an
     units: [
       {
         id: 'u1', title: 'First',
-        vocab: [{ id: 'first', idn: 'satu', esp: 'uno', ex: 'Saya pergi ke sekolah.', exEsp: 'Voy a la escuela.' }],
+        vocab: [{ id: 'first', target: 'um', esp: 'uno', ex: 'Saya pergi ke sekolah.', exEsp: 'Voy a la escuela.' }],
         exercises: [{ type: 'listen', prompt: 'Traduce: «besok»', hint: 'Usa también «pergi».', audioText: 'Besok saya pergi.', answer: 'Besok saya pergi.' }],
       },
       { id: 'u2', title: 'Second', vocab: [
-        { id: 'later', idn: 'pergi', esp: 'ir' },
-        { id: 'tomorrow', idn: 'besok', esp: 'mañana' },
+        { id: 'later', target: 'pergi', esp: 'ir' },
+        { id: 'tomorrow', target: 'besok', esp: 'mañana' },
       ], exercises: [] },
     ],
   });
@@ -318,8 +318,8 @@ test('warns when a lesson prompt or dialogue contains vocabulary introduced in a
     units: [{
       id: 'u1', title: 'One',
       vocab: [
-        { id: 'first', idn: 'satu', esp: 'uno' },
-        { id: 'later', idn: 'pergi', esp: 'ir' },
+        { id: 'first', target: 'um', esp: 'uno' },
+        { id: 'later', target: 'pergi', esp: 'ir' },
       ],
       lessons: [
         { title: 'First lesson', vocabIds: ['first'], exercises: [{ type: 'listen', prompt: 'Escucha: «Saya pergi»', audioText: 'Saya pergi.' }] },
@@ -338,8 +338,8 @@ test('text vocabulary scan respects exact token boundaries and prior introductio
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'makan', idn: 'makan', esp: 'comer' }], exercises: [] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'later', idn: 'makanan', esp: 'comida' }], exercises: [{ type: 'write', prompt: 'La forma memakan se relaciona con makan.' }] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'olá', target: 'olá', esp: 'comer' }], exercises: [] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'oláan', esp: 'comida' }], exercises: [{ type: 'write', prompt: 'La forma meolá se relaciona con olá.' }] },
     ],
   });
 
@@ -351,10 +351,10 @@ test('ignores Spanish prose around quoted Indonesian model-answer text', () => {
   const report = auditCurriculum({
     id: 'A2',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'makan', idn: 'makan', esp: 'comer' }], exercises: [] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'yesterday', idn: 'kemarin', esp: 'ayer' }], exercises: [{
+      { id: 'u1', title: 'First', vocab: [{ id: 'olá', target: 'olá', esp: 'comer' }], exercises: [] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'yesterday', target: 'kemarin', esp: 'ayer' }], exercises: [{
         type: 'write',
-        modelAnswer: 'Kemarin = hecho situado en el día anterior. En ambos casos: «Pertama, saya makan.»',
+        modelAnswer: 'Kemarin = hecho situado en el día anterior. En ambos casos: «Pertama, saya olá.»',
       }] },
     ],
   });
@@ -369,8 +369,8 @@ test('continues scanning model answers written entirely in Indonesian', () => {
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'first', idn: 'satu', esp: 'uno' }], exercises: [{ type: 'write', modelAnswer: 'Saya pergi.' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'later', idn: 'pergi', esp: 'ir' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ type: 'write', modelAnswer: 'Saya pergi.' }] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'pergi', esp: 'ir' }], exercises: [] },
     ],
   });
 
@@ -384,9 +384,9 @@ test('counts a component as introduced through an earlier multiword vocabulary e
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', idn: 'Apa kabar?', esp: '¿Qué tal?' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', target: 'Apa kabar?', esp: '¿Qué tal?' }], exercises: [] },
       { id: 'u2', title: 'Second', vocab: [], exercises: [{ type: 'listen', audioText: 'Apa ya?' }] },
-      { id: 'u3', title: 'Third', vocab: [{ id: 'apa', idn: 'Apa', esp: 'qué' }], exercises: [] },
+      { id: 'u3', title: 'Third', vocab: [{ id: 'apa', target: 'Apa', esp: 'qué' }], exercises: [] },
     ],
   });
 
@@ -398,8 +398,8 @@ test('keeps the specific Di sini warning without a duplicate Sini warning', () =
     id: 'A1',
     units: [
       { id: 'u1', title: 'First', vocab: [], exercises: [{ type: 'listen', audioText: 'Saya di sini.' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'di_sini', idn: 'Di sini', esp: 'aquí' }], exercises: [] },
-      { id: 'u3', title: 'Third', vocab: [{ id: 'sini', idn: 'Sini', esp: 'aquí' }], exercises: [] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'di_sini', target: 'Di sini', esp: 'aquí' }], exercises: [] },
+      { id: 'u3', title: 'Third', vocab: [{ id: 'sini', target: 'Sini', esp: 'aquí' }], exercises: [] },
     ],
   });
 
@@ -418,9 +418,9 @@ test('does not treat Spanish glosses, prose or translated options as Indonesian 
         exercises: [{ type: 'mc', prompt: '¿Qué significa comprar?', options: ['Formal', 'Informal'], answer: 0 }],
       },
       { id: 'u2', title: 'Second', vocab: [
-        { id: 'pagar', idn: 'pagar', esp: 'cerca' },
-        { id: 'formal', idn: 'formal', esp: 'formal' },
-        { id: 'informal', idn: 'informal', esp: 'informal' },
+        { id: 'pagar', target: 'pagar', esp: 'cerca' },
+        { id: 'formal', target: 'formal', esp: 'formal' },
+        { id: 'informal', target: 'informal', esp: 'informal' },
       ], exercises: [] },
     ],
   });
@@ -434,8 +434,8 @@ test('does not flag a later single-word entry inside an earlier taught expressio
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', idn: 'selamat pagi', esp: 'buenos días' }], exercises: [{ type: 'listen', prompt: 'Escucha', audioText: 'Selamat pagi.' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'morning', idn: 'pagi', esp: 'mañana' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'greeting', target: 'selamat pagi', esp: 'buenos días' }], exercises: [{ type: 'listen', prompt: 'Escucha', audioText: 'Selamat pagi.' }] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'morning', target: 'pagi', esp: 'mañana' }], exercises: [] },
     ],
   });
 
@@ -447,7 +447,7 @@ test('lesson text scan allows future vocabulary explicitly declared as review', 
     id: 'A1',
     units: [{
       id: 'u1', title: 'One',
-      vocab: [{ id: 'first', idn: 'satu', esp: 'uno' }, { id: 'later', idn: 'pergi', esp: 'ir' }],
+      vocab: [{ id: 'first', target: 'um', esp: 'uno' }, { id: 'later', target: 'pergi', esp: 'ir' }],
       lessons: [
         { vocabIds: ['first'], reviewVocabIds: ['later'], exercises: [{ type: 'listen', prompt: 'Escucha «Saya pergi»', audioText: 'Saya pergi.' }] },
         { vocabIds: ['later'], exercises: [] },
@@ -461,7 +461,7 @@ test('lesson text scan allows future vocabulary explicitly declared as review', 
  test('allows A2 unit exercises to review vocabulary introduced in A1', () => {
   const report = auditCurriculum({
     id: 'A2',
-    units: [{ id: 'a2_u1', title: 'A2', vocab: [{ id: 'a2_new', idn: 'jadwal', esp: 'horario' }], exercises: [{ vocabId: 'a1_known', type: 'listen', prompt: 'Listen' }] }],
+    units: [{ id: 'a2_u1', title: 'A2', vocab: [{ id: 'a2_new', target: 'horário', esp: 'horario' }], exercises: [{ vocabId: 'a1_known', type: 'listen', prompt: 'Listen' }] }],
   }, 'A2', new Set(['a1_known']));
   assert.equal(report.error_count, 0);
   assert.ok(!report.issues.some((item) => item.code === 'VOCAB_USED_BEFORE_INTRODUCTION'));
@@ -475,8 +475,8 @@ test('warns when a lesson exercise uses vocabulary introduced in a later lesson'
       id: 'u1',
       title: 'One',
       vocab: [
-        { id: 'first', idn: 'satu', esp: 'uno' },
-        { id: 'later', idn: 'dua', esp: 'dos' },
+        { id: 'first', target: 'um', esp: 'uno' },
+        { id: 'later', target: 'dois', esp: 'dos' },
       ],
       lessons: [
         { vocabIds: ['first'], reviewVocabIds: [], exercises: [{ vocabId: 'later', type: 'listen', prompt: 'Listen' }] },
@@ -502,8 +502,8 @@ test('allows a lesson exercise to use later-introduced vocabulary when explicitl
       id: 'u1',
       title: 'One',
       vocab: [
-        { id: 'first', idn: 'satu', esp: 'uno' },
-        { id: 'later', idn: 'dua', esp: 'dos' },
+        { id: 'first', target: 'um', esp: 'uno' },
+        { id: 'later', target: 'dois', esp: 'dos' },
       ],
       lessons: [
         { vocabIds: ['first'], reviewVocabIds: ['later'], exercises: [{ vocabId: 'later', type: 'listen', prompt: 'Listen' }] },
@@ -521,9 +521,9 @@ test('reports vocabulary without an explicit exercise link across unit and lesso
       id: 'u1',
       title: 'One',
       vocab: [
-        { id: 'unit_word', idn: 'satu', esp: 'uno' },
-        { id: 'lesson_word', idn: 'dua', esp: 'dos' },
-        { id: 'uncovered_word', idn: 'tiga', esp: 'tres' },
+        { id: 'unit_word', target: 'um', esp: 'uno' },
+        { id: 'lesson_word', target: 'dois', esp: 'dos' },
+        { id: 'uncovered_word', target: 'tiga', esp: 'tres' },
       ],
       exercises: [{ vocabId: 'unit_word', type: 'listen', prompt: 'Listen' }],
       lessons: [{
@@ -544,7 +544,7 @@ test('does not treat an uncovered-vocabulary warning as a structural error', () 
     units: [{
       id: 'u1',
       title: 'One',
-      vocab: [{ id: 'word', idn: 'satu', esp: 'uno' }],
+      vocab: [{ id: 'word', target: 'um', esp: 'uno' }],
       exercises: [],
     }],
   });
@@ -557,8 +557,8 @@ test('checks grouped vocabIds references for missing and future unit vocabulary'
   const report = auditCurriculum({
     id: 'A1',
     units: [
-      { id: 'u1', title: 'First', vocab: [{ id: 'first', idn: 'satu', esp: 'uno' }], exercises: [{ vocabIds: ['later', 'missing'], type: 'listen', prompt: 'Listen' }] },
-      { id: 'u2', title: 'Second', vocab: [{ id: 'later', idn: 'dua', esp: 'dos' }], exercises: [] },
+      { id: 'u1', title: 'First', vocab: [{ id: 'first', target: 'um', esp: 'uno' }], exercises: [{ vocabIds: ['later', 'missing'], type: 'listen', prompt: 'Listen' }] },
+      { id: 'u2', title: 'Second', vocab: [{ id: 'later', target: 'dois', esp: 'dos' }], exercises: [] },
     ],
   });
   assert.ok(report.issues.some((item) => item.code === 'VOCAB_REFERENCE_MISSING' && item.path.endsWith('.vocabIds')));
@@ -570,7 +570,7 @@ test('checks grouped vocabIds references for missing and future lesson vocabular
     id: 'A1',
     units: [{
       id: 'u1', title: 'One',
-      vocab: [{ id: 'first', idn: 'satu', esp: 'uno' }, { id: 'later', idn: 'dua', esp: 'dos' }],
+      vocab: [{ id: 'first', target: 'um', esp: 'uno' }, { id: 'later', target: 'dois', esp: 'dos' }],
       lessons: [
         { vocabIds: ['first'], reviewVocabIds: [], exercises: [{ vocabIds: ['later', 'missing'], type: 'listen', prompt: 'Listen' }] },
         { vocabIds: ['later'], reviewVocabIds: [], exercises: [] },
@@ -699,7 +699,7 @@ test('reports exercise modality and unit/lesson coverage metrics', () => {
       {
         id: 'u1',
         title: 'With exercises',
-        vocab: [{ id: 'v1', idn: 'satu', esp: 'uno', ex: 'Satu.', exEsp: 'Uno.' }],
+        vocab: [{ id: 'v1', target: 'um', esp: 'uno', ex: 'Satu.', exEsp: 'Uno.' }],
         exercises: [
           { vocabId: 'v1', type: 'mc', prompt: 'Choose', options: ['uno', 'dos'], answer: 0 },
           { vocabId: 'v1', type: 'write', prompt: 'Write' },
@@ -766,12 +766,12 @@ test('reports exercise modality and unit/lesson coverage metrics', () => {
 
 test('allows B1 lesson references to canonical vocabulary from A1 and A2', () => {
   const reports = auditCurricula([
-    { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [{ id: 'a1_word', idn: 'makan', esp: 'comer' }], exercises: [] }] },
-    { id: 'A2', units: [{ id: 'a2_u1', title: 'A2', vocab: [{ id: 'a2_word', idn: 'jadwal', esp: 'horario' }], exercises: [] }] },
-    { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [{ id: 'b1_word', idn: 'dibaca', esp: 'es leído' }], lessons: [{
+    { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [{ id: 'a1_word', target: 'olá', esp: 'comer' }], exercises: [] }] },
+    { id: 'A2', units: [{ id: 'a2_u1', title: 'A2', vocab: [{ id: 'a2_word', target: 'horário', esp: 'horario' }], exercises: [] }] },
+    { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [{ id: 'b1_word', target: 'dibaca', esp: 'es leído' }], lessons: [{
       vocabIds: ['b1_word'],
       reviewVocabIds: ['a1_word', 'a2_word'],
-      exercises: [{ vocabId: 'a1_word', type: 'listen', prompt: 'Listen', answer: 'Saya makan.' }],
+      exercises: [{ vocabId: 'a1_word', type: 'listen', prompt: 'Listen', answer: 'Saya olá.' }],
     }] }] },
   ]);
   const b1 = reports.find((report) => report.level === 'B1');
@@ -783,9 +783,9 @@ test('allows B1 lesson references to canonical vocabulary from A1 and A2', () =>
 
 test('does not flag vocabulary already introduced in an earlier level as future B1 vocabulary', () => {
   const reports = auditCurricula([
-    { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [{ id: 'a1_buku', idn: 'Buku', esp: 'libro' }], exercises: [] }] },
+    { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [{ id: 'a1_buku', target: 'Buku', esp: 'libro' }], exercises: [] }] },
     { id: 'A2', units: [{ id: 'a2_u1', title: 'A2', vocab: [], exercises: [] }] },
-    { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [{ id: 'b1_word', idn: 'Dibaca', esp: 'es leído' }], exercises: [
+    { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [{ id: 'b1_word', target: 'Dibaca', esp: 'es leído' }], exercises: [
       { vocabId: 'b1_word', type: 'listen', prompt: 'Escucha «Buku itu dibaca».', answer: 'Buku itu dibaca.' },
     ] }] },
   ]);
@@ -798,11 +798,11 @@ test('does not flag vocabulary already introduced in an earlier level as future 
 test('reports a repeated cross-level Indonesian term under a different ID as informational', () => {
   const reports = auditCurricula([
     { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [
-      { id: 'canonical_mungkin', idn: 'Mungkin', esp: 'quizá' },
+      { id: 'canonical_mungkin', target: 'Mungkin', esp: 'quizá' },
     ], exercises: [] }] },
     { id: 'A2', units: [{ id: 'a2_u1', title: 'A2', vocab: [], exercises: [] }] },
     { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [
-      { id: 'new_mungkin', idn: ' mungkin ', esp: 'quizá', ex: 'Mungkin dia datang.', exEsp: 'Quizá venga.' },
+      { id: 'new_mungkin', target: ' mungkin ', esp: 'quizá', ex: 'Mungkin dia datang.', exEsp: 'Quizá venga.' },
     ], exercises: [{ vocabId: 'new_mungkin', type: 'listen', prompt: 'Escucha la palabra.', answer: 'Mungkin' }] }] },
   ]);
   const b1 = reports.find((report) => report.level === 'B1');
@@ -820,11 +820,11 @@ test('reports a repeated cross-level Indonesian term under a different ID as inf
 test('does not report cross-level terms when the canonical ID is reused or the term differs', () => {
   const reports = auditCurricula([
     { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [
-      { id: 'shared_mungkin', idn: 'Mungkin', esp: 'quizá' },
+      { id: 'shared_mungkin', target: 'Mungkin', esp: 'quizá' },
     ], exercises: [] }] },
     { id: 'B1', units: [{ id: 'b1_u1', title: 'B1', vocab: [
-      { id: 'shared_mungkin', idn: 'mungkin', esp: 'quizá' },
-      { id: 'new_berlari', idn: 'Berlari', esp: 'correr' },
+      { id: 'shared_mungkin', target: 'mungkin', esp: 'quizá' },
+      { id: 'new_berlari', target: 'Berlari', esp: 'correr' },
     ], exercises: [] }] },
   ]);
   const b1 = reports.find((report) => report.level === 'B1');
@@ -836,17 +836,17 @@ test('does not report cross-level terms when the canonical ID is reused or the t
 test('deduplicates cross-level term notes when the same vocabulary ID is reused across units', () => {
   const reports = auditCurricula([
     { id: 'A1', units: [{ id: 'a1_u1', title: 'A1', vocab: [
-      { id: 'canonical_membaca', idn: 'Membaca', esp: 'leer' },
+      { id: 'canonical_membaca', target: 'Membaca', esp: 'leer' },
     ], exercises: [] }] },
     { id: 'B1', units: [
       { id: 'b1_u1', title: 'B1 first use', vocab: [
-        { id: 'b1_membaca', idn: 'Membaca', esp: 'leer (forma activa)' },
+        { id: 'b1_membaca', target: 'Membaca', esp: 'leer (forma activa)' },
       ], exercises: [] },
       { id: 'b1_u2', title: 'B1 reuse', vocab: [
-        { id: 'b1_membaca', idn: 'Membaca', esp: 'leer (forma activa)' },
+        { id: 'b1_membaca', target: 'Membaca', esp: 'leer (forma activa)' },
       ], exercises: [] },
       { id: 'b1_u3', title: 'B1 another use', vocab: [
-        { id: 'b1_membaca', idn: 'membaca', esp: 'leer (forma activa)' },
+        { id: 'b1_membaca', target: 'membaca', esp: 'leer (forma activa)' },
       ], exercises: [] },
     ] },
   ]);

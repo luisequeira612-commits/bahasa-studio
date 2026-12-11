@@ -19,7 +19,7 @@ function createManager(initial = {}) {
     return { api: sandbox.window.LanguageManager, values, document };
 }
 
-test('registers the ten approved languages with explicit locale, voice candidate and audio path', () => {
+test('registers the nine public languages with explicit locale, voice candidate and audio path', () => {
     const { api } = createManager();
     assert.equal(api.list().length, 9);
     for (const code of ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']) {
@@ -87,7 +87,7 @@ test('restored language can be applied without a redundant persistence write', a
     assert.equal(api.getActiveLanguage(), 'pt-BR');
 });
 
-test('unknown stored values fall back safely to Indonesian', async () => {
+test('unknown stored values fall back safely to Brazilian Portuguese', async () => {
     const { api, document } = createManager({ guardi_active_language: '../unknown' });
     assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'pt-BR');
     assert.equal(document.documentElement.lang, 'es');

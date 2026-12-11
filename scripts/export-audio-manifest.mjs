@@ -74,15 +74,8 @@ function collectLevel(level, entries, includeInteractive = false) {
 }
 
 async function collectInteractiveSources(entries) {
-  const [assessment, conversation] = await Promise.all([
-    loadBrowserGlobal('assessment-engine.js', 'BahasaAssessment'),
-    loadBrowserGlobal('conversation-engine.js', 'ConversationEngine')
-  ]);
+  const conversation = await loadBrowserGlobal('conversation-engine.js', 'ConversationEngine');
 
-  for (const item of assessment.ITEM_BANK || []) {
-    if (item.type !== 'listen') continue;
-    addEntry(entries, item.level, item.audioText || item.answer, 'assessment-listen', `assessment:${item.id}`);
-  }
 
   for (const scenario of conversation.scenarios || []) {
     for (const turn of scenario.turns || []) {

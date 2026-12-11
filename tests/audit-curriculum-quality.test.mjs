@@ -858,11 +858,11 @@ test('deduplicates cross-level term notes when the same vocabulary ID is reused 
 });
 
 
-test('repository structural audit loads A1 through B2, including the hidden B2 draft', async () => {
+test('repository structural audit loads all published Portuguese levels', async () => {
   const levels = await loadAuthoredLessonLevels();
   assert.deepEqual(levels.map((level) => level.id), ['A1', 'A2', 'B1', 'B2']);
-  assert.deepEqual(levels.map((level) => level.units.length), [32, 40, 50, 60]);
+  assert.deepEqual(levels.map((level) => level.units.length), [24, 30, 36, 40]);
   const reports = auditCurricula(levels);
   assert.deepEqual(reports.map((report) => report.level), ['A1', 'A2', 'B1', 'B2']);
-  assert.equal(reports[3].unit_count, 60);
+  assert.equal(reports[3].unit_count, 40);
 });

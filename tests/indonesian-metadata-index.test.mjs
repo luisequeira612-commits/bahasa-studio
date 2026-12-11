@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { loadInlineB1Curriculum } from '../scripts/load-inline-b1-curriculum.mjs';
+import { loadInlineB2Curriculum } from '../scripts/load-inline-b2-curriculum.mjs';
 import { buildIndonesianMetadataIndex } from '../scripts/build-indonesian-metadata-index.mjs';
 
 test('builds a compact index preserving vocabulary IDs, examples, aliases and level references', () => {
@@ -52,4 +56,27 @@ test('matches the runtime Indonesian B2 fallback boundary at U60', () => {
     ] }
   ] }]);
   assert.deepEqual(index.translationCandidates.map(item => item.target), ['Sampai jumpa']);
+});
+
+test('builds metadata from the complete canonical Indonesian A1-B2 curricula', async () => {
+  async function loadStandalone(path, globalName) {
+    const source = await readFile(new URL(path, import.meta.url), 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(source, sandbox, { filename: path, timeout: 5000 });
+    const level = sandbox.window[globalName];
+    assert.ok(level && Array.isArray(level.units), globalName + ' must load');
+    return level;
+  }
+  const [a1, a2, indexSource] = await Promise.all([
+    loadStandalone('../curriculum-a1.js', 'BAHASA_CURRICULUM_A1'),
+    loadStandalone('../curriculum-a2.js', 'BAHASA_CURRICULUM_A2'),
+    readFile(new URL('../index.html', import.meta.url), 'utf8')
+  ]);
+  const b1 = loadInlineB1Curriculum(indexSource, a1, a2);
+  const b2 = loadInlineB2Curriculum(indexSource, a1, a2);
+  const index = buildIndonesianMetadataIndex([a1, a2, b1, b2]);
+  assert.deepEqual(index.levels, ['A1', 'A2', 'B1', 'B2']);
+  assert.ok(index.counts.vocabulary > 0, 'canonical vocabulary must be indexed');
+  assert.ok(index.counts.translationCandidates > 0, 'authored phrase fallbacks must be indexed');
+  assert.equal(index.vocabulary.length, new Set(index.vocabulary.map(word => word.id)).size);
 });

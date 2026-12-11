@@ -3,28 +3,16 @@
  * Structural and editorial consistency checks for the authored A1–B2 curriculum.
  *
  * This tool is deliberately independent of KBBI and network services. It checks
- * relationships and data integrity; it does NOT certify Indonesian grammar,
+ * relationships and data integrity; it does NOT certify target-language grammar,
  * naturalness, register, pronunciation, CEFR alignment, or translation quality.
  *
  * Usage:
  *   node scripts/audit-curriculum-quality.mjs
  *   node scripts/audit-curriculum-quality.mjs --json /tmp/curriculum-quality.json
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import vm from 'node:vm';
-import { loadInlineB1Curriculum } from './load-inline-b1-curriculum.mjs';
-import { loadInlineB2Curriculum } from './load-inline-b2-curriculum.mjs';
-
-function loadCurriculum(source, globalName, filename) {
-  const sandbox = { window: {} };
-  vm.runInNewContext(source, sandbox, { filename, timeout: 5000 });
-  const curriculum = sandbox.window[globalName];
-  if (!curriculum || !Array.isArray(curriculum.units)) {
-    throw new Error(`${filename} did not define window.${globalName}.units`);
-  }
-  return curriculum;
-}
+import { loadAuthoredLessonLevels } from './audit-authored-lesson-inventory.mjs';
 
 function issue(severity, code, path, message) {
   return { severity, code, path, message };
@@ -137,7 +125,7 @@ function collectDirectText(value, path, entries) {
   }
 }
 
-function collectQuotedIndonesianSegments(value, path, entries) {
+function collectQuotedTargetLanguageSegments(value, path, entries) {
   if (typeof value === 'string') {
     const quotePattern = /«([^»]+)»|“([^”]+)”|"([^"]+)"/gu;
     for (const [index, match] of [...value.matchAll(quotePattern)].entries()) {
@@ -147,33 +135,33 @@ function collectQuotedIndonesianSegments(value, path, entries) {
     return;
   }
   if (Array.isArray(value)) {
-    value.forEach((item, index) => collectQuotedIndonesianSegments(item, `${path}[${index}]`, entries));
+    value.forEach((item, index) => collectQuotedTargetLanguageSegments(item, `${path}[${index}]`, entries));
     return;
   }
   if (value && typeof value === 'object') {
     for (const [key, child] of Object.entries(value)) {
-      collectQuotedIndonesianSegments(child, `${path}.${key}`, entries);
+      collectQuotedTargetLanguageSegments(child, `${path}.${key}`, entries);
     }
   }
 }
 
-function collectIndonesianExerciseText(exercise, path) {
+function collectTargetLanguageExerciseText(exercise, path) {
   const entries = [];
   for (const field of ['audioText', 'dialogue', 'readingText', 'words', 'correctOrder']) {
     if (exercise[field] !== undefined) collectDirectText(exercise[field], `${path}.${field}`, entries);
   }
-  if (['listen', 'translate_es_id'].includes(exercise.type) && exercise.answer !== undefined) {
+  if (['listen', 'fill'].includes(exercise.type) && exercise.answer !== undefined) {
     collectDirectText(exercise.answer, `${path}.answer`, entries);
     if (exercise.acceptedAnswers !== undefined) collectDirectText(exercise.acceptedAnswers, `${path}.acceptedAnswers`, entries);
   }
   if (exercise.type === 'write' && exercise.modelAnswer !== undefined) {
     const quotedSegments = [];
-    collectQuotedIndonesianSegments(exercise.modelAnswer, `${path}.modelAnswer`, quotedSegments);
+    collectQuotedTargetLanguageSegments(exercise.modelAnswer, `${path}.modelAnswer`, quotedSegments);
     if (quotedSegments.length) entries.push(...quotedSegments);
     else collectDirectText(exercise.modelAnswer, `${path}.modelAnswer`, entries);
   }
   for (const field of ['prompt', 'hint', 'explanation']) {
-    if (exercise[field] !== undefined) collectQuotedIndonesianSegments(exercise[field], `${path}.${field}`, entries);
+    if (exercise[field] !== undefined) collectQuotedTargetLanguageSegments(exercise[field], `${path}.${field}`, entries);
   }
   return entries;
 }
@@ -232,25 +220,25 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
           issues.push(issue('error', 'VOCAB_ID_MISSING', wordPath, 'La entrada necesita un ID.'));
         } else if (vocabIds.has(word.id)) {
           const previous = vocabIds.get(word.id);
-          const sameIndonesianTerm = String(previous.idn ?? '').trim().toLocaleLowerCase() === String(word.idn ?? '').trim().toLocaleLowerCase();
-          if (sameIndonesianTerm) {
-            issues.push(issue('info', 'VOCAB_ID_REUSED_SAME_TERM', wordPath, `El ID ${word.id} vuelve a aparecer para el mismo término indonesio; primera aparición en ${previous.path}.`));
+          const sametarget-languageTerm = String(previous.target ?? '').trim().toLocaleLowerCase() === String(word.target ?? '').trim().toLocaleLowerCase();
+          if (sametarget-languageTerm) {
+            issues.push(issue('info', 'VOCAB_ID_REUSED_SAME_TERM', wordPath, `El ID ${word.id} vuelve a aparecer para el mismo término idioma objetivo; primera aparición en ${previous.path}.`));
             const normalizeGloss = (value) => String(value ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
             if (normalizeGloss(previous.esp) && normalizeGloss(word.esp) && normalizeGloss(previous.esp) !== normalizeGloss(word.esp)) {
-              issues.push(issue('warning', 'VOCAB_TRANSLATION_INCONSISTENT', wordPath, `El ID ${word.id} mantiene el término indonesio, pero cambia la glosa española respecto a ${previous.path}; revisar si es una diferencia contextual o una inconsistencia.`));
+              issues.push(issue('warning', 'VOCAB_TRANSLATION_INCONSISTENT', wordPath, `El ID ${word.id} mantiene el término idioma objetivo, pero cambia la glosa española respecto a ${previous.path}; revisar si es una diferencia contextual o una inconsistencia.`));
             }
           } else {
             issues.push(issue('error', 'VOCAB_ID_DUPLICATE', wordPath, `El ID ${word.id} identifica términos distintos; primera aparición en ${previous.path}.`));
           }
-        } else vocabIds.set(word.id, { path: wordPath, idn: word.idn, esp: word.esp });
+        } else vocabIds.set(word.id, { path: wordPath, target: word.target, esp: word.esp });
 
-        for (const field of ['idn', 'esp']) {
+        for (const field of ['target', 'esp']) {
           if (typeof word[field] !== 'string' || !word[field].trim()) {
             issues.push(issue('error', 'VOCAB_FIELD_MISSING', `${wordPath}.${field}`, `Falta el campo obligatorio ${field}.`));
           }
         }
         if (!word.ex || !word.exEsp) {
-          issues.push(issue('warning', 'VOCAB_EXAMPLE_INCOMPLETE', wordPath, 'Falta el ejemplo indonesio o su traducción española.'));
+          issues.push(issue('warning', 'VOCAB_EXAMPLE_INCOMPLETE', wordPath, 'Falta el ejemplo idioma objetivo o su traducción española.'));
         }
       });
     }
@@ -489,11 +477,11 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
   });
   const addTextVocabularyIntroduction = (word, introductionUnit, lessonIndex) => {
     if (!word || typeof word.id !== 'string' || !word.id) return;
-    const normalized = normalizeTextForVocabularyMatch(word.idn);
+    const normalized = normalizeTextForVocabularyMatch(word.target);
     // Very short entries are too ambiguous for a reliable text search.
     if (normalized.length < 3) return;
     const introduction = { id: word.id, unitIndex: introductionUnit, lessonIndex };
-    const term = textVocabulary.get(normalized) ?? { normalized, display: word.idn, introductions: [] };
+    const term = textVocabulary.get(normalized) ?? { normalized, display: word.target, introductions: [] };
     if (!term.introductions.some((item) => item.id === introduction.id && item.unitIndex === introduction.unitIndex)) {
       term.introductions.push(introduction);
     }
@@ -635,7 +623,7 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
     });
 
     (Array.isArray(unit.exercises) ? unit.exercises : []).forEach((exercise, index) => {
-      const entries = collectIndonesianExerciseText(exercise, `${unitPath}.exercises[${index}]`);
+      const entries = collectTargetLanguageExerciseText(exercise, `${unitPath}.exercises[${index}]`);
       const linkedIds = [
         ...(typeof exercise?.vocabId === 'string' ? [exercise.vocabId] : []),
         ...(Array.isArray(exercise?.vocabIds) ? exercise.vocabIds : []),
@@ -644,7 +632,7 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
     });
     const unitMetadataEntries = [];
     for (const field of ['title', 'grammar', 'description', 'objective', 'goal', 'introduction', 'context', 'instruction', 'instructions']) {
-      if (unit[field] !== undefined) collectQuotedIndonesianSegments(unit[field], `${unitPath}.${field}`, unitMetadataEntries);
+      if (unit[field] !== undefined) collectQuotedTargetLanguageSegments(unit[field], `${unitPath}.${field}`, unitMetadataEntries);
     }
     auditAuthoredTextEntries(unitMetadataEntries, { unitIndex });
     (Array.isArray(unit.vocab) ? unit.vocab : []).forEach((word, index) => {
@@ -662,7 +650,7 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
       const lessonEntries = [];
       for (const field of ['title', 'grammar', 'description', 'objective', 'goal', 'introduction', 'context', 'instruction', 'instructions']) {
         if (lesson[field] !== undefined) {
-          collectQuotedIndonesianSegments(lesson[field], `${unitPath}.lessons[${lessonIndex}].${field}`, lessonEntries);
+          collectQuotedTargetLanguageSegments(lesson[field], `${unitPath}.lessons[${lessonIndex}].${field}`, lessonEntries);
         }
       }
       auditAuthoredTextEntries(lessonEntries, {
@@ -671,7 +659,7 @@ export function auditCurriculum(curriculum, level = curriculum?.id ?? 'unknown',
         reviewIds: Array.isArray(lesson.reviewVocabIds) ? lesson.reviewVocabIds : [],
       });
       (Array.isArray(lesson.exercises) ? lesson.exercises : []).forEach((exercise, exerciseIndex) => {
-        const exerciseEntries = collectIndonesianExerciseText(exercise, `${unitPath}.lessons[${lessonIndex}].exercises[${exerciseIndex}]`);
+        const exerciseEntries = collectTargetLanguageExerciseText(exercise, `${unitPath}.lessons[${lessonIndex}].exercises[${exerciseIndex}]`);
         const linkedIds = [
           ...(typeof exercise?.vocabId === 'string' ? [exercise.vocabId] : []),
           ...(Array.isArray(exercise?.vocabIds) ? exercise.vocabIds : []),
@@ -756,12 +744,12 @@ export function auditCurricula(curricula) {
       .filter((id) => typeof id === 'string'));
     const report = auditCurriculum(curriculum, curriculum.id, earlierVocabularyIds, earlierVocabulary);
 
-    // A repeated Indonesian form under a new ID may be an intentional new
+    // A repeated target-language form under a new ID may be an intentional new
     // sense or a vocabulary-canonicalization gap. Keep it informational so a
     // reviewer can inspect it without treating the match as a linguistic error.
     const earlierByTerm = new Map();
     for (const word of earlierVocabulary) {
-      const term = normalizeTextForVocabularyMatch(word?.idn);
+      const term = normalizeTextForVocabularyMatch(word?.target);
       if (!term || typeof word?.id !== 'string' || !word.id.trim()) continue;
       const matches = earlierByTerm.get(term) ?? [];
       if (!matches.some((item) => item.id === word.id && item.sourcePath === word.sourcePath)) {
@@ -773,7 +761,7 @@ export function auditCurricula(curricula) {
     const reportedCurrentPairs = new Set();
     (curriculum.units ?? []).forEach((unit, unitIndex) => {
       (unit?.vocab ?? []).forEach((word, wordIndex) => {
-        const term = normalizeTextForVocabularyMatch(word?.idn);
+        const term = normalizeTextForVocabularyMatch(word?.target);
         if (!term || typeof word?.id !== 'string' || !word.id.trim()) return;
         const pairKey = JSON.stringify([term, word.id]);
         if (reportedCurrentPairs.has(pairKey)) return;
@@ -787,7 +775,7 @@ export function auditCurricula(curricula) {
           'info',
           'VOCAB_TERM_REUSED_WITH_DIFFERENT_ID',
           `${curriculum.id}.units[${unitIndex}].vocab[${wordIndex}]`,
-          `El término indonesio “${word.idn}” ya aparece en un nivel anterior con ID ${references.map((item) => `${item.id} (${item.sourcePath})`).join('; ')}. Revisar si corresponde reutilizar el ID canónico o si se está enseñando un sentido distinto.`
+          `El término idioma objetivo “${word.target}” ya aparece en un nivel anterior con ID ${references.map((item) => `${item.id} (${item.sourcePath})`).join('; ')}. Revisar si corresponde reutilizar el ID canónico o si se está enseñando un sentido distinto.`
         ));
       });
     });
@@ -810,18 +798,7 @@ async function main() {
     } else throw new Error(`Argumento desconocido: ${args[i]}`);
   }
 
-  const definitions = [
-    ['curriculum-a1.js', 'BAHASA_CURRICULUM_A1'],
-    ['curriculum-a2.js', 'BAHASA_CURRICULUM_A2'],
-  ];
-  const curricula = [];
-  for (const [filename, globalName] of definitions) {
-    const source = await readFile(resolve(filename), 'utf8');
-    curricula.push(loadCurriculum(source, globalName, filename));
-  }
-  const indexSource = await readFile(resolve('index.html'), 'utf8');
-  curricula.push(loadInlineB1Curriculum(indexSource, curricula[0], curricula[1]));
-  curricula.push(loadInlineB2Curriculum(indexSource, curricula[0], curricula[1]));
+  const curricula = await loadAuthoredLessonLevels();
   const reports = auditCurricula(curricula);
   const report = {
     schema_version: 1,

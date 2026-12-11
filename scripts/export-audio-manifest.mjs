@@ -106,12 +106,24 @@ export async function buildAllLanguageManifest() {
 async function main() {
   const outputIndex = process.argv.indexOf('--output');
   const output = outputIndex >= 0 ? path.resolve(process.argv[outputIndex + 1]) : path.join(ROOT, 'audio', 'manifest-multilingual.json');
-  const manifest = await buildAllLanguageManifest();
+  const entries = await buildAllLanguageManifest();
+  let previous = {};
+  try { previous = JSON.parse(await readFile(output, 'utf8')); } catch {}
+  const withoutIndonesian = (value) => Object.fromEntries(Object.entries(value || {}).filter(([code]) => code !== 'id'));
+  const manifest = {
+    version: 2,
+    engine: 'per-language',
+    piper_version: previous.piper_version || '1.8.0',
+    voice_revisions: withoutIndonesian(previous.voice_revisions),
+    voice_configs: withoutIndonesian(previous.voice_configs),
+    languages: withoutIndonesian(previous.languages),
+    entries: entries.map(({ id, language, locale, text, file }) => ({ id, language, locale, text, file }))
+  };
   await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  const counts = Object.fromEntries([...new Set(manifest.map((entry) => entry.language))]
-    .map((language) => [language, manifest.filter((entry) => entry.language === language).length]));
-  process.stdout.write(`Unique audio texts: ${manifest.length}; ${JSON.stringify(counts)}\\n`);
+  await writeFile(output, JSON.stringify(manifest) + '\\n', 'utf8');
+  const counts = Object.fromEntries([...new Set(entries.map((entry) => entry.language))]
+    .map((language) => [language, entries.filter((entry) => entry.language === language).length]));
+  process.stdout.write(`Unique audio texts: ${entries.length}; ${JSON.stringify(counts)}\\n`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

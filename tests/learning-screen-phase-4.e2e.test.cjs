@@ -543,9 +543,9 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
 
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
-    assert.equal(await page.evaluate(() => LanguageManager.getActiveLanguage()), 'id',
-      'active Indonesian selection must persist after reload');
-    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇮🇩');
+    assert.equal(await page.evaluate(() => LanguageManager.getActiveLanguage()), 'pt-BR',
+      'active Brazilian Portuguese selection must persist after reload');
+    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇧🇷');
   } finally {
     await context.close();
     await browser.close();

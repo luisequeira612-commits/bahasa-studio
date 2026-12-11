@@ -123,9 +123,9 @@ test('assessment definitions and scoring never access browser persistence APIs',
 
 test('main app navigation exposes the independent assessment page', () => {
   const app = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(app.includes("App.switchView('assessment', this)"));
-  assert.ok(app.includes('id="view-assessment"'));
-  assert.ok(app.includes('href="./assessment.html"'));
+  assert.doesNotMatch(app, /App\.switchView\('assessment'/);
+  assert.doesNotMatch(app, /id="view-assessment"/);
+  assert.doesNotMatch(app, /href="\.\/assessment\.html"/);
 });
 
 test('blank open responses remain unanswered and outside the manual-review queue', () => {

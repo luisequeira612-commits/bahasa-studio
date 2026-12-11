@@ -23,7 +23,7 @@ test('multilingual exporter contains only retained curricula and is deterministi
     }
     const [firstText, secondText] = await Promise.all([readFile(first, 'utf8'), readFile(second, 'utf8')]);
     assert.equal(firstText, secondText);
-    const entries = JSON.parse(firstText);
+    const entries = JSON.parse(firstText).entries;
     const languages = new Set(entries.map(entry => entry.language));
     assert.deepEqual([...languages].sort(), ['en', 'fr', 'it', 'pt-BR'].sort());
     assert.ok(entries.every(entry => entry.id === hashText(entry.text)));
@@ -32,6 +32,8 @@ test('multilingual exporter contains only retained curricula and is deterministi
     assert.ok(entries.every(entry => entry.file.startsWith('./audio/' + entry.language + '/')));
     assert.ok(entries.every(entry => !entry.language.includes('id')));
     assert.equal(new Set(entries.map(entry => entry.language + ':' + entry.id)).size, entries.length);
+    const published = JSON.parse(await readFile(path.join(root, 'audio', 'manifest-multilingual.json'), 'utf8')).entries;
+    assert.deepEqual([...entries.map(entry => entry.language + ':' + entry.id)].sort(), [...published.map(entry => entry.language + ':' + entry.id)].sort());
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

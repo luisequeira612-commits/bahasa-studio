@@ -96,6 +96,6 @@ test('multilingual generator and Whisper review use 24 kbps Ogg Opus without ret
   assert.match(generator, /relative = f"audio\/\{code\}\/\{digest\}\.opus"/);
   assert.match(generator, /"formats":\["opus"\]/);
   assert.match(generator, /args\.language or \["en", "it", "fr"\]/);
-  assert.match(generator, /never selected by this generator and remains untouched/);
+  assert.match(generator, /selected = set\(args\.language or \[\"en\", \"it\", \"fr\"\]\)/);
   assert.match(whisper, /entry\.get\("file"\) or f"audio\/\{code\}\/\{entry\['id'\]\}\.opus"/);
 });

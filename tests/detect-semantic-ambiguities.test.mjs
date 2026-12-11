@@ -18,7 +18,7 @@ test('flags a distractor that maps to the exact same Spanish gloss as the target
       lessons: [{
         exercises: [{
           type: 'mc', vocabId: 'target',
-          prompt: '¿Qué significa «besar»?',
+          prompt: '¿Qué significa «beijar»?',
           options: ['beijar', 'dar um beijo', 'falar'],
           answer: 0,
         }],

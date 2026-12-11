@@ -97,16 +97,5 @@
     "audio_path": "./audio/ko/",
     "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
     "attribution": "Piper Korean KSS voice"
-  },
-  "id": {
-    "locale": "id-ID",
-    "name": "Indonesio",
-    "engine": "piper",
-    "model": "id_ID-news_tts-medium",
-    "repository": "rhasspy/piper-voices",
-    "model_path": "id/id_ID/news_tts/medium",
-    "audio_path": "./audio/id/",
-    "revision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
-    "attribution": "Piper Indonesian news_tts voice"
   }
 }

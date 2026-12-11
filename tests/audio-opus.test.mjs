@@ -13,7 +13,7 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
   const context = {
     window: {
       LanguageManager: {
-        isSupported: (code) => ['id', 'en', 'it', 'fr'].includes(code),
+        isSupported: (code) => ['pt-BR', 'en', 'it', 'fr'].includes(code),
         getLanguage: (code) => ({ code, audioPath: './audio/' + code + '/' })
       }
     },
@@ -33,8 +33,8 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
     'https://guardi.example/app/audio/it/' + id + '.opus'
   );
   assert.equal(
-    manager.audioUrl(id, 'id'),
-    'https://guardi.example/app/audio/id/' + id + '.mp3'
+    manager.audioUrl(id, 'pt-BR'),
+    'https://guardi.example/app/audio/pt-BR/' + id + '.mp3'
   );
   assert.equal(manager.audioContentType('https://guardi.example/app/audio/it/' + id + '.opus'), 'audio/ogg; codecs=opus');
   assert.equal(manager.audioContentType('https://guardi.example/app/audio/id/' + id + '.mp3'), 'audio/mpeg');
@@ -47,7 +47,7 @@ test('offline audio manager resolves manifest Opus files and keeps MP3 fallback'
 
 test('service worker routes MP3 and Opus and supplies the correct MIME type', async () => {
   const source = await read('service-worker.js');
-  const languages = ['id', 'en', 'it', 'fr', 'pt-BR'];
+  const languages = ['pt-BR', 'en', 'it', 'fr'];
   const context = {
     importScripts() {},
     LanguageManager: { list: () => languages.map((code) => ({ code, curriculum: {}, audioPath: './audio/' + code + '/' })) },
@@ -67,7 +67,7 @@ test('service worker routes MP3 and Opus and supplies the correct MIME type', as
   vm.runInContext(source, context);
   const id = '0123456789ab';
   assert.equal(context.audioLanguageFromRequest({ url: 'https://guardi.example/audio/it/' + id + '.opus' }), 'it');
-  assert.equal(context.audioLanguageFromRequest({ url: 'https://guardi.example/audio/id/' + id + '.mp3' }), 'id');
+  assert.equal(context.audioLanguageFromRequest({ url: 'https://guardi.example/audio/pt-BR/' + id + '.mp3' }), 'pt-BR');
   assert.equal(context.audioLanguageFromRequest({ url: 'https://guardi.example/audio/it/' + id + '.wav' }), null);
   assert.equal(context.audioClipIdFromRequest({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), id);
   assert.equal(context.audioContentType({ url: 'https://guardi.example/audio/fr/' + id + '.opus' }), 'audio/ogg; codecs=opus');
@@ -88,7 +88,7 @@ test('service worker routes MP3 and Opus and supplies the correct MIME type', as
   assert.equal(await response.text(), '012');
 });
 
-test('multilingual generator and Whisper review use 24 kbps Ogg Opus without changing Indonesian audio', async () => {
+test('multilingual generator and Whisper review use 24 kbps Ogg Opus without retaining Indonesian audio', async () => {
   const generator = await read('tools/generar_audio.py');
   const whisper = await read('scripts/review_multilingual_audio_whisper.py');
   assert.match(generator, /"-c:a", "libopus", "-b:a", "24k"/);

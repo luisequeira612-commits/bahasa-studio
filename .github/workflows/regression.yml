@@ -20,6 +20,16 @@ jobs:
         run: npm install
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Build canonical Indonesian metadata index
+        run: npm run curriculum:id-metadata-index -- artifacts/indonesian-metadata-index.json
+      - name: Upload canonical Indonesian metadata index
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indonesian-metadata-index
+          path: artifacts/indonesian-metadata-index.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Check JavaScript syntax
         run: find . -type f -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Report authored lesson inventory (generated lessons excluded)

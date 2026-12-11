@@ -28,6 +28,7 @@
     "quality:deepseek-b1-u27-u50": "node scripts/build-b1-u27-u50-review-packet.mjs",
     "curriculum:lesson-inventory": "node scripts/audit-authored-lesson-inventory.mjs",
     "curriculum:lesson-inventory:strict": "node scripts/audit-authored-lesson-inventory.mjs --strict",
+    "curriculum:id-metadata-index": "node scripts/build-indonesian-metadata-index.mjs",
     "typecheck": "tsc --project tsconfig.json",
     "test:multilingual-contracts": "node --test tests/language-config-validation.test.cjs tests/curriculum-manifest-validation.test.cjs",
     "new-lang": "node scripts/new-lang.mjs",

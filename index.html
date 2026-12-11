@@ -613,6 +613,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <script src="./curriculum-a1.js"></script>
     <script src="./curriculum-a2.js"></script>
     <script src="./curriculum-loader.js"></script>
+    <script src="./indonesian-vocabulary-ids.js"></script>
     <script>
         if (!window.BAHASA_CURRICULUM_A1 || !window.BAHASA_CURRICULUM_A2) {
             document.body.innerHTML = '<main style="max-width:680px;margin:12vh auto;padding:24px;font:16px system-ui;color:#1f2937"><h1>No se pudo cargar el currículo</h1><p>Falta un archivo de datos del curso (A1 o A2). Comprueba tu conexión, recarga la página y, si el problema continúa, borra la caché de Guardi desde los ajustes del navegador.</p></main>';
@@ -20545,7 +20546,11 @@ Requisitos:
                     });
                     return { id: unit.id, custom: true, title: unit.title, desc: unit.desc, grammar: unit.grammar, vocab, exercises };
                 });
+                if (!Array.isArray(INDONESIAN_VOCABULARY_IDS) || !INDONESIAN_VOCABULARY_IDS.length ||
+                    INDONESIAN_VOCABULARY_IDS.some(id => !validText(id, 120)) ||
+                    new Set(INDONESIAN_VOCABULARY_IDS).size !== INDONESIAN_VOCABULARY_IDS.length) fail();
                 const knownIds = new Set([
+                    ...INDONESIAN_VOCABULARY_IDS,
                     ...CourseData.levels.flatMap(level => level.units.flatMap(unit => unit.vocab || []).map(word => word.id)),
                     ...customUnits.flatMap(unit => unit.vocab.map(word => word.id)),
                     ...Object.keys(LEGACY_SRS_ID_ALIASES)

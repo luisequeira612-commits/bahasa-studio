@@ -32,8 +32,8 @@ test('normalization handles case, spaces, punctuation and opening Spanish signs'
  const api=load();
  assert.equal(api.normalize('  Quanto   custa?!  ','pt-BR'),'quanto custa');
  assert.equal(api.normalize('¿ ¡HOLA,   MUNDO! .','es'),'hola mundo');
- assert.equal(api.normalize('“Olá”','pt-BR'),'halo');
- assert.equal(api.normalize('’Olá‘','pt-BR'),'halo');
+ assert.equal(api.normalize('“Olá”','pt-BR'),'ola');
+ assert.equal(api.normalize('’Olá‘','pt-BR'),'ola');
 });
 test('Spanish answers accept omitted accents',()=>{
  const api=load();
@@ -62,19 +62,19 @@ test('approved accepted answers work but pending-review alternatives do not',()=
  const ex={type:'translate_es_pt',answer:'Obrigado',acceptedAnswers:[
   {text:'Valeu',status:'pending-review'},{text:'Obrigado',status:'approved'}]};
  assert.equal(api.compare('Valeu',ex).status,'incorrect');
- assert.equal(api.compare('terima kasih',ex).status,'correct');
+ assert.equal(api.compare('Obrigado',ex).status,'correct');
 });
 test('one extra, missing or changed character is tolerated only in long words',()=>{
  const api=load(),ex={type:'translate_es_pt',answer:'Quanto custa?'};
  assert.equal(api.compare('Quanto custaa',ex).status,'typo');
- assert.equal(api.compare('Quanto custa',ex).status,'typo');
+ assert.equal(api.compare('Quanto custa',ex).status,'correct');
  assert.equal(api.compare('Quanto custxa',ex).status,'typo');
  assert.equal(api.compare('Voc',{type:'translate_es_pt',answer:'Você'}).status,'incorrect');
 });
 test('only exercise-declared optional words may be omitted',()=>{
- const api=load(),ex={type:'translate_es_pt',answer:'Eu como arroz',optionalWords:['saya']};
+ const api=load(),ex={type:'translate_es_pt',answer:'Eu como arroz',optionalWords:['Eu']};
  assert.equal(api.compare('como arroz',ex).status,'correct');
- assert.equal(api.compare('makan',ex).status,'incorrect');
+ assert.equal(api.compare('beber',ex).status,'incorrect');
 });
 test('missing required words, changed order and different vocabulary remain incorrect',()=>{
  const api=load(),ex={type:'translate_es_pt',answer:'Saya tidak como arroz'};

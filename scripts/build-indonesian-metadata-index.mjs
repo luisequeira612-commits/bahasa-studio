@@ -68,7 +68,7 @@ function collectTranslationCandidates(levels) {
       for (const item of exercises) {
         const exercise = item.exercise;
         if (exercise?.type !== 'translate_es_id' || !exercise.prompt || !exercise.answer) continue;
-        if (level.id === 'B2' && !/^b2_u(?:[1-9]|[1-5]\\d|60)$/.test(String(unit.id || ''))) continue;
+        if (level.id === 'B2' && !/^b2_u(?:[1-9]|[1-5]\d|60)$/.test(String(unit.id || ''))) continue;
         const source = parseSpanishPrompt(exercise.prompt);
         if (!source) continue;
         candidates.push({
@@ -132,12 +132,12 @@ async function main() {
     bytes: Buffer.byteLength(JSON.stringify(index)),
     ...index.counts,
     levels: index.levels
-  }) + '\\n');
+  }) + '\n');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(root, 'scripts/build-indonesian-metadata-index.mjs')) {
   main().catch(error => {
-    process.stderr.write(String(error?.stack || error) + '\\n');
+    process.stderr.write(String(error?.stack || error) + '\n');
     process.exitCode = 1;
   });
 }

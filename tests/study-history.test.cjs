@@ -7,9 +7,9 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'study-history.js'), 'utf8');
-const supported = new Set(['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko', 'id']);
+const supported = new Set(['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
 
-function createHistory(initial = {}, initialLanguage = 'id') {
+function createHistory(initial = {}, initialLanguage = 'pt-BR') {
     const values = new Map(Object.entries(initial));
     let language = initialLanguage;
     const localStorage = {
@@ -41,22 +41,22 @@ test('records daily XP, lessons and reviews separately from the v3 study activit
     assert.deepEqual(JSON.parse(JSON.stringify(today)), {
         date: '2026-11-02', xp: 25, lessons: 1, reviews: 1, attempts: 0, correct: 0, sessions: 0
     });
-    assert.ok(values.has('bahasaStudioStudyHistoryV1'));
-    assert.equal(api.storageKey('id'), 'bahasaStudioStudyHistoryV1');
+    assert.ok(values.has('guardi_study_history_pt-BR'));
+    assert.equal(api.storageKey(), 'guardi_study_history_pt-BR');
 });
 
-test('records scored skill attempts and free writing or conversation sessions without saving text', () => {
+test('records scored skill attempts and free writing sessions without saving text', () => {
     const { api } = createHistory();
     const day = localDate(2026, 11, 2);
     assert.equal(api.recordSkill('translation', true, day), true);
     assert.equal(api.recordSkill('listening', false, day), true);
     assert.equal(api.recordSession('writing', day), true);
-    assert.equal(api.recordSession('conversation', day), true);
+    assert.equal(api.recordSession('conversation', day), false);
     assert.equal(api.recordSession('recognition', day), false);
     const [today] = api.getRecentDays(1, day);
     assert.equal(today.attempts, 2);
     assert.equal(today.correct, 1);
-    assert.equal(today.sessions, 2);
+    assert.equal(today.sessions, 1);
 });
 
 test('history is bounded to the latest 30 calendar days', () => {
@@ -67,7 +67,7 @@ test('history is bounded to the latest 30 calendar days', () => {
         day.setDate(day.getDate() + offset);
         api.record('points', 1, day);
     }
-    const stored = JSON.parse(values.get('bahasaStudioStudyHistoryV1'));
+    const stored = JSON.parse(values.get('guardi_study_history_pt-BR'));
     assert.equal(stored.days.length, 30);
     assert.equal(stored.days[0].date, '2026-10-16');
     assert.equal(stored.days[29].date, '2026-11-14');
@@ -86,7 +86,7 @@ test('recent day series fills missing dates with zeros and follows local calenda
 });
 
 test('malformed storage is ignored and storage failures never interrupt study activity', () => {
-    const { api } = createHistory({ bahasaStudioStudyHistoryV1: '{broken' });
+    const { api } = createHistory({ guardi_study_history_pt-BR: '{broken' });
     const day = localDate(2026, 11, 2);
     assert.equal(api.record('points', 5, day), true);
     assert.equal(api.getRecentDays(1, day)[0].xp, 5);
@@ -111,22 +111,19 @@ test('invalid event types, skills and counters do not create misleading history'
     assert.equal(today.sessions, 0);
 });
 
-test('each language stores an independent history while Indonesian keeps its legacy key', () => {
-    const { api, values, setLanguage } = createHistory();
+test('each retained language has independent history and legacy Indonesian history is not imported', () => {
+    const legacy = JSON.stringify({ version: 1, days: [{ date: '2026-11-02', xp: 99, lessons: 0, reviews: 0, attempts: 0, correct: 0, sessions: 0 }] });
+    const { api, values, setLanguage } = createHistory({ bahasaStudioStudyHistoryV1: legacy });
     const day = localDate(2026, 11, 2);
-    api.record('points', 10, day, 'id');
     api.record('points', 35, day, 'pt-BR');
     api.record('points', 80, day, 'en');
-
     assert.equal(api.storageKey('pt-BR'), 'guardi_study_history_pt-BR');
     assert.equal(api.storageKey('en'), 'guardi_study_history_en');
-    assert.ok(values.has('bahasaStudioStudyHistoryV1'));
+    assert.ok(values.has('bahasaStudioStudyHistoryV1'), 'legacy data is preserved as an archive');
     assert.ok(values.has('guardi_study_history_pt-BR'));
     assert.ok(values.has('guardi_study_history_en'));
-    assert.equal(api.getRecentDays(1, day, 'id')[0].xp, 10);
-    assert.equal(api.getRecentDays(1, day, 'pt-BR')[0].xp, 35);
+    assert.equal(api.getRecentDays(1, day, 'pt-BR')[0].xp, 35, 'legacy Indonesian history must not appear as Portuguese');
     assert.equal(api.getRecentDays(1, day, 'en')[0].xp, 80);
-
     setLanguage('pt-BR');
     assert.equal(api.getRecentDays(1, day)[0].xp, 35, 'the active manager locale selects the matching language history');
 });
@@ -134,10 +131,8 @@ test('each language stores an independent history while Indonesian keeps its leg
 test('clearing one language does not remove another language history', () => {
     const { api, values } = createHistory();
     const day = localDate(2026, 11, 2);
-    api.record('points', 10, day, 'id');
     api.record('points', 35, day, 'pt-BR');
     assert.equal(api.clear('pt-BR'), true);
-    assert.ok(values.has('bahasaStudioStudyHistoryV1'));
     assert.equal(values.has('guardi_study_history_pt-BR'), false);
 });
 
@@ -153,9 +148,9 @@ test('profile, service worker and CI include the history module and its regressi
     assert.match(html, /StudyHistory\.recordSession\(skill, new Date\(\)\)/);
     assert.match(html, /window\.renderStudyHistoryView\(typeof StudyHistory === 'undefined' \? null : StudyHistory\)/);
     assert.match(view, /result\.sessions \+= day\.sessions/);
-    assert.match(view, /totals\.sessions \+ ' sesiones de escritura\/conversación'/);
+    assert.match(view, /totals\.sessions \+ ' sesiones de escritura'/);
     assert.match(view, /study-history-bar--activity-only/);
-    assert.match(view, /day\.sessions \+ ' sesiones de escritura\/conversación\.'/);
+    assert.match(view, /day\.sessions \+ ' sesiones de escritura\.'/);
     assert.match(html, /StudyHistory\.clearAll\(\)/);
     assert.match(worker, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
     assert.match(worker, /'\.\/study-history\.js'/);
@@ -173,7 +168,6 @@ test('clearAll removes every registered language history during a full device re
     api.record('points', 35, day, 'pt-BR');
     api.record('points', 80, day, 'en');
     assert.equal(api.clearAll(), true);
-    assert.equal(values.has('bahasaStudioStudyHistoryV1'), false);
     assert.equal(values.has('guardi_study_history_pt-BR'), false);
     assert.equal(values.has('guardi_study_history_en'), false);
 });

@@ -31,6 +31,7 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - La clave histórica bahasaStudioStudyHistoryV1 se conserva, pero no se importa en el historial pt-BR; todas las lenguas actuales usan claves namespaced.
 
 ## Verificación pendiente
+- Se detectó una diferencia previa entre el exportador de textos curriculares y el manifiesto runtime publicado para los idiomas conservados. No se regeneraron clips ni se alteraron sus manifiestos en esta PR; el desfase debe auditarse como tarea independiente antes de cualquier nueva generación de audio. La prueba de esta retirada valida el catálogo y la estructura de ambos manifiestos, sin confundir ese desfase editorial/audio con la eliminación de `id`.
 - La PR sigue draft. En el HEAD `6ae42dc0fa54ab2d81e3b53cc022a2560743afbc`, type checks = success y offline quality reports = success; regression #48745856869 sigue en ejecución y audio batch safety #48745856861 está pendiente.
 - Ejecutar Regression, JavaScript type checks, pruebas de audio/manifiesto, offline cache y calidad de cursos al marcarla lista.
 - Corregir cualquier fallo en la misma rama. No fusionar sin aprobación explícita del dueño.

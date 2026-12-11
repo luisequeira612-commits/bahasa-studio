@@ -267,7 +267,8 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
         circumference:ring.getAttribute('stroke-dasharray'),
         lessonCount:buildUnitLessons(current).length,
         titleResult,
-        fullTitle:originalTitle
+        fullTitle:originalTitle,
+        unitId:current.id
       };
     });
     assert.equal(progress.circumference, '207.35');
@@ -286,7 +287,7 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
     const sheetTitle = await page.evaluate(id => {
       App.openUnitSheet(id);
       return document.getElementById('unitSheetTitle').textContent;
-    }, 'a1_u3');
+    }, progress.unitId);
     assert.equal(sheetTitle, progress.fullTitle,
       'the bottom sheet must retain the complete unit title');
     const sheetStyle = await page.evaluate(id => {
@@ -316,7 +317,7 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
           return 1.05/(l+.05);
         })()
       };
-    }, 'a1_u3');
+    }, progress.unitId);
     assert.equal(sheetStyle.background, 'rgb(255, 255, 255)');
     assert.equal(sheetStyle.text, 'rgb(31, 41, 55)');
     assert.equal(sheetStyle.description, 'rgb(75, 85, 99)');
@@ -507,7 +508,7 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     await page.waitForFunction(() => !document.getElementById('studyLanguageSheetOverlay').hidden);
     assert.equal(await page.locator('#studyLanguageSheet').getAttribute('role'), 'dialog');
     assert.equal(await page.locator('#studyLanguageSheet').getAttribute('aria-modal'), 'true');
-    assert.equal(await page.locator('#studyLanguageCurrentName').innerText(), 'Indonesio');
+    assert.equal(await page.locator('#studyLanguageCurrentName').innerText(), 'Portugués');
     const currentProgress = await page.locator('#studyLanguageCurrentProgress').innerText();
     const levelChipPercent = await page.locator('#levelProgressPercent').innerText();
     assert.match(currentProgress, /^A1 · \d+% completado/);
@@ -518,7 +519,7 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(await page.locator('#studyLanguageAvailableSection').isHidden(), false,
       'Disponibles appears when published courses are ready');
     assert.deepEqual(await page.locator('#studyLanguageAvailableList .language-picker-name strong').allTextContents(),
-      ['Portugués', 'Inglés', 'Italiano', 'Francés', 'Indonesio']);
+      ['Portugués', 'Inglés', 'Italiano', 'Francés']);
     assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-row').count(), 5);
     assert.equal(await page.locator('#studyLanguageUpcomingList .language-picker-row button').count(), 0,
       'upcoming languages must not be interactive buttons');

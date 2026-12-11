@@ -373,7 +373,6 @@ jobs:
             tap-translation.js
             course-route-view.js
             gemini-request.js
-            assessment-engine.js
             conversation-engine.js
             study-activity.js
             study-history.js

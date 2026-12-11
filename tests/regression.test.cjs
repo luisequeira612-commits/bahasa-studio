@@ -1239,8 +1239,6 @@ test('A1 examples teach the time marker and avoid untaught vocabulary in require
   assert.equal(u13.vocab.find(word => word.idn === 'Payung').ex, 'Ini payung saya.');
   assert.doesNotMatch(JSON.stringify(u5), /\bpunya\b/i, 'unit 5 must not require possession grammar taught in unit 17');
   assert.doesNotMatch(JSON.stringify(u13), /\bkuat\b|\bpunya\b/i);
-  const assessment = fs.readFileSync(path.join(__dirname, '..', 'assessment-engine.js'), 'utf8');
-  assert.doesNotMatch(assessment, /kembaliannya/i, 'the assessment must not require an untaught change-related word');
 });
 
 

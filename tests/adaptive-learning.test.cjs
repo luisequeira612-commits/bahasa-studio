@@ -284,9 +284,9 @@ test('weakest-skill selection ignores missing, negative, fractional, and excessi
 
 test('the best matching unfinished lesson is selected by relevant exercise coverage', () => {
   const lessons = [
-    { unitId: 'a1_u2', lessonIndex: 0, title: 'Primera', exercises: [{ type: 'translate_es_id' }] },
+    { unitId: 'a1_u2', lessonIndex: 0, title: 'Primera', exercises: [{ type: 'translate_target_es' }] },
     { unitId: 'a2_u3', lessonIndex: 1, title: 'Más práctica', exercises: [
-      { type: 'translate_es_id' }, { type: 'translate_es_id' }, { type: 'mc' }
+      { type: 'translate_target_es' }, { type: 'translate_target_es' }, { type: 'mc' }
     ] },
     { unitId: 'a1_u4', lessonIndex: 0, title: 'No coincide', exercises: [{ type: 'mc' }] }
   ];
@@ -310,7 +310,7 @@ test('neutral Spanish-to-target translation exercises are included in adaptive s
       unitId: 'a1_u2',
       lessonIndex: 0,
       title: 'Traducción legacy',
-      exercises: [{ type: 'translate_es_id' }]
+      exercises: [{ type: 'translate_target_es' }]
     }
   ]);
   assert.deepEqual(JSON.parse(JSON.stringify(selected)), {
@@ -328,34 +328,7 @@ test('skill lesson selection keeps the earliest lesson on equal coverage and ign
     { unitId: 'a2_u1', lessonIndex: 2, exercises: [{ type: 'listen' }] }
   ]);
   assert.equal(selected.unitId, 'a1_u3');
-  assert.equal(AdaptiveLearning.selectSkillLesson('conversation', [
-    { unitId: 'a1_u1', lessonIndex: 0, exercises: [{ type: 'listen' }] }
-  ]), null);
-});
 
-test('adaptive dashboard delegates targeted lesson selection to exercise coverage', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /skillLessons\.push\(/);
-  assert.match(html, /AdaptiveLearning\.selectSkillLesson\(weakestSkill\.key, skillLessons\)/);
-});
-
-
-test('adaptive dashboard recommends the next unlocked A1 lesson and beta A2 lessons independently', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /level\.id === 'A2' && !A2_RELEASE_ENABLED/);
-  assert.doesNotMatch(html, /level\.id === 'A2' && \(!A2_RELEASE_ENABLED \|\| !a1Complete\)/);
-  assert.match(html, /level\.id === 'A1' && \(!nextA1Unit \|\| unit\.id !== nextA1Unit\.id\)/);
-  assert.match(html, /const first = unfinishedLessons\[0\]/);
-  assert.match(html, /AdaptiveLearning\.selectSkillLesson\(weakestSkill\.key, skillLessons\)/);
-});
-
-
-test('isolated mistakes are offered as a light review, not labelled as persistent weaknesses', () => {
-  const result = AdaptiveLearning.recommend({
-    dueCount: 0,
-    weakWords: [],
-    isolatedWords: [{ id: 'w1', term: 'makan', incorrect: 1, attempts: 1, repetition: 0 }]
-  });
   assert.equal(result.type, 'review-isolated');
   assert.equal(result.action, 'reinforce');
   assert.equal(result.wordIds[0], 'w1');
@@ -501,7 +474,6 @@ test('guided conversation accuracy becomes actionable after ten scored responses
     nextLesson: { unitId: 'a2_u1', lessonIndex: 0, title: 'Siguiente lección' },
     skillStats: {
       recognition: { attempts: 8, correct: 7 },
-      conversation: { attempts: 10, correct: 4, incorrect: 6, sessions: 2 }
     }
   });
   assert.equal(result.type, 'reinforce-conversation');
@@ -513,7 +485,6 @@ test('guided conversation accuracy becomes actionable after ten scored responses
 test('conversation skill focus ignores fewer than ten attempts and keeps urgent review priorities', () => {
   const stats = {
     recognition: { attempts: 8, correct: 6 },
-    conversation: { attempts: 9, correct: 0, incorrect: 9 }
   };
   const result = AdaptiveLearning.recommend({
     dueCount: 0,

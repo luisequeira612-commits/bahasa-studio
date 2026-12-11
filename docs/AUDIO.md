@@ -22,7 +22,8 @@
 ## Licencias y atribución
 
 - Kokoro se distribuye bajo Apache 2.0; las atribuciones específicas de las voces se conservan en esta documentación y en `audio/VOICE_ATTRIBUTION.md`.
-- La voz francesa ff_siwis requiere atribución SIWIS CC BY 4.0.
+- Inglés: Kokoro-82M, voz `af_heart`, pesos Apache 2.0; la documentación disponible no identifica con precisión el corpus ni la licencia individual de esa voz.
+- La voz francesa `ff_siwis` requiere atribución SIWIS CC BY 4.0.
 - La voz italiana Paola conserva la atribución del dataset base Hi-Fi TTS CC BY 4.0 y de OHF-Voice/voice-datasets CC0.
 - La retirada del indonesio es deliberada: no se volverá a generar ni empaquetar audio de ese idioma sin una revisión documental independiente que aclare los derechos de los datos y del modelo.
 - Los metadatos de procedencia no equivalen a asesoría legal ni a una garantía sobre derechos de todos los audios generados.

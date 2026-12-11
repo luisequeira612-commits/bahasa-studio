@@ -320,21 +320,30 @@ async function migrateLegacyAudioCache() {
                     audioCaches.set(language, audioCache);
                     hashesByLanguage.set(language, await readAudioHashes(appCache, language));
                 }
-                if (await audioCache.match(request)) continue;
+                const currentHashes = hashesByLanguage.get(language);
+                const clipMatch = new URL(request.url).pathname.match(/\\/audio\\/[a-z]{2}(?:-[A-Z]{2})?\\/([a-f0-9]{12})\\.(?:mp3|opus)$/i);
+                const expectedHash = clipMatch && currentHashes ? currentHashes[clipMatch[1].toLowerCase()] : null;
+                const existing = await audioCache.match(request);
+                if (existing) {
+                    if (await hasValidAudioHash(existing, expectedHash)) continue;
+                    if (!isValidAudioHash(expectedHash)) {
+                        migrationComplete = false;
+                        continue;
+                    }
+                    await audioCache.delete(request);
+                }
+
                 const response = await source.match(request);
                 if (!response || response.status !== 200) continue;
                 const bytes = await response.clone().arrayBuffer();
                 if (!bytes.byteLength) continue;
 
-                const currentHashes = hashesByLanguage.get(language);
                 if (!currentHashes) {
                     // Without the matching inventory, do not move an unverified clip
                     // or delete the only legacy copy during cache cleanup.
                     migrationComplete = false;
                     continue;
                 }
-                const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
-                const expectedHash = match ? currentHashes[match[1].toLowerCase()] : null;
                 if (!isValidAudioHash(expectedHash)) {
                     // Missing or malformed fingerprints cannot verify the legacy copy.
                     // Keep the source cache until a valid inventory is available.

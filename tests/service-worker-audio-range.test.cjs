@@ -11,7 +11,7 @@ const languageManagerSource = fs.readFileSync(path.join(__dirname, '..', 'langua
 const CURRENT_CACHE_NAME = source.match(/const CACHE_NAME = '([^']+)'/)[1];
 const ORIGIN = 'https://example.test';
 const CLIP_ID = '0123456789ab';
-const clipUrl = `${ORIGIN}/bahasa-studio/audio/id/${CLIP_ID}.mp3`;
+const clipUrl = `${ORIGIN}/bahasa-studio/audio/pt-BR/${CLIP_ID}.mp3`;
 
 class MemoryCache {
     constructor(entries = [], options = {}) {
@@ -35,9 +35,8 @@ function createWorker({ audioEntries = [], failPut = false, fetchImpl } = {}) {
     const handlers = {};
     const cacheStore = new Map();
     const audioCache = new MemoryCache(audioEntries, { failPut });
-    cacheStore.set('guardi-audio-v2', audioCache);
+    cacheStore.set('guardi-audio-v2-pt-BR', audioCache);
     const appCache = new MemoryCache([
-        [`${ORIGIN}/bahasa-studio/audio/metadata.json`, new Response(JSON.stringify({ audio_hashes: { [CLIP_ID]: hash('abcdef') } }))],
         [`${ORIGIN}/bahasa-studio/audio/pt-BR/metadata.json`, new Response(JSON.stringify({ audio_hashes: { [CLIP_ID]: hash('abcdef') } }))]
     ]);
     cacheStore.set(CURRENT_CACHE_NAME, appCache);
@@ -71,7 +70,7 @@ function createWorker({ audioEntries = [], failPut = false, fetchImpl } = {}) {
     return { handlers, cacheStore, audioCache };
 }
 
-async function dispatchFetch(worker, range, language = 'id') {
+async function dispatchFetch(worker, range, language = 'pt-BR') {
     const requestUrl = language === 'id' ? clipUrl : `${ORIGIN}/bahasa-studio/audio/${language}/${CLIP_ID}.mp3`;
     const request = new Request(requestUrl, range ? { headers: { Range: range } } : undefined);
     let responsePromise;

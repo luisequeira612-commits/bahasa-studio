@@ -22,7 +22,7 @@ function audioLanguageFromRequest(request) {
 }
 
 function audioCacheName(language) {
-    return language === 'id' ? AUDIO_CACHE_NAME : AUDIO_CACHE_NAME + '-' + language;
+    return AUDIO_CACHE_NAME + '-' + language;
 }
 const ENGLISH_CURRICULUM_ASSETS = [
     './languages/en/curriculum/a1/index.js',
@@ -171,9 +171,9 @@ async function createRangeResponse(response, rangeHeader, request) {
     return new Response(partial, { status: 206, statusText: 'Partial Content', headers });
 }
 
-const audioMetadataRequest = (language) => new Request(new URL(language === 'id' ? './audio/metadata.json' : './audio/' + language + '/metadata.json', self.location.href).href);
+const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
-async function readAudioHashes(cache, language = 'id') {
+async function readAudioHashes(cache, language) {
     try {
         const response = await cache.match(audioMetadataRequest(language));
         if (!response || response.status !== 200) return null;
@@ -239,7 +239,7 @@ async function migrateLegacyAudioCache() {
         legacyNames = keys.filter((name) => name.startsWith('bahasa-studio-') && name !== CACHE_NAME);
         for (const language of AUDIO_LANGUAGES) {
             const name = audioCacheName(language);
-            if (language !== 'id' && !keys.includes(name)) continue;
+            if (!keys.includes(name)) continue;
             const audioCache = await caches.open(name);
             audioCaches.set(language, audioCache);
             hashesByLanguage.set(language, await readAudioHashes(appCache, language));
@@ -383,6 +383,12 @@ self.addEventListener('activate', (e) => {
             await migrateLegacyAudioCache();
         } catch (_) {
             // Activation must remain available even if storage migration fails.
+        }
+        // Remove the retired Indonesian MP3 cache; it was the only language using this shared legacy name.
+        try {
+            await caches.delete(AUDIO_CACHE_NAME);
+        } catch (_) {
+            // Retry cleanup on the next activation.
         }
         // Start the new voice library with an empty cache; never reuse old Piper clips.
         try {

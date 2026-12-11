@@ -121,3 +121,11 @@ PR #1303 merged: `61b8ec75e1dd873fa2b3b09867b518d257f7397b`. The generated artif
 5. Only then generate B1/B2 manifests and blocks, migrate level consumers, verify offline reopening, and remove inline curriculum after canonical fingerprint equivalence.
 
 **Current measured limitation:** the last verified `index.html` size is 1,933,106 bytes; #1305 did not modify it. Do not report a performance win until the file is physically reduced and cold-start/network/offline measurements are recorded.
+
+## Synchronous vocabulary ID registry — implementation in review (2026-12-11)
+
+- Added generated indonesian-vocabulary-ids.js containing the canonical 1,047 A1-B2 vocabulary IDs (13,649 bytes). The complete vocabulary metadata JSON (468 KB) is not loaded at startup.
+- index.html loads the registry before the main application script. App.validateBackup() now requires a valid, non-empty, unique registry and combines it with currently hydrated course IDs, custom-unit vocabulary IDs, and legacy SRS aliases. The validator remains synchronous; backup JSON v3 is unchanged.
+- service-worker.js precaches the registry and increments only the app-shell cache to bahasa-studio-v3.8.178. Do not modify AUDIO_CACHE_NAME=guardi-audio-v2.
+- Tests cover an existing B2 SRS ID while B1/B2 are not hydrated, unknown-ID filtering, missing/duplicate registry fail-closed behavior, exact equality with the canonical builder output, and offline precache presence.
+- This is a backup compatibility step only. B1/B2 remain inline and no initial-payload reduction is claimed. The additional 13.6 KB registry request is a temporary bridge until other consumers are migrated and curriculum data is physically externalized.

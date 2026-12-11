@@ -53,10 +53,12 @@ function createEngine(options = {}) {
     const context = {
         window: {
             speechSynthesis: options.noSynth ? null : synth,
-            LanguageManager: {
-                getActiveLanguage: () => (options.language || { code: 'id' }).code,
-                getLanguage: () => options.language || { code: 'id', locale: 'id-ID', name: 'Indonesio', audioPath: './audio/id/', voiceStatus: 'configured', testPhrase: 'terima kasih' }
-            }
+            ...(options.noLanguageManager ? {} : {
+                LanguageManager: {
+                    getActiveLanguage: () => (options.language || { code: 'id' }).code,
+                    getLanguage: () => options.language || { code: 'id', locale: 'id-ID', name: 'Indonesio', audioPath: './audio/id/', voiceStatus: 'configured', testPhrase: 'terima kasih' }
+                }
+            })
         },
         document: {
             baseURI: 'https://example.test/bahasa-studio/',
@@ -81,6 +83,14 @@ function createEngine(options = {}) {
         get cancelCalls() { return cancelCalls; }
     };
 }
+
+test('usa portugués brasileño como respaldo cuando LanguageManager no está disponible', () => {
+    const setup = createEngine({ noLanguageManager: true });
+    setup.engine.speak('bom dia');
+    const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
+    assert.equal(setup.spoken[0].lang, 'pt-BR');
+});
 
 test('hashText coincide con el SHA-1 de export-audio-manifest y normaliza espacios/mayúsculas', () => {
     const setup = createEngine();

@@ -29,6 +29,22 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   ]);
 });
 
+test('preserves level-specific Spanish translation variants for shared Indonesian vocabulary IDs', () => {
+  const index = buildIndonesianMetadataIndex([
+    { id: 'A1', units: [{ id: 'a1_u1', unitNumber: 1, vocab: [
+      { id: 'v1002', idn: 'Baik', esp: 'Bien', ex: 'Saya baik.' }
+    ] }] },
+    { id: 'B1', units: [{ id: 'b1_u1', unitNumber: 1, vocab: [
+      { id: 'v1002', idn: 'Baik', esp: 'Bueno/a; bien', ex: 'Teman saya baik.' }
+    ] }] }
+  ]);
+  assert.equal(index.vocabulary[0].translation, 'Bien');
+  assert.deepEqual(index.vocabulary[0].translations, [
+    { level: 'A1', unitId: 'a1_u1', translation: 'Bien' },
+    { level: 'B1', unitId: 'b1_u1', translation: 'Bueno/a; bien' }
+  ]);
+});
+
 test('indexes Indonesian-to-Spanish exercise phrases from unit and lesson exercise collections', () => {
   const index = buildIndonesianMetadataIndex([{ id: 'B2', units: [{
     id: 'b2_u1', unitNumber: 1,

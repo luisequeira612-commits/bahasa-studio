@@ -6,6 +6,10 @@ import { loadInlineB2Curriculum } from './load-inline-b2-curriculum.mjs';
 
 const root = process.cwd();
 const aliasKeys = ['aliases', 'alias', 'synonyms', 'variants', 'forms'];
+const canonicalVocabularyKeys = new Set([
+  'id', 'idn', 'target', 'esp', 'translation', 'ex', 'example', 'exEsp',
+  'exampleTranslation', ...aliasKeys
+]);
 
 function compactVocabulary(levels) {
   const records = new Map();
@@ -28,12 +32,16 @@ function compactVocabulary(levels) {
         for (const key of aliasKeys) {
           if (word[key] !== undefined) record[key] = word[key];
         }
+        const metadata = Object.fromEntries(Object.entries(word)
+          .filter(([key]) => !canonicalVocabularyKeys.has(key))
+          .sort(([a], [b]) => a.localeCompare(b)));
+        if (Object.keys(metadata).length) record.metadata = metadata;
         const previous = records.get(word.id);
         if (previous) {
           const comparable = value => JSON.stringify({
             text: value.text, translation: value.translation, example: value.example,
             exampleTranslation: value.exampleTranslation,
-            aliases: aliasKeys.map(key => value[key] ?? null)
+            aliases: aliasKeys.map(key => value[key] ?? null), metadata: value.metadata ?? null
           });
           if (comparable(previous) !== comparable(record)) {
             throw new Error('Conflicting Indonesian vocabulary metadata for ID: ' + word.id);

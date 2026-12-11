@@ -27,7 +27,7 @@ function loadForgetMethod(overrides = {}) {
 
 test('DB.delete elimina una clave por key en una transacción readwrite sin cambiar el esquema', async () => {
     const start = html.indexOf('const DB = {');
-    const end = html.indexOf('/* 2. CURRICULO COMPLETO A1 CON ESTRUCTURA A2-B2 */', start);
+    const end = html.indexOf('/* 2. CURRÍCULOS POR IDIOMA: se cargan bajo demanda desde el registro activo. */', start);
     assert.ok(start >= 0 && end > start, 'DB wrapper block must exist');
     const dbSource = html.slice(start, end);
     const db = vm.runInNewContext(dbSource + '\nDB', {

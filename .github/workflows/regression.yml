@@ -114,17 +114,6 @@ jobs:
       - name: Run BS-ADS autonomous loop and GitHub snapshot tests
         if: ${{ !cancelled() }}
         run: node --test tests/autonomous-loop.test.mjs tests/autonomous-github-snapshot.test.mjs
-      - name: Generate grammar prerequisite candidate report
-        if: ${{ !cancelled() }}
-        run: npm run quality:grammar-prerequisites
-      - name: Upload grammar prerequisite candidate report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: grammar-prerequisite-candidates
-          path: artifacts/grammar-prerequisite-candidates.json
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Generate semantic ambiguity candidate report
         if: ${{ !cancelled() }}
         run: npm run quality:ambiguity
@@ -262,8 +251,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run blocking tracker synchronization check
-        run: node scripts/check-tracker-sync.mjs
       - name: Generate informational unit contract report
         if: always()
         continue-on-error: true

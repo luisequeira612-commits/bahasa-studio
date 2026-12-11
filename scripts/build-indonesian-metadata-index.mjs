@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { mkdir } from 'node:fs/promises';
 import vm from 'node:vm';
 import { loadInlineB1Curriculum } from './load-inline-b1-curriculum.mjs';
 import { loadInlineB2Curriculum } from './load-inline-b2-curriculum.mjs';
@@ -124,6 +125,7 @@ async function main() {
   const b2 = loadInlineB2Curriculum(indexSource, a1, a2);
   const index = buildIndonesianMetadataIndex([a1, a2, b1, b2]);
   const output = resolve(root, process.argv[2] || 'artifacts/indonesian-metadata-index.json');
+  await mkdir(dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(index));
   process.stdout.write(JSON.stringify({
     output: output.slice(root.length + 1),

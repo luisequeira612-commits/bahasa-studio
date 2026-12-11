@@ -199,10 +199,6 @@ async function buildAllLanguageManifest() {
   const languages = await loadLanguageRegistry();
   const localeByCode = new Map(languages.map((language) => [language.code, language.locale]));
   process.stdout.write(`Audio language registry: ${languages.map((language) => language.code + '[' + Object.keys(language.curriculum || {}).join(',') + ']').join(' ')}\\n`);
-  const idManifest = await buildManifest({ includeInteractive: true, includeB2: true });
-  for (const entry of idManifest) {
-    entries.set('id:' + entry.id, { ...entry, language: 'id' });
-  }
   for (const language of languages) {
     if (language.code === 'id' || !language.curriculum || !Object.keys(language.curriculum).length) continue;
     const levels = await loadLocalizedLevels(language.code, language.curriculum);

@@ -457,6 +457,9 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
     const appCache = new MemoryCache([
         [ORIGIN + '/bahasa-studio/audio/pt-BR/metadata.json', new Response(JSON.stringify({
             audio_hashes: { [id]: hash('network audio') }
+        }))],
+        [ORIGIN + '/bahasa-studio/audio/en/metadata.json', new Response(JSON.stringify({
+            audio_hashes: { [id]: hash('network audio') }
         }))]
     ]);
     const worker = createWorker(new Map([[CURRENT_CACHE_NAME, appCache]]), undefined, { [id]: hash('network audio') });

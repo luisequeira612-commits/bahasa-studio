@@ -29,6 +29,25 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   ]);
 });
 
+test('retains every level and unit reference for repeated vocabulary IDs', () => {
+  const index = buildIndonesianMetadataIndex([
+    { id: 'A2', units: [{ id: 'a2_u20', unitNumber: 20, vocab: [
+      { id: 'shared', idn: 'rumah', esp: 'casa' }
+    ] }] },
+    { id: 'B1', units: [{ id: 'b1_u12', unitNumber: 12, vocab: [
+      { id: 'shared', idn: 'rumah', esp: 'vivienda' }
+    ] }] },
+    { id: 'B2', units: [{ id: 'b2_u8', unitNumber: 8, vocab: [
+      { id: 'shared', idn: 'rumah', esp: 'casa' }
+    ] }] }
+  ]);
+  assert.deepEqual(index.vocabulary[0].references, [
+    { level: 'A2', unitId: 'a2_u20', unitNumber: 20 },
+    { level: 'B1', unitId: 'b1_u12', unitNumber: 12 },
+    { level: 'B2', unitId: 'b2_u8', unitNumber: 8 }
+  ]);
+});
+
 test('preserves capitalization variants for shared Indonesian vocabulary IDs', () => {
   const index = buildIndonesianMetadataIndex([
     { id: 'A2', units: [{ id: 'a2_u20', unitNumber: 20, vocab: [

@@ -47,7 +47,12 @@ function compactVocabulary(levels) {
           .sort(([a], [b]) => a.localeCompare(b)));
         if (Object.keys(metadata).length) record.metadata = metadata;
         const previous = records.get(word.id);
+        const reference = { level: level.id, unitId: unit.id, unitNumber: unit.unitNumber };
         if (previous) {
+          previous.references ||= [{ level: previous.level, unitId: previous.unitId, unitNumber: previous.unitNumber }];
+          if (!previous.references.some(item => item.level === reference.level && item.unitId === reference.unitId)) {
+            previous.references.push(reference);
+          }
           const normalizedText = value => String(value).normalize('NFC').toLocaleLowerCase('id');
           if (normalizedText(previous.text) !== normalizedText(record.text)) {
             throw new Error('Conflicting Indonesian vocabulary text for ID: ' + word.id);
@@ -112,7 +117,7 @@ function compactVocabulary(levels) {
           if (!previous.levels.includes(level.id)) previous.levels.push(level.id);
           continue;
         }
-        records.set(word.id, { ...record, levels: [level.id] });
+        records.set(word.id, { ...record, levels: [level.id], references: [reference] });
       }
     }
   }

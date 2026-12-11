@@ -15,7 +15,7 @@ function loadValidator() {
     const source = `({ validateBackup(parsed) {${match[1]}\n} })`;
     const context = {
         CourseData: { levels: [] },
-        LanguageManager: { isAvailable(code) { return code === 'id'; } },
+        LanguageManager: { isAvailable(code) { return code === 'pt-BR'; } },
         LEGACY_SRS_ID_ALIASES: {},
         SYLLABUS: [],
         StudyActivity: { validateBackup(value) { return value === undefined ? { legacy: true } : { valid: true }; } },
@@ -24,43 +24,42 @@ function loadValidator() {
     return vm.runInNewContext(source, context);
 }
 
-const validLegacyBackup = () => ({
-    version: 3, xp: 25, completedUnits: ['a1_u1'], completedLessons: [],
+const validBackup = () => ({
+    version: 3, language: 'pt-BR', xp: 25, completedUnits: ['pt_a1_u1'], completedLessons: [],
     customUnits: [], syllabusPos: 0, srs: []
 });
 
-test('valid legacy v3 backups without language remain Indonesian', () => {
-    const result = loadValidator().validateBackup(validLegacyBackup());
-    assert.equal(result.version, 3);
-    assert.equal(result.language, 'id');
-    assert.equal(result.xp, 25);
+test('retired Indonesian v3 backups without a language field are rejected explicitly', () => {
+    assert.throws(() => loadValidator().validateBackup({
+        version: 3, xp: 25, completedUnits: [], completedLessons: [], customUnits: [], syllabusPos: 0, srs: []
+    }), /curso de indonesio fue retirado/);
 });
 
-test('v3 backups explicitly identify Indonesian and reject unsupported languages', () => {
+test('v3 backups for retained languages remain valid; retired or unsupported languages are rejected', () => {
     const validator = loadValidator();
-    assert.equal(validator.validateBackup({ ...validLegacyBackup(), language: 'id' }).language, 'id');
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), language: 'pt-BR' }), /curso todavía no está disponible/);
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), language: 'xx' }), /curso todavía no está disponible/);
+    assert.equal(validator.validateBackup(validBackup()).language, 'pt-BR');
+    assert.throws(() => validator.validateBackup({ ...validBackup(), language: 'id' }), /curso de indonesio fue retirado/);
+    assert.throws(() => validator.validateBackup({ ...validBackup(), language: 'xx' }), /curso todavía no está disponible/);
 });
 
 test('backup validation rejects wrong versions and unknown top-level fields', () => {
     const validator = loadValidator();
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), version: 2 }));
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), injected: true }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), version: 2 }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), injected: true }));
 });
 
 test('backup validation rejects duplicate completion IDs and invalid syllabus positions', () => {
     const validator = loadValidator();
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), completedUnits: ['a1_u1', 'a1_u1'] }));
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), completedLessons: ['lesson-1', 'lesson-1'] }));
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), syllabusPos: -1 }));
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), syllabusPos: 1.5 }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), completedUnits: ['a1_u1', 'a1_u1'] }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), completedLessons: ['lesson-1', 'lesson-1'] }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), syllabusPos: -1 }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), syllabusPos: 1.5 }));
 });
 
 test('backup validation checks the optional export timestamp strictly', () => {
     const validator = loadValidator();
-    assert.doesNotThrow(() => validator.validateBackup({ ...validLegacyBackup(), exportedAt: '2026-11-22T18:00:00.000Z' }));
-    assert.throws(() => validator.validateBackup({ ...validLegacyBackup(), exportedAt: 'yesterday' }));
+    assert.doesNotThrow(() => validator.validateBackup({ ...validBackup(), exportedAt: '2026-11-22T18:00:00.000Z' }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), exportedAt: 'yesterday' }));
 });
 
 test('social metadata uses the deployed icon and keeps the app UI language Spanish', () => {

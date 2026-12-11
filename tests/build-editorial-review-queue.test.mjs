@@ -117,7 +117,7 @@ test('prioritizes exercise review without issuing linguistic verdicts', () => {
 test('uses authored model answers for write and correctOrder for order without false missing-answer flags', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{ id: 'u1', title: 'Unidad', vocab: [], exercises: [
     { type: 'write', prompt: 'Escribe una frase propia', modelAnswer: 'Eu como.' },
-    { type: 'order', prompt: 'Ordena: «Yo como»', words: ['comer', 'Eu'], correctOrder: ['Eu', 'comer'] },
+    { type: 'order', prompt: 'Ordena: «Yo como»', words: ['comer', 'Eu'], correctOrder: ['Eu', 'como'] },
     { type: 'fill', prompt: 'Traduce: «comer»', answer: 'comer' },
   ] }] }]);
   const write = rows.find((row) => row.exercise_type === 'write');

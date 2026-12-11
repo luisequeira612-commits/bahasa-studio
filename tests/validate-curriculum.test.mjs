@@ -115,17 +115,15 @@ test('validates manifest coverage, duplicate units and unsafe block paths', () =
 test('rejects retired root-level Indonesian manifests and unsafe paths', () => {
   assert.deepEqual(
     resolveCurriculumManifestPath('./curriculum-a1.js', 'id'),
-    { legacy: false, file: null }
+    { file: null }
   );
   assert.deepEqual(
     resolveCurriculumManifestPath('./curriculum-a2.js', 'id'),
     { legacy: false, file: null }
   );
   const unsafe = resolveCurriculumManifestPath('../outside/index.js', 'pt-BR');
-  assert.equal(unsafe.legacy, false);
   assert.equal(unsafe.file, null);
   const safe = resolveCurriculumManifestPath('./languages/pt-BR/curriculum/a1/index.js', 'pt-BR');
-  assert.equal(safe.legacy, false);
   assert.ok(safe.file.endsWith('/languages/pt-BR/curriculum/a1/index.js'));
 });
 

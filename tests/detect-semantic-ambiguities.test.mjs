@@ -12,14 +12,14 @@ test('flags a distractor that maps to the exact same Spanish gloss as the target
     units: [{
       id: 'a1_u1',
       vocab: [
-        { id: 'target', idn: 'besar', esp: 'besar' },
-        { id: 'synonym', idn: 'mencium', esp: 'besar' },
+        { id: 'target', target: 'beijar', esp: 'besar' },
+        { id: 'synonym', target: 'dar um beijo', esp: 'besar' },
       ],
       lessons: [{
         exercises: [{
           type: 'mc', vocabId: 'target',
           prompt: '¿Qué significa «besar»?',
-          options: ['besar', 'mencium', 'hablar'],
+          options: ['beijar', 'dar um beijo', 'falar'],
           answer: 0,
         }],
       }],
@@ -27,7 +27,7 @@ test('flags a distractor that maps to the exact same Spanish gloss as the target
   }]);
   assert.equal(report.candidate_count, 1);
   assert.equal(report.candidates[0].code, 'MC_EQUIVALENT_GLOSS_OPTION');
-  assert.deepEqual(report.candidates[0].competing_options, [{ index: 1, text: 'mencium' }]);
+  assert.deepEqual(report.candidates[0].competing_options, [{ index: 1, text: 'dar um beijo' }]);
   assert.equal(report.linguistic_certification, false);
 });
 
@@ -38,10 +38,10 @@ test('does not flag a distractor with a different gloss or an exercise without v
       id: 'a1_u1',
       vocab: [
         { id: 'target', idn: 'besar', esp: 'grande' },
-        { id: 'other', idn: 'kecil', esp: 'pequeño' },
+        { id: 'other', target: 'pequeno', esp: 'pequeño' },
       ],
       exercises: [
-        { type: 'mc', vocabId: 'target', options: ['besar', 'kecil'], answer: 0 },
+        { type: 'mc', vocabId: 'target', options: ['grande', 'pequeno'], answer: 0 },
         { type: 'mc', options: ['grande', 'pequeño'], answer: 0 },
       ],
     }],

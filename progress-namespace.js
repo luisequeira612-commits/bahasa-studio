@@ -3,7 +3,7 @@
     'use strict';
 
     // index.html loads LanguageManager before this module; keep one source of truth.
-    const SUPPORTED = Object.freeze(root.LanguageManager.list().map(({ code }) => code));
+    const SUPPORTED = Object.freeze([...root.LanguageManager.list().map(({ code }) => code), 'id']);
     const PROGRESS_SETTINGS = Object.freeze(['userXp', 'completedUnits', 'completedLessons', 'studyActivity', 'customUnits', 'syllabusPos']);
 
     /** @param {string} language @returns {GuardiLanguageCode} */

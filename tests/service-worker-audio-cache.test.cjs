@@ -476,10 +476,10 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
         await lifetimePromise;
     }
     assert.ok(worker.cacheStore.has('guardi-audio-v2-pt-BR'));
-    assert.ok(worker.cacheStore.has('guardi-audio-v2-pt-BR'));
-    assert.ok(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(new Request(audioUrl('a1b2c3d4e5f6', 'id'))));
+    assert.ok(worker.cacheStore.has('guardi-audio-v2-en'));
     assert.ok(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(new Request(audioUrl('a1b2c3d4e5f6', 'pt-BR'))));
-    assert.equal(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(new Request(audioUrl('sameclip00001', 'pt-BR'))), null);
+    assert.ok(await worker.cacheStore.get('guardi-audio-v2-en').match(new Request(audioUrl('a1b2c3d4e5f6', 'en'))));
+    assert.equal(await worker.cacheStore.get('guardi-audio-v2-en').match(new Request(audioUrl('sameclip00001', 'pt-BR'))), null);
 });
 
 test('elimina la caché MP3 indonesia retirada durante la activación', async () => {

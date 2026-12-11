@@ -1272,7 +1272,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
             revealAnswer() {
                 const current = this.activeQueue[this.currentIndex];
-                if (current.direction === 'es-id') {
+                if (current.direction.startsWith('es-')) {
                     document.getElementById('srsAnswerText').innerText = current.vocab.text + (current.vocab.example ? ' (' + current.vocab.example + ')' : '');
                 } else {
                     document.getElementById('srsAnswerText').innerText = current.vocab.translation + (current.vocab.exampleTranslation ? ' (' + current.vocab.exampleTranslation + ')' : '');

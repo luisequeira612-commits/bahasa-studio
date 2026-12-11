@@ -7,7 +7,7 @@ const test = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'writing-practice.js'), 'utf8');
 
-test('writing practice offers four A1 and four A2 prompts', () => {
+test('writing practice offers Portuguese A1 and A2 prompts', () => {
   const levels = [...source.matchAll(/level: '(A1|A2)'/g)].map(match => match[1]);
   assert.equal(levels.filter(level => level === 'A1').length, 4);
   assert.equal(levels.filter(level => level === 'A2').length, 4);
@@ -51,7 +51,7 @@ test('writing practice does not award XP or create SRS reviews', () => {
 });
 
 
-test('A2 writing prompts are available in beta without completing A1', () => {
+test('Portuguese writing prompts are available without completing A1', () => {
   const vm = require('node:vm');
   const context = { window: {
     App: { completedUnits: [] },
@@ -65,7 +65,7 @@ test('A2 writing prompts are available in beta without completing A1', () => {
   assert.equal(practice.getTask('recent-experience').level, 'A2');
 });
 
-test('A2 writing access does not depend on A1 completion data being present', () => {
+test('Portuguese writing access is scoped to the active course language', () => {
   const vm = require('node:vm');
   const context = { window: { App: { completedUnits: [] } } };
   vm.runInNewContext(source, context);
@@ -96,8 +96,8 @@ test('A2 writing support vocabulary is rendered as a visible reference list', ()
 
 
 test('progressive writing includes a routine prompt and an A2 chronological narrative', () => {
-  assert.match(source, /id: 'study-day'[\s\S]*?example: 'Saya belajar bahasa Indonesia setiap pagi/);
+  assert.match(source, /id: 'study-day'[\s\S]*?example: 'Estudo português todas as manhãs/);
   assert.match(source, /id: 'recent-experience'[\s\S]*?level: 'A2'/);
-  assert.match(source, /vocabulary: \['kemarin', 'pertama', 'kemudian', 'setelah itu', 'akhirnya'/);
+  assert.match(source, /vocabulary: \['ontem', 'primeiro', 'depois', 'em seguida', 'por fim'/);
   assert.match(source, /Cuenta algo que hiciste ayer/);
 });

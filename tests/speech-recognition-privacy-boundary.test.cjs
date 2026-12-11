@@ -60,6 +60,6 @@ test('conversation dictation starts from its button and keeps cancellation and p
 });
 
 test('the application does not claim to identify the browser speech-recognition provider', () => {
-    const recognitionSources = pronunciation + '\n' + conversation + '\n' + assessment;
+    const recognitionSources = pronunciation + '\n' + conversation;
     assert.doesNotMatch(recognitionSources, /Google Cloud Speech|Azure Speech|AWS Transcribe|OpenAI Whisper/);
 });

@@ -71,6 +71,7 @@
             mc: 'recognition',
             match: 'recognition',
                 translate_es_target: 'translation',
+            translate_target_es: 'translation',
             listen: 'listening',
             order: 'sentenceBuilding',
             write: 'writing'

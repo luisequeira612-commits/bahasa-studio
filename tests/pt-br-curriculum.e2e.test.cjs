@@ -94,10 +94,10 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
    const recycled=u3.exercises.filter(ex=>previous.has(ex.vocabId)).map(ex=>ex.vocabId);
    const now=new Date(2026,10,23,12);
    const ptKey=ProgressNamespace.storageKey('progress','unit_1','pt-BR');
-   const idKey=ProgressNamespace.storageKey('progress','unit_1','en');
-   const progressRecords=[{key:ptKey,val:{completed:false}},{key:idKey,val:{completed:true}}];
+   const enKey=ProgressNamespace.storageKey('progress','unit_1','en');
+   const progressRecords=[{key:ptKey,val:{completed:false}},{key:enKey,val:{completed:true}}];
    const ptProgress=ProgressNamespace.filterRecords('progress',progressRecords,'pt-BR');
-   const idProgress=ProgressNamespace.filterRecords('progress',progressRecords,'en');
+   const enProgress=ProgressNamespace.filterRecords('progress',progressRecords,'en');
    await StudyHistory.record('points',12,now,'pt-BR');
    await StudyHistory.record('points',5,now,'en');
    return {
@@ -109,11 +109,11 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
     b2Units:b2.units.map(unit=>({id:unit.id,lessons:unit.lessons.length,vocab:unit.vocab.length})),
     b2TotalUnits:b2.totalUnits,
     recycled,
-    ptKey,idKey,
+    ptKey,enKey,
     ptProgress:ptProgress.map(record=>record.val.completed),
-    idProgress:idProgress.map(record=>record.val.completed),
+    enProgress:enProgress.map(record=>record.val.completed),
     ptHistory:localStorage.getItem(StudyHistory.storageKey('pt-BR')),
-    idHistory:localStorage.getItem(StudyHistory.storageKey('en')),
+    enHistory:localStorage.getItem(StudyHistory.storageKey('en')),
     available:LanguageManager.isAvailable('pt-BR')
    };
   });
@@ -126,11 +126,11 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
   assert.deepEqual(result.b2Units,Array.from({length:40},(_,index)=>({id:'ptbr_b2_u'+(index+1),lessons:5,vocab:10})));
   assert.equal(result.b2TotalUnits,40);
   assert.equal(result.ptKey,'pt-BR::unit_1');
-  assert.equal(result.idKey,'en::unit_1');
+  assert.equal(result.enKey,'en::unit_1');
   assert.deepEqual(result.ptProgress,[false]);
-  assert.deepEqual(result.idProgress,[true]);
+  assert.deepEqual(result.enProgress,[true]);
   assert.match(result.ptHistory,/12/);
-  assert.match(result.idHistory,/5/);
+  assert.match(result.enHistory,/5/);
   assert.equal(result.available,true);
   await context.close();
  }finally{

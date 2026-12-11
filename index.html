@@ -203,14 +203,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             <button class="btn btn-outline" type="button" onclick="WritingPractice.open()">Abrir cuaderno de escritura</button>
         </div></div>
         </details>
-        <details class="feature-drawer learning-tool-panel" id="conversationPracticeDrawer">
-            <summary>Conversaciones prácticas</summary>
-            <div class="feature-drawer-content">        <div class="card" style="margin:12px 0; padding:12px;">
-            <h3 style="margin-top:0;">Conversaciones prácticas</h3>
-            <p style="font-size:0.9rem;color:var(--text-muted);">Practica respuestas útiles en situaciones cotidianas: presentaciones, restaurantes, compras, viajes, amistades y ayuda.</p>
-            <button class="btn" type="button" onclick="ConversationEngine.open()">Practicar conversaciones</button>
-        </div></div>
-        </details>
+        
         <p id="unitPathNotice" class="unit-path-notice" role="status" aria-live="polite" hidden></p>
         <section id="adaptiveRecommendationLearn" class="card" data-adaptive-recommendation aria-live="polite" aria-label="Repaso pendiente" hidden>
             <p class="text-muted">Preparando tu siguiente paso…</p>
@@ -258,7 +251,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <div class="learning-tools-sheet-list">
                     <button type="button" class="learning-tool-sheet-row" onclick="App.openLearningToolFromSheet('aiGeneratorDrawer')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 16Z"/></svg><span><strong>Generador</strong><small>Genera lecciones desde un tema del temario.</small></span></button>
                     <button type="button" class="learning-tool-sheet-row" onclick="App.openLearningToolFromSheet('writingPracticeDrawer')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11l3 3V21H5z"/><path d="M15.5 3.5V7H19M8 11h8M8 15h8M8 18h5"/></svg><span><strong>Cuaderno</strong><small>Escribe mensajes y textos breves con vocabulario de A1.</small></span></button>
-                    <button type="button" class="learning-tool-sheet-row" onclick="App.openLearningToolFromSheet('conversationPracticeDrawer')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg><span><strong>Conversar</strong><small>Practica respuestas útiles en situaciones cotidianas.</small></span></button>
                 </div>
             </section>
         </div>
@@ -272,10 +264,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     </main>
 
     <!-- CONVERSACIONES PRÁCTICAS -->
-    <main id="view-conversations" class="app-view">
-        <div id="conversationScenarioList"></div>
-        <div id="conversationPracticeArea" hidden></div>
-    </main>
+    
 
     <!-- REPASO SRS INTERACTIVO -->
     <main id="view-srs" class="app-view">
@@ -486,7 +475,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <div class="profile-xp-row"><span>Escucha</span><strong id="studySkillListeningText">Sin datos</strong></div>
                 <div class="profile-xp-row"><span>Construcción de frases</span><strong id="studySkillSentenceText">Sin datos</strong></div>
                 <div class="profile-xp-row"><span>Escritura</span><strong id="studySkillWritingText">Sin datos</strong></div>
-                <div class="profile-xp-row"><span>Conversación</span><strong id="studySkillConversationText">Sin sesiones</strong></div>
             </details>
         </section>
         <section class="card study-history-card" id="studyHistoryDashboard">
@@ -499,7 +487,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         </section>
         <section class="card">
             <h2>Herramientas</h2>
-            <button class="btn btn-outline" type="button" onclick="App.switchView('assessment', this)">📝 Evaluación piloto</button>
             <button class="btn btn-outline" type="button" onclick="App.switchView('settings')">⚙️ Ajustes y datos</button>
             <div class="profile-device-status"><span id="connectionStatus" class="connection-indicator online">Online</span><span id="localLessonsStatus" class="local-lessons-indicator">0 guardadas</span></div>
             <button class="btn btn-outline" type="button" onclick="App.toggleTheme()">🌓 Cambiar tema</button>
@@ -547,16 +534,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     </main>
 
     <!-- EVALUACIÓN DE DOMINIO -->
-    <main id="view-assessment" class="app-view">
-        <button class="btn btn-outline btn-sm" type="button" onclick="App.switchView('profile')">← Perfil</button>
-        <h2>Evaluación piloto de A1</h2>
-        <div class="card">
-            <span class="badge">Prueba piloto</span>
-            <p style="margin:10px 0;">Comprueba algunos contenidos de A1 con preguntas cerradas y tareas de producción en indonesio. Esta prueba es parcial y experimental.</p>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Las respuestas abiertas requieren revisión por un tutor o una persona competente en indonesio. Los umbrales son provisionales y no equivalen a una certificación MCER. La prueba no modifica tu historial de repaso ni tus datos guardados.</p>
-            <a class="btn" href="./assessment.html" style="text-decoration:none;">Abrir evaluación</a>
-        </div>
-    </main>
+    
 
     <!-- INTERFAZ DE LECCIÓN -->
     <main id="view-lesson" class="app-view lesson-screen" aria-label="Lección">
@@ -2704,7 +2682,7 @@ Requisitos:
                 if (!targetView) return;
                 targetView.classList.add('active');
                 document.body.classList.toggle('lesson-active', viewId === 'lesson');
-                const navGroup = ({ route: 'learn', lesson: 'learn', 'writing-practice': 'learn', srs: 'review', ai: 'tutor', dict: 'tutor', conversations: 'tutor', profile: 'profile', settings: 'profile', assessment: 'profile' })[viewId];
+                const navGroup = ({ route: 'learn', lesson: 'learn', 'writing-practice': 'learn', srs: 'review', ai: 'tutor', dict: 'tutor', profile: 'profile', settings: 'profile' })[viewId];
                 document.querySelectorAll('.nav-btn').forEach(el => {
                     const active = !!navGroup && el.dataset.navGroup === navGroup;
                     el.classList.toggle('active', active);
@@ -2897,22 +2875,6 @@ Requisitos:
                         text: key === 'writing' && stats.sessions ? base + ' · ' + stats.sessions + ' prácticas libres' : base
                     };
                 });
-                const conversation = skillStats.conversation || { attempts: 0, correct: 0, incorrect: 0, sessions: 0 };
-                const attempts = conversation.attempts || 0;
-                const sessions = conversation.sessions || 0;
-                const accuracy = attempts ? Math.round(conversation.correct / attempts * 100) : 0;
-                const resultCounts = attempts
-                    ? attempts + (attempts === 1 ? ' respuesta guiada · ' : ' respuestas guiadas · ') +
-                        conversation.correct + ' aciertos · ' + conversation.incorrect + ' errores'
-                    : '';
-                const resultSummary = attempts
-                    ? (attempts < 10
-                        ? resultCounts + ' · datos iniciales (mínimo 10)'
-                        : resultCounts + ' · ' + accuracy + '% acierto')
-                    : 'Sin respuestas guiadas';
-                const sessionSummary = sessions
-                    ? sessions + (sessions === 1 ? ' sesión completada' : ' sesiones completadas')
-                    : 'Sin sesiones completadas';
                 if (typeof window.StudyDashboardView !== 'undefined') {
                     window.StudyDashboardView.render({
                         streakLabel: streak + (streak === 1 ? ' día' : ' días'),
@@ -2927,8 +2889,7 @@ Requisitos:
                             (this.studyActivity.todayLessons === 1 ? ' lección hoy' : ' lecciones hoy'),
                         reviewsLabel: this.studyActivity.todayReviews +
                             (this.studyActivity.todayReviews === 1 ? ' tarjeta repasada hoy' : ' tarjetas repasadas hoy'),
-                        skills: skillLabels,
-                        conversationLabel: resultSummary + ' · ' + sessionSummary
+                        skills: skillLabels
                     });
                 }
                 this.applyTopbarChipLabels();
@@ -3498,8 +3459,6 @@ Requisitos:
                             WritingPractice.open();
                         } else if (actionRecommendation.action === 'lesson') {
                             LessonEngine.startUnitById(actionRecommendation.unitId, actionRecommendation.lessonIndex);
-                        } else if (actionRecommendation.action === 'conversation') {
-                            ConversationEngine.open();
                         }
                     }
                 });
@@ -3784,7 +3743,6 @@ Requisitos:
     <script src="./tap-translation.js"></script>
 
         <script src="./word-meaning-popup.js"></script>
-    <script src="./conversation-engine.js"></script>
     <script src="./study-history.js"></script>
     <script src="./study-history-view.js"></script>
     <script src="./study-language-sheet.js"></script>

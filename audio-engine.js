@@ -35,14 +35,20 @@ window.AudioEngine = {
         return voice.voiceURI || (String(voice.lang || '') + ':' + String(voice.name || ''));
     },
     async loadAudioManifest() {
+        const language = this.getLanguageConfig();
+        this.audioManifest = new Map();
+        if (language.audioPolicy !== 'recorded' && language.audioMode !== 'recorded') {
+            this.audioManifestLoaded = true;
+            this.updateVoiceStatus();
+            return;
+        }
         try {
-            const response = await fetch('./audio/manifest-multilingual.json', { cache: 'no-cache' });
+            const response = await fetch(language.audioPath + 'manifest.json', { cache: 'no-cache' });
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const manifest = await response.json();
-            this.audioManifest = new Map();
-            (manifest.entries || []).forEach(entry => {
-                if (entry && entry.language && entry.text && entry.file) {
-                    this.audioManifest.set(entry.language + ':' + this.hashText(entry.text), entry);
+            (Array.isArray(manifest) ? manifest : []).forEach(entry => {
+                if (entry && entry.text && entry.file) {
+                    this.audioManifest.set(language.code + ':' + this.hashText(entry.text), entry);
                 }
             });
             this.audioManifestLoaded = true;

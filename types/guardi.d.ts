@@ -2,7 +2,7 @@
  * Shared structural types for Guardi's existing multi-language runtime.
  * These describe current compatibility shapes; they do not define new runtime data.
  */
-type GuardiLanguageCode = 'pt-BR' | 'en' | 'it' | 'fr' | 'de' | 'nl' | 'ru' | 'ja' | 'ko' | 'id';
+type GuardiLanguageCode = 'pt-BR' | 'en' | 'it' | 'fr' | 'de' | 'nl' | 'ru' | 'ja' | 'ko';
 type GuardiCefrLevel = 'A1' | 'A2' | 'B1' | 'B2';
 type GuardiVoiceStatus = 'configured' | 'candidate' | 'unverified';
 type GuardiWritingSystem = 'latin' | 'cyrillic' | 'japanese' | 'hangul';

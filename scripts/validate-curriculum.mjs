@@ -256,11 +256,6 @@ function insideLanguages(relativePath, root = ROOT) {
 }
 
 export function resolveCurriculumManifestPath(relativePath, language, root = ROOT) {
-  // Only the two known Indonesian legacy manifests live outside languages/.
-  if (language === 'id' &&
-      (relativePath === './curriculum-a1.js' || relativePath === './curriculum-a2.js')) {
-    return { legacy: true, file: null };
-  }
   return { legacy: false, file: insideLanguages(relativePath, root) };
 }
 
@@ -302,7 +297,6 @@ export function validateRepository(root = ROOT) {
     const language = config.code;
     for (const [level, manifestPath] of Object.entries(config.curriculum || {})) {
       const resolvedManifest = resolveCurriculumManifestPath(manifestPath, language, root);
-      if (resolvedManifest.legacy) continue; // Indonesian legacy files are audited separately.
       const manifestFile = resolvedManifest.file;
       if (!manifestFile) {
         issue(issues, 'error', 'MANIFEST_PATH_UNSAFE', language + '/' + level,

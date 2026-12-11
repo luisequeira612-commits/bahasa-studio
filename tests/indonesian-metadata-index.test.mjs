@@ -135,6 +135,9 @@ test('builds metadata from the complete canonical Indonesian A1-B2 curricula', a
   assert.ok(index.counts.vocabulary > 0, 'canonical vocabulary must be indexed');
   assert.ok(index.counts.translationCandidates > 0, 'authored phrase fallbacks must be indexed');
   assert.equal(index.vocabulary.length, new Set(index.vocabulary.map(word => word.id)).size);
+  const generatedIds = buildIndonesianMetadataAssets(index).vocabularyIdsScript;
+  const committedIds = await readFile(new URL('../indonesian-vocabulary-ids.js', import.meta.url), 'utf8');
+  assert.equal(committedIds, generatedIds, 'the synchronous runtime registry must match canonical A1-B2 metadata');
 });
 
 

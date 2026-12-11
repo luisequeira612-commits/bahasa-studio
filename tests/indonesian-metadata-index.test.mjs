@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { loadInlineB1Curriculum } from '../scripts/load-inline-b1-curriculum.mjs';
 import { loadInlineB2Curriculum } from '../scripts/load-inline-b2-curriculum.mjs';
-import { buildIndonesianMetadataIndex } from '../scripts/build-indonesian-metadata-index.mjs';
+import { buildIndonesianMetadataIndex, buildIndonesianMetadataAssets } from '../scripts/build-indonesian-metadata-index.mjs';
 
 test('builds a compact index preserving vocabulary IDs, examples, aliases and level references', () => {
   const levels = [
@@ -135,4 +135,39 @@ test('builds metadata from the complete canonical Indonesian A1-B2 curricula', a
   assert.ok(index.counts.vocabulary > 0, 'canonical vocabulary must be indexed');
   assert.ok(index.counts.translationCandidates > 0, 'authored phrase fallbacks must be indexed');
   assert.equal(index.vocabulary.length, new Set(index.vocabulary.map(word => word.id)).size);
+});
+
+
+test('splits metadata into synchronous ID and lazy vocabulary/translation assets', () => {
+  const index = buildIndonesianMetadataIndex([
+    { id: 'A1', units: [{ id: 'a1_u1', unitNumber: 1, vocab: [
+      { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'] }
+    ], exercises: [
+      { type: 'translate_es_id', prompt: 'Traduce: casa', answer: 'rumah' }
+    ] }] },
+    { id: 'B1', units: [{ id: 'b1_u1', unitNumber: 1, vocab: [
+      { id: 'v2', idn: 'makan', esp: 'comer' }
+    ] }] }
+  ]);
+  const assets = buildIndonesianMetadataAssets(index);
+  assert.match(assets.vocabularyIdsScript, /^window\\.INDONESIAN_VOCABULARY_IDS = Object\\.freeze\\(/);
+  const sandbox = { window: {} };
+  vm.runInNewContext(assets.vocabularyIdsScript, sandbox);
+  assert.deepEqual(Array.from(sandbox.window.INDONESIAN_VOCABULARY_IDS), ['v1', 'v2']);
+  assert.deepEqual(assets.vocabularyIndex.vocabulary.map(word => word.id), ['v1', 'v2']);
+  assert.deepEqual(assets.vocabularyIndex.vocabulary[0].aliases, ['rumahku']);
+  assert.deepEqual(assets.translationIndex.translationCandidates.map(item => [item.source, item.target]), [['casa', 'rumah']]);
+  assert.equal(assets.vocabularyIndex.counts.vocabulary, 2);
+  assert.equal(assets.translationIndex.counts.translationCandidates, 1);
+});
+
+test('rejects malformed or duplicate IDs when splitting metadata assets', () => {
+  assert.throws(() => buildIndonesianMetadataAssets({
+    schemaVersion: 1, language: 'id', levels: ['A1'],
+    vocabulary: [{ id: 'same' }, { id: 'same' }], translationCandidates: []
+  }), /must be unique/);
+  assert.throws(() => buildIndonesianMetadataAssets({
+    schemaVersion: 1, language: 'id', levels: ['A1'],
+    vocabulary: [{ id: '' }], translationCandidates: []
+  }), /non-empty strings/);
 });

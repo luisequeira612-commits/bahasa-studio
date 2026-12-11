@@ -45,7 +45,7 @@ test('dashboard renderer updates streak, goal, XP progress and accessible status
         streakLabel: '3 días', recordLabel: 'Récord: 5 días', goal: 30, earned: 18, percent: 60,
         goalStatus: 'Te faltan 12 XP para alcanzar tu objetivo.',
         lessonsLabel: '2 lecciones hoy', reviewsLabel: '4 tarjetas repasadas hoy',
-        skills: [], conversationLabel: ''
+        skills: []
     });
     assert.equal(nodes.studyStreakText.textContent, '3 días');
     assert.equal(nodes.studyStreakText.dataset.fullLabel, '3 días');
@@ -58,14 +58,13 @@ test('dashboard renderer updates streak, goal, XP progress and accessible status
     assert.equal(nodes.studyDailyGoalStatus.textContent, 'Te faltan 12 XP para alcanzar tu objetivo.');
 });
 
-test('dashboard renderer preserves completed goal, skill details and separate conversation sessions', () => {
+test('dashboard renderer preserves completed goal and skill details', () => {
     const { view, nodes } = setup();
     view.render({
         streakLabel: '1 día', recordLabel: 'Récord: 1 día', goal: 30, earned: 35, percent: 100,
         goalStatus: '¡Objetivo diario cumplido!', lessonsLabel: '1 lección hoy',
         reviewsLabel: '1 tarjeta repasada hoy',
         skills: [{ id: 'studySkillWritingText', text: '2 intentos · 1 aciertos · 1 errores · datos iniciales (mínimo 10) · 3 prácticas libres' }],
-        conversationLabel: '4 respuestas guiadas · 3 aciertos · 1 errores · datos iniciales (mínimo 10) · 2 sesiones completadas'
     });
     assert.equal(nodes.studyDailyXpText.textContent, 'Meta: 35 XP hoy');
     assert.equal(nodes.studyDailyXpFill.style.width, '100%');

@@ -64,7 +64,10 @@ test('dashboard renderer preserves completed goal and skill details', () => {
         streakLabel: '1 día', recordLabel: 'Récord: 1 día', goal: 30, earned: 35, percent: 100,
         goalStatus: '¡Objetivo diario cumplido!', lessonsLabel: '1 lección hoy',
         reviewsLabel: '1 tarjeta repasada hoy',
-        skills: [{ id: 'studySkillWritingText', text: '2 intentos · 1 aciertos · 1 errores · datos iniciales (mínimo 10) · 3 prácticas libres' }],
+        skills: [
+            { id: 'studySkillWritingText', text: '2 intentos · 1 aciertos · 1 errores · datos iniciales (mínimo 10) · 3 prácticas libres' },
+            { id: 'studySkillConversationText', text: '2 sesiones completadas' },
+        ],
     });
     assert.equal(nodes.studyDailyXpText.textContent, 'Meta: 35 XP hoy');
     assert.equal(nodes.studyDailyXpFill.style.width, '100%');

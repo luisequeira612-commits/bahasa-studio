@@ -71,8 +71,7 @@
         const typeSkills = {
             mc: 'recognition',
             match: 'recognition',
-            translate_es_id: 'translation',
-            translate_es_target: 'translation',
+                translate_es_target: 'translation',
             listen: 'listening',
             order: 'sentenceBuilding',
             write: 'writing'
@@ -179,16 +178,6 @@
             }, focus);
         }
 
-        if (focus && focus.key === 'conversation') {
-            return contextualize({
-                type: 'reinforce-conversation',
-                title: 'Refuerza tu conversación',
-                description: 'Tus respuestas en conversaciones guiadas muestran que conviene practicar más. Repite un escenario y presta atención a las respuestas y sus explicaciones.',
-                action: 'conversation',
-                label: 'Practicar conversación'
-            }, focus);
-        }
-
         const skillLesson = data.skillLesson;
         if (focus && focus.key !== 'writing' && skillLesson &&
             typeof skillLesson.unitId === 'string' && skillLesson.unitId &&
@@ -225,18 +214,6 @@
                 label: 'Continuar aprendiendo',
                 unitId: lesson.unitId,
                 lessonIndex: lesson.lessonIndex
-            }, focus);
-        }
-
-        const dailyGoal = count(data.dailyGoal);
-        const todayXp = count(data.todayXp);
-        if (dailyGoal > todayXp) {
-            return contextualize({
-                type: 'conversation-practice',
-                title: 'Practica lo aprendido en contexto',
-                description: 'Una conversación breve puede ayudarte a usar el vocabulario fuera de los ejercicios.',
-                action: 'conversation',
-                label: 'Practicar conversación'
             }, focus);
         }
 

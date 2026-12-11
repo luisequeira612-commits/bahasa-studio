@@ -1,11 +1,13 @@
-# Mapa de cobertura del banco piloto A1
+# Mapa de cobertura del banco piloto A1 — archivo histórico
+
+> **ARCHIVO HISTÓRICO — NO VIGENTE.** El piloto de evaluación A1 de indonesio fue retirado junto con `assessment.html` y `assessment-engine.js` durante la retirada del idioma indonesio (PR #1310, 2026-12-11). Este documento se conserva únicamente como registro de diseño/auditoría; no describe una función disponible, no forma parte del runtime y no debe usarse como especificación activa de Guardi.
 
 Fecha: 2026-10-29  
 Estado: inventario estático del banco existente; **no es una especificación de examen validada**.
 
 ## Alcance y método
 
-Este mapa registra los 51 ítems A1 actualmente definidos en `assessment-engine.js`. La puntuación suma **56 puntos**: 49 puntos de opción múltiple y 7 puntos de producción escrita que requieren revisión humana. La unidad se asigna solo cuando el prompt, su explicación o la referencia curricular permite identificarla razonablemente; las asignaciones compuestas o inferidas se marcan como tales.
+Este mapa registraba los 51 ítems A1 que estaban definidos en el ya eliminado `assessment-engine.js`. La puntuación suma **56 puntos**: 49 puntos de opción múltiple y 7 puntos de producción escrita que requieren revisión humana. La unidad se asigna solo cuando el prompt, su explicación o la referencia curricular permite identificarla razonablemente; las asignaciones compuestas o inferidas se marcan como tales.
 
 Las etiquetas de habilidad proceden del motor (`vocabulary`, `grammar`, `comprehension`, `interaction`, `production`). La modalidad describe lo que realmente hace el ítem, no lo que su nombre pudiera sugerir. Los ítems clasificados como comprensión son lectura/interpretación de texto escrito. Los 32 ítems añadidos para U8 y U18–U32 son opciones escritas sin audio enlazado.
 
@@ -110,7 +112,7 @@ El banco está desbalanceado respecto al blueprint de 40 puntos: no hay comprens
 
 ## Próxima expansión propuesta
 
-Construir la siguiente tanda como banco de práctica, no como examen habilitador:
+(Propuesta histórica, cancelada con el retiro del piloto.) La siguiente tanda no se ejecutará:
 
 1. Revisar lingüísticamente los nuevos ítems U8 y U18–U32, incluidas respuestas alternativas y distractores.
 2. Ampliar modalidades cuando haya recursos verificables, con audio real y actividades orales revisables.

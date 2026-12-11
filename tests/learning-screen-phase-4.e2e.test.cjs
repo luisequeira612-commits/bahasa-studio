@@ -274,7 +274,7 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
     assert.ok(progress.lessonCount >= 2, 'the current unit should have multiple lessons');
     const expectedOffset = Number(progress.circumference) * (1 - 1 / progress.lessonCount);
     assert.ok(Math.abs(Number(progress.dashOffset) - expectedOffset) < 0.02,
-      'one completed lesson should fill exactly its share of the ring');
+      'one completed lesson should fill exactly its share of the ring: actual=' + progress.dashOffset + ', expected=' + expectedOffset + ', lessons=' + progress.lessonCount + ', unit=' + progress.fullTitle);
     assert.equal(progress.titleResult.whiteSpace, 'normal');
     assert.equal(progress.titleResult.lineClamp, '2');
     assert.ok(progress.titleResult.height <= 30, 'longest curriculum title must be clamped to two lines');
@@ -420,9 +420,9 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(await page.locator('#studyLanguageCard').count(), 0, 'large language card must be removed');
     assert.equal(await page.locator('#studyLanguageSelect').count(), 0, 'the old select must be removed');
     assert.equal(await page.locator('#studyLanguageTrigger').isVisible(), true);
-    assert.equal(await page.locator('#studyLanguageTrigger').getAttribute('aria-label').then(value => /Indonesio actual/.test(value)), true);
-    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇮🇩');
-    assert.equal(await page.locator('#studyLanguageName').innerText(), 'Indonesio',
+    assert.equal(await page.locator('#studyLanguageTrigger').getAttribute('aria-label').then(value => /Portugués actual/.test(value)), true);
+    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇧🇷');
+    assert.equal(await page.locator('#studyLanguageName').innerText(), 'Portugués',
       'the active language name must be visible beside its flag');
     assert.equal(await page.locator('#studyLanguageName').isVisible(), true);
 

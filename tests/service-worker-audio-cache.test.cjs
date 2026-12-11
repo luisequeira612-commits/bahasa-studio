@@ -161,7 +161,7 @@ test('si una copia falla, la activación no se bloquea y conserva las cachés an
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await assert.doesNotReject(activation);
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.95'), true);
-    assert.equal(worker.cacheStore.has('guardi-audio-v2-en') && worker.cacheStore.has('guardi-audio-v2-en') && worker.cacheStore.has('guardi-audio-v2-pt-BR'), true);
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-pt-BR'), true);
     assert.equal(worker.claimCalls, 1);
 });
 

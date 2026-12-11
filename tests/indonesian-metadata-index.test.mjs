@@ -23,6 +23,9 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   assert.deepEqual(index.vocabulary[0].aliases, ['rumahku']);
   assert.deepEqual(index.vocabulary[0].metadata, { partOfSpeech: 'noun' });
   assert.equal(index.vocabulary[0].exampleTranslation, 'Esta es una casa.');
+  assert.deepEqual(index.vocabulary[0].examples, [
+    { level: 'B1', unitId: 'b1_u1', example: 'Ini rumah.', exampleTranslation: 'Esta es una casa.' }
+  ]);
 });
 
 test('indexes Indonesian-to-Spanish exercise phrases from unit and lesson exercise collections', () => {

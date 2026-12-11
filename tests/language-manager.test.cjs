@@ -45,10 +45,12 @@ test('Italian and French are selectable with bundled recorded audio', async () =
     assert.equal(api.getActiveLanguage(), 'fr');
 });
 
-test('Indonesian and the complete Brazilian Portuguese curriculum are selectable', async () => {
+test('Indonesian is retained only as a legacy code while Brazilian Portuguese is the default', async () => {
     const { api } = createManager();
-    assert.equal(await api.init(), 'id');
-    assert.equal(api.isAvailable('id'), true);
+    assert.equal(await api.init(), 'pt-BR');
+    assert.equal(api.isSupported('id'), true);
+    assert.equal(api.isAvailable('id'), false);
+    await assert.rejects(api.setActiveLanguage('id'), /Este curso todavía no está disponible/);
     assert.deepEqual(Array.from(api.getLanguage('id').initialLevels), ['A1', 'A2']);
     assert.equal(api.getLanguage('pt-BR').initialLevels, undefined);
     assert.equal(api.isAvailable('pt-BR'), true);
@@ -57,20 +59,20 @@ test('Indonesian and the complete Brazilian Portuguese curriculum are selectable
     await assert.rejects(api.setActiveLanguage('xx'), /Código de idioma no soportado/);
 });
 
-test('initialization restores the study language while keeping the Spanish application language', async () => {
-    const { api, values, document } = createManager({ guardi_active_language: 'id' });
+test('initialization restores a supported study language while keeping the Spanish application language', async () => {
+    const { api, values, document } = createManager({ guardi_active_language: 'pt-BR' });
     const writes = [];
     const selected = await api.init({
-        read: async () => 'id',
+        read: async () => 'pt-BR',
         write: async code => writes.push(code),
         onChange: () => {}
     });
-    assert.equal(selected, 'id');
+    assert.equal(selected, 'pt-BR');
     assert.equal(document.documentElement.lang, 'es');
     assert.equal(api.getLocale('id'), 'id-ID');
     assert.equal(api.getLocale('pt-BR'), 'pt-BR');
     assert.equal(api.getLocale('../id'), null);
-    assert.equal(values.get('guardi_active_language'), 'id');
+    assert.equal(values.get('guardi_active_language'), 'pt-BR');
     assert.deepEqual(writes, []);
 });
 
@@ -79,19 +81,20 @@ test('restored language can be applied without a redundant persistence write', a
     const writes = [];
     const changes = [];
     await api.init({ read: async () => 'id', write: async code => writes.push(code), onChange: code => changes.push(code) });
-    await api.setActiveLanguage('id');
-    assert.deepEqual(writes, ['id'], 'normal language selection must remain persistent by default');
+    await api.setActiveLanguage('pt-BR');
+    assert.deepEqual(writes, ['pt-BR'], 'normal language selection must remain persistent by default');
     writes.length = 0;
     changes.length = 0;
-    await api.setActiveLanguage('id', { persist: false });
+    await api.setActiveLanguage('pt-BR', { persist: false });
     assert.deepEqual(writes, [], 'the backup transaction already persisted the active language');
-    assert.deepEqual(changes, ['id']);
-    assert.equal(api.getActiveLanguage(), 'id');
+    assert.deepEqual(changes, ['pt-BR']);
+    assert.equal(api.getActiveLanguage(), 'pt-BR');
 });
 
-test('unknown stored values fall back safely to Indonesian', async () => {
+test('unknown and retired stored values fall back safely to Brazilian Portuguese', async () => {
     const { api, document } = createManager({ guardi_active_language: '../unknown' });
-    assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'id');
+    assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'pt-BR');
+    assert.equal(await api.init({ read: async () => 'id', write: async () => {}, onChange: () => {} }), 'pt-BR');
     assert.equal(document.documentElement.lang, 'es');
 });
 

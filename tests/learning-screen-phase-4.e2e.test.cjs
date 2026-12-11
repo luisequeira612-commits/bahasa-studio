@@ -420,9 +420,9 @@ test('compact language picker is accessible, catalog-driven and fits the 360px l
     assert.equal(await page.locator('#studyLanguageCard').count(), 0, 'large language card must be removed');
     assert.equal(await page.locator('#studyLanguageSelect').count(), 0, 'the old select must be removed');
     assert.equal(await page.locator('#studyLanguageTrigger').isVisible(), true);
-    assert.equal(await page.locator('#studyLanguageTrigger').getAttribute('aria-label').then(value => /Indonesio actual/.test(value)), true);
-    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇮🇩');
-    assert.equal(await page.locator('#studyLanguageName').innerText(), 'Indonesio',
+    assert.equal(await page.locator('#studyLanguageTrigger').getAttribute('aria-label').then(value => /Portugués actual/.test(value)), true);
+    assert.equal(await page.locator('#studyLanguageFlag').innerText(), '🇧🇷');
+    assert.equal(await page.locator('#studyLanguageName').innerText(), 'Portugués',
       'the active language name must be visible beside its flag');
     assert.equal(await page.locator('#studyLanguageName').isVisible(), true);
 

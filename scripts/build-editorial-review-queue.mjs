@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Build a KBBI-independent editorial review queue from authored A1/A2 data.
+ * Build a KBBI-independent editorial review queue from published curricula.
  * Queue items are pending human review candidates, never linguistic verdicts.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import vm from 'node:vm';
-import { loadInlineB1Curriculum } from './load-inline-b1-curriculum.mjs';
+import { loadAuthoredLessonLevels } from './audit-authored-lesson-inventory.mjs';
 
 const REVIEW_DIMENSIONS = 'meaning;Spanish gloss;grammar and morphology;naturalness and register;example pair;level fit;accepted answers;exercise consistency';
 const EXERCISE_REVIEW_DIMENSIONS = 'answer ambiguity;accepted alternatives;Spanish prompt clarity;vocabulary alignment;exercise consistency';
@@ -55,21 +54,21 @@ export function buildEditorialQueue(curricula) {
         if (!word || typeof word !== 'object') continue;
         const missing = [];
         if (!(typeof word.id === 'string' && word.id.trim())) missing.push('vocab_id');
-        if (!(typeof word.idn === 'string' && word.idn.trim())) missing.push('indonesian_form');
+        if (!(typeof word.target === 'string' && word.target.trim())) missing.push('target_language_form');
         if (!(typeof word.esp === 'string' && word.esp.trim())) missing.push('spanish_gloss');
-        if (!(typeof word.ex === 'string' && word.ex.trim())) missing.push('example_indonesian');
+        if (!(typeof word.ex === 'string' && word.ex.trim())) missing.push('example_target_language');
         if (!(typeof word.exEsp === 'string' && word.exEsp.trim())) missing.push('example_spanish');
         const vocabId = String(word.id ?? '');
-        const fallback = String(word.idn ?? '').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+        const fallback = String(word.target ?? '').trim().toLocaleLowerCase().replace(/\s+/g, ' ');
         rows.push({
           ...baseReviewFields('vocabulary', REVIEW_DIMENSIONS),
           review_id: [level, unitId, vocabId || `missing-id:${fallback || vocabIndex}`].join(':'),
           level, unit_id: unitId, unit_title: unitTitle,
           source_path: `${level}.units[${unitIndex}].vocab[${vocabIndex}]`,
           vocab_id: vocabId,
-          indonesian_form: String(word.idn ?? ''),
+          target_language_form: String(word.target ?? ''),
           spanish_gloss: String(word.esp ?? ''),
-          example_indonesian: String(word.ex ?? ''),
+          example_target_language: String(word.ex ?? ''),
           example_spanish: String(word.exEsp ?? ''),
           exercise_type: '', prompt: '', canonical_answer: '',
           accepted_answers: '', options: '', linked_vocab_ids: '',
@@ -94,10 +93,10 @@ export function buildEditorialQueue(curricula) {
           const flags = [];
           const prompt = String(exercise.prompt ?? '').trim();
           const canonicalAnswer = String(exerciseAnswer(exercise) ?? '').trim();
-          if (exercise.type === 'translate_es_id' || exercise.type === 'write') flags.push('open_response_review');
+          if (exercise.type === 'fill' || exercise.type === 'write') flags.push('open_response_review');
           if (accepted.length) flags.push('accepted_alternatives_review');
           if (!prompt) flags.push('missing_prompt');
-          const expectsCanonicalAnswer = ['mc', 'translate_es_id', 'order', 'match'].includes(exercise.type);
+          const expectsCanonicalAnswer = ['mc', 'fill', 'order', 'match'].includes(exercise.type);
           if (expectsCanonicalAnswer && !canonicalAnswer) flags.push('missing_canonical_answer');
           if (exercise.type === 'mc') {
             flags.push('distractor_quality_review');
@@ -128,9 +127,9 @@ export function buildEditorialQueue(curricula) {
             level, unit_id: unitId, unit_title: unitTitle,
             source_path: sourcePath,
             vocab_id: '',
-            indonesian_form: '',
+            target_language_form: '',
             spanish_gloss: '',
-            example_indonesian: '',
+            example_target_language: '',
             example_spanish: '',
             exercise_type: String(exercise.type ?? ''),
             prompt: String(exercise.prompt ?? ''),
@@ -213,8 +212,8 @@ export function buildEditorialSummary(rows) {
 export function filterEditorialQueue(rows, { level = '', unit = '' } = {}) {
   const normalizedLevel = String(level ?? '').trim().toUpperCase();
   const normalizedUnit = String(unit ?? '').trim().toLocaleLowerCase();
-  if (normalizedLevel && !['A1', 'A2', 'B1'].includes(normalizedLevel)) {
-    throw new Error('--level must be A1, A2 or B1.');
+  if (normalizedLevel && !['A1', 'A2', 'B1', 'B2'].includes(normalizedLevel)) {
+    throw new Error('--level must be A1, A2, B1 or B2.');
   }
   if (normalizedUnit && !normalizedLevel) {
     throw new Error('--unit requires --level so the scope is unambiguous.');
@@ -234,18 +233,10 @@ export function toCsv(rows) {
   const headers = rows.length ? Object.keys(rows[0]) : [
     'item_type','review_status','review_confidence','editorial_status','candidate_flags','review_dimensions',
     'reviewer','evidence_notes','proposed_correction','review_id','level','unit_id','unit_title','source_path',
-    'vocab_id','indonesian_form','spanish_gloss','example_indonesian','example_spanish','exercise_type','prompt',
+    'vocab_id','target_language_form','spanish_gloss','example_target_language','example_spanish','exercise_type','prompt',
     'canonical_answer','accepted_answers','options','linked_vocab_ids','priority','priority_reason','missing_fields',
   ];
   return [headers.join(','), ...rows.map((row) => headers.map((key) => csvCell(row[key])).join(','))].join('\n') + '\n';
-}
-
-function loadCurriculum(source, globalName, filename) {
-  const sandbox = { window: {} };
-  vm.runInNewContext(source, sandbox, { filename, timeout: 5000 });
-  const curriculum = sandbox.window[globalName];
-  if (!curriculum || !Array.isArray(curriculum.units)) throw new Error(`${filename} did not define window.${globalName}.units`);
-  return curriculum;
 }
 
 async function main() {
@@ -257,16 +248,12 @@ async function main() {
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--output') { outputPath = args[++i]; if (!outputPath) throw new Error('--output needs a path.'); }
     else if (args[i] === '--summary') { summaryPath = args[++i]; if (!summaryPath) throw new Error('--summary needs a path.'); }
-    else if (args[i] === '--level') { level = args[++i]; if (!level) throw new Error('--level needs A1, A2 or B1.'); }
+    else if (args[i] === '--level') { level = args[++i]; if (!level) throw new Error('--level needs A1, A2, B1 or B2.'); }
     else if (args[i] === '--unit') { unit = args[++i]; if (!unit) throw new Error('--unit needs a unit ID.'); }
-    else if (args[i] === '--help' || args[i] === '-h') { console.log('Usage: node scripts/build-editorial-review-queue.mjs [--level A1|A2|B1] [--unit a1_u24] [--output PATH] [--summary PATH]'); return; }
+    else if (args[i] === '--help' || args[i] === '-h') { console.log('Usage: node scripts/build-editorial-review-queue.mjs [--level A1|A2|B1|B2] [--unit a1_u24] [--output PATH] [--summary PATH]'); return; }
     else throw new Error(`Unknown argument: ${args[i]}`);
   }
-  const definitions = [['curriculum-a1.js', 'BAHASA_CURRICULUM_A1'], ['curriculum-a2.js', 'BAHASA_CURRICULUM_A2']];
-  const curricula = [];
-  for (const [filename, globalName] of definitions) curricula.push(loadCurriculum(await readFile(resolve(filename), 'utf8'), globalName, filename));
-  const indexSource = await readFile(resolve('index.html'), 'utf8');
-  curricula.push(loadInlineB1Curriculum(indexSource, curricula[0], curricula[1]));
+  const curricula = await loadAuthoredLessonLevels();
   const allRows = buildEditorialQueue(curricula);
   const rows = filterEditorialQueue(allRows, { level, unit });
   const destination = resolve(outputPath);

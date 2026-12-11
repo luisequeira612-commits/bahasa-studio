@@ -4,6 +4,20 @@ import vm from 'node:vm';
  * Extract the authored B2 level from CourseData without executing the app.
  * A1 and A2 are injected as plain data; B1 and B2 remain inline in index.html.
  */
+function addValidatedUnitNumbers(level, prefix) {
+  const units = level.units.map((unit, index) => {
+    const expectedPrefix = prefix + '_u';
+    const id = typeof unit?.id === 'string' ? unit.id : '';
+    const suffix = id.startsWith(expectedPrefix) ? id.slice(expectedPrefix.length) : '';
+    const unitNumber = /^[1-9][0-9]*$/.test(suffix) ? Number(suffix) : NaN;
+    if (!Number.isSafeInteger(unitNumber) || unitNumber !== index + 1) {
+      throw new Error(prefix.toUpperCase() + ' unit IDs must be unique, sequential and match their array order.');
+    }
+    return { ...unit, unitNumber };
+  });
+  return { ...level, units };
+}
+
 export function loadInlineB2Curriculum(indexSource, a1, a2) {
   const start = indexSource.indexOf('const CourseData =');
   const marker = '/* 3. AUDIO Y AUDIO FALLBACK */';
@@ -26,5 +40,5 @@ export function loadInlineB2Curriculum(indexSource, a1, a2) {
   if (!b2 || !Array.isArray(b2.units)) {
     throw new Error('CourseData does not define a valid B2 curriculum.');
   }
-  return JSON.parse(JSON.stringify(b2));
+  return addValidatedUnitNumbers(JSON.parse(JSON.stringify(b2)), 'b2');
 }

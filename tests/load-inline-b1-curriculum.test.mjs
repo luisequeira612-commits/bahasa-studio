@@ -18,6 +18,8 @@ test('extracts B1 from the inline CourseData block without evaluating the app', 
   const b1 = loadInlineB1Curriculum(indexSource, a1, a2);
   assert.equal(b1.id, 'B1');
   assert.deepEqual(b1.units.map((unit) => unit.id), ['b1_u1']);
+  assert.deepEqual(b1.units.map((unit) => unit.unitNumber), [1]);
+  assert.throws(() => loadInlineB1Curriculum(indexSource.replace('b1_u1', 'b1_u2'), a1, a2), /unique, sequential/);
 });
 
 test('rejects missing CourseData boundaries or invalid earlier curricula', () => {

@@ -29,6 +29,27 @@ async function loadCurricula() {
   };
 }
 
+test('B2 extraction derives only validated sequential unit numbers from canonical IDs', () => {
+  const indexSource = `
+    const CourseData = {
+      levels: [
+        window.BAHASA_CURRICULUM_A1,
+        window.BAHASA_CURRICULUM_A2,
+        { id: 'B2', units: [{ id: 'b2_u1', vocab: [], lessons: [] }] }
+      ]
+    };
+    /* 3. AUDIO Y AUDIO FALLBACK */
+  `;
+  const a1 = { id: 'A1', units: [{ id: 'a1_u1' }] };
+  const a2 = { id: 'A2', units: [{ id: 'a2_u1' }] };
+  const result = loadInlineB2Curriculum(indexSource, a1, a2);
+  assert.deepEqual(result.units.map(unit => unit.unitNumber), [1]);
+  assert.throws(
+    () => loadInlineB2Curriculum(indexSource.replace('b2_u1', 'b2_u2'), a1, a2),
+    /unique, sequential/
+  );
+});
+
 function allExercises(unit) {
   return (unit.lessons || []).flatMap((lesson) => lesson.exercises || []);
 }
@@ -37,6 +58,7 @@ test('B2 U1 implements five authored lessons with 26 exercises and five types', 
   const { b2 } = await loadCurricula();
   const unit = b2.units.find((item) => item.id === 'b2_u1');
   assert.ok(unit, 'B2 U1 must exist');
+  assert.equal(unit.unitNumber, 1);
   assert.match(unit.title, /voz.*agente.*foco/i);
   assert.equal(unit.lessons.length, 5);
   const exercises = allExercises(unit);

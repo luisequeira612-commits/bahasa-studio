@@ -178,10 +178,12 @@ test('prints canonical Indonesian B1/B2 baseline fingerprints before externaliza
   ]);
   const b1 = loadInlineB1Curriculum(html, a1, a2);
   const b2 = loadInlineB2Curriculum(html, a1, a2);
+  assert.deepEqual(b1.units.map(unit => unit.unitNumber), Array.from({ length: 50 }, (_, index) => index + 1));
+  assert.deepEqual(b2.units.map(unit => unit.unitNumber), Array.from({ length: 60 }, (_, index) => index + 1));
   const canonical = value => {
     if (Array.isArray(value)) return value.map(canonical);
     if (!value || typeof value !== 'object') return value;
-    return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
+    return Object.fromEntries(Object.keys(value).filter(key => key !== 'unitNumber').sort().map(key => [key, canonical(value[key])]));
   };
   const summarize = level => {
     const exercisesByType = {};

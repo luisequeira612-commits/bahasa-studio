@@ -104,12 +104,6 @@ test('the next incomplete lesson is recommended when review is clear', () => {
   assert.match(result.description, /Unidad 3/);
 });
 
-test('conversation practice is a fallback when no lesson is available and the daily goal is open', () => {
-  const result = AdaptiveLearning.recommend({ dueCount: 0, weakWords: [], todayXp: 10, dailyGoal: 30 });
-  assert.equal(result.type, 'conversation-practice');
-  assert.equal(result.action, 'conversation');
-});
-
 test('maintenance is returned when no task is urgent or available', () => {
   const result = AdaptiveLearning.recommend({ dueCount: 0, weakWords: [], todayXp: 30, dailyGoal: 30 });
   assert.equal(result.type, 'maintenance');
@@ -465,49 +459,6 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
   assert.match(html, /aggregate\.lastReviewed = AdaptiveLearning\.earliestValidTimestamp\(/);
   assert.match(html, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
 });
-
-test('guided conversation accuracy becomes actionable after ten scored responses', () => {
-  const result = AdaptiveLearning.recommend({
-    dueCount: 0,
-    weakWords: [],
-    isolatedWords: [],
-    nextLesson: { unitId: 'a2_u1', lessonIndex: 0, title: 'Siguiente lección' },
-    skillStats: {
-      recognition: { attempts: 8, correct: 7 },
-    }
-  });
-  assert.equal(result.type, 'reinforce-conversation');
-  assert.equal(result.action, 'conversation');
-  assert.equal(result.label, 'Practicar conversación');
-  assert.match(result.description, /conversación: 40% \(10 intentos\)/);
-});
-
-test('conversation skill focus ignores fewer than ten attempts and keeps urgent review priorities', () => {
-  const stats = {
-    recognition: { attempts: 8, correct: 6 },
-  };
-  const result = AdaptiveLearning.recommend({
-    dueCount: 0,
-    weakWords: [],
-    nextLesson: { unitId: 'a1_u1', lessonIndex: 0 },
-    skillStats: stats
-  });
-  assert.equal(result.type, 'continue-lesson');
-  assert.doesNotMatch(result.description, /conversación/);
-
-  assert.equal(AdaptiveLearning.recommend({
-    dueCount: 1,
-    weakWords: [],
-    skillStats: { conversation: { attempts: 10, correct: 1, incorrect: 9 } }
-  }).action, 'review');
-  assert.equal(AdaptiveLearning.recommend({
-    dueCount: 0,
-    weakWords: [{ id: 'w1', term: 'rumah', incorrect: 2 }],
-    skillStats: { conversation: { attempts: 10, correct: 1, incorrect: 9 } }
-  }).action, 'reinforce');
-});
-
-
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');

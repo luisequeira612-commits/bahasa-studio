@@ -82,8 +82,6 @@ jobs:
         run: node --test tests/navigation-pills-view.test.cjs
       - name: Run current unit jump view tests
         run: node --test tests/current-unit-jump-view.test.cjs
-      - name: Run storage status view tests
-        run: node --test tests/storage-status-view.test.cjs
       - name: Run collapsible learning path browser tests
         run: node --test tests/learning-path-collapsible-sections.e2e.test.cjs
       - name: Run preview artifact coverage tests

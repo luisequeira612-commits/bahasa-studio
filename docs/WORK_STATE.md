@@ -1,3 +1,12 @@
+## 2026-12-11 — Registro síncrono de IDs conectado a backups v3
+
+- PR en preparación: feat/indonesian-vocabulary-id-registry-20261211. Se incorpora el registro generado y canónico de 1.047 IDs de vocabulario como indonesian-vocabulary-ids.js (13.649 bytes), sin cargar el índice completo de 468 KB.
+- index.html carga el registro antes del script principal. App.validateBackup() comprueba que el registro exista, tenga IDs válidos y no duplicados; después combina el registro con los niveles hidratados, IDs de unidades personalizadas y alias históricos. El formato de backup sigue siendo v3 y la función continúa síncrona.
+- El Service Worker precarga el registro en el shell y cambia únicamente CACHE_NAME de bahasa-studio-v3.8.177 a bahasa-studio-v3.8.178. AUDIO_CACHE_NAME=guardi-audio-v2 no se modifica.
+- Pruebas añadidas: restauración conserva una tarjeta SRS B2 aunque B1/B2 no estén hidratados; IDs desconocidos continúan filtrándose; falta de registro o IDs duplicados bloquean la validación; el archivo versionado coincide byte por byte con el builder canónico; el Service Worker incluye el registro en precache.
+- Esta fase no extrae aún B1/B2 ni reduce el payload de index.html. El registro añade una solicitud pequeña (13,6 KB) al shell; la reducción de carga llegará al retirar los arrays inline después de migrar los demás consumidores.
+
+**Fases:** contratos e inventario completados; registro síncrono/backups en validación; SRS/diccionario/traducción pendientes; extracción física B1/B2 pendiente; caché offline y medición de cold start pendientes.
 ## 2026-12-11 — Metadatos indonesios divididos en artefactos; runtime aún intacto
 
 - PR [#1302](https://github.com/luisequeira612-commits/bahasa-studio/pull/1302) integrada por squash en `main` (merge commit `ada8931d7c858b4facfa7e3096c6835abbee068e`). Añade el contrato síncrono `IndonesianMetadata.create()` para resolver IDs, variantes por nivel/unidad y candidatos de traducción sin mezclar variantes de contextos distintos.

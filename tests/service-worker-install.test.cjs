@@ -248,3 +248,9 @@ test('las muestras TTS temporales evitan todas las cachés offline de la aplicac
     assert.ok(fetchCalls.every(call => call.cache === 'no-store'),
         'las muestras deben consultarse online sin entrar en la caché HTTP del Service Worker');
 });
+
+
+test('precaches the synchronous Indonesian vocabulary registry for offline backup validation', () => {
+    const worker = loadInstallHandler(new Set());
+    assert.ok(worker.assets.includes('./indonesian-vocabulary-ids.js'));
+});

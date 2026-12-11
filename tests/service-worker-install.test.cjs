@@ -51,7 +51,7 @@ function loadInstallHandler(failedUrls) {
 }
 
 test('un recurso fallido no cancela la precarga de los demás', async () => {
-    const failed = new Set(['./assessment.html', './icon.svg']);
+    const failed = new Set(['./manifest.json', './icon.svg']);
     const worker = loadInstallHandler(failed);
     let installPromise;
     worker.install({ waitUntil: promise => { installPromise = promise; } });

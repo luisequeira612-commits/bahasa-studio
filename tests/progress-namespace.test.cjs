@@ -34,6 +34,7 @@ test('a newly catalogued code is accepted without editing a second language list
 
 test('SRS and progress keys are namespaced without changing legacy Indonesian keys', () => {
     assert.equal(Namespace.storageKey('srs', 'vocab_1', 'id'), 'vocab_1');
+    assert.equal(Namespace.storageKey('srs', 'vocab_1'), 'pt-BR::vocab_1', 'omitted language follows the new active-course default');
     assert.equal(Namespace.storageKey('srs', 'vocab_1', 'pt-BR'), 'pt-BR::vocab_1');
     assert.equal(Namespace.storageKey('progress', 'unit_1', 'en'), 'en::unit_1');
 });

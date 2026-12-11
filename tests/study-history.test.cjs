@@ -86,7 +86,7 @@ test('recent day series fills missing dates with zeros and follows local calenda
 });
 
 test('malformed storage is ignored and storage failures never interrupt study activity', () => {
-    const { api } = createHistory({ guardi_study_history_pt-BR: '{broken' });
+    const { api } = createHistory({ 'guardi_study_history_pt-BR': '{broken' });
     const day = localDate(2026, 11, 2);
     assert.equal(api.record('points', 5, day), true);
     assert.equal(api.getRecentDays(1, day)[0].xp, 5);

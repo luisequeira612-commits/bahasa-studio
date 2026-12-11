@@ -367,7 +367,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <option value="1">Normal (1×)</option>
             </select>
             <button class="btn btn-outline" style="margin-top:10px;" onclick="AudioEngine.testVoice()">Probar audio incluido</button>
-            <p id="voiceTestStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Prueba una grabación incluida; no hace falta instalar una voz indonesia.</p>
+            <p id="voiceTestStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Prueba una grabación incluida; no hace falta instalar voces adicionales.</p>
             <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
                 <summary style="cursor:pointer;font-weight:600;">Créditos y procedencia de las voces</summary>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0 6px;">Inglés: Kokoro-82M, voz af_heart. Los pesos usan Apache 2.0; la documentación oficial no identifica con precisión el corpus ni la licencia individual de esta voz.</p>
@@ -847,15 +847,18 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
         function buildUnitAssessmentItems(unit) {
             if (!unit || !Array.isArray(unit.vocab) || unit.vocab.length < 3) return [];
-            const meanings = [...new Set(unit.vocab.map(word => String(word.esp || '').trim()).filter(Boolean))];
-            return unit.vocab.filter(word => word && word.idn && word.esp).map((word, index) => {
-                const distractors = meanings.filter(meaning => meaning !== word.esp);
-                const offset = distractors.length ? index % distractors.length : 0;
-                const options = distractors.slice(offset).concat(distractors.slice(0, offset)).slice(0, 3);
+            const language = LanguageManager.getActiveLanguage();
+            const adapted = unit.vocab.map(word => ({ word, vocabulary: CurriculumLoader.adaptVocabulary(word, language) }))
+                .filter(entry => entry.vocabulary && entry.vocabulary.text && entry.vocabulary.translation);
+            const meanings = [...new Set(adapted.map(entry => entry.vocabulary.translation.trim()).filter(Boolean))];
+            return adapted.map((entry, index) => {
+                const target = entry.vocabulary.text, translation = entry.vocabulary.translation;
+                const distractors = meanings.filter(meaning => meaning !== translation);
+                const options = distractors.slice(index % Math.max(1, distractors.length), index % Math.max(1, distractors.length) + 3);
                 const answer = index % (options.length + 1);
-                options.splice(answer, 0, word.esp);
-                return { vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.idn + '»?', options, answer,
-                    explanation: '«' + word.idn + '» significa «' + word.esp + '».' };
+                options.splice(answer, 0, translation);
+                return { vocabId: entry.word.id, type: 'mc', prompt: '¿Qué significa «' + target + '»?', options, answer,
+                    explanation: '«' + target + '» significa «' + translation + '».' };
             });
         }
 
@@ -881,196 +884,42 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             return shuffled;
         }
 
-        function appendActiveRecallLessons(unit, lessons, targetLessonCount) {
-    const reinforcementCount = Math.max(0, targetLessonCount - lessons.length);
-    const meanings = [...new Set(unit.vocab.map(word => String(word.esp || '').trim()).filter(Boolean))];
-    for (let reinforcementIndex = 0; reinforcementIndex < reinforcementCount; reinforcementIndex++) {
-        const exercises = unit.vocab.map((word, wordIndex) => {
-            const mode = (reinforcementIndex + wordIndex) % 3;
-            if (mode === 0) {
-                const distractors = meanings.filter(meaning => meaning !== word.esp).slice(0, 3);
-                const options = distractors.slice();
-                const answer = (reinforcementIndex + wordIndex) % (options.length + 1);
-                options.splice(answer, 0, word.esp);
-                return {
-                    vocabId: word.id, type: 'mc', generated: true,
-                    prompt: 'Repaso: ¿qué significa «' + word.idn + '»?',
-                    options, answer,
-                    explanation: '«' + word.idn + '» significa «' + word.esp + '».'
-                };
-            }
-            if (mode === 1) {
-                return {
-                    vocabId: word.id, type: 'listen', generated: true,
-                    prompt: 'Repaso: escucha y escribe la palabra en indonesio',
-                    answer: word.idn,
-                    explanation: 'La palabra es «' + word.idn + '» («' + word.esp + '»).'
-                };
-            }
-            return {
-                vocabId: word.id, type: 'translate_es_id', generated: true,
-                prompt: 'Repaso: traduce al indonesio «' + word.esp + '»',
-                answer: word.idn,
-                explanation: '«' + word.idn + '» significa «' + word.esp + '».'
-            };
-        });
-        lessons.push({
-            index: lessons.length,
-            title: 'Repaso activo ' + (reinforcementIndex + 1),
-            newVocab: [],
-            reviewVocab: unit.vocab,
-            vocab: unit.vocab,
-            grammar: 'Recupera el vocabulario de esta unidad sin introducir palabras nuevas.',
-            exercises
-        });
-    }
-            return lessons;
-        }
-
         function buildUnitLessons(unit) {
-            if (!unit || !Array.isArray(unit.vocab) || (!unit.vocab.length && !(Array.isArray(unit.lessons) && unit.lessons.length))) return [];
-            const a1Course = CourseData.levels.find(level => level.id === 'A1');
-            const isOfficialA1Unit = Boolean(a1Course && a1Course.units.some(entry => entry.id === unit.id));
-            const a2Course = CourseData.levels.find(level => level.id === 'A2');
-            const isOfficialA2Unit = Boolean(a2Course && a2Course.units.some(entry => entry.id === unit.id));
-            const b1Course = CourseData.levels.find(level => level.id === 'B1');
-            const isOfficialB1Unit = Boolean(b1Course && b1Course.units.some(entry => entry.id === unit.id));
-            const b2Course = CourseData.levels.find(level => level.id === 'B2');
-            const isOfficialB2Unit = Boolean(b2Course && b2Course.units.some(entry => entry.id === unit.id));
-            const activeRecallTarget = unit.vocab.length ? (isOfficialA1Unit ? (unit.vocab.length >= 18 ? 6 : 5) : isOfficialA2Unit ? 5 : isOfficialB1Unit ? 5 : isOfficialB2Unit ? 5 : 0) : 0;
+            if (!unit || !Array.isArray(unit.vocab) ||
+                (!unit.vocab.length && !(Array.isArray(unit.lessons) && unit.lessons.length))) return [];
+            const vocabularyById = new Map(CourseData.levels.flatMap(level => level.units)
+                .flatMap(entry => entry.vocab || []).map(word => [word.id, word]));
             if (Array.isArray(unit.lessons) && unit.lessons.length) {
-                const vocabularyById = new Map(CourseData.levels.flatMap(level => level.units).flatMap(entry => entry.vocab || []).map(word => [word.id, word]));
-                const authoredLessons = unit.lessons.map((lesson, index) => {
+                return unit.lessons.map((lesson, index) => {
                     const lessonVocab = (lesson.vocabIds || []).map(id => vocabularyById.get(id)).filter(Boolean);
                     const reviewVocab = (lesson.reviewVocabIds || []).map(id => vocabularyById.get(id)).filter(Boolean);
-                    return {
-                        index,
-                        title: lesson.title || 'Lección ' + (index + 1),
-                        newVocab: lessonVocab,
-                        reviewVocab,
-                        vocab: [...reviewVocab, ...lessonVocab],
+                    return { index, title: lesson.title || 'Lección ' + (index + 1), newVocab: lessonVocab,
+                        reviewVocab, vocab: [...reviewVocab, ...lessonVocab],
                         grammar: [lesson.objective, lesson.grammar].filter(Boolean).join(' '),
-                        exercises: Array.isArray(lesson.exercises) ? lesson.exercises : []
-                    };
-                });
-                return activeRecallTarget ? appendActiveRecallLessons(unit, authoredLessons, activeRecallTarget) : authoredLessons;
-            }
-            if (unit.custom || !isOfficialA1Unit) {
-                const authoredExercises = unit.exercises || [];
-                const practicedVocabIds = new Set(authoredExercises.map(exercise => exercise.vocabId));
-                const reinforcement = unit.vocab.filter(word => !practicedVocabIds.has(word.id)).flatMap((word, index) => {
-                    const distractors = unit.vocab.filter(other => other.id !== word.id).map(other => other.esp)
-                        .filter((meaning, i, all) => meaning !== word.esp && all.indexOf(meaning) === i).slice(0, 3);
-                    const options = shuffleArray([word.esp, ...distractors]);
-                    const practice = index % 2 === 0
-                        ? { vocabId: word.id, type: 'mc', prompt: '¿Qué significa «' + word.idn + '»?', options, answer: options.indexOf(word.esp), explanation: '«' + word.idn + '» significa «' + word.esp + '».' }
-                        : { vocabId: word.id, type: 'translate_es_id', prompt: 'Traduce al indonesio: «' + word.esp + '»', answer: word.idn, explanation: '«' + word.idn + '» significa «' + word.esp + '».' };
-                    const listening = index % 2 === 0
-                        ? [{ vocabId: word.id, type: 'listen', prompt: 'Escucha y escribe la palabra en indonesio que oyes (significa «' + word.esp + '»).', answer: word.idn, explanation: 'La palabra es «' + word.idn + '» («' + word.esp + '»).' }]
-                        : [];
-                    return [practice, ...listening];
-                });
-                return [{
-                    index: 0, title: 'Lección única', newVocab: unit.vocab, reviewVocab: [],
-                    vocab: unit.vocab, grammar: unit.grammar, exercises: [...authoredExercises, ...reinforcement]
-                }];
-            }
-            const lessonCount = Math.min(5, Math.max(2, Math.ceil(unit.vocab.length / 4)));
-            const chunkSize = Math.ceil(unit.vocab.length / lessonCount);
-            const lessons = [];
-            const assignedAuthoredExercises = new Set();
-            const normalizeLessonText = value => String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase()
-                .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
-            for (let start = 0; start < unit.vocab.length; start += chunkSize) {
-                const newVocab = unit.vocab.slice(start, start + chunkSize);
-                const reviewVocab = unit.vocab.slice(0, start);
-                const learnedVocab = unit.vocab.slice(0, start + newVocab.length);
-                const meanings = [...new Set(learnedVocab.map(word => String(word.esp || '').trim()).filter(Boolean))];
-                const exercises = [];
-                newVocab.forEach((word, index) => {
-                    const distractors = meanings.filter(meaning => meaning !== word.esp).slice(0, 3);
-                    const options = distractors.slice();
-                    const answer = index % (options.length + 1);
-                    options.splice(answer, 0, word.esp);
-                    exercises.push({
-                        vocabId: word.id, type: 'mc', generated: true,
-                        prompt: '¿Qué significa «' + word.idn + '»?',
-                        options, answer,
-                        explanation: '«' + word.idn + '» significa «' + word.esp + '».'
-                    });
-                    if (index % 2 === 0) {
-                        exercises.push({
-                            vocabId: word.id, type: 'listen', generated: true,
-                            prompt: 'Escucha y escribe la palabra en indonesio',
-                            answer: word.idn,
-                            explanation: 'La palabra es «' + word.idn + '» («' + word.esp + '»).'
-                        });
-                    } else {
-                        exercises.push({
-                            vocabId: word.id, type: 'translate_es_id', generated: true,
-                            prompt: 'Traduce al indonesio: «' + word.esp + '»',
-                            answer: word.idn,
-                            explanation: '«' + word.idn + '» significa «' + word.esp + '».'
-                        });
-                    }
-                });
-                reviewVocab.forEach((word, index) => {
-                    if (index % 2 === 0) {
-                        const distractors = meanings.filter(meaning => meaning !== word.esp).slice(0, 3);
-                        const options = distractors.slice();
-                        const answer = index % (options.length + 1);
-                        options.splice(answer, 0, word.esp);
-                        exercises.push({
-                            vocabId: word.id, type: 'mc', generated: true,
-                            prompt: 'Repaso: ¿qué significa «' + word.idn + '»?',
-                            options, answer,
-                            explanation: '«' + word.idn + '» significa «' + word.esp + '».'
-                        });
-                    } else {
-                        exercises.push({
-                            vocabId: word.id, type: 'listen', generated: true,
-                            prompt: 'Repaso: escucha y escribe la palabra en indonesio',
-                            answer: word.idn,
-                            explanation: 'La palabra es «' + word.idn + '» («' + word.esp + '»).'
-                        });
-                    }
-                });
-                const learnedIds = new Set(learnedVocab.map(word => word.id));
-                const a1 = CourseData.levels.find(level => level.id === 'A1');
-                const unitIndex = a1 ? a1.units.findIndex(entry => entry.id === unit.id) : -1;
-                const previouslyTaught = unitIndex > 0 ? a1.units.slice(0, unitIndex).flatMap(entry => entry.vocab || []) : [];
-                const knownTerms = new Set([...previouslyTaught, ...learnedVocab].map(word => normalizeLessonText(word.idn)));
-                const knownTokens = new Set([...knownTerms].flatMap(term => term.split(' ')));
-                const futureVocab = [
-                    ...unit.vocab.slice(learnedVocab.length),
-                    ...(unitIndex >= 0 ? a1.units.slice(unitIndex + 1).flatMap(entry => entry.vocab || []) : [])
-                ];
-                const futureTerms = futureVocab.map(word => normalizeLessonText(word.idn))
-                    .filter(term => term.length > 1 && !knownTerms.has(term) && !term.split(' ').every(token => knownTokens.has(token)));
-                (unit.exercises || []).forEach((exercise, exerciseIndex) => {
-                    if (assignedAuthoredExercises.has(exerciseIndex) || !learnedIds.has(exercise.vocabId)) return;
-                    const authoredText = normalizeLessonText([
-                        exercise.prompt, exercise.audioText, exercise.answer, exercise.explanation,
-                        ...(exercise.options || []), ...(exercise.words || []), ...(exercise.correctOrder || [])
-                    ].filter(Boolean).join(' '));
-                    const introducesFutureWord = futureTerms.some(term => (' ' + authoredText + ' ').includes(' ' + term + ' '));
-                    if (introducesFutureWord) return;
-                    exercises.push({ ...exercise, authored: true });
-                    assignedAuthoredExercises.add(exerciseIndex);
-                });
-                const lessonIndex = lessons.length;
-                const lessonPlan = Array.isArray(unit.lessonPlans) ? unit.lessonPlans[lessonIndex] : null;
-                lessons.push({
-                    index: lessonIndex,
-                    title: lessonPlan?.title || 'Lección ' + (lessonIndex + 1),
-                    newVocab, reviewVocab, vocab: learnedVocab,
-                    grammar: lessonPlan
-                        ? [lessonPlan.objective, lessonPlan.grammar].filter(Boolean).join(' ')
-                        : unit.grammar,
-                    exercises
+                        exercises: Array.isArray(lesson.exercises) ? lesson.exercises : [] };
                 });
             }
-            return activeRecallTarget ? appendActiveRecallLessons(unit, lessons, activeRecallTarget) : lessons;
+            const language = LanguageManager.getActiveLanguage();
+            const locale = LanguageManager.getLocale(language) || 'und';
+            const adapted = unit.vocab.map(word => ({ word, vocabulary: CurriculumLoader.adaptVocabulary(word, language) }))
+                .filter(entry => entry.vocabulary && entry.vocabulary.text && entry.vocabulary.translation);
+            const authoredExercises = Array.isArray(unit.exercises) ? unit.exercises.slice() : [];
+            const practiced = new Set(authoredExercises.map(exercise => exercise.vocabId));
+            const reinforcement = adapted.filter(entry => !practiced.has(entry.word.id)).map((entry, index) => {
+                const target = entry.vocabulary.text, translation = entry.vocabulary.translation;
+                if (index % 2 === 0) {
+                    const meanings = [...new Set(adapted.map(item => item.vocabulary.translation).filter(value => value !== translation))].slice(0, 3);
+                    const options = shuffleArray([translation, ...meanings]);
+                    return { vocabId: entry.word.id, type: 'mc', generated: true,
+                        prompt: '¿Qué significa «' + target + '»?', options, answer: options.indexOf(translation),
+                        explanation: '«' + target + '» significa «' + translation + '».' };
+                }
+                return { vocabId: entry.word.id, type: 'fill', generated: true,
+                    prompt: 'Traduce al idioma objetivo: «' + translation + '»', answer: target, answerLocale: locale,
+                    explanation: 'La respuesta es «' + target + '» («' + translation + '»).' };
+            });
+            return [{ index: 0, title: 'Lección única', newVocab: unit.vocab, reviewVocab: [],
+                vocab: unit.vocab, grammar: unit.grammar || '', exercises: [...authoredExercises, ...reinforcement] }];
         }
 
         function unitLessonProgressKey(unitId, lessonIndex) {
@@ -1742,18 +1591,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                             <button class="btn" type="button" onclick="LessonEngine.checkTranslate()">Comprobar</button>
                         </div>
                     `;
-                } else if (ex.type === 'translate_es_id') {
-                    const tapPrompt = window.parseTapTranslationPrompt(ex.prompt, 'es');
-                    container.innerHTML = `
-                        <div>
-                            <h3>${App.escapeHtml(tapPrompt.label)}</h3>
-                            ${window.renderTapTranslationSentence(tapPrompt.phrase, 'es')}
-                            <input type="text" id="textAnswer" class="input-field" autocomplete="off" lang="${App.escapeHtml(ex.targetLocale || 'und')}" placeholder="Escribe en el idioma objetivo..." style="margin-top:20px;">
-                        </div>
-                        <div id="actionArea">
-                            <button class="btn" onclick="LessonEngine.checkTranslate()">Comprobar</button>
-                        </div>
-                    `;
                 } else if (ex.type === 'listen') {
                     container.innerHTML = `
                         <div>
@@ -1917,8 +1754,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const ex = this.queue[this.stepIndex];
                 const originalText = document.getElementById('textAnswer').value || '';
                 const result = WrittenResponse.compare(originalText, ex);
-                const direction = ex.direction || (ex.type === 'translate_es_id' ? 'es→id' :
-                    ex.type === 'translate_id_es' ? 'id→es' : ex.type === 'fill' ? 'id→id (completar)' : 'id→id (dictado)');
+                const direction = ex.direction || (ex.type === 'fill' ? 'es→idioma objetivo' : '');
                 const unit = this.currentUnit || {};
                 const lesson = this.currentLesson || {};
                 const logEntry = {
@@ -2127,11 +1963,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         };
 
         /* 5b. LECCIONES GENERADAS CON IA */
-        const CustomLessons = { units: [], pos: 0 };
-        function getLevels() {
-            const extra = CustomLessons.units.length ? [{ id: 'IA', title: '✨ Mis lecciones (IA)', units: CustomLessons.units }] : [];
-            return [...extra, ...CourseData.levels];
-        }
+        function getLevels() { return CourseData.levels; }
         // A2 is available in beta independently of A1 completion; linguistic certification remains pending.
         const A2_RELEASE_ENABLED = true;
         function isA1Complete(completedUnits) {
@@ -2237,8 +2069,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.studyActivity = StudyActivity.normalize(await DB.get('settings', 'studyActivity'), new Date());
                 DB.set('settings', 'studyActivity', this.studyActivity).catch(err => console.error('No se pudo inicializar la actividad diaria:', err));
                 this.apiKey = (await DB.get('settings', 'geminiApiKey')) || '';
-                CustomLessons.units = (await DB.get('settings', 'customUnits')) || [];
-                CustomLessons.pos = (await DB.get('settings', 'syllabusPos')) || 0;
                 try { if (localStorage.getItem('bs_dark') === '1') document.body.classList.add('dark-mode'); } catch (e) {}
                 try {
                     if (navigator.storage && typeof navigator.storage.persist === 'function') {
@@ -2351,7 +2181,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.updateStorageStatus();
             },
             updateStorageStatus() {
-                return window.StorageStatusView.render(document, CustomLessons.units.length);
+                return window.StorageStatusView.render(document, 0);
             },
             toggleTheme() { document.body.classList.toggle('dark-mode'); try { localStorage.setItem('bs_dark', document.body.classList.contains('dark-mode') ? '1' : '0'); } catch (e) {} },
             syncNavigationPills() {
@@ -3236,15 +3066,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     let responseText = "Modo Tutor Local: ";
                     const lower = text.toLowerCase();
                     const activeLanguage = LanguageManager.getActiveLanguage();
-                    if (activeLanguage !== 'id') {
-                        responseText += "El modo local todavía no tiene explicaciones específicas para " + STUDY_LANGUAGE_LABEL + ". Consulta el Diccionario o configura la API para respuestas sobre este curso.";
-                    } else if (lower.includes('tidak') || lower.includes('bukan')) {
-                        responseText += "Usa 'tidak' para verbos/adjetivos (tidak makan) y 'bukan' para sustantivos (bukan air).";
-                    } else if (lower.includes('pagi')) {
-                        responseText += "'Selamat pagi' significa buenos días por la mañana.";
-                    } else {
-                        responseText += "Consulta la sección Diccionario o ingresa tu clave API en ajustes para consultas avanzadas con IA.";
-                    }
+                    responseText += "El modo local todavía no tiene explicaciones específicas para " + STUDY_LANGUAGE_LABEL + ". Consulta el Diccionario o configura la API para respuestas sobre este curso.";
                     aiDiv.innerText = responseText;
                     box.appendChild(aiDiv);
                     box.scrollTop = box.scrollHeight;
@@ -3276,8 +3098,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const data = {
                     version: 3,
                     language: LanguageManager.getActiveLanguage(),
-                    customUnits: CustomLessons.units,
-                    syllabusPos: CustomLessons.pos,
+                    customUnits: [],
+                    syllabusPos: 0,
                     xp: this.xp,
                     completedUnits: this.completedUnits,
                     completedLessons: this.completedLessons,
@@ -3310,48 +3132,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const completedLessons = parsed.completedLessons === undefined ? [] : parsed.completedLessons;
                 if (!Array.isArray(completedLessons) || completedLessons.length > 1000 || completedLessons.some(id => !validText(id, 120)) || new Set(completedLessons).size !== completedLessons.length) fail();
                 const customRaw = parsed.customUnits === undefined ? [] : parsed.customUnits;
-                if (!Array.isArray(customRaw) || customRaw.length > 100) fail();
-                const seenUnitIds = new Set(), seenVocabIds = new Set();
-                const customUnits = customRaw.map(unit => {
-                    if (!isObject(unit) || !validText(unit.id, 100) || !/^ai_[a-z0-9_-]{1,80}$/i.test(unit.id) ||
-                        seenUnitIds.has(unit.id) || !validText(unit.title, 160) ||
-                        typeof unit.desc !== 'string' || unit.desc.length > 1000 ||
-                        typeof unit.grammar !== 'string' || unit.grammar.length > 2000 ||
-                        !Array.isArray(unit.vocab) || unit.vocab.length < 3 || unit.vocab.length > 40 ||
-                        !Array.isArray(unit.exercises) || unit.exercises.length < 1 || unit.exercises.length > 100) fail();
-                    seenUnitIds.add(unit.id);
-                    const vocab = unit.vocab.map(word => {
-                        if (!word || typeof word !== 'object' || Array.isArray(word) ||
-                            typeof word.id !== 'string' || !word.id.startsWith(unit.id + '_v') ||
-                            seenVocabIds.has(word.id) || !validText(word.idn, 120) ||
-                            !validText(word.esp, 250) || !validText(word.ex, 300) || !validText(word.exEsp, 300)) fail();
-                        seenVocabIds.add(word.id);
-                        return { id: word.id, idn: word.idn, esp: word.esp, ex: word.ex, exEsp: word.exEsp };
-                    });
-                    const vocabIds = new Set(vocab.map(word => word.id));
-                    const exercises = unit.exercises.map(ex => {
-                        if (!isObject(ex) || !vocabIds.has(ex.vocabId) ||
-                            !['mc', 'translate_es_id', 'listen', 'order'].includes(ex.type) ||
-                            !validText(ex.prompt, 500) || typeof ex.explanation !== 'string' || ex.explanation.length > 1000) fail();
-                        const base = { vocabId: ex.vocabId, type: ex.type, prompt: ex.prompt, explanation: ex.explanation };
-                        if (ex.type === 'mc') {
-                            if (!Array.isArray(ex.options) || ex.options.length < 2 || ex.options.length > 4 ||
-                                ex.options.some(option => !validText(option, 200)) ||
-                                !Number.isInteger(ex.answer) || ex.answer < 0 || ex.answer >= ex.options.length) fail();
-                            return { ...base, options: ex.options.slice(), answer: ex.answer };
-                        }
-                        if (ex.type === 'translate_es_id' || ex.type === 'listen') {
-                            if (!validText(ex.answer, 300)) fail();
-                            return { ...base, answer: ex.answer };
-                        }
-                        if (!Array.isArray(ex.words) || !Array.isArray(ex.correctOrder) ||
-                            ex.words.length < 2 || ex.words.length > 8 || ex.words.some(word => !validText(word, 100)) ||
-                            ex.correctOrder.length !== ex.words.length || ex.correctOrder.some(word => !validText(word, 100)) ||
-                            JSON.stringify([...ex.words].sort()) !== JSON.stringify([...ex.correctOrder].sort())) fail();
-                        return { ...base, words: ex.words.slice(), correctOrder: ex.correctOrder.slice() };
-                    });
-                    return { id: unit.id, custom: true, title: unit.title, desc: unit.desc, grammar: unit.grammar, vocab, exercises };
-                });
+                if (!Array.isArray(customRaw) || customRaw.length !== 0) {
+                    throw new Error('Las lecciones personalizadas de versiones anteriores ya no se pueden restaurar.');
+                }
+                const customUnits = [];
                 const knownIds = new Set([
                     ...CourseData.levels.flatMap(level => level.units.flatMap(unit => unit.vocab || []).map(word => word.id)),
                     ...customUnits.flatMap(unit => unit.vocab.map(word => word.id)),
@@ -3411,8 +3195,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                         this.completedUnits = backup.completedUnits;
                         this.completedLessons = backup.completedLessons || [];
                         this.studyActivity = backup.studyActivity;
-                        CustomLessons.units = backup.customUnits;
-                        CustomLessons.pos = backup.syllabusPos;
                         alert('Progreso restaurado con éxito.');
                         location.reload();
                     } catch (err) {

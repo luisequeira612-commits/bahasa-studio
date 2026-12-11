@@ -384,8 +384,17 @@ self.addEventListener('activate', (e) => {
         } catch (_) {
             // Activation must remain available even if storage migration fails.
         }
-        // Start the new voice library with an empty cache; never reuse old Piper clips.
+        // Remove only per-language audio caches whose language is no longer supported.
+        // Keep every retained language cache intact; this also reclaims retired Indonesian audio.
         try {
+            const audioCachePrefix = AUDIO_CACHE_NAME + '-';
+            const cacheNames = await caches.keys();
+            for (const name of cacheNames) {
+                if (!name.startsWith(audioCachePrefix)) continue;
+                const language = name.slice(audioCachePrefix.length);
+                if (!AUDIO_LANGUAGES.has(language)) await caches.delete(name);
+            }
+            // Start the new voice library without reusing old unnamespaced Piper caches.
             await caches.delete(AUDIO_CACHE_NAME);
             await caches.delete('guardi-audio-v1');
         } catch (_) {

@@ -15,7 +15,8 @@ const Namespace = sandbox.window.ProgressNamespace;
 
 test('progress namespace derives its supported codes from the central language catalog', () => {
     const catalogCodes = sandbox.window.LanguageManager.list().map(({ code }) => code);
-    assert.equal(Namespace.supportedLanguages.join(','), catalogCodes.join(','));
+    assert.equal(Namespace.supportedLanguages.join(','), [...catalogCodes, 'id'].join(','));
+    assert.equal(catalogCodes.includes('id'), false, 'legacy Indonesian is not part of the selectable catalog');
     assert.equal(Object.isFrozen(Namespace.supportedLanguages), true);
 });
 

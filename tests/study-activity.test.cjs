@@ -83,7 +83,7 @@ test('exercise types map to explicit practice skills', () => {
   assert.equal(StudyActivity.skillForExercise('mc'), 'recognition');
   assert.equal(StudyActivity.skillForExercise('mc', true), 'listening');
   assert.equal(StudyActivity.skillForExercise('match'), 'recognition');
-  assert.equal(StudyActivity.skillForExercise('translate_es_id'), 'translation');
+  assert.equal(StudyActivity.skillForExercise('translate_es_id'), null);
   assert.equal(StudyActivity.skillForExercise('translate_es_target'), 'translation');
   assert.equal(StudyActivity.skillForExercise('listen'), 'listening');
   assert.equal(StudyActivity.skillForExercise('mc', false), 'recognition');

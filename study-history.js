@@ -1,21 +1,19 @@
 (function (root) {
     'use strict';
 
-    const STORAGE_KEY = 'bahasaStudioStudyHistoryV1';
     const STORAGE_PREFIX = 'guardi_study_history_';
     const MAX_DAYS = 30;
     const SKILLS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
 
     function activeLanguage(language) {
-        const code = language || (root.LanguageManager && root.LanguageManager.getActiveLanguage()) || 'id';
+        const code = language || (root.LanguageManager && root.LanguageManager.getActiveLanguage()) || 'pt-BR';
         if (root.LanguageManager && root.LanguageManager.isSupported(code)) return code;
-        return 'id';
+        return 'pt-BR';
     }
 
     function storageKey(language) {
         const code = activeLanguage(language);
-        // Keep the original unprefixed Indonesian key so existing history is not lost.
-        return code === 'id' ? STORAGE_KEY : STORAGE_PREFIX + code;
+        return STORAGE_PREFIX + code;
     }
 
     function dateKey(value) {

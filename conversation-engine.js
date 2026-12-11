@@ -661,11 +661,11 @@
             const manager = window.LanguageManager;
             const activeCode = manager && typeof manager.getActiveLanguage === 'function'
                 ? manager.getActiveLanguage()
-                : 'id';
+                : 'pt-BR';
             const language = manager && typeof manager.getLanguage === 'function'
                 ? manager.getLanguage(activeCode)
                 : null;
-            const locale = language && language.locale || 'id-ID';
+            const locale = language && language.locale || 'pt-BR';
             const languageName = language && language.name || 'el idioma del curso';
             recognition.lang = locale;
             recognition.continuous = false;

@@ -10,16 +10,16 @@ window.AudioEngine = {
     rate: 1,
     getLanguageConfig() {
         const manager = window.LanguageManager;
-        const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'id';
+        const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-        return config || { code: 'id', locale: 'id-ID', name: 'idioma del curso', audioPath: './audio/id/' };
+        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/' };
     },
     matchesActiveLanguage(voice) {
         const language = this.getLanguageConfig();
         const voiceLocale = String(voice && voice.lang || '').toLowerCase();
         const fallbackLocales = Array.isArray(language.voiceFallbackLocales) ? language.voiceFallbackLocales : [];
         if (fallbackLocales.length) return [language.locale, ...fallbackLocales].some(locale => String(locale).toLowerCase() === voiceLocale);
-        const languageTag = String(language.locale || 'id-ID').toLowerCase().split('-')[0];
+        const languageTag = String(language.locale || 'pt-BR').toLowerCase().split('-')[0];
         return voiceLocale.split('-')[0] === languageTag;
     },
     voicePriority(voice) {

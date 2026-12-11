@@ -4,10 +4,6 @@
 
     /** @type {readonly GuardiCefrLevel[]} */
     const LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2']);
-    /** @type {Readonly<Record<string, Partial<Record<GuardiCefrLevel, string>>>>} */
-    const LEGACY_EXPORTS = Object.freeze({
-        id: Object.freeze({ A1: 'BAHASA_CURRICULUM_A1', A2: 'BAHASA_CURRICULUM_A2' })
-    });
     const loaded = new Map();
 
     /** @param {string} level @returns {level is GuardiCefrLevel} */
@@ -23,7 +19,7 @@
         if (!config || !manager.isAvailable(language) || !isLevel(normalizedLevel)) return null;
         const path = config.curriculum && config.curriculum[normalizedLevel];
         if (!path) return null;
-        return Object.freeze({ language, level: normalizedLevel, path, exportName: LEGACY_EXPORTS[language] && LEGACY_EXPORTS[language][normalizedLevel] || null });
+        return Object.freeze({ language, level: normalizedLevel, path, exportName: null });
     }
 
     /** @param {string} language @param {string} level @returns {GuardiContentDescriptor | null} */
@@ -298,19 +294,14 @@
     }
 
 
-    // Read-only common view for legacy and language-neutral vocabulary records.
-    // Indonesian's historical "idn" field is isolated here; new courses use "target".
+    // Read-only common view for language-neutral vocabulary records.
     /** @param {Record<string, unknown> | null} word @param {string} language @returns {GuardiAdaptedVocabulary | null} */
     function adaptVocabulary(word, language) {
         const manager = root.LanguageManager;
         if (!manager || typeof manager.isSupported !== 'function' || !manager.isSupported(language)) return null;
         if (!word || typeof word !== 'object' || Array.isArray(word)) return null;
 
-        const text = typeof word.target === 'string'
-            ? word.target
-            : language === 'id' && typeof word.idn === 'string'
-                ? word.idn
-                : null;
+        const text = typeof word.target === 'string' ? word.target : null;
         const adapted = {
             id: typeof word.id === 'string' ? word.id : null,
             text,
@@ -364,7 +355,7 @@
             ? exercise.answerLanguage
             : exercise.type === 'translate_id_es'
                 ? 'es'
-                : typeof exercise.type === 'string' && ['fill', 'translate_es_id', 'translate_es_target', 'listen', 'write', 'order'].includes(exercise.type)
+                : typeof exercise.type === 'string' && ['fill', 'translate_es_target', 'listen', 'write', 'order'].includes(exercise.type)
                     ? language
                     : null;
         if (answerLanguage) {

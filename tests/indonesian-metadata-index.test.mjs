@@ -150,7 +150,7 @@ test('splits metadata into synchronous ID and lazy vocabulary/translation assets
     ] }] }
   ]);
   const assets = buildIndonesianMetadataAssets(index);
-  assert.match(assets.vocabularyIdsScript, /^window\\.INDONESIAN_VOCABULARY_IDS = Object\\.freeze\\(/);
+  assert.ok(assets.vocabularyIdsScript.startsWith('window.INDONESIAN_VOCABULARY_IDS = Object.freeze('));
   const sandbox = { window: {} };
   vm.runInNewContext(assets.vocabularyIdsScript, sandbox);
   assert.deepEqual(Array.from(sandbox.window.INDONESIAN_VOCABULARY_IDS), ['v1', 'v2']);

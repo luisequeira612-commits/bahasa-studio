@@ -91,7 +91,7 @@ test('hashText coincide con el SHA-1 de export-audio-manifest y normaliza espaci
 test('reproduce el MP3 incluido aunque el dispositivo no tenga voz portuguesa', () => {
     const setup = createEngine();
     setup.engine.speak('Olá!');
-    const expected = crypto.createHash('sha1').update('halo!', 'utf8').digest('hex').slice(0, 12);
+    const expected = crypto.createHash('sha1').update('olá!', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio.length, 1);
     assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
     assert.equal(setup.createdAudio[0].playCalls, 1);

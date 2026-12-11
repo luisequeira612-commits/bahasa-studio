@@ -67,3 +67,24 @@ Repository: `luisequeira612-commits/bahasa-studio`
 - Reused vocabulary IDs are deduplicated when their Indonesian headword agrees after Unicode normalization and case folding. Capitalization variants, level-specific Spanish translations, and example pairs are retained as explicit level/unit variants; aliases and additional metadata are merged without discarding array shape. A genuinely different Indonesian headword for the same ID fails the build instead of silently choosing one.
 - Behavior tests cover ID preservation, repeated B1/B2 references, alias/example/extra-metadata retention, both exercise locations, conflicting-ID rejection, the B2 U60 boundary, and a build from the complete canonical A1–B2 source. The test is included in `quality:tests`.
 - This is a preparation step only: the generated JSON is not yet loaded by the app, no runtime consumer has been migrated, and no initial-payload reduction is claimed. The next step is to run the builder against the full canonical data, record real counts/bytes, and compare the output against the existing extraction fingerprints before defining consumer adapters.
+
+
+## Metadata-index preparation integrated — 2026-12-10
+
+- PR #1300 is merged in main (squash commit `7a378b856646031cec60be2aab7daa33f77d0258`).
+- Builder: `scripts/build-indonesian-metadata-index.mjs`; command: `npm run curriculum:id-metadata-index`; focused tests: `tests/indonesian-metadata-index.test.mjs`.
+- The index is generated from canonical A1/A2 standalone scripts and B1/B2 inline extractors. It is not loaded by the app yet. No initial-payload reduction is delivered by this preparation PR.
+- Reused IDs preserve case variants, level/unit-specific Spanish translations and examples. Alias arrays and additional metadata are retained. Truly conflicting Indonesian headwords fail closed.
+- CI on the exact PR HEAD passed JavaScript type checks and the complete regression workflow, including offline quality reports and browser tests.
+
+## Next runtime migration — required order
+
+1. Execute the builder reproducibly and record total JSON bytes, vocabulary count, translation-candidate count and per-level/unit coverage. Compare canonical IDs and existing extraction fingerprints.
+2. Define a small metadata lookup API that can resolve a vocabulary ID synchronously without loading lesson blocks. It must expose canonical IDs, display text/translation variants, aliases and level/unit references; preserve the current first-authored display behavior unless a caller explicitly requests a level-specific variant.
+3. Migrate backup validation first: valid B1/B2 SRS IDs must not be discarded when those levels are unloaded. Keep `validateBackup()` synchronous unless a separate versioned async restore contract is designed.
+4. Migrate SRS due-item/session lookup and dictionary vocabulary lookup against the metadata API. Confirm that B2 vocabulary remains resolvable even when its exercise blocks are absent.
+5. Migrate tap translation: use metadata vocabulary for single-word candidates and indexed `translate_es_id` candidates for phrase fallback; preserve the current B2 U1–U60 boundary and Spanish prompt parser semantics.
+6. Only after all consumer tests pass, replace inline B1/B2 data with lightweight descriptors and external manifest/block files. Keep the pinned B1/B2 SHA-256 and compare canonical source after removing only derived `unitNumber`.
+7. Keep manifests/blocks out of app-shell precache. Verify successful online caching and reopening a previously visited block offline. Do not modify `AUDIO_CACHE_NAME=guardi-audio-v2`.
+
+**Non-negotiable:** do not delete the inline B1/B2 source while any synchronous consumer can still mistake an unloaded descriptor for a complete curriculum. The metadata JSON is a preparation artifact, not a substitute for the full lesson curriculum.

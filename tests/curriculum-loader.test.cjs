@@ -12,7 +12,7 @@ const loaderSource = fs.readFileSync(path.join(__dirname, '..', 'curriculum-load
 function createLoader() {
     const window = {
         document: { documentElement: { lang: 'es' } },
-        localStorage: { getItem() { return 'id'; }, setItem() {} },
+        localStorage: { getItem() { return 'pt-BR'; }, setItem() {} },
         BAHASA_CURRICULUM_A1: { id: 'A1', units: [{ id: 'a1_u1' }] },
         BAHASA_CURRICULUM_A2: { id: 'A2', units: [{ id: 'a2_u1' }] }
     };
@@ -22,26 +22,22 @@ function createLoader() {
     return window.CurriculumLoader;
 }
 
-test('resolves only explicitly registered legacy Indonesian curriculum files', () => {
+test('does not resolve retired Indonesian curriculum files and resolves retained languages', () => {
     const loader = createLoader();
-    assert.deepEqual(JSON.parse(JSON.stringify(loader.resolve('id', 'A1'))), {
-        language: 'id', level: 'A1', path: './curriculum-a1.js', exportName: 'BAHASA_CURRICULUM_A1'
-    });
+    assert.equal(loader.resolve('id', 'A1'), null);
     assert.deepEqual(JSON.parse(JSON.stringify(loader.resolve('pt-BR', 'B2'))), {
         language: 'pt-BR', level: 'B2', path: './languages/pt-BR/curriculum/b2/index.js', exportName: null
     });
     assert.equal(loader.resolve('../id', 'A1'), null);
-    assert.equal(loader.resolve('id', 'C1'), null);
+    assert.equal(loader.resolve('pt-BR', 'C1'), null);
 });
 
-test('returns already loaded Indonesian curriculum without network or script injection', async () => {
+test('rejects retired Indonesian curriculum requests instead of falling back to another language', async () => {
     const loader = createLoader();
-    const curriculum = await loader.load('id', 'A1');
-    assert.equal(curriculum.id, 'A1');
-    assert.equal(curriculum.units[0].id, 'a1_u1');
+    await assert.rejects(loader.load('id', 'A1'), error => String(error).includes('no está disponible'));
 });
 
-test('rejects unavailable future language curricula instead of falling back to Indonesian silently', async () => {
+test('rejects unavailable future language curricula instead of falling back to Portuguese silently', async () => {
     const loader = createLoader();
     await assert.rejects(loader.load('de', 'A1'), error => String(error).includes('no está disponible'));
 });

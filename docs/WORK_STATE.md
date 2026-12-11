@@ -15,15 +15,15 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - Quitados clips, modelo de voz, muestras antiguas, manifiestos y cachés legacy de indonesio. El Service Worker ya no precarga esos recursos.
 - Retirados el panel, temario y código del generador de lecciones con IA; también desapareció el runtime de lecciones personalizadas exclusivo del curso antiguo. El motor de ejercicios y los repasos de fallback ahora usan vocabulario adaptado por idioma (`target`/traducción), con tipos genéricos `mc` y `fill`; no queda lógica activa `idn`/`translate_es_id`.
 - Los ejemplos de escritura se sustituyeron por portugués; la práctica independiente solo está habilitada para pt-BR hasta disponer de prompts localizados para otros idiomas.
-- Las herramientas de auditoría, contrato por unidad y cola editorial ahora leen los currículos publicados de PT-BR mediante `loadAuthoredLessonLevels`. Se retiraron los extractores inline B1/B2 y el workflow diagnóstico de audio que dependían del currículo indonesio. Los archivos históricos restantes no están conectados al runtime.
+- Las herramientas de auditoría, contrato por unidad y cola editorial leen currículos PT-BR mediante `loadAuthoredLessonLevels`. El detector de ambigüedad semántica también se migró a `target`/`esp`; se retiraron el detector de prerrequisitos gramaticales y la sincronía de trackers, ambos ligados al currículo indonesio. `validate-curriculum` ya no acepta manifiestos raíz legacy. Se retiraron los extractores inline B1/B2 y el workflow diagnóstico de audio. Se eliminaron los archivos raíz `curriculum-a1.js` y `curriculum-a2.js`, sus pruebas antiguas y la última rama `CustomLessons` del renderizador. `study-activity.js` ya no reconoce `translate_es_id`. Los CSV de auditoría léxica antiguos se conservan solo como documentación histórica; su script de sincronía salió de CI y no participan en runtime.
 - README.md y docs/AUDIO.md están sincronizados. MEMORY.md y este documento reflejan la decisión actual.
 
 ## Medición
-- index.html: 225.150 bytes frente a 1.947.906 en main; reducción de 1.722.756 bytes (88,4 %).
+- index.html: 224.835 bytes frente a 1.933.106 en main; reducción de 1.708.271 bytes (88,4 %).
 - audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819; reducción de 79,3 %.
 - Se eliminaron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz asociado y 30 muestras antiguas.
 - Manifiesto restante: 16.575 entradas: EN 7.175, FR 3.595, IT 3.195 y PT-BR 2.610. Comparación por ID confirma que no se perdió ninguna entrada de esos cuatro idiomas.
-- Shell cache del Service Worker: bahasa-studio-v3.8.179.
+- Shell cache del Service Worker: bahasa-studio-v3.8.180. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
 
 ## Compatibilidad que debe preservarse
 - IndexedDB continúa en v1; no se cambió ningún store ni esquema.
@@ -32,14 +32,14 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 
 ## Verificación pendiente
 - Se detectó una diferencia previa entre el exportador de textos curriculares y el manifiesto runtime publicado para los idiomas conservados. No se regeneraron clips ni se alteraron sus manifiestos en esta PR; el desfase debe auditarse como tarea independiente antes de cualquier nueva generación de audio. La prueba de esta retirada valida el catálogo y la estructura de ambos manifiestos, sin confundir ese desfase editorial/audio con la eliminación de `id`.
-- La PR sigue draft. En HEADs anteriores, type checks, audio batch safety y offline quality reports pasaron; Regression #48745856869 detectó desfase previo entre el exportador de currículo y el manifiesto runtime publicado. La prueba se ajustó para separar ese seguimiento del retiro de idioma. El HEAD `3b6586b125a8be3390c3857b9a1010c8353127ef` tiene Regression #48747107631, type checks y offline quality reports en ejecución; audio batch safety pasó.
+- La PR sigue draft y sin fusionar. Se detectó un desfase previo entre el exportador curricular y el manifiesto runtime de audio de idiomas conservados; no se regeneraron clips ni se alteraron sus manifiestos. El test separa ese seguimiento de esta retirada. El HEAD actual `914e5dd1d09a4c8b45327cf500d2e4124f377891` requiere una nueva ejecución completa de Regression, type checks, audio batch safety y offline quality reports.
 - Ejecutar Regression, JavaScript type checks, pruebas de audio/manifiesto, offline cache y calidad de cursos al marcarla lista.
 - Corregir cualquier fallo en la misma rama. No fusionar sin aprobación explícita del dueño.
 
 ## Próximos pasos
-1. Terminar Regression #48745856869 y Audio batch safety #48745856861; corregir cualquier fallo en la misma rama.
-2. Confirmar los checks sobre el HEAD final después de la última corrección.
-3. Revisar PR #1309 y presentar el resumen al dueño.
+1. Ejecutar Regression, type checks, audio batch safety y offline quality reports sobre el HEAD `914e5dd1d09a4c8b45327cf500d2e4124f377891`.
+2. Corregir cualquier fallo en la misma rama y repetir los checks.
+3. Presentar el PR #1309 listo para revisión; no fusionar sin aprobación explícita del dueño.
 4. Tratar la incorporación de zh-Hans como una fase independiente, con contenido, audio y licencias verificadas.
 
 ## Histórico supersedido

@@ -87,7 +87,7 @@ test('precarga el selector de idioma para disponibilidad offline', () => {
     assert.ok(worker.assets.includes('./dictionary-view.js'));
 });
 
-test('precarga el manifiesto multilingüe y los inventarios publicados, sin manifiestos legacy de indonesio', () => {
+test('precarga el manifiesto multilingüe y los inventarios publicados, sin manifiestos legacy del idioma retirado', () => {
     const worker = loadInstallHandler(new Set());
     assert.equal(worker.assets.includes('./audio/index.json'), false);
     assert.equal(worker.assets.includes('./audio/metadata.json'), false);
@@ -171,7 +171,7 @@ test('una respuesta 206 no se guarda como archivo completo', async () => {
     };
     vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
 
-    const request = new Request('https://example.test/audio/id/test.mp3');
+    const request = new Request('https://example.test/audio/pt-BR/test.mp3');
     const event = {
         request,
         waitUntil: () => {},

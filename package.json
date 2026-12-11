@@ -18,7 +18,6 @@
     "quality:local": "npm run quality:tests && npm run quality:audit && npm run quality:queue && npm run quality:report",
     "harness": "npx @deepseek-ai/dsh web --no-open",
     "quality:report": "node scripts/build-unified-quality-report.mjs --audit artifacts/curriculum-quality-report.json --editorial artifacts/editorial-review-summary.json --output artifacts/unified-quality-report.json",
-    "quality:deepseek-packet": "node scripts/build-deepseek-review-packet.mjs",
     "quality:batch": "node scripts/build-editorial-review-batches.mjs",
     "quality:ambiguity": "node scripts/detect-semantic-ambiguities.mjs --output artifacts/semantic-ambiguity-candidates.json",
     "curriculum:lesson-inventory": "node scripts/audit-authored-lesson-inventory.mjs",

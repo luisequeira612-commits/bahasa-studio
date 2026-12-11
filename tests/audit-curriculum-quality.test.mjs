@@ -331,7 +331,7 @@ test('warns when a lesson prompt or dialogue contains vocabulary introduced in a
   const issue = report.issues.find((item) => item.code === 'LESSON_TEXT_VOCAB_USED_BEFORE_INTRODUCTION' && item.path.includes('.prompt#quoted'));
   assert.ok(issue);
   assert.match(issue.path, /lessons\[0\]\.exercises\[0\]\.prompt#quoted/);
-  assert.match(issue.message, /ir/);
+  assert.match(issue.message, /viajar/);
 });
 
 test('text vocabulary scan respects exact token boundaries and prior introductions', () => {

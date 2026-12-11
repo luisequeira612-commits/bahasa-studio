@@ -109,14 +109,14 @@ async function main() {
   const entries = await buildAllLanguageManifest();
   let previous = {};
   try { previous = JSON.parse(await readFile(output, 'utf8')); } catch {}
-  const withoutIndonesian = (value) => Object.fromEntries(Object.entries(value || {}).filter(([code]) => code !== 'id'));
+  const withoutRetiredLanguage = (value) => Object.fromEntries(Object.entries(value || {}).filter(([code]) => code !== 'id'));
   const manifest = {
     version: 2,
     engine: 'per-language',
     piper_version: previous.piper_version || '1.8.0',
-    voice_revisions: withoutIndonesian(previous.voice_revisions),
-    voice_configs: withoutIndonesian(previous.voice_configs),
-    languages: withoutIndonesian(previous.languages),
+    voice_revisions: withoutRetiredLanguage(previous.voice_revisions),
+    voice_configs: withoutRetiredLanguage(previous.voice_configs),
+    languages: withoutRetiredLanguage(previous.languages),
     entries: entries.map(({ id, language, locale, text, file }) => ({ id, language, locale, text, file }))
   };
   await mkdir(path.dirname(output), { recursive: true });

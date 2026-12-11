@@ -272,7 +272,8 @@ test('phase four path geometry is collision-free at 360px across levels and zigz
     });
     assert.equal(progress.circumference, '207.35');
     assert.ok(progress.lessonCount >= 2, 'the current unit should have multiple lessons');
-    const expectedOffset = Number(progress.circumference) * (1 - 1 / progress.lessonCount);
+    const expectedPercent = Math.round(100 / progress.lessonCount);
+    const expectedOffset = Number(progress.circumference) * (1 - expectedPercent / 100);
     assert.ok(Math.abs(Number(progress.dashOffset) - expectedOffset) < 0.02,
       'one completed lesson should fill exactly its share of the ring: actual=' + progress.dashOffset + ', expected=' + expectedOffset + ', lessons=' + progress.lessonCount + ', unit=' + progress.fullTitle);
     assert.equal(progress.titleResult.whiteSpace, 'normal');

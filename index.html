@@ -499,7 +499,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         </section>
         <section class="card">
             <h2>Herramientas</h2>
-            <button class="btn btn-outline" type="button" onclick="App.switchView('assessment', this)">📝 Evaluación piloto</button>
             <button class="btn btn-outline" type="button" onclick="App.switchView('settings')">⚙️ Ajustes y datos</button>
             <div class="profile-device-status"><span id="connectionStatus" class="connection-indicator online">Online</span><span id="localLessonsStatus" class="local-lessons-indicator">0 guardadas</span></div>
             <button class="btn btn-outline" type="button" onclick="App.toggleTheme()">🌓 Cambiar tema</button>
@@ -543,18 +542,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <span>Guardadas para repasar:</span>
                 <strong id="statSavedForReview">0</strong>
             </div>
-        </div>
-    </main>
-
-    <!-- EVALUACIÓN DE DOMINIO -->
-    <main id="view-assessment" class="app-view">
-        <button class="btn btn-outline btn-sm" type="button" onclick="App.switchView('profile')">← Perfil</button>
-        <h2>Evaluación piloto de A1</h2>
-        <div class="card">
-            <span class="badge">Prueba piloto</span>
-            <p style="margin:10px 0;">Comprueba algunos contenidos de A1 con preguntas cerradas y tareas de producción en indonesio. Esta prueba es parcial y experimental.</p>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Las respuestas abiertas requieren revisión por un tutor o una persona competente en indonesio. Los umbrales son provisionales y no equivalen a una certificación MCER. La prueba no modifica tu historial de repaso ni tus datos guardados.</p>
-            <a class="btn" href="./assessment.html" style="text-decoration:none;">Abrir evaluación</a>
         </div>
     </main>
 

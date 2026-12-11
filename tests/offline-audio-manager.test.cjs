@@ -99,8 +99,8 @@ test('extracts cached clip IDs only from matching audio paths', () => {
 
 test('resolves audio language membership from LanguageManager instead of a duplicated catalog', () => {
     assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'pt-BR'), 'https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3');
-    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'en'), 'https://example.test/bahasa-studio/audio/id/aaaaaaaaaaaa.mp3');
-    assert.equal(manager.cacheNameForLanguage('en'), 'guardi-audio-v2');
+    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'en'), 'https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3');
+    assert.equal(manager.cacheNameForLanguage('en'), 'guardi-audio-v2-pt-BR');
 });
 
 test('resolves language-specific audio routes, inventory and cache names safely', () => {
@@ -110,7 +110,7 @@ test('resolves language-specific audio routes, inventory and cache names safely'
     assert.equal(manager.cacheNameForLanguage('pt-BR'), 'guardi-audio-v2-pt-BR');
     assert.deepEqual(JSON.parse(JSON.stringify(manager.inventoryUrlsForLanguage('id'))), { manifest: './audio/manifest.json', metadata: './audio/metadata.json' });
     assert.deepEqual(JSON.parse(JSON.stringify(manager.inventoryUrlsForLanguage('pt-BR'))), { manifest: './audio/pt-BR/manifest.json', metadata: './audio/pt-BR/metadata.json' });
-    assert.equal(manager.cacheNameForLanguage('../id'), 'guardi-audio-v2');
+    assert.equal(manager.cacheNameForLanguage('../id'), 'guardi-audio-v2-pt-BR');
 });
 
 test('formats storage values without claiming unknown sizes', () => {

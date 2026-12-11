@@ -188,24 +188,6 @@
                     container.appendChild(placeholder);
                 }
 
-                if (level.id === 'A1' && CustomLessons.units.length) {
-                    const customSection = document.createElement('section');
-                    customSection.className = 'unit-path-section custom-lessons-path';
-                    customSection.innerHTML = '<div class="unit-path-section-banner"><div><h3>Mis lecciones IA</h3><p>Práctica personalizada, separada del currículo oficial</p></div><strong>' + CustomLessons.units.filter(unit => getUnitProgressState({ id: 'IA' }, unit).completed).length + '/' + CustomLessons.units.length + '</strong></div>';
-                    const customList = document.createElement('div');
-                    customList.className = 'custom-unit-list';
-                    CustomLessons.units.forEach((unit, index) => {
-                        const progress = getUnitProgressState({ id: 'IA' }, unit);
-                        const node = document.createElement('button');
-                        node.type = 'button';
-                        node.className = 'custom-unit-open-button';
-                        node.textContent = (progress.completed ? '✓ ' : '') + unit.title;
-                        node.addEventListener('click', event => this.openUnitSheet(unit.id, event.currentTarget));
-                        customList.appendChild(node);
-                    });
-                    customSection.appendChild(customList);
-                    container.appendChild(customSection);
-                }
                 this.populateEmergencyUnitSelect();
                 this.updateJumpToCurrentVisibility();
     };

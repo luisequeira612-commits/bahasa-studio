@@ -193,7 +193,7 @@
 
     async function loadInventory() {
         const manager = window.LanguageManager;
-        const requested = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'id';
+        const requested = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         activeLanguage = languageConfig(requested).code;
         const urls = inventoryUrlsForLanguage(activeLanguage);
         const [manifestResponse, metadataResponse] = await Promise.all([

@@ -1835,3 +1835,16 @@ El usuario señala correctamente que la modularización de vistas no resuelve el
 ## Update 2026-12-10 — Indonesian B1/B2 extraction handoff
 
 PR #1296, #1297 and #1298 are merged. B1/B2 are still inline in `index.html`; extraction and initial-payload reduction are not complete. The verified compatibility blockers, file layout, safe execution order and extraction invariants are documented in [INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md](./INDONESIAN_B1_B2_EXTRACTION_HANDOFF.md). Do not remove inline data until the SRS, progress, dictionary, tap-translation, backup and offline consumers have been migrated and tested.
+
+
+## Microtarea 131 — índice compacto de metadatos integrado (10 dic 2026)
+
+- PR #1300 fue fusionada por squash en `main`: commit `7a378b856646031cec60be2aab7daa33f77d0258`.
+- CI del HEAD exacto `2d5bc72e775827bdaf485382fd34f268d8d2cdc1`: JavaScript type checks SUCCESS; Regression tests SUCCESS. Los dos jobs de regresión (Offline quality reports y test) finalizaron correctamente.
+- Archivos integrados: `scripts/build-indonesian-metadata-index.mjs`, `tests/indonesian-metadata-index.test.mjs`, `package.json` y handoff. No cambió runtime, `index.html`, SRS, diccionario, backups ni Service Worker.
+- El generador produce schema v1 desde A1/A2 externos y B1/B2 inline usando los extractores canónicos. Conserva IDs, aliases, metadata, variantes de capitalización/traducción/ejemplos y candidatos authored `translate_es_id`; rechaza headwords realmente conflictivos. El índice aún no se consume desde la app y no se afirma reducción de payload.
+- Auditoría de consumidores confirmada: `tap-translation.js` usa vocabulario de `getLearningLevels()` y recorre `CourseData.levels` para fallback de frases indonesias; `App.validateBackup()` necesita conocer IDs de todos los niveles; SRS, diccionario, métricas de vocabulario y `buildUnitLessons()` dependen de datos B2 aunque no estén hidratados.
+- La próxima integración no debe conectar el JSON directamente a un consumidor sin definir primero un contrato de lookup por ID y resolución de variantes según nivel/unidad. Mantener adaptadores actuales para A1/A2 y garantizar que una entrada SRS de B2 se pueda validar/resolver sin cargar ejercicios ni bloques curriculares.
+- Próximo orden: (1) medir y registrar conteos/bytes del índice completo en una ejecución reproducible; (2) añadir API/fixture de metadata de vocabulario con pruebas de IDs y variantes; (3) adaptar backup y SRS para lookup síncrono sobre metadata ya disponible; (4) adaptar tap-translation con índice de frases y preservar fallback B2 U1–U60; (5) solo entonces reemplazar B1/B2 inline por descriptores y bloques externos, con baseline SHA-256 intacto.
+
+**Fases actualizadas:** Fase 1 contratos e integridad — completada. Fase 2 loader y selección asíncrona — preparada, falta contrato de nivel ligero para todos los consumidores. Fase 3 índice compacto — builder y tests integrados; consumo runtime pendiente. Fase 4 adaptación SRS/diccionario/backups/traducción — pendiente. Fase 5 extracción física B1/B2 — pendiente. Fase 6 caché offline — pendiente. Fase 7 medición de cold start y regresión integral — pendiente.

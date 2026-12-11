@@ -123,7 +123,7 @@ test('solo cuenta como offline los MP3 cacheados cuyo SHA-256 coincide', async (
     const validId = '111111111111';
     const changedId = '222222222222';
     const missingHashId = '333333333333';
-    const base = 'https://example.test/bahasa-studio/audio/id/';
+    const base = 'https://example.test/bahasa-studio/audio/pt-BR/';
     const urls = {
         valid: base + validId + '.mp3',
         changed: base + changedId + '.mp3',

@@ -1,6 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { mkdir } from 'node:fs/promises';
 import vm from 'node:vm';
 import { loadInlineB1Curriculum } from './load-inline-b1-curriculum.mjs';
 import { loadInlineB2Curriculum } from './load-inline-b2-curriculum.mjs';

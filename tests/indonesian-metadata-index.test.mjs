@@ -41,3 +41,15 @@ test('rejects conflicting canonical vocabulary records that reuse an ID', () => 
     { id: 'B2', units: [{ id: 'b2_u1', unitNumber: 1, vocab: [{ id: 'v1', idn: 'gedung', esp: 'edificio' }] }] }
   ]), /Conflicting Indonesian vocabulary metadata/);
 });
+
+test('matches the runtime Indonesian B2 fallback boundary at U60', () => {
+  const index = buildIndonesianMetadataIndex([{ id: 'B2', units: [
+    { id: 'b2_u60', unitNumber: 60, exercises: [
+      { type: 'translate_es_id', prompt: 'Traduce: hasta luego', answer: 'Sampai jumpa' }
+    ] },
+    { id: 'b2_u61', unitNumber: 61, exercises: [
+      { type: 'translate_es_id', prompt: 'Traduce: mañana', answer: 'Besok' }
+    ] }
+  ] }]);
+  assert.deepEqual(index.translationCandidates.map(item => item.target), ['Sampai jumpa']);
+});

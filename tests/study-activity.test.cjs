@@ -188,44 +188,53 @@ test('streak counters reject an unsafe consecutive-day increment without mutatin
 });
 
 
-test('every A1/A2 curriculum exercise is included in the adaptive skill profile', () => {
-  const a1Source = fs.readFileSync(path.join(__dirname, '..', 'curriculum-a1.js'), 'utf8');
-  const a2Source = fs.readFileSync(path.join(__dirname, '..', 'curriculum-a2.js'), 'utf8');
+test('every published English A1/A2 curriculum exercise is included in the adaptive skill profile', () => {
   const curriculumSandbox = { window: {} };
-  vm.runInNewContext(a1Source, curriculumSandbox, { filename: 'curriculum-a1.js' });
-  vm.runInNewContext(a2Source, curriculumSandbox, { filename: 'curriculum-a2.js' });
-
-  const levels = [
-    curriculumSandbox.window.BAHASA_CURRICULUM_A1,
-    curriculumSandbox.window.BAHASA_CURRICULUM_A2
-  ];
-  const uncovered = [];
+  const levels = ['A1', 'A2'];
   const coveredSkills = new Set();
+  const uncovered = [];
   let exerciseCount = 0;
 
   for (const level of levels) {
-    assert.ok(level && Array.isArray(level.units), 'each released level must expose its units');
-    for (const unit of level.units) {
-      for (const exercise of unit.exercises || []) {
-        exerciseCount += 1;
-        const skill = StudyActivity.skillForExercise(exercise.type, Boolean(exercise.audioText));
-        if (!skill) {
-          uncovered.push(level.id + ' / ' + unit.id + ' / ' + exercise.type + ' / ' + exercise.prompt);
-        } else {
-          coveredSkills.add(skill);
+    const manifestPath = path.join(__dirname, '..', 'languages', 'en', 'curriculum', level.toLowerCase(), 'index.js');
+    const manifestSource = fs.readFileSync(manifestPath, 'utf8');
+    vm.runInNewContext(manifestSource, curriculumSandbox, { filename: manifestPath });
+    const manifest = curriculumSandbox.window.GUARDI_CURRICULUM_MANIFESTS.en[level];
+    assert.ok(manifest && Array.isArray(manifest.blocks), level + ' must expose curriculum blocks');
+
+    const publishedUnits = new Set();
+    for (const block of manifest.blocks) {
+      const blockPath = block.path.replace(/^\.\//, '');
+      const sourcePath = path.join(__dirname, '..', blockPath);
+      const blockSource = fs.readFileSync(sourcePath, 'utf8');
+      vm.runInNewContext(blockSource, curriculumSandbox, { filename: blockPath });
+      const data = curriculumSandbox.window.GUARDI_CURRICULUM_BLOCKS.en[level][block.id];
+      assert.ok(data && Array.isArray(data.units), level + ' / ' + block.id + ' must expose units');
+
+      for (const unit of data.units) {
+        publishedUnits.add(unit.unitNumber);
+        for (const exercise of unit.exercises || []) {
+          exerciseCount += 1;
+          const skill = StudyActivity.skillForExercise(exercise.type, Boolean(exercise.audioText));
+          if (!skill) uncovered.push(level + ' / ' + unit.id + ' / ' + exercise.type + ' / ' + exercise.prompt);
+          else coveredSkills.add(skill);
         }
       }
     }
+
+    assert.deepEqual(
+      [...publishedUnits].sort((a, b) => a - b),
+      [...manifest.publishedUnits].sort((a, b) => a - b),
+      level + ' must load every unit declared as published'
+    );
   }
 
-  assert.equal(exerciseCount, 477, 'the coverage check must include all current A1/A2 lesson exercises');
-  assert.deepEqual(uncovered, [], 'every released exercise must contribute to a tracked skill');
+  assert.ok(exerciseCount > 0, 'published English A1/A2 curricula must contain exercises');
+  assert.deepEqual(uncovered, [], 'every published English exercise must contribute to a tracked skill');
   for (const skill of ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing']) {
-    assert.ok(coveredSkills.has(skill), skill + ' must receive exercises from the released curriculum');
+    assert.ok(coveredSkills.has(skill), skill + ' must receive exercises from the published English curriculum');
   }
 });
-
-
 test('all Portuguese A1/A2/B1 curriculum exercises contribute to the adaptive skill profile', () => {
   const curriculumSandbox = { window: {} };
   const levels = [

@@ -17,12 +17,6 @@ Pesos: Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M
 Procedencia y límites de la voz: consultar docs/AUDIO.md.
 Atribución SIWIS CC BY 4.0: Yamagishi, Junichi; Honnet, Pierre-Edouard; Garner, Philip; Lazaridis, Alexandros (2017), The SIWIS French Speech Synthesis Database, 2016, University of Edinburgh CSTR, https://doi.org/10.7488/ds/1705. Licencia: https://creativecommons.org/licenses/by/4.0/
 
-## id: piper / id_ID-news_tts-medium
-Repositorio Piper: https://huggingface.co/rhasspy/piper-voices
-Revisión fijada: 5ec43b186ef915a195d3ddbcfd9916e76c503c3f
-Atribución: Piper Indonesian news_tts voice
-MODEL_CARD: ./voices/id/MODEL_CARD
-
 ## it: piper / it_IT-paola-medium
 Repositorio Piper: https://huggingface.co/rhasspy/piper-voices
 Revisión fijada: 6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3

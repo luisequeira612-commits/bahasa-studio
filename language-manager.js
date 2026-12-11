@@ -14,7 +14,7 @@
         ru: Object.freeze({ code: 'ru', locale: 'ru-RU', name: 'Ruso', flag: '🇷🇺', writingSystem: 'cyrillic', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ru_RU-ruslan-medium', repository: 'rhasspy/piper-voices', modelPath: 'ru/ru_RU/ruslan/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Russian Ruslan voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'candidate', audioPath: './audio/ru/', curriculum: Object.freeze({}), available: false }),
         ja: Object.freeze({ code: 'ja', locale: 'ja-JP', name: 'Japonés', flag: '🇯🇵', writingSystem: 'japanese', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ja_JP-hi_fi_captain-medium', repository: 'rhasspy/piper-voices', modelPath: 'ja/ja_JP/hi_fi_captain/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Japanese Hi-Fi Captain voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ja/', curriculum: Object.freeze({}), available: false }),
         ko: Object.freeze({ code: 'ko', locale: 'ko-KR', name: 'Coreano', flag: '🇰🇷', writingSystem: 'hangul', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ko_KR-kss-medium', repository: 'rhasspy/piper-voices', modelPath: 'ko/ko_KR/kss/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Korean KSS voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ko/', curriculum: Object.freeze({}), available: false }),
-        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'recorded', piper: Object.freeze({ engine: 'piper', model: 'id_ID-news_tts-medium', repository: 'rhasspy/piper-voices', modelPath: 'id/id_ID/news_tts/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Indonesian news_tts voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'configured', audioPath: './audio/id/', audioMode: 'recorded', testPhrase: 'Selamat pagi!', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), initialLevels: /** @type {readonly GuardiCefrLevel[]} */ (Object.freeze(['A1', 'A2'])), available: true })
+        id: Object.freeze({ code: 'id', locale: 'id-ID', name: 'Indonesio', flag: '🇮🇩', writingSystem: 'latin', readingAid: 'none', audioPolicy: 'recorded', piper: Object.freeze({ engine: 'piper', model: 'id_ID-news_tts-medium', repository: 'rhasspy/piper-voices', modelPath: 'id/id_ID/news_tts/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Indonesian news_tts voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'configured', audioPath: './audio/id/', audioMode: 'recorded', testPhrase: 'Selamat pagi!', curriculum: Object.freeze({ A1: './curriculum-a1.js', A2: './curriculum-a2.js' }), initialLevels: /** @type {readonly GuardiCefrLevel[]} */ (Object.freeze(['A1', 'A2'])), available: false, legacy: true })
     });;
     /**
      * Validate one language registry entry without requiring every CEFR level to exist.
@@ -111,7 +111,7 @@
     /** @param {unknown} code @returns {code is GuardiLanguageCode} */
     const supported = code => typeof code === 'string' && Object.prototype.hasOwnProperty.call(LANGUAGES, code);
     /** @type {GuardiLanguageCode} */
-    let activeLanguage = 'id';
+    let activeLanguage = 'pt-BR';
     /** @type {GuardiLanguageManagerOptions | null} */
     let adapter = null;
 
@@ -134,7 +134,7 @@
         try { if (root.localStorage) local = root.localStorage.getItem(STORAGE_KEY); } catch (_) {}
         /** @param {unknown} code @returns {code is GuardiLanguageCode} */
         const available = code => supported(code) && LANGUAGES[code].available;
-        const selected = available(persisted) ? persisted : available(local) ? local : 'id';
+        const selected = available(persisted) ? persisted : available(local) ? local : 'pt-BR';
         apply(selected);
         if (adapter && typeof adapter.write === 'function' && persisted !== selected) {
             try { await adapter.write(selected); } catch (_) {}
@@ -161,7 +161,7 @@
     /** @param {string} code @returns {boolean} */
     function isAvailable(code) { return supported(code) && LANGUAGES[code].available; }
     /** @returns {readonly GuardiLanguageConfig[]} */
-    function list() { return Object.values(LANGUAGES); }
+    function list() { return Object.values(LANGUAGES).filter(language => language.legacy !== true);
 
     root.LanguageManager = Object.freeze({
         STORAGE_KEY, LANGUAGES, init, setActiveLanguage, getActiveLanguage,

@@ -125,8 +125,6 @@ jobs:
           path: artifacts/semantic-ambiguity-candidates.json
           if-no-files-found: ignore
           retention-days: 14
-      - name: Run DeepSeek review packet tests
-        run: node --test tests/build-deepseek-review-packet.test.mjs
       - name: Generate independent editorial review queue
         if: ${{ !cancelled() }}
         run: node scripts/build-editorial-review-queue.mjs --output artifacts/editorial-review-queue.csv --summary artifacts/editorial-review-summary.json
@@ -189,17 +187,6 @@ jobs:
             artifacts/en-editorial-review-summary.json
           if-no-files-found: ignore
           retention-days: 30
-      - name: Generate source-backed DeepSeek review packet
-        if: ${{ !cancelled() }}
-        run: npm run quality:deepseek-packet
-      - name: Upload DeepSeek first-review packet
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deepseek-first-review-packet
-          path: artifacts/deepseek-first-review-packet.md
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Run multi-lesson progression tests
         run: node --test tests/multi-lesson-progression.test.cjs
       - name: Run learning path progression tests

@@ -77,7 +77,7 @@ test('traduce fallos de red a un mensaje comprensible', async () => {
     );
 });
 
-test('las tres funciones opcionales usan el cliente común', () => {
+test('el tutor usa el cliente común', () => {
     const fs = require('node:fs');
     const path = require('node:path');
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');

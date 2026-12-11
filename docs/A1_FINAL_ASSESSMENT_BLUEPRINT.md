@@ -1,11 +1,13 @@
-# Blueprint de evaluación final A1 — borrador de implementación
+# Blueprint de evaluación final A1 — borrador histórico
+
+> **ARCHIVO HISTÓRICO — NO VIGENTE.** El piloto de evaluación A1 de indonesio fue retirado junto con `assessment.html` y `assessment-engine.js` durante la retirada del idioma indonesio (PR #1310, 2026-12-11). Este documento se conserva únicamente como registro de diseño/auditoría; no describe una función disponible, no forma parte del runtime y no debe usarse como especificación activa de Guardi.
 
 Fecha: 2026-10-29  
 Estado: **especificación de trabajo; no es un examen implementado ni validado**.
 
 ## Propósito y límites
 
-Definir una evaluación acumulativa para decidir si el alumno está preparado para avanzar de A1 a A2. La evaluación debe comprobar comprensión y uso funcional del indonesio en situaciones cotidianas, no memorizar traducciones aisladas. Este blueprint no acredita un nivel oficial, no sustituye una evaluación BIPA formal y no certifica naturalidad por sí mismo.
+El documento propuso una evaluación acumulativa para indonesio; esa propuesta quedó archivada y no se implementará en el runtime actual. La evaluación debe comprobar comprensión y uso funcional del indonesio en situaciones cotidianas, no memorizar traducciones aisladas. Este blueprint no acredita un nivel oficial, no sustituye una evaluación BIPA formal y no certifica naturalidad por sí mismo.
 
 El inventario vigente de `assessment-engine.js`, según el mapa de cobertura actualizado el 29 oct 2026, registra 51 ítems y 56 puntos, incluidas dos tareas abiertas que requieren revisión humana. Este inventario piloto no debe presentarse como examen final completo. Difiere del plano propuesto de 40 puntos: esa diferencia sigue pendiente de reconciliación y no implica que el blueprint esté implementado. A2–B2 permanecen ocultos hasta cerrar la puerta de calidad de A1.
 
@@ -67,7 +69,7 @@ Hasta completar ese trabajo, los resultados deben etiquetarse como práctica/pil
 
 ## Requisitos de implementación y pruebas
 
-- Mantener IDs estables y compatibilidad con el motor de evaluación existente.
+- (Requisito histórico, ya no aplicable.) El motor de evaluación del piloto fue eliminado.
 - Incorporar un mapa de cobertura `item_id → unidad → objetivo → dimensión → modalidad`.
 - Validar que los puntos suman 40 y que las ponderaciones coinciden con el blueprint.
 - Validar unicidad de IDs, existencia de opciones/respuestas, límites de puntuación y rúbricas.
@@ -87,4 +89,4 @@ Hasta completar ese trabajo, los resultados deben etiquetarse como práctica/pil
 
 ## Estado y siguiente tarea
 
-Este documento cierra únicamente una primera especificación de evaluación. No completa el examen, no valida A1 y no autoriza mostrar A2. La siguiente implementación debe construir el mapa de cobertura y ampliar el banco por tandas pequeñas, empezando por ítems de comprensión/interacción de las unidades menos representadas, con revisión de respuestas antes de añadir puntuación. Los audios y las tareas abiertas deben permanecer explícitamente pendientes hasta su validación real.
+Este documento cierra únicamente una primera especificación de evaluación. No completa el examen, no valida A1 y no autoriza mostrar A2. No hay una siguiente implementación prevista para este piloto. Cualquier futura evaluación de otro idioma requerirá una decisión y diseño nuevos, independientes de este archivo. Los audios y las tareas abiertas deben permanecer explícitamente pendientes hasta su validación real.

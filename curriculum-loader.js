@@ -4,10 +4,6 @@
 
     /** @type {readonly GuardiCefrLevel[]} */
     const LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2']);
-    /** @type {Readonly<Record<string, Partial<Record<GuardiCefrLevel, string>>>>} */
-    const LEGACY_EXPORTS = Object.freeze({
-        id: Object.freeze({ A1: 'BAHASA_CURRICULUM_A1', A2: 'BAHASA_CURRICULUM_A2' })
-    });
     const loaded = new Map();
 
     /** @param {string} level @returns {level is GuardiCefrLevel} */
@@ -23,7 +19,7 @@
         if (!config || !manager.isAvailable(language) || !isLevel(normalizedLevel)) return null;
         const path = config.curriculum && config.curriculum[normalizedLevel];
         if (!path) return null;
-        return Object.freeze({ language, level: normalizedLevel, path, exportName: LEGACY_EXPORTS[language] && LEGACY_EXPORTS[language][normalizedLevel] || null });
+        return Object.freeze({ language, level: normalizedLevel, path, exportName: null });
     }
 
     /** @param {string} language @param {string} level @returns {GuardiContentDescriptor | null} */

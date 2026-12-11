@@ -40,6 +40,9 @@ test('resolves vocabulary IDs synchronously with level and unit-specific variant
   assert.equal(JSON.stringify(lookup.getVocabularyIds({ level: 'B1', unitId: 'b1_u12' })), JSON.stringify(['shared']));
   assert.equal(JSON.stringify(lookup.getVocabularyIds({ level: 'B2' })), JSON.stringify([]));
   assert.equal(lookup.getVocabulary('missing'), null);
+  // Unknown contexts retain canonical fields and never borrow another context's variant.
+  assert.equal(lookup.getVocabulary('shared', { level: 'B2' }).translation, 'casa');
+  assert.equal(lookup.getVocabulary('shared', { level: 'B1', unitId: 'b1_u99' }).translation, 'casa');
 });
 
 test('filters authored phrase-translation candidates by level, unit and normalized Spanish prompt', async () => {

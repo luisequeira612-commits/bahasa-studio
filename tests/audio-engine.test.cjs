@@ -88,8 +88,9 @@ test('usa portugués brasileño como respaldo cuando LanguageManager no está di
     const setup = createEngine({ noLanguageManager: true });
     setup.engine.speak('bom dia');
     const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
+    assert.equal(setup.engine.getLanguageConfig().locale, 'pt-BR');
     assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
-    assert.equal(setup.spoken[0].lang, 'pt-BR');
+    assert.equal(setup.spoken.length, 0, 'the bundled Portuguese fast path runs before device TTS');
 });
 
 test('hashText coincide con el SHA-1 de export-audio-manifest y normaliza espacios/mayúsculas', () => {

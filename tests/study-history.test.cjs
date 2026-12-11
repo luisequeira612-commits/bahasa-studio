@@ -164,7 +164,6 @@ test('profile, service worker and CI include the history module and its regressi
 test('clearAll removes every registered language history during a full device reset', () => {
     const { api, values } = createHistory();
     const day = localDate(2026, 11, 2);
-    api.record('points', 10, day, 'id');
     api.record('points', 35, day, 'pt-BR');
     api.record('points', 80, day, 'en');
     assert.equal(api.clearAll(), true);

@@ -20492,7 +20492,7 @@ Requisitos:
                 const allowedFields = new Set(['version', 'language', 'exportedAt', 'customUnits', 'syllabusPos', 'xp', 'completedUnits', 'completedLessons', 'studyActivity', 'srs']);
                 if (!isObject(parsed) || Object.keys(parsed).some(key => !allowedFields.has(key)) ||
                     parsed.version !== 3 || !Number.isSafeInteger(parsed.xp) || parsed.xp < 0 || parsed.xp > 1000000000) fail();
-                // Historical v3 files without a language field remain Indonesian by definition.
+                // Historical v3 files without a language field belong to Indonesian and are rejected below now that the course is retired.
                 const language = parsed.language === undefined ? 'id' : parsed.language;
                 if (!LanguageManager.isAvailable(language)) throw new Error('Esta copia pertenece a un idioma cuyo curso todavía no está disponible en esta versión.');
                 if (parsed.exportedAt !== undefined &&

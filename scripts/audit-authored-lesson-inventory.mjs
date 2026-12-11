@@ -2,34 +2,37 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { loadInlineB1Curriculum } from './load-inline-b1-curriculum.mjs';
-import { loadInlineB2Curriculum } from './load-inline-b2-curriculum.mjs';
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-async function loadStandalone(file, globalName) {
-  const source = await readFile(path.join(ROOT, file), 'utf8');
-  const sandbox = { window: {} };
-  vm.runInNewContext(source, sandbox, { filename: file, timeout: 5000 });
-  const level = sandbox.window[globalName];
-  if (!level || !Array.isArray(level.units)) {
-    throw new Error(file + ' does not expose a valid ' + globalName + ' curriculum.');
-  }
-  return JSON.parse(JSON.stringify(level));
-}
-
 export async function loadAuthoredLessonLevels() {
-  const [a1, a2, indexSource] = await Promise.all([
-    loadStandalone('curriculum-a1.js', 'BAHASA_CURRICULUM_A1'),
-    loadStandalone('curriculum-a2.js', 'BAHASA_CURRICULUM_A2'),
-    readFile(path.join(ROOT, 'index.html'), 'utf8'),
+  const sandbox = {
+    Object, Array, Map, Set, String, Number, Math, Error, RegExp, JSON, Promise,
+    localStorage: { getItem: () => 'pt-BR', setItem() {} },
+  };
+  sandbox.window = sandbox;
+  sandbox.document = {
+    createElement() { return { src: '', onload: null, onerror: null }; },
+    head: {
+      appendChild(script) {
+        const relative = script.src.replace(/^\.\//, '');
+        readFile(path.join(ROOT, relative), 'utf8')
+          .then((source) => {
+            vm.runInNewContext(source, sandbox, { filename: relative, timeout: 5000 });
+            script.onload?.();
+          })
+          .catch((error) => script.onerror?.(error));
+      },
+    },
+  };
+  const [languageSource, loaderSource] = await Promise.all([
+    readFile(path.join(ROOT, 'language-manager.js'), 'utf8'),
+    readFile(path.join(ROOT, 'curriculum-loader.js'), 'utf8'),
   ]);
-  return [
-    a1,
-    a2,
-    loadInlineB1Curriculum(indexSource, a1, a2),
-    loadInlineB2Curriculum(indexSource, a1, a2),
-  ];
+  vm.runInNewContext(languageSource, sandbox, { filename: 'language-manager.js', timeout: 5000 });
+  vm.runInNewContext(loaderSource, sandbox, { filename: 'curriculum-loader.js', timeout: 5000 });
+  const loader = sandbox.CurriculumLoader;
+  if (!loader || typeof loader.load !== 'function') throw new Error('CurriculumLoader is unavailable.');
+  return Promise.all(['A1', 'A2', 'B1', 'B2'].map((level) => loader.load('pt-BR', level)));
 }
 
 export function buildAuthoredLessonInventory(levels, minimum = 5, maximum = 6) {

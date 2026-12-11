@@ -122,7 +122,7 @@ test('la reproducción online sin inventario no cachea audio y no se bloquea si 
     };
     vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
 
-    const request = new Request('https://example.test/audio/id/test.mp3');
+    const request = new Request('https://example.test/audio/pt-BR/test.mp3');
     const event = {
         request,
         waitUntil: promise => {
@@ -170,7 +170,7 @@ test('una respuesta 206 no se guarda como archivo completo', async () => {
     };
     vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
 
-    const request = new Request('https://example.test/audio/id/test.mp3');
+    const request = new Request('https://example.test/audio/pt-BR/test.mp3');
     const event = {
         request,
         waitUntil: () => {},

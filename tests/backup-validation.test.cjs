@@ -101,7 +101,8 @@ test('backup v3 retains B2 SRS records while higher levels are not hydrated', ()
         { key: 'a2u14_perjalanan', val: {} },
         { key: 'not-a-curriculum-id', val: {} }
     ] });
-    assert.deepEqual(result.srs.map(item => item.key), ['a2u14_perjalanan']);
+    assert.equal(result.srs.length, 1);
+    assert.equal(result.srs[0].key, 'a2u14_perjalanan');
 });
 
 test('backup validation fails closed when the synchronous vocabulary registry is unavailable or malformed', () => {

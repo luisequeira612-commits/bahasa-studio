@@ -99,3 +99,25 @@ PR #1303 merged: `61b8ec75e1dd873fa2b3b09867b518d257f7397b`. The generated artif
 - 47 vocabulary IDs appear in more than one level; 74 records have multiple references. Preserve all references and level-specific text/translation/example variants.
 - The JSON index is not a runtime asset. Do not fetch the full 468 KB index at startup. Design a compact synchronous ID registry for backup validation and a separate on-demand lookup for SRS/dictionary/translation. Keep authored lesson bodies separate.
 - No curriculum extraction has happened; B1/B2 remain inline and index.html size has not decreased.
+
+
+## Split metadata assets integrated — 2026-12-11
+
+- PR #1302 merged: `ada8931d7c858b4facfa7e3096c6835abbee068e`. `indonesian-metadata.js` exposes a synchronous adapter for ID checks, context-specific text/translation/example variants, level/unit references, and authored translation candidates. A requested level/unit does not silently inherit another context's variant.
+- PR #1305 merged: `d3d29a56a7b8c9d3a1acd767ee07af175f2954ce`. `buildIndonesianMetadataAssets(index)` splits the canonical metadata into:
+  - `indonesian-vocabulary-ids.js`: tiny synchronous ID registry;
+  - `indonesian-vocabulary-index.json`: vocabulary records and variants;
+  - `indonesian-translation-candidates.json`: authored phrase-translation candidates.
+- The exact PR HEAD `cc62850c6a7168b57e6d38efe2c53e6db6c03051` passed JavaScript type checks, Regression tests, the combined-index build and the dedicated split-assets workflow. The split-assets job built and uploaded artifact `indonesian-metadata-split-assets` (ZIP: 82,644 bytes).
+- Canonical counts: 1,047 unique vocabulary IDs and 1,105 translation candidates. The split files are currently build artifacts, not runtime-loaded assets. No runtime consumer has been switched.
+- No app-shell, `index.html`, language registry, SRS, dictionary, backup, curriculum, Service Worker or offline behavior was changed by #1305. B1/B2 remain inline; no initial-payload reduction is claimed.
+
+## Next implementation boundary
+
+1. Materialize a deterministic, versioned ID registry as an application asset and load it synchronously before backup validation can run. Add a guard that fails closed if the registry is absent or malformed; preserve the existing synchronous `validateBackup()` contract and backup JSON v3.
+2. Keep vocabulary details and translation candidates separate and load them only at the point of use. Define behavior for loading/error/offline states; do not fetch the combined 468 KB index at startup.
+3. Migrate SRS and dictionary resolution by stable ID, preserving the first-authored display default and explicit level/unit variants.
+4. Migrate Indonesian tap translation to use the indexed vocabulary and phrase candidates while preserving the existing parser and B2 U1–U60 boundary.
+5. Only then generate B1/B2 manifests and blocks, migrate level consumers, verify offline reopening, and remove inline curriculum after canonical fingerprint equivalence.
+
+**Current measured limitation:** the last verified `index.html` size is 1,933,106 bytes; #1305 did not modify it. Do not report a performance win until the file is physically reduced and cold-start/network/offline measurements are recorded.

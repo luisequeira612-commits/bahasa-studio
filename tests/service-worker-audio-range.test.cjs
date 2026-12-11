@@ -35,9 +35,8 @@ function createWorker({ audioEntries = [], failPut = false, fetchImpl } = {}) {
     const handlers = {};
     const cacheStore = new Map();
     const audioCache = new MemoryCache(audioEntries, { failPut });
-    cacheStore.set('guardi-audio-v2', audioCache);
+    cacheStore.set('guardi-audio-v2-pt-BR', audioCache);
     const appCache = new MemoryCache([
-        [`${ORIGIN}/bahasa-studio/audio/metadata.json`, new Response(JSON.stringify({ audio_hashes: { [CLIP_ID]: hash('abcdef') } }))],
         [`${ORIGIN}/bahasa-studio/audio/pt-BR/metadata.json`, new Response(JSON.stringify({ audio_hashes: { [CLIP_ID]: hash('abcdef') } }))]
     ]);
     cacheStore.set(CURRENT_CACHE_NAME, appCache);

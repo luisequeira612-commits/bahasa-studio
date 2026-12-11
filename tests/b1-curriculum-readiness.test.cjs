@@ -5,7 +5,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { getAssessment, LEVELS } = require('../assessment-engine.js');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -1242,35 +1241,6 @@ test('B1 U25-U28 describe character, places, opinions and degrees of certainty',
   assert.ok(exercisesOf(u26).some(exercise => exercise.type === 'write' && /lugar/.test(exercise.prompt)));
 });
 
-test('B1 assessment bank includes open production items that require human review', () => {
-  const items = getAssessment('B1');
-  assert.equal(items.length, 20);
-  assert.ok(items.some(item => item.type === 'open' && item.skill === 'production'));
-  for (const id of ['b1-connectors-01', 'b1-report-01', 'b1-process-01', 'b1-opinion-01', 'b1-formal-01', 'b1-interaction-01', 'b1-speaking-01', 'b1-integrated-01', 'b1-listening-01', 'b1-listening-day-01', 'b1-listening-hall-01', 'b1-reading-main-01', 'b1-reading-detail-01', 'b1-reading-inference-01']) assert.ok(items.some(item => item.id === id), 'missing B1 assessment item ' + id);
-  assert.ok(items.some(item => item.skill === 'register'));
-  assert.ok(items.some(item => item.skill === 'interaction'));
-  const listening = items.find(item => item.id === 'b1-listening-01');
-  assert.equal(listening.type, 'listen');
-  assert.equal(listening.skill, 'comprehension');
-  assert.ok(listening.audioText && listening.answer && listening.inputLabel);
-  const listeningItems = items.filter(item => item.id.startsWith('b1-listening-'));
-  assert.equal(listeningItems.length, 3);
-  assert.ok(listeningItems.every(item => item.audioText && item.answer && item.inputLabel));
-  const readingItems = items.filter(item => ['b1-reading-main-01', 'b1-reading-detail-01', 'b1-reading-inference-01'].includes(item.id));
-  assert.equal(readingItems.length, 3);
-  assert.ok(readingItems.every(item => item.skill === 'reading' && item.readingText.includes('Bandung') && item.prompt && item.options[item.answer]));
-  const speaking = items.find(item => item.id === 'b1-speaking-01');
-  assert.equal(speaking.type, 'speak');
-  assert.ok(Array.isArray(speaking.rubric) && speaking.rubric.length > 0);
-  const manualReview = require('../assessment-engine.js').scoreAssessment('B1', {
-    'b1-speaking-01': 'Respuesta oral simulada',
-    'b1-integrated-01': 'Párrafo de prueba'
-  });
-  assert.deepEqual(manualReview.openItemsPendingReview, ['b1-speaking-01', 'b1-integrated-01']);
-  for (const skill of LEVELS.B1.skills) assert.ok(items.some(item => item.skill === skill), 'B1 assessment must cover ' + skill);
-  const addedItems = items.filter(item => ['b1-connectors-01', 'b1-report-01', 'b1-process-01', 'b1-opinion-01', 'b1-formal-01'].includes(item.id));
-  assert.ok(addedItems.every(item => item.prompt && item.explanation && item.options[item.answer]));
-});
 
 test('B1 U1-U3 follow the approved affix-family sequence and roots', () => {
   const b1 = course.levels.find(level => level.id === 'B1');

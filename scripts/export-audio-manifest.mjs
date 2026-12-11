@@ -93,10 +93,10 @@ export async function buildAllLanguageManifest() {
   const languages = await loadLanguageRegistry();
   const localeByCode = new Map(languages.map((language) => [language.code, language.locale]));
   const curriculumLanguages = languages.filter((language) => Object.keys(language.curriculum || {}).length > 0);
-  process.stdout.write(`Audio language registry: ${curriculumLanguages.map((language) => language.code + '[' + Object.keys(language.curriculum).join(',') + ']').join(' ')}\\n`);
+  process.stdout.write(`Audio language registry: ${curriculumLanguages.map((language) => language.code + '[' + Object.keys(language.curriculum).join(',') + ']').join(' ')}\n`);
   for (const language of curriculumLanguages) {
     const levels = await loadLocalizedLevels(language.code, language.curriculum);
-    process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\\n`);
+    process.stdout.write(`Audio curriculum ${language.code}: ${levels.map((level) => level.id + '=' + level.units.length).join(', ')}\n`);
     for (const level of levels) collectLocalizedLevel(level, language.code, entries);
   }
   for (const entry of entries.values()) entry.locale = localeByCode.get(entry.language) || null;
@@ -120,10 +120,10 @@ async function main() {
     entries: entries.map(({ id, language, locale, text, file }) => ({ id, language, locale, text, file }))
   };
   await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, JSON.stringify(manifest) + '\\n', 'utf8');
+  await writeFile(output, JSON.stringify(manifest) + '\n', 'utf8');
   const counts = Object.fromEntries([...new Set(entries.map((entry) => entry.language))]
     .map((language) => [language, entries.filter((entry) => entry.language === language).length]));
-  process.stdout.write(`Unique audio texts: ${entries.length}; ${JSON.stringify(counts)}\\n`);
+  process.stdout.write(`Unique audio texts: ${entries.length}; ${JSON.stringify(counts)}\n`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

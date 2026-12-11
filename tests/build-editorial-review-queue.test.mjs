@@ -4,8 +4,8 @@ import { buildEditorialQueue, buildEditorialSummary, filterEditorialQueue, toCsv
 
 test('builds one neutral editorial work item per vocabulary entry', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{ id: 'a1_u1', title: 'Presentaciones', vocab: [
-    { id: 'v1', idn: 'nama', esp: 'nombre', ex: 'Nama saya Ana.', exEsp: 'Me llamo Ana.' },
-    { id: 'v2', idn: 'asal', esp: 'origen' },
+    { id: 'v1', target: 'nome', esp: 'nombre', ex: 'Nama saya Ana.', exEsp: 'Me llamo Ana.' },
+    { id: 'v2', target: 'origem', esp: 'origen' },
   ] }] }]);
   assert.equal(rows.length, 2);
   const complete = rows.find((row) => row.vocab_id === 'v1');
@@ -15,7 +15,7 @@ test('builds one neutral editorial work item per vocabulary entry', () => {
   assert.equal(rows[0].priority, 'P1');
   assert.equal(complete.priority, 'P2');
   assert.equal(incomplete.priority, 'P1');
-  assert.equal(incomplete.missing_fields, 'example_indonesian;example_spanish');
+  assert.equal(incomplete.missing_fields, 'example_target_language;example_spanish');
   assert.ok(rows.every((row) => row.editorial_status === 'not_reviewed'));
   assert.ok(rows.every((row) => row.review_status === 'pending'));
   assert.ok(rows.every((row) => row.review_confidence === 'unassessed'));
@@ -30,7 +30,7 @@ test('serializes commas, quotes and newlines as valid CSV cells', () => {
 
 test('does not infer linguistic approval from populated curriculum fields', () => {
   const [row] = buildEditorialQueue([{ id: 'A2', units: [{ id: 'u1', title: 'Tema', vocab: [
-    { id: 'v1', idn: 'makan', esp: 'comer', ex: 'Saya makan.', exEsp: 'Yo como.' },
+    { id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' },
   ] }] }]);
   assert.equal(row.editorial_status, 'not_reviewed');
   assert.equal(row.translation_review, 'not_reviewed');
@@ -39,8 +39,8 @@ test('does not infer linguistic approval from populated curriculum fields', () =
 
 test('review IDs stay stable when vocabulary entries are reordered', () => {
   const unit = { id: 'a1_u3', title: 'Origen', vocab: [
-    { id: 'v-origin', idn: 'asal', esp: 'origen', ex: 'Saya dari sini.', exEsp: 'Soy de aquí.' },
-    { id: 'v-city', idn: 'kota', esp: 'ciudad', ex: 'Ini kota.', exEsp: 'Esta es una ciudad.' },
+    { id: 'v-origin', target: 'origem', esp: 'origen', ex: 'Eu sou daqui.', exEsp: 'Soy de aquí.' },
+    { id: 'v-city', target: 'kota', esp: 'ciudad', ex: 'Esta é uma cidade.', exEsp: 'Esta es una ciudad.' },
   ] };
   const first = buildEditorialQueue([{ id: 'A1', units: [unit] }]);
   const second = buildEditorialQueue([{ id: 'A1', units: [{ ...unit, vocab: [...unit.vocab].reverse() }] }]);
@@ -50,26 +50,26 @@ test('review IDs stay stable when vocabulary entries are reordered', () => {
 });
 
 test('uses a deterministic fallback when a vocabulary ID is missing', () => {
-  const [row] = buildEditorialQueue([{ id: 'A1', units: [{ id: 'a1_u1', vocab: [{ idn: 'nama', esp: 'nombre' }] }] }]);
-  assert.equal(row.review_id, 'A1:a1_u1:missing-id:nama');
+  const [row] = buildEditorialQueue([{ id: 'A1', units: [{ id: 'a1_u1', vocab: [{ target: 'nome', esp: 'nombre' }] }] }]);
+  assert.equal(row.review_id, 'A1:a1_u1:missing-id:nome');
   assert.equal(row.priority, 'P1');
 });
 
 test('adds pending review candidates for unit and lesson exercises without judging correctness', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{
-    id: 'u1', title: 'Unidad', vocab: [{ id: 'v1', idn: 'makan', esp: 'comer', ex: 'Saya makan.', exEsp: 'Yo como.' }],
-    exercises: [{ type: 'translate_es_id', prompt: 'Traduce: comer', answer: 'makan', vocabId: 'v1', acceptedAnswers: ['menyantap'] }],
-    lessons: [{ exercises: [{ type: 'mc', prompt: 'Elige', options: ['makan', 'minum'], answer: 0, vocabIds: ['v1'] }] }],
+    id: 'u1', title: 'Unidad', vocab: [{ id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' }],
+    exercises: [{ type: 'fill', prompt: 'Traduce: comer', answer: 'comer', vocabId: 'v1', acceptedAnswers: ['alimentar'] }],
+    lessons: [{ exercises: [{ type: 'mc', prompt: 'Elige', options: ['comer', 'beber'], answer: 0, vocabIds: ['v1'] }] }],
   }] }]);
   const exercises = rows.filter((row) => row.item_type === 'exercise');
   assert.equal(exercises.length, 2);
   assert.ok(exercises.every((row) => row.review_status === 'pending' && row.review_confidence === 'unassessed'));
-  assert.equal(exercises[0].canonical_answer, 'makan');
-  assert.equal(exercises[0].accepted_answers, '["menyantap"]');
+  assert.equal(exercises[0].canonical_answer, 'comer');
+  assert.equal(exercises[0].accepted_answers, '["alimentar"]');
   assert.equal(exercises[0].candidate_flags, 'open_response_review;accepted_alternatives_review');
   assert.equal(exercises[0].priority, 'P2');
   assert.equal(exercises[0].priority_reason, 'open_response_editorial_review');
-  assert.equal(exercises[1].canonical_answer, 'makan');
+  assert.equal(exercises[1].canonical_answer, 'comer');
   assert.equal(exercises[1].linked_vocab_ids, 'v1');
   assert.equal(exercises[1].priority, 'P2');
   assert.equal(exercises[1].priority_reason, 'closed_choice_distractor_review');
@@ -79,10 +79,10 @@ test('adds pending review candidates for unit and lesson exercises without judgi
 
 test('summarizes vocabulary and exercise review workload separately', () => {
   const rows = buildEditorialQueue([
-    { id: 'A1', units: [{ id: 'a1_u1', vocab: [{ id: 'v1', idn: 'nama', esp: 'nombre', ex: 'Nama saya Ana.', exEsp: 'Me llamo Ana.' }], exercises: [
+    { id: 'A1', units: [{ id: 'a1_u1', vocab: [{ id: 'v1', target: 'nome', esp: 'nombre', ex: 'Nama saya Ana.', exEsp: 'Me llamo Ana.' }], exercises: [
       { type: 'write', prompt: 'Escribe', answer: 'Nama saya Ana.', vocabId: 'v1' },
     ] }] },
-    { id: 'A2', units: [{ id: 'a2_u1', vocab: [{ id: 'v2', idn: 'pergi', esp: 'ir', ex: 'Saya pergi.', exEsp: 'Yo voy.' }] }] },
+    { id: 'A2', units: [{ id: 'a2_u1', vocab: [{ id: 'v2', target: 'ir', esp: 'ir', ex: 'Eu vou.', exEsp: 'Yo voy.' }] }] },
   ]);
   const summary = buildEditorialSummary(rows);
   assert.equal(summary.total_entries, 3);
@@ -116,20 +116,20 @@ test('prioritizes exercise review without issuing linguistic verdicts', () => {
 
 test('uses authored model answers for write and correctOrder for order without false missing-answer flags', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{ id: 'u1', title: 'Unidad', vocab: [], exercises: [
-    { type: 'write', prompt: 'Escribe una frase propia', modelAnswer: 'Saya makan.' },
-    { type: 'order', prompt: 'Ordena: «Yo como»', words: ['makan', 'Saya'], correctOrder: ['Saya', 'makan'] },
-    { type: 'translate_es_id', prompt: 'Traduce: «comer»', answer: 'makan' },
+    { type: 'write', prompt: 'Escribe una frase propia', modelAnswer: 'Eu comer.' },
+    { type: 'order', prompt: 'Ordena: «Yo como»', words: ['comer', 'Eu'], correctOrder: ['Eu', 'comer'] },
+    { type: 'fill', prompt: 'Traduce: «comer»', answer: 'comer' },
   ] }] }]);
   const write = rows.find((row) => row.exercise_type === 'write');
   const order = rows.find((row) => row.exercise_type === 'order');
-  const translate = rows.find((row) => row.exercise_type === 'translate_es_id');
-  assert.equal(write.canonical_answer, 'Saya makan.');
+  const translate = rows.find((row) => row.exercise_type === 'fill');
+  assert.equal(write.canonical_answer, 'Eu comer.');
   assert.ok(!write.candidate_flags.includes('missing_canonical_answer'));
   assert.equal(write.priority, 'P2');
-  assert.equal(order.canonical_answer, 'Saya makan');
+  assert.equal(order.canonical_answer, 'Eu comer');
   assert.ok(!order.candidate_flags.includes('missing_canonical_answer'));
   assert.equal(order.priority, 'P3');
-  assert.equal(translate.canonical_answer, 'makan');
+  assert.equal(translate.canonical_answer, 'comer');
   assert.equal(translate.priority, 'P2');
 });
 
@@ -137,11 +137,11 @@ test('uses authored model answers for write and correctOrder for order without f
 test('filters editorial exports by level and exact unit without changing the default full queue', () => {
   const rows = buildEditorialQueue([
     { id: 'A1', units: [
-      { id: 'a1_u24', vocab: [{ id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.' }] },
-      { id: 'a1_u25', vocab: [{ id: 'v2', idn: 'makan', esp: 'comer', ex: 'Saya makan.', exEsp: 'Yo como.' }] },
+      { id: 'a1_u24', vocab: [{ id: 'v1', target: 'casa', esp: 'casa', ex: 'Ini casa.', exEsp: 'Esta es una casa.' }] },
+      { id: 'a1_u25', vocab: [{ id: 'v2', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' }] },
     ] },
     { id: 'A2', units: [
-      { id: 'a2_u5', vocab: [{ id: 'v3', idn: 'pagi', esp: 'mañana', ex: 'Saya bangun pagi.', exEsp: 'Me levanto temprano.' }] },
+      { id: 'a2_u5', vocab: [{ id: 'v3', target: 'manhã', esp: 'mañana', ex: 'Eu acordo de manhã.', exEsp: 'Me levanto temprano.' }] },
     ] },
   ]);
   assert.equal(filterEditorialQueue(rows).length, 3);
@@ -151,10 +151,10 @@ test('filters editorial exports by level and exact unit without changing the def
 
 test('rejects ambiguous or empty editorial queue scopes', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [
-    { id: 'a1_u24', vocab: [{ id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.' }] },
+    { id: 'a1_u24', vocab: [{ id: 'v1', target: 'casa', esp: 'casa', ex: 'Ini casa.', exEsp: 'Esta es una casa.' }] },
   ] }]);
   assert.throws(() => filterEditorialQueue(rows, { unit: 'a1_u24' }), /requires --level/);
-  assert.throws(() => filterEditorialQueue(rows, { level: 'B2' }), /must be A1, A2 or B1/);
+  assert.throws(() => filterEditorialQueue(rows, { level: 'C1' }), /must be A1, A2, B1 or B2/);
   assert.throws(() => filterEditorialQueue(rows, { level: 'A1', unit: 'a1_u99' }), /No editorial entries found/);
 });
 
@@ -163,9 +163,9 @@ test('includes B1 lesson vocabulary and exercises in scoped editorial queues', (
   const rows = buildEditorialQueue([{ id: 'B1', units: [{
     id: 'b1_u1',
     title: 'Voz pasiva',
-    vocab: [{ id: 'b1v1', idn: 'dibaca', esp: 'es leído', ex: 'Buku itu dibaca.', exEsp: 'Ese libro es leído.' }],
+    vocab: [{ id: 'b1v1', target: 'lido', esp: 'es leído', ex: 'O livro lido.', exEsp: 'Ese libro es leído.' }],
     lessons: [{ exercises: [
-      { type: 'listen', prompt: 'Escucha la frase', answer: 'Buku itu dibaca.', vocabId: 'b1v1' },
+      { type: 'listen', prompt: 'Escucha la frase', answer: 'O livro lido.', vocabId: 'b1v1' },
     ] }],
   }] }]);
   assert.equal(rows.length, 2);
@@ -181,16 +181,16 @@ test('summarizes editorial workload by unit without converting candidates into v
   const rows = buildEditorialQueue([{ id: 'A2', units: [
     {
       id: 'a2_u5', title: 'Rutinas', vocab: [
-        { id: 'v1', idn: 'pagi', esp: 'mañana', ex: 'Saya bangun pagi.', exEsp: 'Me levanto temprano.' },
+        { id: 'v1', target: 'manhã', esp: 'mañana', ex: 'Eu acordo de manhã.', exEsp: 'Me levanto temprano.' },
       ],
       exercises: [
-        { type: 'translate_es_id', prompt: 'Traduce: mañana', answer: 'pagi', vocabId: 'v1' },
-        { type: 'mc', prompt: 'Elige', options: ['pagi', 'malam'], answer: 0, vocabId: 'v1' },
+        { type: 'fill', prompt: 'Traduce: mañana', answer: 'manhã', vocabId: 'v1' },
+        { type: 'mc', prompt: 'Elige', options: ['manhã', 'malam'], answer: 0, vocabId: 'v1' },
       ],
     },
     {
       id: 'a2_u6', title: 'Comida', vocab: [
-        { id: 'v2', idn: 'makan', esp: 'comer', ex: 'Saya makan nasi.', exEsp: 'Como arroz.' },
+        { id: 'v2', target: 'comer', esp: 'comer', ex: 'Eu comer nasi.', exEsp: 'Como arroz.' },
       ],
       exercises: [],
     },

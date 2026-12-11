@@ -30,7 +30,7 @@ test('serializes commas, quotes and newlines as valid CSV cells', () => {
 
 test('does not infer linguistic approval from populated curriculum fields', () => {
   const [row] = buildEditorialQueue([{ id: 'A2', units: [{ id: 'u1', title: 'Tema', vocab: [
-    { id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' },
+    { id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu como.', exEsp: 'Yo como.' },
   ] }] }]);
   assert.equal(row.editorial_status, 'not_reviewed');
   assert.equal(row.translation_review, 'not_reviewed');
@@ -57,7 +57,7 @@ test('uses a deterministic fallback when a vocabulary ID is missing', () => {
 
 test('adds pending review candidates for unit and lesson exercises without judging correctness', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{
-    id: 'u1', title: 'Unidad', vocab: [{ id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' }],
+    id: 'u1', title: 'Unidad', vocab: [{ id: 'v1', target: 'comer', esp: 'comer', ex: 'Eu como.', exEsp: 'Yo como.' }],
     exercises: [{ type: 'fill', prompt: 'Traduce: comer', answer: 'comer', vocabId: 'v1', acceptedAnswers: ['alimentar'] }],
     lessons: [{ exercises: [{ type: 'mc', prompt: 'Elige', options: ['comer', 'beber'], answer: 0, vocabIds: ['v1'] }] }],
   }] }]);
@@ -116,17 +116,17 @@ test('prioritizes exercise review without issuing linguistic verdicts', () => {
 
 test('uses authored model answers for write and correctOrder for order without false missing-answer flags', () => {
   const rows = buildEditorialQueue([{ id: 'A1', units: [{ id: 'u1', title: 'Unidad', vocab: [], exercises: [
-    { type: 'write', prompt: 'Escribe una frase propia', modelAnswer: 'Eu comer.' },
+    { type: 'write', prompt: 'Escribe una frase propia', modelAnswer: 'Eu como.' },
     { type: 'order', prompt: 'Ordena: «Yo como»', words: ['comer', 'Eu'], correctOrder: ['Eu', 'comer'] },
     { type: 'fill', prompt: 'Traduce: «comer»', answer: 'comer' },
   ] }] }]);
   const write = rows.find((row) => row.exercise_type === 'write');
   const order = rows.find((row) => row.exercise_type === 'order');
   const translate = rows.find((row) => row.exercise_type === 'fill');
-  assert.equal(write.canonical_answer, 'Eu comer.');
+  assert.equal(write.canonical_answer, 'Eu como.');
   assert.ok(!write.candidate_flags.includes('missing_canonical_answer'));
   assert.equal(write.priority, 'P2');
-  assert.equal(order.canonical_answer, 'Eu comer');
+  assert.equal(order.canonical_answer, 'Eu como');
   assert.ok(!order.candidate_flags.includes('missing_canonical_answer'));
   assert.equal(order.priority, 'P3');
   assert.equal(translate.canonical_answer, 'comer');
@@ -138,7 +138,7 @@ test('filters editorial exports by level and exact unit without changing the def
   const rows = buildEditorialQueue([
     { id: 'A1', units: [
       { id: 'a1_u24', vocab: [{ id: 'v1', target: 'casa', esp: 'casa', ex: 'Ini casa.', exEsp: 'Esta es una casa.' }] },
-      { id: 'a1_u25', vocab: [{ id: 'v2', target: 'comer', esp: 'comer', ex: 'Eu comer.', exEsp: 'Yo como.' }] },
+      { id: 'a1_u25', vocab: [{ id: 'v2', target: 'comer', esp: 'comer', ex: 'Eu como.', exEsp: 'Yo como.' }] },
     ] },
     { id: 'A2', units: [
       { id: 'a2_u5', vocab: [{ id: 'v3', target: 'manhã', esp: 'mañana', ex: 'Eu acordo de manhã.', exEsp: 'Me levanto temprano.' }] },

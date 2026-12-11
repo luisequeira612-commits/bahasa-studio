@@ -35,6 +35,7 @@ test('the app shell no longer embeds or loads Indonesian curriculum or practice 
     assert.equal(exists('tests/a1-curriculum-progression.test.cjs'), false);
     assert.equal(exists('tests/a2-curriculum.test.cjs'), false);
     assert.doesNotMatch(read('course-route-view.js'), /CustomLessons/);
+    assert.doesNotMatch(read('study-activity.js'), /translate_es_id/);
     assert.doesNotMatch(index, /0\/32 unidades|0\/40 unidades/);
     assert.doesNotMatch(index, /word\.idn|\bidn\b|translate_es_id|translate_id_es|Selamat pagi|tidak makan|bukan air/);
     assert.match(index, /customUnits:\s*\[\]/);

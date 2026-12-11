@@ -10,9 +10,8 @@ const sandbox = {
     window: {
         crypto: webcrypto,
         LanguageManager: {
-            isSupported: code => ['id', 'pt-BR'].includes(code),
+            isSupported: code => ['pt-BR', 'en'].includes(code),
             getLanguage: code => ({
-                id: { code: 'id', audioPath: './audio/id/' },
                 'pt-BR': { code: 'pt-BR', audioPath: './audio/pt-BR/' }
             })[code] || null
         }
@@ -31,8 +30,8 @@ const manager = sandbox.window.OfflineAudioManager;
 
 test('validates manifest IDs, levels, text and SHA-256 hashes before accepting an inventory', () => {
     const manifest = [
-        { id: 'AAAAAAAAAAAA', text: 'Saya', levels: ['A1'] },
-        { id: 'bbbbbbbbbbbb', text: 'Saya makan.', levels: ['B2', 'A2'] }
+        { id: 'AAAAAAAAAAAA', text: 'olá', levels: ['A1'] },
+        { id: 'bbbbbbbbbbbb', text: 'bom dia', levels: ['B2', 'A2'] }
     ];
     const metadata = { audio_hashes: {
         aaaaaaaaaaaa: 'A'.repeat(64),
@@ -85,32 +84,32 @@ test('all-level selection deduplicates shared entries', () => {
 
 test('extracts cached clip IDs only from matching audio paths', () => {
     const keys = [
-        new Request('https://example.test/bahasa-studio/audio/id/aaaaaaaaaaaa.mp3'),
-        new Request('https://example.test/bahasa-studio/audio/id/bbbbbbbbbbbb.mp3?x=1'),
-        new Request('https://example.test/bahasa-studio/audio/id/not-an-id.mp3'),
-        new Request('https://example.test/bahasa-studio/audio/id/cccccccccccc.opus')
+        new Request('https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3'),
+        new Request('https://example.test/bahasa-studio/audio/pt-BR/bbbbbbbbbbbb.mp3?x=1'),
+        new Request('https://example.test/bahasa-studio/audio/pt-BR/not-an-id.mp3'),
+        new Request('https://example.test/bahasa-studio/audio/pt-BR/cccccccccccc.opus')
     ];
-    assert.deepEqual(Array.from(manager.idsFromCacheKeys(keys, 'id')).sort(), ['aaaaaaaaaaaa', 'bbbbbbbbbbbb']);
+    assert.deepEqual(Array.from(manager.idsFromCacheKeys(keys, 'pt-BR')).sort(), ['aaaaaaaaaaaa', 'bbbbbbbbbbbb']);
     assert.deepEqual(Array.from(manager.idsFromCacheKeys([
         new Request('https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3'),
-        new Request('https://example.test/bahasa-studio/audio/id/bbbbbbbbbbbb.mp3')
+        new Request('https://example.test/bahasa-studio/audio/en/bbbbbbbbbbbb.mp3')
     ], 'pt-BR')), ['aaaaaaaaaaaa']);
 });
 
 test('resolves audio language membership from LanguageManager instead of a duplicated catalog', () => {
     assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'pt-BR'), 'https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3');
-    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'en'), 'https://example.test/bahasa-studio/audio/id/aaaaaaaaaaaa.mp3');
-    assert.equal(manager.cacheNameForLanguage('en'), 'guardi-audio-v2');
+    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'en'), 'https://example.test/bahasa-studio/audio/en/aaaaaaaaaaaa.mp3');
+    assert.equal(manager.cacheNameForLanguage('en'), 'guardi-audio-v2-en');
 });
 
 test('resolves language-specific audio routes, inventory and cache names safely', () => {
-    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'id'), 'https://example.test/bahasa-studio/audio/id/aaaaaaaaaaaa.mp3');
     assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'pt-BR'), 'https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3');
-    assert.equal(manager.cacheNameForLanguage('id'), 'guardi-audio-v2');
+    assert.equal(manager.audioUrl('aaaaaaaaaaaa', 'pt-BR'), 'https://example.test/bahasa-studio/audio/pt-BR/aaaaaaaaaaaa.mp3');
     assert.equal(manager.cacheNameForLanguage('pt-BR'), 'guardi-audio-v2-pt-BR');
-    assert.deepEqual(JSON.parse(JSON.stringify(manager.inventoryUrlsForLanguage('id'))), { manifest: './audio/manifest.json', metadata: './audio/metadata.json' });
+    assert.equal(manager.cacheNameForLanguage('pt-BR'), 'guardi-audio-v2-pt-BR');
     assert.deepEqual(JSON.parse(JSON.stringify(manager.inventoryUrlsForLanguage('pt-BR'))), { manifest: './audio/pt-BR/manifest.json', metadata: './audio/pt-BR/metadata.json' });
-    assert.equal(manager.cacheNameForLanguage('../id'), 'guardi-audio-v2');
+    assert.deepEqual(JSON.parse(JSON.stringify(manager.inventoryUrlsForLanguage('pt-BR'))), { manifest: './audio/pt-BR/manifest.json', metadata: './audio/pt-BR/metadata.json' });
+    assert.equal(manager.cacheNameForLanguage('../id'), 'guardi-audio-v2-pt-BR');
 });
 
 test('formats storage values without claiming unknown sizes', () => {
@@ -123,7 +122,7 @@ test('solo cuenta como offline los MP3 cacheados cuyo SHA-256 coincide', async (
     const validId = '111111111111';
     const changedId = '222222222222';
     const missingHashId = '333333333333';
-    const base = 'https://example.test/bahasa-studio/audio/id/';
+    const base = 'https://example.test/bahasa-studio/audio/pt-BR/';
     const urls = {
         valid: base + validId + '.mp3',
         changed: base + changedId + '.mp3',

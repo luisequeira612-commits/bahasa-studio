@@ -38,10 +38,16 @@
 
     function selectVariant(record, variants, level, unitId, fields) {
       if (!Array.isArray(variants) || !variants.length) return {};
-      const matching = variants.find(item =>
+      const selected = variants.find(item =>
         (!level || item.level === level) && (!unitId || item.unitId === unitId));
-      const byLevel = matching || (level ? variants.find(item => item.level === level) : null);
-      const selected = byLevel || variants[0];
+      // A requested context must never silently inherit another level/unit's variant.
+      // Returning no override preserves the record's canonical fields in that case.
+      if (!selected) {
+        if (level || unitId) return {};
+        return Object.fromEntries(fields
+          .filter(field => Object.prototype.hasOwnProperty.call(variants[0], field))
+          .map(field => [field, variants[0][field]]));
+      }
       const result = {};
       for (const field of fields) {
         if (Object.prototype.hasOwnProperty.call(selected, field)) result[field] = selected[field];

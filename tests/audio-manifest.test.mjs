@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { buildAllLanguageManifest } from '../scripts/export-audio-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const script = path.join(root, 'scripts', 'export-audio-manifest.mjs');
@@ -24,11 +25,13 @@ test('multilingual exporter contains only retained curricula and is deterministi
     const [firstText, secondText] = await Promise.all([readFile(first, 'utf8'), readFile(second, 'utf8')]);
     assert.equal(firstText, secondText);
     const entries = JSON.parse(firstText).entries;
+    const detailedEntries = await buildAllLanguageManifest();
+    assert.equal(detailedEntries.length, entries.length);
     const languages = new Set(entries.map(entry => entry.language));
     assert.deepEqual([...languages].sort(), ['en', 'fr', 'it', 'pt-BR'].sort());
     assert.ok(entries.every(entry => entry.id === hashText(entry.text)));
     assert.ok(entries.every(entry => entry.language && entry.locale && entry.text && entry.file));
-    assert.ok(entries.every(entry => entry.sources.length > 0 && entry.levels.length > 0));
+    assert.ok(detailedEntries.every(entry => entry.sources.length > 0 && entry.levels.length > 0));
     assert.ok(entries.every(entry => entry.file.startsWith('./audio/' + entry.language + '/')));
     assert.ok(entries.every(entry => !entry.language.includes('id')));
     assert.equal(new Set(entries.map(entry => entry.language + ':' + entry.id)).size, entries.length);

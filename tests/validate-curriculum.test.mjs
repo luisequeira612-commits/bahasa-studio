@@ -119,7 +119,7 @@ test('rejects retired root-level Indonesian manifests and unsafe paths', () => {
   );
   assert.deepEqual(
     resolveCurriculumManifestPath('./curriculum-a2.js', 'id'),
-    { legacy: false, file: null }
+    { file: null }
   );
   const unsafe = resolveCurriculumManifestPath('../outside/index.js', 'pt-BR');
   assert.equal(unsafe.file, null);

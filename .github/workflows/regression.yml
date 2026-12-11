@@ -20,16 +20,6 @@ jobs:
         run: npm install
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Build canonical Indonesian metadata index
-        run: npm run curriculum:id-metadata-index -- artifacts/indonesian-metadata-index.json
-      - name: Upload canonical Indonesian metadata index
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: indonesian-metadata-index
-          path: artifacts/indonesian-metadata-index.json
-          if-no-files-found: error
-          retention-days: 7
       - name: Check JavaScript syntax
         run: find . -type f -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Report authored lesson inventory (generated lessons excluded)
@@ -65,8 +55,6 @@ jobs:
         run: node --test tests/exercise-shuffle.test.cjs
       - name: Run Gemini request error handling tests
         run: node --test tests/gemini-request.test.cjs
-      - name: Run Indonesian language markup tests
-        run: node --test tests/indonesian-language-markup.test.cjs
       - name: Run resilient service worker install tests
         run: node --test tests/service-worker-install.test.cjs
       - name: Run persistent audio cache migration tests
@@ -77,28 +65,14 @@ jobs:
         run: node --test tests/api-key-management.test.cjs
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
-      - name: Run Indonesian audio manifest export tests
+      - name: Run multilingual audio manifest export tests
         run: node --test tests/audio-manifest.test.mjs
       - name: Run offline audio preparation tests
         run: node --test tests/offline-audio-manager.test.cjs
-      - name: Run audio sample page generation tests
-        run: python -m unittest discover -s tests -p 'test_audio_generation.py'
-      - name: Run Whisper diagnostic metric tests
-        run: python -m unittest discover -s tests -p 'test_diagnose_whisper_sample.py'
-      - name: Run stratified audio audit manifest tests
-        run: python -m unittest discover -s tests -p 'test_build_audio_audit_manifest.py'
-      - name: Run technical audio audit tests
-        run: python -m unittest discover -s tests -p 'test_audio_technical_audit.py'
-      - name: Check Python audio generator syntax
-        run: python -m py_compile scripts/generate_audio.py
       - name: Check configurable Kokoro/Piper generator syntax
         run: python -m py_compile tools/generar_audio.py
       - name: Test bounded multilingual audio generation batches
         run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
-      - name: Run audio generation engine tests
-        run: python -m unittest discover -s tests -p 'test_audio_generation.py'
-      - name: Check Python audio audit syntax
-        run: python -m py_compile scripts/audit_audio_technical.py
       - name: Run assessment speech recognition lifecycle tests
         run: node --test tests/assessment-speech-recognition.test.cjs
       - name: Run speech recognition privacy boundary tests

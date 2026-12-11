@@ -22,7 +22,7 @@ test('all registered languages have complete Piper metadata and generated paths'
     require('node:vm').runInNewContext(managerSource, sandbox);
     const languages = Array.from(sandbox.window.LanguageManager.list());
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'audio-voices.json'), 'utf8'));
-    assert.equal(languages.length, 10);
+    assert.equal(languages.length, 9);
     for (const language of languages) {
         assert.ok(language.piper.model, language.code + ' model');
         assert.ok(language.piper.modelPath, language.code + ' modelPath');

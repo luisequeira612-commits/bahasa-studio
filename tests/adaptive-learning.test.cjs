@@ -323,6 +323,14 @@ test('skill lesson selection keeps the earliest lesson on equal coverage and ign
   ]);
   assert.equal(selected.unitId, 'a1_u3');
 
+});
+
+test('a single isolated mistake is offered as a brief review', () => {
+  const result = AdaptiveLearning.recommend({
+    dueCount: 0,
+    weakWords: [],
+    isolatedWords: [{ id: 'w1', term: 'makan' }]
+  });
   assert.equal(result.type, 'review-isolated');
   assert.equal(result.action, 'reinforce');
   assert.equal(result.wordIds[0], 'w1');

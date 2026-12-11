@@ -9,7 +9,7 @@ import { buildIndonesianMetadataIndex } from '../scripts/build-indonesian-metada
 test('builds a compact index preserving vocabulary IDs, examples, aliases and level references', () => {
   const levels = [
     { id: 'B1', units: [{ id: 'b1_u1', unitNumber: 1, vocab: [
-      { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'] }
+      { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'], partOfSpeech: 'noun' }
     ] }] },
     { id: 'B2', units: [{ id: 'b2_u1', unitNumber: 1, vocab: [
       { id: 'v1', idn: 'rumah', esp: 'casa', ex: 'Ini rumah.', exEsp: 'Esta es una casa.', aliases: ['rumahku'] }
@@ -21,6 +21,7 @@ test('builds a compact index preserving vocabulary IDs, examples, aliases and le
   assert.equal(index.counts.vocabulary, 1);
   assert.deepEqual(index.vocabulary[0].levels, ['B1', 'B2']);
   assert.deepEqual(index.vocabulary[0].aliases, ['rumahku']);
+  assert.deepEqual(index.vocabulary[0].metadata, { partOfSpeech: 'noun' });
   assert.equal(index.vocabulary[0].exampleTranslation, 'Esta es una casa.');
 });
 

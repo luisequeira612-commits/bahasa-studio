@@ -17,7 +17,8 @@ test('static preview artifact includes every local script referenced by app entr
         .map(line => line.trim())
         .filter(Boolean);
 
-    for (const entryPoint of ['index.html', 'assessment.html']) {
+    assert.equal(fs.existsSync(path.join(root, 'assessment.html')), false, 'retired assessment page stays absent');
+    for (const entryPoint of ['index.html']) {
         const html = fs.readFileSync(path.join(root, entryPoint), 'utf8');
         const localScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
             .map(match => match[1].split(/[?#]/)[0])

@@ -1,3 +1,5 @@
+> **ARCHIVADO — 11 dic 2026:** el dueño retiró el idioma indonesio por falta de claridad sobre los derechos de audio. Este documento es histórico; sus tareas, modelos, clips y planes quedan supersedidos. No reanudar ni reutilizar el contenido como parte del runtime.
+
 # Propuesta de secuencia B2 U20–U60
 
 **Estado (22 nov 2026):** B2 U1–U60 están integradas en `main` (60/60 unidades, 300 lecciones authored). PR #706 integró U46–U50; PR #708 integró U51–U55; PR #710 integró U56–U60 (commit `a816c8c01a9920e2042c7fa5bddde50aa4c0f7fa`). Solo U1–U5 están visibles; U6–U60 permanecen ocultas/no publicadas. La implementación no equivale a validación nativa ni certificación MCER/BIPA.

@@ -19,10 +19,10 @@ test('primary navigation exposes exactly four requested destinations', () => {
     assert.equal((nav[0].match(/class="nav-btn/g) || []).length, 4);
 });
 
-test('dictionary, pilot assessment and settings remain reachable from their parent areas', () => {
+test('dictionary and settings remain reachable; the retired pilot assessment is absent', () => {
     assert.match(html, /onclick="App\.switchView\('dict'\)">📖 Diccionario/);
     assert.match(html, /id="view-dict"[\s\S]*?onclick="App\.switchView\('ai'\)">← Tutor/);
-    assert.match(html, /id="view-profile"[\s\S]*?switchView\('assessment'(?:, this)?\)[\s\S]*?Evaluación piloto/);
+    assert.doesNotMatch(html, /view-assessment|Evaluación piloto/);
     assert.match(html, /id="view-profile"[\s\S]*?switchView\('settings'\)[\s\S]*?Ajustes y datos/);
 });
 
@@ -36,20 +36,19 @@ test('compact top bar keeps study activity values and selected-level progress ri
     assert.match(html, /id="totalExpBadge"/);
 });
 
-test('learning route exposes compact access buttons for the three original tool drawers', () => {
-    const route = html.match(/<main id="view-route"[\s\S]*?<\/main>/);
-    assert.ok(route);
-    const targets = ['aiGeneratorDrawer', 'writingPracticeDrawer', 'conversationPracticeDrawer'];
-    for (const target of targets) {
-        assert.ok(html.includes("App.openLearningToolFromSheet('" + target + "')"), target + ' has a compact sheet entry');
-        assert.ok(route[0].includes('id="' + target + '"'), target + ' keeps its original panel');
-    }
-    for (const label of ['Generador de lecciones con IA', 'Cuaderno de escritura', 'Conversaciones prácticas']) {
-        assert.ok(route[0].includes(label), label + ' remains available');
-    }
-    assert.equal((route[0].match(/<details class="feature-drawer learning-tool-panel"/g) || []).length, 3);
-    assert.match(route[0], /id="courseContainer"/);
-    assert.match(html, /openLearningToolFromSheet\(id\)/);
+test('learning route keeps the supported writing tool and retires Indonesian-only conversation and AI tools', () => {
+    const routeStart = html.indexOf('<main id="view-route"');
+    const routeEnd = html.indexOf('</main>', routeStart);
+    assert.ok(routeStart >= 0 && routeEnd > routeStart, 'learning route exists');
+    const route = html.slice(routeStart, routeEnd + '</main>'.length);
+    assert.ok(html.includes("App.openLearningToolFromSheet('writingPracticeDrawer')"), 'writing practice has a compact sheet entry');
+    assert.ok(route.includes('id="writingPracticeDrawer"'), 'writing practice keeps its panel');
+    assert.ok(route.includes('Cuaderno de escritura'), 'writing practice remains available');
+    assert.doesNotMatch(html, /conversationPracticeDrawer|Conversaciones prácticas/);
+    assert.doesNotMatch(html, /aiGeneratorDrawer|Generador de lecciones con IA|AIGen|SYLLABUS/);
+    assert.equal(route.split('<details class="feature-drawer learning-tool-panel"').length - 1, 1);
+    assert.ok(route.includes('id="courseContainer"'));
+    assert.ok(html.includes('openLearningToolFromSheet(id)'));
 });
 
 test('compact level button opens a sheet for all course levels and defaults from current progress', () => {

@@ -29,7 +29,7 @@
                         const accuracy = totals.attempts ? Math.round(totals.correct / totals.attempts * 100) : null;
                         if (summary) summary.textContent = 'Últimos 7 días: ' + totals.xp + ' XP · ' + totals.lessons + ' lecciones · ' +
                             totals.reviews + ' repasos · ' + totals.attempts + ' respuestas puntuadas · ' +
-                            totals.sessions + ' sesiones de escritura/conversación' +
+                            totals.sessions + ' sesiones de escritura' +
                             (accuracy === null ? '.' : ' · ' + accuracy + '% de acierto.');
                         const maxXp = Math.max(1, ...days.map(day => day.xp));
                         days.forEach(day => {
@@ -48,7 +48,7 @@
                             label.textContent = String(date.getDate());
                             column.title = day.date + ': ' + day.xp + ' XP, ' + day.lessons + ' lecciones, ' +
                                 day.reviews + ' repasos, ' + day.attempts + ' respuestas puntuadas, ' +
-                                day.sessions + ' sesiones de escritura/conversación.';
+                                day.sessions + ' sesiones de escritura.';
                             column.setAttribute('aria-label', column.title);
                             column.append(bar, label);
                             chart.append(column);

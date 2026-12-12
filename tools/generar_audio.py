@@ -336,7 +336,11 @@ def main() -> None:
     for code in active_codes:
         if resolved[code]["engine"] == "piper": voice_revisions[code] = resolved[code]["revision"]
         else: voice_revisions.pop(code, None)
-    manifest = {"version":2,"engine":"per-language","piper_version":PIPER_VERSION if any(cfg["engine"]=="piper" for cfg in resolved.values()) else None,"voice_revisions":voice_revisions,"voice_configs":voice_configs,"languages":config,"entries":entries}
+    runtime_entries = [
+        {key: entry[key] for key in ("id", "language", "locale", "text", "file", "voice_signature") if key in entry}
+        for entry in entries
+    ]
+    manifest = {"version":2,"engine":"per-language","piper_version":PIPER_VERSION if any(cfg["engine"]=="piper" for cfg in resolved.values()) else None,"voice_revisions":voice_revisions,"voice_configs":voice_configs,"languages":config,"entries":runtime_entries}
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8")
 
@@ -360,23 +364,14 @@ def main() -> None:
                 raise RuntimeError(f"Falta el audio Opus generado: {audio_file}")
             audio_hashes[entry["id"]] = sha256_file(audio_file)
 
-        if code == "id":
-            inventory_path = ROOT / "audio" / "manifest.json"
-            metadata_path = ROOT / "audio" / "metadata.json"
-        else:
-            inventory_path = ROOT / "audio" / code / "manifest.json"
-            metadata_path = ROOT / "audio" / code / "metadata.json"
+        inventory_path = ROOT / "audio" / code / "manifest.json"
+        metadata_path = ROOT / "audio" / code / "metadata.json"
         inventory_path.parent.mkdir(parents=True, exist_ok=True)
         metadata_path.parent.mkdir(parents=True, exist_ok=True)
         inventory_path.write_text(
             json.dumps(language_entries, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"
         )
-        if code == "id":
-            (ROOT / "audio" / "index.json").write_text(
-                json.dumps([entry["id"] for entry in language_entries], indent=2) + "\n",
-                encoding="utf-8"
-            )
         metadata = {}
         if metadata_path.exists():
             try:

@@ -37,7 +37,6 @@
         setText('studyLessonsTodayText', model.lessonsLabel || '');
         setText('studyReviewsTodayText', model.reviewsLabel || '');
         (model.skills || []).forEach(skill => setText(skill.id, skill.text));
-        setText('studySkillConversationText', model.conversationLabel || '');
     }
 
     root.StudyDashboardView = Object.freeze({ render });

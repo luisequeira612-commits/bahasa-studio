@@ -50,7 +50,7 @@ function createWorker(initialCaches = new Map(), fetchImpl = async () => new Res
         const currentName = CURRENT_CACHE_NAME;
         if (!cacheStore.has(currentName)) cacheStore.set(currentName, new MemoryCache());
         cacheStore.get(currentName).entries.set(
-            ORIGIN + '/bahasa-studio/audio/metadata.json',
+            ORIGIN + '/bahasa-studio/audio/pt-BR/metadata.json',
             new Response(JSON.stringify({ audio_hashes: currentHashes }))
         );
     }
@@ -83,15 +83,43 @@ function createWorker(initialCaches = new Map(), fetchImpl = async () => new Res
     };
 }
 
-function audioUrl(id, language = 'id') {
+function audioUrl(id, language = 'pt-BR') {
     return `${ORIGIN}/bahasa-studio/audio/${language}/${id}.mp3`;
 }
 
 test('el Service Worker deriva los idiomas de audio del catálogo central', () => {
     const worker = createWorker();
-    assert.deepEqual(Array.from(worker.supportedAudioLanguages), ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko', 'id']);
+    assert.deepEqual(Array.from(worker.supportedAudioLanguages), ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
     assert.ok(worker.supportedAudioLanguages.includes('pt-BR'));
     assert.ok(!worker.supportedAudioLanguages.includes('xx'));
+});
+
+test('la activación elimina solo las cachés de audio de idiomas retirados', async () => {
+    const retired = new MemoryCache([
+        [audioUrl('0123456789ab', 'id'), new Response('retired Indonesian audio', { status: 200 })]
+    ]);
+    const english = new MemoryCache([
+        [audioUrl('abcdef012345', 'en'), new Response('English audio', { status: 200 })]
+    ]);
+    const portuguese = new MemoryCache([
+        [audioUrl('fedcba987654', 'pt-BR'), new Response('Portuguese audio', { status: 200 })]
+    ]);
+    const worker = createWorker(new Map([
+        [CURRENT_CACHE_NAME, new MemoryCache()],
+        ['guardi-audio-v2-id', retired],
+        ['guardi-audio-v2-en', english],
+        ['guardi-audio-v2-pt-BR', portuguese]
+    ]));
+
+    let activation;
+    worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
+    await activation;
+
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-id'), false, 'retired Indonesian cache is purged');
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-en'), true, 'English cache is preserved');
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-pt-BR'), true, 'Brazilian Portuguese cache is preserved');
+    assert.equal(worker.cacheStore.has(CURRENT_CACHE_NAME), true, 'the app shell cache is preserved');
+    assert.equal(worker.claimCalls, 1);
 });
 
 test('migra MP3 completos de todas las cachés antiguas antes de borrarlas', async () => {
@@ -131,7 +159,7 @@ test('migra MP3 completos de todas las cachés antiguas antes de borrarlas', asy
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await assert.doesNotReject(activation);
 
-    const audioCache = worker.cacheStore.get('guardi-audio-v2');
+    const audioCache = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.ok(await audioCache.match(new Request(firstClip)));
     assert.ok(await audioCache.match(new Request(secondClip)));
     assert.equal(await audioCache.match(new Request(partialClip)), null);
@@ -154,14 +182,14 @@ test('si una copia falla, la activación no se bloquea y conserva las cachés an
     const worker = createWorker(new Map([
         ['bahasa-studio-v3.8.95', old],
         [CURRENT_CACHE_NAME, new MemoryCache()],
-        ['guardi-audio-v2', audio]
+        ['guardi-audio-v2-pt-BR', audio]
     ]), undefined, { '333333333333': hash('valid audio') });
 
     let activation;
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await assert.doesNotReject(activation);
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.95'), true);
-    assert.equal(worker.cacheStore.has('guardi-audio-v2'), true);
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-pt-BR'), true);
     assert.equal(worker.claimCalls, 1);
 });
 
@@ -178,7 +206,7 @@ test('la migración es idempotente y no vuelve a escribir clips ya copiados', as
     let firstActivation;
     worker.handlers.activate({ waitUntil: promise => { firstActivation = promise; } });
     await firstActivation;
-    const audioCache = worker.cacheStore.get('guardi-audio-v2');
+    const audioCache = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.equal(audioCache.putCalls, 1);
 
     let secondActivation;
@@ -204,7 +232,7 @@ test('conserva la caché legacy si falta el inventario SHA-256 del idioma', asyn
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await activation;
 
-    const audio = worker.cacheStore.get('guardi-audio-v2');
+    const audio = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.equal(await audio.match(new Request(clip)), null, 'unverified bytes must not enter the current audio cache');
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.117'), true, 'the only legacy copy must be preserved');
     assert.equal(worker.claimCalls, 1, 'activation must still complete');
@@ -226,7 +254,7 @@ test('conserva la caché legacy si falta el hash de un clip dentro del inventari
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await activation;
 
-    const audio = worker.cacheStore.get('guardi-audio-v2');
+    const audio = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.equal(await audio.match(new Request(clip)), null, 'clip without fingerprint must not be copied');
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.118'), true, 'legacy cache must not be deleted');
     assert.equal(worker.claimCalls, 1, 'activation must still complete');
@@ -245,7 +273,7 @@ test('conserva un MP3 de la caché actual cuando falta su hash individual', asyn
     const worker = createWorker(new Map([
         ['bahasa-studio-v3.8.119', legacy],
         [CURRENT_CACHE_NAME, new MemoryCache()],
-        ['guardi-audio-v2', audio]
+        ['guardi-audio-v2-pt-BR', audio]
     ]), undefined, { [knownId]: hash('known clip') });
 
     let activation;
@@ -270,7 +298,7 @@ test('conserva una copia legacy válida si el cache actual tiene bytes no verifi
     const worker = createWorker(new Map([
         ['bahasa-studio-v3.8.120', legacy],
         [CURRENT_CACHE_NAME, app],
-        ['guardi-audio-v2', currentAudio]
+        ['guardi-audio-v2-pt-BR', currentAudio]
     ]));
 
     let firstActivation;
@@ -281,7 +309,7 @@ test('conserva una copia legacy válida si el cache actual tiene bytes no verifi
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.120'), true, 'legacy source must survive without an inventory');
 
     app.entries.set(
-        ORIGIN + '/bahasa-studio/audio/metadata.json',
+        ORIGIN + '/bahasa-studio/audio/pt-BR/metadata.json',
         new Response(JSON.stringify({ audio_hashes: { [id]: hash('valid legacy bytes') } }))
     );
 
@@ -313,7 +341,7 @@ test('los MP3 nuevos solo se guardan cuando coinciden con el SHA-256 del inventa
     assert.equal((await audioResponse).status, 200);
     await audioLifetime;
 
-    const audioCache = worker.cacheStore.get('guardi-audio-v2');
+    const audioCache = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.ok(await audioCache.match(audioRequest));
     assert.equal(worker.cacheStore.has(CURRENT_CACHE_NAME), true, 'inventory metadata is read from the app cache');
 
@@ -345,7 +373,7 @@ test('la reproducción online no cachea audio si falta el inventario o su hash',
     });
     assert.equal((await responsePromise).status, 200, 'online playback remains available');
     await lifetime;
-    const audioCache = worker.cacheStore.get('guardi-audio-v2');
+    const audioCache = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.equal(await audioCache.match(request), null, 'unverified audio must not become an offline cache entry');
 });
 
@@ -366,7 +394,7 @@ test('la reproducción rechaza bytes de audio cuyo SHA-256 no coincide', async (
     const response = await responsePromise;
     await lifetime;
     assert.equal(response.type, 'error');
-    assert.equal(await worker.cacheStore.get('guardi-audio-v2').match(request), null);
+    assert.equal(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(request), null);
 });
 
 test('la descarga explícita verificada evita la escritura automática del Service Worker', async () => {
@@ -389,7 +417,7 @@ test('la descarga explícita verificada evita la escritura automática del Servi
     });
     assert.equal((await responsePromise).status, 200);
     assert.equal(networkCalls, 1);
-    assert.equal(worker.cacheStore.has('guardi-audio-v2'), false);
+    assert.equal(worker.cacheStore.has('guardi-audio-v2-pt-BR'), false);
     assert.equal(worker.cacheStore.has(CURRENT_CACHE_NAME), false);
 });
 
@@ -411,7 +439,7 @@ test('invalida solo los MP3 cuyo contenido cambió y conserva los que siguen igu
     const worker = createWorker(new Map([
         ['bahasa-studio-v3.8.97', new MemoryCache()],
         [CURRENT_CACHE_NAME, current],
-        ['guardi-audio-v2', audio]
+        ['guardi-audio-v2-pt-BR', audio]
     ]), undefined, currentHashes);
 
     let activation;
@@ -440,7 +468,7 @@ test('migra solo clips legacy cuyos bytes coinciden con el SHA-256 actual', asyn
     const worker = createWorker(new Map([
         ['bahasa-studio-v3.8.97', legacy],
         [CURRENT_CACHE_NAME, current],
-        ['guardi-audio-v2', audio]
+        ['guardi-audio-v2-pt-BR', audio]
     ]), undefined, currentHashes);
 
     let activation;
@@ -460,7 +488,8 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
         }))]
     ]);
     const worker = createWorker(new Map([[CURRENT_CACHE_NAME, appCache]]), undefined, { [id]: hash('network audio') });
-    for (const [language, id] of [['id', 'a1b2c3d4e5f6'], ['pt-BR', 'a1b2c3d4e5f6']]) {
+    appCache.entries.set(ORIGIN + '/bahasa-studio/audio/en/metadata.json', new Response(JSON.stringify({ audio_hashes: { [id]: hash('network audio') } })));
+    for (const [language, id] of [['en', 'a1b2c3d4e5f6'], ['pt-BR', 'a1b2c3d4e5f6']]) {
         const request = new Request(audioUrl(id, language));
         let responsePromise;
         let lifetimePromise;
@@ -472,11 +501,11 @@ test('separa las rutas y cachés persistentes por idioma', async () => {
         assert.equal((await responsePromise).status, 200);
         await lifetimePromise;
     }
-    assert.ok(worker.cacheStore.has('guardi-audio-v2'));
+    assert.ok(worker.cacheStore.has('guardi-audio-v2-en'));
     assert.ok(worker.cacheStore.has('guardi-audio-v2-pt-BR'));
-    assert.ok(await worker.cacheStore.get('guardi-audio-v2').match(new Request(audioUrl('a1b2c3d4e5f6', 'id'))));
+    assert.ok(await worker.cacheStore.get('guardi-audio-v2-en').match(new Request(audioUrl('a1b2c3d4e5f6', 'en'))));
     assert.ok(await worker.cacheStore.get('guardi-audio-v2-pt-BR').match(new Request(audioUrl('a1b2c3d4e5f6', 'pt-BR'))));
-    assert.equal(await worker.cacheStore.get('guardi-audio-v2').match(new Request(audioUrl('sameclip00001', 'pt-BR'))), null);
+    assert.equal(await worker.cacheStore.get('guardi-audio-v2-en').match(new Request(audioUrl('sameclip00001', 'pt-BR'))), null);
 });
 
 test('migra y valida hashes de un inventario de idioma independiente', async () => {
@@ -518,7 +547,7 @@ test('preserva una copia actual válida cuando el hash SHA-256 está en mayúscu
     ]);
     const worker = createWorker(new Map([
         [CURRENT_CACHE_NAME, new MemoryCache()],
-        ['guardi-audio-v2', audio]
+        ['guardi-audio-v2-pt-BR', audio]
     ]), undefined, { [id]: hash('current uppercase hash bytes').toUpperCase() });
 
     let activation;
@@ -545,7 +574,7 @@ test('migra una copia legacy válida cuando el hash SHA-256 está en mayúsculas
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await activation;
 
-    const audio = worker.cacheStore.get('guardi-audio-v2');
+    const audio = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     const migrated = await audio.match(new Request(clip));
     assert.ok(migrated, 'a valid uppercase SHA-256 must authorize legacy migration');
     assert.equal(await migrated.text(), 'legacy uppercase hash bytes');
@@ -567,7 +596,7 @@ test('un hash malformado se trata como no verificable y conserva las copias lega
     worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
     await activation;
 
-    const audio = worker.cacheStore.get('guardi-audio-v2');
+    const audio = worker.cacheStore.get('guardi-audio-v2-pt-BR');
     assert.equal(await audio.match(new Request(clip)), null, 'malformed fingerprint must not authorize migration');
     assert.equal(worker.cacheStore.has('bahasa-studio-v3.8.121'), true, 'legacy source must survive malformed inventory data');
     assert.equal(worker.claimCalls, 1, 'activation must still complete');
@@ -581,7 +610,7 @@ test('un hash malformado no elimina una copia actual ni bloquea la reproducción
     ]);
     const worker = createWorker(new Map([
         [CURRENT_CACHE_NAME, new MemoryCache()],
-        ['guardi-audio-v2', cached]
+        ['guardi-audio-v2-pt-BR', cached]
     ]), async () => new Response('online bytes', { status: 200 }), { [id]: 'bad-hash' });
 
     let activation;

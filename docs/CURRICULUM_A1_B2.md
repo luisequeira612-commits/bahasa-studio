@@ -50,11 +50,11 @@ Los afijos indonesios son polisémicos y las formas derivadas pueden ser lexical
 No cambiar IndexedDB schema v1 ni backup format v3 para una ampliación curricular. Tras cada cambio, comprobar persistencia de progreso, SRS, importación/exportación y CI.
 
 
-## Evaluación piloto A1 y compatibilidad
+## Evaluación piloto retirada
 
-La página independiente `assessment.html` solo ofrece A1 mientras la evaluación siga siendo parcial y A1 no se haya validado. El banco A1 actual tiene 19 ítems y 24 puntos: cubre algunas áreas seleccionadas, incluidas edad (U4), familia (U5), rutina (U12) y las unidades U15–U17, pero **no debe describirse como una evaluación exhaustiva de todas las unidades A1**. Las posiciones de respuesta correcta se equilibran mediante una prueba automatizada. Las tareas abiertas necesitan tutor o evaluador competente en indonesio; no son una autocorrección fiable para principiantes.
+La evaluación piloto de indonesio dejó de formar parte de Guardi. Se retiraron la página independiente `assessment.html`, su acceso desde la interfaz y sus pruebas de navegador; tampoco se incluye en la precarga offline ni en el artefacto de vista previa. El motor y algunos tests de su banco histórico permanecen aislados temporalmente mientras se completa la retirada de dependencias antiguas.
 
-Los vocabularios repetidos usan el ID canónico de la primera enseñanza. Para no perder progreso SRS de instalaciones o copias de seguridad anteriores, se conserva un mapa de alias de IDs históricos a IDs canónicos. No se cambia el esquema IndexedDB (v1) ni el formato de copia de seguridad (v3). La página de evaluación y su motor se incluyen en la precarga del service worker de la versión 3.7.1 para permitir su primera apertura sin conexión.
+La retirada no modifica el esquema IndexedDB (v1), el formato de copia de seguridad (v3) ni reasigna el progreso histórico a otro idioma.
 
 
 ## Estado B2 actualizado — 22 nov 2026

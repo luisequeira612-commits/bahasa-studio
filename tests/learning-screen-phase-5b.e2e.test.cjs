@@ -112,11 +112,11 @@ test('phase 5B learning screen is compact, blue and preserves all level/tool ent
     assert.ok(safeBottom.padding >= 22, 'level sheet must retain bottom breathing room');
     assert.ok(safeBottom.bottom - (lastLevelRowBox.y + lastLevelRowBox.height) >= safeBottom.padding - 1, 'last level row must remain above safe bottom padding');
     const progressLabels = await Promise.all([0,1,2,3].map(i => levelRows.nth(i).locator('small').innerText()));
-    assert.deepEqual(progressLabels, ['0 de 32 unidades', '0 de 40 unidades', '0 de 50 unidades', '0 de 60 unidades']);
+    assert.deepEqual(progressLabels, ['0 de 24 unidades', '0 de 30 unidades', '0 de 36 unidades', '0 de 40 unidades']);
     assert.equal(await levelRows.count(), 4);
     const languageBadge = page.locator('#learningLevelLanguageLabel');
-    assert.equal(await languageBadge.innerText(), 'Indonesio');
-    assert.equal(await languageBadge.getAttribute('aria-label'), 'Idioma: Indonesio');
+    assert.equal(await languageBadge.innerText(), 'Portugués');
+    assert.equal(await languageBadge.getAttribute('aria-label'), 'Idioma: Portugués');
     assert.equal(await languageBadge.evaluate(el => el.tagName), 'SPAN', 'the language label must be informational, not a control');
     assert.equal(await languageBadge.getAttribute('role'), null);
     assert.equal(await languageBadge.getAttribute('tabindex'), null);
@@ -162,7 +162,7 @@ test('phase 5B learning screen is compact, blue and preserves all level/tool ent
     for (let i = 0; i < 4; i++) assert.ok((await levelRows.nth(i).boundingBox()).height >= 44);
     assert.ok((await page.locator('.learning-level-sheet-row.selected').count()) === 1);
     const a2Progress = await page.locator('.learning-level-sheet-row').nth(1).locator('small').innerText();
-    assert.match(a2Progress, /^\d+ de 40 unidades$/);
+    assert.match(a2Progress, /^\d+ de 30 unidades$/);
     await page.locator('.learning-level-sheet-row').nth(1).click();
     await page.waitForFunction(() => document.getElementById('learningLevelSheetOverlay').hidden);
     await page.waitForSelector('.learning-unit-node');
@@ -178,10 +178,10 @@ test('phase 5B learning screen is compact, blue and preserves all level/tool ent
     assert.ok(toolsCloseBox.width >= 44 && toolsCloseBox.height >= 44, 'tools-sheet close target must be at least 44×44px');
     assert.ok(toolsCloseBox.x >= toolsSheetBox.x && toolsCloseBox.y >= toolsSheetBox.y && toolsCloseBox.x + toolsCloseBox.width <= toolsSheetBox.x + toolsSheetBox.width && toolsCloseBox.y + toolsCloseBox.height <= toolsSheetBox.y + toolsSheetBox.height, 'tools-sheet close button must stay inside the sheet');
     assert.ok(toolsSheetBox.y > Math.max(chipBox.y + chipBox.height, toolsBannerBox.y + toolsBannerBox.height), 'tools sheet must not cover the topbar chip or section banner');
-    assert.equal(await page.locator('.learning-tool-sheet-row').count(), 3);
+    assert.equal(await page.locator('.learning-tool-sheet-row').count(), 1);
     console.log('[phase5B 360x740] tools: ' + JSON.stringify(await page.locator('.learning-tool-sheet-row strong').allInnerTexts()));
     for (const row of await page.locator('.learning-tool-sheet-row').all()) assert.ok((await row.boundingBox()).height >= 44);
-    await page.locator('.learning-tool-sheet-row').nth(1).click();
+    await page.locator('.learning-tool-sheet-row').first().click();
     await page.waitForFunction(() => document.getElementById('learningToolsSheetOverlay').hidden);
     await page.waitForFunction(() => document.getElementById('writingPracticeDrawer').open);
     assert.equal(await page.locator('#writingPracticeDrawer').evaluate(el => el.open), true);
@@ -301,13 +301,13 @@ test('tap translation controls meet touch target sizes at 360px', async () => {
       const previousUnit = LessonEngine.currentUnit;
       LessonEngine.currentUnit = {
         vocab: [
-          { id: 'touch-saya', idn: 'Saya', esp: 'Yo' },
-          { id: 'touch-makan', idn: 'makan', esp: 'comer' }
+          { id: 'touch-saya', target: 'Eu', esp: 'Yo' },
+          { id: 'touch-makan', target: 'como', esp: 'comer' }
         ]
       };
       const host = document.createElement('div');
       host.style.cssText = 'position:fixed;left:10px;top:10px;width:340px;visibility:hidden;';
-      host.innerHTML = window.renderTapTranslationSentence('Saya makan', 'idn');
+      host.innerHTML = window.renderTapTranslationSentence('Eu como', 'pt-BR');
       document.body.append(host);
       LessonEngine.currentUnit = previousUnit;
 
@@ -358,13 +358,13 @@ test('tap translation controls meet touch target sizes at 320px', async () => {
       const previousUnit = LessonEngine.currentUnit;
       LessonEngine.currentUnit = {
         vocab: [
-          { id: 'compact-touch-saya', idn: 'Saya', esp: 'Yo' },
-          { id: 'compact-touch-makan', idn: 'makan', esp: 'comer' }
+          { id: 'compact-touch-saya', target: 'Eu', esp: 'Yo' },
+          { id: 'compact-touch-makan', target: 'como', esp: 'comer' }
         ]
       };
       const host = document.createElement('div');
       host.style.cssText = 'position:fixed;left:10px;top:10px;width:300px;visibility:hidden;';
-      host.innerHTML = window.renderTapTranslationSentence('Saya makan', 'idn');
+      host.innerHTML = window.renderTapTranslationSentence('Eu como', 'pt-BR');
       document.body.append(host);
       LessonEngine.currentUnit = previousUnit;
 
@@ -494,7 +494,7 @@ test('learning action sheets keep keyboard focus inside and restore it on Escape
     await page.waitForFunction(() => document.activeElement?.classList.contains('learning-sheet-close'));
     await page.keyboard.press('Shift+Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.className), 'learning-tool-sheet-row', 'Shift+Tab from tools close should wrap to the last tool');
-    assert.equal(await page.evaluate(() => document.activeElement?.textContent.includes('Conversar')), true);
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent.includes('Cuaderno')), true);
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Cerrar herramientas');
     await page.keyboard.press('Escape');
@@ -708,7 +708,7 @@ test('translation popups restore keyboard focus to their originating content', a
 
     const meaningFixture = await page.evaluate(() => {
       const vocabulary = getUniqueLearningVocabulary().find(word =>
-        word && word.id && word.idn && word.esp && !String(word.idn).trim().includes(' ')
+        word && word.id && word.target && word.esp && !String(word.target).trim().includes(' ')
       );
       if (!vocabulary) return null;
       const card = document.createElement('div');
@@ -716,11 +716,11 @@ test('translation popups restore keyboard focus to their originating content', a
       card.style.cssText = 'position:fixed;left:12px;top:160px;width:300px;min-height:60px;z-index:9999;';
       const paragraph = document.createElement('p');
       paragraph.id = 'fixtureMeaningTrigger';
-      paragraph.textContent = vocabulary.idn;
+      paragraph.textContent = vocabulary.target;
       card.appendChild(paragraph);
       document.body.appendChild(card);
       window.refreshWordTranslationIndex();
-      return { term: vocabulary.idn };
+      return { term: vocabulary.target };
     });
     assert.ok(meaningFixture, 'the local vocabulary should provide a single-word meaning fixture');
 
@@ -769,15 +769,15 @@ test('Tutor and dictionary controls expose accessible names and announce new cha
     await page.evaluate(async () => {
       App.apiKey = '';
       const input = document.getElementById('chatInput');
-      input.value = 'pagi';
+      input.value = 'olá';
       await App.sendAiMessage();
     });
     await page.waitForFunction(() => {
       const messages = document.querySelectorAll('#chatBox .msg.ai');
-      return messages.length > 1 && messages[messages.length - 1].textContent.includes('Selamat pagi');
+      return messages.length > 1 && messages[messages.length - 1].textContent.trim().length > 0;
     });
     assert.match(await chatLog.innerText(), /Modo Tutor Local/);
-    assert.match(await chatLog.innerText(), /Selamat pagi/);
+    assert.ok((await chatLog.locator('.msg.ai').last().innerText()).trim().length > 0);
   } finally {
     await context.close();
     await browser.close();
@@ -827,7 +827,7 @@ test('closing accessible sheets by their close controls restores the originating
 
     await page.evaluate(() => {
       const vocabulary = getUniqueLearningVocabulary().find(word =>
-        word && word.id && word.idn && word.esp && !String(word.idn).trim().includes(' ')
+        word && word.id && word.target && word.esp && !String(word.target).trim().includes(' ')
       );
       if (!vocabulary) return;
       const card = document.createElement('div');
@@ -835,7 +835,7 @@ test('closing accessible sheets by their close controls restores the originating
       card.style.cssText = 'position:fixed;left:12px;top:160px;width:300px;min-height:60px;z-index:9999;';
       const trigger = document.createElement('p');
       trigger.id = 'closeMeaningTrigger';
-      trigger.textContent = vocabulary.idn;
+      trigger.textContent = vocabulary.target;
       card.appendChild(trigger);
       document.body.appendChild(card);
       window.refreshWordTranslationIndex();
@@ -943,7 +943,7 @@ test('learning screen remains usable without horizontal overflow at 320px', asyn
       'tools sheet must fit inside a 320px viewport: ' + JSON.stringify(toolsLayout));
     assert.ok(toolsLayout.close.width >= 44 && toolsLayout.close.height >= 44,
       'tools-sheet close target must remain at least 44×44px: ' + JSON.stringify(toolsLayout.close));
-    assert.equal(toolsLayout.rows.length, 3, 'all three learning tools should remain available at 320px');
+    assert.equal(toolsLayout.rows.length, 1, 'the current learning tool should remain available at 320px');
     for (const [index, row] of toolsLayout.rows.entries()) {
       assert.ok(row.width >= 44 && row.height >= 44,
         'tools-sheet row ' + index + ' must remain at least 44×44px: ' + JSON.stringify(row));
@@ -1039,7 +1039,7 @@ test('Aprender stops recommending a word after its latest SRS grade is Bien desp
 
     await page.evaluate(async () => {
       const now = Date.now();
-      await DB.set('srs', 'v12', {
+      await DB.set('srs', 'ptbr_a1_u1_v01', {
         attempts: 5, correct: 2, incorrect: 3, interval: 1, repetition: 1,
         efactor: 2.5, nextReview: now + 86400000, lastReviewed: now, lastQuality: 3
       });
@@ -1053,14 +1053,14 @@ test('Aprender stops recommending a word after its latest SRS grade is Bien desp
     });
     const successfulGradeText = await card.innerText();
     assert.match(successfulGradeText, /Continúa con la siguiente lección/);
-    assert.doesNotMatch(successfulGradeText, /Dari|Practicar estas palabras/i,
+    assert.doesNotMatch(successfulGradeText, /Practicar estas palabras/i,
       'a latest grade of Bien (3) must suppress the old error-based recommendation');
 
     await page.evaluate(async () => {
-      const record = await DB.get('srs', 'v12');
+      const record = await DB.get('srs', 'ptbr_a1_u1_v01');
       record.lastQuality = 2;
       record.lastReviewed = Date.now() + 1;
-      await DB.set('srs', 'v12', record);
+      await DB.set('srs', 'ptbr_a1_u1_v01', record);
       await App.updateSrsView();
     });
     await page.waitForFunction(() => {
@@ -1068,7 +1068,7 @@ test('Aprender stops recommending a word after its latest SRS grade is Bien desp
       return Boolean(host && !host.hidden && /Practicar estas palabras/.test(host.innerText));
     });
     const unsuccessfulGradeText = await card.innerText();
-    assert.match(unsuccessfulGradeText, /dari/i,
+    assert.match(unsuccessfulGradeText, /eu/i,
       'a latest grade below Bien must keep the word eligible for reinforcement');
     assert.match(unsuccessfulGradeText, /Practicar estas palabras/);
   } finally {

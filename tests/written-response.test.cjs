@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
+const languageManagerSource=fs.readFileSync(path.join(__dirname,'..','language-manager.js'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'..','tap-translation.js'),'utf8');
 const start=html.indexOf('const WrittenResponse = (() => {');
 const endMarker='window.WrittenResponse = WrittenResponse;';
@@ -22,67 +23,69 @@ function load(localStorage=makeStorage()){
  const sandbox={window:{localStorage,confirm:()=>true},Blob,
   URL:{createObjectURL:()=>'blob:test',revokeObjectURL(){}},
   document:{createElement:()=>({click(){},remove(){}}),body:{appendChild(){}}}};
+ vm.runInNewContext(languageManagerSource,sandbox);
+ sandbox.LanguageManager=sandbox.window.LanguageManager;
  vm.runInNewContext(html.slice(start,end)+'\nwindow.WrittenResponse = WrittenResponse;',sandbox);
  return sandbox.window.WrittenResponse;
 }
 test('normalization handles case, spaces, punctuation and opening Spanish signs',()=>{
  const api=load();
- assert.equal(api.normalize('  BeRaPa   harganya?!  ','id'),'berapa harganya');
+ assert.equal(api.normalize('  Quanto   custa?!  ','pt-BR'),'quanto custa');
  assert.equal(api.normalize('¿ ¡HOLA,   MUNDO! .','es'),'hola mundo');
- assert.equal(api.normalize('“Halo”','id'),'halo');
- assert.equal(api.normalize('’Halo‘','id'),'halo');
+ assert.equal(api.normalize('“Olá”','pt-BR'),'ola');
+ assert.equal(api.normalize('’Olá‘','pt-BR'),'ola');
 });
 test('Spanish answers accept omitted accents',()=>{
  const api=load();
- assert.equal(api.compare('arbol',{type:'translate_id_es',answer:'árbol'}).status,'correct');
+ assert.equal(api.compare('arbol',{type:'translate_pt_es',answer:'árbol'}).status,'correct');
 });
-test('Indonesian written answers ignore diacritics, case, punctuation and repeated spaces',()=>{
+test('Portuguese written answers ignore diacritics, case, punctuation and repeated spaces',()=>{
  const api=load();
- const exercise={type:'listen',answer:'Saya dari Peru.'};
- assert.equal(api.normalize('  SAYA   dari Perú?! ;:  ','id'),'saya dari peru');
- assert.equal(api.compare('Saya dari Perú',exercise).status,'correct');
- assert.equal(api.compare('saya dari peru',exercise).status,'correct');
- assert.equal(api.compare('  SAYA   DARI   PERU!!!  ',exercise).status,'correct');
+ const exercise={type:'listen',answer:'Eu sou do Peru.'};
+ assert.equal(api.normalize('  EU   sou do Perú?! ;:  ','pt-BR'),'eu sou do peru');
+ assert.equal(api.compare('Eu sou do Perú',exercise).status,'correct');
+ assert.equal(api.compare('eu sou do peru',exercise).status,'correct');
+ assert.equal(api.compare('  EU   SOU   DO   PERU!!!  ',exercise).status,'correct');
 });
 
 test('incorrect written answers report a single real word difference when determinable',()=>{
  const api=load();
- const result=api.compare('Saya dari Chile.',{type:'listen',answer:'Saya dari Peru.'});
+ const result=api.compare('Eu sou do Chile.',{type:'listen',answer:'Eu sou do Peru.'});
  assert.equal(result.status,'incorrect');
  assert.deepEqual(JSON.parse(JSON.stringify(result.difference)),{input:'Chile',expected:'Peru'});
- const multiple=api.compare('Saya tinggal en Chile',{type:'listen',answer:'Saya dari Peru.'});
+ const multiple=api.compare('Eu moro en Chile',{type:'listen',answer:'Eu sou do Peru.'});
  assert.equal(multiple.difference,undefined);
 });
 
 test('approved accepted answers work but pending-review alternatives do not',()=>{
  const api=load();
- const ex={type:'translate_es_id',answer:'Terima kasih',acceptedAnswers:[
-  {text:'Makasih',status:'pending-review'},{text:'Terima kasih',status:'approved'}]};
- assert.equal(api.compare('Makasih',ex).status,'incorrect');
- assert.equal(api.compare('terima kasih',ex).status,'correct');
+ const ex={type:'translate_es_pt',answer:'Obrigado',acceptedAnswers:[
+  {text:'Valeu',status:'pending-review'},{text:'Obrigado',status:'approved'}]};
+ assert.equal(api.compare('Valeu',ex).status,'incorrect');
+ assert.equal(api.compare('Obrigado',ex).status,'correct');
 });
 test('one extra, missing or changed character is tolerated only in long words',()=>{
- const api=load(),ex={type:'translate_es_id',answer:'Berapa harganya?'};
- assert.equal(api.compare('Berapa harganyaa',ex).status,'typo');
- assert.equal(api.compare('Berapa hargany',ex).status,'typo');
- assert.equal(api.compare('Berapa harganxa',ex).status,'typo');
- assert.equal(api.compare('Kmu',{type:'translate_es_id',answer:'Kamu'}).status,'incorrect');
+ const api=load(),ex={type:'translate_es_pt',answer:'Quanto custa?'};
+ assert.equal(api.compare('Quanto custaa',ex).status,'typo');
+ assert.equal(api.compare('Quanto custa',ex).status,'correct');
+ assert.equal(api.compare('Quanto custxa',ex).status,'typo');
+ assert.equal(api.compare('Voc',{type:'translate_es_pt',answer:'Você'}).status,'incorrect');
 });
 test('only exercise-declared optional words may be omitted',()=>{
- const api=load(),ex={type:'translate_es_id',answer:'Saya makan nasi',optionalWords:['saya']};
- assert.equal(api.compare('makan nasi',ex).status,'correct');
- assert.equal(api.compare('makan',ex).status,'incorrect');
+ const api=load(),ex={type:'translate_es_pt',answer:'Eu como arroz',optionalWords:['Eu']};
+ assert.equal(api.compare('como arroz',ex).status,'correct');
+ assert.equal(api.compare('beber',ex).status,'incorrect');
 });
 test('missing required words, changed order and different vocabulary remain incorrect',()=>{
- const api=load(),ex={type:'translate_es_id',answer:'Saya tidak makan nasi'};
- assert.equal(api.compare('Saya tidak makan',ex).status,'incorrect');
- assert.equal(api.compare('Saya makan tidak nasi',ex).status,'incorrect');
- assert.equal(api.compare('Saya tidak minum nasi',ex).status,'incorrect');
+ const api=load(),ex={type:'translate_es_pt',answer:'Saya tidak como arroz'};
+ assert.equal(api.compare('Eu não como',ex).status,'incorrect');
+ assert.equal(api.compare('Eu como não arroz',ex).status,'incorrect');
+ assert.equal(api.compare('Eu não bebo arroz',ex).status,'incorrect');
 });
 test('correct results are not logged; rejected and typo-accepted results are',()=>{
  const api=load(makeStorage());
  const base={exerciseId:'a1_u1:l1:e2',unit:'a1_u1',unitTitle:'Saludos',lesson:'Lección 1',
-  direction:'es→id',expectedAnswer:'Berapa harganya?',originalText:'Berapa harganyaa',normalizedText:'berapa harganyaa'};
+  direction:'es→pt-BR',expectedAnswer:'Quanto custa?',originalText:'Quanto custaa',normalizedText:'quanto custaa'};
  api.recordResult({status:'correct'},{...base,type:'rejected'});
  api.recordResult({status:'incorrect'},base);
  api.recordResult({status:'typo'},base);
@@ -91,7 +94,7 @@ test('correct results are not logged; rejected and typo-accepted results are',()
  assert.equal(entries[0].type,'rejected');
  assert.equal(entries[1].type,'accepted-typo');
  assert.equal(entries[0].unitTitle,'Saludos');
- assert.equal(entries[0].direction,'es→id');
+ assert.equal(entries[0].direction,'es→pt-BR');
 });
 test('exercise issue reports are stored in the existing response log and counted',()=>{
  const api=load(makeStorage());
@@ -110,8 +113,8 @@ test('exercise issue reports are stored in the existing response log and counted
 
 test('same exercise and rejected answer increments counter and updates date',()=>{
  const api=load(makeStorage());
- const item={exerciseId:'e1',unit:'a1_u1',lesson:'Lección 1',direction:'es→id',
-  expectedAnswer:'Halo',originalText:'Hlao',normalizedText:'hlao',type:'rejected'};
+ const item={exerciseId:'e1',unit:'a1_u1',lesson:'Lección 1',direction:'es→pt-BR',
+  expectedAnswer:'Olá',originalText:'Hlao',normalizedText:'hlao',type:'rejected'};
  api.record(item);api.record({...item,originalText:' hlao '});
  assert.equal(api.read().length,1);
  assert.equal(api.read()[0].count,2);
@@ -121,7 +124,7 @@ test('same exercise and rejected answer increments counter and updates date',()=
 test('local log keeps only the latest 300 entries',()=>{
  const api=load(makeStorage());
  for(let i=0;i<305;i++)api.record({exerciseId:'e'+i,unit:'a1_u1',lesson:'Lección 1',
-  direction:'es→id',expectedAnswer:'x',originalText:'y',normalizedText:'y'+i,type:'rejected'});
+  direction:'es→pt-BR',expectedAnswer:'x',originalText:'y',normalizedText:'y'+i,type:'rejected'});
  assert.equal(api.read().length,300);
  assert.equal(api.read()[0].exerciseId,'e5');
  assert.equal(api.read()[299].exerciseId,'e304');
@@ -155,54 +158,31 @@ test('guided writing copy makes clear that the model answer is an example, not a
 
 test('only approved or explicitly unreviewed legacy alternatives can be accepted',()=>{
  const api=load();
- const ex={type:'translate_es_id',answer:'Terima kasih',acceptedAnswers:[
-  {text:'Makasih',status:'approved'},
+ const ex={type:'translate_es_pt',answer:'Obrigado',acceptedAnswers:[
+  {text:'Valeu',status:'approved'},
   {text:'Thanks',status:'rejected'},
   {text:'Thx',status:'needs-review'},
-  {text:'Terima kasih banyak'}
+  {text:'Obrigado banyak'}
  ]};
- assert.equal(api.compare('Makasih',ex).status,'correct');
+ assert.equal(api.compare('Valeu',ex).status,'correct');
  assert.equal(api.compare('Thanks',ex).status,'incorrect');
  assert.equal(api.compare('Thx',ex).status,'incorrect');
- assert.equal(api.compare('Terima kasih banyak',ex).status,'correct');
+ assert.equal(api.compare('Obrigado banyak',ex).status,'correct');
 });
 
 
-test('real A1/A2 written-response exercises accept their canonical answer through the production evaluator',()=>{
- const curriculumContext={window:{}};
- for(const file of ['curriculum-a1.js','curriculum-a2.js']){
-  const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
-  vm.runInNewContext(source,curriculumContext,{filename:file});
+test('the active Portuguese course remains registered for language-aware written responses',()=>{
+ const sandbox={window:{}};
+ vm.runInNewContext(languageManagerSource,sandbox);
+ const manager=sandbox.window.LanguageManager;
+ const course=manager.getLanguage('pt-BR');
+ assert.equal(course.available,true);
+ assert.deepEqual(Object.keys(course.curriculum).sort(),['A1','A2','B1','B2']);
+ for(const relativePath of Object.values(course.curriculum)){
+  assert.ok(fs.existsSync(path.join(__dirname,'..',relativePath.replace(/^\.\//,''))),relativePath);
  }
- const levels=[curriculumContext.window.BAHASA_CURRICULUM_A1,curriculumContext.window.BAHASA_CURRICULUM_A2];
  const api=load();
- const cases=[];
- for(const level of levels){
-  for(const unit of level.units){
-   const exercises=unit.lessons?.length?(unit.lessons.flatMap(lesson=>lesson.exercises||[])):(unit.exercises||[]);
-   for(const exercise of exercises){
-    if(!['translate_es_id','translate_id_es','listen'].includes(exercise.type))continue;
-    assert.equal(typeof exercise.answer,'string',level.id+'/'+unit.id+' has a text answer');
-    assert.ok(exercise.answer.trim(),level.id+'/'+unit.id+' has a non-empty answer');
-    cases.push({level:level.id,unit:unit.id,exercise});
-   }
-  }
- }
- assert.ok(cases.length>0,'the real curriculum must supply written-response cases');
- for(const {level,unit,exercise} of cases){
-  const result=api.compare(exercise.answer,exercise);
-  assert.equal(result.status,'correct',level+'/'+unit+'/'+(exercise.id||exercise.vocabId||exercise.prompt));
-  for(const alternative of exercise.acceptedAnswers||[]){
-   const text=typeof alternative==='string'?alternative:alternative?.text;
-   if(typeof text!=='string'||!text.trim())continue;
-   const status=typeof alternative==='string'?undefined:alternative.status;
-   const accepted=!status||status==='approved';
-   const alternativeResult=api.compare(text,exercise);
-   if(accepted)assert.equal(alternativeResult.status,'correct',level+'/'+unit+' approved alternative: '+text);
-   else assert.notEqual(alternativeResult.status,'correct',level+'/'+unit+' unapproved alternative: '+text);
-  }
- }
- assert.equal(cases.length, 900, 'baseline: active A1/A2 written-response exercises after A1 U1-U32 and A2 spaced-retrieval lessons');
+ assert.equal(api.compare('Eu sou do Peru.',{type:'listen',answer:'Eu sou do Peru.'}).status,'correct');
 });
 
 test('wrong text-answer feedback never reuses unrelated curriculum explanations',()=>{

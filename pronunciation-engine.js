@@ -4,9 +4,9 @@
         activeRecognition: null,
         getLanguageConfig() {
             const manager = window.LanguageManager;
-            const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'id';
+            const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
             const language = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-            return language || { code: 'id', locale: 'id-ID', name: 'idioma del curso' };
+            return language || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso' };
         },
         stop() {
             if (!this.activeRecognition) return;
@@ -25,7 +25,7 @@
             const recognition = new Recognition();
             this.activeRecognition = recognition;
             const language = this.getLanguageConfig();
-            const locale = language.locale || 'id-ID';
+            const locale = language.locale || 'pt-BR';
             recognition.lang = locale;
             recognition.continuous = false;
             recognition.interimResults = true;

@@ -13,15 +13,16 @@ vm.runInNewContext(languageManagerSource, sandbox);
 vm.runInNewContext(source, sandbox);
 const Namespace = sandbox.window.ProgressNamespace;
 
-test('progress namespace derives its supported codes from the central language catalog', () => {
+test('progress namespace derives supported codes from the retained language catalog', () => {
     const catalogCodes = sandbox.window.LanguageManager.list().map(({ code }) => code);
     assert.equal(Namespace.supportedLanguages.join(','), catalogCodes.join(','));
+    assert.equal(Namespace.supportedLanguages.includes('id'), false);
     assert.equal(Object.isFrozen(Namespace.supportedLanguages), true);
 });
 
 test('a newly catalogued code is accepted without editing a second language list', () => {
     const customSandbox = {
-        window: { LanguageManager: { list: () => [{ code: 'id' }, { code: 'xx' }] } },
+        window: { LanguageManager: { list: () => [{ code: 'xx' }] } },
         Object, Set, String, Error, Array
     };
     vm.runInNewContext(source, customSandbox);
@@ -31,10 +32,11 @@ test('a newly catalogued code is accepted without editing a second language list
     assert.throws(() => customNamespace.storageKey('progress', 'unit_1', 'yy'), /no soportado/);
 });
 
-test('SRS and progress keys are namespaced without changing legacy Indonesian keys', () => {
-    assert.equal(Namespace.storageKey('srs', 'vocab_1', 'id'), 'vocab_1');
+test('all retained course progress keys are namespaced; retired unprefixed records are isolated', () => {
     assert.equal(Namespace.storageKey('srs', 'vocab_1', 'pt-BR'), 'pt-BR::vocab_1');
     assert.equal(Namespace.storageKey('progress', 'unit_1', 'en'), 'en::unit_1');
+    assert.equal(Namespace.belongsToLanguage('srs', 'vocab_1', 'pt-BR'), false);
+    assert.equal(Namespace.belongsToLanguage('srs', 'pt-BR::vocab_1', 'pt-BR'), true);
 });
 
 test('course settings are namespaced while device-wide preferences remain shared', () => {
@@ -44,32 +46,30 @@ test('course settings are namespaced while device-wide preferences remain shared
     assert.equal(Namespace.storageKey('settings', 'activeLanguage', 'pt-BR'), 'activeLanguage');
 });
 
-test('reads only the active language SRS entries and exposes their original logical IDs', () => {
+test('reads only the active retained language SRS entries and exposes original logical IDs', () => {
     const schedules = {
-        id: { attempts: 2, correct: 2, incorrect: 0, interval: 6, repetition: 2, efactor: 2.6, nextReview: 1700000000000, lastReviewed: 1699900000000 },
         pt: { attempts: 4, correct: 3, incorrect: 1, interval: 3, repetition: 1, efactor: 2.1, nextReview: 1700100000000, lastReviewed: 1700000000000 },
         en: { attempts: 7, correct: 4, incorrect: 3, interval: 1, repetition: 0, efactor: 1.8, nextReview: 1700200000000, lastReviewed: 1700100000000 }
     };
     const records = [
-        { key: 'vocab_1', val: schedules.id },
+        { key: 'vocab_legacy_indonesian', val: { attempts: 2 } },
         { key: 'pt-BR::vocab_1', val: schedules.pt },
         { key: 'en::vocab_1', val: schedules.en }
     ];
-    const id = Namespace.filterRecords('srs', records, 'id');
     const pt = Namespace.filterRecords('srs', records, 'pt-BR');
     const en = Namespace.filterRecords('srs', records, 'en');
-    assert.equal(id.length, 1);
     assert.equal(pt.length, 1);
     assert.equal(en.length, 1);
     assert.equal(pt[0].key, 'vocab_1');
-    assert.deepEqual(id[0].val, schedules.id, 'legacy Indonesian scheduling remains attached to its unprefixed key');
-    assert.deepEqual(pt[0].val, schedules.pt, 'Portuguese due date, interval and ease remain independent');
-    assert.deepEqual(en[0].val, schedules.en, 'English due date, interval and ease remain independent');
+    assert.deepEqual(pt[0].val, schedules.pt);
+    assert.deepEqual(en[0].val, schedules.en);
     assert.notEqual(pt[0].val.nextReview, en[0].val.nextReview);
     assert.notEqual(pt[0].val.efactor, en[0].val.efactor);
 });
 
-test('rejects unknown language codes before building storage keys', () => {
+test('uses Portuguese as the default namespace and rejects retired or unknown codes', () => {
+    assert.equal(Namespace.storageKey('srs', 'vocab_1'), 'pt-BR::vocab_1');
+    assert.throws(() => Namespace.storageKey('srs', 'vocab_1', 'id'), /no soportado/);
     assert.throws(() => Namespace.storageKey('srs', 'vocab_1', '../id'), /no soportado/);
     assert.throws(() => Namespace.filterRecords('srs', [], 'xx'), /no soportado/);
 });

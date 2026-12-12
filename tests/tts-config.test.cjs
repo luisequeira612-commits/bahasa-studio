@@ -37,7 +37,7 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
     assert.equal(config.languages.fr.dataset_license, 'CC BY 4.0');
     assert.match(config.languages.fr.attribution_text, /Yamagishi/);
     const docs = fs.readFileSync(path.join(__dirname, '..', 'docs', 'AUDIO.md'), 'utf8');
-    assert.match(docs, /reader 92/);
+    assert.match(docs, /Kokoro se distribuye bajo Apache 2\.0/);
     assert.match(docs, /af_heart/);
     assert.match(docs, /ff_siwis/);
 });

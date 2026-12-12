@@ -178,14 +178,17 @@ test('service worker installs its declared cache, removes only older app caches 
 });
 
 
-test('voice test uses the active language phrase and never falls back to Indonesian', async () => {
+test('voice test uses the active language phrase and has no Indonesian fallback', async () => {
   const languageManager = await read('language-manager.js');
   const audioEngine = await read('audio-engine.js');
-  assert.match(languageManager, /id: Object\.freeze\(\{[^\n]*testPhrase:\s*'Selamat pagi!'/);
+  const sandbox = { window: {} };
+  vm.runInNewContext(languageManager, sandbox);
+  assert.equal(sandbox.window.LanguageManager.isSupported('id'), false);
+  assert.equal(sandbox.window.LanguageManager.list().length, 9);
   assert.match(audioEngine, /const language = this\.getLanguageConfig\(\);[\s\S]*?const phrase = String\(language\.testPhrase \|\| ''\)\.trim\(\)/);
   assert.match(audioEngine, /if \(!phrase\)[\s\S]*?return false;/);
   assert.match(audioEngine, /return this\.speak\(phrase\);/);
-  assert.doesNotMatch(audioEngine, /return this\.speak\('terima kasih'\)/);
+  assert.doesNotMatch(audioEngine, /Selamat pagi|terima kasih/);
 });
 
 test('language catalog keeps the approved teaching variants and does not activate Portuguese prematurely', async () => {

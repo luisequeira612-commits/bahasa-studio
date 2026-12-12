@@ -23,7 +23,7 @@ function startServer(){
  return new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(server)));
 }
 
-test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, aislando el progreso pt-BR del indonesio', {timeout:120000}, async()=>{
+test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, aislando el progreso pt-BR del inglés', {timeout:120000}, async()=>{
  const server=await startServer();
  const address=server.address();
  const browser=await chromium.launch({headless:true});
@@ -39,7 +39,7 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   const cacheReady=await page.evaluate(async()=>{
-   const cache=await caches.open('bahasa-studio-v3.8.177');
+   const cache=await caches.open('bahasa-studio-v3.8.180');
    return Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/index.js',location.href).href)) &&
      Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-01-06.js',location.href).href)) &&
      Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-13-18.js',location.href).href)) &&
@@ -94,12 +94,12 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
    const recycled=u3.exercises.filter(ex=>previous.has(ex.vocabId)).map(ex=>ex.vocabId);
    const now=new Date(2026,10,23,12);
    const ptKey=ProgressNamespace.storageKey('progress','unit_1','pt-BR');
-   const idKey=ProgressNamespace.storageKey('progress','unit_1','id');
-   const progressRecords=[{key:ptKey,val:{completed:false}},{key:idKey,val:{completed:true}}];
+   const enKey=ProgressNamespace.storageKey('progress','unit_1','en');
+   const progressRecords=[{key:ptKey,val:{completed:false}},{key:enKey,val:{completed:true}}];
    const ptProgress=ProgressNamespace.filterRecords('progress',progressRecords,'pt-BR');
-   const idProgress=ProgressNamespace.filterRecords('progress',progressRecords,'id');
+   const enProgress=ProgressNamespace.filterRecords('progress',progressRecords,'en');
    await StudyHistory.record('points',12,now,'pt-BR');
-   await StudyHistory.record('points',5,now,'id');
+   await StudyHistory.record('points',5,now,'en');
    return {
     units:curriculum.units.map(unit=>({id:unit.id,lessons:unit.lessons.length})),
     a2Units:a2.units.map(unit=>({id:unit.id,lessons:unit.lessons.length,vocab:unit.vocab.length})),
@@ -109,11 +109,11 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
     b2Units:b2.units.map(unit=>({id:unit.id,lessons:unit.lessons.length,vocab:unit.vocab.length})),
     b2TotalUnits:b2.totalUnits,
     recycled,
-    ptKey,idKey,
+    ptKey,enKey,
     ptProgress:ptProgress.map(record=>record.val.completed),
-    idProgress:idProgress.map(record=>record.val.completed),
+    enProgress:enProgress.map(record=>record.val.completed),
     ptHistory:localStorage.getItem(StudyHistory.storageKey('pt-BR')),
-    idHistory:localStorage.getItem(StudyHistory.storageKey('id')),
+    enHistory:localStorage.getItem(StudyHistory.storageKey('en')),
     available:LanguageManager.isAvailable('pt-BR')
    };
   });
@@ -126,11 +126,11 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
   assert.deepEqual(result.b2Units,Array.from({length:40},(_,index)=>({id:'ptbr_b2_u'+(index+1),lessons:5,vocab:10})));
   assert.equal(result.b2TotalUnits,40);
   assert.equal(result.ptKey,'pt-BR::unit_1');
-  assert.equal(result.idKey,'unit_1');
+  assert.equal(result.enKey,'en::unit_1');
   assert.deepEqual(result.ptProgress,[false]);
-  assert.deepEqual(result.idProgress,[true]);
+  assert.deepEqual(result.enProgress,[true]);
   assert.match(result.ptHistory,/12/);
-  assert.match(result.idHistory,/5/);
+  assert.match(result.enHistory,/5/);
   assert.equal(result.available,true);
   await context.close();
  }finally{
@@ -168,7 +168,7 @@ test('Playwright: instala desde cero y carga todo el currículo inglés A1-B2 si
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   const missing=await page.evaluate(async assets=>{
-   const cache=await caches.open('bahasa-studio-v3.8.177');
+   const cache=await caches.open('bahasa-studio-v3.8.180');
    const missing=[];
    for(const asset of assets){
     const cached=await cache.match(new URL(asset,location.origin+'/').href);

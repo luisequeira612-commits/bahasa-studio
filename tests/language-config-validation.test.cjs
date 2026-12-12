@@ -30,7 +30,7 @@ const futureLanguage = {
     available: false
 };
 
-test('the existing ten-language catalog satisfies the shared structural contract', () => {
+test('the existing nine-language catalog satisfies the shared structural contract', () => {
     const manager = createManager();
     const result = manager.validateLanguageCatalog(manager.list());
     assert.equal(result.valid, true, result.errors.join(', '));
@@ -41,7 +41,7 @@ test('a hypothetical language can be validated without adding it to the real reg
     const result = manager.validateLanguageConfig(futureLanguage);
     assert.equal(result.valid, true, result.errors.join(', '));
     assert.equal(manager.isSupported('xx'), false);
-    assert.equal(manager.list().length, 10);
+    assert.equal(manager.list().length, 9);
 });
 
 test('catalog validation rejects duplicate language codes', () => {

@@ -1,3 +1,5 @@
+> **ARCHIVADO — 11 dic 2026:** el dueño retiró el idioma indonesio por falta de claridad sobre los derechos de audio. Este documento es histórico; sus tareas, modelos, clips y planes quedan supersedidos. No reanudar ni reutilizar el contenido como parte del runtime.
+
 # Evaluación de TTS indonesio gratuito y offline
 
 Fecha: 14 nov 2026  

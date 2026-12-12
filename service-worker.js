@@ -1,11 +1,11 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.177';
+const CACHE_NAME = 'bahasa-studio-v3.8.180';
 // Force a worker update after the temporary TTS sample cache bypass; install refreshes this cache with cache: 'reload'.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 const LANGUAGE_AUDIO_INVENTORY_ASSETS = LanguageManager.list()
-    .filter(({ code, curriculum }) => code !== 'id' && Object.keys(curriculum || {}).length > 0)
+    .filter(({ curriculum }) => Object.keys(curriculum || {}).length > 0)
     .flatMap(({ audioPath }) => [audioPath + 'manifest.json', audioPath + 'metadata.json']);
 
 function audioLanguageFromRequest(request) {
@@ -22,7 +22,7 @@ function audioLanguageFromRequest(request) {
 }
 
 function audioCacheName(language) {
-    return language === 'id' ? AUDIO_CACHE_NAME : AUDIO_CACHE_NAME + '-' + language;
+    return AUDIO_CACHE_NAME + '-' + language;
 }
 const ENGLISH_CURRICULUM_ASSETS = [
     './languages/en/curriculum/a1/index.js',
@@ -78,8 +78,8 @@ const ENGLISH_CURRICULUM_ASSETS = [
     './languages/en/curriculum/b2/units-59-60.js'
 ];
 
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './assessment.html', './assessment-engine.js', './conversation-engine.js', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './storage-status-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './curriculum-a1.js', './curriculum-a2.js', './languages/pt-BR/curriculum/a1/index.js', './languages/pt-BR/curriculum/a1/units-01-06.js', './languages/pt-BR/curriculum/a1/units-07-12.js', './languages/pt-BR/curriculum/a1/units-13-18.js', './languages/pt-BR/curriculum/a1/units-19-21.js', './languages/pt-BR/curriculum/a1/units-22-24.js', './languages/pt-BR/curriculum/a2/index.js', './languages/pt-BR/curriculum/a2/units-01-03.js', './languages/pt-BR/curriculum/a2/units-04-06.js', './languages/pt-BR/curriculum/a2/units-07-09.js', './languages/pt-BR/curriculum/a2/units-10-12.js', './languages/pt-BR/curriculum/a2/units-13-15.js', './languages/pt-BR/curriculum/a2/units-16-18.js', './languages/pt-BR/curriculum/a2/units-19-21.js', './languages/pt-BR/curriculum/a2/units-22-24.js', './languages/pt-BR/curriculum/a2/units-25-27.js', './languages/pt-BR/curriculum/a2/units-28-30.js', './languages/pt-BR/curriculum/b1/index.js', './languages/pt-BR/curriculum/b1/units-01-03.js', './languages/pt-BR/curriculum/b1/units-04-06.js', './languages/pt-BR/curriculum/b1/units-07-09.js', './languages/pt-BR/curriculum/b1/units-10-12.js', './languages/pt-BR/curriculum/b1/units-13-15.js', './languages/pt-BR/curriculum/b1/units-16-18.js', './languages/pt-BR/curriculum/b1/units-19-21.js', './languages/pt-BR/curriculum/b1/units-22-24.js', './languages/pt-BR/curriculum/b1/units-25-27.js', './languages/pt-BR/curriculum/b1/units-28-30.js', './languages/pt-BR/curriculum/b1/units-31-33.js',
-    './languages/pt-BR/curriculum/b1/units-34-36.js', './languages/pt-BR/curriculum/b2/index.js', './languages/pt-BR/curriculum/b2/units-01-03.js', './languages/pt-BR/curriculum/b2/units-04-06.js', './languages/pt-BR/curriculum/b2/units-07-09.js', './languages/pt-BR/curriculum/b2/units-10-12.js', './languages/pt-BR/curriculum/b2/units-13-15.js', './languages/pt-BR/curriculum/b2/units-16-18.js', './languages/pt-BR/curriculum/b2/units-19-21.js', './languages/pt-BR/curriculum/b2/units-22-24.js', './languages/pt-BR/curriculum/b2/units-25-27.js', './languages/pt-BR/curriculum/b2/units-28-30.js', './languages/pt-BR/curriculum/b2/units-31-33.js', './languages/pt-BR/curriculum/b2/units-34-36.js', './languages/pt-BR/curriculum/b2/units-37-40.js', ...ENGLISH_CURRICULUM_ASSETS, './styles.css', './audio-engine.js', './audio/index.json', './audio/manifest.json', './audio/metadata.json', './audio/manifest-multilingual.json', ...LANGUAGE_AUDIO_INVENTORY_ASSETS, './offline-audio-manager.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './languages/pt-BR/curriculum/a1/index.js', './languages/pt-BR/curriculum/a1/units-01-06.js', './languages/pt-BR/curriculum/a1/units-07-12.js', './languages/pt-BR/curriculum/a1/units-13-18.js', './languages/pt-BR/curriculum/a1/units-19-21.js', './languages/pt-BR/curriculum/a1/units-22-24.js', './languages/pt-BR/curriculum/a2/index.js', './languages/pt-BR/curriculum/a2/units-01-03.js', './languages/pt-BR/curriculum/a2/units-04-06.js', './languages/pt-BR/curriculum/a2/units-07-09.js', './languages/pt-BR/curriculum/a2/units-10-12.js', './languages/pt-BR/curriculum/a2/units-13-15.js', './languages/pt-BR/curriculum/a2/units-16-18.js', './languages/pt-BR/curriculum/a2/units-19-21.js', './languages/pt-BR/curriculum/a2/units-22-24.js', './languages/pt-BR/curriculum/a2/units-25-27.js', './languages/pt-BR/curriculum/a2/units-28-30.js', './languages/pt-BR/curriculum/b1/index.js', './languages/pt-BR/curriculum/b1/units-01-03.js', './languages/pt-BR/curriculum/b1/units-04-06.js', './languages/pt-BR/curriculum/b1/units-07-09.js', './languages/pt-BR/curriculum/b1/units-10-12.js', './languages/pt-BR/curriculum/b1/units-13-15.js', './languages/pt-BR/curriculum/b1/units-16-18.js', './languages/pt-BR/curriculum/b1/units-19-21.js', './languages/pt-BR/curriculum/b1/units-22-24.js', './languages/pt-BR/curriculum/b1/units-25-27.js', './languages/pt-BR/curriculum/b1/units-28-30.js', './languages/pt-BR/curriculum/b1/units-31-33.js',
+    './languages/pt-BR/curriculum/b1/units-34-36.js', './languages/pt-BR/curriculum/b2/index.js', './languages/pt-BR/curriculum/b2/units-01-03.js', './languages/pt-BR/curriculum/b2/units-04-06.js', './languages/pt-BR/curriculum/b2/units-07-09.js', './languages/pt-BR/curriculum/b2/units-10-12.js', './languages/pt-BR/curriculum/b2/units-13-15.js', './languages/pt-BR/curriculum/b2/units-16-18.js', './languages/pt-BR/curriculum/b2/units-19-21.js', './languages/pt-BR/curriculum/b2/units-22-24.js', './languages/pt-BR/curriculum/b2/units-25-27.js', './languages/pt-BR/curriculum/b2/units-28-30.js', './languages/pt-BR/curriculum/b2/units-31-33.js', './languages/pt-BR/curriculum/b2/units-34-36.js', './languages/pt-BR/curriculum/b2/units-37-40.js', ...ENGLISH_CURRICULUM_ASSETS, './styles.css', './audio-engine.js', './audio/manifest-multilingual.json', ...LANGUAGE_AUDIO_INVENTORY_ASSETS, './offline-audio-manager.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
 
 const inFlightAudioFetches = new Map();
 
@@ -171,9 +171,9 @@ async function createRangeResponse(response, rangeHeader, request) {
     return new Response(partial, { status: 206, statusText: 'Partial Content', headers });
 }
 
-const audioMetadataRequest = (language) => new Request(new URL(language === 'id' ? './audio/metadata.json' : './audio/' + language + '/metadata.json', self.location.href).href);
+const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
-async function readAudioHashes(cache, language = 'id') {
+async function readAudioHashes(cache, language = 'pt-BR') {
     try {
         const response = await cache.match(audioMetadataRequest(language));
         if (!response || response.status !== 200) return null;
@@ -239,7 +239,7 @@ async function migrateLegacyAudioCache() {
         legacyNames = keys.filter((name) => name.startsWith('bahasa-studio-') && name !== CACHE_NAME);
         for (const language of AUDIO_LANGUAGES) {
             const name = audioCacheName(language);
-            if (language !== 'id' && !keys.includes(name)) continue;
+            if (!keys.includes(name)) continue;
             const audioCache = await caches.open(name);
             audioCaches.set(language, audioCache);
             hashesByLanguage.set(language, await readAudioHashes(appCache, language));
@@ -384,8 +384,18 @@ self.addEventListener('activate', (e) => {
         } catch (_) {
             // Activation must remain available even if storage migration fails.
         }
-        // Start the new voice library with an empty cache; never reuse old Piper clips.
+        // Remove only per-language audio caches whose language is no longer supported.
+        // Keep every retained language cache intact while pruning unsupported caches.
         try {
+            const audioCachePrefix = AUDIO_CACHE_NAME + '-';
+            const cacheNames = await caches.keys();
+            for (const name of cacheNames) {
+                if (!name.startsWith(audioCachePrefix)) continue;
+                const language = name.slice(audioCachePrefix.length);
+                if (!AUDIO_LANGUAGES.has(language)) await caches.delete(name);
+            }
+            // Start the new voice library without reusing old unnamespaced Piper caches.
+            await caches.delete(AUDIO_CACHE_NAME);
             await caches.delete('guardi-audio-v1');
         } catch (_) {
             // Retry cleanup on the next activation.

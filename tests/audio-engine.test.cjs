@@ -12,7 +12,7 @@ function createEngine(options = {}) {
     const createdAudio = [];
     let availableVoices = options.voices || [];
     let cancelCalls = 0;
-    const hint = { textContent: '💡 Toca una palabra en indonesio para consultar su significado sin salir de la lección.' };
+    const hint = { textContent: '💡 Toca una palabra en portugués para consultar su significado sin salir de la lección.' };
     const languageTrigger = { attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } };
     const statuses = {
         audioVoiceStatus: { textContent: '' },
@@ -54,8 +54,8 @@ function createEngine(options = {}) {
         window: {
             speechSynthesis: options.noSynth ? null : synth,
             LanguageManager: {
-                getActiveLanguage: () => (options.language || { code: 'id' }).code,
-                getLanguage: () => options.language || { code: 'id', locale: 'id-ID', name: 'Indonesio', audioPath: './audio/id/', voiceStatus: 'configured', testPhrase: 'terima kasih' }
+                getActiveLanguage: () => (options.language || { code: 'pt-BR' }).code,
+                getLanguage: () => options.language || { code: 'pt-BR', locale: 'pt-BR', name: 'portugués', audioPath: './audio/pt-BR/', voiceStatus: 'configured', testPhrase: 'bom dia' }
             }
         },
         document: {
@@ -88,12 +88,12 @@ test('hashText coincide con el SHA-1 de export-audio-manifest y normaliza espaci
     assert.equal(setup.engine.hashText('  Halo   Dunia  '), expected);
 });
 
-test('reproduce el MP3 incluido aunque el dispositivo no tenga voz indonesia', () => {
+test('reproduce el MP3 incluido aunque el dispositivo no tenga voz portuguesa', () => {
     const setup = createEngine();
-    setup.engine.speak('Halo!');
-    const expected = crypto.createHash('sha1').update('halo!', 'utf8').digest('hex').slice(0, 12);
+    setup.engine.speak('Olá!');
+    const expected = crypto.createHash('sha1').update('olá!', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio.length, 1);
-    assert.equal(setup.createdAudio[0].src, './audio/id/' + expected + '.mp3');
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
     assert.equal(setup.createdAudio[0].playCalls, 1);
     assert.equal(setup.createdAudio[0].playbackRate, 1);
     assert.equal(setup.spoken.length, 0);
@@ -105,39 +105,39 @@ test('si falta el MP3 y no hay voz enumerada, solicita al navegador la voz del l
     setup.engine.speak('frase sin clip');
     setup.createdAudio[0].fail();
     assert.equal(setup.spoken.length, 1);
-    assert.equal(setup.spoken[0].lang, 'id-ID');
+    assert.equal(setup.spoken[0].lang, 'pt-BR');
     assert.equal(setup.spoken[0].voice, null);
 });
 
-test('si falta el MP3, usa únicamente una voz indonesia instalada como respaldo', () => {
-    const voice = { name: 'Bahasa Indonesia', lang: 'id-ID' };
+test('si falta el MP3, usa únicamente una voz portuguesa instalada como respaldo', () => {
+    const voice = { name: 'Portuguese voice', lang: 'pt-BR' };
     const setup = createEngine({ voices: [voice] });
     setup.engine.speak('frase sin clip');
     setup.createdAudio[0].fail();
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].text, 'frase sin clip');
-    assert.equal(setup.spoken[0].lang, 'id-ID');
+    assert.equal(setup.spoken[0].lang, 'pt-BR');
     assert.equal(setup.spoken[0].voice, voice);
 });
 
 test('la velocidad predeterminada reproduce el audio a velocidad natural', () => {
     const setup = createEngine();
     assert.equal(setup.engine.rate, 1);
-    setup.engine.speak('Makan');
+    setup.engine.speak('Comer');
     assert.equal(setup.createdAudio[0].playbackRate, 1);
 });
 
 test('la velocidad seleccionada se aplica al MP3 que está sonando', () => {
     const setup = createEngine();
-    setup.engine.speak('Halo!');
+    setup.engine.speak('Olá!');
     assert.equal(setup.engine.setRate(0.7, false), true);
     assert.equal(setup.createdAudio[0].playbackRate, 0.7);
 });
 
-test('si el navegador no admite Audio, intenta solo el respaldo indonesio', () => {
-    const voice = { name: 'Bahasa Indonesia', lang: 'id-ID' };
+test('si el navegador no admite Audio, intenta solo el respaldo portugués', () => {
+    const voice = { name: 'Portuguese voice', lang: 'pt-BR' };
     const setup = createEngine({ noAudio: true, voices: [voice] });
-    setup.engine.speak('Halo!');
+    setup.engine.speak('Olá!');
     assert.equal(setup.createdAudio.length, 0);
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].voice, voice);
@@ -147,13 +147,13 @@ test('el botón de prueba reproduce una frase incluida sin exigir voces del disp
     const setup = createEngine();
     setup.engine.testVoice();
     assert.equal(setup.createdAudio.length, 1);
-    assert.equal(setup.createdAudio[0].src, './audio/id/' +
-        crypto.createHash('sha1').update('terima kasih', 'utf8').digest('hex').slice(0, 12) + '.mp3');
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' +
+        crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12) + '.mp3');
     assert.match(setup.statuses.voiceTestStatus.textContent, /grabación Piper incluida/i);
 });
 
 
-test('el botón de prueba no reproduce una frase indonesia para un idioma sin frase configurada', () => {
+test('el botón de prueba no reproduce una frase portuguesa para un idioma sin frase configurada', () => {
     const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
     const setup = createEngine({ language });
     assert.equal(setup.engine.testVoice(), false);
@@ -165,7 +165,7 @@ test('el botón de prueba no reproduce una frase indonesia para un idioma sin fr
 test('usa la ruta y el locale de la configuración del idioma activo', () => {
     const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
     const voice = { name: 'Portuguese voice', lang: 'pt-BR' };
-    const setup = createEngine({ language, voices: [{ name: 'Indonesian voice', lang: 'id-ID' }, voice] });
+    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'es-ES' }, voice] });
     setup.engine.speak('bom dia');
     const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
@@ -214,11 +214,11 @@ test('localiza el mensaje de consulta y la etiqueta accesible al idioma activo',
     setup.engine.localizeCourseLabels();
     assert.equal(setup.hint.textContent, '💡 Toca una palabra en portugués para consultar su significado sin salir de la lección.');
     assert.equal(setup.languageTrigger.attributes['aria-label'], 'Cambiar idioma de estudio. Portugués actual');
-    language.name = 'Indonesio';
-    language.locale = 'id-ID';
+    language.name = 'portugués';
+    language.locale = 'pt-BR';
     setup.engine.localizeCourseLabels();
-    assert.equal(setup.hint.textContent, '💡 Toca una palabra en indonesio para consultar su significado sin salir de la lección.');
-    assert.equal(setup.languageTrigger.attributes['aria-label'], 'Cambiar idioma de estudio. Indonesio actual');
+    assert.equal(setup.hint.textContent, '💡 Toca una palabra en portugués para consultar su significado sin salir de la lección.');
+    assert.equal(setup.languageTrigger.attributes['aria-label'], 'Cambiar idioma de estudio. portugués actual');
 });
 
 test('las seis palabras iniciales de PT-BR usan la ruta y el locale portugueses', () => {
@@ -235,9 +235,9 @@ test('las seis palabras iniciales de PT-BR usan la ruta y el locale portugueses'
     }
 });
 
-test('PT-BR nunca usa una voz indonesia aunque sea la única instalada', () => {
+test('PT-BR nunca usa una voz portuguesa aunque sea la única instalada', () => {
     const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
-    const voice = { name: 'Indonesian device voice', lang: 'id-ID' };
+    const voice = { name: 'Spanish device voice', lang: 'es-ES' };
     const setup = createEngine({ language, voices: [voice] });
     setup.engine.speak('olá');
     setup.createdAudio[0].fail();
@@ -334,7 +334,7 @@ test('PT-BR no usa voces de otros idiomas y mantiene el locale solicitado si no 
         audioPath: './audio/pt-BR/', audioMode: 'speechSynthesis',
         voiceFallbackLocales: ['pt-PT']
     };
-    const setup = createEngine({ language, voices: [{ name: 'Indonesian voice', lang: 'id-ID' }] });
+    const setup = createEngine({ language, voices: [{ name: 'Spanish voice', lang: 'es-ES' }] });
     assert.equal(setup.engine.speak('bom dia'), true);
     assert.equal(setup.createdAudio.length, 0);
     assert.equal(setup.spoken.length, 1);

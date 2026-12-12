@@ -12,7 +12,7 @@ const loaderSource = fs.readFileSync(path.join(__dirname, '..', 'curriculum-load
 function createLoader() {
     const window = {
         document: { documentElement: { lang: 'es' } },
-        localStorage: { getItem() { return 'id'; }, setItem() {} },
+        localStorage: { getItem() { return 'pt-BR'; }, setItem() {} },
         BAHASA_CURRICULUM_A1: { id: 'A1', units: [{ id: 'a1_u1' }] },
         BAHASA_CURRICULUM_A2: { id: 'A2', units: [{ id: 'a2_u1' }] }
     };
@@ -22,26 +22,22 @@ function createLoader() {
     return window.CurriculumLoader;
 }
 
-test('resolves only explicitly registered legacy Indonesian curriculum files', () => {
+test('does not resolve retired Indonesian curriculum files and resolves retained languages', () => {
     const loader = createLoader();
-    assert.deepEqual(JSON.parse(JSON.stringify(loader.resolve('id', 'A1'))), {
-        language: 'id', level: 'A1', path: './curriculum-a1.js', exportName: 'BAHASA_CURRICULUM_A1'
-    });
+    assert.equal(loader.resolve('id', 'A1'), null);
     assert.deepEqual(JSON.parse(JSON.stringify(loader.resolve('pt-BR', 'B2'))), {
         language: 'pt-BR', level: 'B2', path: './languages/pt-BR/curriculum/b2/index.js', exportName: null
     });
     assert.equal(loader.resolve('../id', 'A1'), null);
-    assert.equal(loader.resolve('id', 'C1'), null);
+    assert.equal(loader.resolve('pt-BR', 'C1'), null);
 });
 
-test('returns already loaded Indonesian curriculum without network or script injection', async () => {
+test('rejects retired Indonesian curriculum requests instead of falling back to another language', async () => {
     const loader = createLoader();
-    const curriculum = await loader.load('id', 'A1');
-    assert.equal(curriculum.id, 'A1');
-    assert.equal(curriculum.units[0].id, 'a1_u1');
+    await assert.rejects(loader.load('id', 'A1'), error => String(error).includes('no está disponible'));
 });
 
-test('rejects unavailable future language curricula instead of falling back to Indonesian silently', async () => {
+test('rejects unavailable future language curricula instead of falling back to Portuguese silently', async () => {
     const loader = createLoader();
     await assert.rejects(loader.load('de', 'A1'), error => String(error).includes('no está disponible'));
 });
@@ -100,37 +96,32 @@ test('retries a curriculum path after a script loads without publishing its regi
 
 
 
-test('adapts legacy Indonesian and language-neutral vocabulary into one read-only view', () => {
+test('adapts language-neutral target vocabulary into a read-only view', () => {
     const loader = createLoader();
-    const legacy = { id: 'v1', idn: 'makan', esp: 'comer', ex: 'Saya makan.', exEsp: 'Yo como.' };
     const portuguese = {
         id: 'pt-1', target: 'café da manhã', esp: 'desayuno',
         ex: 'Tomo café da manhã.', exEsp: 'Desayuno.',
         reading: 'optional reading', tokens: ['café', 'da', 'manhã'],
         verification: { status: 'not_checked', sources: [] }
     };
-    const idView = loader.adaptVocabulary(legacy, 'id');
-    const ptView = loader.adaptVocabulary(portuguese, 'pt-BR');
-
-    assert.equal(idView.text, 'makan');
-    assert.equal(idView.translation, 'comer');
-    assert.equal(idView.example, 'Saya makan.');
-    assert.equal(ptView.text, 'café da manhã');
-    assert.deepEqual(JSON.parse(JSON.stringify(ptView.tokens)), ['café', 'da', 'manhã']);
-    assert.equal(ptView.verification.status, 'not_checked');
-    assert.equal(Object.isFrozen(idView), true);
-    assert.equal(legacy.target, undefined);
+    const adapted = loader.adaptVocabulary(portuguese, 'pt-BR');
+    assert.equal(adapted.text, 'café da manhã');
+    assert.equal(adapted.translation, 'desayuno');
+    assert.equal(adapted.example, 'Tomo café da manhã.');
+    assert.deepEqual(JSON.parse(JSON.stringify(adapted.tokens)), ['café', 'da', 'manhã']);
+    assert.equal(adapted.verification.status, 'not_checked');
+    assert.equal(Object.isFrozen(adapted), true);
     assert.equal(portuguese.idn, undefined);
 });
 
-test('does not infer Indonesian legacy fields for another language or mutate source data', () => {
+test('legacy Indonesian-only vocabulary fields are not adapted into a retained language', () => {
     const loader = createLoader();
     const legacyOnly = { id: 'x1', idn: 'makan', esp: 'comer' };
     const before = JSON.stringify(legacyOnly);
     assert.equal(loader.adaptVocabulary(legacyOnly, 'pt-BR').text, null);
-    assert.equal(loader.adaptVocabulary(legacyOnly, 'id').text, 'makan');
+    assert.equal(loader.adaptVocabulary(legacyOnly, 'id'), null);
     assert.equal(loader.adaptVocabulary(legacyOnly, '../id'), null);
-    assert.equal(loader.adaptVocabulary(null, 'id'), null);
+    assert.equal(loader.adaptVocabulary(null, 'pt-BR'), null);
     assert.equal(JSON.stringify(legacyOnly), before);
 });
 
@@ -171,13 +162,8 @@ test('lesson vocabulary cards use the common adapter and the active target local
 });
 
 
-test('adapts matching pairs from legacy Indonesian and language-neutral vocabulary', () => {
+test('adapts matching pairs from target and translation fields', () => {
     const loader = createLoader();
-    const legacy = [
-        { id: 'id-1', idn: 'makan', esp: 'comer' },
-        { id: 'id-2', idn: 'minum', esp: 'beber' },
-        { id: 'id-3', idn: 'tidur', esp: 'dormir' }
-    ];
     const portuguese = [
         { id: 'pt-1', target: 'café da manhã', esp: 'desayuno' },
         { id: 'pt-2', target: 'ônibus', esp: 'autobús' },
@@ -186,52 +172,33 @@ test('adapts matching pairs from legacy Indonesian and language-neutral vocabula
         { id: 'pt-5', target: 'metrô', esp: 'autobús' }
     ];
     const before = JSON.stringify(portuguese);
-    const idPairs = loader.adaptMatchingPairs(legacy, 'id');
-    const ptPairs = loader.adaptMatchingPairs(portuguese, 'pt-BR');
-
-    assert.deepEqual(JSON.parse(JSON.stringify(idPairs)), [
-        { target: 'makan', translation: 'comer' },
-        { target: 'minum', translation: 'beber' },
-        { target: 'tidur', translation: 'dormir' }
-    ]);
-    assert.deepEqual(JSON.parse(JSON.stringify(ptPairs)), [
+    const pairs = loader.adaptMatchingPairs(portuguese, 'pt-BR');
+    assert.deepEqual(JSON.parse(JSON.stringify(pairs)), [
         { target: 'café da manhã', translation: 'desayuno' },
         { target: 'ônibus', translation: 'autobús' },
         { target: 'trem', translation: 'tren' }
     ]);
-    assert.equal(Object.isFrozen(ptPairs), true);
-    assert.equal(Object.isFrozen(ptPairs[0]), true);
+    assert.equal(Object.isFrozen(pairs), true);
+    assert.equal(Object.isFrozen(pairs[0]), true);
     assert.equal(JSON.stringify(portuguese), before);
     assert.deepEqual(JSON.parse(JSON.stringify(loader.adaptMatchingPairs([], 'pt-BR'))), []);
-    assert.deepEqual(JSON.parse(JSON.stringify(loader.adaptMatchingPairs(legacy, '../id'))), []);
+    assert.deepEqual(JSON.parse(JSON.stringify(loader.adaptMatchingPairs([{id:'x',idn:'makan',esp:'comer'}], 'pt-BR'))), []);
 });
 
-test('adapts exercise answer locales without rewriting authored fields or acceptance rules', () => {
+test('adapts exercise answer locales for retained languages without rewriting authored fields', () => {
     const loader = createLoader();
-    const indonesian = {
-        type: 'fill', prompt: 'Completa la frase', answer: 'makan',
-        acceptedAnswers: ['makan', 'sedang makan']
-    };
     const portuguese = {
         type: 'fill', prompt: 'Complete a frase', answer: 'café da manhã',
         acceptedAnswers: ['café da manhã', 'desjejum']
     };
-    const spanish = { type: 'translate_id_es', prompt: 'Traduce', answer: 'comer' };
-    const explicitSpanish = { type: 'fill', prompt: 'Parafrasea', answer: 'comer', answerLanguage: 'es' };
-    const neutralTranslation = { type: 'translate_es_target', prompt: 'Traduce al idioma objetivo', answer: 'bom dia' };
-    const explicitNeutralTranslation = { type: 'translate_es_target', prompt: 'Traduce al idioma objetivo', answer: 'buenos días', answerLanguage: 'es' };
+    const spanish = { type: 'translate_target_es', prompt: 'Traduce', answer: 'desayuno' };
+    const target = { type: 'translate_es_target', prompt: 'Traduce al idioma objetivo', answer: 'bom dia' };
+    const explicitSpanish = { type: 'fill', prompt: 'Parafrasea', answer: 'desayuno', answerLanguage: 'es' };
     const original = JSON.stringify(portuguese);
-
-    const idView = loader.adaptExercise(indonesian, 'id');
     const ptView = loader.adaptExercise(portuguese, 'pt-BR');
     const esView = loader.adaptExercise(spanish, 'pt-BR');
+    const targetView = loader.adaptExercise(target, 'pt-BR');
     const explicitEsView = loader.adaptExercise(explicitSpanish, 'pt-BR');
-    const neutralPtView = loader.adaptExercise(neutralTranslation, 'pt-BR');
-    const explicitNeutralEsView = loader.adaptExercise(explicitNeutralTranslation, 'pt-BR');
-
-    assert.equal(idView.targetLocale, 'id-ID');
-    assert.equal(idView.answerLanguage, 'id');
-    assert.equal(idView.answerLocale, 'id-ID');
     assert.equal(ptView.targetLocale, 'pt-BR');
     assert.equal(ptView.answerLanguage, 'pt-BR');
     assert.equal(ptView.answerLocale, 'pt-BR');
@@ -239,14 +206,10 @@ test('adapts exercise answer locales without rewriting authored fields or accept
     assert.deepEqual(JSON.parse(JSON.stringify(ptView.acceptedAnswers)), ['café da manhã', 'desjejum']);
     assert.equal(esView.answerLanguage, 'es');
     assert.equal(esView.answerLocale, 'es');
+    assert.equal(targetView.answerLanguage, 'pt-BR');
+    assert.equal(targetView.answerLocale, 'pt-BR');
     assert.equal(explicitEsView.answerLocale, 'es');
-    assert.equal(neutralPtView.answerLanguage, 'pt-BR');
-    assert.equal(neutralPtView.answerLocale, 'pt-BR');
-    assert.equal(explicitNeutralEsView.answerLanguage, 'es');
-    assert.equal(explicitNeutralEsView.answerLocale, 'es');
     assert.equal(JSON.stringify(portuguese), original);
-    assert.equal(ptView.answer, 'café da manhã');
-    assert.equal(ptView.answerLocale, 'pt-BR');
 });
 
 test('rejects invalid exercise values and unsupported language codes', () => {
@@ -257,15 +220,19 @@ test('rejects invalid exercise values and unsupported language codes', () => {
 });
 
 
-test('adapts neutral vocabulary fields for SRS while preserving legacy Indonesian fields', () => {
+test('adapts neutral vocabulary fields for SRS without legacy language fields', () => {
     const loader = createLoader();
-    const neutral = loader.adaptVocabulary({ id: 'pt-1', target: 'bom dia', translation: 'buenos días', example: 'Bom dia!', exampleTranslation: '¡Buenos días!' }, 'pt-BR');
-    const legacy = loader.adaptVocabulary({ id: 'id-1', idn: 'selamat pagi', esp: 'buenos días', ex: 'Selamat pagi!', exEsp: '¡Buenos días!' }, 'id');
-    assert.deepEqual(JSON.parse(JSON.stringify(neutral)), { id: 'pt-1', text: 'bom dia', translation: 'buenos días', example: 'Bom dia!', exampleTranslation: '¡Buenos días!' });
-    assert.deepEqual(JSON.parse(JSON.stringify(legacy)), { id: 'id-1', text: 'selamat pagi', translation: 'buenos días', example: 'Selamat pagi!', exampleTranslation: '¡Buenos días!' });
+    const neutral = loader.adaptVocabulary({
+        id: 'pt-1', target: 'bom dia', translation: 'buenos días',
+        example: 'Bom dia!', exampleTranslation: '¡Buenos días!'
+    }, 'pt-BR');
+    const legacy = loader.adaptVocabulary({ id: 'old-1', idn: 'selamat pagi', esp: 'buenos días' }, 'pt-BR');
+    assert.deepEqual(JSON.parse(JSON.stringify(neutral)), {
+        id: 'pt-1', text: 'bom dia', translation: 'buenos días',
+        example: 'Bom dia!', exampleTranslation: '¡Buenos días!'
+    });
+    assert.equal(legacy.text, null);
 });
-
-
 
 test('loadUnits rejects block data whose unitNumber is missing, undeclared or duplicated', async () => {
     async function runWithUnits(units) {

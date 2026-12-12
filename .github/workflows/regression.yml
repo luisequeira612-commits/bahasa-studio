@@ -9,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -19,17 +20,7 @@ jobs:
       - name: Install browser test dependencies
         run: npm install
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Build canonical Indonesian metadata index
-        run: npm run curriculum:id-metadata-index -- artifacts/indonesian-metadata-index.json
-      - name: Upload canonical Indonesian metadata index
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: indonesian-metadata-index
-          path: artifacts/indonesian-metadata-index.json
-          if-no-files-found: error
-          retention-days: 7
+        run: npx playwright install chromium
       - name: Check JavaScript syntax
         run: find . -type f -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
       - name: Report authored lesson inventory (generated lessons excluded)
@@ -54,9 +45,6 @@ jobs:
           path: artifacts/curriculum-validation/*.md
           if-no-files-found: ignore
           retention-days: 14
-      - name: Run regression tests
-        run: node --test tests/regression.test.cjs
-
       - name: Study hint remains language-neutral
         run: node --test tests/study-language-neutral-hint.test.cjs
       - name: Run XP reward tests
@@ -65,8 +53,6 @@ jobs:
         run: node --test tests/exercise-shuffle.test.cjs
       - name: Run Gemini request error handling tests
         run: node --test tests/gemini-request.test.cjs
-      - name: Run Indonesian language markup tests
-        run: node --test tests/indonesian-language-markup.test.cjs
       - name: Run resilient service worker install tests
         run: node --test tests/service-worker-install.test.cjs
       - name: Run persistent audio cache migration tests
@@ -77,30 +63,14 @@ jobs:
         run: node --test tests/api-key-management.test.cjs
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
-      - name: Run Indonesian audio manifest export tests
+      - name: Run multilingual audio manifest export tests
         run: node --test tests/audio-manifest.test.mjs
       - name: Run offline audio preparation tests
         run: node --test tests/offline-audio-manager.test.cjs
-      - name: Run audio sample page generation tests
-        run: python -m unittest discover -s tests -p 'test_audio_generation.py'
-      - name: Run Whisper diagnostic metric tests
-        run: python -m unittest discover -s tests -p 'test_diagnose_whisper_sample.py'
-      - name: Run stratified audio audit manifest tests
-        run: python -m unittest discover -s tests -p 'test_build_audio_audit_manifest.py'
-      - name: Run technical audio audit tests
-        run: python -m unittest discover -s tests -p 'test_audio_technical_audit.py'
-      - name: Check Python audio generator syntax
-        run: python -m py_compile scripts/generate_audio.py
       - name: Check configurable Kokoro/Piper generator syntax
         run: python -m py_compile tools/generar_audio.py
       - name: Test bounded multilingual audio generation batches
         run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
-      - name: Run audio generation engine tests
-        run: python -m unittest discover -s tests -p 'test_audio_generation.py'
-      - name: Check Python audio audit syntax
-        run: python -m py_compile scripts/audit_audio_technical.py
-      - name: Run assessment speech recognition lifecycle tests
-        run: node --test tests/assessment-speech-recognition.test.cjs
       - name: Run speech recognition privacy boundary tests
         run: node --test tests/speech-recognition-privacy-boundary.test.cjs
       - name: Run phase 1 UI navigation tests
@@ -109,30 +79,14 @@ jobs:
         run: node --test tests/ui-redesign-phase-2.test.cjs
       - name: Run phase 3 touch and theme tests
         run: node --test tests/ui-redesign-phase-3.test.cjs
-      - name: Run phase 4 learning screen browser tests
-        run: node --test tests/learning-screen-phase-4.e2e.test.cjs
       - name: Run navigation pills view tests
         run: node --test tests/navigation-pills-view.test.cjs
       - name: Run current unit jump view tests
         run: node --test tests/current-unit-jump-view.test.cjs
-      - name: Run storage status view tests
-        run: node --test tests/storage-status-view.test.cjs
       - name: Run collapsible learning path browser tests
         run: node --test tests/learning-path-collapsible-sections.e2e.test.cjs
-      - name: Upload phase 4 mobile screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: learning-screen-phase-4-mobile-captures
-          path: artifacts/phase-4/*.png
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Run preview artifact coverage tests
         run: node --test tests/preview-artifact.test.cjs
-      - name: Run vocabulary review browser tests
-        run: node --test tests/vocabulary-review.e2e.test.cjs
-      - name: Run practical conversation unit tests
-        run: node --test tests/conversation-practice.test.cjs
       - name: Run study activity unit tests
         run: node --test tests/study-activity.test.cjs
       - name: Run study dashboard view tests
@@ -155,70 +109,12 @@ jobs:
         run: node --test tests/backup-validation.test.cjs
       - name: Run adaptive learning recommendation tests
         run: node --test tests/adaptive-learning.test.cjs
-      - name: Run A2 curriculum structure tests
-        run: node --test tests/a2-curriculum.test.cjs
-      - name: Run A2 U5-U8 lesson focus tests
-        run: node --test tests/a2-u5-u8-lesson-focus.test.cjs
-      - name: Run A2 U12 lesson focus alignment tests
-        run: node --test tests/a2-u12-lesson-focus.test.cjs
-      - name: Run A2 U14 Spanish copy tests
-        run: node --test tests/a2-u14-copy.test.cjs
-      - name: Run A2 U20 lesson focus tests
-        run: node --test tests/a2-u20-lesson-focus.test.cjs
-      - name: Run A2 U21-U24 lesson focus tests
-        run: node --test tests/a2-u21-u24-lesson-focus.test.cjs
-      - name: Run A2 U25-U28 lesson focus tests
-        run: node --test tests/a2-u25-u28-lesson-focus.test.cjs
-      - name: Run A2 U29-U32 lesson focus tests
-        run: node --test tests/a2-u29-u32-lesson-focus.test.cjs
-      - name: Run A2 U33-U40 lesson focus tests
-        run: node --test tests/a2-u33-u40-lesson-focus.test.cjs
-      - name: Run A1 curriculum progression guardrails
-        run: node --test tests/a1-curriculum-progression.test.cjs
-      - name: Run A1 U24-U32 lesson focus guardrails
-        run: node --test tests/a1-u24-u32-lesson-focus.test.cjs
-      - name: Run A1 U29-U32 authored lesson progression tests
-        run: node --test tests/a1-u29-u32-authored-lessons.test.cjs
-      - name: Run A1 listening coverage guardrail
-        run: node --test tests/a1-listening-coverage.test.cjs
-      - name: Run A1 U25 Menonton context tests
-        run: node --test tests/a1-u25-menonton-context.test.cjs
-      - name: Run A1/A2 exercise vocabulary alignment tests
-        run: node --test tests/exercise-vocabulary-alignment.test.cjs
-      - name: Run exercise answer-to-vocabulary alignment tests
-        run: node --test tests/exercise-answer-vocabulary-alignment.test.cjs
-      - name: Run offline vocabulary report
-        run: node scripts/vocabulary-report.mjs
-      - name: Run offline curriculum lint (B1/B2 blocking, I1-I5 informational)
-        run: node scripts/lint-curriculum.mjs
-      - name: Upload vocabulary and curriculum lint reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vocabulary-and-curriculum-lint-pr-${{ github.event.pull_request.number || github.run_number }}
-          path: |
-            docs/VOCABULARY_REPORT.md
-            docs/CURRICULUM_LINT_REPORT.md
-            docs/CURRICULUM_LINT_SUPPRESSIONS.md
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Run local quality tests
         if: ${{ !cancelled() }}
         run: npm run quality:tests
       - name: Run BS-ADS autonomous loop and GitHub snapshot tests
         if: ${{ !cancelled() }}
         run: node --test tests/autonomous-loop.test.mjs tests/autonomous-github-snapshot.test.mjs
-      - name: Generate grammar prerequisite candidate report
-        if: ${{ !cancelled() }}
-        run: npm run quality:grammar-prerequisites
-      - name: Upload grammar prerequisite candidate report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: grammar-prerequisite-candidates
-          path: artifacts/grammar-prerequisite-candidates.json
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Generate semantic ambiguity candidate report
         if: ${{ !cancelled() }}
         run: npm run quality:ambiguity
@@ -228,47 +124,6 @@ jobs:
         with:
           name: semantic-ambiguity-candidates
           path: artifacts/semantic-ambiguity-candidates.json
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Run DeepSeek review packet tests
-        run: node --test tests/build-deepseek-review-packet.test.mjs
-      - name: Run B1 U1-U12 independent review packet tests
-        run: node --test tests/build-b1-u1-u12-review-packet.test.mjs
-      - name: Generate B1 U1-U12 independent review packet
-        if: ${{ !cancelled() }}
-        run: npm run quality:deepseek-b1-u1-u12
-      - name: Upload B1 U1-U12 review packet
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deepseek-b1-u1-u12-review-packet
-          path: artifacts/deepseek-b1-u1-u12-review-packet.md
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Run B1 U13-U26 independent review packet tests
-        run: node --test tests/build-b1-u13-u26-review-packet.test.mjs
-      - name: Generate B1 U13-U26 independent review packet
-        if: ${{ !cancelled() }}
-        run: npm run quality:deepseek-b1-u13-u26
-      - name: Upload B1 U13-U26 review packet
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deepseek-b1-u13-u26-review-packet
-          path: artifacts/deepseek-b1-u13-u26-review-packet.md
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Run B1 U27-U50 independent review packet tests
-        run: node --test tests/build-b1-u27-u50-review-packet.test.mjs
-      - name: Generate B1 U27-U50 independent review packet
-        if: ${{ !cancelled() }}
-        run: npm run quality:deepseek-b1-u27-u50
-      - name: Upload B1 U27-U50 review packet
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deepseek-b1-u27-u50-review-packet
-          path: artifacts/deepseek-b1-u27-u50-review-packet.md
           if-no-files-found: ignore
           retention-days: 14
       - name: Generate independent editorial review queue
@@ -333,43 +188,10 @@ jobs:
             artifacts/en-editorial-review-summary.json
           if-no-files-found: ignore
           retention-days: 30
-      - name: Generate source-backed DeepSeek review packet
-        if: ${{ !cancelled() }}
-        run: npm run quality:deepseek-packet
-      - name: Upload DeepSeek first-review packet
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deepseek-first-review-packet
-          path: artifacts/deepseek-first-review-packet.md
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Run KBBI audit queue tests
-        run: node --test tests/audit-kbbi-pending.test.mjs
-      - name: Run assessment engine unit tests
-        run: node --test tests/assessment-engine.test.cjs
-      - name: Run B1 curriculum readiness tests
-        run: node --test tests/b1-curriculum-readiness.test.cjs
-      - name: Run B1 U1-U4 authored lesson regression
-        run: node --test tests/b1-u1-u4-authored-lessons.test.cjs
-      - name: Run curriculum release gate tests
-        run: node --test tests/curriculum-release-gates.test.cjs
-      - name: Run curriculum extraction integrity and offline cache tests
-        run: node --test tests/curriculum-extraction.test.js
-      - name: Run assessment bank structure tests
-        run: npm run test:assessment
-      - name: Run progressive assessment unit tests
-        run: node --test tests/progressive-assessment.test.cjs
-      - name: Run multi-lesson progression tests
-        run: node --test tests/multi-lesson-progression.test.cjs
       - name: Run learning path progression tests
         run: node --test tests/learning-path-progression.test.mjs
       - name: Run Phase 5B accessibility and mobile interaction browser tests
         run: node --test tests/learning-screen-phase-5b.e2e.test.cjs
-      - name: Run real-browser end-to-end tests
-        run: node --test tests/browser-e2e.test.cjs
-      - name: Run assessment page browser tests
-        run: node --test tests/assessment-page.e2e.test.cjs
       - name: Package a downloadable static preview for pull requests
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -381,9 +203,6 @@ jobs:
             tap-translation.js
             course-route-view.js
             gemini-request.js
-            assessment.html
-            assessment-engine.js
-            conversation-engine.js
             study-activity.js
             study-history.js
             study-history-view.js
@@ -394,13 +213,10 @@ jobs:
             dictionary-view.js
             navigation-pills-view.js
             current-unit-jump-view.js
-            storage-status-view.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js
             adaptive-learning.js
-            curriculum-a1.js
-            curriculum-a2.js
             audio-engine.js
             offline-audio-manager.js
             pronunciation-engine.js
@@ -421,8 +237,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run blocking tracker synchronization check
-        run: node scripts/check-tracker-sync.mjs
       - name: Generate informational unit contract report
         if: always()
         continue-on-error: true
@@ -437,7 +251,6 @@ jobs:
         with:
           name: pr4-quality-reports
           path: |
-            docs/TRACKER_SYNC_REPORT.md
             docs/UNIT_CONTRACT_REPORT.md
             docs/LANGUAGE_COUPLING_REPORT.md
           if-no-files-found: ignore

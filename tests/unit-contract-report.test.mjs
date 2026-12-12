@@ -8,17 +8,17 @@ test('counts B1 direct and lesson exercises together for the unit contract', () 
     units: [{
       id: 'b1_u1',
       title: 'Unidad de prueba',
-      vocab: [{ id: 'b1v1', idn: 'Makan', esp: 'comer' }],
+      vocab: [{ id: 'b1v1', target: 'comer', esp: 'comer' }],
       reviewVocabIds: ['b1v0'],
       exercises: [
-        { type: 'mc', prompt: 'Elige', options: ['Saya makan.'], answer: 0 },
-        { type: 'translate_es_id', prompt: 'Traduce', answer: 'Saya makan.' },
-        { type: 'order', prompt: 'Ordena', correctOrder: ['Saya', 'makan.'] },
-        { type: 'write', prompt: 'Escribe', hint: 'Usa makan', modelAnswer: 'Saya makan.' },
+        { type: 'mc', prompt: 'Elige', options: ['Eu como.'], answer: 0 },
+        { type: 'fill', prompt: 'Traduce', answer: 'Eu como.' },
+        { type: 'order', prompt: 'Ordena', correctOrder: ['Eu', 'comer.'] },
+        { type: 'write', prompt: 'Escribe', hint: 'Usa comer', modelAnswer: 'Eu como.' },
       ],
       lessons: [{
         reviewVocabIds: ['b1v0'],
-        exercises: [{ type: 'listen', prompt: 'Escucha', answer: 'Saya makan.' }],
+        exercises: [{ type: 'listen', prompt: 'Escucha', answer: 'Eu como.' }],
       }],
     }],
   }];
@@ -26,7 +26,7 @@ test('counts B1 direct and lesson exercises together for the unit contract', () 
   assert.equal(rows.length, 1);
   assert.equal(rows[0].level, 'B1');
   assert.equal(rows[0].count, 5);
-  assert.deepEqual(rows[0].types, ['listen', 'mc', 'order', 'translate_es_id', 'write']);
+  assert.deepEqual(rows[0].types, ['fill', 'listen', 'mc', 'order', 'write']);
   assert.equal(rows[0].full, 5);
   assert.equal(rows[0].own, 1);
   assert.equal(rows[0].review, true);
@@ -35,13 +35,13 @@ test('counts B1 direct and lesson exercises together for the unit contract', () 
 });
 
 
-test('three authored B2 lessons are not mistaken for five because of automatic active-recall padding', () => {
+test('three authored B2 lessons remain three; retired automatic recall padding is not counted', () => {
   const result = getLessonStructure({ vocab: [{ id: 'a' }], lessons: [{}, {}, {}] }, 'B2');
   assert.deepEqual(result, {
     authoredLessons: 3,
     derivedLessons: 0,
-    activeRecallPadding: 2,
-    runtimeLessons: 5,
+    activeRecallPadding: 0,
+    runtimeLessons: 3,
     meetsAuthoredTarget: false,
   });
 });
@@ -55,11 +55,11 @@ test('five or six explicit lessons satisfy the authored lesson-count requirement
   }
 });
 
-test('A1 vocabulary-derived blocks and generic recall lessons remain separately reported', () => {
+test('A1 units without authored lessons use the neutral single-lesson fallback', () => {
   const result = getLessonStructure({ vocab: Array.from({ length: 12 }, (_, i) => ({ id: String(i) })) }, 'A1');
   assert.equal(result.authoredLessons, 0);
-  assert.equal(result.derivedLessons, 3);
-  assert.equal(result.activeRecallPadding, 2);
-  assert.equal(result.runtimeLessons, 5);
+  assert.equal(result.derivedLessons, 0);
+  assert.equal(result.activeRecallPadding, 0);
+  assert.equal(result.runtimeLessons, 1);
   assert.equal(result.meetsAuthoredTarget, false);
 });

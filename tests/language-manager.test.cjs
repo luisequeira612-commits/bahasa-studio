@@ -19,45 +19,34 @@ function createManager(initial = {}) {
     return { api: sandbox.window.LanguageManager, values, document };
 }
 
-test('registers the ten approved languages with explicit locale, voice candidate and audio path', () => {
+test('registers the nine retained languages and no longer exposes Indonesian', () => {
     const { api } = createManager();
-    assert.equal(api.list().length, 10);
-    for (const code of ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko', 'id']) {
+    assert.equal(api.list().length, 9);
+    for (const code of ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']) {
         assert.equal(api.isSupported(code), true);
         assert.ok(api.getLanguage(code).locale);
         assert.ok(api.getLanguage(code).flag);
         assert.ok(api.getLanguage(code).piperVoice);
         assert.ok(api.getLanguage(code).audioPath.startsWith('./audio/'));
     }
+    assert.equal(api.isSupported('id'), false);
+    assert.equal(api.isAvailable('id'), false);
+    assert.equal(api.getLanguage('id'), null);
+    assert.equal(api.getLocale('id'), null);
 });
 
-test('Italian and French are selectable with bundled recorded audio', async () => {
+test('Portuguese, Italian and French remain selectable', async () => {
     const { api } = createManager();
-    assert.equal(api.isAvailable('it'), true);
-    assert.equal(api.isAvailable('fr'), true);
-    assert.equal(api.getLanguage('it').audioPolicy, 'recorded');
-    assert.equal(api.getLanguage('it').audioMode, 'recorded');
-    assert.equal(api.getLanguage('fr').audioPolicy, 'recorded');
-    assert.equal(api.getLanguage('fr').audioMode, 'recorded');
+    for (const code of ['pt-BR', 'it', 'fr']) assert.equal(api.isAvailable(code), true);
+    await api.setActiveLanguage('pt-BR');
+    assert.equal(api.getActiveLanguage(), 'pt-BR');
     await api.setActiveLanguage('it');
     assert.equal(api.getActiveLanguage(), 'it');
     await api.setActiveLanguage('fr');
     assert.equal(api.getActiveLanguage(), 'fr');
 });
 
-test('Indonesian and the complete Brazilian Portuguese curriculum are selectable', async () => {
-    const { api } = createManager();
-    assert.equal(await api.init(), 'id');
-    assert.equal(api.isAvailable('id'), true);
-    assert.deepEqual(Array.from(api.getLanguage('id').initialLevels), ['A1', 'A2']);
-    assert.equal(api.getLanguage('pt-BR').initialLevels, undefined);
-    assert.equal(api.isAvailable('pt-BR'), true);
-    await api.setActiveLanguage('pt-BR');
-    assert.equal(api.getActiveLanguage(), 'pt-BR');
-    await assert.rejects(api.setActiveLanguage('xx'), /Código de idioma no soportado/);
-});
-
-test('initialization restores the study language while keeping the Spanish application language', async () => {
+test('initialization defaults to Portuguese and migrates a retired Indonesian selection', async () => {
     const { api, values, document } = createManager({ guardi_active_language: 'id' });
     const writes = [];
     const selected = await api.init({
@@ -65,105 +54,48 @@ test('initialization restores the study language while keeping the Spanish appli
         write: async code => writes.push(code),
         onChange: () => {}
     });
-    assert.equal(selected, 'id');
+    assert.equal(selected, 'pt-BR');
+    assert.equal(api.getActiveLanguage(), 'pt-BR');
     assert.equal(document.documentElement.lang, 'es');
-    assert.equal(api.getLocale('id'), 'id-ID');
-    assert.equal(api.getLocale('pt-BR'), 'pt-BR');
-    assert.equal(api.getLocale('../id'), null);
-    assert.equal(values.get('guardi_active_language'), 'id');
-    assert.deepEqual(writes, []);
+    assert.equal(values.get('guardi_active_language'), 'pt-BR');
+    assert.deepEqual(writes, ['pt-BR']);
 });
 
-test('restored language can be applied without a redundant persistence write', async () => {
-    const { api } = createManager();
-    const writes = [];
-    const changes = [];
-    await api.init({ read: async () => 'id', write: async code => writes.push(code), onChange: code => changes.push(code) });
-    await api.setActiveLanguage('id');
-    assert.deepEqual(writes, ['id'], 'normal language selection must remain persistent by default');
-    writes.length = 0;
-    changes.length = 0;
-    await api.setActiveLanguage('id', { persist: false });
-    assert.deepEqual(writes, [], 'the backup transaction already persisted the active language');
-    assert.deepEqual(changes, ['id']);
-    assert.equal(api.getActiveLanguage(), 'id');
-});
-
-test('unknown stored values fall back safely to Indonesian', async () => {
-    const { api, document } = createManager({ guardi_active_language: '../unknown' });
-    assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'id');
-    assert.equal(document.documentElement.lang, 'es');
-});
-
-
-test('published English en-US can be restored and selected from local storage', async () => {
-    const { api, document, values } = createManager({ guardi_active_language: 'en' });
-    assert.equal(api.isAvailable('en'), true);
-    assert.equal(api.getLocale('en'), 'en-US');
-    assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'en');
+test('restores a retained language and keeps the Spanish application language', async () => {
+    const { api, values, document } = createManager({ guardi_active_language: 'en' });
+    const selected = await api.init({ read: async () => 'en', write: async () => {}, onChange: () => {} });
+    assert.equal(selected, 'en');
     assert.equal(document.documentElement.lang, 'es');
     assert.equal(values.get('guardi_active_language'), 'en');
-    await api.setActiveLanguage('en');
-    assert.equal(api.getActiveLanguage(), 'en');
+    assert.equal(api.getLocale('en'), 'en-US');
 });
 
+test('unknown stored values fall back safely to Portuguese', async () => {
+    const { api, document } = createManager({ guardi_active_language: '../unknown' });
+    assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'pt-BR');
+    assert.equal(document.documentElement.lang, 'es');
+});
 
-test('main learning screen exposes the catalog in an accessible language sheet', () => {
+test('retired and unknown codes cannot be selected', async () => {
+    const { api } = createManager();
+    await assert.rejects(api.setActiveLanguage('id'), /Código de idioma no soportado/);
+    await assert.rejects(api.setActiveLanguage('xx'), /Código de idioma no soportado/);
+});
+
+test('main learning screen exposes the accessible language sheet', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
     const languageSheetSource = fs.readFileSync(path.join(__dirname, '..', 'study-language-sheet.js'), 'utf8');
-    assert.doesNotMatch(indexSource, /id="studyLanguageSelect"/,
-        'the oversized select must be removed');
     assert.match(indexSource, /id="studyLanguageTrigger"/);
     assert.match(indexSource, /id="studyLanguageFlag"/);
     assert.match(indexSource, /aria-controls="studyLanguageSheetOverlay"/);
-    const routeStart = indexSource.indexOf('<main id="view-route"');
-    const routeEnd = indexSource.indexOf('</main>', routeStart);
-    const profileStart = indexSource.indexOf('<main id="view-profile"');
-    const profileEnd = indexSource.indexOf('</main>', profileStart);
-    const route = indexSource.slice(routeStart, routeEnd);
-    assert.ok(routeStart >= 0 && route.includes('id="studyLanguageSheetOverlay"'),
-        'the language sheet belongs to the learning view');
-    assert.match(route, /role="dialog"/);
-    assert.match(route, /aria-modal="true"/);
-    assert.ok(profileStart >= 0 && !indexSource.slice(profileStart, profileEnd).includes('studyLanguageTrigger'),
-        'profile should not contain the primary language selector');
     assert.match(indexSource, /window\.renderStudyLanguageSheetView\(\{/);
     assert.match(indexSource, /onSelect: code => this\.setStudyLanguage\(code\)/);
-    assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
     assert.match(indexSource, /study-language-sheet\.js/);
     assert.match(languageSheetSource, /const available = languages\.filter\(language => language\.available\)/);
     assert.match(languageSheetSource, /const upcoming = languages\.filter\(language => !language\.available\)/);
-    assert.match(languageSheetSource, /availableSection\.hidden = available\.length < 2/);
-    assert.match(languageSheetSource, /row\.setAttribute\('aria-disabled', 'true'\)/);
-    assert.match(languageSheetSource, /soon\.textContent = 'Pronto'/);
     assert.match(indexSource, /async setStudyLanguage\(code\)/);
     assert.match(indexSource, /await LanguageManager\.setActiveLanguage\(code\)/);
     assert.match(indexSource, /window\.location\.reload\(\)/);
-    assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
     assert.match(routeViewSource, /levelProgressPercent\) levelProgressPercent\.textContent = levelPercent \+ '%'/);
-});
-
-
-test('learning level selector delegates DOM rendering to its isolated module', () => {
-    const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    const moduleSource = fs.readFileSync(path.join(__dirname, '..', 'learning-level-sheet.js'), 'utf8');
-    assert.match(indexSource, /window\.renderLearningLevelSheetView\(\{/);
-    assert.match(indexSource, /this\.getLearningLevelProgress\(level\)/);
-    assert.match(indexSource, /disabled: \(level\.id === 'A2' && !A2_RELEASE_ENABLED\) \|\| this\.learningLevelLoads\.has\(level\.id\)/);
-    assert.match(indexSource, /onSelect: levelId => this\.selectLearningLevel\(levelId\)/);
-    assert.match(indexSource, /learning-level-sheet\.js/);
-    assert.match(moduleSource, /learning-level-sheet-row/);
-    assert.match(moduleSource, /aria-current/);
-});
-
-
-test('validates explicit initial curriculum levels as a unique subset of registered levels', () => {
-    const { api } = createManager();
-    const config = api.getLanguage('id');
-    assert.equal(api.validateLanguageConfig(config).valid, true);
-    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'B1'] }).valid, false);
-    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1', 'A1'] }).valid, false);
-    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: ['A1'] }).valid, false);
-    assert.equal(api.validateLanguageConfig({ ...config, initialLevels: [] }).valid, false);
 });

@@ -51,7 +51,7 @@ function loadInstallHandler(failedUrls) {
 }
 
 test('un recurso fallido no cancela la precarga de los demás', async () => {
-    const failed = new Set(['./assessment.html', './icon.svg']);
+    const failed = new Set(['./icon.svg']);
     const worker = loadInstallHandler(failed);
     let installPromise;
     worker.install({ waitUntil: promise => { installPromise = promise; } });
@@ -87,10 +87,11 @@ test('precarga el selector de idioma para disponibilidad offline', () => {
     assert.ok(worker.assets.includes('./dictionary-view.js'));
 });
 
-test('precarga el índice y los metadatos de la biblioteca de audio', () => {
+test('precarga el manifiesto multilingüe y los inventarios publicados, sin manifiestos legacy del idioma retirado', () => {
     const worker = loadInstallHandler(new Set());
-    assert.ok(worker.assets.includes('./audio/index.json'));
-    assert.ok(worker.assets.includes('./audio/metadata.json'));
+    assert.equal(worker.assets.includes('./audio/index.json'), false);
+    assert.equal(worker.assets.includes('./audio/metadata.json'), false);
+    assert.equal(worker.assets.includes('./audio/manifest.json'), false);
     assert.ok(worker.assets.includes('./audio/manifest-multilingual.json'));
     assert.ok(worker.assets.includes('./audio/pt-BR/manifest.json'));
     assert.ok(worker.assets.includes('./audio/pt-BR/metadata.json'));
@@ -122,7 +123,7 @@ test('la reproducción online sin inventario no cachea audio y no se bloquea si 
     };
     vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
 
-    const request = new Request('https://example.test/audio/id/test.mp3');
+    const request = new Request('https://example.test/audio/pt-BR/test.mp3');
     const event = {
         request,
         waitUntil: promise => {
@@ -170,7 +171,7 @@ test('una respuesta 206 no se guarda como archivo completo', async () => {
     };
     vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
 
-    const request = new Request('https://example.test/audio/id/test.mp3');
+    const request = new Request('https://example.test/audio/pt-BR/test.mp3');
     const event = {
         request,
         waitUntil: () => {},

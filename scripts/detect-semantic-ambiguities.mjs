@@ -6,7 +6,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import vm from 'node:vm';
+import { loadAuthoredLessonLevels } from './audit-authored-lesson-inventory.mjs';
 
 export function normalizeMeaning(value) {
   return String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '')
@@ -14,24 +14,24 @@ export function normalizeMeaning(value) {
 }
 function collectVocabulary(curricula) {
   const byId = new Map();
-  const meaningByIndonesian = new Map();
+  const meaningByTarget = new Map();
   for (const curriculum of curricula) for (const unit of (curriculum?.units ?? [])) {
     for (const word of (unit?.vocab ?? [])) {
       if (!word || typeof word !== 'object') continue;
-      const gloss = normalizeMeaning(word.esp), term = normalizeMeaning(word.idn);
-      if (word.id && gloss) byId.set(word.id, { gloss, term, idn: word.idn, esp: word.esp });
+      const gloss = normalizeMeaning(word.esp), term = normalizeMeaning(word.target);
+      if (word.id && gloss) byId.set(word.id, { gloss, term, target: word.target, esp: word.esp });
       if (term && gloss) {
-        const meanings = meaningByIndonesian.get(term) ?? new Set();
-        meanings.add(gloss); meaningByIndonesian.set(term, meanings);
+        const meanings = meaningByTarget.get(term) ?? new Set();
+        meanings.add(gloss); meaningByTarget.set(term, meanings);
       }
     }
   }
-  return { byId, meaningByIndonesian };
+  return { byId, meaningByTarget };
 }
 function resolveOptionMeaning(option, vocabulary) {
   const normalized = normalizeMeaning(option);
   if (!normalized) return new Set();
-  const meanings = new Set(vocabulary.meaningByIndonesian.get(normalized) ?? []);
+  const meanings = new Set(vocabulary.meaningByTarget.get(normalized) ?? []);
   for (const word of vocabulary.byId.values()) if (word.gloss === normalized) meanings.add(word.gloss);
   return meanings;
 }
@@ -46,7 +46,7 @@ export function detectSemanticAmbiguityCandidates(curricula) {
         if (!target?.gloss || exercise.answer < 0 || exercise.answer >= exercise.options.length) continue;
         const correct = normalizeMeaning(exercise.options[exercise.answer]);
         const correctMatchesTarget = correct === target.gloss ||
-          (vocabulary.meaningByIndonesian.get(correct)?.has(target.gloss) ?? false);
+          (vocabulary.meaningByTarget.get(correct)?.has(target.gloss) ?? false);
         if (!correctMatchesTarget) continue;
         const competingOptions = [];
         exercise.options.forEach((option, optionIndex) => {
@@ -76,19 +76,11 @@ export function detectSemanticAmbiguityCandidates(curricula) {
     linguistic_certification: false,
   };
 }
-function loadCurriculum(source, globalName, filename) {
-  const sandbox = { window: {} };
-  vm.runInNewContext(source, sandbox, { filename, timeout: 5000 });
-  const curriculum = sandbox.window[globalName];
-  if (!curriculum || !Array.isArray(curriculum.units)) throw new Error(filename + ' did not define window.' + globalName + '.units');
-  return curriculum;
-}
 async function main() {
   const outputIndex = process.argv.indexOf('--output');
   const outputPath = outputIndex >= 0 ? resolve(process.argv[outputIndex + 1]) : resolve('artifacts/semantic-ambiguity-candidates.json');
-  const a1 = loadCurriculum(await readFile('curriculum-a1.js', 'utf8'), 'BAHASA_CURRICULUM_A1', 'curriculum-a1.js');
-  const a2 = loadCurriculum(await readFile('curriculum-a2.js', 'utf8'), 'BAHASA_CURRICULUM_A2', 'curriculum-a2.js');
-  const report = detectSemanticAmbiguityCandidates([a1, a2]);
+  const curricula = await loadAuthoredLessonLevels();
+  const report = detectSemanticAmbiguityCandidates(curricula);
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(report, null, 2) + '\n');
   console.log('Semantic ambiguity candidates: ' + report.candidate_count + '. Human review required; no linguistic verdicts.');

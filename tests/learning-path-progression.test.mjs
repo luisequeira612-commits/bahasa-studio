@@ -6,26 +6,37 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 async function loadProgressionApi() {
-  const [a1Source, a2Source, indexSource] = await Promise.all([
-    readFile(new URL('../curriculum-a1.js', import.meta.url), 'utf8'),
-    readFile(new URL('../curriculum-a2.js', import.meta.url), 'utf8'),
-    readFile(new URL('../index.html', import.meta.url), 'utf8')
-  ]);
-  const a1 = a1Source.slice(a1Source.indexOf(' = ') + 3).trim().replace(/;$/, '');
-  const a2 = a2Source.slice(a2Source.indexOf(' = ') + 3).trim().replace(/;$/, '');
-  const source = indexSource
-    .replaceAll('window.BAHASA_CURRICULUM_A1', a1)
-    .replaceAll('window.BAHASA_CURRICULUM_A2', a2);
-  const start = source.indexOf('const CourseData =');
-  const end = source.indexOf('/* 3. AUDIO Y AUDIO FALLBACK */', start);
-  assert.ok(start >= 0 && end > start, 'course data and progression helpers must exist');
+  const indexSource = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const start = indexSource.indexOf('const CourseData =');
+  const end = indexSource.indexOf('/* 3. AUDIO Y AUDIO FALLBACK */', start);
+  assert.ok(start >= 0 && end > start, 'course progression helpers must exist');
   const context = {
     App: { completedUnits: [], completedLessons: [] },
-    localStorage: { getItem() { return null; } }
+    localStorage: { getItem() { return null; } },
+    LanguageManager: { getActiveLanguage() { return 'pt-BR'; }, getLocale() { return 'pt-BR'; } },
+    CurriculumLoader: { adaptVocabulary(word) { return { text: word.text, translation: word.translation }; } }
   };
-  return vm.runInNewContext(source.slice(start, end) +
-    '\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, buildUnitAssessmentItems, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
+  const api = vm.runInNewContext(indexSource.slice(start, end) +
+    '\\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
     context, { timeout: 5000 });
+  const makeUnit = (id) => {
+    const vocab = [0, 1, 2].map(index => ({
+      id: id + '_v' + index, text: 'palavra' + index, translation: 'traducción' + index
+    }));
+    return {
+      id, vocab,
+      lessons: Array.from({ length: 5 }, (_, index) => ({
+        title: 'Lección ' + (index + 1), vocabIds: [vocab[index % vocab.length].id]
+      }))
+    };
+  };
+  api.CourseData.levels = [
+    { id: 'A1', units: Array.from({ length: 4 }, (_, index) => makeUnit('a1_u' + (index + 1))) },
+    { id: 'A2', units: Array.from({ length: 2 }, (_, index) => makeUnit('a2_u' + (index + 1))) },
+    { id: 'B1', units: Array.from({ length: 10 }, (_, index) => makeUnit('b1_u' + (index + 1))) },
+    { id: 'B2', units: [makeUnit('b2_u1')] }
+  ];
+  return api;
 }
 
 test('A1 Unit 3 retains one completed lesson of five and does not unlock Unit 4', async () => {

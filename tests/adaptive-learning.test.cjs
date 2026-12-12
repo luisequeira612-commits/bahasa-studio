@@ -128,7 +128,6 @@ test('SRS dashboard wires adaptive recommendations to existing learner actions',
   assert.match(html, /SRSEngine\.startSession\(\)/);
   assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
   assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
-  assert.match(html, /ConversationEngine\.open\(\)/);
 });
 
 

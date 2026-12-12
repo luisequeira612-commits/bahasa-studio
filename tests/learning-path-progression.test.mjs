@@ -17,7 +17,7 @@ async function loadProgressionApi() {
     CurriculumLoader: { adaptVocabulary(word) { return { text: word.text, translation: word.translation }; } }
   };
   const api = vm.runInNewContext(indexSource.slice(start, end) +
-    '\\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
+    '\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
     context, { timeout: 5000 });
   const makeUnit = (id) => {
     const vocab = [0, 1, 2].map(index => ({

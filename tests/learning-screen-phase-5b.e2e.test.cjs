@@ -116,7 +116,7 @@ test('phase 5B learning screen is compact, blue and preserves all level/tool ent
     assert.equal(await levelRows.count(), 4);
     const languageBadge = page.locator('#learningLevelLanguageLabel');
     assert.equal(await languageBadge.innerText(), 'Portugués');
-    assert.equal(await languageBadge.getAttribute('aria-label'), 'Idioma: Indonesio');
+    assert.equal(await languageBadge.getAttribute('aria-label'), 'Idioma: Portugués');
     assert.equal(await languageBadge.evaluate(el => el.tagName), 'SPAN', 'the language label must be informational, not a control');
     assert.equal(await languageBadge.getAttribute('role'), null);
     assert.equal(await languageBadge.getAttribute('tabindex'), null);

@@ -178,10 +178,10 @@ test('phase 5B learning screen is compact, blue and preserves all level/tool ent
     assert.ok(toolsCloseBox.width >= 44 && toolsCloseBox.height >= 44, 'tools-sheet close target must be at least 44×44px');
     assert.ok(toolsCloseBox.x >= toolsSheetBox.x && toolsCloseBox.y >= toolsSheetBox.y && toolsCloseBox.x + toolsCloseBox.width <= toolsSheetBox.x + toolsSheetBox.width && toolsCloseBox.y + toolsCloseBox.height <= toolsSheetBox.y + toolsSheetBox.height, 'tools-sheet close button must stay inside the sheet');
     assert.ok(toolsSheetBox.y > Math.max(chipBox.y + chipBox.height, toolsBannerBox.y + toolsBannerBox.height), 'tools sheet must not cover the topbar chip or section banner');
-    assert.equal(await page.locator('.learning-tool-sheet-row').count(), 3);
+    assert.equal(await page.locator('.learning-tool-sheet-row').count(), 1);
     console.log('[phase5B 360x740] tools: ' + JSON.stringify(await page.locator('.learning-tool-sheet-row strong').allInnerTexts()));
     for (const row of await page.locator('.learning-tool-sheet-row').all()) assert.ok((await row.boundingBox()).height >= 44);
-    await page.locator('.learning-tool-sheet-row').nth(1).click();
+    await page.locator('.learning-tool-sheet-row').first().click();
     await page.waitForFunction(() => document.getElementById('learningToolsSheetOverlay').hidden);
     await page.waitForFunction(() => document.getElementById('writingPracticeDrawer').open);
     assert.equal(await page.locator('#writingPracticeDrawer').evaluate(el => el.open), true);

@@ -70,6 +70,36 @@ test('restores a retained language and keeps the Spanish application language', 
     assert.equal(api.getLocale('en'), 'en-US');
 });
 
+test('restores the selected course after a simulated page reload', async () => {
+    const firstPage = createManager();
+    let databaseLanguage = null;
+    await firstPage.api.init({
+        read: async () => databaseLanguage,
+        write: async code => { databaseLanguage = code; },
+        onChange: () => {}
+    });
+
+    await firstPage.api.setActiveLanguage('it');
+    assert.equal(databaseLanguage, 'it');
+    assert.equal(firstPage.values.get('guardi_active_language'), 'it');
+
+    // A new manager instance represents the application after window.location.reload().
+    const reloadedPage = createManager({
+        guardi_active_language: firstPage.values.get('guardi_active_language')
+    });
+    const restored = await reloadedPage.api.init({
+        read: async () => databaseLanguage,
+        write: async code => { databaseLanguage = code; },
+        onChange: () => {}
+    });
+
+    assert.equal(restored, 'it');
+    assert.equal(reloadedPage.api.getActiveLanguage(), 'it');
+    assert.equal(reloadedPage.api.getLocale('it'), 'it-IT');
+    assert.equal(reloadedPage.api.getLanguage('it').curriculum.A1, './languages/it/curriculum/a1/index.js');
+    assert.equal(reloadedPage.document.documentElement.lang, 'es');
+});
+
 test('unknown stored values fall back safely to Portuguese', async () => {
     const { api, document } = createManager({ guardi_active_language: '../unknown' });
     assert.equal(await api.init({ read: async () => null, write: async () => {}, onChange: () => {} }), 'pt-BR');

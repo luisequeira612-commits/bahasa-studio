@@ -64,6 +64,7 @@ function createEngine(options = {}) {
         },
         SpeechSynthesisUtterance: Utterance,
         Audio: options.noAudio ? undefined : FakeAudio,
+        fetch: options.fetch || (() => Promise.reject(new Error('fetch no simulado'))),
         TextEncoder,
         Uint8Array,
         DataView,
@@ -354,4 +355,85 @@ test('PT-BR puede usar el locale solicitado mientras el navegador todavía no en
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].lang, 'pt-BR');
     assert.equal(setup.spoken[0].voice, null);
+});
+
+
+test('la carga del manifiesto registra un fallo HTTP sin marcarlo como cargado', async () => {
+    const setup = createEngine({
+        fetch: async () => ({ ok: false, status: 503 })
+    });
+    await setup.engine.loadAudioManifest();
+    assert.equal(setup.engine.audioManifestLoaded, false);
+    assert.equal(setup.engine.audioManifest.size, 0);
+});
+
+test('la carga del manifiesto maneja JSON inválido y permite reintentar', async () => {
+    let attempts = 0;
+    const setup = createEngine({
+        fetch: async () => {
+            attempts++;
+            if (attempts === 1) {
+                return { ok: true, json: async () => { throw new SyntaxError('JSON inválido'); } };
+            }
+            return {
+                ok: true,
+                json: async () => ({
+                    entries: [{ language: 'pt-BR', text: 'bom dia', file: './audio/pt-BR/bom-dia.mp3' }]
+                })
+            };
+        }
+    });
+
+    await setup.engine.loadAudioManifest();
+    assert.equal(setup.engine.audioManifestLoaded, false);
+
+    await setup.engine.loadAudioManifest();
+    assert.equal(setup.engine.audioManifestLoaded, true);
+    assert.equal(attempts, 2);
+    assert.equal(
+        setup.engine.audioManifest.get('pt-BR:' + setup.engine.hashText('bom dia')).file,
+        './audio/pt-BR/bom-dia.mp3'
+    );
+});
+
+test('un manifiesto con estructura inválida no se marca como cargado', async () => {
+    const setup = createEngine({
+        fetch: async () => ({ ok: true, json: async () => ({ entries: {} }) })
+    });
+    await setup.engine.loadAudioManifest();
+    assert.equal(setup.engine.audioManifestLoaded, false);
+});
+
+test('si falla la carga del manifiesto, conserva la ruta MP3 determinista para uso offline', async () => {
+    const setup = createEngine({
+        fetch: async () => { throw new TypeError('sin conexión'); }
+    });
+    await setup.engine.loadAudioManifest();
+    assert.equal(setup.engine.audioManifestLoaded, false);
+
+    assert.equal(setup.engine.speak('bom dia'), true);
+    const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
+    assert.equal(setup.createdAudio[0].playCalls, 1);
+});
+
+test('un rechazo NotAllowedError pide interacción sin activar TTS automáticamente', async () => {
+    const setup = createEngine({
+        playPromise: () => Promise.reject(Object.assign(new Error('gesto requerido'), { name: 'NotAllowedError' }))
+    });
+    setup.engine.speak('bom dia');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(setup.spoken.length, 0);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /toca el botón de audio/i);
+});
+
+test('un rechazo de reproducción distinto de NotAllowedError activa el respaldo del dispositivo', async () => {
+    const setup = createEngine({
+        playPromise: () => Promise.reject(new Error('decodificación fallida'))
+    });
+    setup.engine.speak('bom dia');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(setup.spoken.length, 1);
+    assert.equal(setup.spoken[0].text, 'bom dia');
+    assert.equal(setup.spoken[0].lang, 'pt-BR');
 });

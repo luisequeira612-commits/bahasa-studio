@@ -14,7 +14,7 @@ Actualizado: 11 dic 2026.
 - El usuario trabaja desde Android; no pedir comandos locales, PC, ZIP ni instalaciones. Preferir GitHub Actions y enlaces directos a workflows.
 
 ## Retirada de indonesio — PR #1309
-- Rama: chore/retire-indonesian-runtime-20261211; PR #1309 todavía draft/no fusionada. No fusionar sin aprobación explícita del dueño.
+- PR #1309 está fusionada; la retirada llegó a main. No reabrir el trabajo de eliminación salvo que aparezca una regresión.
 - language-manager.js, shell, reproductor, cachés, exportador, configuración de voces y manifiesto ya no registran id.
 - Se retiraron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz, 30 muestras antiguas y los manifiestos/rutas legacy. También se retiraron los módulos de conversación y evaluación independiente que solo servían al curso indonesio.
 - tap-translation.js y curriculum-loader.js ya no contienen adaptadores idn/translate_id_es. Los ejemplos de escritura se cambiaron a portugués y esa práctica solo aparece para pt-BR hasta localizarla en otros idiomas.

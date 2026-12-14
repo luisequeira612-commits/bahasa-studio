@@ -8,7 +8,7 @@ const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 't
 
 test('selected engine and voice are configured per language', () => {
     assert.deepEqual(Object.fromEntries(Object.entries(config.languages).map(([code, value]) => [code, [value.engine, value.voice]])),
-        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'] });
+        { en: ['kokoro', 'af_heart'], it: ['piper', 'it_IT-paola-medium'], fr: ['kokoro', 'ff_siwis'], de: ['piper', 'de_DE-thorsten_cc0-medium'] });
 });
 
 test('only English and French retain Piper fallbacks', () => {
@@ -35,6 +35,11 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
     assert.equal(config.languages.en.dataset_license, 'not_specified_per_voice');
     assert.equal(config.languages.en.attribution, 'unknown');
     assert.equal(config.languages.fr.dataset_license, 'CC BY 4.0');
+    assert.equal(config.languages.de.repository, 'Thorsten-Voice/Piper-Thorsten-CC0');
+    assert.equal(config.languages.de.dataset_license, 'CC0 1.0');
+    assert.equal(config.languages.de.model_license, 'CC0 1.0 Universal');
+    assert.equal(config.languages.de.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
+    assert.equal(config.languages.de.onnx_sha256, '3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f');
     assert.match(config.languages.fr.attribution_text, /Yamagishi/);
     const docs = fs.readFileSync(path.join(__dirname, '..', 'docs', 'AUDIO.md'), 'utf8');
     assert.match(docs, /Kokoro se distribuye bajo Apache 2\.0/);
@@ -44,7 +49,7 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
 
 test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','de_DE-thorsten_cc0-medium','Thorsten-Voice','CC0 1.0','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
 });
 
 

@@ -18,7 +18,8 @@ Cualquier tarea sobre el repositorio: código, currículo, audio, interfaz, acce
 - Disponibles: pt-BR, en, it y fr. El catálogo técnico registra también de, nl, ru, ja y ko, pero siguen no disponibles.
 - Mandarín simplificado (zh-Hans) es el reemplazo estratégico futuro, aún no registrado; griego moderno puede evaluarse después.
 - Los archivos indonesios históricos que permanezcan en el repo no son runtime ni trabajo activo.
-- La PR #1309 requiere aprobación explícita del dueño para merge.
+- La PR #1309 ya está fusionada; no tratarla como trabajo activo.
+- La PR #1313 es un borrador de auditoría del alemán A2 (40 unidades), no una publicación. No fusionarla en una rama publicable mientras falten audios y verificaciones.
 
 ## Flujo de trabajo
 1. Haz el cambio más pequeño que cumpla el objetivo.

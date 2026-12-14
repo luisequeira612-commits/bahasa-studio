@@ -1,10 +1,10 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, writeFile, access, rm } from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
-import { seedGermanA1Audio } from '../scripts/seed-german-a1-audio.mjs';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const { mkdtemp, mkdir, readFile, writeFile, access, rm } = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+
 
 const writeJson = async (file, value) => {
   await mkdir(path.dirname(file), { recursive: true });
@@ -13,6 +13,7 @@ const writeJson = async (file, value) => {
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 
 test('seeds only verified German A1 U1-U20 Opus and preserves other runtime languages', async () => {
+  const { seedGermanA1Audio } = await import('../scripts/seed-german-a1-audio.mjs');
   const root = await mkdtemp(path.join(os.tmpdir(), 'guardi-german-a1-seed-'));
   const sourceRoot = path.join(root, 'source');
   const targetRoot = path.join(root, 'target');

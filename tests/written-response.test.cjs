@@ -32,6 +32,18 @@ test('normalization handles case, spaces, punctuation and opening Spanish signs'
  assert.equal(api.normalize('“Halo”','id'),'halo');
  assert.equal(api.normalize('’Halo‘','id'),'halo');
 });
+test('German answers preserve umlauts while normalizing case, spaces and punctuation',()=>{
+ const api=load();
+ assert.equal(api.normalize('schön','de'),'schön');
+ assert.equal(api.normalize('schon','de'),'schon');
+ assert.notEqual(api.normalize('schön','de'),api.normalize('schon','de'));
+ assert.equal(api.normalize('SCHÖN!!!','de'),'schön');
+ assert.equal(api.normalize('  Das   ist schön. ','de'),'das ist schön');
+ assert.equal(api.normalize('STRASSE','de'),'strasse');
+ assert.equal(api.compare('schon',{type:'listen',answer:'schön',answerLanguage:'de'}).status,'incorrect');
+ assert.equal(api.compare('SCHÖN!!!',{type:'listen',answer:'Schön.',answerLanguage:'de'}).status,'correct');
+ assert.equal(api.compare('  Das   ist schön. ',{type:'listen',answer:'Das ist schön.',answerLanguage:'de-DE'}).status,'correct');
+});
 test('Spanish answers accept omitted accents',()=>{
  const api=load();
  assert.equal(api.compare('arbol',{type:'translate_id_es',answer:'árbol'}).status,'correct');

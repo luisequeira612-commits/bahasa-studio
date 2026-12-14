@@ -34,6 +34,9 @@ export async function seedGermanA1Audio({ sourceRoot, targetRoot }) {
   if (!Array.isArray(sourceManifest) || !sourceMetadata.audio_hashes || !sourceRuntime.voice_configs?.de) {
     throw new Error('Source German audio inventory is incomplete.');
   }
+  if (sourceMetadata.model !== 'de_DE-thorsten_cc0-medium' || sourceMetadata.revision !== '9beb8542b91ec176ad58adbf9f6085f96b6caa17') {
+    throw new Error('Source German audio does not use the pinned Thorsten CC0 model revision.');
+  }
 
   const selected = [];
   const seen = new Set();
@@ -43,6 +46,9 @@ export async function seedGermanA1Audio({ sourceRoot, targetRoot }) {
     if (sources.length === 0) continue;
     if (entry.language !== 'de' || entry.locale !== 'de-DE' || !entry.id || seen.has(entry.id)) {
       throw new Error(`Invalid or duplicate German A1 audio entry: ${entry.id}`);
+    }
+    if (entry.voice_signature?.engine !== 'piper' || entry.voice_signature?.voice !== 'de_DE-thorsten_cc0-medium' || entry.voice_signature?.revision !== '9beb8542b91ec176ad58adbf9f6085f96b6caa17') {
+      throw new Error(`Unexpected voice signature in German A1 seed entry: ${entry.id}`);
     }
     seen.add(entry.id);
     for (const item of sources) units.add(a1UnitNumber(item));

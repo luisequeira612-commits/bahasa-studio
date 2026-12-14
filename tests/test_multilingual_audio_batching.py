@@ -66,6 +66,23 @@ class BoundedAudioBatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "between 1 and 600"):
                     MODULE.take_round_robin_batches({"en": [{"id": "x"}]}, size)
 
+    def test_level_filter_keeps_only_requested_level_sources(self):
+        entries = [
+            {
+                "id": "shared",
+                "sources": [
+                    {"level": "A1", "unit": "de_a1_u1"},
+                    {"level": "B2", "unit": "de_b2_u31"},
+                ],
+            },
+            {"id": "b2-only", "sources": [{"level": "B2", "unit": "de_b2_u32"}]},
+        ]
+        selected = MODULE.select_texts_by_level(entries, {"A1"})
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["id"], "shared")
+        self.assertEqual(selected[0]["sources"], [{"level": "A1", "unit": "de_a1_u1"}])
+        self.assertEqual(len(MODULE.select_texts_by_level(entries, set())), 2)
+
     def test_whisper_review_uses_language_and_hash_pair(self):
         entries = [
             {"language": "en", "id": "same", "text": "same"},

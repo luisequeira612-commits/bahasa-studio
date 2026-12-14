@@ -37,7 +37,14 @@ test('multilingual exporter contains only retained curricula and is deterministi
     assert.equal(new Set(entries.map(entry => entry.language + ':' + entry.id)).size, entries.length);
     const published = JSON.parse(await readFile(path.join(root, 'audio', 'manifest-multilingual.json'), 'utf8')).entries;
     const publishedLanguages = new Set(published.map(entry => entry.language));
-    assert.deepEqual([...publishedLanguages].sort(), ['en', 'fr', 'it', 'pt-BR'].sort());
+    const germanInventory = JSON.parse(await readFile(path.join(root, 'audio', 'de', 'manifest.json'), 'utf8'));
+    const expectedPublishedLanguages = ['en', 'fr', 'it', 'pt-BR'];
+    if (germanInventory.length > 0) expectedPublishedLanguages.push('de');
+    assert.deepEqual([...publishedLanguages].sort(), expectedPublishedLanguages.sort());
+    assert.deepEqual(
+      published.filter(entry => entry.language === 'de').map(entry => entry.id).sort(),
+      germanInventory.map(entry => entry.id).sort()
+    );
     assert.ok(published.every(entry => entry.id && entry.locale && entry.text && entry.file));
     // The runtime manifest is a published audio snapshot; curriculum-text drift is audited separately.
   } finally {

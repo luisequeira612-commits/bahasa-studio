@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OPUS_LANGUAGES = new Set(['en', 'it', 'fr']);
+const OPUS_LANGUAGES = new Set(['en', 'it', 'fr', 'de']);
 const normalize = (text) => text.trim().replace(/\s+/g, ' ').toLowerCase();
 const hashText = (text) => createHash('sha1').update(normalize(text), 'utf8').digest('hex').slice(0, 12);
 

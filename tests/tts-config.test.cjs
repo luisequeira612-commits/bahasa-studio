@@ -65,7 +65,7 @@ test('German A1 uses the pinned CC0 voice but remains hidden until audio is comp
     const generator = fs.readFileSync(path.join(__dirname, '..', 'tools', 'generar_audio.py'), 'utf8');
     const exporter = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'export-audio-manifest.mjs'), 'utf8');
     assert.match(generator, /code not in \{"en", "it", "fr", "de"\}/);
-    assert.match(generator, /huggingface\\.co\/\{repository\}\/resolve/);
+    assert.ok(generator.includes('https://huggingface.co/{repository}/resolve/'));
     assert.match(exporter, /OPUS_LANGUAGES = new Set\(\['en', 'it', 'fr', 'de'\]\)/);
 });
 

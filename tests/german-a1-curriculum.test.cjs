@@ -17,12 +17,20 @@ test('German A1 draft contains all 20 structurally complete units while only U1 
  assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
  assert.equal(manifest.blocks.length,7);
  const units=[];
+ const answerPositions=new Set();
  for(const block of manifest.blocks){
   const exports=load(block.path.replace(/^\.\//,''),'GUARDI_CURRICULUM_BLOCKS');
   units.push(...exports.de.A1[block.id].units);
  }
  assert.deepEqual(units.map(unit=>unit.unitNumber),Array.from({length:20},(_,i)=>i+1));
  for(const unit of units){
+  for(const exercise of [...unit.exercises,...unit.lessons.flatMap(lesson=>lesson.exercises)]){
+   if(exercise.type!=='mc')continue;
+   assert.ok(Number.isInteger(exercise.answer),unit.id+' MC answer index');
+   assert.ok(exercise.answer>=0&&exercise.answer<exercise.options.length,unit.id+' MC answer in range');
+   assert.equal(exercise.options.length,3,unit.id+' MC option count');
+   answerPositions.add(exercise.answer);
+  }
   assert.ok(unit.title && unit.desc && unit.grammar && unit.trap);
   assert.equal(unit.vocab.length,15,unit.id+' vocabulary');
   assert.equal(unit.lessons.length,5,unit.id+' lessons');
@@ -38,4 +46,5 @@ test('German A1 draft contains all 20 structurally complete units while only U1 
    }
   }
  }
+ assert.ok(answerPositions.size>1,'German A1 MC answers must not all occupy the same position');
 });

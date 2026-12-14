@@ -14,10 +14,10 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
-| Alemán (de) | Siguiente curso en planificación; no habilitado; diseño pendiente del usuario |
+| Alemán (de) | En desarrollo; no habilitado; currículo y cobertura de audio pendientes de auditoría |
 | Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán es el siguiente curso en planificación, pero su diseño curricular aún no ha comenzado: primero se definirá con el usuario cómo estructurarlo y cómo aplicar BS-ADS. El indonesio se retiró en diciembre de 2026 por problemas de audio y falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán ya tiene currículo en desarrollo, incluido un borrador A2 ampliado a 40 unidades, pero aún no está habilitado. La auditoría detectó 1.001 textos A2 sin audio reutilizable en el inventario actual; no se debe publicar hasta completar y verificar la cobertura de audio y la calidad curricular. El indonesio se retiró en diciembre de 2026 por falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
 
 No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 

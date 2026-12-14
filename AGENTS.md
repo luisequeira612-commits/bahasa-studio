@@ -58,7 +58,7 @@ Aplicación web estática para aprender idiomas, alojada en GitHub Pages. Es gra
 - Nunca trabajar directamente en main. Una rama por cambio y una PR de implementación a la vez.
 - No abrir PR paralelas ni ampliar alcance sin autorización.
 - Ejecutar CI completo en el HEAD final; corregir fallos en la misma rama.
-- La PR #1309 requiere aprobación explícita para fusionarse. No inferir permiso de merge por el hecho de que el usuario haya autorizado la implementación.
+- La PR #1309 ya está fusionada; esta regla de aprobación quedó supersedida y no debe aplicarse a esa PR cerrada.
 - Toda PR debe describir objetivo, archivos, pruebas, riesgos y efectos sobre persistencia/audio/offline.
 - Actualiza MEMORY.md y docs/WORK_STATE.md cuando cambie una decisión o el estado del trabajo.
 

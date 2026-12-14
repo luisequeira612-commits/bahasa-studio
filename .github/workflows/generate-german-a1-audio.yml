@@ -69,6 +69,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
 
+      - name: Reuse verified legacy German A1 U1-U20 audio
+        run: |
+          git fetch origin audio/german-b2-full-curriculum-scope
+          git worktree add --detach "$RUNNER_TEMP/german-audio-source" origin/audio/german-b2-full-curriculum-scope
+          node scripts/seed-german-a1-audio.mjs --source "$RUNNER_TEMP/german-audio-source" --target "$GITHUB_WORKSPACE"
+
       - name: Validate recovered A1 and CC0 configuration
         run: |
           node --test tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs
@@ -81,7 +87,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python tools/generar_audio.py --language de --batch-size "$BATCH_SIZE" 2>&1 | tee "$RUNNER_TEMP/german-a1-audio.log"
+          python tools/generar_audio.py --language de --level A1 --batch-size "$BATCH_SIZE" 2>&1 | tee "$RUNNER_TEMP/german-a1-audio.log"
           PENDING="$(sed -n 's/^Pendientes para siguientes activaciones: \([0-9][0-9]*\)\.$/\1/p' "$RUNNER_TEMP/german-a1-audio.log" | tail -n 1)"
           [[ -n "$PENDING" ]] || { echo "::error::Could not read remaining pending clip count"; exit 1; }
           echo "pending=$PENDING" >> "$GITHUB_OUTPUT"

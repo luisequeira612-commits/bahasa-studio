@@ -14,18 +14,14 @@ Actualizado: 11 dic 2026.
 - El usuario trabaja desde Android; no pedir comandos locales, PC, ZIP ni instalaciones. Preferir GitHub Actions y enlaces directos a workflows.
 
 ## Retirada de indonesio — PR #1309
-- PR #1309 está fusionada; la retirada llegó a main. No reabrir el trabajo de eliminación salvo que aparezca una regresión.
-- language-manager.js, shell, reproductor, cachés, exportador, configuración de voces y manifiesto ya no registran id.
-- Se retiraron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz, 30 muestras antiguas y los manifiestos/rutas legacy. También se retiraron los módulos de conversación y evaluación independiente que solo servían al curso indonesio.
-- tap-translation.js y curriculum-loader.js ya no contienen adaptadores idn/translate_id_es. Los ejemplos de escritura se cambiaron a portugués y esa práctica solo aparece para pt-BR hasta localizarla en otros idiomas.
-- StudyHistory usa claves namespaced para todos los idiomas actuales. La clave histórica indonesa queda intacta pero no se importa como portugués. Backups con language id o sin idioma se rechazan; nunca se reinterpretan como pt-BR.
-- No se modificaron IndexedDB v1 ni el esquema de backup JSON v3.
+- PR #1309 está fusionada; la retirada llegó a main.
+- El catálogo activo, runtime y manifiesto de audio conservan pt-BR, en, it y fr; el manifiesto multilingüe contiene 16.575 entradas y cero entradas con language=id.
+- Se preservaron IndexedDB v1 y backup JSON v3. No reactivar el idioma ni regenerar/distribuir audio indonesio sin revisión independiente de derechos.
 
-## Mediciones verificadas en la rama
-- index.html: 263.116 bytes frente a 1.947.906 en main (−1.684.790 bytes; −86,5 %).
-- audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819 (−79,3 %). Solo contiene campos de runtime: id, language, locale, text, file.
-- Manifiesto actual: 16.575 entradas — EN 7.175; FR 3.595; IT 3.195; PT-BR 2.610. La comparación contra main confirma que se conservan todas las entradas de esos cuatro idiomas; solo se quita id.
-- Service Worker shell cache: bahasa-studio-v3.8.179. El caché de audio es independiente por idioma.
+## Trabajo alemán
+- PR #1313 permanece abierta en borrador para integrar el currículo alemán A2 de 40 unidades y auditar cobertura. Alemán sigue no disponible.
+- Inventario A2: 1.197 textos únicos; 196 audios reutilizables; 1.001 textos sin audio reutilizable. No se generó audio en esa auditoría.
+- No publicar alemán hasta validar el currículo y cerrar la brecha de audio con licencias claras.
 
 ## Audio y licencias
 - Inglés: Kokoro af_heart; francés: Kokoro ff_siwis (atribución SIWIS CC BY 4.0); italiano: Piper Paola (atribuciones documentadas); portugués brasileño: biblioteca MP3 existente.

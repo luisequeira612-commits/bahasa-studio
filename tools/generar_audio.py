@@ -64,6 +64,20 @@ def export_texts() -> list[dict]:
     ], cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))
 
+def select_texts_by_level(texts: list[dict], levels: set[str]) -> list[dict]:
+    """Keep only sources from the requested CEFR levels without losing shared text IDs."""
+    if not levels:
+        return texts
+    selected = []
+    for item in texts:
+        sources = [
+            source for source in item.get("sources", [])
+            if source.get("level") in levels
+        ]
+        if sources:
+            selected.append({**item, "sources": sources})
+    return selected
+
 def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None, repository: str = "rhasspy/piper-voices", model_card_path: str | None = None) -> tuple[Path, Path]:
     base = f"https://huggingface.co/{repository}/resolve/{revision}/{model_path}"
     voice_dir = cache_dir / revision / repository / model_path
@@ -199,6 +213,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--language", action="append")
+    parser.add_argument("--level", action="append", choices=["A1", "A2", "B1", "B2"],
+                        help="limita la generación a uno o varios niveles CEFR")
     parser.add_argument("--batch-size", type=int, default=150,
                         help="máximo de clips nuevos por activación (1–600; tandas internas de hasta 300)")
     args = parser.parse_args()
@@ -212,6 +228,7 @@ def main() -> None:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")
 
     texts = [item for item in export_texts() if item.get("language") in selected]
+    texts = select_texts_by_level(texts, set(args.level or []))
     if not texts:
         raise SystemExit("No se exportaron textos de los cursos seleccionados.")
 

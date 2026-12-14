@@ -1,6 +1,17 @@
 # Guardi — estado de trabajo
 Actualizado: 11 dic 2026.
 
+## 2026-12-14 — Recuperación del currículo alemán A1 (35 unidades)
+
+- Se recupera A1 desde las ramas originales: U1–U20 de `curriculum/german-b2-unit-49-50-r1` y U21–U35 de `curriculum/german-a1-expand-35`. No se recrea ni reescribe el contenido.
+- El índice declara 35 unidades. Las pruebas de origen comprueban 15 palabras por unidad, cinco lecciones, 14 ejercicios por lección y 14 ejercicios de repaso, además de referencias y ajustes editoriales. El vocabulario sigue `not_checked`: esto no equivale a certificación lingüística ni MCER.
+- Se conserva el estado seguro: `publishedUnits: [1]`, U21–U35 como borrador y alemán `available: false`.
+- La cadena alemana previa contiene 2.696 clips Opus para A1 U1–U20, A2 U1–U24, B1 U1–U24 y B2 U1–U50; `main` tiene los manifiestos alemanes vacíos y U21–U35 no están cubiertas por ese inventario. Esta recuperación no copia ni genera audio.
+- Esta rama incorpora solo archivos A1, pruebas estructurales y la ruta A1 oculta en el catálogo. No incorpora A2/B1/B2, no activa alemán y no cambia IndexedDB ni backup JSON v3.
+- Siguiente fase: preparar la generación A1 con Thorsten-Voice Piper CC0 fijado, generar/verificar el inventario completo y SHA-256; solo entonces publicar las 35 unidades, activar alemán y actualizar README.
+
+---
+
 ## PR activa
 - PR #1309 — retirar indonesio y reducir el shell.
 - Rama: chore/retire-indonesian-runtime-20261211.

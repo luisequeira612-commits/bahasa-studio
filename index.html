@@ -633,7 +633,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             const LIMIT = 300;
             function normalize(value, language = 'id') {
                 let text = String(value ?? '').normalize('NFKC').toLowerCase();
-                text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+                const isGerman = String(language).toLowerCase().startsWith('de');
+                if (!isGerman) text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
                 text = text.replace(/[‘’‛ʼ＇\x60]/g, "'").replace(/[“”„‟«»"]/g, ' ');
                 text = text.replace(/[.,!?¿¡;:…()[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
                 return text.replace(/'/g, '');

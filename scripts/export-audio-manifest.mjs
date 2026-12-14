@@ -88,11 +88,11 @@ function collectLocalizedLevel(level, language, entries) {
   }
 }
 
-export async function buildAllLanguageManifest() {
+export async function buildAllLanguageManifest({ includePlanned = false } = {}) {
   const entries = new Map();
   const languages = await loadLanguageRegistry();
   const localeByCode = new Map(languages.map((language) => [language.code, language.locale]));
-  const curriculumLanguages = languages.filter((language) => Object.keys(language.curriculum || {}).length > 0);
+  const curriculumLanguages = languages.filter((language) => Object.keys(language.curriculum || {}).length > 0 && (language.available || includePlanned));
   process.stdout.write(`Audio language registry: ${curriculumLanguages.map((language) => language.code + '[' + Object.keys(language.curriculum).join(',') + ']').join(' ')}\n`);
   for (const language of curriculumLanguages) {
     const levels = await loadLocalizedLevels(language.code, language.curriculum);
@@ -106,7 +106,7 @@ export async function buildAllLanguageManifest() {
 async function main() {
   const outputIndex = process.argv.indexOf('--output');
   const output = outputIndex >= 0 ? path.resolve(process.argv[outputIndex + 1]) : path.join(ROOT, 'audio', 'manifest-multilingual.json');
-  const entries = await buildAllLanguageManifest();
+  const entries = await buildAllLanguageManifest({ includePlanned: process.argv.includes('--include-planned') });
   let previous = {};
   try { previous = JSON.parse(await readFile(output, 'utf8')); } catch {}
   const withoutRetiredLanguage = (value) => Object.fromEntries(Object.entries(value || {}).filter(([code]) => code !== 'id'));

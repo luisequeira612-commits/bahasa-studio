@@ -59,7 +59,7 @@ def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
 def export_texts() -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
     subprocess.run([
-        "node", "scripts/export-audio-manifest.mjs", "--all-languages",
+        "node", "scripts/export-audio-manifest.mjs", "--all-languages", "--include-planned",
         "--output", str(output)
     ], cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))

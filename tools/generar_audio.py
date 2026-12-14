@@ -31,7 +31,7 @@ def load_tts_config() -> dict:
     if model.get("repository") != "hexgrad/Kokoro-82M" or not re.fullmatch(r"[0-9a-f]{40}", str(model.get("revision", ""))):
         raise RuntimeError("La referencia de Kokoro debe estar fijada a un commit inmutable")
     for code, voice in data["languages"].items():
-        if code not in {"en", "it", "fr"} or voice.get("engine") not in {"kokoro", "piper"}:
+        if code not in {"en", "it", "fr", "de"} or voice.get("engine") not in {"kokoro", "piper"}:
             raise RuntimeError(f"Configuración de voz no compatible para {code}")
         if voice.get("engine") == "kokoro" and (not voice.get("voice") or not voice.get("lang_code") or not re.fullmatch(r"[0-9a-f]{8}", str(voice.get("voice_sha256_prefix", "")))):
             raise RuntimeError(f"Voz Kokoro incompleta o sin hash de control para {code}")
@@ -40,7 +40,7 @@ def load_tts_config() -> dict:
             if not isinstance(fallback, dict) or not fallback.get("model") or not re.fullmatch(r"[0-9a-f]{40}", str(fallback.get("revision", ""))):
                 raise RuntimeError(f"Plan B Piper incompleto o sin revisión fija para {code}")
         else:
-            if not voice.get("model") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
+            if not voice.get("model") or not voice.get("repository") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
                 raise RuntimeError(f"Configuración Piper principal incompleta para {code}")
     return data
 
@@ -64,9 +64,9 @@ def export_texts() -> list[dict]:
     ], cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))
 
-def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None) -> tuple[Path, Path]:
-    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/{revision}/{model_path}"
-    voice_dir = cache_dir / revision / model_path
+def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None, repository: str = "rhasspy/piper-voices", model_card_path: str | None = None) -> tuple[Path, Path]:
+    base = f"https://huggingface.co/{repository}/resolve/{revision}/{model_path}"
+    voice_dir = cache_dir / revision / repository / model_path
     voice_dir.mkdir(parents=True, exist_ok=True)
     stem = model_id
     onnx = voice_dir / f"{stem}.onnx"
@@ -79,8 +79,9 @@ def download_piper_model(model_id: str, model_path: str, revision: str, cache_di
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
                         f"{base}/{stem}.onnx.json", "-o", str(meta)], check=True)
     if not card.exists():
+        card_name = model_card_path or "MODEL_CARD"
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/MODEL_CARD", "-o", str(card)], check=True)
+                        f"{base}/{card_name}", "-o", str(card)], check=True)
     if expected_sha256 and sha256_file(onnx) != expected_sha256:
         raise RuntimeError(f"SHA-256 de Piper no coincide para {model_id}: {sha256_file(onnx)}")
     return onnx, card
@@ -239,7 +240,7 @@ def main() -> None:
     for code in active_codes:
         cfg = resolved[code]
         if cfg["engine"] == "piper":
-            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"))
+            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"), cfg.get("repository", "rhasspy/piper-voices"), cfg.get("model_card_path"))
             models[code] = model
             published_card = ROOT / "audio" / "voices" / code / "MODEL_CARD"
             published_card.parent.mkdir(parents=True, exist_ok=True)

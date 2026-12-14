@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const v=(id,target,esp,ex,exEsp)=>({id,target,esp,ex,exEsp,verification:{status:'not_checked',sources:[]}});
-const mc=(w,choices)=>{const match=w.id.match(/u(\\d+)_v(\\d+)/);const answer=match?(Number(match[1])*7+Number(match[2])*3)%choices.length:0;const options=choices.slice();const correct=options.shift();options.splice(answer,0,correct);return {vocabId:w.id,type:'mc',prompt:'¿Qué significa «'+w.target+'»?',options,answer,explanation:'Elige la equivalencia correcta.'};};
+const mc=(w,choices)=>{const match=w.id.match(/u(\\d+)_v(\\d+)/);const answer=match?(Number(match[1])*7+Number(match[2])*2)%choices.length:0;const options=choices.slice();const correct=options.shift();options.splice(answer,0,correct);return {vocabId:w.id,type:'mc',prompt:'¿Qué significa «'+w.target+'»?',options,answer,explanation:'Elige la equivalencia correcta.'};};
 const tr=w=>({vocabId:w.id,type:'translate_es_target',prompt:'Traduce al alemán: «'+w.esp+'».',answer:w.target.split(',')[0].trim(),answerLanguage:'de',explanation:'Traduce la expresión al alemán.'});
 const fill=w=>({vocabId:w.id,type:'fill',prompt:'Completa con la expresión alemana para «'+w.esp+'»: ___',answer:w.target.split(',')[0].trim(),acceptedAnswers:[w.target.split(',')[0].trim()],answerLanguage:'de',explanation:'Escribe la expresión alemana exacta.'});
 const listen=w=>({vocabId:w.id,type:'listen',prompt:'Escucha y transcribe la frase.',audioText:w.ex,answer:w.ex,answerLanguage:'de',explanation:'Transcribe la frase alemana.'});

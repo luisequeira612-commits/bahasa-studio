@@ -31,7 +31,7 @@ def load_tts_config() -> dict:
     if model.get("repository") != "hexgrad/Kokoro-82M" or not re.fullmatch(r"[0-9a-f]{40}", str(model.get("revision", ""))):
         raise RuntimeError("La referencia de Kokoro debe estar fijada a un commit inmutable")
     for code, voice in data["languages"].items():
-        if code not in {"en", "it", "fr"} or voice.get("engine") not in {"kokoro", "piper"}:
+        if code not in {"en", "it", "fr", "de"} or voice.get("engine") not in {"kokoro", "piper"}:
             raise RuntimeError(f"Configuración de voz no compatible para {code}")
         if voice.get("engine") == "kokoro" and (not voice.get("voice") or not voice.get("lang_code") or not re.fullmatch(r"[0-9a-f]{8}", str(voice.get("voice_sha256_prefix", "")))):
             raise RuntimeError(f"Voz Kokoro incompleta o sin hash de control para {code}")
@@ -40,7 +40,7 @@ def load_tts_config() -> dict:
             if not isinstance(fallback, dict) or not fallback.get("model") or not re.fullmatch(r"[0-9a-f]{40}", str(fallback.get("revision", ""))):
                 raise RuntimeError(f"Plan B Piper incompleto o sin revisión fija para {code}")
         else:
-            if not voice.get("model") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
+            if not voice.get("model") or not voice.get("repository") or not voice.get("model_path") or not re.fullmatch(r"[0-9a-f]{40}", str(voice.get("revision", ""))):
                 raise RuntimeError(f"Configuración Piper principal incompleta para {code}")
     return data
 
@@ -59,14 +59,28 @@ def resolve_voice_config(code: str, config: dict, tts_config: dict) -> dict:
 def export_texts() -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
     subprocess.run([
-        "node", "scripts/export-audio-manifest.mjs", "--all-languages",
+        "node", "scripts/export-audio-manifest.mjs", "--all-languages", "--include-planned",
         "--output", str(output)
     ], cwd=ROOT, check=True)
     return json.loads(output.read_text(encoding="utf-8"))
 
-def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None) -> tuple[Path, Path]:
-    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/{revision}/{model_path}"
-    voice_dir = cache_dir / revision / model_path
+def select_texts_by_level(texts: list[dict], levels: set[str]) -> list[dict]:
+    """Keep only sources from the requested CEFR levels without losing shared text IDs."""
+    if not levels:
+        return texts
+    selected = []
+    for item in texts:
+        sources = [
+            source for source in item.get("sources", [])
+            if source.get("level") in levels
+        ]
+        if sources:
+            selected.append({**item, "sources": sources})
+    return selected
+
+def download_piper_model(model_id: str, model_path: str, revision: str, cache_dir: Path, expected_sha256: str | None = None, repository: str = "rhasspy/piper-voices", model_card_path: str | None = None) -> tuple[Path, Path]:
+    base = f"https://huggingface.co/{repository}/resolve/{revision}/{model_path}"
+    voice_dir = cache_dir / revision / repository / model_path
     voice_dir.mkdir(parents=True, exist_ok=True)
     stem = model_id
     onnx = voice_dir / f"{stem}.onnx"
@@ -79,8 +93,9 @@ def download_piper_model(model_id: str, model_path: str, revision: str, cache_di
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
                         f"{base}/{stem}.onnx.json", "-o", str(meta)], check=True)
     if not card.exists():
+        card_name = model_card_path or "MODEL_CARD"
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/MODEL_CARD", "-o", str(card)], check=True)
+                        f"{base}/{card_name}", "-o", str(card)], check=True)
     if expected_sha256 and sha256_file(onnx) != expected_sha256:
         raise RuntimeError(f"SHA-256 de Piper no coincide para {model_id}: {sha256_file(onnx)}")
     return onnx, card
@@ -198,6 +213,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--language", action="append")
+    parser.add_argument("--level", action="append", choices=["A1", "A2", "B1", "B2"],
+                        help="limita la generación a uno o varios niveles CEFR")
     parser.add_argument("--batch-size", type=int, default=150,
                         help="máximo de clips nuevos por activación (1–600; tandas internas de hasta 300)")
     args = parser.parse_args()
@@ -211,6 +228,7 @@ def main() -> None:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")
 
     texts = [item for item in export_texts() if item.get("language") in selected]
+    texts = select_texts_by_level(texts, set(args.level or []))
     if not texts:
         raise SystemExit("No se exportaron textos de los cursos seleccionados.")
 
@@ -239,7 +257,7 @@ def main() -> None:
     for code in active_codes:
         cfg = resolved[code]
         if cfg["engine"] == "piper":
-            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"))
+            model, card = download_piper_model(cfg["model"], cfg["model_path"], cfg["revision"], cache, cfg.get("onnx_sha256"), cfg.get("repository", "rhasspy/piper-voices"), cfg.get("model_card_path"))
             models[code] = model
             published_card = ROOT / "audio" / "voices" / code / "MODEL_CARD"
             published_card.parent.mkdir(parents=True, exist_ok=True)

@@ -63,6 +63,27 @@
         "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
         "attribution": "SIWIS CC BY 4.0 and hifi_tts_92 base CC BY 4.0; preserve attribution."
       }
+    },
+    "de": {
+      "engine": "piper",
+      "model": "de_DE-thorsten_cc0-medium",
+      "voice": "de_DE-thorsten_cc0-medium",
+      "repository": "Thorsten-Voice/Piper-Thorsten-CC0",
+      "model_path": "onnx",
+      "revision": "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+      "dataset": "Thorsten-Voice/TV-44kHz-Full (2022.10-Neutral)",
+      "dataset_license": "CC0 1.0",
+      "base_model": "Thorsten-Voice/Piper-Base (epoch 961)",
+      "base_license": "CC0 1.0",
+      "model_license": "CC0 1.0 Universal",
+      "model_license_url": "https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md",
+      "provenance": "Entrenada por Thorsten Müller con sus grabaciones propias Thorsten-Voice 2022.10-Neutral; cadena documentada Piper-Scratch → Piper-Base → Piper-Thorsten-CC0, sin checkpoints de terceros.",
+      "attribution": "Thorsten Müller / Thorsten-Voice (CC0 1.0; atribución no obligatoria, crédito apreciado). Piper por Michael Hansen y Open Home Foundation.",
+      "attribution_text": "Voice, recordings, datasets and training: Thorsten Müller / Thorsten-Voice. Model: Piper-Thorsten-CC0, CC0 1.0 Universal; trained on Thorsten-Voice/TV-44kHz-Full (CC0), based on Piper-Base (CC0). Attribution is not required; credit appreciated. Piper by Michael Hansen and the Open Home Foundation.",
+      "model_card_path": "README.md",
+      "model_card_url": "https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/blob/9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md",
+      "onnx_sha256": "3fb6d89734bba7b995e398955722a1aae8ccd237bf64ed67f5256f79300fb62f",
+      "model_rights_note": "La licencia CC0 1.0 cubre el modelo, checkpoints, configuración, muestras y grabaciones según la ficha del autor. El runtime piper-tts tiene licencia de software independiente GPL-3.0-or-later; se instala solo en GitHub Actions y no se distribuye dentro de la PWA."
     }
   }
 }

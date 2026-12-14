@@ -1,11 +1,23 @@
 # Guardi — estado de trabajo
-Actualizado: 11 dic 2026.
+Actualizado: 14 dic 2026.
+
+## 2026-12-14 — Recuperación del currículo alemán A1 (35 unidades)
+
+- Se recupera A1 desde las ramas originales: U1–U20 de `curriculum/german-b2-unit-49-50-r1` y U21–U35 de `curriculum/german-a1-expand-35`. No se recrea ni reescribe el contenido.
+- El índice declara 35 unidades. Las pruebas de origen comprueban 15 palabras por unidad, cinco lecciones, 14 ejercicios por lección y 14 ejercicios de repaso, además de referencias y ajustes editoriales. El vocabulario sigue `not_checked`: esto no equivale a certificación lingüística ni MCER.
+- Se conserva el estado seguro: `publishedUnits: [1]`, U21–U35 como borrador y alemán `available: false`.
+- La cadena alemana previa contiene 2.696 clips Opus para A1 U1–U20, A2 U1–U24, B1 U1–U24 y B2 U1–U50; `main` tiene los manifiestos alemanes vacíos y U21–U35 no están cubiertas por ese inventario. Esta recuperación no copia ni genera audio.
+- Esta rama incorpora solo archivos A1, pruebas estructurales, configuración de voz CC0 y el pipeline de audio A1. No incorpora currículos A2/B1/B2, no activa alemán y no cambia IndexedDB ni backup JSON v3.
+- Pipeline de audio preparado: `tools/generar_audio.py --language de` usa el modelo Thorsten CC0 fijado; el exportador incluye currículos planificados solo con `--include-planned`, y `.github/workflows/generate-german-a1-audio.yml` genera lotes reanudables de hasta 600 clips. La workflow abre una PR de audio solo cuando no quedan clips pendientes y valida Opus, SHA-256 y cobertura U1–U35.
+- Siguiente fase: obtener CI verde en #1314 y fusionar la recuperación; ejecutar la workflow por lotes hasta cero pendientes; revisar/fusionar la PR de audio; después abrir una PR de publicación para activar las 35 unidades A1 y actualizar README.
+
+---
 
 ## PR activa
-- PR #1309 — retirar indonesio y reducir el shell.
-- Rama: chore/retire-indonesian-runtime-20261211.
-- Estado: draft, no fusionada. La instrucción vigente para esta PR es no fusionar sin aprobación explícita del dueño.
-- Objetivo: eliminar el idioma por la falta de claridad de derechos de su audio y reducir el peso inicial de Guardi, conservando los cursos restantes.
+- PR #1314 — recuperar alemán A1 (35 unidades) y preparar su publicación por etapas.
+- Rama: recovery/german-a1-35-20261214.
+- Estado: abierta, no fusionada; CI pendiente de confirmación. Alemán permanece oculto.
+- Objetivo: consolidar el currículo A1 existente, generar audio con la voz Thorsten CC0 mediante GitHub Actions y publicar A1 antes de integrar A2–B2.
 
 ## Decisión del dueño
 Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que exista una revisión independiente que aclare los derechos de la voz y del modelo. Mandarín simplificado (zh-Hans) es el reemplazo estratégico futuro, pero no se registra ni se publica en esta PR. Griego moderno puede evaluarse después de los diez objetivos.

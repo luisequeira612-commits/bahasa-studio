@@ -49,9 +49,25 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
 
 test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','de_DE-thorsten_cc0-medium','Thorsten-Voice','CC0 1.0','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
 });
 
+
+test('German A1 uses the pinned CC0 voice but remains hidden until audio is complete', () => {
+    const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
+    const sandbox = { window: {} };
+    vm.runInNewContext(source, sandbox);
+    const de = sandbox.window.LanguageManager.getLanguage('de');
+    assert.equal(de.available, false);
+    assert.deepEqual(Object.keys(de.curriculum), ['A1']);
+    assert.equal(de.piper.model, 'de_DE-thorsten_cc0-medium');
+
+    const generator = fs.readFileSync(path.join(__dirname, '..', 'tools', 'generar_audio.py'), 'utf8');
+    const exporter = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'export-audio-manifest.mjs'), 'utf8');
+    assert.match(generator, /code not in \{"en", "it", "fr", "de"\}/);
+    assert.match(generator, /huggingface\\.co\/\{repository\}\/resolve/);
+    assert.match(exporter, /OPUS_LANGUAGES = new Set\(\['en', 'it', 'fr', 'de'\]\)/);
+});
 
 test('Italian and French curricula remain available in the app and exported for audio', () => {
     const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');

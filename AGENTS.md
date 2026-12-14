@@ -15,7 +15,9 @@ Aplicación web estática para aprender idiomas, alojada en GitHub Pages. Es gra
 - Catálogo técnico actual: pt-BR, en, it, fr, de, nl, ru, ja y ko. Solo pt-BR, en, it y fr están disponibles. Verifica siempre language-manager.js y README.md.
 - Hoja de ruta objetivo: pt-BR → en → it → fr → de → nl → ru → ja → ko → chino mandarín simplificado (zh-Hans). Mandarín aún no está registrado ni disponible. Griego moderno puede evaluarse después de los diez objetivos.
 - Los currículos/tracker indonesios que permanezcan en el repositorio son históricos, no runtime. No reactivar rutas, voces, audio, conversación ni evaluación indonesias.
-- PR #1309 retira el idioma y reduce el shell. No fusionar esa PR sin aprobación explícita del dueño, incluso si CI está verde.
+- PR #1309 ya está fusionada; no tratarla como trabajo activo ni repetir su retirada.
+- PR #1313 es una integración de borrador para auditar el currículo alemán A2 de 40 unidades. No habilita alemán ni debe fusionarse en una rama publicable mientras falten audios y verificaciones.
+- Mantener una sola PR de implementación activa; no abrir PR paralelas.
 
 ## Reglas permanentes
 - Cero backend, cuentas, anuncios, funciones sociales, APIs de pago o costos recurrentes.

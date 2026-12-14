@@ -1,5 +1,5 @@
 (function(root){'use strict';
-const mc=(id,prompt,options,answer=0)=>({vocabId:id,type:'mc',prompt,options,answer,explanation:'Elige la respuesta correcta.'});
+const mc=(id,prompt,options,answer=0)=>{const match=String(id).match(/u(\d+)_v(\d+)/);const seed=(match?Number(match[1])*7+Number(match[2])*2:0)+String(prompt).split('').reduce((sum,char)=>sum+char.charCodeAt(0),0);const correct=options[answer];const reordered=options.filter((_,index)=>index!==answer);const position=seed%options.length;reordered.splice(position,0,correct);return {vocabId:id,type:'mc',prompt,options:reordered,answer:position,explanation:'Elige la respuesta correcta.'};};
 const tr=(id,prompt,answer)=>({vocabId:id,type:'translate_es_target',prompt,answer,answerLanguage:'de',explanation:'Traduce al alemán.'});
 const fill=(id,prompt,answer)=>({vocabId:id,type:'fill',prompt,answer,acceptedAnswers:[answer],answerLanguage:'de',explanation:'Escribe la forma alemana correcta.'});
 const listen=(id,prompt,text)=>({vocabId:id,type:'listen',prompt,audioText:text,answer:text,answerLanguage:'de',explanation:'Escucha y transcribe exactamente.'});

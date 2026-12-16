@@ -67,7 +67,7 @@ La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el 
 
 
 
-**Nota de integridad de audio (4 dic 2026):** la publicación de audio italiano/francés está integrada, pero la última auditoría registrada detectó 50 textos italianos que faltan en el manifiesto multilingüe central. La integridad completa de ese inventario sigue pendiente de diagnóstico; no debe interpretarse la disponibilidad del reproductor como aprobación final de esa auditoría.
+**Audio integrity note (4 Dec 2026):** Italian/French audio publication is integrated, but the latest recorded audit found 50 Italian texts missing from the central multilingual manifest. The full integrity of that inventory still requires diagnosis. The availability of the audio player should not be interpreted as final approval of this audit.
 
 ## Desarrollo y pruebas
 

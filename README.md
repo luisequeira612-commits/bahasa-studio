@@ -1,3 +1,14 @@
+# Guardi — learn languages from Spanish
+
+**Guardi** is a progressive web app (PWA) for Spanish speakers who want to learn other languages. It offers structured courses, vocabulary practice, progress tracking, and offline study after the required resources have been downloaded.
+
+- **[Open Guardi](https://luisequeira612-commits.github.io/bahasa-studio/)**
+- **[Source code](https://github.com/luisequeira612-commits/bahasa-studio)**
+
+The app is designed to run as a static website: no account, personal backend, or subscription is required. Learning progress is stored locally on the device, so it does not automatically sync between browsers or devices. The detailed documentation below is currently maintained in Spanish because Guardi is built for Spanish-speaking learners.
+
+---
+
 # Guardi — aprende idiomas
 
 **Guardi** (antes *Bahasa Studio*) es una aplicación web progresiva (PWA) para aprender idiomas desde el español. La aplicación está pensada para funcionar como sitio estático: no necesita cuentas, backend, servidor propio ni suscripción para estudiar.

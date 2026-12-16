@@ -67,7 +67,7 @@ La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el 
 
 
 
-**Audio integrity note (4 Dec 2026):** Italian/French audio publication is integrated, but the latest recorded audit found 50 Italian texts missing from the central multilingual manifest. The full integrity of that inventory still requires diagnosis. The availability of the audio player should not be interpreted as final approval of this audit.
+**Audio manifest integrity note (14 Dec 2026):** The latest `docs/WORK_STATE.md` records an unresolved discrepancy between the curricular text export and the runtime audio manifest for the retained languages. The exact affected entries and current count have not been re-audited. Audio playback availability should not be interpreted as proof that manifest coverage is complete.
 
 ## Desarrollo y pruebas
 

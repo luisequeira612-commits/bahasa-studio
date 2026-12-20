@@ -6,7 +6,7 @@ on:
       source_ref:
         description: Rama donde se acumularán los lotes A1 (usa siempre la misma rama)
         type: string
-        default: audio/german-a1-35-20261214
+        default: audio/german-a1-35-20261220
         required: true
       batch_size:
         description: Clips nuevos por ejecución; vuelve a ejecutar con la misma rama hasta que queden 0 pendientes

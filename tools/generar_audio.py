@@ -62,7 +62,16 @@ def export_texts() -> list[dict]:
         "node", "scripts/export-audio-manifest.mjs", "--all-languages", "--include-planned",
         "--output", str(output)
     ], cwd=ROOT, check=True)
-    return json.loads(output.read_text(encoding="utf-8"))
+    exported = json.loads(output.read_text(encoding="utf-8"))
+    # The exporter writes the runtime manifest envelope, not a bare list.
+    # Keep compatibility with legacy list-shaped exports used by older tooling.
+    if isinstance(exported, dict):
+        entries = exported.get("entries", [])
+    else:
+        entries = exported
+    if not isinstance(entries, list):
+        raise RuntimeError("El manifiesto de audio exportado no contiene una lista de entradas")
+    return entries
 
 def select_texts_by_level(texts: list[dict], levels: set[str]) -> list[dict]:
     """Keep only sources from the requested CEFR levels without losing shared text IDs."""

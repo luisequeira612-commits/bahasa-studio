@@ -22,7 +22,7 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Idioma | Estado |
 |---|---|
 | Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |
-| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
+| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Alemán (de) | Siguiente curso en planificación; no habilitado; diseño pendiente del usuario |

@@ -103,11 +103,33 @@ export async function seedGermanA1Audio({ sourceRoot, targetRoot }) {
     ...(targetRuntime.entries || []).filter((entry) => entry.language !== 'de'),
     ...runtimeEntries
   ].sort((a, b) => a.language.localeCompare(b.language) || a.id.localeCompare(b.id));
+  // The legacy source runtime manifest can contain an obsolete Piper voice
+  // configuration even when its audio files and metadata have been migrated.
+  // Keep runtime identity aligned with the pinned CC0 model validated above.
+  const cc0Voice = {
+    engine: 'piper',
+    voice: sourceMetadata.model,
+    repository: 'Thorsten-Voice/Piper-Thorsten-CC0',
+    revision: sourceMetadata.revision,
+    model_path: 'onnx',
+    lang_code: null
+  };
+  const runtimeLanguage = {
+    locale: 'de-DE',
+    name: 'Alemán',
+    engine: 'piper',
+    model: sourceMetadata.model,
+    repository: 'Thorsten-Voice/Piper-Thorsten-CC0',
+    model_path: 'onnx',
+    audio_path: './audio/de/',
+    revision: sourceMetadata.revision,
+    attribution: 'Thorsten-Voice CC0 1.0; Piper-Thorsten-CC0 model'
+  };
   const runtime = {
     ...targetRuntime,
-    voice_revisions: { ...(targetRuntime.voice_revisions || {}), de: sourceRuntime.voice_revisions?.de },
-    voice_configs: { ...(targetRuntime.voice_configs || {}), de: sourceRuntime.voice_configs.de },
-    languages: { ...(targetRuntime.languages || {}), de: sourceRuntime.languages?.de },
+    voice_revisions: { ...(targetRuntime.voice_revisions || {}), de: sourceMetadata.revision },
+    voice_configs: { ...(targetRuntime.voice_configs || {}), de: cc0Voice },
+    languages: { ...(targetRuntime.languages || {}), de: runtimeLanguage },
     entries
   };
 

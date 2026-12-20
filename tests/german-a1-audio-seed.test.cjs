@@ -67,8 +67,8 @@ test('seeds only verified German A1 U1-U20 Opus and preserves other runtime lang
     });
     await writeJson(path.join(sourceRoot, 'audio/manifest-multilingual.json'), {
       voice_revisions: { de: '9beb8542b91ec176ad58adbf9f6085f96b6caa17' },
-      voice_configs: { de: { engine: 'piper', voice: 'de_DE-thorsten_cc0-medium' } },
-      languages: { de: { locale: 'de-DE', name: 'Alemán' } },
+      voice_configs: { de: { engine: 'piper', voice: 'de_DE-thorsten-medium', repository: 'rhasspy/piper-voices', revision: 'legacy-revision' } },
+      languages: { de: { locale: 'de-DE', name: 'Alemán', model: 'de_DE-thorsten-medium' } },
       entries: runtimeEntries
     });
     await writeJson(path.join(targetRoot, 'audio/de/manifest.json'), []);
@@ -95,7 +95,13 @@ test('seeds only verified German A1 U1-U20 Opus and preserves other runtime lang
     await assert.rejects(access(path.join(targetRoot, 'audio/de/b2-only.opus')));
 
     const runtime = JSON.parse(await readFile(path.join(targetRoot, 'audio/manifest-multilingual.json'), 'utf8'));
+    assert.equal(runtime.voice_revisions.de, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
     assert.equal(runtime.voice_configs.de.voice, 'de_DE-thorsten_cc0-medium');
+    assert.equal(runtime.voice_configs.de.repository, 'Thorsten-Voice/Piper-Thorsten-CC0');
+    assert.equal(runtime.voice_configs.de.revision, '9beb8542b91ec176ad58adbf9f6085f96b6caa17');
+    assert.equal(runtime.languages.de.model, 'de_DE-thorsten_cc0-medium');
+    assert.equal(runtime.languages.de.repository, 'Thorsten-Voice/Piper-Thorsten-CC0');
+    assert.equal(runtime.languages.de.attribution, 'Thorsten-Voice CC0 1.0; Piper-Thorsten-CC0 model');
     assert.ok(runtime.entries.some((entry) => entry.language === 'en'));
     assert.equal(runtime.entries.filter((entry) => entry.language === 'de').length, 20);
     assert.ok(!runtime.entries.some((entry) => entry.id === 'b2-only'));

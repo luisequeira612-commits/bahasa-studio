@@ -83,6 +83,16 @@ class BoundedAudioBatchTests(unittest.TestCase):
         self.assertEqual(selected[0]["sources"], [{"level": "A1", "unit": "de_a1_u1"}])
         self.assertEqual(len(MODULE.select_texts_by_level(entries, set())), 2)
 
+    def test_level_filter_normalizes_case_and_whitespace(self):
+        entries = [
+            {"id": "lower", "sources": [{"level": "a1", "unit": "de_a1_u1"}]},
+            {"id": "padded", "sources": [{"level": " A1 ", "unit": "de_a1_u2"}]},
+            {"id": "other", "sources": [{"level": "B2", "unit": "de_b2_u1"}]},
+        ]
+        selected = MODULE.select_texts_by_level(entries, {"A1"})
+        self.assertEqual([item["id"] for item in selected], ["lower", "padded"])
+        self.assertEqual(MODULE.select_texts_by_level(entries, {" a1 "}), selected)
+
     def test_whisper_review_uses_language_and_hash_pair(self):
         entries = [
             {"language": "en", "id": "same", "text": "same"},

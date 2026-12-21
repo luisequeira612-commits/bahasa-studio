@@ -32,8 +32,8 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - index.html: 224.835 bytes frente a 1.933.106 en main; reducción de 1.708.271 bytes (88,4 %).
 - audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819; reducción de 79,3 %.
 - Se eliminaron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz asociado y 30 muestras antiguas.
-- Manifiesto restante: 16.575 entradas: EN 7.175, FR 3.595, IT 3.195 y PT-BR 2.610. Comparación por ID confirma que no se perdió ninguna entrada de esos cuatro idiomas.
-- Shell cache del Service Worker: bahasa-studio-v3.8.180. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
+- Manifiesto runtime: 17.603 entradas: EN 7.175, FR 3.595, IT 3.195, PT-BR 2.610 y DE 1.028. Los 1.028 clips alemanes tienen SHA-256 verificado.
+- Shell cache del Service Worker: bahasa-studio-v3.8.181; precarga el índice alemán A1 y su bloque U1. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
 
 ## Compatibilidad que debe preservarse
 - IndexedDB continúa en v1; no se cambió ningún store ni esquema.

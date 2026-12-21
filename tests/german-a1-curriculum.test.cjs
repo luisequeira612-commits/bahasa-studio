@@ -10,7 +10,7 @@ function load(file,globalName){
  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
  return context.window[globalName];
 }
-test('German A1 draft contains all 35 structurally complete units while only U1 is published',()=>{
+test('German A1 initial access retains all 35 units while only U1 is published',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=registry.de.A1;
  assert.equal(manifest.totalUnits,35);

@@ -283,8 +283,8 @@
             if (published) return published;
             throw error;
         }
-        if (!Number.isInteger(manifest.totalUnits) || manifest.publishedUnits.length !== manifest.totalUnits) {
-            throw new Error('El nivel todavía no tiene todas sus unidades publicadas.');
+        if (!Number.isInteger(manifest.totalUnits) || !Array.isArray(manifest.publishedUnits) || manifest.publishedUnits.length === 0) {
+            throw new Error('El nivel todavía no tiene unidades publicadas.');
         }
         const curriculum = await loadUnits(language, level, manifest.publishedUnits);
         const registry = root.GUARDI_CURRICULA || (root.GUARDI_CURRICULA = {});

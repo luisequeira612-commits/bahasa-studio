@@ -35,15 +35,13 @@ test('registers the nine retained languages and no longer exposes Indonesian', (
     assert.equal(api.getLocale('id'), null);
 });
 
-test('Portuguese, Italian and French remain selectable', async () => {
+test('Portuguese, Italian, French and German remain selectable', async () => {
     const { api } = createManager();
-    for (const code of ['pt-BR', 'it', 'fr']) assert.equal(api.isAvailable(code), true);
-    await api.setActiveLanguage('pt-BR');
-    assert.equal(api.getActiveLanguage(), 'pt-BR');
-    await api.setActiveLanguage('it');
-    assert.equal(api.getActiveLanguage(), 'it');
-    await api.setActiveLanguage('fr');
-    assert.equal(api.getActiveLanguage(), 'fr');
+    for (const code of ['pt-BR', 'it', 'fr', 'de']) assert.equal(api.isAvailable(code), true);
+    for (const code of ['pt-BR', 'it', 'fr', 'de']) {
+        await api.setActiveLanguage(code);
+        assert.equal(api.getActiveLanguage(), code);
+    }
 });
 
 test('initialization defaults to Portuguese and migrates a retired Indonesian selection', async () => {

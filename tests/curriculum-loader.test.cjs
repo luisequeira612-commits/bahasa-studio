@@ -39,7 +39,39 @@ test('rejects retired Indonesian curriculum requests instead of falling back to 
 
 test('rejects unavailable future language curricula instead of falling back to Portuguese silently', async () => {
     const loader = createLoader();
-    await assert.rejects(loader.load('de', 'A1'), error => String(error).includes('no está disponible'));
+    await assert.rejects(loader.load('nl', 'A1'), error => String(error).includes('no está disponible'));
+});
+
+function createGermanLoader() {
+    let sandbox;
+    const window = {
+        document: {
+            documentElement: { lang: 'es' },
+            createElement() { return {}; },
+            head: {
+                appendChild(script) {
+                    const filename = path.join(__dirname, '..', script.src.replace(/^\.\//, ''));
+                    const source = fs.readFileSync(filename, 'utf8');
+                    vm.runInNewContext(source, sandbox, { filename, timeout: 5000 });
+                    script.onload();
+                }
+            }
+        },
+        localStorage: { getItem() { return 'de'; }, setItem() {} }
+    };
+    sandbox = { window, Object, Map, Promise, Error, String };
+    vm.runInNewContext(managerSource, sandbox);
+    vm.runInNewContext(loaderSource, sandbox);
+    return window.CurriculumLoader;
+}
+
+test('loads German A1 initial access with U1 only and rejects unpublished units', async () => {
+    const loader = createGermanLoader();
+    const curriculum = await loader.load('de', 'A1');
+    assert.equal(curriculum.totalUnits, 35);
+    assert.equal(curriculum.units.length, 1);
+    assert.equal(curriculum.units[0].id, 'de_a1_u1');
+    await assert.rejects(loader.loadUnits('de', 'A1', [2]), /todavía no están publicadas/);
 });
 
 

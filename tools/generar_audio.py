@@ -108,8 +108,9 @@ def download_piper_model(model_id: str, model_path: str, revision: str, cache_di
                         f"{base}/{stem}.onnx.json", "-o", str(meta)], check=True)
     if not card.exists():
         card_name = model_card_path or "MODEL_CARD"
+        card_base = f"https://huggingface.co/{repository}/resolve/{revision}"
         subprocess.run(["curl", "--fail", "--location", "--retry", "3",
-                        f"{base}/{card_name}", "-o", str(card)], check=True)
+                        f"{card_base}/{card_name}", "-o", str(card)], check=True)
     if expected_sha256 and sha256_file(onnx) != expected_sha256:
         raise RuntimeError(f"SHA-256 de Piper no coincide para {model_id}: {sha256_file(onnx)}")
     return onnx, card

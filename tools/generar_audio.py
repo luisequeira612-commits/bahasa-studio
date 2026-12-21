@@ -60,7 +60,7 @@ def export_texts() -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
     subprocess.run([
         "node", "scripts/export-audio-manifest.mjs", "--all-languages", "--include-planned",
-        "--output", str(output)
+        "--include-sources", "--output", str(output)
     ], cwd=ROOT, check=True)
     exported = json.loads(output.read_text(encoding="utf-8"))
     # The exporter writes the runtime manifest envelope, not a bare list.
@@ -74,14 +74,19 @@ def export_texts() -> list[dict]:
     return entries
 
 def select_texts_by_level(texts: list[dict], levels: set[str]) -> list[dict]:
-    """Keep only sources from the requested CEFR levels without losing shared text IDs."""
-    if not levels:
+    """Keep requested CEFR sources, tolerating harmless case/whitespace differences."""
+    requested = {str(level).strip().upper() for level in levels if str(level).strip()}
+    if not requested:
         return texts
     selected = []
     for item in texts:
+        raw_sources = item.get("sources", [])
+        if not isinstance(raw_sources, list):
+            raise RuntimeError(f"Audio source metadata must be a list for {item.get('language')}/{item.get('id')}")
         sources = [
-            source for source in item.get("sources", [])
-            if source.get("level") in levels
+            source for source in raw_sources
+            if isinstance(source, dict)
+            and str(source.get("level", "")).strip().upper() in requested
         ]
         if sources:
             selected.append({**item, "sources": sources})
@@ -221,6 +226,8 @@ def select_review_entries(entries: list[dict], pending_keys: set[tuple[str, str]
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="exporta y filtra textos, pero no descarga modelos ni genera audio")
     parser.add_argument("--language", action="append")
     parser.add_argument("--level", action="append", choices=["A1", "A2", "B1", "B2"],
                         help="limita la generación a uno o varios niveles CEFR")
@@ -236,10 +243,32 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"Idiomas desconocidos: {', '.join(sorted(unknown))}")
 
-    texts = [item for item in export_texts() if item.get("language") in selected]
-    texts = select_texts_by_level(texts, set(args.level or []))
+    exported_texts = export_texts()
+    texts = [item for item in exported_texts if item.get("language") in selected]
+    language_count = len(texts)
+    requested_levels = set(args.level or [])
+    texts = select_texts_by_level(texts, requested_levels)
     if not texts:
-        raise SystemExit("No se exportaron textos de los cursos seleccionados.")
+        source_levels = sorted({
+            str(source.get("level", "<missing>"))
+            for item in exported_texts
+            if item.get("language") in selected
+            for source in (item.get("sources") if isinstance(item.get("sources"), list) else [])
+            if isinstance(source, dict)
+        })
+        raise SystemExit(
+            "No se exportaron textos para los filtros seleccionados: "
+            f"idiomas={sorted(selected)}, niveles={sorted(requested_levels)}, "
+            f"entradas_del_idioma={language_count}, niveles_disponibles={source_levels}."
+        )
+    print(
+        f"Textos seleccionados: {len(texts)} "
+        f"(idiomas={','.join(sorted(selected))}; "
+        f"niveles={','.join(sorted(requested_levels)) or 'todos'})."
+    )
+    if args.dry_run:
+        (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
+        return
 
     cache = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir())) / "guardi-tts-models"
     cache.mkdir(parents=True, exist_ok=True)

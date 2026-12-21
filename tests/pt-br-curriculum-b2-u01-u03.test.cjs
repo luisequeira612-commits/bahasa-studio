@@ -98,7 +98,7 @@ test('B2 U1-U6 add no exact normalized vocabulary duplicates against A1, A2 or B
  assert.equal(added.length,60);assert.equal(new Set(normalized).size,60);
  assert.deepEqual(normalized.filter(word=>previous.has(word)),[]);
 });
-test('service worker precaches B2 U1-U15 and advances the app-shell cache',()=>{
+test('service worker precaches B2 U1-U15 with shell cache v3.8.181',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
  assert.ok(source.includes("./languages/pt-BR/curriculum/b2/index.js"));
  assert.ok(source.includes("./languages/pt-BR/curriculum/b2/units-01-03.js"));

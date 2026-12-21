@@ -226,6 +226,8 @@ def select_review_entries(entries: list[dict], pending_keys: set[tuple[str, str]
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="exporta y filtra textos, pero no descarga modelos ni genera audio")
     parser.add_argument("--language", action="append")
     parser.add_argument("--level", action="append", choices=["A1", "A2", "B1", "B2"],
                         help="limita la generación a uno o varios niveles CEFR")
@@ -264,6 +266,9 @@ def main() -> None:
         f"(idiomas={','.join(sorted(selected))}; "
         f"niveles={','.join(sorted(requested_levels)) or 'todos'})."
     )
+    if args.dry_run:
+        (ROOT / "audio" / ".generated-manifest.json").unlink(missing_ok=True)
+        return
 
     cache = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir())) / "guardi-tts-models"
     cache.mkdir(parents=True, exist_ok=True)

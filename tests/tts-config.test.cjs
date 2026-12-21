@@ -49,18 +49,23 @@ test('Kokoro gaps and SIWIS attribution remain documented', () => {
 
 test('settings screen shows the three voice credits', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
+    for (const value of ['Créditos y procedencia de las voces','af_heart','it_IT-paola-medium','ff_siwis','de_DE-thorsten_cc0-medium','CC0 1.0 Universal','Cori Samuel','SIWIS','CC BY 4.0']) assert.ok(html.includes(value), value);
 });
 
 
-test('German A1 uses the pinned CC0 voice but remains hidden until audio is complete', () => {
+test('German A1 initial access uses the pinned CC0 voice and verified audio inventory', () => {
     const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
     const sandbox = { window: {} };
     vm.runInNewContext(source, sandbox);
     const de = sandbox.window.LanguageManager.getLanguage('de');
-    assert.equal(de.available, false);
+    assert.equal(de.available, true);
+    assert.equal(de.audioPolicy, 'recorded');
+    assert.equal(de.audioMode, 'recorded');
     assert.deepEqual(Object.keys(de.curriculum), ['A1']);
     assert.equal(de.piper.model, 'de_DE-thorsten_cc0-medium');
+    const inventory = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'audio', 'de', 'manifest.json'), 'utf8'));
+    assert.equal(inventory.length, 1028);
+    assert.equal(new Set(inventory.map(entry => entry.id)).size, 1028);
 
     const generator = fs.readFileSync(path.join(__dirname, '..', 'tools', 'generar_audio.py'), 'utf8');
     const exporter = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'export-audio-manifest.mjs'), 'utf8');

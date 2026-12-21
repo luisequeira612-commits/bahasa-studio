@@ -19,10 +19,11 @@ test('README matches the retained published course catalog and records Indonesia
   const manager = loadLanguageManager();
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   const available = manager.list().filter(language => language.available).map(language => language.code);
-  assert.deepEqual(available.sort(), ['en', 'fr', 'it', 'pt-BR'].sort());
+  assert.deepEqual(available.sort(), ['de', 'en', 'fr', 'it', 'pt-BR'].sort());
   assert.equal(manager.isSupported('id'), false);
   assert.doesNotMatch(readme, /\| Indonesio \(id\) \| Disponible/);
   assert.match(readme, /indonesio se retiró en diciembre de 2026/i);
   assert.ok(readme.includes('| Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |'));
   assert.ok(readme.includes('| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |'));
+  assert.ok(readme.includes('| Alemán (de) | Disponible: A1 inicial (U1 de 35; audio pregenerado) |'));
 });

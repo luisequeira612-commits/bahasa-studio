@@ -95,6 +95,10 @@ test('precarga el manifiesto multilingüe y los inventarios publicados, sin mani
     assert.ok(worker.assets.includes('./audio/manifest-multilingual.json'));
     assert.ok(worker.assets.includes('./audio/pt-BR/manifest.json'));
     assert.ok(worker.assets.includes('./audio/pt-BR/metadata.json'));
+    assert.ok(worker.assets.includes('./audio/de/manifest.json'));
+    assert.ok(worker.assets.includes('./audio/de/metadata.json'));
+    assert.ok(worker.assets.includes('./languages/de/curriculum/a1/index.js'));
+    assert.ok(worker.assets.includes('./languages/de/curriculum/a1/units-01.js'));
 });
 
 test('la reproducción online sin inventario no cachea audio y no se bloquea si falla el cache', async () => {

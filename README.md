@@ -25,10 +25,10 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
-| Alemán (de) | Siguiente curso en planificación; no habilitado; diseño pendiente del usuario |
+| Alemán (de) | Disponible: A1 inicial (U1 de 35; audio pregenerado) |
 | Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán es el siguiente curso en planificación, pero su diseño curricular aún no ha comenzado: primero se definirá con el usuario cómo estructurarlo y cómo aplicar BS-ADS. El indonesio se retiró en diciembre de 2026 por problemas de audio y falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán ya tiene acceso inicial A1: solo la unidad 1 está publicada; U2–U35 permanecen ocultas mientras continúa su validación lingüística y editorial. A2–B2 no están habilitados. El indonesio se retiró en diciembre de 2026 por falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
 
 No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 
@@ -38,7 +38,7 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano y francés. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
+- Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano, francés y alemán A1. El acceso alemán está limitado a U1; el resto de A1 sigue en validación.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 

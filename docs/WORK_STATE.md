@@ -13,7 +13,7 @@ Actualizado: 21 dic 2026.
 
 ## PR activa
 - PR de publicación alemana A1 inicial: habilitar alemán en el catálogo y cargar únicamente U1 de 35.
-- Rama: `publish/german-a1-initial-access-20261221`.
+- Rama: `publish/german-a1-initial-access-final-20261221`.
 - Estado: en preparación; alemán sigue oculto hasta fusionar esta PR.
 - PR #1322 de audio: fusionada; 1.028 clips y hashes verificados.
 

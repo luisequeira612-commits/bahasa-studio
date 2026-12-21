@@ -18,18 +18,38 @@ Esta sección sustituye las instrucciones de continuidad anteriores que indicaba
 
 ## Próxima etapa autorizada
 
-Fase 1 — sincronización documental: mantener README y este archivo alineados con el estado vigente sin modificar currículo, disponibilidad, manifiestos ni audio.
+Fase 1 — sincronización documental: completada mediante PR #1324, fusionada el 21 dic 2026.
+
+Fase 2 — reconciliación del historial de auditoría alemana: no iniciar una auditoría nueva por unidades. Primero consolidar la evidencia de las PR anteriores y separar trabajo ya resuelto de verificaciones realmente pendientes. La evidencia confirmada hasta ahora está registrada abajo.
 
 Fases posteriores, una por una y en PR independientes:
-1. Auditoría lingüística A1 por bloques, comenzando por U1–U5; conservar el material existente y registrar fuentes/decisiones.
-2. Correcciones editoriales puntuales y validación estructural/lingüística del bloque revisado.
-3. Preparación de publicación inicial de alemán A1, sin activarlo antes de superar las comprobaciones.
-4. Activación del idioma y publicación del alcance A1 aprobado, con pruebas de catálogo, runtime y PWA.
-5. A2 se mantiene separado; no empezar A2 hasta cerrar la publicación A1 y revisar explícitamente el PR #1313.
+1. Cerrar el inventario histórico de auditorías y pendientes sin repetir correcciones ya fusionadas.
+2. Resolver únicamente defectos editoriales concretos que sobrevivan a esa reconciliación; ejecutar pruebas focalizadas.
+3. Revisar la preparación y los conflictos de la PR #1323 para publicación inicial U1; no habilitar alemán ni ampliar el alcance sin confirmar todos los controles.
+4. Publicar/activar solo el alcance aprobado, con pruebas de catálogo, runtime y PWA.
+5. Mantener A2 separado; no empezar su integración hasta cerrar la publicación A1 y revisar explícitamente la PR #1313.
 
-No hacer trabajo de varias fases en un único lote. No regenerar los 1.028 clips existentes salvo que una auditoría encuentre un defecto concreto. Preservar IndexedDB v1 y backups JSON v3.
+No hacer trabajo de varias fases en un único lote. No regenerar los 1.028 clips existentes salvo que se encuentre un defecto concreto. Preservar IndexedDB v1 y backups JSON v3.
 
 ---
+
+## Historial de auditoría y correcciones alemanas reconciliado (21 dic 2026)
+
+Esta sección evita repetir trabajo que ya está en PR fusionadas. El historial debe consultarse antes de abrir nuevas tareas editoriales.
+
+- PR #1235 — fusionada el 8 dic: restauró en A1 U1 el ejercicio de escucha/transcripción para la respuesta «Bitte!» a «Danke», preservando los dos sentidos contextuales de bitte. Se reutilizó el clip existente y se actualizaron asociaciones/metadatos; no se generaron clips nuevos.
+- PR #1236 — fusionada el 7 dic: correcciones editoriales concretas en A1 U23, U24, U27, U29, U31 y U34. Incluye Staub wischen, aclaración de du/Sie, einfach, explicación en español de U29, einen Termin vereinbaren, sustitución de una entrada repetida por absagen, contexto de nehmen y el lema reflexivo sich etwas wünschen. Añadió aserciones de regresión y controles de integridad para U21–U35.
+- PR #1212 — antecedente de A1 U1–U20: documentó 579 audios únicos y un informe automático Whisper con 212 coincidencias marcadas para revisión y 0 fallos. Whisper era un filtro automático; ese informe no equivale a revisión lingüística ni a certificación de pronunciación. No asumir que esas 212 alertas describen la biblioteca actual de 1.028 clips.
+- PR #1216 — amplió A1 de 20 a 35 unidades e incorporó U21–U35 como borrador. La PR #1314 recuperó posteriormente U1–U20 y U21–U35 sin reescribirlos, manteniendo publishedUnits: [1].
+- PR #1314 — fusionada el 14 dic: recuperó las 35 unidades y añadió pruebas estructurales. Su descripción indica expresamente que el vocabulario permanecía not_checked; esas pruebas no certifican la corrección lingüística ni el nivel MCER.
+- PR #1322 — biblioteca actual de audio alemán A1, 1.028 clips Opus con hashes SHA-256 comprobados y cero pendientes. La integridad técnica del audio no valida el texto lingüístico.
+
+Límites de lo que puede afirmarse:
+- Ya existen correcciones editoriales documentadas en U1 y U23, U24, U27, U29, U31 y U34. No repetirlas salvo que aparezca evidencia de regresión.
+- La cobertura exacta de auditoría editorial de las otras unidades no queda demostrada por estas PR resumidas. No afirmar que U1–U35 fueron auditadas exhaustivamente.
+- verification.status: not_checked sigue siendo un estado de verificación del vocabulario; no significa por sí solo que una unidad nunca haya recibido correcciones editoriales.
+- PR #1236 documentó un fallo independiente de orden de palabras en alemán A2 U31, fuera de su alcance A1; no trasladarlo a la lista de pendientes A1.
+- PR #1323 sigue abierta y propone habilitar alemán publicando solo U1. Su estado de conflictos/base debe resolverse antes de considerar la publicación. No confundirla con una auditoría lingüística completa de A1.
 
 ## Registro histórico — recuperación del currículo alemán A1 (14 dic 2026)
 

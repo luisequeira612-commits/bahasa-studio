@@ -28,7 +28,7 @@ test('multilingual exporter contains only retained curricula and is deterministi
     const detailedEntries = await buildAllLanguageManifest();
     assert.equal(detailedEntries.length, entries.length);
     const languages = new Set(entries.map(entry => entry.language));
-    assert.deepEqual([...languages].sort(), ['en', 'fr', 'it', 'pt-BR'].sort());
+    assert.deepEqual([...languages].sort(), ['de', 'en', 'fr', 'it', 'pt-BR'].sort());
     assert.ok(entries.every(entry => entry.id === hashText(entry.text)));
     assert.ok(entries.every(entry => entry.language && entry.locale && entry.text && entry.file));
     assert.ok(detailedEntries.every(entry => entry.sources.length > 0 && entry.levels.length > 0));

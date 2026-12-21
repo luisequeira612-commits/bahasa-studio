@@ -1,74 +1,57 @@
 # Guardi — estado de trabajo
 Actualizado: 21 dic 2026.
 
-## Estado vigente — alemán A1 (21 dic 2026)
+## 2026-12-21 — Audio alemán A1 completado; publicación inicial por etapas
 
-Esta sección sustituye las instrucciones de continuidad anteriores que indicaban que la recuperación del currículo o la generación del audio seguían pendientes.
-
-- PR #1314 (recuperación de A1, 35 unidades): fusionado en `main`.
-- PR #1315–#1321: correcciones de metadatos, exportación, filtros, CI y servicio de audio necesarias para la generación: fusionadas.
-- PR #1322 (biblioteca completa de audio alemán A1): fusionado en `main`.
-- Inventario A1: 1.028 clips Opus, generación completada con 0 clips pendientes y verificaciones de formato/hash declaradas en la PR.
-- Voz: Thorsten-Voice Piper, modelo fijado y atribución CC0 1.0.
-- Alemán continúa oculto: `language-manager.js` mantiene `available: false`.
-- El índice A1 conserva 35 unidades, pero `publishedUnits` contiene únicamente la unidad 1. U21–U35 continúan identificadas como borrador.
-- El estado de verificación lingüística del vocabulario sigue siendo `not_checked`. Las pruebas estructurales y de audio no certifican corrección lingüística ni nivel MCER.
-- PR #1313 (A2, 40 unidades) continúa abierta como draft y usa una rama base de auditoría distinta de `main`. No fusionar ni incorporar a la publicación A1; requiere una fase independiente.
-- Última ejecución de CI observada para el HEAD de `main` `27c66013d545d15971428bd4f0dcd2f1d7ef5ed2`: typecheck, build y offline quality reports completados correctamente; Regression y despliegue aún estaban en ejecución/cola al consultarlos. No registrar CI global como completamente verde hasta verificar su conclusión.
-
-## Próxima etapa autorizada
-
-Fase 1 — sincronización documental: completada mediante PR #1324, fusionada el 21 dic 2026.
-
-Fase 2 — reconciliación del historial de auditoría alemana: no iniciar una auditoría nueva por unidades. Primero consolidar la evidencia de las PR anteriores y separar trabajo ya resuelto de verificaciones realmente pendientes. La evidencia confirmada hasta ahora está registrada abajo.
-
-Fases posteriores, una por una y en PR independientes:
-1. Cerrar el inventario histórico de auditorías y pendientes sin repetir correcciones ya fusionadas.
-2. Resolver únicamente defectos editoriales concretos que sobrevivan a esa reconciliación; ejecutar pruebas focalizadas.
-3. Revisar la preparación y los conflictos de la PR #1323 para publicación inicial U1; no habilitar alemán ni ampliar el alcance sin confirmar todos los controles.
-4. Publicar/activar solo el alcance aprobado, con pruebas de catálogo, runtime y PWA.
-5. Mantener A2 separado; no empezar su integración hasta cerrar la publicación A1 y revisar explícitamente la PR #1313.
-
-No hacer trabajo de varias fases en un único lote. No regenerar los 1.028 clips existentes salvo que se encuentre un defecto concreto. Preservar IndexedDB v1 y backups JSON v3.
+- Currículo alemán A1: 35 unidades estructuralmente recuperadas. Solo U1 está publicada (`publishedUnits: [1]`); U2–U35 siguen en borrador. El vocabulario conserva `not_checked`: la estructura no equivale a validación lingüística ni certificación MCER.
+- Audio A1 completo: 1.028 clips Opus para U1–U35, con 1.028 hashes SHA-256 verificados. Se reutilizó audio legado verificable y se generaron los clips faltantes con Thorsten Piper CC0 1.0. La generación, pruebas de manifiesto y límite de tamaño pasaron.
+- PR #1322 de audio fusionada. El manifiesto alemán está integrado en `audio/de/manifest.json`, `audio/de/metadata.json` y `audio/manifest-multilingual.json`.
+- Se corrigieron tres bloqueos del pipeline: rama de audio antigua sin metadatos de origen CEFR, ruta incorrecta del README del modelo Piper y Service Worker obsoleto en la rama de generación.
+- La publicación inicial habilita alemán A1, pero solo expone U1. A2–B2 y U2–U35 no se activan en esta fase. No se modifican IndexedDB ni el backup JSON v3.
 
 ---
 
-## Historial de auditoría y correcciones alemanas reconciliado (21 dic 2026)
+## PR activa
+- PR de publicación alemana A1 inicial: habilitar alemán en el catálogo y cargar únicamente U1 de 35.
+- Rama: `publish/german-a1-initial-access-20261221`.
+- Estado: en preparación; alemán sigue oculto hasta fusionar esta PR.
+- PR #1322 de audio: fusionada; 1.028 clips y hashes verificados.
 
-Esta sección evita repetir trabajo que ya está en PR fusionadas. El historial debe consultarse antes de abrir nuevas tareas editoriales.
+## Decisión del dueño
+Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que exista una revisión independiente que aclare los derechos de la voz y del modelo. Mandarín simplificado (zh-Hans) es el reemplazo estratégico futuro, pero no se registra ni se publica en esta PR. Griego moderno puede evaluarse después de los diez objetivos.
 
-- PR #1235 — fusionada el 8 dic: restauró en A1 U1 el ejercicio de escucha/transcripción para la respuesta «Bitte!» a «Danke», preservando los dos sentidos contextuales de bitte. Se reutilizó el clip existente y se actualizaron asociaciones/metadatos; no se generaron clips nuevos.
-- PR #1236 — fusionada el 7 dic: correcciones editoriales concretas en A1 U23, U24, U27, U29, U31 y U34. Incluye Staub wischen, aclaración de du/Sie, einfach, explicación en español de U29, einen Termin vereinbaren, sustitución de una entrada repetida por absagen, contexto de nehmen y el lema reflexivo sich etwas wünschen. Añadió aserciones de regresión y controles de integridad para U21–U35.
-- PR #1212 — antecedente de A1 U1–U20: documentó 579 audios únicos y un informe automático Whisper con 212 coincidencias marcadas para revisión y 0 fallos. Whisper era un filtro automático; ese informe no equivale a revisión lingüística ni a certificación de pronunciación. No asumir que esas 212 alertas describen la biblioteca actual de 1.028 clips.
-- PR #1216 — amplió A1 de 20 a 35 unidades e incorporó U21–U35 como borrador. La PR #1314 recuperó posteriormente U1–U20 y U21–U35 sin reescribirlos, manteniendo publishedUnits: [1].
-- PR #1314 — fusionada el 14 dic: recuperó las 35 unidades y añadió pruebas estructurales. Su descripción indica expresamente que el vocabulario permanecía not_checked; esas pruebas no certifican la corrección lingüística ni el nivel MCER.
-- PR #1322 — biblioteca actual de audio alemán A1, 1.028 clips Opus con hashes SHA-256 comprobados y cero pendientes. La integridad técnica del audio no valida el texto lingüístico.
+## Cambios implementados en la rama
+- Eliminado id del catálogo activo, los defaults de runtime, los adaptadores de vocabulario, la práctica de conversación y la evaluación independiente.
+- Quitados clips, modelo de voz, muestras antiguas, manifiestos y cachés legacy de indonesio. El Service Worker ya no precarga esos recursos.
+- Retirados el panel, temario y código del generador de lecciones con IA; también desapareció el runtime de lecciones personalizadas exclusivo del curso antiguo. El motor de ejercicios y los repasos de fallback ahora usan vocabulario adaptado por idioma (`target`/traducción), con tipos genéricos `mc` y `fill`; no queda lógica activa `idn`/`translate_es_id`.
+- Los ejemplos de escritura se sustituyeron por portugués; la práctica independiente solo está habilitada para pt-BR hasta disponer de prompts localizados para otros idiomas.
+- Las herramientas de auditoría, contrato por unidad y cola editorial leen currículos PT-BR mediante `loadAuthoredLessonLevels`. El detector de ambigüedad semántica también se migró a `target`/`esp`; se retiraron el detector de prerrequisitos gramaticales y la sincronía de trackers, ambos ligados al currículo indonesio. `validate-curriculum` ya no acepta manifiestos raíz legacy. Se retiraron los extractores inline B1/B2 y el workflow diagnóstico de audio. Se eliminaron los archivos raíz `curriculum-a1.js` y `curriculum-a2.js`, sus pruebas antiguas y la última rama `CustomLessons` del renderizador. `study-activity.js` ya no reconoce `translate_es_id`. Los CSV de auditoría léxica antiguos se conservan solo como documentación histórica; su script de sincronía salió de CI y no participan en runtime.
+- README.md y docs/AUDIO.md están sincronizados. MEMORY.md y este documento reflejan la decisión actual.
 
-Límites de lo que puede afirmarse:
-- Ya existen correcciones editoriales documentadas en U1 y U23, U24, U27, U29, U31 y U34. No repetirlas salvo que aparezca evidencia de regresión.
-- La cobertura exacta de auditoría editorial de las otras unidades no queda demostrada por estas PR resumidas. No afirmar que U1–U35 fueron auditadas exhaustivamente.
-- verification.status: not_checked sigue siendo un estado de verificación del vocabulario; no significa por sí solo que una unidad nunca haya recibido correcciones editoriales.
-- PR #1236 documentó un fallo independiente de orden de palabras en alemán A2 U31, fuera de su alcance A1; no trasladarlo a la lista de pendientes A1.
-- PR #1323 sigue abierta y propone habilitar alemán publicando solo U1. Su estado de conflictos/base debe resolverse antes de considerar la publicación. No confundirla con una auditoría lingüística completa de A1.
-
-## Registro histórico — recuperación del currículo alemán A1 (14 dic 2026)
-
-- Se recuperó A1 desde las ramas originales: U1–U20 de `curriculum/german-b2-unit-49-50-r1` y U21–U35 de `curriculum/german-a1-expand-35`.
-- Las pruebas estructurales comprueban 35 unidades, 15 entradas de vocabulario por unidad, cinco lecciones y 14 ejercicios por lección, además de referencias y ajustes editoriales. El vocabulario seguía `not_checked`; esto no equivalía a certificación lingüística ni MCER.
-- En ese momento el audio y la recuperación aún estaban pendientes. Esa situación quedó superada por PR #1314–#1322, ya fusionadas.
-
----
-
-## Decisiones históricas del proyecto
-
-Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que exista una revisión independiente que aclare los derechos de la voz y del modelo. Mandarín simplificado (zh-Hans) es el reemplazo estratégico futuro, pero no se registra ni se publica hasta una fase aprobada. Griego moderno puede evaluarse después de los diez objetivos.
+## Medición
+- index.html: 224.835 bytes frente a 1.933.106 en main; reducción de 1.708.271 bytes (88,4 %).
+- audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819; reducción de 79,3 %.
+- Se eliminaron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz asociado y 30 muestras antiguas.
+- Manifiesto runtime: 17.603 entradas: EN 7.175, FR 3.595, IT 3.195, PT-BR 2.610 y DE 1.028. Los 1.028 clips alemanes tienen SHA-256 verificado.
+- Shell cache del Service Worker: bahasa-studio-v3.8.181; precarga el índice alemán A1 y su bloque U1. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
 
 ## Compatibilidad que debe preservarse
+- IndexedDB continúa en v1; no se cambió ningún store ni esquema.
+- Backup JSON v3 no cambió. Backups indonesios o sin language se rechazan explícitamente; no se deben reinterpretar como portugués.
+- La clave histórica bahasaStudioStudyHistoryV1 se conserva, pero no se importa en el historial pt-BR; todas las lenguas actuales usan claves namespaced.
 
-- IndexedDB continúa en v1; no cambiar stores ni esquema sin una migración independiente y pruebas.
-- Backup JSON v3 no debe cambiar sin una tarea específica de compatibilidad y pruebas.
-- No reinterpretar backups antiguos ni alterar claves históricas de progreso al trabajar en cursos nuevos.
+## Verificación
+- La PR #1322 de audio pasó Regression, JavaScript type checks, Audio batch safety y offline quality reports antes de fusionarse.
+- La generación verificó los 1.028 archivos Opus y sus SHA-256, además de cobertura A1 U1–U35 y el presupuesto estático de audio.
+- La PR actual valida carga parcial de currículos, disponibilidad del idioma, precarga offline de U1, manifiesto de audio y créditos CC0.
+- No afirmar que A1 completo está lingüísticamente certificado: solo U1 se publica; las demás unidades conservan `not_checked` y no están accesibles.
 
-## Nota de mantenimiento
+## Próximos pasos
+1. Fusionar la publicación inicial cuando Regression, type checks, audio safety y offline quality estén verdes.
+2. Verificar el despliegue de GitHub Pages y que alemán aparezca como idioma seleccionable con una sola unidad disponible.
+3. Revisar lingüísticamente U2–U35 antes de ampliar `publishedUnits`.
+4. Mantener A2–B2 ocultos hasta su validación independiente.
+5. Tratar zh-Hans como fase independiente.
 
-Las secciones históricas que describían PR #1314 como abierta, audio pendiente o alemán en planificación reflejaban el estado del 14 dic y quedan sustituidas por el estado vigente de arriba. No reanudar tareas ya completadas.
+## Histórico supersedido
+Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indonesio quedan cerradas por la decisión de retirada del 11 dic 2026. No reanudar esos planes.

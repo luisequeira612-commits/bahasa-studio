@@ -25,12 +25,10 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
-| Alemán (de) | Currículo A1 recuperado (35 unidades) y biblioteca de audio completa (1.028 clips); todavía no disponible en la aplicación. Publicación pendiente de auditoría lingüística y validación final. |
+| Alemán (de) | Disponible: A1 inicial (U1 de 35; audio pregenerado) |
 | Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-En alemán, que existan las 35 unidades y los 1.028 clips de audio no significa que el curso esté publicado. Actualmente el idioma permanece deshabilitado en el runtime y el índice solo marca U1 como publicada; U21–U35 siguen identificadas como borrador. El vocabulario permanece pendiente de verificación lingüística. La auditoría editorial y la publicación se realizarán por etapas.
-
-El indonesio se retiró en diciembre de 2026 por problemas de audio y falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán ya tiene acceso inicial A1: solo la unidad 1 está publicada; U2–U35 permanecen ocultas mientras continúa su validación lingüística y editorial. A2–B2 no están habilitados. El indonesio se retiró en diciembre de 2026 por falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
 
 No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 
@@ -40,11 +38,11 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Cursos por niveles y unidades, con vocabulario, lecciones y ejercicios.
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
-- Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano y francés. Italiano y francés se publicaron con audio empaquetado en la integración del 4 dic 2026.
+- Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano, francés y alemán A1. El acceso alemán está limitado a U1; el resto de A1 sigue en validación.
 - Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 
-El audio sintético no equivale a una grabación de hablante nativo ni certifica pronunciación. La disponibilidad de clips depende del idioma y del material generado. El inventario alemán A1 está preparado, pero todavía no se ofrece a los estudiantes mientras el curso permanezca deshabilitado.
+El audio sintético no equivale a una grabación de hablante nativo ni certifica pronunciación. La disponibilidad de clips depende del idioma y del material generado.
 
 ## Instalar y empezar
 
@@ -66,6 +64,10 @@ La instalación y algunas funciones PWA dependen del navegador. El uso offline r
 Borrar los datos del sitio, cambiar de navegador o perder el dispositivo puede eliminar el progreso local si no tienes una copia externa.
 
 La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el control correspondiente. El navegador puede enviar el audio a su proveedor de reconocimiento; el tratamiento depende del navegador y del sistema operativo.
+
+
+
+**Audio manifest integrity note (14 Dec 2026):** The latest `docs/WORK_STATE.md` records an unresolved discrepancy between the curricular text export and the runtime audio manifest for the retained languages. The exact affected entries and current count have not been re-audited. Audio playback availability should not be interpreted as proof that manifest coverage is complete.
 
 ## Desarrollo y pruebas
 

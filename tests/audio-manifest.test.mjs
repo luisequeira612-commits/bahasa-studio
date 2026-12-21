@@ -52,6 +52,27 @@ test('multilingual exporter contains only retained curricula and is deterministi
   }
 });
 
+test('exporter keeps levels and sources when --include-sources is requested', async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'guardi-audio-export-sources-'));
+  const output = path.join(temp, 'with-sources.json');
+  try {
+    const result = spawnSync(
+      process.execPath,
+      [script, '--all-languages', '--include-planned', '--include-sources', '--output', output],
+      { cwd: root, encoding: 'utf8', timeout: 60000 }
+    );
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    const entries = JSON.parse(await readFile(output, 'utf8')).entries;
+    const german = entries.filter(entry => entry.language === 'de');
+    assert.ok(german.length > 0, 'expected planned German A1 entries');
+    assert.ok(entries.every(entry => Array.isArray(entry.sources) && entry.sources.length > 0));
+    assert.ok(entries.every(entry => Array.isArray(entry.levels) && entry.levels.length > 0));
+    assert.ok(german.every(entry => entry.sources.some(source => source.level === 'A1')));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test('published runtime manifest is compact and excludes every Indonesian audio entry and legacy inventory', async () => {
   const current = JSON.parse(await readFile(path.join(root, 'audio', 'manifest-multilingual.json'), 'utf8'));
   const voices = JSON.parse(await readFile(path.join(root, 'tools', 'audio-voices.json'), 'utf8'));

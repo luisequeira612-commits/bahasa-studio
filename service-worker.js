@@ -1,5 +1,6 @@
 importScripts('./language-manager.js');
 
+// German A1 starts with U1 only; later units enter the shell cache when published.
 const CACHE_NAME = 'bahasa-studio-v3.8.181';
 // Force a worker update after the temporary TTS sample cache bypass; install refreshes this cache with cache: 'reload'.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';

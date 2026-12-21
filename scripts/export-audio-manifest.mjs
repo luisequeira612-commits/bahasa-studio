@@ -106,6 +106,7 @@ export async function buildAllLanguageManifest({ includePlanned = false } = {}) 
 async function main() {
   const outputIndex = process.argv.indexOf('--output');
   const output = outputIndex >= 0 ? path.resolve(process.argv[outputIndex + 1]) : path.join(ROOT, 'audio', 'manifest-multilingual.json');
+  const includeSources = process.argv.includes('--include-sources');
   const entries = await buildAllLanguageManifest({ includePlanned: process.argv.includes('--include-planned') });
   let previous = {};
   try { previous = JSON.parse(await readFile(output, 'utf8')); } catch {}
@@ -117,7 +118,11 @@ async function main() {
     voice_revisions: withoutRetiredLanguage(previous.voice_revisions),
     voice_configs: withoutRetiredLanguage(previous.voice_configs),
     languages: withoutRetiredLanguage(previous.languages),
-    entries: entries.map(({ id, language, locale, text, file }) => ({ id, language, locale, text, file }))
+    entries: entries.map(({ id, language, locale, text, file, levels, sources }) => (
+      includeSources
+        ? { id, language, locale, text, file, levels, sources }
+        : { id, language, locale, text, file }
+    ))
   };
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, JSON.stringify(manifest) + '\n', 'utf8');

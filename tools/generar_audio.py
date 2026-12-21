@@ -60,7 +60,7 @@ def export_texts() -> list[dict]:
     output = ROOT / "audio" / ".generated-manifest.json"
     subprocess.run([
         "node", "scripts/export-audio-manifest.mjs", "--all-languages", "--include-planned",
-        "--output", str(output)
+        "--include-sources", "--output", str(output)
     ], cwd=ROOT, check=True)
     exported = json.loads(output.read_text(encoding="utf-8"))
     # The exporter writes the runtime manifest envelope, not a bare list.

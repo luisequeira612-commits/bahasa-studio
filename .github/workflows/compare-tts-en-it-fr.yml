@@ -16,8 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      HF_HOME: ${{ runner.temp }}/guardi-tts-cache
-      TORCH_HOME: ${{ runner.temp }}/guardi-tts-cache/torch
       HF_HUB_DISABLE_TELEMETRY: "1"
       PIP_NO_CACHE_DIR: "1"
       GH_TOKEN: ${{ github.token }}
@@ -25,6 +23,13 @@ jobs:
       - name: Start timer
         id: clock
         run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Configure temporary model cache
+        env:
+          MODEL_CACHE_DIR: ${{ runner.temp }}/guardi-tts-cache
+        run: |
+          echo "HF_HOME=$MODEL_CACHE_DIR" >> "$GITHUB_ENV"
+          echo "TORCH_HOME=$MODEL_CACHE_DIR/torch" >> "$GITHUB_ENV"
 
       - name: Check out main
         uses: actions/checkout@v4

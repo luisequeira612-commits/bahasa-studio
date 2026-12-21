@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("multilingual_audio_generator", ROOT / "tools" / "generar_audio.py")
@@ -12,6 +13,34 @@ SPEC.loader.exec_module(MODULE)
 
 
 class BoundedAudioBatchTests(unittest.TestCase):
+    def test_model_card_path_is_resolved_from_repository_root(self):
+        with tempfile.TemporaryDirectory(prefix="guardi-piper-card-") as directory:
+            calls = []
+
+            def fake_run(command, check):
+                calls.append(command)
+                output = Path(command[command.index("-o") + 1])
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(b"fixture")
+
+            with patch.object(MODULE.subprocess, "run", side_effect=fake_run):
+                MODULE.download_piper_model(
+                    "de_DE-thorsten_cc0-medium",
+                    "onnx",
+                    "9beb8542b91ec176ad58adbf9f6085f96b6caa17",
+                    Path(directory),
+                    repository="Thorsten-Voice/Piper-Thorsten-CC0",
+                    model_card_path="README.md",
+                )
+
+            self.assertEqual(len(calls), 3)
+            self.assertIn(
+                "https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0/resolve/"
+                "9beb8542b91ec176ad58adbf9f6085f96b6caa17/README.md",
+                calls[2],
+            )
+            self.assertNotIn("/onnx/README.md", calls[2])
+
     def test_batch_is_round_robin_and_covers_all_selected_languages(self):
         pending = {
             "en": [{"id": f"en-{i}"} for i in range(4)],

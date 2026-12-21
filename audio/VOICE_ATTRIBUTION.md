@@ -4,10 +4,11 @@ La configuración de motor y voz es por idioma: audio/tts-config.json.
 Los pesos Kokoro se descargan solo en GitHub Actions; no se incluyen en la PWA.
 
 ## de: piper / de_DE-thorsten_cc0-medium
-Repositorio: https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0
+Repositorio Piper: https://huggingface.co/rhasspy/piper-voices
 Revisión fijada: 9beb8542b91ec176ad58adbf9f6085f96b6caa17
-Dataset y modelo: CC0 1.0 Universal — Thorsten-Voice/TV-44kHz-Full (2022.10-Neutral).
-Atribución: Thorsten Müller / Thorsten-Voice; atribución no obligatoria, crédito apreciado. Piper por Michael Hansen y Open Home Foundation.
+Atribución: Voice, recordings, datasets and training: Thorsten Müller / Thorsten-Voice. Model: Piper-Thorsten-CC0, CC0 1.0 Universal; trained on Thorsten-Voice/TV-44kHz-Full (CC0), based on Piper-Base (CC0). Attribution is not required; credit appreciated. Piper by Michael Hansen and the Open Home Foundation.
+Nota de derechos: La licencia CC0 1.0 cubre el modelo, checkpoints, configuración, muestras y grabaciones según la ficha del autor. El runtime piper-tts tiene licencia de software independiente GPL-3.0-or-later; se instala solo en GitHub Actions y no se distribuye dentro de la PWA.
+MODEL_CARD: ./voices/de/MODEL_CARD
 
 ## en: kokoro / af_heart
 Pesos: Apache 2.0 — https://huggingface.co/hexgrad/Kokoro-82M

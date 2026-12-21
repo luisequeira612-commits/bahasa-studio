@@ -1,5 +1,8 @@
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +85,59 @@ class BoundedAudioBatchTests(unittest.TestCase):
         self.assertEqual(selected[0]["id"], "shared")
         self.assertEqual(selected[0]["sources"], [{"level": "A1", "unit": "de_a1_u1"}])
         self.assertEqual(len(MODULE.select_texts_by_level(entries, set())), 2)
+
+    def test_real_german_a1_export_survives_python_level_filter(self):
+        with tempfile.TemporaryDirectory(prefix="guardi-german-a1-export-") as directory:
+            output = Path(directory) / "manifest.json"
+            subprocess.run(
+                [
+                    "node", "scripts/export-audio-manifest.mjs",
+                    "--all-languages", "--include-planned", "--include-sources",
+                    "--output", str(output),
+                ],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            entries = json.loads(output.read_text(encoding="utf-8"))["entries"]
+        german = [entry for entry in entries if entry.get("language") == "de"]
+        selected = MODULE.select_texts_by_level(german, {"A1"})
+        self.assertGreater(len(german), 0, "German curriculum export must not be empty")
+        self.assertGreater(len(selected), 0, "German A1 filter must retain exported entries")
+        self.assertTrue(all(
+            source.get("level") == "A1"
+            for entry in selected
+            for source in entry["sources"]
+        ))
+
+    def test_german_a1_generator_cli_dry_run_selects_exported_curriculum(self):
+        result = subprocess.run(
+            [
+                "python", "tools/generar_audio.py",
+                "--language", "de", "--level", "A1", "--dry-run",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        self.assertRegex(result.stdout, r"Textos seleccionados: [1-9][0-9]*")
+        self.assertIn("idiomas=de", result.stdout)
+        self.assertIn("niveles=A1", result.stdout)
+        self.assertNotIn("No se exportaron", result.stdout)
+
+    def test_level_filter_normalizes_case_and_whitespace(self):
+        entries = [
+            {"id": "lower", "sources": [{"level": "a1", "unit": "de_a1_u1"}]},
+            {"id": "padded", "sources": [{"level": " A1 ", "unit": "de_a1_u2"}]},
+            {"id": "other", "sources": [{"level": "B2", "unit": "de_b2_u1"}]},
+        ]
+        selected = MODULE.select_texts_by_level(entries, {"A1"})
+        self.assertEqual([item["id"] for item in selected], ["lower", "padded"])
+        self.assertEqual(MODULE.select_texts_by_level(entries, {" a1 "}), selected)
 
     def test_whisper_review_uses_language_and_hash_pair(self):
         entries = [

@@ -112,6 +112,23 @@ class BoundedAudioBatchTests(unittest.TestCase):
             for source in entry["sources"]
         ))
 
+    def test_german_a1_generator_cli_dry_run_selects_exported_curriculum(self):
+        result = subprocess.run(
+            [
+                "python", "tools/generar_audio.py",
+                "--language", "de", "--level", "A1", "--dry-run",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        self.assertRegex(result.stdout, r"Textos seleccionados: [1-9][0-9]*")
+        self.assertIn("idiomas=de", result.stdout)
+        self.assertIn("niveles=A1", result.stdout)
+        self.assertNotIn("No se exportaron", result.stdout)
+
     def test_level_filter_normalizes_case_and_whitespace(self):
         entries = [
             {"id": "lower", "sources": [{"level": "a1", "unit": "de_a1_u1"}]},

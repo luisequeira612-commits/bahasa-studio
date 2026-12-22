@@ -10,11 +10,11 @@ function load(file,globalName){
  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
  return context.window[globalName];
 }
-test('German A1 initial access retains all 35 units while only U1 is published',()=>{
+test('German A1 initial access retains all 35 units while U1-U4 are published',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=registry.de.A1;
  assert.equal(manifest.totalUnits,35);
- assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
+ assert.deepEqual(Array.from(manifest.publishedUnits),[1,2,3,4]);
  assert.equal(manifest.blocks.length,8);
  const units=[];
  for(const block of manifest.blocks){

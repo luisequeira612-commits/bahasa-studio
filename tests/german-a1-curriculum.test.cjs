@@ -10,11 +10,11 @@ function load(file,globalName){
  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
  return context.window[globalName];
 }
-test('German A1 initial access retains all 35 units while only U1 is published',()=>{
+test('German A1 publication exposes all 35 units',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const manifest=registry.de.A1;
  assert.equal(manifest.totalUnits,35);
- assert.deepEqual(Array.from(manifest.publishedUnits),[1]);
+ assert.deepEqual(Array.from(manifest.publishedUnits),Array.from({length:35},(_,i)=>i+1));
  assert.equal(manifest.blocks.length,8);
  const units=[];
  for(const block of manifest.blocks){
@@ -42,7 +42,7 @@ test('German A1 initial access retains all 35 units while only U1 is published',
 });
 
 
-test('German A1 new draft units add 225 vocabulary entries without repeating A1 terms',()=>{
+test('German A1 U21-U35 add 225 vocabulary entries without repeating A1 terms',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const oldUnits=[];
  for(const block of registry.de.A1.blocks.slice(0,7)){
@@ -147,4 +147,12 @@ test('German A1 U27 distinguishes einfach from its ticket-specific meaning',()=>
  assert.equal(entry.esp,'sencillo/a; simple');
  assert.equal(entry.ex,'Die Aufgabe ist einfach.');
  assert.equal(entry.exEsp,'La tarea es sencilla.');
+});
+
+test('German A1 all eight curriculum blocks are included in the offline shell cache',()=>{
+ const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
+ const serviceWorker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
+ for(const block of registry.de.A1.blocks){
+  assert.ok(serviceWorker.includes("'" + block.path + "'"),'missing offline asset: '+block.path);
+ }
 });

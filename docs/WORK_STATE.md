@@ -11,11 +11,12 @@ Actualizado: 21 dic 2026.
 
 ---
 
-## PR activa
-- PR de publicación alemana A1 inicial: habilitar alemán en el catálogo y cargar únicamente U1 de 35.
-- Rama: `publish/german-a1-initial-access-final-20261221`.
-- Estado: en preparación; alemán sigue oculto hasta fusionar esta PR.
-- PR #1322 de audio: fusionada; 1.028 clips y hashes verificados.
+## Publicación alemana A1 inicial — completada
+- PR #1326 fusionada en `main`; commit de merge/squash: `d33fe38bf963bc807b6bc056cd3ae54432a5d4ef`.
+- GitHub Pages build y deploy completados correctamente para ese commit (run #50930607246).
+- Alemán está habilitado en el catálogo con audio grabado Thorsten Piper CC0 1.0.
+- A1 contiene 35 unidades estructurales, pero solo U1 está publicada (`publishedUnits: [1]`). U2–U35 siguen ocultas y con vocabulario `not_checked`; A2–B2 permanecen deshabilitados.
+- PR #1322 de audio fusionada: 1.028 clips Opus, 1.028 hashes SHA-256 verificados y cobertura de U1–U35.
 
 ## Decisión del dueño
 Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que exista una revisión independiente que aclare los derechos de la voz y del modelo. Mandarín simplificado (zh-Hans) es el reemplazo estratégico futuro, pero no se registra ni se publica en esta PR. Griego moderno puede evaluarse después de los diez objetivos.
@@ -42,14 +43,15 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 
 ## Verificación
 - La PR #1322 de audio pasó Regression, JavaScript type checks, Audio batch safety y offline quality reports antes de fusionarse.
+- La PR #1326 pasó Regression, JavaScript type checks y offline quality reports antes de fusionarse.
 - La generación verificó los 1.028 archivos Opus y sus SHA-256, además de cobertura A1 U1–U35 y el presupuesto estático de audio.
-- La PR actual valida carga parcial de currículos, disponibilidad del idioma, precarga offline de U1, manifiesto de audio y créditos CC0.
-- No afirmar que A1 completo está lingüísticamente certificado: solo U1 se publica; las demás unidades conservan `not_checked` y no están accesibles.
+- GitHub Pages construyó y desplegó correctamente el commit de publicación.
+- No afirmar que A1 completo está lingüísticamente certificado: solo U1 se publica; U2–U35 conservan `not_checked` y no están accesibles.
 
 ## Próximos pasos
-1. Fusionar la publicación inicial cuando Regression, type checks, audio safety y offline quality estén verdes.
-2. Verificar el despliegue de GitHub Pages y que alemán aparezca como idioma seleccionable con una sola unidad disponible.
-3. Revisar lingüísticamente U2–U35 antes de ampliar `publishedUnits`.
+1. Comprobar en el dispositivo que alemán aparece como idioma seleccionable y que U1 se puede abrir y usar sin conexión.
+2. Revisar lingüística y editorialmente U2–U35 antes de ampliar `publishedUnits`.
+3. Publicar las unidades siguientes por etapas, actualizando la precarga del Service Worker y su versión.
 4. Mantener A2–B2 ocultos hasta su validación independiente.
 5. Tratar zh-Hans como fase independiente.
 

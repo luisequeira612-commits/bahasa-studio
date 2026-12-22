@@ -1,5 +1,5 @@
 # Guardi — estado de trabajo
-Actualizado: 21 dic 2026.
+Actualizado: 22 dic 2026.
 
 ## 2026-12-21 — Audio alemán A1 completado; publicación inicial por etapas
 
@@ -7,7 +7,7 @@ Actualizado: 21 dic 2026.
 - Audio A1 completo: 1.028 clips Opus para U1–U35, con 1.028 hashes SHA-256 verificados. Se reutilizó audio legado verificable y se generaron los clips faltantes con Thorsten Piper CC0 1.0. La generación, pruebas de manifiesto y límite de tamaño pasaron.
 - PR #1322 de audio fusionada. El manifiesto alemán está integrado en `audio/de/manifest.json`, `audio/de/metadata.json` y `audio/manifest-multilingual.json`.
 - Se corrigieron tres bloqueos del pipeline: rama de audio antigua sin metadatos de origen CEFR, ruta incorrecta del README del modelo Piper y Service Worker obsoleto en la rama de generación.
-- La publicación inicial habilita alemán A1, pero solo expone U1. A2–B2 y U2–U35 no se activan en esta fase. No se modifican IndexedDB ni el backup JSON v3.
+- La publicación inicial habilita alemán A1, pero expone U1–U4. A2–B2 y U5–U35 no se activan en esta fase. No se modifican IndexedDB ni el backup JSON v3.
 
 ---
 
@@ -34,7 +34,7 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - audio/manifest-multilingual.json: 2.252.953 bytes frente a 10.860.819; reducción de 79,3 %.
 - Se eliminaron 2.392 clips MP3 indonesios (16.743.296 bytes), el modelo de voz asociado y 30 muestras antiguas.
 - Manifiesto runtime: 17.603 entradas: EN 7.175, FR 3.595, IT 3.195, PT-BR 2.610 y DE 1.028. Los 1.028 clips alemanes tienen SHA-256 verificado.
-- Shell cache del Service Worker: bahasa-studio-v3.8.181; precarga el índice alemán A1 y su bloque U1. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
+- Shell cache del Service Worker: bahasa-studio-v3.8.182; precarga el índice alemán A1 y sus bloques U1 y U2–U4. Se quitó `storage-status-view.js` de la precarga y del paquete preview; el indicador de lecciones generadas desapareció con el runtime retirado. El preview solo valida `index.html`; `assessment.html` permanece ausente.
 
 ## Compatibilidad que debe preservarse
 - IndexedDB continúa en v1; no se cambió ningún store ni esquema.
@@ -46,12 +46,11 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - La PR #1326 pasó Regression, JavaScript type checks y offline quality reports antes de fusionarse.
 - La generación verificó los 1.028 archivos Opus y sus SHA-256, además de cobertura A1 U1–U35 y el presupuesto estático de audio.
 - GitHub Pages construyó y desplegó correctamente el commit de publicación.
-- No afirmar que A1 completo está lingüísticamente certificado: solo U1 se publica; U2–U35 conservan `not_checked` y no están accesibles.
+- No afirmar que A1 completo está lingüísticamente certificado: U1–U4 se publican por etapas; U5–U35 conservan `not_checked` y no están accesibles. Las unidades publicadas no deben presentarse como certificación MCER completa.
 
 ## Próximos pasos
-1. Comprobar en el dispositivo que alemán aparece como idioma seleccionable y que U1 se puede abrir y usar sin conexión.
-2. Revisar lingüística y editorialmente U2–U35 antes de ampliar `publishedUnits`.
-3. Publicar las unidades siguientes por etapas, actualizando la precarga del Service Worker y su versión.
+1. Comprobar en el dispositivo que alemán aparece como idioma seleccionable y que U1–U4 se pueden abrir y usar sin conexión.
+2. Publicar las siguientes unidades por etapas, manteniendo A2–B2 ocultos y actualizando la precarga del Service Worker y su versión.
 4. Mantener A2–B2 ocultos hasta su validación independiente.
 5. Tratar zh-Hans como fase independiente.
 

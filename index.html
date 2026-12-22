@@ -2042,7 +2042,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     ? (Array.isArray(activeLanguageConfig.initialLevels) ? activeLanguageConfig.initialLevels : Object.keys(activeLanguageConfig.curriculum))
                     : [];
                 if (!Array.isArray(CourseData.levels) ||
-                    !activeLevelIds.includes('A1') || !activeLevelIds.includes('A2') ||
+                    !activeLevelIds.includes('A1') ||
                     activeLevelIds.some(level => !CourseData.levels.some(entry => entry.id === level))) {
                     throw new Error('No se pudieron preparar los niveles del curso activo.');
                 }

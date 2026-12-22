@@ -51,8 +51,8 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 ## Próximos pasos
 1. Comprobar en el dispositivo que alemán aparece como idioma seleccionable y que U1–U4 se pueden abrir y usar sin conexión.
 2. Publicar las siguientes unidades por etapas, manteniendo A2–B2 ocultos y actualizando la precarga del Service Worker y su versión.
-4. Mantener A2–B2 ocultos hasta su validación independiente.
-5. Tratar zh-Hans como fase independiente.
+3. Mantener A2–B2 ocultos hasta su validación independiente.
+4. Tratar zh-Hans como fase independiente.
 
 ## Histórico supersedido
 Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indonesio quedan cerradas por la decisión de retirada del 11 dic 2026. No reanudar esos planes.

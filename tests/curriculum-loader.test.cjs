@@ -65,13 +65,15 @@ function createGermanLoader() {
     return window.CurriculumLoader;
 }
 
-test('loads German A1 initial access with U1 only and rejects unpublished units', async () => {
+test('loads all published German A1 units and allows the final unit', async () => {
     const loader = createGermanLoader();
     const curriculum = await loader.load('de', 'A1');
     assert.equal(curriculum.totalUnits, 35);
-    assert.equal(curriculum.units.length, 1);
+    assert.equal(curriculum.units.length, 35);
     assert.equal(curriculum.units[0].id, 'de_a1_u1');
-    await assert.rejects(loader.loadUnits('de', 'A1', [2]), /todavía no están publicadas/);
+    assert.equal(curriculum.units[34].unitNumber, 35);
+    const finalUnit = await loader.loadUnits('de', 'A1', [35]);
+    assert.equal(finalUnit.units[0].unitNumber, 35);
 });
 
 

@@ -1,13 +1,9 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.185';
+const CACHE_NAME = 'bahasa-studio-v3.8.186';
 // Force a worker update after the temporary TTS sample cache bypass; install refreshes this cache with cache: 'reload'.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
-const LANGUAGE_AUDIO_INVENTORY_ASSETS = LanguageManager.list()
-    .filter(({ curriculum }) => Object.keys(curriculum || {}).length > 0)
-    .flatMap(({ audioPath }) => [audioPath + 'manifest.json', audioPath + 'metadata.json']);
-
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return null;
@@ -24,7 +20,7 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './audio/manifest-multilingual.json', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
 
 const inFlightAudioFetches = new Map();
 
@@ -118,13 +114,27 @@ async function createRangeResponse(response, rangeHeader, request) {
 
 const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
-async function readAudioHashes(cache, language = 'pt-BR') {
+async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true) {
     try {
-        const response = await cache.match(audioMetadataRequest(language));
+        const request = audioMetadataRequest(language);
+        let response = await cache.match(request);
+        let fetched = false;
+        if ((!response || response.status !== 200) && fetchIfMissing) {
+            response = await fetch(request, { cache: 'no-cache' });
+            fetched = true;
+        }
         if (!response || response.status !== 200) return null;
-        const metadata = await response.json();
+        const metadata = await response.clone().json();
         const hashes = metadata && metadata.audio_hashes;
-        return hashes && typeof hashes === 'object' && Object.keys(hashes).length ? hashes : null;
+        if (!hashes || typeof hashes !== 'object' || !Object.keys(hashes).length) return null;
+        if (fetched) {
+            try {
+                await cache.put(request, response.clone());
+            } catch (_) {
+                // Playback must continue even if the metadata cache is full.
+            }
+        }
+        return hashes;
     } catch (_) {
         return null;
     }
@@ -189,7 +199,7 @@ async function migrateLegacyAudioCache() {
             if (!keys.includes(name)) continue;
             const audioCache = await caches.open(name);
             audioCaches.set(language, audioCache);
-            hashesByLanguage.set(language, await readAudioHashes(appCache, language));
+            hashesByLanguage.set(language, await readAudioHashes(appCache, language, false));
         }
     } catch (_) {
         return false;

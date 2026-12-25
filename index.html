@@ -546,6 +546,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./written-response.js"></script>
     <script src="./srs-records.js"></script>
     <script src="./exercise-shuffle.js"></script>
+    <script src="./unit-progress-utils.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -767,13 +768,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 vocab: unit.vocab, grammar: unit.grammar || '', exercises: [...authoredExercises, ...reinforcement] }];
         }
 
-        function unitLessonProgressKey(unitId, lessonIndex) {
-            return String(unitId) + '::' + String(lessonIndex);
-        }
-
-        function isUnitAssessmentPassed(correct, total) {
-            return total > 0 && correct / total >= 0.8;
-        }
+        const { unitLessonProgressKey, isUnitAssessmentPassed } = UnitProgressUtils;
 
         function hasUnitFinalAssessment(level, unit) {
             return Boolean(level && ['A1', 'B1'].includes(level.id) && buildUnitAssessmentItems(unit).length);

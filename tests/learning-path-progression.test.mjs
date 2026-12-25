@@ -6,7 +6,10 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 async function loadProgressionApi() {
-  const indexSource = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const [indexSource, progressUtilsSource] = await Promise.all([
+    readFile(new URL('../index.html', import.meta.url), 'utf8'),
+    readFile(new URL('../unit-progress-utils.js', import.meta.url), 'utf8')
+  ]);
   const start = indexSource.indexOf('const CourseData =');
   const end = indexSource.indexOf('/* 3. AUDIO Y AUDIO FALLBACK */', start);
   assert.ok(start >= 0 && end > start, 'course progression helpers must exist');
@@ -16,6 +19,8 @@ async function loadProgressionApi() {
     LanguageManager: { getActiveLanguage() { return 'pt-BR'; }, getLocale() { return 'pt-BR'; } },
     CurriculumLoader: { adaptVocabulary(word) { return { text: word.text, translation: word.translation }; } }
   };
+  context.window = context;
+  vm.runInNewContext(progressUtilsSource, context, { timeout: 5000 });
   const api = vm.runInNewContext(indexSource.slice(start, end) +
     '\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
     context, { timeout: 5000 });

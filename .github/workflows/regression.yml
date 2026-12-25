@@ -51,6 +51,8 @@ jobs:
         run: node --test tests/xp-rewards.test.cjs
       - name: Run unbiased exercise shuffle tests
         run: node --test tests/exercise-shuffle.test.cjs
+      - name: Run unit progress utility tests
+        run: node --test tests/unit-progress-utils.test.cjs
       - name: Run retired AI runtime and credential migration tests
         run: node --test tests/gemini-removal.test.cjs
       - name: Run resilient service worker install tests
@@ -215,6 +217,7 @@ jobs:
             written-response.js
             srs-records.js
             exercise-shuffle.js
+            unit-progress-utils.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

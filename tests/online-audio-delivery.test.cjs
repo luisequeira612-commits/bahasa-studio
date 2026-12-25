@@ -16,6 +16,7 @@ test('manual offline audio download UI and manager are absent', () => {
     assert.equal(html.includes(marker), false, marker);
   }
   assert.equal(worker.includes('offline-audio-manager.js'), false);
+  assert.equal(worker.includes('x-offline-audio-preparation'), false);
   assert.equal(workflow.includes('offline-audio-manager.test.cjs'), false);
   assert.equal(fs.existsSync(path.join(root, 'offline-audio-manager.js')), false);
   assert.equal(fs.existsSync(path.join(root, 'tests/offline-audio-manager.test.cjs')), false);

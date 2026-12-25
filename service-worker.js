@@ -363,12 +363,6 @@ self.addEventListener('fetch', (e) => {
     }
     const audioLanguage = audioLanguageFromRequest(req);
     const audioRequest = audioLanguage !== null;
-    // The offline preparation manager verifies SHA-256 before writing a new clip.
-    // Let its explicit fetch reach the network without the normal background cache write.
-    if (audioRequest && req.headers.get('x-offline-audio-preparation') === '1') {
-        e.respondWith(fetch(withoutRangeHeader(req), { cache: 'no-store' }));
-        return;
-    }
     const targetCacheName = audioRequest ? audioCacheName(audioLanguage) : CACHE_NAME;
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;

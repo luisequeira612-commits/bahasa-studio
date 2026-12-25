@@ -134,3 +134,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrajo la fusión pura de snapshots SRS a `srs-records.js`, con pruebas para deduplicación, suma de historiales, timestamps, compatibilidad legacy y no mutación.
 - Se preservan IndexedDB v1 y backup JSON v3.
 - Próxima unidad aislable identificada: Fisher–Yates y protección del orden canónico en ejercicios. Se mantendrá separada de la construcción de lecciones y del estado de progreso.
+
+
+## 2026-12-25 — Modularización gradual: PR #1349
+
+- PR #1349 fusionada como `93f5842b738f9e738ac1c551396f3dbf13b45fac` después de Regression (64 pasos), TypeScript y quality reports verdes en el HEAD exacto `11832d31e7644d055a764246976eedee4ccb90ea`.
+- Se extrajeron Fisher–Yates y la protección del orden canónico a `exercise-shuffle.js`; se conservan los call sites y no se cambia la generación curricular.
+- Próxima unidad pequeña identificada: dos utilidades puras de progreso de lecciones; la lógica de desbloqueo permanece en el script principal.

@@ -1,6 +1,6 @@
 # Guardi — learn languages from Spanish
 
-**Guardi** is a progressive web app (PWA) for Spanish speakers who want to learn other languages. It offers structured courses, vocabulary practice, progress tracking, and offline study after the required resources have been downloaded.
+**Guardi** is a progressive web app (PWA) for Spanish speakers who want to learn other languages. It offers structured courses, vocabulary practice, and progress tracking. The approved target architecture is online-first; progress remains stored locally.
 
 - **[Open Guardi](https://luisequeira612-commits.github.io/bahasa-studio/)**
 - **[Source code](https://github.com/luisequeira612-commits/bahasa-studio)**
@@ -11,7 +11,7 @@ The app is designed to run as a static website: no account, personal backend, or
 
 # Guardi — aprende idiomas
 
-**Guardi** (antes *Bahasa Studio*) es una aplicación web progresiva (PWA) para aprender idiomas desde el español. La aplicación está pensada para funcionar como sitio estático: no necesita cuentas, backend, servidor propio ni suscripción para estudiar.
+**Guardi** (antes *Bahasa Studio*) es una aplicación web progresiva (PWA) para aprender idiomas desde el español. La aplicación se publica actualmente como sitio estático y no necesita cuentas ni suscripción. El propietario aprobó una transición a una experiencia online-first: cursos y contenido requerirán conexión; el progreso y las preferencias seguirán guardándose localmente. No se ha introducido backend ni sincronización entre dispositivos.
 
 **Abrir Guardi:** https://luisequeira612-commits.github.io/bahasa-studio/
 
@@ -39,7 +39,7 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
 - Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano, francés y alemán A1. El acceso alemán está limitado a U1; el resto de A1 sigue en validación.
-- Instalación como PWA y caché para estudiar sin conexión después de descargar los recursos.
+- Instalación como PWA en la versión actual. La retirada del requisito offline está aprobada, pero todavía pendiente de implementación; consulta docs/ARCHITECTURE.md y MIGRATION.md.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 
 El audio sintético no equivale a una grabación de hablante nativo ni certifica pronunciación. La disponibilidad de clips depende del idioma y del material generado.
@@ -69,7 +69,7 @@ La práctica de reconocimiento de voz solo se activa cuando el usuario pulsa el 
 
 **Audio manifest integrity note (14 Dec 2026):** The latest `docs/WORK_STATE.md` records an unresolved discrepancy between the curricular text export and the runtime audio manifest for the retained languages. The exact affected entries and current count have not been re-audited. Audio playback availability should not be interpreted as proof that manifest coverage is complete.
 
-## Desarrollo y pruebas
+## Dirección arquitectónica aprobada\n\nEl 25 de diciembre de 2026 se aprobó retirar el requisito de estudio completamente offline. La implementación se realizará por fases: primero inventariar Service Worker, cachés y persistencia; después simplificar la carga online sin perder progreso. IndexedDB v1 y las copias JSON v3 deben preservarse durante la transición. Esta decisión no significa que el cambio ya esté desplegado.\n\nConsulta [la arquitectura objetivo](docs/ARCHITECTURE.md) y el [plan de migración](MIGRATION.md).\n\n## Desarrollo y pruebas
 
 La aplicación publicada es estática. El repositorio contiene pruebas automatizadas, herramientas de auditoría curricular y flujos de GitHub Actions.
 

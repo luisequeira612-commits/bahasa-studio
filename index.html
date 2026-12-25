@@ -363,22 +363,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0;">Alemán: Piper, voz de Thorsten (<code>de_DE-thorsten_cc0-medium</code>). Modelo y grabaciones CC0 1.0 Universal, entrenados con grabaciones propias de Thorsten-Voice. <a href="./audio/voices/de/MODEL_CARD">Ficha de la voz</a>.</p>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:6px 0 0;">Los pesos Kokoro Apache 2.0 no resuelven por sí solos la procedencia de cada voz. Detalles e incertidumbres: <a href="./docs/AUDIO.md">documentación de audio</a>.</p>
             </details>
-            <div id="offlineAudioPreparation" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-                <h4 style="margin:0 0 6px;">Preparar audio para usar sin conexión</h4>
-                <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 10px;">Guarda los audios en este dispositivo. Puedes preparar un nivel o toda la biblioteca. Se recomienda Wi-Fi; no se descargan automáticamente.</p>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-                    <button class="btn btn-outline" type="button" data-offline-audio-level="A1">Preparar A1</button>
-                    <button class="btn btn-outline" type="button" data-offline-audio-level="A2">Preparar A2</button>
-                    <button class="btn btn-outline" type="button" data-offline-audio-level="B1">Preparar B1</button>
-                    <button class="btn btn-outline" type="button" data-offline-audio-level="all">Toda la biblioteca</button>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                    <button id="offlineAudioCancel" class="btn btn-outline" type="button" disabled>Cancelar descarga</button>
-                    <button id="offlineAudioRetry" class="btn btn-outline" type="button" hidden>Reintentar fallidos</button>
-                </div>
-                <p id="offlineAudioStatus" role="status" aria-live="polite" aria-atomic="true" style="font-size:0.85rem;color:var(--text-muted);margin:10px 0 0;">Consultando audios guardados…</p>
-                <progress id="offlineAudioProgress" max="1" value="0" style="display:block;width:100%;height:10px;margin-top:8px;"></progress>
-            </div>
             <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
                 <summary style="cursor:pointer;font-weight:600;">Créditos y procedencia del audio</summary>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0 6px;">Inglés (af_heart) e italiano (if_sara): Kokoro-82M. Sus pesos usan Apache 2.0; la documentación oficial no identifica con precisión el corpus ni la licencia individual de estas dos voces. La ficha del modelo describe una mezcla de audio público, permisivo y sintético, sin desglose completo por voz.</p>
@@ -3157,7 +3141,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 <script src="./study-dashboard-view.js"></script>
 <script src="./dictionary-view.js"></script>
     <script src="./study-activity.js"></script>
-    <script src="./offline-audio-manager.js"></script>
     <script src="./adaptive-learning.js"></script>
     <script src="./writing-practice.js"></script>
 

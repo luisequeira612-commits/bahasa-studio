@@ -1,8 +1,10 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.187';
-// Force a worker update after disabling install-time shell precaching.
+const CACHE_NAME = 'bahasa-studio-v3.8.188';
+// Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
+const MAX_APP_CACHE_ENTRIES = 100;
+const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
@@ -114,6 +116,43 @@ async function createRangeResponse(response, rangeHeader, request) {
 
 const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
+async function trimCache(cache, maxEntries) {
+    try {
+        const requests = await cache.keys();
+        const excess = requests.length - Math.max(0, Number(maxEntries) || 0);
+        for (let index = 0; index < excess; index++) {
+            await cache.delete(requests[index]);
+        }
+    } catch (_) {
+        // Cache trimming is best-effort and must not block online playback.
+    }
+}
+
+async function putBoundedCache(cache, request, response, maxEntries) {
+    let previous = null;
+    try {
+        if (typeof cache.match === 'function') previous = await cache.match(request);
+    } catch (_) {
+        // A missing previous entry is fine; the network response can still be cached.
+    }
+    try {
+        // Delete before put so a refreshed resource moves to the newest position.
+        if (typeof cache.delete === 'function') {
+            try { await cache.delete(request); } catch (_) {}
+        }
+        await cache.put(request, response.clone());
+        await trimCache(cache, maxEntries);
+        return true;
+    } catch (_) {
+        // Restore the previous response when replacing it fails (for example, quota).
+        if (previous) {
+            try { await cache.put(request, previous.clone()); } catch (_) {}
+        }
+        // Cache failure must never break online playback.
+        return false;
+    }
+}
+
 async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true) {
     try {
         const request = audioMetadataRequest(language);
@@ -129,7 +168,7 @@ async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true)
         if (!hashes || typeof hashes !== 'object' || !Object.keys(hashes).length) return null;
         if (fetched) {
             try {
-                await cache.put(request, response.clone());
+                await putBoundedCache(cache, request, response, MAX_APP_CACHE_ENTRIES);
             } catch (_) {
                 // Playback must continue even if the metadata cache is full.
             }
@@ -222,6 +261,7 @@ async function migrateLegacyAudioCache() {
             continue;
         }
         let cachedRequests;
+        let cacheFullyVerified = true;
         try {
             cachedRequests = await audioCache.keys();
         } catch (_) {
@@ -231,7 +271,10 @@ async function migrateLegacyAudioCache() {
             const requestLanguage = audioLanguageFromRequest(request);
             if (requestLanguage !== language) continue;
             const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
-            if (!match) continue;
+            if (!match) {
+                cacheFullyVerified = false;
+                continue;
+            }
             const id = match[1].toLowerCase();
             try {
                 const response = await audioCache.match(request);
@@ -244,6 +287,7 @@ async function migrateLegacyAudioCache() {
                     // Missing or malformed fingerprints are unavailable evidence, not proof
                     // that cached bytes are corrupt. Preserve the bytes and legacy sources.
                     migrationComplete = false;
+                    cacheFullyVerified = false;
                     continue;
                 }
                 const bytes = await response.clone().arrayBuffer();
@@ -252,8 +296,10 @@ async function migrateLegacyAudioCache() {
                 }
             } catch (_) {
                 migrationComplete = false;
+                cacheFullyVerified = false;
             }
         }
+        if (cacheFullyVerified) await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
     }
 
     for (const name of legacyNames) {
@@ -299,7 +345,9 @@ async function migrateLegacyAudioCache() {
                     continue;
                 }
                 if (await sha256Hex(bytes) !== expectedHash.toLowerCase()) continue;
-                await audioCache.put(request, response.clone());
+                if (!await putBoundedCache(audioCache, request, response, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE)) {
+                    migrationComplete = false;
+                }
             } catch (_) {
                 // Keep every legacy cache if any eligible audio entry could not be copied.
                 migrationComplete = false;
@@ -436,10 +484,7 @@ self.addEventListener('fetch', (e) => {
                             return null;
                         }
                         try {
-                            Promise.resolve(cache.put(cacheRequest, res.clone()))
-                                .catch(() => {
-                                    // Cache failure must never break audio/network playback.
-                                })
+                            Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE))
                                 .finally(finishCacheUpdate);
                         } catch (_) {
                             finishCacheUpdate();
@@ -453,10 +498,7 @@ self.addEventListener('fetch', (e) => {
                     }
                 } else if (res && res.status === 200) {
                     try {
-                        Promise.resolve(cache.put(cacheRequest, res.clone()))
-                            .catch(() => {
-                                // Cache failure must never break audio/network playback.
-                            })
+                        Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_APP_CACHE_ENTRIES))
                             .finally(finishCacheUpdate);
                     } catch (_) {
                         finishCacheUpdate();

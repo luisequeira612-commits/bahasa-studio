@@ -63,5 +63,5 @@ test('pt-BR A1 manifest publishes exactly U1-U24 while keeping A1 incomplete',()
 });
 test('service worker does not precache the U19-U21 curriculum block',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/bahasa-studio-v3\.8\.187/);
+ assert.match(source,/bahasa-studio-v3\.8\.188/);
 });

@@ -114,3 +114,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - `service-worker.js` ya no descarga los 36 recursos del shell durante `install`; el evento activa el worker sin `cache.add`/`cache.addAll`.
 - Se conserva la caché dinámica stale-while-revalidate para recursos same-origin solicitados y la caché separada de audio verificado.
 - No se promete disponibilidad offline. Los recursos que no se han solicitado requieren conexión; IndexedDB, progreso y backups no cambian.
+## 2026-12-25 — Fase 3D: cachés acotadas
+
+- `MAX_APP_CACHE_ENTRIES = 100` limita recursos de la app y metadata SHA-256.
+- `MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100` limita clips verificados en cada caché de idioma.
+- Las revalidaciones eliminan y vuelven a insertar la entrada para mantener orden de recencia; el recorte quita las más antiguas.
+- La migración aplica el límite a clips verificables. Si falta el inventario, conserva la caché legacy hasta disponer de evidencia, sin bloquear la reproducción online.

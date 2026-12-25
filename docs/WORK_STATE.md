@@ -141,3 +141,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1349 fusionada como `93f5842b738f9e738ac1c551396f3dbf13b45fac` después de Regression (64 pasos), TypeScript y quality reports verdes en el HEAD exacto `11832d31e7644d055a764246976eedee4ccb90ea`.
 - Se extrajeron Fisher–Yates y la protección del orden canónico a `exercise-shuffle.js`; se conservan los call sites y no se cambia la generación curricular.
 - Próxima unidad pequeña identificada: dos utilidades puras de progreso de lecciones; la lógica de desbloqueo permanece en el script principal.
+
+
+## 2026-12-25 — Modularización gradual: PR #1350
+
+- PR #1350 fusionada como `32a65a65fb5fd7a2c5dd3cd718fea2ebdb8021b1` después de Regression (65 pasos), TypeScript y quality reports verdes en HEAD exacto `5fe2a2edfd478d68c6827e0371a03a3314cda677`.
+- Se extrajeron `unitLessonProgressKey` e `isUnitAssessmentPassed` a `unit-progress-utils.js`; se mantiene el umbral inclusivo del 80 %, el separador `::` y las reglas de desbloqueo existentes.
+- IndexedDB v1, progreso y backup JSON v3 permanecen intactos.
+- Siguiente unidad aislable: utilidades puras para agregar contadores y timestamps SRS, sin mover recomendaciones adaptativas ni acceso a IndexedDB.

@@ -73,9 +73,8 @@ test('A2 review references point to earlier A1/A2 vocabulary IDs',()=>{
   }
  });
 });
-test('service worker precaches the A2 manifest and U1-U3 block',()=>{
+test('service worker leaves the A2 curriculum for on-demand loading',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/units-01-03\.js/);
- assert.match(source,/curriculum\/a2\/index\.js/);
+ assert.doesNotMatch(source,/languages\/pt-BR\/curriculum\/a2\//);
  assert.match(source,/bahasa-studio-v3\.8\.\d+/);
 });

@@ -55,7 +55,7 @@ function createEngine(options = {}) {
             speechSynthesis: options.noSynth ? null : synth,
             LanguageManager: {
                 getActiveLanguage: () => (options.language || { code: 'pt-BR' }).code,
-                getLanguage: () => options.language || { code: 'pt-BR', locale: 'pt-BR', name: 'portugués', audioPath: './audio/pt-BR/', voiceStatus: 'configured', testPhrase: 'bom dia' }
+                getLanguage: () => ({ code: 'pt-BR', locale: 'pt-BR', name: 'portugués', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', voiceStatus: 'configured', testPhrase: 'bom dia', ...(options.language || {}) })
             }
         },
         document: {
@@ -247,69 +247,73 @@ test('PT-BR nunca usa una voz portuguesa aunque sea la única instalada', () => 
     assert.equal(setup.spoken[0].voice, null);
 });
 
-test('prefiere la ruta del manifiesto Piper para el idioma activo', () => {
-    const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
-    const setup = createEngine({ language });
-    const key = 'pt-BR:' + setup.engine.hashText('bom dia');
-    setup.engine.audioManifestLoaded = true;
-    setup.engine.audioManifest.set(key, { file: './audio/pt-BR/manifest-clip.mp3' });
-    setup.engine.speak('bom dia');
-    assert.equal(setup.createdAudio.length, 1);
-    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/manifest-clip.mp3');
-    assert.equal(setup.spoken.length, 0);
+test('usa el formato de audio configurado para cada idioma sin consultar un manifiesto global', () => {
+    const cases = [
+        { code: 'pt-BR', locale: 'pt-BR', audioFormat: 'mp3' },
+        { code: 'it', locale: 'it-IT', audioFormat: 'opus' },
+        { code: 'fr', locale: 'fr-FR', audioFormat: 'opus' },
+        { code: 'de', locale: 'de-DE', audioFormat: 'opus' }
+    ];
+    for (const item of cases) {
+        const language = {
+            ...item,
+            name: item.code,
+            audioPath: './audio/' + item.code + '/',
+            audioMode: 'recorded'
+        };
+        const setup = createEngine({ language });
+        assert.equal(setup.engine.speak('frase de prueba'), true);
+        const id = crypto.createHash('sha1').update('frase de prueba', 'utf8').digest('hex').slice(0, 12);
+        assert.equal(setup.createdAudio[0].src, language.audioPath + id + '.' + item.audioFormat);
+        assert.equal(setup.spoken.length, 0);
+    }
 });
 
-test('si el manifiesto está cargado y no existe el texto, usa TTS del locale sin probar una ruta huérfana', () => {
-    const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
+test('si falta un formato de audio válido, no prueba una ruta y usa la voz del dispositivo', () => {
+    const language = {
+        code: 'pt-BR', locale: 'pt-BR', name: 'Portugués',
+        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'wav'
+    };
     const setup = createEngine({ language });
-    setup.engine.audioManifestLoaded = true;
-    setup.engine.speak('texto sin grabación');
+    assert.equal(setup.engine.speak('texto sin formato'), true);
     assert.equal(setup.createdAudio.length, 0);
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].lang, 'pt-BR');
 });
 
-test('el estado de voz reconoce la biblioteca Piper del manifiesto portugués', () => {
-    const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
-    const setup = createEngine({ language });
-    setup.engine.audioManifestLoaded = true;
-    setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('olá'), { file: './audio/pt-BR/olá.mp3' });
+test('el estado de voz reconoce las grabaciones incluidas sin cargar un manifiesto', () => {
+    const setup = createEngine();
     setup.engine.updateVoiceStatus();
-    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones Piper para portugués/i);
+    assert.match(setup.statuses.audioVoiceStatus.textContent, /incluye grabaciones para portugués/i);
 });
 
-test('el botón de prueba usa la frase portuguesa y su clip del manifiesto', () => {
+test('el botón de prueba usa la frase portuguesa y su ruta determinista', () => {
     const language = {
         code: 'pt-BR', locale: 'pt-BR', name: 'Portugués',
-        audioPath: './audio/pt-BR/', testPhrase: 'olá'
+        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', testPhrase: 'olá'
     };
     const setup = createEngine({ language });
-    setup.engine.audioManifestLoaded = true;
-    setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('olá'), { file: './audio/pt-BR/olá.mp3' });
     assert.equal(setup.engine.testVoice(), true);
+    const id = crypto.createHash('sha1').update('olá', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio.length, 1);
-    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/olá.mp3');
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + id + '.mp3');
     assert.equal(setup.spoken.length, 0);
 });
 
-
-test('PT-BR con audioMode recorded prioriza el MP3 y conserva la voz del dispositivo como respaldo', () => {
+test('PT-BR con audioMode recorded prioriza su MP3 y conserva la voz del dispositivo como respaldo', () => {
     const preferred = { name: 'Brazilian Portuguese', lang: 'pt-BR' };
     const fallback = { name: 'European Portuguese', lang: 'pt-PT' };
     const language = {
         code: 'pt-BR', locale: 'pt-BR', name: 'Portugués de Brasil',
-        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioPolicy: 'recorded',
+        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', audioPolicy: 'recorded',
         voiceStatus: 'configured', voiceFallbackLocales: ['pt-PT'], testPhrase: 'olá'
     };
     const setup = createEngine({ language, voices: [fallback, preferred] });
-    setup.engine.audioManifestLoaded = true;
-    setup.engine.audioManifest.set('pt-BR:' + setup.engine.hashText('bom dia'), {
-        file: './audio/pt-BR/manifest-bom-dia.mp3'
-    });
     setup.engine.refreshVoices();
     assert.equal(setup.engine.speak('bom dia'), true);
+    const id = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
     assert.equal(setup.createdAudio.length, 1);
-    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/manifest-bom-dia.mp3');
+    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + id + '.mp3');
     assert.equal(setup.spoken.length, 0);
     assert.equal(setup.engine.activeLanguageVoice, preferred);
 });
@@ -358,63 +362,18 @@ test('PT-BR puede usar el locale solicitado mientras el navegador todavía no en
 });
 
 
-test('la carga del manifiesto registra un fallo HTTP sin marcarlo como cargado', async () => {
-    const setup = createEngine({
-        fetch: async () => ({ ok: false, status: 503 })
-    });
-    await setup.engine.loadAudioManifest();
-    assert.equal(setup.engine.audioManifestLoaded, false);
-    assert.equal(setup.engine.audioManifest.size, 0);
-});
-
-test('la carga del manifiesto maneja JSON inválido y permite reintentar', async () => {
-    let attempts = 0;
+test('la inicialización no descarga ningún manifiesto de audio', () => {
+    let fetchCalls = 0;
     const setup = createEngine({
         fetch: async () => {
-            attempts++;
-            if (attempts === 1) {
-                return { ok: true, json: async () => { throw new SyntaxError('JSON inválido'); } };
-            }
-            return {
-                ok: true,
-                json: async () => ({
-                    entries: [{ language: 'pt-BR', text: 'bom dia', file: './audio/pt-BR/bom-dia.mp3' }]
-                })
-            };
+            fetchCalls++;
+            throw new Error('no debe solicitar manifiestos durante el arranque');
         }
     });
-
-    await setup.engine.loadAudioManifest();
-    assert.equal(setup.engine.audioManifestLoaded, false);
-
-    await setup.engine.loadAudioManifest();
-    assert.equal(setup.engine.audioManifestLoaded, true);
-    assert.equal(attempts, 2);
-    assert.equal(
-        setup.engine.audioManifest.get('pt-BR:' + setup.engine.hashText('bom dia')).file,
-        './audio/pt-BR/bom-dia.mp3'
-    );
-});
-
-test('un manifiesto con estructura inválida no se marca como cargado', async () => {
-    const setup = createEngine({
-        fetch: async () => ({ ok: true, json: async () => ({ entries: {} }) })
-    });
-    await setup.engine.loadAudioManifest();
-    assert.equal(setup.engine.audioManifestLoaded, false);
-});
-
-test('si falla la carga del manifiesto, conserva la ruta MP3 determinista para uso offline', async () => {
-    const setup = createEngine({
-        fetch: async () => { throw new TypeError('sin conexión'); }
-    });
-    await setup.engine.loadAudioManifest();
-    assert.equal(setup.engine.audioManifestLoaded, false);
-
-    assert.equal(setup.engine.speak('bom dia'), true);
-    const expected = crypto.createHash('sha1').update('bom dia', 'utf8').digest('hex').slice(0, 12);
-    assert.equal(setup.createdAudio[0].src, './audio/pt-BR/' + expected + '.mp3');
-    assert.equal(setup.createdAudio[0].playCalls, 1);
+    setup.engine.init();
+    assert.equal(fetchCalls, 0);
+    assert.equal(setup.engine.loadAudioManifest, undefined);
+    assert.equal(setup.engine.audioManifest, undefined);
 });
 
 test('un rechazo NotAllowedError pide interacción sin activar TTS automáticamente', async () => {

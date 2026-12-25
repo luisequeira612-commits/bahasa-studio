@@ -8,12 +8,10 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 function loadShuffleHelpers() {
-  const start = html.indexOf('        function shuffleArray(');
-  const end = html.indexOf('        function buildUnitLessons(', start);
-  assert.ok(start >= 0 && end > start, 'shuffle helpers must exist before lesson generation');
-  return vm.runInNewContext(
-    html.slice(start, end) + '\n({ shuffleArray, shuffleOrderWords })'
-  );
+  const source = fs.readFileSync(path.join(root, 'exercise-shuffle.js'), 'utf8');
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox);
+  return sandbox.window.ExerciseShuffle;
 }
 
 test('Fisher–Yates produces every permutation exactly once for all n=3 choice paths', () => {
@@ -53,9 +51,9 @@ test('order exercises never render the canonical answer when a different arrange
 });
 
 test('all exercise shuffle call sites use Fisher–Yates and order-specific protection', () => {
-  assert.match(html, /const options = shuffleArray\(\[translation, \.\.\.meanings\]\);/);
-  assert.match(html, /const shuffled = shuffleOrderWords\(ex\.words, ex\.correctOrder\);/);
-  assert.match(html, /const targetOptions = shuffleArray\(ex\.pairs\.map/);
-  assert.match(html, /const espOptions = shuffleArray\(ex\.pairs\.map/);
+  assert.match(html, /const options = ExerciseShuffle\.shuffleArray\(\[translation, \.\.\.meanings\]\);/);
+  assert.match(html, /const shuffled = ExerciseShuffle\.shuffleOrderWords\(ex\.words, ex\.correctOrder\);/);
+  assert.match(html, /const targetOptions = ExerciseShuffle\.shuffleArray\(ex\.pairs\.map/);
+  assert.match(html, /const espOptions = ExerciseShuffle\.shuffleArray\(ex\.pairs\.map/);
   assert.doesNotMatch(html, /sort\(\(\) => Math\.random\(\) - 0\.5\)/);
 });

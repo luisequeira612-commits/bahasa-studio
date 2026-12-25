@@ -36,6 +36,7 @@ test('multilingual exporter contains only retained curricula and is deterministi
     const recordedFormats = { 'pt-BR': 'mp3', it: 'opus', fr: 'opus', de: 'opus' };
     for (const entry of entries.filter(item => Object.prototype.hasOwnProperty.call(recordedFormats, item.language))) {
       assert.equal(path.extname(entry.file), '.' + recordedFormats[entry.language], entry.language + ':' + entry.id);
+      assert.equal(path.basename(entry.file), entry.id + '.' + recordedFormats[entry.language], entry.language + ':' + entry.id);
     }
     assert.ok(entries.every(entry => !entry.language.includes('id')));
     assert.equal(new Set(entries.map(entry => entry.language + ':' + entry.id)).size, entries.length);

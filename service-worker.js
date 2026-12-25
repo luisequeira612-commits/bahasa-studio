@@ -1,6 +1,6 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.188';
+const CACHE_NAME = 'bahasa-studio-v3.8.189';
 // Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;
@@ -407,6 +407,11 @@ self.addEventListener('fetch', (e) => {
     if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
     // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
     if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
+        e.respondWith(fetch(req, { cache: 'no-store' }));
+        return;
+    }
+    // Curriculum blocks are online-only and must never enter the app's opportunistic cache.
+    if (/\/languages\/[^/]+\/curriculum\//.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
         return;
     }

@@ -72,7 +72,7 @@ test('B2 U34-U36 add no exact normalized vocabulary duplicates against A1, A2, B
  assert.equal(added.length,30);assert.equal(new Set(normalized).size,30);
  assert.deepEqual(normalized.filter(word=>previous.has(word)),[]);
 });
-test('service worker does not precache B2 U1-U40 and advances the online curriculum shell',()=>{
+test('service worker keeps curriculum online and does not precache B2 U1-U40 and advances the online curriculum shell',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/bahasa-studio-v3\.8\.188/);
+ assert.match(source,/bahasa-studio-v3\.8\.189/);
 });

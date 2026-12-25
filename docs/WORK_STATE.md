@@ -127,3 +127,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Regression, TypeScript, auditorías curriculares/inglés, progresión y accesibilidad móvil pasaron en el HEAD exacto antes de fusionar.
 - La revisión de expiración no justifica un TTL genérico: los recursos de app se revalidan por red y se limitan por FIFO; los clips se verifican por SHA-256; las cachés legacy sin inventario siguen preservándose para no destruir la única copia no verificable.
 - Se conserva IndexedDB v1, progreso, preferencias y backup JSON v3. La siguiente fase del plan es estabilización y modularización gradual, precedida por inventario del código actual.
+
+## 2026-12-25 — Modularización gradual: PR #1348
+
+- PR #1348 fusionada como `8b296943bf41c77ee65495c369dbba925b245f92` después de CI verde en HEAD `de21d0d160709dbd81e8fea3c3c89346b52e3a53`.
+- Se extrajo la fusión pura de snapshots SRS a `srs-records.js`, con pruebas para deduplicación, suma de historiales, timestamps, compatibilidad legacy y no mutación.
+- Se preservan IndexedDB v1 y backup JSON v3.
+- Próxima unidad aislable identificada: Fisher–Yates y protección del orden canónico en ejercicios. Se mantendrá separada de la construcción de lecciones y del estado de progreso.

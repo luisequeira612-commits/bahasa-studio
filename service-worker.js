@@ -249,6 +249,7 @@ async function migrateLegacyAudioCache() {
             continue;
         }
         let cachedRequests;
+        let cacheFullyVerified = true;
         try {
             cachedRequests = await audioCache.keys();
         } catch (_) {
@@ -258,7 +259,10 @@ async function migrateLegacyAudioCache() {
             const requestLanguage = audioLanguageFromRequest(request);
             if (requestLanguage !== language) continue;
             const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
-            if (!match) continue;
+            if (!match) {
+                cacheFullyVerified = false;
+                continue;
+            }
             const id = match[1].toLowerCase();
             try {
                 const response = await audioCache.match(request);
@@ -271,6 +275,7 @@ async function migrateLegacyAudioCache() {
                     // Missing or malformed fingerprints are unavailable evidence, not proof
                     // that cached bytes are corrupt. Preserve the bytes and legacy sources.
                     migrationComplete = false;
+                    cacheFullyVerified = false;
                     continue;
                 }
                 const bytes = await response.clone().arrayBuffer();
@@ -279,9 +284,10 @@ async function migrateLegacyAudioCache() {
                 }
             } catch (_) {
                 migrationComplete = false;
+                cacheFullyVerified = false;
             }
         }
-        await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
+        if (cacheFullyVerified) await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
     }
 
     for (const name of legacyNames) {

@@ -15,7 +15,7 @@ test('Guardi SVG assets retain valid boundaries and approved viewBoxes',()=>{
  assert.match(fs.readFileSync(path.join(root,'assets/guardi/guardi-mark.svg'),'utf8'),/viewBox="-54 -58 108 116"/);
  assert.match(fs.readFileSync(path.join(root,'assets/guardi/guardi-icon.svg'),'utf8'),/viewBox="0 0 120 120"/);
 });
-test('PWA icon purposes are separated and mascot assets are precached',()=>{
+test('PWA icon purposes are separated and mascot assets stay out of the precache',()=>{
  const m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
  for(const [src,size,purpose] of [['icon-192.png','192x192','any'],['icon-512-any.png','512x512','any'],['icon-512-maskable.png','512x512','maskable']]) assert.ok(m.icons.some(i=>i.src==='./'+src&&i.sizes===size&&i.purpose===purpose));
  const dimensions={'icon-192.png':[192,192],'icon-512-any.png':[512,512],'icon-512-maskable.png':[512,512],'apple-touch-icon.png':[180,180]};
@@ -27,7 +27,7 @@ test('PWA icon purposes are separated and mascot assets are precached',()=>{
  }
  assert.equal(fs.readFileSync(path.join(root,'icon.svg'),'utf8'),fs.readFileSync(path.join(root,'assets/guardi/guardi-icon.svg'),'utf8'));
  const sw=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
- for(const name of assets) assert.ok(sw.includes('./assets/guardi/'+name),name+' absent from precache');
+ for(const name of assets) assert.equal(sw.includes('./assets/guardi/'+name),false,name+' must stay out of precache');
  for(const name of ['icon-192.png','icon-512-any.png','icon-512-maskable.png','apple-touch-icon.png']) assert.ok(sw.includes('./'+name),name+' absent from precache');
 });
 test('study help points to course resources; Repasar uses zero-due state',()=>{

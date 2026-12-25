@@ -111,6 +111,8 @@ jobs:
         run: node --test tests/backup-validation.test.cjs
       - name: Run adaptive learning recommendation tests
         run: node --test tests/adaptive-learning.test.cjs
+      - name: Run SRS aggregation utility tests
+        run: node --test tests/srs-aggregation-utils.test.cjs
       - name: Run local quality tests
         if: ${{ !cancelled() }}
         run: npm run quality:tests
@@ -218,6 +220,7 @@ jobs:
             srs-records.js
             exercise-shuffle.js
             unit-progress-utils.js
+            srs-aggregation-utils.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

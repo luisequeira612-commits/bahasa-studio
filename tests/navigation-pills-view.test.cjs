@@ -128,7 +128,7 @@ test('App retains navigation state and delegates only pill presentation', () => 
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const view = fs.readFileSync(path.join(root, 'navigation-pills-view.js'), 'utf8');
-    assert.match(html, /<script src="\.\/navigation-pills-view\.js"><\/script>\s*<script src="\.\/written-response\.js"><\/script>\s*<script>/);
+    assert.match(html, /<script src="\.\/navigation-pills-view\.js"><\/script>\s*<script src="\.\/written-response\.js"><\/script>\s*<script src="\.\/srs-records\.js"><\/script>\s*<script>/);
     assert.match(html, /syncNavigationPills\(\)\s*\{\s*return window\.NavigationPillsView\.render\(document\);\s*\}/);
     assert.match(html, /el\.classList\.toggle\('active', active\)/);
     assert.match(html, /el\.setAttribute\('aria-current', 'page'\)/);

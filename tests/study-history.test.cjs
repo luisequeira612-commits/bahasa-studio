@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'study-history.js'), 'utf8');
+const recordsSource = fs.readFileSync(path.join(__dirname, '..', 'study-history-records.js'), 'utf8');
 const supported = new Set(['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
 
 function createHistory(initial = {}, initialLanguage = 'pt-BR') {
@@ -23,6 +24,7 @@ function createHistory(initial = {}, initialLanguage = 'pt-BR') {
         list() { return [...supported].map(code => ({ code })); }
     };
     const sandbox = { window: { localStorage, LanguageManager }, Date, Map, JSON, Number, String, Math };
+    vm.runInNewContext(recordsSource, sandbox);
     vm.runInNewContext(source, sandbox);
     return { api: sandbox.window.StudyHistory, values, setLanguage(code) { language = code; } };
 }

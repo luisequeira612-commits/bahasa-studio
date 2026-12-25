@@ -377,6 +377,44 @@ test('la reproducción online no cachea audio si falta el inventario o su hash',
     assert.equal(await audioCache.match(request), null, 'unverified audio must not become an offline cache entry');
 });
 
+test('el inventario de hashes se solicita bajo demanda y se guarda para reproducciones posteriores', async () => {
+    const id = 'a1b2c3d4e5f6';
+    const audioBytes = 'recorded clip bytes';
+    const metadata = { audio_hashes: { [id]: hash(audioBytes) } };
+    const calls = [];
+    const worker = createWorker(new Map(), async request => {
+        calls.push(request.url);
+        if (request.url.endsWith('/metadata.json')) {
+            return new Response(JSON.stringify(metadata), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+            });
+        }
+        return new Response(audioBytes, {
+            status: 200,
+            headers: { 'Content-Type': 'audio/mpeg' }
+        });
+    });
+    const request = new Request(audioUrl(id));
+    let lifetime;
+    let responsePromise;
+    worker.handlers.fetch({
+        request,
+        waitUntil: promise => { lifetime = promise; },
+        respondWith: promise => { responsePromise = promise; }
+    });
+    assert.equal((await responsePromise).status, 200);
+    await lifetime;
+    assert.deepEqual(calls, [
+        ORIGIN + '/bahasa-studio/audio/pt-BR/metadata.json',
+        request.url
+    ]);
+    const appCache = worker.cacheStore.get(CURRENT_CACHE_NAME);
+    assert.ok(await appCache.match(new Request(ORIGIN + '/bahasa-studio/audio/pt-BR/metadata.json')));
+    const audioCache = worker.cacheStore.get('guardi-audio-v2-pt-BR');
+    assert.ok(await audioCache.match(request));
+});
+
 test('la reproducción rechaza bytes de audio cuyo SHA-256 no coincide', async () => {
     const id = 'fedcba987654';
     const worker = createWorker(new Map(), async () => new Response('tampered bytes', {

@@ -90,7 +90,7 @@ test('precarga el selector de idioma para disponibilidad offline', () => {
 test('no precarga currículos y conserva únicamente el cargador bajo demanda', () => {
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./curriculum-loader.js'));
-    assert.equal(worker.assets.some(asset => /\\/curriculum\\//.test(asset)), false);
+    assert.equal(worker.assets.some(asset => asset.includes('/curriculum/')), false);
 });
 
 test('la reproducción online sin inventario no cachea audio y no se bloquea si falla el cache', async () => {

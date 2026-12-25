@@ -72,3 +72,12 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - La app publicada sigue siendo PWA y el Service Worker actual conserva precargas/cachés offline: la decisión está documentada, no implementada todavía.
 - Se añadieron docs/ARCHITECTURE.md y MIGRATION.md con arquitectura objetivo y fases.
 - Próximo paso: auditoría de consumidores de Service Worker, cachés de audio, IndexedDB y pruebas offline antes de cualquier cambio de runtime.
+
+
+## 2026-12-25 — Fase 1: auditoría online-first
+
+- Auditoría estática completada en `docs/ONLINE_FIRST_AUDIT.md`.
+- Se identificaron precarga masiva del Service Worker, cachés de audio por idioma, descargas manuales mediante `offline-audio-manager.js`, carga curricular dinámica, IndexedDB `BahasaStudio3DB` v1 y backups JSON v3.
+- Conclusión: retirar precarga y descargas offline por etapas; conservar IndexedDB, progreso, preferencias y backups. No retirar todavía Service Worker ni caché de audio hasta decidir PWA y estrategia TTS.
+- No se modificó runtime ni se ejecutaron pruebas locales en esta auditoría.
+- Próximo paso: Fase 2, contrato de carga online y pruebas de red lenta/fallo/reintento.

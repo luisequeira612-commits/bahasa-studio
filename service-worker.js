@@ -1,12 +1,9 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.185';
+const CACHE_NAME = 'bahasa-studio-v3.8.186';
 // Force a worker update after the temporary TTS sample cache bypass; install refreshes this cache with cache: 'reload'.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
-const LANGUAGE_AUDIO_INVENTORY_ASSETS = LanguageManager.list()
-    .filter(({ curriculum }) => Object.keys(curriculum || {}).length > 0)
-    .flatMap(({ audioPath }) => [audioPath + 'manifest.json', audioPath + 'metadata.json']);
 
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
@@ -24,7 +21,7 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './audio/manifest-multilingual.json', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
 
 const inFlightAudioFetches = new Map();
 

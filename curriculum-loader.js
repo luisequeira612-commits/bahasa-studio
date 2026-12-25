@@ -79,7 +79,7 @@
             script.src = path;
             script.onload = () => settle(resolveLoad);
             script.onerror = () => settle(rejectLoad,
-                new Error('No se pudo descargar el contenido del curso. Comprueba tu conexión e inténtalo de nuevo.'));
+                new Error('No se pudo cargar el currículo: no se pudo descargar el contenido. Comprueba tu conexión e inténtalo de nuevo.'));
             if (typeof root.setTimeout === 'function') {
                 timeoutId = root.setTimeout(() => settle(rejectLoad,
                     new Error('La descarga del curso tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.')),

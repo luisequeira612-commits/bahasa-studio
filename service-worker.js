@@ -1,6 +1,6 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.186';
+const CACHE_NAME = 'bahasa-studio-v3.8.187';
 // Force a worker update after removing the global audio manifest from the precache.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
@@ -20,7 +20,7 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', ];
 
 const inFlightAudioFetches = new Map();
 
@@ -368,6 +368,11 @@ self.addEventListener('fetch', (e) => {
     if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
     // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
     if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
+        e.respondWith(fetch(req, { cache: 'no-store' }));
+        return;
+    }
+    // Curriculum blocks are always network-only: visiting a lesson must not turn it into an offline download.
+    if (/\/languages\/[^/]+\/curriculum\//.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
         return;
     }

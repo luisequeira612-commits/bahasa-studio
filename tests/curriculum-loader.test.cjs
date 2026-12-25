@@ -130,6 +130,78 @@ test('retries a curriculum path after a script loads without publishing its regi
 
 
 
+test('reports online download failures clearly and retries the curriculum path', async () => {
+    let attempts = 0;
+    const window = {
+        GUARDI_CURRICULA: {},
+        LanguageManager: {
+            getLanguage(code) {
+                return code === 'pt-BR' ? { curriculum: { A1: './languages/pt-BR/curriculum-a1.js' } } : null;
+            },
+            isAvailable(code) { return code === 'pt-BR'; }
+        },
+        document: {
+            createElement() { return {}; },
+            head: {
+                appendChild(script) {
+                    attempts += 1;
+                    if (attempts === 1) {
+                        script.onerror();
+                        return;
+                    }
+                    window.GUARDI_CURRICULA['pt-BR'] = { A1: { id: 'pt-BR-A1', units: [] } };
+                    script.onload();
+                }
+            }
+        }
+    };
+    const sandbox = { window, Object, Map, Promise, Error, String };
+    vm.runInNewContext(loaderSource, sandbox);
+
+    await assert.rejects(
+        window.CurriculumLoader.load('pt-BR', 'A1'),
+        error => String(error).includes('Comprueba tu conexión') &&
+            !String(error).includes('sin conexión')
+    );
+    const curriculum = await window.CurriculumLoader.load('pt-BR', 'A1');
+    assert.equal(curriculum.id, 'pt-BR-A1');
+    assert.equal(attempts, 2);
+});
+
+test('times out a stalled curriculum download and clears its timer', async () => {
+    let timeoutCallback = null;
+    let timerCleared = false;
+    const window = {
+        LanguageManager: {
+            getLanguage(code) {
+                return code === 'pt-BR' ? { curriculum: { A1: './languages/pt-BR/curriculum-a1.js' } } : null;
+            },
+            isAvailable(code) { return code === 'pt-BR'; }
+        },
+        setTimeout(callback, delay) {
+            assert.equal(delay, 30000);
+            timeoutCallback = callback;
+            return 7;
+        },
+        clearTimeout(id) {
+            assert.equal(id, 7);
+            timerCleared = true;
+        },
+        document: {
+            createElement() { return {}; },
+            head: { appendChild() {} }
+        }
+    };
+    const sandbox = { window, Object, Map, Promise, Error, String };
+    vm.runInNewContext(loaderSource, sandbox);
+
+    const pending = window.CurriculumLoader.load('pt-BR', 'A1');
+    assert.equal(typeof timeoutCallback, 'function');
+    timeoutCallback();
+    await assert.rejects(pending, /tardó demasiado/);
+    assert.equal(timerCleared, true);
+});
+
 test('adapts language-neutral target vocabulary into a read-only view', () => {
     const loader = createLoader();
     const portuguese = {

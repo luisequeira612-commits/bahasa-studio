@@ -65,13 +65,13 @@
 
     function increment(day, key, amount) {
         const value = Number(amount);
-        if (!Number.isFinite(value) || value < 0 || !safeCount(day[key] + Math.floor(value))) return;
+        if (!Number.isFinite(value) || value < 0 || !records.safeCount(day[key] + Math.floor(value))) return;
         day[key] += Math.floor(value);
     }
 
     function record(kind, amount, now, language) {
         if (!['points', 'lesson', 'review'].includes(kind)) return false;
-        if (kind === 'points' && (!Number.isFinite(Number(amount)) || Number(amount) < 0 || !safeCount(Math.floor(Number(amount))))) return false;
+        if (kind === 'points' && (!Number.isFinite(Number(amount)) || Number(amount) < 0 || !records.safeCount(Math.floor(Number(amount))))) return false;
         return update(now, day => increment(day, kind === 'points' ? 'xp' : kind === 'lesson' ? 'lessons' : 'reviews', kind === 'points' ? amount : 1), language);
     }
 

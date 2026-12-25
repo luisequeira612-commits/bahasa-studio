@@ -93,6 +93,13 @@ test('no precarga currículos y conserva únicamente el cargador bajo demanda', 
     assert.equal(worker.assets.some(asset => asset.includes('/curriculum/')), false);
 });
 
+test('no precarga manifiestos de audio ni inventarios de idiomas al instalar', () => {
+    const worker = loadInstallHandler(new Set());
+    assert.equal(worker.assets.includes('./audio/manifest-multilingual.json'), false);
+    assert.equal(worker.assets.some(asset => /\\/audio\\/[^/]+\\/(?:manifest|metadata)\\.json$/.test(asset)), false);
+    assert.ok(worker.assets.includes('./audio-engine.js'));
+});
+
 test('la reproducción online sin inventario no cachea audio y no se bloquea si falla el cache', async () => {
     const handlers = {};
     const cacheWrites = [];

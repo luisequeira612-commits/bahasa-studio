@@ -1,7 +1,7 @@
 importScripts('./language-manager.js');
 
 const CACHE_NAME = 'bahasa-studio-v3.8.188';
-// Force a worker update after disabling install-time shell precaching.
+// Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;
 const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;

@@ -6,10 +6,8 @@ const path=require('node:path');
 const vm=require('node:vm');
 const languageManagerSource=fs.readFileSync(path.join(__dirname,'..','language-manager.js'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'..','tap-translation.js'),'utf8');
-const start=html.indexOf('const WrittenResponse = (() => {');
-const endMarker='window.WrittenResponse = WrittenResponse;';
-const end=html.indexOf(endMarker,start);
-assert.ok(start>=0&&end>start,'written-response module must exist');
+const writtenResponseSource=fs.readFileSync(path.join(__dirname,'..','written-response.js'),'utf8');
+assert.match(html,/script src=[\"']\.\/written-response\.js[\"']/,'written-response module must be loaded before the app');
 function makeStorage(initial='[]',fail=false){
  let value=initial;
  return{
@@ -25,7 +23,8 @@ function load(localStorage=makeStorage()){
   document:{createElement:()=>({click(){},remove(){}}),body:{appendChild(){}}}};
  vm.runInNewContext(languageManagerSource,sandbox);
  sandbox.LanguageManager=sandbox.window.LanguageManager;
- vm.runInNewContext(html.slice(start,end)+'\nwindow.WrittenResponse = WrittenResponse;',sandbox);
+ sandbox.LanguageManager=sandbox.window.LanguageManager;
+ vm.runInNewContext(writtenResponseSource,sandbox);
  return sandbox.window.WrittenResponse;
 }
 test('normalization handles case, spaces, punctuation and opening Spanish signs',()=>{

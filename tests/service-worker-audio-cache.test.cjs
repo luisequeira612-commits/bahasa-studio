@@ -130,6 +130,23 @@ test('actualizar un recurso lo mueve al final antes de aplicar el límite FIFO',
     assert.equal(await (await cache.match(requests[0])).text(), 'refreshed');
 });
 
+test('si falla la actualización por cuota, conserva la respuesta cacheada anterior', async () => {
+    const request = new Request(ORIGIN + '/resource/previous');
+    const cache = new MemoryCache([[request.url, new Response('previous bytes')]]);
+    const originalPut = cache.put.bind(cache);
+    let failOnce = true;
+    cache.put = async (key, response) => {
+        if (failOnce) {
+            failOnce = false;
+            throw new Error('simulated one-time quota failure');
+        }
+        return originalPut(key, response);
+    };
+    const worker = createWorker();
+    assert.equal(await worker.putBoundedCache(cache, request, new Response('replacement bytes'), 3), false);
+    assert.equal(await (await cache.match(request)).text(), 'previous bytes');
+});
+
 test('el Service Worker deriva los idiomas de audio del catálogo central', () => {
     const worker = createWorker();
     assert.deepEqual(Array.from(worker.supportedAudioLanguages), ['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);

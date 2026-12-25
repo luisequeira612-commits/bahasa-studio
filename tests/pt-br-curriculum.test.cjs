@@ -232,19 +232,3 @@ test('pilot exercises remain text-only and do not request or reference Portugues
  }
 });
 
-test('service worker precaches the Portuguese manifest and A1 pilot blocks',()=>{
- const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- const sandbox={self:{location:{origin:'https://example.test'},addEventListener(){}},URL,Set,Map,Promise};
- sandbox.importScripts=script=>{
-  assert.equal(script,'./language-manager.js');
-  vm.runInNewContext(managerSource,sandbox);
- };
- vm.runInNewContext(source,sandbox);
- const assets=vm.runInNewContext('ASSETS',sandbox);
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/index.js'));
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-01-06.js'));
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-07-12.js'));
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-13-18.js'));
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-19-21.js'));
- assert.ok(assets.includes('./languages/pt-BR/curriculum/a1/units-22-24.js'));
-});

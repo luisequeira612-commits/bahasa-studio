@@ -54,6 +54,8 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 **Aceptación:** sin llamadas ni dependencias de IA en el runtime; ayuda local honesta y probada; estudiar no requiere IA ni cuentas externas.
 
 ### Fase 3 — retirar el requisito offline
+- [ ] Evitar que los bloques curriculares solicitados bajo demanda se almacenen en Cache Storage; retirar ilustraciones de Guardi de la precarga inicial.
+
 - [x] Retirar el manifiesto multilingüe de 3,56 MB del precache y del arranque; resolver clips por hash y formato determinista configurado por idioma.
 - [x] Solicitar el inventario SHA-256 solo al reproducir el primer clip del idioma y conservar la verificación antes de cachear audio.
 - [ ] Reducir otros recursos del shell del Service Worker y revisar límites/expiración de cachés.
@@ -127,3 +129,4 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Aprobado y ejecutado en la fase 2B: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión.
 - 2026-12-25 — Fase 3A: retirar la descarga manual de audio sin borrar clips, créditos, motor TTS ni cachés de reproducción.
 - 2026-12-25 — Fase 3B: retirar la carga global del manifiesto de audio; reproducir con formato por idioma y cargar hashes bajo demanda.
+- 2026-12-25 — Fase 3C en revisión: contenido curricular solo online; ilustraciones de Guardi fuera del precache, conservando iconos PWA y módulos esenciales del shell.

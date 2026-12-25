@@ -155,7 +155,7 @@ test('el botón de prueba reproduce una frase incluida sin exigir voces del disp
 
 
 test('el botón de prueba no reproduce una frase portuguesa para un idioma sin frase configurada', () => {
-    const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/' };
+    const language = { code: 'pt-BR', locale: 'pt-BR', name: 'Portugués', audioPath: './audio/pt-BR/', testPhrase: '' };
     const setup = createEngine({ language });
     assert.equal(setup.engine.testVoice(), false);
     assert.equal(setup.createdAudio.length, 0);

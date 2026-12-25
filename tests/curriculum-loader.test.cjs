@@ -430,3 +430,43 @@ test('loadUnits returns requested units in caller order after validating block u
     const result = await window.CurriculumLoader.loadUnits('pt-BR', 'B1', [2, 1]);
     assert.deepEqual(result.units.map(unit => unit.id), ['ptbr_b1_u2', 'ptbr_b1_u1']);
 });
+
+
+test('identifies an offline failure and recovers after the connection returns', async () => {
+    let attempts = 0;
+    const window = {
+        navigator: { onLine: false },
+        GUARDI_CURRICULA: {},
+        LanguageManager: {
+            getLanguage(code) {
+                return code === 'pt-BR' ? { curriculum: { A1: './languages/pt-BR/curriculum-a1.js' } } : null;
+            },
+            isAvailable(code) { return code === 'pt-BR'; }
+        },
+        document: {
+            createElement() { return {}; },
+            head: {
+                appendChild(script) {
+                    attempts += 1;
+                    if (window.navigator.onLine === false) {
+                        script.onerror();
+                        return;
+                    }
+                    window.GUARDI_CURRICULA['pt-BR'] = { A1: { id: 'pt-BR-A1', units: [] } };
+                    script.onload();
+                }
+            }
+        }
+    };
+    const sandbox = { window, Object, Map, Promise, Error, String };
+    vm.runInNewContext(loaderSource, sandbox);
+
+    await assert.rejects(
+        window.CurriculumLoader.load('pt-BR', 'A1'),
+        /No hay conexión a Internet/
+    );
+    window.navigator.onLine = true;
+    const curriculum = await window.CurriculumLoader.load('pt-BR', 'A1');
+    assert.equal(curriculum.id, 'pt-BR-A1');
+    assert.equal(attempts, 2);
+});

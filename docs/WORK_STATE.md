@@ -109,3 +109,8 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Los manifiestos JSON siguen en el repositorio para generación y auditoría, pero no se solicitan durante el arranque.
 - El Service Worker solicita el inventario SHA-256 del idioma solo al reproducir el primer clip, lo guarda si hay espacio y verifica el clip antes de cachearlo.
 - La migración de cachés antiguas no hace solicitudes de red al activarse. Si no se puede obtener o guardar el inventario, la reproducción online sigue disponible sin cachear bytes no verificados.
+## 2026-12-25 — Fase 3C: sin precarga del shell
+
+- `service-worker.js` ya no descarga los 36 recursos del shell durante `install`; el evento activa el worker sin `cache.add`/`cache.addAll`.
+- Se conserva la caché dinámica stale-while-revalidate para recursos same-origin solicitados y la caché separada de audio verificado.
+- No se promete disponibilidad offline. Los recursos que no se han solicitado requieren conexión; IndexedDB, progreso y backups no cambian.

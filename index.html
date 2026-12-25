@@ -544,6 +544,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./current-unit-jump-view.js"></script>
     <script src="./navigation-pills-view.js"></script>
     <script src="./written-response.js"></script>
+    <script src="./srs-records.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -896,42 +897,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         });
 
         /* 4. MOTOR DE REPASO ESPACIADO SM-2 */
-        // Merge persisted SRS snapshots for duplicate headwords. Mirrored snapshots
-        // are counted once; distinct legacy states contribute their counters, while the
-        // most recently reviewed state supplies the scheduling fields.
-        function mergeSrsRecords(records, wordId) {
-            if (!records.length) return null;
-            const unique = new Map();
-            for (const item of records) {
-                const signature = JSON.stringify([
-                    item.attempts || 0, item.correct || 0, item.incorrect || 0,
-                    item.lastReviewed ?? null, item.interval || 0, item.repetition || 0,
-                    item.efactor ?? 2.5, item.nextReview ?? null,
-                    item.savedForReview === true, item.markedAt ?? null, item.lastQuality ?? null
-                ]);
-                if (!unique.has(signature)) unique.set(signature, item);
-            }
-            const histories = [...unique.values()];
-            const latest = histories.reduce((best, item) =>
-                (item.lastReviewed || 0) > (best.lastReviewed || 0) ? item : best, histories[0]);
-            const latestStatus = histories.reduce((best, item) => {
-                const bestAt = Number.isSafeInteger(best.markedAt) && best.markedAt >= 0
-                    ? best.markedAt : (best.lastReviewed || 0);
-                const itemAt = Number.isSafeInteger(item.markedAt) && item.markedAt >= 0
-                    ? item.markedAt : (item.lastReviewed || 0);
-                return itemAt > bestAt ? item : best;
-            }, histories[0]);
-            return {
-                ...latest,
-                wordId,
-                savedForReview: latestStatus.savedForReview === true,
-                lastQuality: latestStatus.lastQuality ?? latest.lastQuality,
-                attempts: histories.reduce((sum, item) => sum + (item.attempts || 0), 0),
-                correct: histories.reduce((sum, item) => sum + (item.correct || 0), 0),
-                incorrect: histories.reduce((sum, item) => sum + (item.incorrect || 0), 0)
-            };
-        }
-
         const SRSEngine = {
             activeQueue: [],
             currentIndex: 0,
@@ -1027,7 +992,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const ids = await this.getDuplicateWordIds(wordId);
                 const records = (await Promise.all(ids.map(id => DB.get('srs', id))))
                     .filter(item => item && typeof item === 'object');
-                return mergeSrsRecords(records, wordId);
+                return window.SRSRecords.merge(records, wordId);
             },
 
             async saveAttemptForDuplicateWords(wordId, item) {

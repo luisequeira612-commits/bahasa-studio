@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'service-worker.js'), 'utf8');
 const languageManagerSource = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
@@ -15,27 +15,13 @@ function prepareWorkerSandbox(sandbox) {
     return sandbox;
 }
 
-function loadInstallHandler(failedUrls) {
+function loadInstallHandler() {
     const handlers = {};
-    const attempted = [];
-    const cached = [];
     let skipWaitingCalls = 0;
-    const cache = {
-        add: async request => {
-            attempted.push(request.url);
-            if (failedUrls.has(request.url)) throw new Error('network or HTTP failure');
-            cached.push(request.url);
-        },
-        addAll: async () => { throw new Error('install must not use addAll'); }
-    };
     const sandbox = {
         self: {
             addEventListener: (name, handler) => { handlers[name] = handler; },
             skipWaiting: () => { skipWaitingCalls++; }
-        },
-        caches: { open: async () => cache },
-        Request: class {
-            constructor(url, options) { this.url = url; this.options = options; }
         },
         Promise
     };
@@ -44,60 +30,15 @@ function loadInstallHandler(failedUrls) {
         sandbox,
         assets: vm.runInNewContext('ASSETS', sandbox),
         install: handlers.install,
-        attempted,
-        cached,
         get skipWaitingCalls() { return skipWaitingCalls; }
     };
 }
 
-test('un recurso fallido no cancela la precarga de los demás', async () => {
-    const failed = new Set(['./icon.svg']);
-    const worker = loadInstallHandler(failed);
-    let installPromise;
-    worker.install({ waitUntil: promise => { installPromise = promise; } });
-
-    await assert.doesNotReject(installPromise);
-    assert.equal(worker.attempted.length, worker.assets.length);
-    assert.deepEqual(worker.attempted, Array.from(worker.assets));
-    assert.equal(worker.cached.length, worker.assets.length - failed.size);
-    for (const url of failed) assert.equal(worker.cached.includes(url), false);
+test('la instalación no descarga recursos del shell ni contenido por adelantado', () => {
+    const worker = loadInstallHandler();
+    worker.install();
+    assert.equal(worker.assets.length, 0);
     assert.equal(worker.skipWaitingCalls, 1);
-});
-
-test('la instalación sigue resolviendo si todos los recursos fallan', async () => {
-    const initial = loadInstallHandler(new Set());
-    const worker = loadInstallHandler(new Set(initial.assets));
-    let installPromise;
-    worker.install({ waitUntil: promise => { installPromise = promise; } });
-    await assert.doesNotReject(installPromise);
-    assert.equal(worker.cached.length, 0);
-    assert.equal(worker.attempted.length, worker.assets.length);
-});
-
-test('precarga el popup de significado para disponibilidad offline', () => {
-    const worker = loadInstallHandler(new Set());
-    assert.ok(worker.assets.includes('./word-meaning-popup.js'));
-});
-
-test('precarga el selector de idioma para disponibilidad offline', () => {
-    const worker = loadInstallHandler(new Set());
-    assert.ok(worker.assets.includes('./study-language-sheet.js'));
-    assert.ok(worker.assets.includes('./learning-level-sheet.js'));
-    assert.ok(worker.assets.includes('./adaptive-recommendation-view.js'));
-    assert.ok(worker.assets.includes('./dictionary-view.js'));
-});
-
-test('no precarga currículos y conserva únicamente el cargador bajo demanda', () => {
-    const worker = loadInstallHandler(new Set());
-    assert.ok(worker.assets.includes('./curriculum-loader.js'));
-    assert.equal(worker.assets.some(asset => asset.includes('/curriculum/')), false);
-});
-
-test('no precarga manifiestos de audio ni inventarios de idiomas al instalar', () => {
-    const worker = loadInstallHandler(new Set());
-    assert.equal(worker.assets.includes('./audio/manifest-multilingual.json'), false);
-    assert.equal(worker.assets.some(asset => asset.includes('/audio/') && (asset.endsWith('/manifest.json') || asset.endsWith('/metadata.json'))), false);
-    assert.ok(worker.assets.includes('./audio-engine.js'));
 });
 
 test('la reproducción online sin inventario no cachea audio y no se bloquea si falla el cache', async () => {
@@ -186,20 +127,6 @@ test('una respuesta 206 no se guarda como archivo completo', async () => {
     assert.equal(response.status, 206);
     assert.deepEqual(cacheWrites, []);
 });
-
-test('todos los recursos locales del precache existen en el repositorio', () => {
-    const worker = loadInstallHandler(new Set());
-    const root = path.resolve(__dirname, '..');
-
-    for (const asset of worker.assets) {
-        if (asset === './') continue;
-        const filename = path.resolve(root, asset);
-        assert.ok(filename.startsWith(root + path.sep), 'el recurso debe permanecer dentro del repositorio: ' + asset);
-        assert.ok(fs.existsSync(filename), 'el recurso del precache debe existir: ' + asset);
-        assert.ok(fs.statSync(filename).isFile(), 'el recurso del precache debe ser un archivo: ' + asset);
-    }
-});
-
 
 test('las muestras TTS temporales evitan todas las cachés offline de la aplicación', async () => {
     const handlers = {};

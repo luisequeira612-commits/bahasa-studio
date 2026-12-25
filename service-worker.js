@@ -1,7 +1,7 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.186';
-// Force a worker update after removing the global audio manifest from the precache.
+const CACHE_NAME = 'bahasa-studio-v3.8.187';
+// Force a worker update after disabling install-time shell precaching.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {
@@ -20,7 +20,7 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = [];
 
 const inFlightAudioFetches = new Map();
 
@@ -320,17 +320,8 @@ async function migrateLegacyAudioCache() {
     return true;
 }
 
-self.addEventListener('install', (e) => {
-    e.waitUntil((async () => {
-        const cache = await caches.open(CACHE_NAME);
-        await Promise.all(ASSETS.map(async (url) => {
-            try {
-                await cache.add(new Request(url, { cache: 'reload' }));
-            } catch (_) {
-                // Un recurso fallido no debe cancelar la precarga del resto.
-            }
-        }));
-    })());
+// No install-time prefetch: same-origin assets enter the cache only when requested.
+self.addEventListener('install', () => {
     self.skipWaiting();
 });
 

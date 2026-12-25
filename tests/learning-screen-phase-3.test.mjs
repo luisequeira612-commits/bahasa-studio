@@ -117,15 +117,14 @@ test('PWA manifest keeps standalone routing, explicit scope and the maskable ico
     icon.sizes === '512x512' && icon.purpose === 'maskable'));
 });
 
-test('service worker installs its declared cache, removes only older app caches and claims clients', async () => {
+test('service worker skips shell precache, removes only older app caches and claims clients', async () => {
   const source = await read('service-worker.js');
   const cacheNameMatch = source.match(/CACHE_NAME\s*=\s*'([^']+)'/);
   assert.ok(cacheNameMatch, 'service worker must declare its cache name');
   const cacheName = cacheNameMatch[1];
   assert.match(cacheName, /^bahasa-studio-v\d+\.\d+\.\d+$/);
-  assert.match(source, /'\.\/index\.html'/);
-  assert.match(source, /'\.\/manifest\.json'/);
-  assert.match(source, /'\.\/styles\.css'/);
+  assert.match(source, /const ASSETS = \[\]/);
+  assert.match(source, /self\.addEventListener\('install', \(\) => \{\s*self\.skipWaiting\(\);/);
   assert.doesNotMatch(source, /indexedDB\.deleteDatabase|indexedDB\.deleteObjectStore/i);
 
   const handlers = {};
@@ -164,10 +163,8 @@ test('service worker installs its declared cache, removes only older app caches 
     vm.runInNewContext(context.languageManagerSource, context);
   };
   vm.runInNewContext(source, context, { timeout: 5000 });
-  let installPromise;
-  handlers.install({ waitUntil(promise) { installPromise = promise; } });
-  await installPromise;
-  assert.ok(installedAssets.some(asset => asset.url === './index.html'));
+  handlers.install({ waitUntil() { throw new Error('install must not schedule precache work'); } });
+  assert.deepEqual(installedAssets, []);
   let activatePromise;
   handlers.activate({ waitUntil(promise) { activatePromise = promise; } });
   await activatePromise;

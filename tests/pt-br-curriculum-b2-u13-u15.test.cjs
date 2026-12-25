@@ -73,7 +73,7 @@ test('B2 U13-U15 add no exact normalized vocabulary duplicates against A1, A2, B
 });
 test('service worker keeps B2 curriculum online and advances the app-shell cache',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.ok(source.includes("./languages/pt-BR/curriculum/b2/index.js"));
- for(const file of b2Files)assert.ok(source.includes('./languages/pt-BR/curriculum/b2/'+file));
- assert.match(source,/bahasa-studio-v3\.8\.162/);
+ assert.doesNotMatch(source,/\.\/languages\/pt-BR\/curriculum\/b2\//);
+ assert.match(source,/bahasa-studio-v3\.8\.189/);
+ assert.match(source,/cache: 'no-store'/);
 });

@@ -69,6 +69,7 @@ interface GuardiLanguageConfig {
     /** Levels required before the app shell and study engines initialize. */
     readonly initialLevels?: readonly GuardiCefrLevel[];
     readonly audioMode?: 'recorded' | 'speechSynthesis';
+    readonly audioFormat?: 'mp3' | 'opus';
     readonly voiceFallbackLocales?: readonly string[];
     readonly testPhrase?: string;
     readonly available: boolean;

@@ -20,24 +20,26 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 ### Fase 0 — documentación y línea base
 - [x] Registrar la decisión online-first.
 - [x] Definir arquitectura objetivo y compatibilidad.
-- [ ] Revisar workflows, pruebas y estado real de cachés.
-- [ ] Registrar línea base reproducible de CI, tamaño del shell y carga.
+- [x] Revisar workflows, pruebas y estado real de cachés.
+- [x] Registrar línea base reproducible de CI, tamaño del shell y carga.
+
+**Línea base (25-12-2026):** Regression #8453 y JavaScript type checks #4571 pasaron sobre HEAD `e0bdf70dafa4b6c87325982fb76ac85e5fdc60fe` (PR #1337). En `main` tras el merge: `index.html` 220.702 bytes; `service-worker.js` 21.644 bytes; `audio-engine.js` 15.999 bytes; `curriculum-loader.js` 22.841 bytes; `audio/manifest-multilingual.json` 3.556.933 bytes. Son tamaños UTF-8 sin compresión, no mediciones de transferencia ni rendimiento móvil. La ocupación real de Cache Storage depende del dispositivo y sigue sin medirse.
 **Aceptación:** la documentación distingue comportamiento actual de objetivo futuro.
 
 ### Fase 1 — auditoría de dependencias offline
-- Inventariar Service Worker, offline-audio-manager.js, Cache API, precargas y pruebas offline.
-- Identificar qué código es exclusivamente offline y qué sirve para rendimiento, instalación o actualización.
-- Trazar IndexedDB y separar progreso/historial/preferencias de caché regenerable.
-- Trazar copias JSON v3 y validadores.
+- [x] Inventariar Service Worker, offline-audio-manager.js, Cache API, precargas y pruebas offline.
+- [x] Identificar qué código es exclusivamente offline y qué sirve para rendimiento, instalación o actualización.
+- [x] Trazar IndexedDB y separar progreso/historial/preferencias de caché regenerable.
+- [x] Trazar copias JSON v3 y validadores.
 - No modificar runtime en esta fase.
 **Aceptación:** inventario con rutas, consumidores, riesgos y propuesta de retirada.
 
 ### Fase 2 — contrato de carga online
-- Definir estados de carga, error, timeout y reintento para cursos y recursos.
-- Confirmar que currículos estáticos se cargan bajo demanda desde el hosting actual.
-- Evitar descargas masivas o precargas de todos los niveles.
-- Añadir pruebas para red lenta, fallo HTTP, desconexión y recuperación.
-- Mantener mensajes claros cuando no haya conexión.
+- [x] Definir estados de carga, error, timeout y reintento para cursos y recursos.
+- [x] Confirmar que currículos estáticos se cargan bajo demanda desde el hosting actual.
+- [x] Evitar que los bloques curriculares formen parte del precache del Service Worker.
+- [x] Añadir pruebas para fallo de red, error HTTP y recuperación sin tocar progreso.
+- [x] Mantener mensajes claros cuando no haya conexión.
 **Aceptación:** cursos publicados se cargan online y los fallos de red no corrompen el progreso.
 
 ### Fase 2B — retirar Gemini del runtime
@@ -52,8 +54,8 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 **Aceptación:** sin llamadas ni dependencias de IA en el runtime; ayuda local honesta y probada; estudiar no requiere IA ni cuentas externas.
 
 ### Fase 3 — retirar el requisito offline
-- Reducir la precarga del Service Worker y eliminar cachés dedicadas al estudio offline tras confirmar sus consumidores.
-- Retirar la gestión de descargas de audio offline si deja de tener uso.
+- [ ] Reducir la precarga del shell del Service Worker y revisar la caché de audio por idioma.
+- [x] Retirar la gestión de descargas manuales de audio, su interfaz y módulo; conservar clips y cachés oportunistas usadas por la reproducción.
 - Mantener únicamente caché acotada para rendimiento/actualización si aporta valor medible.
 - No borrar IndexedDB ni backups.
 - Actualizar textos para no prometer estudio offline.
@@ -121,3 +123,4 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Conservar progreso/preferencias locales y backups; no introducir cuentas o sincronización sin aprobación independiente.
 - 2026-12-25 — Dirección tecnológica: TypeScript para lógica/interfaz compartida, Kotlin para integración Android y Rust solo si las mediciones justifican un componente aislado.
 - 2026-12-25 — Aprobado y ejecutado en la fase 2B: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión.
+- 2026-12-25 — Fase 3A: retirar la descarga manual de audio sin borrar clips, créditos, motor TTS ni cachés de reproducción.

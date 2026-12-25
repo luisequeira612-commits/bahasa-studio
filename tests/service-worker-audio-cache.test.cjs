@@ -79,6 +79,12 @@ function createWorker(initialCaches = new Map(), fetchImpl = async () => new Res
         handlers,
         cacheStore,
         supportedAudioLanguages: sandbox.LanguageManager.list().map(language => language.code),
+        cacheLimits: {
+            app: vm.runInNewContext('MAX_APP_CACHE_ENTRIES', sandbox),
+            audio: vm.runInNewContext('MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE', sandbox)
+        },
+        trimCache: vm.runInNewContext('trimCache', sandbox),
+        putBoundedCache: vm.runInNewContext('putBoundedCache', sandbox),
         get claimCalls() { return claimCalls; }
     };
 }
@@ -86,6 +92,43 @@ function createWorker(initialCaches = new Map(), fetchImpl = async () => new Res
 function audioUrl(id, language = 'pt-BR') {
     return `${ORIGIN}/bahasa-studio/audio/${language}/${id}.mp3`;
 }
+
+test('las cachés locales tienen límites de 100 entradas por espacio', async () => {
+    const worker = createWorker();
+    assert.equal(worker.cacheLimits.app, 100);
+    assert.equal(worker.cacheLimits.audio, 100);
+    const appCache = new MemoryCache();
+    for (let index = 0; index < worker.cacheLimits.app + 2; index++) {
+        await appCache.put(new Request(ORIGIN + '/app-resource/' + index), new Response(String(index)));
+    }
+    await worker.trimCache(appCache, worker.cacheLimits.app);
+    const appKeys = await appCache.keys();
+    assert.equal(appKeys.length, worker.cacheLimits.app);
+    assert.equal(await appCache.match(ORIGIN + '/app-resource/0'), null);
+    assert.ok(await appCache.match(ORIGIN + '/app-resource/2'));
+
+    const audioCache = new MemoryCache();
+    for (let index = 0; index < worker.cacheLimits.audio + 2; index++) {
+        const id = index.toString(16).padStart(12, '0');
+        await audioCache.put(new Request(audioUrl(id)), new Response('clip ' + index));
+    }
+    await worker.trimCache(audioCache, worker.cacheLimits.audio);
+    assert.equal((await audioCache.keys()).length, worker.cacheLimits.audio);
+    assert.equal(await audioCache.match(audioUrl('000000000000')), null);
+});
+
+test('actualizar un recurso lo mueve al final antes de aplicar el límite FIFO', async () => {
+    const worker = createWorker();
+    const cache = new MemoryCache();
+    const requests = [0, 1, 2].map(index => new Request(ORIGIN + '/resource/' + index));
+    for (const request of requests) await cache.put(request, new Response('old'));
+    assert.equal(await worker.putBoundedCache(cache, requests[0], new Response('refreshed'), 3), true);
+    const keys = await cache.keys();
+    assert.deepEqual(keys.map(request => new URL(request.url).pathname), [
+        '/resource/1', '/resource/2', '/resource/0'
+    ]);
+    assert.equal(await (await cache.match(requests[0])).text(), 'refreshed');
+});
 
 test('el Service Worker deriva los idiomas de audio del catálogo central', () => {
     const worker = createWorker();

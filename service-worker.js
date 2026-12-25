@@ -275,7 +275,7 @@ async function migrateLegacyAudioCache() {
                 if (!audioCache) {
                     audioCache = await caches.open(audioCacheName(language));
                     audioCaches.set(language, audioCache);
-                    hashesByLanguage.set(language, await readAudioHashes(appCache, language));
+                    hashesByLanguage.set(language, await readAudioHashes(appCache, language, false));
                 }
                 if (await audioCache.match(request)) continue;
                 const response = await source.match(request);

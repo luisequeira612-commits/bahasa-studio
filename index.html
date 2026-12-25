@@ -290,34 +290,22 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
     </main>
 
-    <!-- TUTOR INTEGRADO / LOCAL -->
+    <!-- AYUDA DE ESTUDIO LOCAL -->
     <main id="view-ai" class="app-view">
         <div class="tutor-heading">
-            <div><p class="eyebrow">TU ESPACIO DE APOYO</p><h1>Tutor</h1><span class="badge">Local / Opcional</span></div>
-            <button class="btn btn-outline tutor-dictionary-link" type="button" onclick="App.switchView('dict')">📖 Diccionario</button>
+            <div><p class="eyebrow">RECURSOS DEL CURSO</p><h1>Ayuda de estudio</h1></div>
         </div>
-        <div class="card" style="padding: 12px;">
-            <details>
-                <summary style="font-size:0.85rem; cursor:pointer; font-weight:bold;">Configuración Gemini API (Opcional)</summary>
-                <p style="font-size: 0.75rem; margin: 8px 0; color: var(--text-muted);">Si agregas tu clave propia de Google AI Studio, las respuestas serán generadas por IA. Sin clave, solo tendrás respuestas locales básicas; el curso y sus ejercicios funcionan sin IA.</p>
-                <p style="font-size: 0.75rem; margin: 8px 0; color: var(--text-muted);"><strong>Para mantener el coste en $0, deja la clave vacía.</strong> Si configuras Gemini, tus consultas se enviarán a Google. Las cuotas y condiciones gratuitas pueden cambiar; si tu cuenta tiene facturación habilitada, no puedo garantizar que las llamadas sean siempre gratuitas. No necesitas una clave para estudiar las lecciones del curso.</p>
-                <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                    <input type="password" id="apiKeyInput" class="input-field" placeholder="AIzaSy..." aria-label="Clave opcional de Gemini API" style="padding: 6px 10px; font-size:0.85rem;">
-                    <button class="btn btn-sm" type="button" onclick="App.saveApiKey()">Guardar</button>
-                    <button class="btn btn-outline btn-sm" type="button" onclick="App.forgetApiKey()">Olvidar clave</button>
-                </div>
-                <p style="font-size:0.72rem;color:var(--text-muted);margin:8px 0 0;">La clave se guarda solo en este dispositivo y no se incluye en la copia JSON v3. Puedes eliminarla cuando quieras.</p>
-            </details>
-        </div>
-
-        <div class="chat-box" id="chatBox" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversación con el tutor">
-            <div class="msg ai tutor-welcome"><img src="./assets/guardi/guardi-pensando.svg" width="100" height="100" alt=""><p>¿Qué quieres practicar hoy?</p><p>Soy tu asistente de idiomas. Puedes hacerme preguntas sobre lo que estás estudiando o pedirme ejercicios.</p></div>
-        </div>
-
-        <div style="display:flex; gap: 8px;">
-            <input type="text" id="chatInput" class="input-field" placeholder="Escribe tu consulta..." aria-label="Escribe tu consulta al tutor" onkeydown="if(event.key==='Enter') App.sendAiMessage()">
-            <button class="btn btn-sm" onclick="App.sendAiMessage()">Enviar</button>
-        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:8px 0 14px;">Guardi ofrece herramientas de aprendizaje integradas. No hay un chat automático ni se envían tus consultas a servicios externos.</p>
+        <section class="card" style="padding:16px;">
+            <h2>Continúa aprendiendo</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:8px 0 12px;">Abre las unidades y lecciones del idioma que estás estudiando.</p>
+            <button class="btn" type="button" onclick="App.switchView('route')">Ver mis unidades</button>
+        </section>
+        <section class="card" style="padding:16px;margin-top:12px;">
+            <h2>Busca una palabra</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:8px 0 12px;">Consulta el vocabulario disponible en el diccionario del curso.</p>
+            <button class="btn btn-outline" type="button" onclick="App.switchView('dict')">Abrir diccionario</button>
+        </section>
     </main>
 
     <!-- DICCIONARIO -->

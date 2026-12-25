@@ -23,7 +23,6 @@ function load(localStorage=makeStorage()){
   document:{createElement:()=>({click(){},remove(){}}),body:{appendChild(){}}}};
  vm.runInNewContext(languageManagerSource,sandbox);
  sandbox.LanguageManager=sandbox.window.LanguageManager;
- sandbox.LanguageManager=sandbox.window.LanguageManager;
  vm.runInNewContext(writtenResponseSource,sandbox);
  return sandbox.window.WrittenResponse;
 }

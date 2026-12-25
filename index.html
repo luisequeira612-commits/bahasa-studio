@@ -150,7 +150,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 .level-progress-ring.is-empty { background:conic-gradient(#8A94A3 0 100%); }
 .level-progress-ring.is-empty .level-progress-ring-inner { color:#7B8492; }
 </style>
-    <script src="./gemini-request.js"></script>
 </head>
 <body>
 
@@ -291,39 +290,27 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
     </main>
 
-    <!-- TUTOR INTEGRADO / LOCAL -->
+    <!-- AYUDA DE ESTUDIO LOCAL -->
     <main id="view-ai" class="app-view">
         <div class="tutor-heading">
-            <div><p class="eyebrow">TU ESPACIO DE APOYO</p><h1>Tutor</h1><span class="badge">Local / Opcional</span></div>
-            <button class="btn btn-outline tutor-dictionary-link" type="button" onclick="App.switchView('dict')">📖 Diccionario</button>
+            <div><p class="eyebrow">RECURSOS DEL CURSO</p><h1>Ayuda de estudio</h1></div>
         </div>
-        <div class="card" style="padding: 12px;">
-            <details>
-                <summary style="font-size:0.85rem; cursor:pointer; font-weight:bold;">Configuración Gemini API (Opcional)</summary>
-                <p style="font-size: 0.75rem; margin: 8px 0; color: var(--text-muted);">Si agregas tu clave propia de Google AI Studio, las respuestas serán generadas por IA. Sin clave, solo tendrás respuestas locales básicas; el curso y sus ejercicios funcionan sin IA.</p>
-                <p style="font-size: 0.75rem; margin: 8px 0; color: var(--text-muted);"><strong>Para mantener el coste en $0, deja la clave vacía.</strong> Si configuras Gemini, tus consultas se enviarán a Google. Las cuotas y condiciones gratuitas pueden cambiar; si tu cuenta tiene facturación habilitada, no puedo garantizar que las llamadas sean siempre gratuitas. No necesitas una clave para estudiar las lecciones del curso.</p>
-                <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                    <input type="password" id="apiKeyInput" class="input-field" placeholder="AIzaSy..." aria-label="Clave opcional de Gemini API" style="padding: 6px 10px; font-size:0.85rem;">
-                    <button class="btn btn-sm" type="button" onclick="App.saveApiKey()">Guardar</button>
-                    <button class="btn btn-outline btn-sm" type="button" onclick="App.forgetApiKey()">Olvidar clave</button>
-                </div>
-                <p style="font-size:0.72rem;color:var(--text-muted);margin:8px 0 0;">La clave se guarda solo en este dispositivo y no se incluye en la copia JSON v3. Puedes eliminarla cuando quieras.</p>
-            </details>
-        </div>
-
-        <div class="chat-box" id="chatBox" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversación con el tutor">
-            <div class="msg ai tutor-welcome"><img src="./assets/guardi/guardi-pensando.svg" width="100" height="100" alt=""><p>¿Qué quieres practicar hoy?</p><p>Soy tu asistente de idiomas. Puedes hacerme preguntas sobre lo que estás estudiando o pedirme ejercicios.</p></div>
-        </div>
-
-        <div style="display:flex; gap: 8px;">
-            <input type="text" id="chatInput" class="input-field" placeholder="Escribe tu consulta..." aria-label="Escribe tu consulta al tutor" onkeydown="if(event.key==='Enter') App.sendAiMessage()">
-            <button class="btn btn-sm" onclick="App.sendAiMessage()">Enviar</button>
-        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:8px 0 14px;">Guardi ofrece herramientas de aprendizaje integradas. No hay un chat automático ni se envían tus consultas a servicios externos.</p>
+        <section class="card" style="padding:16px;">
+            <h2>Continúa aprendiendo</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:8px 0 12px;">Abre las unidades y lecciones del idioma que estás estudiando.</p>
+            <button class="btn" type="button" onclick="App.switchView('route')">Ver mis unidades</button>
+        </section>
+        <section class="card" style="padding:16px;margin-top:12px;">
+            <h2>Busca una palabra</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin:8px 0 12px;">Consulta el vocabulario disponible en el diccionario del curso.</p>
+            <button class="btn btn-outline" type="button" onclick="App.switchView('dict')">Abrir diccionario</button>
+        </section>
     </main>
 
     <!-- DICCIONARIO -->
     <main id="view-dict" class="app-view">
-        <button class="btn btn-outline btn-sm" type="button" onclick="App.switchView('ai')">← Tutor</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="App.switchView('ai')">← Ayuda</button>
         <h2>Diccionario General</h2>
         <input type="text" id="dictSearch" class="input-field" placeholder="Buscar en el idioma del curso o en español..." aria-label="Buscar en el idioma del curso y en español" oninput="App.filterDict()" style="margin: 12px 0;">
         <div id="dictContainer"></div>
@@ -557,7 +544,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h12M8 8.5h8M8 12h7M8 15.5h6"/></svg><span>Repasar</span>
         </button>
         <button class="nav-btn" data-nav-group="tutor" onclick="App.switchView('ai', this)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg><span>Tutor</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg><span>Ayuda</span>
         </button>
         <button class="nav-btn" data-nav-group="profile" onclick="App.switchView('profile', this)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span>
@@ -2024,7 +2011,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             completedUnits: [],
             completedLessons: [],
             studyActivity: null,
-            apiKey: '',
 
             async init() {
                 await DB.init();
@@ -2033,6 +2019,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     write: code => DB.set('settings', 'activeLanguage', code),
                     onChange: code => DB.setActiveLanguage(code)
                 });
+                // Remove only the retired credential; preserve all other settings and progress.
+                try {
+                    await DB.delete('settings', 'geminiApiKey');
+                } catch (error) {
+                    console.warn('No se pudo limpiar una credencial antigua; no se utilizará:', error);
+                }
 
                 // Resolve the active course through the language-aware loader before
                 // any screen or study engine consumes CourseData.
@@ -2066,7 +2058,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.completedLessons = (await DB.get('settings', 'completedLessons')) || [];
                 this.studyActivity = StudyActivity.normalize(await DB.get('settings', 'studyActivity'), new Date());
                 DB.set('settings', 'studyActivity', this.studyActivity).catch(err => console.error('No se pudo inicializar la actividad diaria:', err));
-                this.apiKey = (await DB.get('settings', 'geminiApiKey')) || '';
                 try { if (localStorage.getItem('bs_dark') === '1') document.body.classList.add('dark-mode'); } catch (e) {}
                 try {
                     if (navigator.storage && typeof navigator.storage.persist === 'function') {
@@ -2076,8 +2067,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     console.warn('El navegador no concedió almacenamiento persistente:', error);
                 }
                 await this.updateStoragePersistenceStatus();
-
-                if (this.apiKey) document.getElementById('apiKeyInput').value = this.apiKey;
 
                 this.updateUI();
                 this.syncNavigationPills();
@@ -3018,73 +3007,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
                 });
             },
-            saveApiKey() {
-                const key = document.getElementById('apiKeyInput').value.trim();
-                this.apiKey = key;
-                DB.set('settings', 'geminiApiKey', key).catch(err => console.error('No se pudo guardar la clave de API:', err));
-                alert("API Key actualizada.");
-            },
-            async forgetApiKey() {
-                this.apiKey = '';
-                const input = document.getElementById('apiKeyInput');
-                if (input) input.value = '';
-                try {
-                    await DB.delete('settings', 'geminiApiKey');
-                    alert('Clave eliminada de este dispositivo. El Tutor seguirá funcionando en modo local.');
-                } catch (error) {
-                    console.error('No se pudo eliminar la clave de API:', error);
-                    alert('No se pudo borrar la clave guardada. Inténtalo de nuevo; si recargas, podría volver a aparecer.');
-                }
-            },
             escapeHtml(str) {
                 return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[m]);
-            },
-            async sendAiMessage() {
-                const input = document.getElementById('chatInput');
-                const text = input.value.trim();
-                if (!text) return;
-
-                const box = document.getElementById('chatBox');
-                const userDiv = document.createElement('div');
-                userDiv.className = 'msg user';
-                userDiv.innerText = text;
-                box.appendChild(userDiv);
-                input.value = '';
-                box.scrollTop = box.scrollHeight;
-
-                const aiDiv = document.createElement('div');
-                aiDiv.className = 'msg ai';
-
-                // Si no hay API Key o estamos offline, usar fallback gramatical local
-                if (!this.apiKey || !navigator.onLine) {
-                    let responseText = "Modo Tutor Local: ";
-                    responseText += "El modo local todavía no tiene explicaciones específicas para " + STUDY_LANGUAGE_LABEL + ". Consulta el Diccionario o configura la API para respuestas sobre este curso.";
-                    aiDiv.innerText = responseText;
-                    box.appendChild(aiDiv);
-                    box.scrollTop = box.scrollHeight;
-                    return;
-                }
-
-                aiDiv.innerText = "Pensando...";
-                box.appendChild(aiDiv);
-                box.scrollTop = box.scrollHeight;
-
-                try {
-                    const data = await GeminiRequest.postJson(
-                        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-                        this.apiKey,
-                        { contents: [{ parts: [{ text: `Tutor conciso de ${STUDY_LANGUAGE_LABEL} en español para hispanohablantes: ${text}` }] }] },
-                        { timeoutMs: 20000 }
-                    );
-                    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) {
-                        aiDiv.innerText = data.candidates[0].content.parts[0].text;
-                    } else {
-                        aiDiv.innerText = "No se obtuvo respuesta de la API.";
-                    }
-                } catch (e) {
-                    aiDiv.innerText = 'No se pudo consultar Gemini: ' + e.message;
-                }
-                box.scrollTop = box.scrollHeight;
             },
             async exportProgress() {
                 const data = {

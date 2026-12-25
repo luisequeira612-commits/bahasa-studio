@@ -14,14 +14,14 @@ const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 test('primary navigation exposes exactly four requested destinations', () => {
     const nav = html.match(/<nav class="nav-bottom"[\s\S]*?<\/nav>/);
     assert.ok(nav, 'primary navigation exists');
-    const labels = [...nav[0].matchAll(/<span>(Aprender|Repasar|Tutor|Perfil)<\/span>/g)].map(match => match[1]);
-    assert.deepEqual(labels, ['Aprender', 'Repasar', 'Tutor', 'Perfil']);
+    const labels = [...nav[0].matchAll(/<span>(Aprender|Repasar|Ayuda|Perfil)<\/span>/g)].map(match => match[1]);
+    assert.deepEqual(labels, ['Aprender', 'Repasar', 'Ayuda', 'Perfil']);
     assert.equal((nav[0].match(/class="nav-btn/g) || []).length, 4);
 });
 
 test('dictionary and settings remain reachable; the retired pilot assessment is absent', () => {
-    assert.match(html, /onclick="App\.switchView\('dict'\)">📖 Diccionario/);
-    assert.match(html, /id="view-dict"[\s\S]*?onclick="App\.switchView\('ai'\)">← Tutor/);
+    assert.match(html, /onclick="App\.switchView\('dict'\)">Abrir diccionario/);
+    assert.match(html, /id="view-dict"[\s\S]*?onclick="App\.switchView\('ai'\)">← Ayuda/);
     assert.doesNotMatch(html, /view-assessment|Evaluación piloto/);
     assert.match(html, /id="view-profile"[\s\S]*?switchView\('settings'\)[\s\S]*?Ajustes y datos/);
 });

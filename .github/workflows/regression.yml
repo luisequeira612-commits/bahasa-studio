@@ -51,16 +51,14 @@ jobs:
         run: node --test tests/xp-rewards.test.cjs
       - name: Run unbiased exercise shuffle tests
         run: node --test tests/exercise-shuffle.test.cjs
-      - name: Run Gemini request error handling tests
-        run: node --test tests/gemini-request.test.cjs
+      - name: Run retired AI runtime and credential migration tests
+        run: node --test tests/gemini-removal.test.cjs
       - name: Run resilient service worker install tests
         run: node --test tests/service-worker-install.test.cjs
       - name: Run persistent audio cache migration tests
         run: node --test tests/service-worker-audio-cache.test.cjs
       - name: Run audio byte range tests
         run: node --test tests/service-worker-audio-range.test.cjs
-      - name: Run API key management tests
-        run: node --test tests/api-key-management.test.cjs
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
       - name: Run multilingual audio manifest export tests
@@ -204,7 +202,6 @@ jobs:
             word-meaning-popup.js
             tap-translation.js
             course-route-view.js
-            gemini-request.js
             study-activity.js
             study-history.js
             study-history-view.js

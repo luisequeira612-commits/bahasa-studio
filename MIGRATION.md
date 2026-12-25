@@ -144,3 +144,6 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 
 - PR #1349 fusionada como `93f5842b738f9e738ac1c551396f3dbf13b45fac` tras Regression (64 pasos), TypeScript y quality reports verdes en HEAD `11832d31e7644d055a764246976eedee4ccb90ea`; extrajo barajado de ejercicios a `exercise-shuffle.js`.
 - Siguiente extracción acotada: claves de progreso de lección y umbral de aprobación a `unit-progress-utils.js`; no mover la lógica de desbloqueo ni dependencias de App/IndexedDB.
+
+- PR #1350 fusionada como `32a65a65fb5fd7a2c5dd3cd718fea2ebdb8021b1` tras Regression (65 pasos), TypeScript y quality reports verdes en HEAD `5fe2a2edfd478d68c6827e0371a03a3314cda677`; extrajo claves de progreso y umbral de aprobación sin cambiar desbloqueos ni datos persistidos.
+- Siguiente extracción acotada: utilidades puras de agregación SRS (`normalizeSrsCount`, `earliestValidTimestamp` y actualización de la calidad más reciente), conservando la API pública de `AdaptiveLearning`.

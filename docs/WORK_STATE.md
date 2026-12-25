@@ -102,3 +102,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se conservan los archivos de audio, las atribuciones, el motor de reproducción, speechSynthesis y las cachés del Service Worker usadas por clips solicitados durante la reproducción.
 - Las cachés existentes no se borran porque comparten el espacio que usa el Service Worker para el almacenamiento oportunista de audio.
 - Próximo paso: reducir la precarga del shell y revisar el manifiesto multilingüe de audio (3,56 MB), que actualmente se carga desde `audio-engine.js`.
+## 2026-12-25 — Fase 3B: manifiesto de audio bajo demanda
+
+- Se eliminó el manifiesto multilingüe de 3,56 MB del precache y de la inicialización de AudioEngine.
+- Los idiomas con audio grabado declaran su extensión estable (`mp3` para pt-BR; `opus` para it, fr y de); las rutas se construyen desde el hash SHA-1 del texto.
+- Los manifiestos JSON siguen en el repositorio para generación y auditoría, pero no se solicitan durante el arranque.
+- El Service Worker solicita el inventario SHA-256 del idioma solo al reproducir el primer clip, lo guarda si hay espacio y verifica el clip antes de cachearlo.
+- La migración de cachés antiguas no hace solicitudes de red al activarse. Si no se puede obtener o guardar el inventario, la reproducción online sigue disponible sin cachear bytes no verificados.

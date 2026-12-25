@@ -51,7 +51,7 @@ El audio sintético no equivale a una grabación de hablante nativo ni certifica
 3. En Android/Chrome, abre el menú del navegador y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**, si aparece.
 4. Abre Guardi desde el icono y elige uno de los cursos disponibles.
 
-La instalación y algunas funciones PWA dependen del navegador. El uso offline requiere que la aplicación y los recursos necesarios se hayan descargado previamente. Algunos clips pueden necesitar conexión durante su primera descarga.
+La instalación y algunas funciones PWA dependen del navegador. Guardi ya no ofrece descargas manuales de audio ni garantiza el estudio offline. Las lecciones y los clips se solicitan al utilizarlos; el navegador puede conservar temporalmente recursos en caché para mejorar la reproducción, pero esa caché no es una función de descarga ni una garantía de disponibilidad sin conexión.
 
 ## Progreso, privacidad y copias de seguridad
 

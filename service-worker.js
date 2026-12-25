@@ -327,7 +327,9 @@ async function migrateLegacyAudioCache() {
                     continue;
                 }
                 if (await sha256Hex(bytes) !== expectedHash.toLowerCase()) continue;
-                await putBoundedCache(audioCache, request, response, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
+                if (!await putBoundedCache(audioCache, request, response, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE)) {
+                    migrationComplete = false;
+                }
             } catch (_) {
                 // Keep every legacy cache if any eligible audio entry could not be copied.
                 migrationComplete = false;

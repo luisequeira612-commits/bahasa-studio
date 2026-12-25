@@ -87,19 +87,10 @@ test('precarga el selector de idioma para disponibilidad offline', () => {
     assert.ok(worker.assets.includes('./dictionary-view.js'));
 });
 
-test('precarga el manifiesto multilingüe y los inventarios publicados, sin manifiestos legacy del idioma retirado', () => {
+test('no precarga currículos y conserva únicamente el cargador bajo demanda', () => {
     const worker = loadInstallHandler(new Set());
-    assert.equal(worker.assets.includes('./audio/index.json'), false);
-    assert.equal(worker.assets.includes('./audio/metadata.json'), false);
-    assert.equal(worker.assets.includes('./audio/manifest.json'), false);
-    assert.ok(worker.assets.includes('./audio/manifest-multilingual.json'));
-    assert.ok(worker.assets.includes('./audio/pt-BR/manifest.json'));
-    assert.ok(worker.assets.includes('./audio/pt-BR/metadata.json'));
-    assert.ok(worker.assets.includes('./audio/de/manifest.json'));
-    assert.ok(worker.assets.includes('./audio/de/metadata.json'));
-    assert.ok(worker.assets.includes('./languages/de/curriculum/a1/index.js'));
-    assert.ok(worker.assets.includes('./languages/de/curriculum/a1/units-01.js'));
-    assert.ok(worker.assets.includes('./languages/de/curriculum/a1/units-02-04.js'));
+    assert.ok(worker.assets.includes('./curriculum-loader.js'));
+    assert.equal(worker.assets.some(asset => /\\/curriculum\\//.test(asset)), false);
 });
 
 test('la reproducción online sin inventario no cachea audio y no se bloquea si falla el cache', async () => {

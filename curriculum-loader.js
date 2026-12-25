@@ -5,7 +5,7 @@
     /** @type {readonly GuardiCefrLevel[]} */
     const LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2']);
     const loaded = new Map();
-    const SCRIPT_LOAD_TIMEOUT_MS = 15000;
+    const SCRIPT_LOAD_TIMEOUT_MS = 30000;
 
     /** @param {string} level @returns {level is GuardiCefrLevel} */
     function isLevel(level) {

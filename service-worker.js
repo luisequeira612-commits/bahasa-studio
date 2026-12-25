@@ -1,7 +1,7 @@
 importScripts('./language-manager.js');
 
 const CACHE_NAME = 'bahasa-studio-v3.8.187';
-// Force a worker update after removing the global audio manifest from the precache.
+// Force a worker update after disabling install-time shell precaching.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {

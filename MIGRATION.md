@@ -56,10 +56,12 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 ### Fase 3 — retirar el requisito offline
 - [ ] Reducir la precarga del shell del Service Worker y revisar la caché de audio por idioma.
 - [x] Retirar la gestión de descargas manuales de audio, su interfaz y módulo; conservar clips y cachés oportunistas usadas por la reproducción.
+- [ ] Sustituir la carga inicial del manifiesto multilingüe por un índice compacto del idioma activo; no descargar los arrays de manifiesto completos por idioma.
 - Mantener únicamente caché acotada para rendimiento/actualización si aporta valor medible.
 - No borrar IndexedDB ni backups.
 - Actualizar textos para no prometer estudio offline.
-**Aceptación:** conexión requerida para contenido y lecciones; progreso y preferencias persisten localmente; la desconexión no provoca pérdida de datos.
+**Auditoría 3B:** `audio-engine.js` solicita el manifiesto multilingüe de aproximadamente 3,55 millones de caracteres durante `init()`. Los manifiestos por idioma existentes son arrays más grandes en conjunto; el de inglés por sí solo ronda 4,02 millones de caracteres. No deben cargarse íntegros como sustituto. Véase `docs/AUDIO_MANIFEST_AUDIT.md` para tamaños, límites y diseño de un índice compacto por hash/ruta.
+**Aceptación:** conexión requerida para contenido y lecciones; progreso y preferencias persisten localmente; la desconexión no provoca pérdida de datos. El audio del idioma activo se resuelve sin descargar índices de otros idiomas.
 
 ### Fase 4 — estabilizar y modularizar
 - Separar carga de cursos, progreso, audio, navegación y UI mediante contratos claros.
@@ -108,8 +110,8 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 
 ## Estado actual conocido al crear el plan
 - La aplicación publicada sigue siendo una PWA estática.
-- service-worker.js contiene precarga amplia de shell, currículos y audio, además de cachés específicas.
-- README.md describe estudio offline después de descargar recursos.
+- service-worker.js conserva precarga del shell y cachés específicas; los currículos ya se cargan bajo demanda.
+- README.md describe la política online-first y aclara que la caché técnica no garantiza estudio offline.
 - El audio combina clips pregenerados con speechSynthesis como respaldo según el idioma.
 - IndexedDB v1 contiene progreso y otros datos persistentes.
 - Las copias de progreso usan JSON v3.
@@ -124,3 +126,4 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Dirección tecnológica: TypeScript para lógica/interfaz compartida, Kotlin para integración Android y Rust solo si las mediciones justifican un componente aislado.
 - 2026-12-25 — Aprobado y ejecutado en la fase 2B: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión.
 - 2026-12-25 — Fase 3A: retirar la descarga manual de audio sin borrar clips, créditos, motor TTS ni cachés de reproducción.
+- 2026-12-25 — Auditoría 3B: no reemplazar el manifiesto multilingüe por arrays completos por idioma; diseñar índices compactos por hash/ruta y cargar solo el idioma activo.

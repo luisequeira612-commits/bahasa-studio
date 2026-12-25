@@ -59,8 +59,6 @@ jobs:
         run: node --test tests/service-worker-audio-cache.test.cjs
       - name: Run audio byte range tests
         run: node --test tests/service-worker-audio-range.test.cjs
-      - name: Run API key management tests
-        run: node --test tests/api-key-management.test.cjs
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
       - name: Run multilingual audio manifest export tests

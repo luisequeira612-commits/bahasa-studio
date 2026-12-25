@@ -39,7 +39,7 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 online, aisl
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   const hasNoCurriculumPrecache=await page.evaluate(async()=>{
-   const cache=await caches.open('bahasa-studio-v3.8.186');
+   const cache=await caches.open('bahasa-studio-v3.8.187');
    const requests=await cache.keys();
    return requests.every(request=>!request.url.includes('/languages/') || !request.url.includes('/curriculum/'));
   });
@@ -113,7 +113,7 @@ test('Playwright: instala desde cero y carga el currículo inglés A1-B2 bajo de
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   const noCurriculumPrecache=await page.evaluate(async()=>{
-   const cache=await caches.open('bahasa-studio-v3.8.186');
+   const cache=await caches.open('bahasa-studio-v3.8.187');
    return (await cache.keys()).every(request=>!request.url.includes('/curriculum/'));
   });
   assert.equal(noCurriculumPrecache,true,'curriculum content must load on demand');

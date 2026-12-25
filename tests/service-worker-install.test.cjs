@@ -74,12 +74,12 @@ test('la instalación sigue resolviendo si todos los recursos fallan', async () 
     assert.equal(worker.attempted.length, worker.assets.length);
 });
 
-test('precarga el popup de significado para disponibilidad offline', () => {
+test('precarga el popup de significado para el shell de estudio', () => {
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./word-meaning-popup.js'));
 });
 
-test('precarga el selector de idioma para disponibilidad offline', () => {
+test('precarga los módulos de navegación y diccionario del shell', () => {
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./study-language-sheet.js'));
     assert.ok(worker.assets.includes('./learning-level-sheet.js'));
@@ -91,6 +91,15 @@ test('no precarga currículos y conserva únicamente el cargador bajo demanda', 
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./curriculum-loader.js'));
     assert.equal(worker.assets.some(asset => asset.includes('/curriculum/')), false);
+});
+
+test('no precarga ilustraciones de Guardi ni manifiestos de audio', () => {
+    const worker = loadInstallHandler(new Set());
+    assert.equal(worker.assets.some(asset => asset.startsWith('./assets/guardi/')), false);
+    assert.equal(worker.assets.includes('./icon.svg'), true);
+    assert.equal(worker.assets.includes('./icon-192.png'), true);
+    assert.equal(worker.assets.includes('./icon-512-any.png'), true);
+    assert.equal(worker.assets.includes('./icon-512-maskable.png'), true);
 });
 
 test('no precarga manifiestos de audio ni inventarios de idiomas al instalar', () => {
@@ -251,4 +260,43 @@ test('las muestras TTS temporales evitan todas las cachés offline de la aplicac
     assert.equal(fetchCalls.length, 4);
     assert.ok(fetchCalls.every(call => call.cache === 'no-store'),
         'las muestras deben consultarse online sin entrar en la caché HTTP del Service Worker');
+});
+
+
+test('los bloques curriculares se solicitan online y nunca entran en Cache Storage', async () => {
+    const handlers = {};
+    const fetchCalls = [];
+    const cacheOpens = [];
+    const sandbox = {
+        self: {
+            addEventListener: (name, handler) => { handlers[name] = handler; },
+            location: { origin: 'https://example.test' }
+        },
+        caches: { open: async name => { cacheOpens.push(name); throw new Error('curriculum must bypass Cache Storage'); } },
+        fetch: async (request, options) => {
+            fetchCalls.push({ url: request.url, cache: options && options.cache });
+            return new Response('curriculum block', { status: 200 });
+        },
+        Response, Request, Promise, URL
+    };
+    vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
+
+    for (const path of [
+        '/bahasa-studio/languages/pt-BR/curriculum/a1/index.js',
+        '/bahasa-studio/languages/de/curriculum/a1/units-01-03.js',
+        '/bahasa-studio/languages/en/curriculum/b2/manifest.js'
+    ]) {
+        const event = {
+            request: new Request('https://example.test' + path),
+            waitUntil: () => { throw new Error('curriculum requests must not extend a cache lifetime'); },
+            respondWith: promise => { event.responsePromise = promise; }
+        };
+        handlers.fetch(event);
+        const response = await event.responsePromise;
+        assert.equal(response.status, 200);
+    }
+
+    assert.equal(fetchCalls.length, 3);
+    assert.ok(fetchCalls.every(call => call.cache === 'no-store'));
+    assert.deepEqual(cacheOpens, []);
 });

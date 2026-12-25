@@ -149,10 +149,8 @@ test('German A1 U27 distinguishes einfach from its ticket-specific meaning',()=>
  assert.equal(entry.exEsp,'La tarea es sencilla.');
 });
 
-test('German A1 all eight curriculum blocks are included in the offline shell cache',()=>{
+test('German A1 curriculum blocks are loaded on demand, not precached',()=>{
  const registry=load('languages/de/curriculum/a1/index.js','GUARDI_CURRICULUM_MANIFESTS');
  const serviceWorker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
- for(const block of registry.de.A1.blocks){
-  assert.ok(serviceWorker.includes("'" + block.path + "'"),'missing offline asset: '+block.path);
- }
+ for(const block of registry.de.A1.blocks) assert.equal(serviceWorker.includes("'"+block.path+"'"),false,block.path+' must remain on-demand');
 });

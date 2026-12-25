@@ -96,7 +96,7 @@ test('no precarga currículos y conserva únicamente el cargador bajo demanda', 
 test('no precarga manifiestos de audio ni inventarios de idiomas al instalar', () => {
     const worker = loadInstallHandler(new Set());
     assert.equal(worker.assets.includes('./audio/manifest-multilingual.json'), false);
-    assert.equal(worker.assets.some(asset => /\\/audio\\/[^/]+\\/(?:manifest|metadata)\\.json$/.test(asset)), false);
+    assert.equal(worker.assets.some(asset => asset.includes('/audio/') && (asset.endsWith('/manifest.json') || asset.endsWith('/metadata.json'))), false);
     assert.ok(worker.assets.includes('./audio-engine.js'));
 });
 

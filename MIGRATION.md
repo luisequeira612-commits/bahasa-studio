@@ -147,3 +147,6 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 
 - PR #1350 fusionada como `32a65a65fb5fd7a2c5dd3cd718fea2ebdb8021b1` tras Regression (65 pasos), TypeScript y quality reports verdes en HEAD `5fe2a2edfd478d68c6827e0371a03a3314cda677`; extrajo claves de progreso y umbral de aprobación sin cambiar desbloqueos ni datos persistidos.
 - Siguiente extracción acotada: utilidades puras de agregación SRS (`normalizeSrsCount`, `earliestValidTimestamp` y actualización de la calidad más reciente), conservando la API pública de `AdaptiveLearning`.
+
+- PR #1351 fusionada como `a00afec937dc4fda8aa1c373a1ed3912c18e5541` tras Regression, TypeScript y Offline quality reports verdes en HEAD `73a6874e117a976ad320c66496d1c1e337ad5ce8`; las utilidades de agregación SRS se separaron sin cambiar la API de AdaptiveLearning.
+- Siguiente extracción acotada: normalización pura de registros diarios de actividad; conservar las claves `guardi_study_history_*`, versión de almacenamiento y retención de 30 días.

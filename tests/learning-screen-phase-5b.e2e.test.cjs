@@ -428,7 +428,7 @@ test('primary bottom navigation exposes four accessible touch targets at 360px',
     const buttons = navigation.locator('button.nav-btn');
     assert.equal(await navigation.getAttribute('aria-label'), 'Navegación principal');
     assert.equal(await buttons.count(), 4, 'main navigation should keep its four destinations');
-    assert.deepEqual((await buttons.allInnerTexts()).map(label => label.trim()), ['Aprender', 'Repasar', 'Tutor', 'Perfil']);
+    assert.deepEqual((await buttons.allInnerTexts()).map(label => label.trim()), ['Aprender', 'Repasar', 'Ayuda', 'Perfil']);
 
     const layout = await page.evaluate(() => {
       const nav = document.querySelector('nav.nav-bottom');
@@ -746,38 +746,31 @@ test('translation popups restore keyboard focus to their originating content', a
   }
 });
 
-test('Tutor and dictionary controls expose accessible names and announce new chat messages', async () => {
+test('study help provides local course and dictionary navigation without an AI chat', async () => {
   const { server, url } = await startServer();
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const page = await context.newPage();
+  const externalRequests = [];
+  page.on('request', request => {
+    if (/generativelanguage\.googleapis\.com/i.test(request.url())) externalRequests.push(request.url());
+  });
 
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof App !== 'undefined' && typeof DB !== 'undefined' && DB.db);
-
-    assert.equal(await page.locator('#chatInput').getAttribute('aria-label'), 'Escribe tu consulta al tutor');
-    assert.equal(await page.locator('#apiKeyInput').getAttribute('aria-label'), 'Clave opcional de Gemini API');
+    await page.locator('.nav-btn[data-nav-group="tutor"]').click();
+    assert.equal(await page.locator('#view-ai h1').innerText(), 'Ayuda de estudio');
+    assert.equal(await page.locator('#view-ai button').count(), 2);
+    assert.equal(await page.locator('#chatInput, #chatBox, #apiKeyInput').count(), 0);
+    await page.locator('#view-ai button').first().click();
+    await page.waitForFunction(() => document.getElementById('view-route').classList.contains('active'));
+    await page.locator('.nav-btn[data-nav-group="tutor"]').click();
+    await page.locator('#view-ai button').nth(1).click();
+    await page.waitForFunction(() => document.getElementById('view-dict').classList.contains('active'));
     assert.equal(await page.locator('#dictSearch').getAttribute('aria-label'), 'Buscar en el idioma del curso y en español');
-
-    const chatLog = page.locator('#chatBox');
-    assert.equal(await chatLog.getAttribute('role'), 'log');
-    assert.equal(await chatLog.getAttribute('aria-live'), 'polite');
-    assert.equal(await chatLog.getAttribute('aria-relevant'), 'additions text');
-    assert.equal(await chatLog.getAttribute('aria-label'), 'Conversación con el tutor');
-
-    await page.evaluate(async () => {
-      App.apiKey = '';
-      const input = document.getElementById('chatInput');
-      input.value = 'olá';
-      await App.sendAiMessage();
-    });
-    await page.waitForFunction(() => {
-      const messages = document.querySelectorAll('#chatBox .msg.ai');
-      return messages.length > 1 && messages[messages.length - 1].textContent.trim().length > 0;
-    });
-    assert.match(await chatLog.innerText(), /Modo Tutor Local/);
-    assert.ok((await chatLog.locator('.msg.ai').last().innerText()).trim().length > 0);
+    assert.match(await page.locator('#view-dict button').first().innerText(), /Ayuda/);
+    assert.deepEqual(externalRequests, []);
   } finally {
     await context.close();
     await browser.close();

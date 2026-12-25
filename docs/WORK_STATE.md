@@ -149,3 +149,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrajeron `unitLessonProgressKey` e `isUnitAssessmentPassed` a `unit-progress-utils.js`; se mantiene el umbral inclusivo del 80 %, el separador `::` y las reglas de desbloqueo existentes.
 - IndexedDB v1, progreso y backup JSON v3 permanecen intactos.
 - Siguiente unidad aislable: utilidades puras para agregar contadores y timestamps SRS, sin mover recomendaciones adaptativas ni acceso a IndexedDB.
+
+
+## 2026-12-25 — Modularización gradual: PR #1351
+
+- PR #1351 fusionada como `a00afec937dc4fda8aa1c373a1ed3912c18e5541` tras Regression, TypeScript y Offline quality reports verdes en HEAD exacto `73a6874e117a976ad320c66496d1c1e337ad5ce8`.
+- Se extrajeron `normalizeSrsCount`, `earliestValidTimestamp` y `updateLatestSrsQuality` a `srs-aggregation-utils.js`; `AdaptiveLearning` conserva su API pública y comportamiento.
+- No se modifican registros SRS persistidos, IndexedDB v1 ni backup JSON v3.
+- Siguiente unidad aislable: validación y normalización pura de registros diarios del historial de estudio; mantener claves, versión y retención actuales.

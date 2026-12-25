@@ -74,7 +74,7 @@ test('A2 U13-U15 review references resolve only to previously published A2 vocab
   for(const lesson of units[index].lessons) for(const id of lesson.reviewVocabIds) assert.ok(earlier.has(id),id);
  }
 });
-test('service worker does not precache A2 U13-U15 and German A1 with cache v3.8.186',()=>{
+test('service worker does not precache A2 U13-U15 and German A1 with cache v3.8.187',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/bahasa-studio-v3\.8.186/);
+ assert.match(source,/bahasa-studio-v3\.8.187/);
 });

@@ -55,7 +55,7 @@ function createEngine(options = {}) {
             speechSynthesis: options.noSynth ? null : synth,
             LanguageManager: {
                 getActiveLanguage: () => (options.language || { code: 'pt-BR' }).code,
-                getLanguage: () => ({ code: 'pt-BR', locale: 'pt-BR', name: 'portugués', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', voiceStatus: 'configured', testPhrase: 'bom dia', ...(options.language || {}) })
+                getLanguage: () => options.language ? ({ audioMode: 'recorded', audioFormat: 'mp3', ...options.language }) : ({ code: 'pt-BR', locale: 'pt-BR', name: 'portugués', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', voiceStatus: 'configured', testPhrase: 'bom dia' })
             }
         },
         document: {

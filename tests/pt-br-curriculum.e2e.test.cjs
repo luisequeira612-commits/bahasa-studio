@@ -23,7 +23,7 @@ function startServer(){
  return new Promise(resolve=>server.listen(0,'127.0.0.1',()=>resolve(server)));
 }
 
-test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, aislando el progreso pt-BR del inglés', {timeout:120000}, async()=>{
+test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 online, aislando el progreso pt-BR del inglés', {timeout:120000}, async()=>{
  const server=await startServer();
  const address=server.address();
  const browser=await chromium.launch({headless:true});
@@ -38,55 +38,12 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
   });
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
-  const cacheReady=await page.evaluate(async()=>{
-   const cache=await caches.open('bahasa-studio-v3.8.183');
-   return Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/index.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-01-06.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-13-18.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-19-21.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a1/units-22-24.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/index.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-01-03.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-04-06.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-07-09.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-10-12.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-13-15.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-16-18.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-19-21.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-22-24.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-25-27.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-28-30.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/a2/units-28-30.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/index.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-01-03.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-04-06.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-07-09.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-10-12.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-13-15.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-16-18.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-19-21.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-22-24.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-25-27.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-28-30.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-31-33.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b1/units-34-36.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/index.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-01-03.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-04-06.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-07-09.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-10-12.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-13-15.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-16-18.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-19-21.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-22-24.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-25-27.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-28-30.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-31-33.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-34-36.js',location.href).href)) &&
-     Boolean(await cache.match(new URL('/languages/pt-BR/curriculum/b2/units-37-40.js',location.href).href))
+  const hasNoCurriculumPrecache=await page.evaluate(async()=>{
+   const cache=await caches.open('bahasa-studio-v3.8.184');
+   const requests=await cache.keys();
+   return requests.every(request=>!request.url.includes('/languages/') || !request.url.includes('/curriculum/'));
   });
-  assert.equal(cacheReady,true,'manifest and curriculum block must be in the app-shell cache');
-  await context.setOffline(true);
+  assert.equal(hasNoCurriculumPrecache,true,'curriculum manifests and blocks must not be precached');
   const result=await page.evaluate(async()=>{
    const [curriculum,a2,b1,b2]=await Promise.all(['A1','A2','B1','B2'].map(level=>CurriculumLoader.load('pt-BR',level)));
    const u3=curriculum.units[2];
@@ -140,19 +97,7 @@ test('Playwright: carga A1 U1-U24, A2 U1-U30, B1 U1-U36 y B2 U1-U40 offline, ais
 });
 
 
-function englishCurriculumAssets(){
- const levels=['a1','a2','b1','b2'];
- return levels.flatMap(level=>{
-  const relativeManifest='languages/en/curriculum/'+level+'/index.js';
-  const source=fs.readFileSync(path.join(root,relativeManifest),'utf8');
-  const blocks=Array.from(source.matchAll(/path\s*:\s*'([^']+)'/g),match=>match[1]);
-  return ['./'+relativeManifest,...blocks];
- });
-}
-
-test('Playwright: instala desde cero y carga todo el currículo inglés A1-B2 sin conexión', {timeout:180000}, async()=>{
- const expectedAssets=englishCurriculumAssets();
- assert.equal(expectedAssets.length,51,'los cuatro manifiestos y todos sus bloques deben estar inventariados');
+test('Playwright: instala desde cero y carga el currículo inglés A1-B2 bajo demanda', {timeout:180000}, async()=>{
  const server=await startServer();
  const address=server.address();
  const browser=await chromium.launch({headless:true});
@@ -167,17 +112,11 @@ test('Playwright: instala desde cero y carga todo el currículo inglés A1-B2 si
   });
   await page.reload();
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
-  const missing=await page.evaluate(async assets=>{
-   const cache=await caches.open('bahasa-studio-v3.8.183');
-   const missing=[];
-   for(const asset of assets){
-    const cached=await cache.match(new URL(asset,location.origin+'/').href);
-    if(!cached) missing.push(asset);
-   }
-   return missing;
-  },expectedAssets);
-  assert.deepEqual(missing,[],'la instalación limpia debe precargar cada manifiesto y bloque inglés');
-  await context.setOffline(true);
+  const noCurriculumPrecache=await page.evaluate(async()=>{
+   const cache=await caches.open('bahasa-studio-v3.8.184');
+   return (await cache.keys()).every(request=>!request.url.includes('/curriculum/'));
+  });
+  assert.equal(noCurriculumPrecache,true,'curriculum content must load on demand');
   const loaded=await page.evaluate(async()=>{
    const levels=['A1','A2','B1','B2'];
    return Promise.all(levels.map(async level=>{

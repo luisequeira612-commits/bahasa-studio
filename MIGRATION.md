@@ -38,7 +38,7 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 - [x] Definir estados de carga, error, timeout y reintento para cursos y recursos.
 - [x] Confirmar que currículos estáticos se cargan bajo demanda desde el hosting actual.
 - [x] Evitar que los bloques curriculares formen parte del precache del Service Worker.
-- [x] Añadir pruebas para fallo de red, error HTTP y recuperación sin tocar progreso.
+- [x] Añadir pruebas para red lenta/timeout, desconexión, error HTTP y recuperación sin tocar progreso.
 - [x] Mantener mensajes claros cuando no haya conexión.
 **Aceptación:** cursos publicados se cargan online y los fallos de red no corrompen el progreso.
 

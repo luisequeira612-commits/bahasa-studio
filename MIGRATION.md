@@ -54,7 +54,9 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 **Aceptación:** sin llamadas ni dependencias de IA en el runtime; ayuda local honesta y probada; estudiar no requiere IA ni cuentas externas.
 
 ### Fase 3 — retirar el requisito offline
-- [ ] Reducir la precarga del shell del Service Worker y revisar la caché de audio por idioma.
+- [x] Retirar el manifiesto multilingüe de 3,56 MB del precache y del arranque; resolver clips por hash y formato determinista configurado por idioma.
+- [x] Solicitar el inventario SHA-256 solo al reproducir el primer clip del idioma y conservar la verificación antes de cachear audio.
+- [ ] Reducir otros recursos del shell del Service Worker y revisar límites/expiración de cachés.
 - [x] Retirar la gestión de descargas manuales de audio, su interfaz y módulo; conservar clips y cachés oportunistas usadas por la reproducción.
 - Mantener únicamente caché acotada para rendimiento/actualización si aporta valor medible.
 - No borrar IndexedDB ni backups.
@@ -124,3 +126,4 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Dirección tecnológica: TypeScript para lógica/interfaz compartida, Kotlin para integración Android y Rust solo si las mediciones justifican un componente aislado.
 - 2026-12-25 — Aprobado y ejecutado en la fase 2B: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión.
 - 2026-12-25 — Fase 3A: retirar la descarga manual de audio sin borrar clips, créditos, motor TTS ni cachés de reproducción.
+- 2026-12-25 — Fase 3B: retirar la carga global del manifiesto de audio; reproducir con formato por idioma y cargar hashes bajo demanda.

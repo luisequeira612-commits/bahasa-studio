@@ -81,6 +81,7 @@ test('Brazilian Portuguese declares recorded Piper audio and a validated pt-PT f
     const portuguese = manager.getLanguage('pt-BR');
     assert.equal(portuguese.audioPolicy, 'recorded');
     assert.equal(portuguese.audioMode, 'recorded');
+    assert.equal(portuguese.audioFormat, 'mp3');
     assert.equal(portuguese.voiceStatus, 'configured');
     assert.deepEqual(Array.from(portuguese.voiceFallbackLocales), ['pt-PT']);
     assert.equal(portuguese.testPhrase, 'olá');
@@ -90,5 +91,9 @@ test('Brazilian Portuguese declares recorded Piper audio and a validated pt-PT f
         voiceFallbackLocales: ['../id']
     });
     assert.ok(invalid.errors.includes('audioMode_invalid'));
+    const missingFormat = manager.validateLanguageConfig({ ...portuguese, audioFormat: undefined });
+    assert.ok(missingFormat.errors.includes('audioFormat_required'));
+    const invalidFormat = manager.validateLanguageConfig({ ...portuguese, audioFormat: 'wav' });
+    assert.ok(invalidFormat.errors.includes('audioFormat_invalid'));
     assert.ok(invalid.errors.includes('voiceFallbackLocales_invalid'));
 });

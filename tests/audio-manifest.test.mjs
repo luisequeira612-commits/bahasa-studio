@@ -33,6 +33,11 @@ test('multilingual exporter contains only retained curricula and is deterministi
     assert.ok(entries.every(entry => entry.language && entry.locale && entry.text && entry.file));
     assert.ok(detailedEntries.every(entry => entry.sources.length > 0 && entry.levels.length > 0));
     assert.ok(entries.every(entry => entry.file.startsWith('./audio/' + entry.language + '/')));
+    const recordedFormats = { 'pt-BR': 'mp3', it: 'opus', fr: 'opus', de: 'opus' };
+    for (const entry of entries.filter(item => Object.prototype.hasOwnProperty.call(recordedFormats, item.language))) {
+      assert.equal(path.extname(entry.file), '.' + recordedFormats[entry.language], entry.language + ':' + entry.id);
+      assert.equal(path.basename(entry.file), entry.id + '.' + recordedFormats[entry.language], entry.language + ':' + entry.id);
+    }
     assert.ok(entries.every(entry => !entry.language.includes('id')));
     assert.equal(new Set(entries.map(entry => entry.language + ':' + entry.id)).size, entries.length);
     const published = JSON.parse(await readFile(path.join(root, 'audio', 'manifest-multilingual.json'), 'utf8')).entries;

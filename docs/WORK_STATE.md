@@ -1,5 +1,12 @@
 # Guardi — estado de trabajo
-Actualizado: 22 dic 2026.\n\n## 2026-12-22 — Publicación completa de alemán A1\n\n- Decisión aprobada: publicar las 35 unidades A1 en una sola entrega, conservando `verification.status: not_checked` como metadato interno. La publicación no se presenta como certificación lingüística/MCER.\n- El manifiesto expone U1–U35 y el Service Worker precarga los ocho bloques curriculares, incluido el bloque U21–U35 existente. Caché actualizado a `bahasa-studio-v3.8.183`.\n- Se conservan los 1.028 audios Opus y sus hashes ya verificados; no se regeneran ni modifican. A2–B2 siguen ocultos. No se cambia IndexedDB, backups ni progreso.\n- La publicación queda sujeta a CI y despliegue de esta PR.
+Actualizado: 22 dic 2026.
+
+## 2026-12-22 — Publicación completa de alemán A1
+
+- Decisión aprobada: publicar las 35 unidades A1 en una sola entrega, conservando `verification.status: not_checked` como metadato interno. La publicación no se presenta como certificación lingüística/MCER.
+- El manifiesto expone U1–U35 y el Service Worker precarga los ocho bloques curriculares, incluido el bloque U21–U35 existente. Caché actualizado a `bahasa-studio-v3.8.183`.
+- Se conservan los 1.028 audios Opus y sus hashes ya verificados; no se regeneran ni modifican. A2–B2 siguen ocultos. No se cambia IndexedDB, backups ni progreso.
+- La publicación queda sujeta a CI y despliegue de esta PR.
 
 ## 2026-12-21 — Audio alemán A1 completado; publicación inicial por etapas
 
@@ -56,3 +63,21 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 
 ## Histórico supersedido
 Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indonesio quedan cerradas por la decisión de retirada del 11 dic 2026. No reanudar esos planes.
+
+## 2026-12-25 — Decisión online-first aprobada
+
+- El propietario aprobó retirar el requisito de estudio completamente offline. La arquitectura objetivo requerirá conexión para cargar cursos y contenido; no se planifican descargas masivas ni soporte garantizado de lecciones offline.
+- Se conserva IndexedDB v1 para progreso/historial/preferencias y se preserva el backup JSON v3. No borrar progreso ni confundir datos persistentes con caché regenerable.
+- No se aprueban por ahora cuentas, backend ni sincronización multidispositivo.
+- La app publicada sigue siendo PWA y el Service Worker actual conserva precargas/cachés offline: la decisión está documentada, no implementada todavía.
+- Se añadieron docs/ARCHITECTURE.md y MIGRATION.md con arquitectura objetivo y fases.
+- Próximo paso: auditoría de consumidores de Service Worker, cachés de audio, IndexedDB y pruebas offline antes de cualquier cambio de runtime.
+
+
+## 2026-12-25 — Fase 1: auditoría online-first
+
+- Auditoría estática completada en `docs/ONLINE_FIRST_AUDIT.md`.
+- Se identificaron precarga masiva del Service Worker, cachés de audio por idioma, descargas manuales mediante `offline-audio-manager.js`, carga curricular dinámica, IndexedDB `BahasaStudio3DB` v1 y backups JSON v3.
+- Conclusión: retirar precarga y descargas offline por etapas; conservar IndexedDB, progreso, preferencias y backups. No retirar todavía Service Worker ni caché de audio hasta decidir PWA y estrategia TTS.
+- No se modificó runtime ni se ejecutaron pruebas locales en esta auditoría.
+- Próximo paso: Fase 2, contrato de carga online y pruebas de red lenta/fallo/reintento.

@@ -94,6 +94,7 @@ test('malformed storage is ignored and storage failures never interrupt study ac
     assert.equal(api.getRecentDays(1, day)[0].xp, 5);
 
     const sandbox = { window: { get localStorage() { throw new Error('blocked'); } }, Date, Map, JSON, Number, String, Math };
+    vm.runInNewContext(recordsSource, sandbox);
     vm.runInNewContext(source, sandbox);
     assert.equal(sandbox.window.StudyHistory.record('points', 5, day), false);
     assert.equal(sandbox.window.StudyHistory.getRecentDays(1, day)[0].xp, 0);

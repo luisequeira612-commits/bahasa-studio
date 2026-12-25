@@ -5,14 +5,12 @@ window.AudioEngine = {
     selectedVoice: null,
     voicePreference: 'auto',
     currentAudio: null,
-    audioManifest: new Map(),
-    audioManifestLoaded: false,
     rate: 1,
     getLanguageConfig() {
         const manager = window.LanguageManager;
         const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/' };
+        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3' };
     },
     matchesActiveLanguage(voice) {
         const language = this.getLanguageConfig();
@@ -33,25 +31,6 @@ window.AudioEngine = {
     },
     voiceKey(voice) {
         return voice.voiceURI || (String(voice.lang || '') + ':' + String(voice.name || ''));
-    },
-    async loadAudioManifest() {
-        try {
-            const response = await fetch('./audio/manifest-multilingual.json', { cache: 'no-cache' });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            const manifest = await response.json();
-            this.audioManifest = new Map();
-            (manifest.entries || []).forEach(entry => {
-                if (entry && entry.language && entry.text && entry.file) {
-                    this.audioManifest.set(entry.language + ':' + this.hashText(entry.text), entry);
-                }
-            });
-            this.audioManifestLoaded = true;
-            this.updateVoiceStatus();
-        } catch (error) {
-            this.audioManifestLoaded = false;
-            this.updateVoiceStatus();
-            console.warn('No se pudo cargar la biblioteca de audio Piper:', error);
-        }
     },
     hashText(text) {
         const normalized = String(text ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -139,12 +118,10 @@ window.AudioEngine = {
                 : 'No hay una voz compatible para ' + languageName + '. Activa una voz ' + locales + ' en el dispositivo.';
             return;
         }
-        const manifestPrefix = String(language.code || '') + ':';
-        const hasManifestAudio = this.audioManifestLoaded &&
-            Array.from(this.audioManifest.keys()).some(key => key.startsWith(manifestPrefix));
-        if (language.voiceStatus === 'configured' || hasManifestAudio) {
+        const hasRecordedAudio = language.audioMode === 'recorded' && ['mp3', 'opus'].includes(String(language.audioFormat || '').toLowerCase());
+        if (hasRecordedAudio) {
             const active = this.selectedVoice || this.activeLanguageVoice;
-            status.textContent = 'La app incluye grabaciones Piper para ' + languageName +
+            status.textContent = 'La app incluye grabaciones para ' + languageName +
                 '. Voz del dispositivo disponible como respaldo' + (active ? ': ' + active.name : '') + '.';
         } else {
             status.textContent = 'Si falta una grabación, el navegador intentará reproducir la frase en ' +
@@ -213,7 +190,6 @@ window.AudioEngine = {
     init() {
         this.refreshVoices();
         this.observeCourseLabels();
-        this.loadAudioManifest();
         if (this.synth && this.synth.onvoiceschanged !== undefined) {
             this.synth.onvoiceschanged = () => this.refreshVoices();
         }
@@ -249,11 +225,11 @@ window.AudioEngine = {
         const id = this.hashText(text);
         if (!id) return false;
         const language = this.getLanguageConfig();
-        const manifestEntry = this.audioManifest.get(language.code + ':' + id);
-        const audioPath = manifestEntry ? manifestEntry.file : null;
-        if (!audioPath && this.audioManifestLoaded) return false;
+        const format = String(language.audioFormat || '').toLowerCase();
+        if (!language.audioPath || !['mp3', 'opus'].includes(format)) return false;
+        const audioPath = language.audioPath + id + '.' + format;
         this.stopCurrentAudio();
-        const audio = new Audio(audioPath || (language.audioPath + id + '.mp3'));
+        const audio = new Audio(audioPath);
         audio.preload = 'auto';
         audio.playbackRate = this.rate;
         this.currentAudio = audio;
@@ -292,10 +268,6 @@ window.AudioEngine = {
         if (!value) return false;
         this.updateVoiceStatus();
         if (this.getLanguageConfig().audioMode === 'speechSynthesis') return this.speakWithDeviceVoice(value);
-        // Before the manifest is ready, keep the deterministic per-language
-        // MP3 path as a fast path. Once loaded, the manifest is authoritative:
-        // a missing entry falls back to the device voice instead of probing a
-        // possibly nonexistent file.
         if (this.playRecorded(value)) return true;
         return this.speakWithDeviceVoice(value);
     },
@@ -310,7 +282,7 @@ window.AudioEngine = {
         this.refreshVoices();
         if (status) status.textContent = language.audioMode === 'speechSynthesis'
             ? 'Probando la voz del dispositivo para ' + String(language.name || language.code).toLowerCase() + '.'
-            : 'Probando una grabación Piper incluida. No necesitas instalar una voz.';
+            : 'Probando una grabación incluida. No necesitas instalar una voz.';
         return this.speak(phrase);
     }
 };

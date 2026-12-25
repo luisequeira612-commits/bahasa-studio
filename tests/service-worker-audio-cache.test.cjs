@@ -165,6 +165,26 @@ test('la activación elimina solo las cachés de audio de idiomas retirados', as
     assert.equal(worker.claimCalls, 1);
 });
 
+test('no recorta una caché legacy mientras conserve clips sin hash verificable', async () => {
+    const hashes = {};
+    const entries = [];
+    for (let index = 0; index < 101; index++) {
+        const id = index.toString(16).padStart(12, '0');
+        const bytes = 'legacy clip ' + index;
+        entries.push([audioUrl(id), new Response(bytes, { status: 200 })]);
+        if (index < 100) hashes[id] = hash(bytes);
+    }
+    const audioCache = new MemoryCache(entries);
+    const worker = createWorker(new Map([
+        [CURRENT_CACHE_NAME, new MemoryCache()],
+        ['guardi-audio-v2-pt-BR', audioCache]
+    ]), undefined, hashes);
+    let activation;
+    worker.handlers.activate({ waitUntil: promise => { activation = promise; } });
+    await activation;
+    assert.equal((await audioCache.keys()).length, 101);
+});
+
 test('migra MP3 completos de todas las cachés antiguas antes de borrarlas', async () => {
     const firstId = '0123456789ab';
     const secondId = 'abcdef012345';

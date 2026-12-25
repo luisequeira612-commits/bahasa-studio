@@ -214,6 +214,7 @@ jobs:
             current-unit-jump-view.js
             written-response.js
             srs-records.js
+            exercise-shuffle.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

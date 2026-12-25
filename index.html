@@ -545,6 +545,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./navigation-pills-view.js"></script>
     <script src="./written-response.js"></script>
     <script src="./srs-records.js"></script>
+    <script src="./exercise-shuffle.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -728,28 +729,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             });
         }
 
-        function shuffleArray(items, random = Math.random) {
-            const shuffled = Array.from(items || []);
-            for (let index = shuffled.length - 1; index > 0; index--) {
-                const swapIndex = Math.floor(random() * (index + 1));
-                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-            }
-            return shuffled;
-        }
-
-        function shuffleOrderWords(words, correctOrder, random = Math.random) {
-            const shuffled = shuffleArray(words, random);
-            const expected = Array.isArray(correctOrder) ? correctOrder : words;
-            if (shuffled.length > 1 && shuffled.length === expected.length &&
-                shuffled.every((word, index) => word === expected[index])) {
-                const swapIndex = shuffled.findIndex((word, index) => index > 0 && word !== shuffled[0]);
-                if (swapIndex > 0) {
-                    [shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]];
-                }
-            }
-            return shuffled;
-        }
-
         function buildUnitLessons(unit) {
             if (!unit || !Array.isArray(unit.vocab) ||
                 (!unit.vocab.length && !(Array.isArray(unit.lessons) && unit.lessons.length))) return [];
@@ -775,7 +754,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const target = entry.vocabulary.text, translation = entry.vocabulary.translation;
                 if (index % 2 === 0) {
                     const meanings = [...new Set(adapted.map(item => item.vocabulary.translation).filter(value => value !== translation))].slice(0, 3);
-                    const options = shuffleArray([translation, ...meanings]);
+                    const options = ExerciseShuffle.shuffleArray([translation, ...meanings]);
                     return { vocabId: entry.word.id, type: 'mc', generated: true,
                         prompt: '¿Qué significa «' + target + '»?', options, answer: options.indexOf(translation),
                         explanation: '«' + target + '» significa «' + translation + '».' };
@@ -1454,7 +1433,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                         </div>
                     `;
                 } else if (ex.type === 'order') {
-                    const shuffled = shuffleOrderWords(ex.words, ex.correctOrder);
+                    const shuffled = ExerciseShuffle.shuffleOrderWords(ex.words, ex.correctOrder);
                     container.innerHTML = `
                         <div>
                             <h3>${App.escapeHtml(ex.prompt)}</h3>
@@ -1468,8 +1447,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                         </div>
                     `;
                 } else if (ex.type === 'match') {
-                    const targetOptions = shuffleArray(ex.pairs.map((pair, index) => ({ label: pair.target, index })));
-                    const espOptions = shuffleArray(ex.pairs.map((pair, index) => ({ label: pair.translation, index })));
+                    const targetOptions = ExerciseShuffle.shuffleArray(ex.pairs.map((pair, index) => ({ label: pair.target, index })));
+                    const espOptions = ExerciseShuffle.shuffleArray(ex.pairs.map((pair, index) => ({ label: pair.translation, index })));
                     container.innerHTML = `
                         <div class="matching-exercise">
                             <h3>${App.escapeHtml(ex.prompt)}</h3>

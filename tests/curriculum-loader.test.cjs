@@ -470,3 +470,41 @@ test('identifies an offline failure and recovers after the connection returns', 
     assert.equal(curriculum.id, 'pt-BR-A1');
     assert.equal(attempts, 2);
 });
+
+test('failed online curriculum loads leave local progress storage untouched', async () => {
+    let localStorageReads = 0;
+    let localStorageWrites = 0;
+    let indexedDbWrites = 0;
+    const savedProgress = '{"version":1,"completed":["ptbr_a1_u1"]}';
+    const window = {
+        navigator: { onLine: false },
+        localStorage: {
+            getItem() { localStorageReads += 1; return savedProgress; },
+            setItem() { localStorageWrites += 1; }
+        },
+        indexedDB: {
+            open() {
+                indexedDbWrites += 1;
+                throw new Error('Curriculum loading must not open progress storage');
+            }
+        },
+        LanguageManager: {
+            getLanguage(code) {
+                return code === 'pt-BR' ? { curriculum: { A1: './languages/pt-BR/curriculum-a1.js' } } : null;
+            },
+            isAvailable(code) { return code === 'pt-BR'; }
+        },
+        document: {
+            createElement() { return {}; },
+            head: { appendChild(script) { script.onerror(); } }
+        }
+    };
+    const sandbox = { window, Object, Map, Promise, Error, String };
+    vm.runInNewContext(loaderSource, sandbox);
+
+    await assert.rejects(window.CurriculumLoader.load('pt-BR', 'A1'), /No hay conexión a Internet/);
+    assert.equal(localStorageReads, 0);
+    assert.equal(localStorageWrites, 0);
+    assert.equal(indexedDbWrites, 0);
+    assert.equal(savedProgress, '{"version":1,"completed":["ptbr_a1_u1"]}');
+});

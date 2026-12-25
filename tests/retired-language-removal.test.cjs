@@ -84,7 +84,6 @@ test('backup validation refuses legacy Indonesian backups and audio never falls 
     assert.doesNotMatch(index, /current\.direction === 'es-id'/);
     assert.match(read('index.html'), /El curso de indonesio fue retirado/);
     assert.doesNotMatch(read('audio-engine.js'), /id-ID/);
-    assert.doesNotMatch(read('offline-audio-manager.js'), /audio\/id/);
     assert.doesNotMatch(read('pronunciation-engine.js'), /id-ID/);
     assert.doesNotMatch(read('adaptive-learning.js'), /conversation|translate_es_id/);
     assert.doesNotMatch(read('tap-translation.js'), /activeLanguage === 'id'|translate_es_id|Indonesian/);

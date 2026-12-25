@@ -81,3 +81,24 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Conclusión: retirar precarga y descargas offline por etapas; conservar IndexedDB, progreso, preferencias y backups. No retirar todavía Service Worker ni caché de audio hasta decidir PWA y estrategia TTS.
 - No se modificó runtime ni se ejecutaron pruebas locales en esta auditoría.
 - Próximo paso: Fase 2, contrato de carga online y pruebas de red lenta/fallo/reintento.
+
+## 2026-12-25 — Fase 2: contrato de carga online
+
+- PR #1334 fusionada: los currículos publicados se resuelven desde `curriculum-loader.js` bajo demanda y se validan los bloques solicitados.
+- PR #1335 fusionada: los fallos de carga online no leen ni escriben IndexedDB/localStorage y no alteran el progreso.
+- Se mantiene IndexedDB `BahasaStudio3DB` v1 y el backup JSON v3. Los bloques curriculares no forman parte del precache del Service Worker.
+- CI de la PR #1335 quedó verde en el HEAD exacto antes de fusionar.
+
+## 2026-12-25 — Fase 2B: retirar Gemini del runtime
+
+- PR #1337 fusionada como `8ce3ef0c3c7f405cbff5e35e4892e741676bd08d`; Regression #8453 y TypeScript #4571 pasaron en el HEAD exacto.
+- Se retiraron el cliente Gemini, su endpoint, la interfaz de clave y el chat sin respuestas locales útiles.
+- La pantalla se sustituyó por Ayuda de estudio con accesos al curso y al diccionario.
+- En el arranque se elimina únicamente `settings/geminiApiKey`; el resto de ajustes, progreso, IndexedDB v1 y JSON v3 se conservan.
+
+## 2026-12-25 — Fase 3A: retirar descargas manuales de audio
+
+- La fase elimina la interfaz de preparación offline, `offline-audio-manager.js` y sus pruebas exclusivas.
+- Se conservan los archivos de audio, las atribuciones, el motor de reproducción, speechSynthesis y las cachés del Service Worker usadas por clips solicitados durante la reproducción.
+- Las cachés existentes no se borran porque comparten el espacio que usa el Service Worker para el almacenamiento oportunista de audio.
+- Próximo paso: reducir la precarga del shell y revisar el manifiesto multilingüe de audio (3,56 MB), que actualmente se carga desde `audio-engine.js`.

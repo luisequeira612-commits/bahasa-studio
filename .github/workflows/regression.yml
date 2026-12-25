@@ -63,8 +63,8 @@ jobs:
         run: node --test tests/audio-engine.test.cjs
       - name: Run multilingual audio manifest export tests
         run: node --test tests/audio-manifest.test.mjs
-      - name: Run offline audio preparation tests
-        run: node --test tests/offline-audio-manager.test.cjs
+      - name: Run online-first audio delivery boundary tests
+        run: node --test tests/online-audio-delivery.test.cjs
       - name: Check configurable Kokoro/Piper generator syntax
         run: python -m py_compile tools/generar_audio.py
       - name: Test bounded multilingual audio generation batches
@@ -217,7 +217,6 @@ jobs:
             progress-namespace.js
             adaptive-learning.js
             audio-engine.js
-            offline-audio-manager.js
             pronunciation-engine.js
             writing-practice.js
             styles.css

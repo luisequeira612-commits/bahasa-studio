@@ -14,10 +14,10 @@ La eliminación de la descarga manual de audio y de la precarga masiva de currí
 
 | Área | Archivos / puntos de entrada | Comportamiento observado | Tratamiento |
 |---|---|---|---|
-| App shell y currículos | `service-worker.js`, constante `ASSETS`, listener `install` | Instala una caché de aplicación con `cache.add` para una lista extensa que incluye HTML, JS, CSS, imágenes y archivos curriculares de varios idiomas/niveles. | Eliminar precarga masiva de currículos y recursos no esenciales. Mantener solo lo que se justifique para instalación/actualización PWA, o retirar SW tras decidir el futuro de la PWA. |
+| App shell y currículos | `service-worker.js`, constante `ASSETS`, listener `install` | Mantiene una caché del shell y módulos de la aplicación; los archivos curriculares no forman parte de `ASSETS` y se solicitan por bloques mediante `curriculum-loader.js`. También precarga el manifiesto de audio multilingüe y los inventarios de voz. | Conservar solo recursos esenciales para instalación/actualización. Revisar por separado la precarga del manifiesto de audio (3,56 MB) y su carga al iniciar; no volver a incluir bloques curriculares. |
 | Fallback de navegación | `service-worker.js`, listener `fetch` | Ante fallo de red, la navegación puede responder con `index.html` desde la caché. Los recursos generales se guardan en la caché de aplicación. | Dejar de prometer navegación/estudio offline. Si permanece SW, definir claramente si será solo de actualización o si habrá caché técnica mínima. |
-| Audio en Cache API | `service-worker.js`, `AUDIO_CACHE_NAME`, funciones de migración/validación y listener `fetch` | Crea cachés separadas por idioma; busca copias antiguas; valida SHA-256 cuando hay inventario; almacena clips MP3/Opus recibidos por red y soporta rangos de bytes. | No borrar inmediatamente. Retirar la escritura/lectura de caché de audio cuando el motor TTS elegido y la reproducción de clips tengan una estrategia aprobada. |
-| Descarga manual de audio | `offline-audio-manager.js`; interfaz en `index.html` alrededor de `#offlineAudioPreparation` | Descarga por nivel o biblioteca completa, verifica SHA-256, informa espacio, permite cancelar/reintentar y escribe en Cache Storage por idioma. | Retirar interfaz, inicialización y módulo después de confirmar que no hay otros consumidores. Mantener pruebas de integridad solo si siguen aplicando a clips remotos. |
+| Audio en Cache API | `service-worker.js`, `AUDIO_CACHE_NAME`, funciones de migración/validación y listener `fetch` | Crea cachés separadas por idioma; valida SHA-256 cuando hay inventario; almacena clips MP3/Opus al solicitarlos durante la reproducción y soporta rangos de bytes. | Conservar temporalmente como caché técnica de reproducción. No confundirla con una descarga manual de toda la biblioteca; revisar su tamaño y política en una subfase posterior. |
+| Descarga manual de audio | Antes: `offline-audio-manager.js` e interfaz `#offlineAudioPreparation` | La descarga manual por nivel o biblioteca completa se retiró en la fase 3A. El módulo y sus controles ya no se cargan; los clips y sus créditos permanecen. | Retirada. No se borran audios ni las cachés existentes, porque el Service Worker sigue usando esas cachés para la reproducción solicitada. |
 | Audio de lecciones | `audio-engine.js`, `pronunciation-engine.js`, inventarios `audio/*/manifest.json` y `metadata.json` | La interfaz ofrece voz del dispositivo como opción; el proyecto conserva clips generados y motores de respaldo. | Auditar por separado. No borrar los archivos ni atribuciones de voz en esta fase. La decisión de sustituir Kokoro/Piper por TTS del sistema pertenece a la fase Android/TTS y requiere cobertura por idioma. |
 | Carga curricular | `curriculum-loader.js` | Carga manifiestos y bloques curriculares como scripts dinámicos mediante `script.src`; conserva promesas de carga en un Map y elimina entradas fallidas para permitir reintentos. | Conservar. Mejorar estados de carga, error de red y reintento. No descargar todo el currículo por adelantado. El mensaje de error de carga actual menciona “incluso sin conexión” y debe revisarse para la UX online-first. |
 | Progreso y SRS | `index.html`, objeto `DB`; `progress-namespace.js` | IndexedDB `BahasaStudio3DB`, versión 1, con stores `progress`, `srs` y `settings`; claves separadas por idioma para progreso/SRS y ciertos ajustes. | Conservar íntegramente. No es caché offline; es persistencia de datos del usuario. No cambiar nombre, versión ni stores en la retirada del modo offline. |
@@ -38,7 +38,7 @@ La eliminación de la descarga manual de audio y de la precarga masiva de currí
 
 1. Añadir pruebas de persistencia y de carga online con fallos/reintentos antes de tocar el Service Worker.
 2. Desactivar primero la precarga de todos los currículos; cargar únicamente los bloques solicitados por `curriculum-loader.js`.
-3. Retirar los controles de descarga manual y el administrador de audio offline cuando el nuevo motor de audio esté validado.
+3. [x] Retirar los controles de descarga manual y el administrador de audio offline; conservar el motor y los clips existentes.
 4. Elegir explícitamente si el audio de contenido se servirá como clip remoto bajo demanda o si Android TTS cubrirá ese idioma; no mezclar una eliminación de caché con una sustitución de voz sin pruebas.
 5. Reducir el Service Worker a una política pequeña y acotada o retirarlo tras decidir el soporte PWA. Probar actualización de versión y navegación.
 6. Mantener IndexedDB v1, las preferencias y las copias JSON v3 sin cambios durante estas tareas.
@@ -55,3 +55,10 @@ La eliminación de la descarga manual de audio y de la precarga masiva de currí
 ## Conclusión de fase
 
 La fase 1 queda completada como auditoría estática. No se cambió código de ejecución. La siguiente fase debe definir y probar el contrato de carga online (estados, timeout, error y reintento) antes de retirar precargas o cachés.
+
+## Actualización — fase 3A
+
+- Se retiró la descarga manual de audio, su módulo y las pruebas que dependían exclusivamente de ese administrador.
+- El motor de reproducción, los clips pregenerados, sus atribuciones, la voz del dispositivo y las cachés oportunistas del Service Worker se conservan.
+- Las cachés `guardi-audio-v2-*` no se eliminan en esta fase: el Service Worker las utiliza para clips reproducidos bajo demanda. No se ha medido su ocupación real en un dispositivo.
+- La siguiente reducción pendiente es revisar la precarga del manifiesto multilingüe y el tamaño/alcance de la caché del shell, sin retirar todavía la PWA.

@@ -1,6 +1,6 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.184';
+const CACHE_NAME = 'bahasa-studio-v3.8.185';
 // Force a worker update after the temporary TTS sample cache bypass; install refreshes this cache with cache: 'reload'.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
@@ -24,7 +24,7 @@ function audioLanguageFromRequest(request) {
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './audio/manifest-multilingual.json', './offline-audio-manager.js', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './study-history.js', './study-history-view.js', './study-language-sheet.js', './learning-level-sheet.js', './adaptive-recommendation-view.js', './study-dashboard-view.js', './dictionary-view.js', './navigation-pills-view.js', './current-unit-jump-view.js', './study-activity.js', './language-manager.js', './curriculum-loader.js', './progress-namespace.js', './adaptive-learning.js', './styles.css', './audio-engine.js', './audio/manifest-multilingual.json', './pronunciation-engine.js', './tap-translation.js', './course-route-view.js', './word-meaning-popup.js', './writing-practice.js', './apple-touch-icon.png', './icon-192.png', './icon-512-any.png', './icon-512-maskable.png', './assets/guardi/guardi-normal.svg', './assets/guardi/guardi-feliz.svg', './assets/guardi/guardi-triste.svg', './assets/guardi/guardi-celebrando.svg', './assets/guardi/guardi-pensando.svg', './assets/guardi/guardi-mark.svg', './assets/guardi/guardi-icon.svg'];
 
 const inFlightAudioFetches = new Map();
 
@@ -363,12 +363,6 @@ self.addEventListener('fetch', (e) => {
     }
     const audioLanguage = audioLanguageFromRequest(req);
     const audioRequest = audioLanguage !== null;
-    // The offline preparation manager verifies SHA-256 before writing a new clip.
-    // Let its explicit fetch reach the network without the normal background cache write.
-    if (audioRequest && req.headers.get('x-offline-audio-preparation') === '1') {
-        e.respondWith(fetch(withoutRangeHeader(req), { cache: 'no-store' }));
-        return;
-    }
     const targetCacheName = audioRequest ? audioCacheName(audioLanguage) : CACHE_NAME;
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;

@@ -8,43 +8,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFile(path.join(root, file), 'utf8');
 
-test('offline audio manager resolves manifest Opus files and keeps MP3 fallback', async () => {
-  const source = await read('offline-audio-manager.js');
-  const context = {
-    window: {
-      LanguageManager: {
-        isSupported: (code) => ['pt-BR', 'en', 'it', 'fr'].includes(code),
-        getLanguage: (code) => ({ code, audioPath: './audio/' + code + '/' })
-      }
-    },
-    document: {
-      baseURI: 'https://guardi.example/app/',
-      readyState: 'loading',
-      addEventListener() {}
-    },
-    URL,
-    console
-  };
-  vm.runInNewContext(source, context);
-  const manager = context.window.OfflineAudioManager;
-  const id = '0123456789ab';
-  assert.equal(
-    manager.audioUrl({ id, file: './audio/it/' + id + '.opus' }, 'it'),
-    'https://guardi.example/app/audio/it/' + id + '.opus'
-  );
-  assert.equal(
-    manager.audioUrl(id, 'pt-BR'),
-    'https://guardi.example/app/audio/pt-BR/' + id + '.mp3'
-  );
-  assert.equal(manager.audioContentType('https://guardi.example/app/audio/it/' + id + '.opus'), 'audio/ogg; codecs=opus');
-  assert.equal(manager.audioContentType('https://guardi.example/app/audio/pt-BR/' + id + '.mp3'), 'audio/mpeg');
-  const ids = manager.idsFromCacheKeys([
-    'https://guardi.example/app/audio/it/' + id + '.opus',
-    'https://guardi.example/app/audio/pt-BR/' + id + '.mp3'
-  ], 'it');
-  assert.deepEqual([...ids], [id]);
-});
-
 test('service worker routes MP3 and Opus and supplies the correct MIME type', async () => {
   const source = await read('service-worker.js');
   const languages = ['pt-BR', 'en', 'it', 'fr'];

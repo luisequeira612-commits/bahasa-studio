@@ -98,9 +98,9 @@ test('B2 U1-U6 add no exact normalized vocabulary duplicates against A1, A2 or B
  assert.equal(added.length,60);assert.equal(new Set(normalized).size,60);
  assert.deepEqual(normalized.filter(word=>previous.has(word)),[]);
 });
-test('service worker does not precache B2 U1-U15 with shell cache v3.8.184',()=>{
+test('service worker does not precache B2 U1-U15 with shell cache v3.8.185',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/bahasa-studio-v3\.8\.184/);
+ assert.match(source,/bahasa-studio-v3\.8\.185/);
 });
 
 test('pt-BR B2 U4-U6 load offline as an internal block with five lessons and ten contextual entries per unit',async()=>{

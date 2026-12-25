@@ -136,7 +136,7 @@ test('clearing one language does not remove another language history', () => {
     assert.equal(values.has('guardi_study_history_pt-BR'), false);
 });
 
-test('profile, service worker and CI include the history module and its regression suite', () => {
+test('profile and CI include study history while the service worker skips shell precache', () => {
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const worker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
@@ -153,8 +153,8 @@ test('profile, service worker and CI include the history module and its regressi
     assert.match(view, /day\.sessions \+ ' sesiones de escritura\.'/);
     assert.match(html, /StudyHistory\.clearAll\(\)/);
     assert.match(worker, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
-    assert.match(worker, /'\.\/study-history\.js'/);
-    assert.match(worker, /'\.\/study-history-view\.js'/);
+    assert.match(worker, /const ASSETS = \[\]/);
+    assert.doesNotMatch(worker, /'\.\/study-history\.js'|'\.\/study-history-view\.js'/);
     assert.match(html, /<script src="\.\/study-history-view\.js"><\/script>/);
     assert.match(workflow, /node --test tests\/study-history\.test\.cjs/);
     assert.match(workflow, /            study-history\.js/);

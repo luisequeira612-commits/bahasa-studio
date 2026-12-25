@@ -129,14 +129,26 @@ async function trimCache(cache, maxEntries) {
 }
 
 async function putBoundedCache(cache, request, response, maxEntries) {
+    let previous = null;
+    try {
+        if (typeof cache.match === 'function') previous = await cache.match(request);
+    } catch (_) {
+        // A missing previous entry is fine; the network response can still be cached.
+    }
     try {
         // Delete before put so a refreshed resource moves to the newest position.
-        if (typeof cache.delete === 'function') await cache.delete(request);
+        if (typeof cache.delete === 'function') {
+            try { await cache.delete(request); } catch (_) {}
+        }
         await cache.put(request, response.clone());
         await trimCache(cache, maxEntries);
         return true;
     } catch (_) {
-        // Quota errors or unavailable Cache Storage must not break the response.
+        // Restore the previous response when replacing it fails (for example, quota).
+        if (previous) {
+            try { await cache.put(request, previous.clone()); } catch (_) {}
+        }
+        // Cache failure must never break online playback.
         return false;
     }
 }

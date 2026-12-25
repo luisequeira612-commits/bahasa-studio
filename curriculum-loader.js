@@ -78,8 +78,13 @@
 
             script.src = path;
             script.onload = () => settle(resolveLoad);
-            script.onerror = () => settle(rejectLoad,
-                new Error('No se pudo cargar el currículo: no se pudo descargar el contenido. Comprueba tu conexión e inténtalo de nuevo.'));
+            script.onerror = () => {
+                const offline = root.navigator && root.navigator.onLine === false;
+                const message = offline
+                    ? 'No hay conexión a Internet. Conéctate e inténtalo de nuevo para cargar el currículo.'
+                    : 'No se pudo cargar el currículo: no se pudo descargar el contenido. Comprueba tu conexión e inténtalo de nuevo.';
+                settle(rejectLoad, new Error(message));
+            };
             if (typeof root.setTimeout === 'function') {
                 timeoutId = root.setTimeout(() => settle(rejectLoad,
                     new Error('La descarga del curso tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.')),

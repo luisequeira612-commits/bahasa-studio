@@ -59,7 +59,7 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 - [x] Retirar la precarga de módulos/vistas del shell durante la instalación; conservar caché dinámica solo después de solicitudes reales.
 - [x] Limitar la caché dinámica del shell a 100 recursos y la caché de audio a 100 clips por idioma; actualizar recursos reinsertándolos al final y recortar entradas antiguas.
 - [x] Mantener los bloques curriculares `languages/*/curriculum/` en red (`no-store`), sin Cache Storage.
-- [ ] Revisar expiración por antigüedad y limpieza segura de cachés legacy no verificables.
+- [x] Revisar expiración por antigüedad: no añadir TTL genérico; la caché de app se revalida por red y tiene límite FIFO, el audio se verifica por SHA-256 y las copias legacy sin inventario se conservan hasta poder verificarlas.
 - [x] Retirar la gestión de descargas manuales de audio, su interfaz y módulo; conservar clips y cachés oportunistas usadas por la reproducción.
 - Mantener únicamente caché acotada para rendimiento/actualización si aporta valor medible.
 - No borrar IndexedDB ni backups.
@@ -133,3 +133,5 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Fase 3C: retirar la precarga del shell; el Service Worker conserva solo caché dinámica de recursos solicitados.
 - 2026-12-25 — Fase 3D: limitar a 100 recursos de app y 100 clips de audio por idioma; preservar copias legacy no verificables.
 - 2026-12-25 — Fase 3E: los bloques curriculares se sirven online con `no-store`; no se convierten en descargas offline al visitar lecciones.
+
+- 2026-12-25 — Fase 3F: revisión de expiración; se conserva el límite FIFO y la revalidación de recursos, la integridad SHA-256 del audio y la política de no borrar cachés legacy no verificables.

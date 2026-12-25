@@ -38,7 +38,7 @@ test('assessment approval rejects empty totals and invalid numeric results', () 
 });
 
 test('progress utilities are exposed through a frozen namespace', () => {
-    const { window } = { window: loadUtils() };
-    assert.equal(Object.isFrozen(window), true);
-    assert.deepEqual(Object.keys(window).sort(), ['isUnitAssessmentPassed', 'unitLessonProgressKey']);
+    const utils = loadUtils();
+    assert.equal(Object.isFrozen(utils), true);
+    assert.deepEqual(Object.keys(utils).sort(), ['isUnitAssessmentPassed', 'unitLessonProgressKey']);
 });

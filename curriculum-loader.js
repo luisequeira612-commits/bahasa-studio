@@ -5,6 +5,7 @@
     /** @type {readonly GuardiCefrLevel[]} */
     const LEVELS = Object.freeze(['A1', 'A2', 'B1', 'B2']);
     const loaded = new Map();
+    const SCRIPT_LOAD_TIMEOUT_MS = 15000;
 
     /** @param {string} level @returns {level is GuardiCefrLevel} */
     function isLevel(level) {
@@ -53,9 +54,37 @@
         }
         const pending = new Promise((resolveLoad, rejectLoad) => {
             const script = root.document.createElement('script');
+            let timeoutId = null;
+            let settled = false;
+
+            const cleanup = () => {
+                if (timeoutId !== null && typeof root.clearTimeout === 'function') {
+                    root.clearTimeout(timeoutId);
+                    timeoutId = null;
+                }
+                script.onload = null;
+                script.onerror = null;
+                if (script.parentNode && typeof script.parentNode.removeChild === 'function') {
+                    script.parentNode.removeChild(script);
+                }
+            };
+            const settle = (callback, error) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                if (error) callback(error);
+                else callback();
+            };
+
             script.src = path;
-            script.onload = () => resolveLoad();
-            script.onerror = () => rejectLoad(new Error('No se pudo cargar el currículo, incluso sin conexión.'));
+            script.onload = () => settle(resolveLoad);
+            script.onerror = () => settle(rejectLoad,
+                new Error('No se pudo descargar el contenido del curso. Comprueba tu conexión e inténtalo de nuevo.'));
+            if (typeof root.setTimeout === 'function') {
+                timeoutId = root.setTimeout(() => settle(rejectLoad,
+                    new Error('La descarga del curso tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.')),
+                SCRIPT_LOAD_TIMEOUT_MS);
+            }
             (root.document.head || root.document.body).appendChild(script);
         });
         loaded.set(path, pending);

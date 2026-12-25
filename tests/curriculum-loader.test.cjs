@@ -179,7 +179,7 @@ test('times out a stalled curriculum download and clears its timer', async () =>
             isAvailable(code) { return code === 'pt-BR'; }
         },
         setTimeout(callback, delay) {
-            assert.equal(delay, 15000);
+            assert.equal(delay, 30000);
             timeoutCallback = callback;
             return 7;
         },

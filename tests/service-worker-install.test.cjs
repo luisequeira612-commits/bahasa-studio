@@ -179,3 +179,42 @@ test('las muestras TTS temporales evitan todas las cachés offline de la aplicac
     assert.ok(fetchCalls.every(call => call.cache === 'no-store'),
         'las muestras deben consultarse online sin entrar en la caché HTTP del Service Worker');
 });
+
+
+test('los bloques curriculares se solicitan online y nunca entran en Cache Storage', async () => {
+    const handlers = {};
+    const fetchCalls = [];
+    const cacheOpens = [];
+    const sandbox = {
+        self: {
+            addEventListener: (name, handler) => { handlers[name] = handler; },
+            location: { origin: 'https://example.test' }
+        },
+        caches: { open: async name => { cacheOpens.push(name); throw new Error('curriculum must bypass Cache Storage'); } },
+        fetch: async (request, options) => {
+            fetchCalls.push({ url: request.url, cache: options && options.cache });
+            return new Response('curriculum block', { status: 200 });
+        },
+        Response, Request, Promise, URL
+    };
+    vm.runInNewContext(source, prepareWorkerSandbox(sandbox));
+
+    for (const pathname of [
+        '/bahasa-studio/languages/pt-BR/curriculum/a1/index.js',
+        '/bahasa-studio/languages/de/curriculum/a1/units-01-03.js',
+        '/bahasa-studio/languages/en/curriculum/b2/manifest.js'
+    ]) {
+        const event = {
+            request: new Request('https://example.test' + pathname),
+            waitUntil: () => { throw new Error('curriculum must not extend a cache lifetime'); },
+            respondWith: promise => { event.responsePromise = promise; }
+        };
+        handlers.fetch(event);
+        const response = await event.responsePromise;
+        assert.equal(response.status, 200);
+    }
+
+    assert.equal(fetchCalls.length, 3);
+    assert.ok(fetchCalls.every(call => call.cache === 'no-store'));
+    assert.deepEqual(cacheOpens, []);
+});

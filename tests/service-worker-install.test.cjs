@@ -74,6 +74,13 @@ test('la instalación sigue resolviendo si todos los recursos fallan', async () 
     assert.equal(worker.attempted.length, worker.assets.length);
 });
 
+test('no precarga la biblioteca de audio; el motor la solicita online bajo demanda', () => {
+    const worker = loadInstallHandler(new Set());
+    const audioEngine = fs.readFileSync(path.join(__dirname, '..', 'audio-engine.js'), 'utf8');
+    assert.equal(worker.assets.some(asset => asset.includes('audio/manifest-multilingual.json')), false);
+    assert.match(audioEngine, /fetch\('\.\/audio\/manifest-multilingual\.json'/);
+});
+
 test('precarga el popup de significado para disponibilidad offline', () => {
     const worker = loadInstallHandler(new Set());
     assert.ok(worker.assets.includes('./word-meaning-popup.js'));

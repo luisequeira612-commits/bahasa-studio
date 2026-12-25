@@ -1,8 +1,10 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.187';
+const CACHE_NAME = 'bahasa-studio-v3.8.188';
 // Force a worker update after disabling install-time shell precaching.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
+const MAX_APP_CACHE_ENTRIES = 100;
+const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
@@ -114,6 +116,31 @@ async function createRangeResponse(response, rangeHeader, request) {
 
 const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
+async function trimCache(cache, maxEntries) {
+    try {
+        const requests = await cache.keys();
+        const excess = requests.length - Math.max(0, Number(maxEntries) || 0);
+        for (let index = 0; index < excess; index++) {
+            await cache.delete(requests[index]);
+        }
+    } catch (_) {
+        // Cache trimming is best-effort and must not block online playback.
+    }
+}
+
+async function putBoundedCache(cache, request, response, maxEntries) {
+    try {
+        // Delete before put so a refreshed resource moves to the newest position.
+        await cache.delete(request);
+        await cache.put(request, response.clone());
+        await trimCache(cache, maxEntries);
+        return true;
+    } catch (_) {
+        // Quota errors or unavailable Cache Storage must not break the response.
+        return false;
+    }
+}
+
 async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true) {
     try {
         const request = audioMetadataRequest(language);
@@ -129,7 +156,7 @@ async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true)
         if (!hashes || typeof hashes !== 'object' || !Object.keys(hashes).length) return null;
         if (fetched) {
             try {
-                await cache.put(request, response.clone());
+                await putBoundedCache(cache, request, response, MAX_APP_CACHE_ENTRIES);
             } catch (_) {
                 // Playback must continue even if the metadata cache is full.
             }
@@ -299,7 +326,7 @@ async function migrateLegacyAudioCache() {
                     continue;
                 }
                 if (await sha256Hex(bytes) !== expectedHash.toLowerCase()) continue;
-                await audioCache.put(request, response.clone());
+                await putBoundedCache(audioCache, request, response, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
             } catch (_) {
                 // Keep every legacy cache if any eligible audio entry could not be copied.
                 migrationComplete = false;
@@ -436,10 +463,7 @@ self.addEventListener('fetch', (e) => {
                             return null;
                         }
                         try {
-                            Promise.resolve(cache.put(cacheRequest, res.clone()))
-                                .catch(() => {
-                                    // Cache failure must never break audio/network playback.
-                                })
+                            Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE))
                                 .finally(finishCacheUpdate);
                         } catch (_) {
                             finishCacheUpdate();
@@ -453,10 +477,7 @@ self.addEventListener('fetch', (e) => {
                     }
                 } else if (res && res.status === 200) {
                     try {
-                        Promise.resolve(cache.put(cacheRequest, res.clone()))
-                            .catch(() => {
-                                // Cache failure must never break audio/network playback.
-                            })
+                        Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_APP_CACHE_ENTRIES))
                             .finally(finishCacheUpdate);
                     } catch (_) {
                         finishCacheUpdate();

@@ -27,7 +27,7 @@ test('on-demand audio playback and its limited cache remain available', () => {
   const engine = read('audio-engine.js');
   const worker = read('service-worker.js');
   const opusTests = read('tests/audio-opus.test.mjs');
-  assert.match(engine, /loadAudioManifest/);
+  assert.doesNotMatch(engine, /loadAudioManifest|audioManifestLoaded|audioManifest/);
   assert.ok(engine.includes('new Audio('));
   assert.match(engine, /speakWithDeviceVoice/);
   assert.match(worker, /const AUDIO_CACHE_NAME = 'guardi-audio-v2'/);

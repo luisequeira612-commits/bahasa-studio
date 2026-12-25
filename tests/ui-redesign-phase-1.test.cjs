@@ -20,7 +20,7 @@ test('primary navigation exposes exactly four requested destinations', () => {
 });
 
 test('dictionary and settings remain reachable; the retired pilot assessment is absent', () => {
-    assert.match(html, /onclick="App\.switchView\('dict'\)">📖 Diccionario/);
+    assert.match(html, /onclick="App\.switchView\('dict'\)">Abrir diccionario/);
     assert.match(html, /id="view-dict"[\s\S]*?onclick="App\.switchView\('ai'\)">← Ayuda/);
     assert.doesNotMatch(html, /view-assessment|Evaluación piloto/);
     assert.match(html, /id="view-profile"[\s\S]*?switchView\('settings'\)[\s\S]*?Ajustes y datos/);

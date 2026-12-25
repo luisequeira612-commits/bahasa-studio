@@ -37,7 +37,7 @@ function loadInstallHandler() {
 test('la instalación no descarga recursos del shell ni contenido por adelantado', () => {
     const worker = loadInstallHandler();
     worker.install();
-    assert.deepEqual(worker.assets, []);
+    assert.equal(worker.assets.length, 0);
     assert.equal(worker.skipWaitingCalls, 1);
 });
 

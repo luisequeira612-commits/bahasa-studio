@@ -131,7 +131,7 @@ async function trimCache(cache, maxEntries) {
 async function putBoundedCache(cache, request, response, maxEntries) {
     try {
         // Delete before put so a refreshed resource moves to the newest position.
-        await cache.delete(request);
+        if (typeof cache.delete === 'function') await cache.delete(request);
         await cache.put(request, response.clone());
         await trimCache(cache, maxEntries);
         return true;

@@ -141,3 +141,6 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - PR #1347 extrajo el registro de respuestas escritas a `written-response.js`, conservando su clave y límite de almacenamiento.
 - PR #1348 extrajo la fusión pura de registros SRS a `srs-records.js`; Regression (64 pasos), TypeScript y quality reports pasaron antes de fusionar. Merge: `8b296943bf41c77ee65495c369dbba925b245f92`.
 - Siguiente extracción acotada: utilidades puras de barajado de ejercicios a `exercise-shuffle.js`. No mover generación curricular ni lógica de progreso en esta tarea.
+
+- PR #1349 fusionada como `93f5842b738f9e738ac1c551396f3dbf13b45fac` tras Regression (64 pasos), TypeScript y quality reports verdes en HEAD `11832d31e7644d055a764246976eedee4ccb90ea`; extrajo barajado de ejercicios a `exercise-shuffle.js`.
+- Siguiente extracción acotada: claves de progreso de lección y umbral de aprobación a `unit-progress-utils.js`; no mover la lógica de desbloqueo ni dependencias de App/IndexedDB.

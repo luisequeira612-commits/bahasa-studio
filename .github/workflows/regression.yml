@@ -212,6 +212,7 @@ jobs:
             dictionary-view.js
             navigation-pills-view.js
             current-unit-jump-view.js
+            written-response.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

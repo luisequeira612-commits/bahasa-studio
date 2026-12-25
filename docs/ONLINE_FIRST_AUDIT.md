@@ -14,7 +14,7 @@ La eliminación de la descarga manual de audio y de la precarga masiva de currí
 
 | Área | Archivos / puntos de entrada | Comportamiento observado | Tratamiento |
 |---|---|---|---|
-| App shell y currículos | `service-worker.js`, constante `ASSETS`, listener `install` | Mantiene una caché del shell y módulos; los currículos se solicitan por bloques. El manifiesto multilingüe de audio ya no forma parte del precache ni se carga al iniciar. | Conservar solo recursos esenciales; seguir reduciendo el shell sin volver a incluir bloques curriculares o índices masivos de audio. |
+| App shell y currículos | `service-worker.js`, `ASSETS`, listener `install` y listener `fetch` | La instalación no precarga módulos ni vistas (`ASSETS` vacío). Los recursos same-origin entran en caché dinámica solo después de una solicitud real; los currículos se piden por bloques. | No volver a introducir precarga masiva. La disponibilidad offline no está garantizada; revisar límites/expiración de la caché dinámica. |
 | Fallback de navegación | `service-worker.js`, listener `fetch` | Ante fallo de red, la navegación puede responder con `index.html` desde la caché. Los recursos generales se guardan en la caché de aplicación. | Dejar de prometer navegación/estudio offline. Si permanece SW, definir claramente si será solo de actualización o si habrá caché técnica mínima. |
 | Audio en Cache API | `service-worker.js`, `AUDIO_CACHE_NAME`, funciones de migración/validación y listener `fetch` | Obtiene el inventario SHA-256 del idioma en la primera solicitud de audio, lo guarda en la caché del shell y almacena clips MP3/Opus solo después de verificar el hash; mantiene soporte de rangos. | Conservar como caché técnica bajo demanda. Revisar límites y expiración en una subfase posterior; la reproducción online no depende de que la caché pueda escribirse. |
 | Descarga manual de audio | Antes: `offline-audio-manager.js` e interfaz `#offlineAudioPreparation` | La descarga manual por nivel o biblioteca completa se retiró en la fase 3A. El módulo y sus controles ya no se cargan; los clips y sus créditos permanecen. | Retirada. No se borran audios ni las cachés existentes, porque el Service Worker sigue usando esas cachés para la reproducción solicitada. |
@@ -68,3 +68,8 @@ La fase 1 queda completada como auditoría estática. No se cambió código de e
 - Los idiomas con grabaciones declaran su formato de archivo; AudioEngine construye la ruta a partir del hash de texto y la extensión configurada (`mp3` o `opus`).
 - El Service Worker obtiene `metadata.json` solo cuando se solicita el primer clip de un idioma y conserva la verificación SHA-256 antes de guardar el audio.
 - Los manifiestos por idioma y el manifiesto multilingüe permanecen en el repositorio para generación/auditoría; no se eliminan archivos de audio ni se cambia el fallback de voz del dispositivo.
+## Actualización — fase 3C
+
+- El evento `install` ya no descarga módulos, vistas, estilos, imágenes ni currículos por adelantado.
+- El Service Worker conserva la estrategia dinámica para recursos same-origin que la aplicación solicita, además de la caché verificada de clips de audio.
+- La instalación PWA sigue disponible; la aplicación requiere conexión para recursos no visitados y no promete abrirse completamente offline.

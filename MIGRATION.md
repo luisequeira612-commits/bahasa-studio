@@ -41,15 +41,15 @@ Retirar el requisito de estudio completamente offline, conservar el progreso loc
 **Aceptación:** cursos publicados se cargan online y los fallos de red no corrompen el progreso.
 
 ### Fase 2B — retirar Gemini del runtime
-- Auditoría inicial: las búsquedas de código encuentran una integración Gemini opcional en el tutor de `index.html`; no aparece como dependencia del cargador curricular ni de los ejercicios del curso.
-- La integración incluye `gemini-request.js`, una clave opcional guardada en IndexedDB bajo `settings/geminiApiKey`, controles de configuración y pruebas/workflow propios.
-- Eliminar la llamada remota y la configuración de clave; Guardi no debe enviar consultas de estudiantes a Google ni exigir claves/API para estudiar.
-- Retirar `gemini-request.js`, sus pruebas específicas y referencias del workflow solo cuando ya no existan consumidores.
-- Resolver expresamente el destino de la pantalla de tutor: no conservar un chat que prometa respuestas útiles si solo devuelve un mensaje genérico. Sustituirlo por ayuda local útil basada en el curso/diccionario o retirar el chat con una navegación clara a esos recursos. No introducir otro proveedor de IA como reemplazo.
-- Limpiar únicamente la entrada obsoleta `settings/geminiApiKey` de IndexedDB durante la migración, sin borrar la base, otros ajustes, progreso ni backups. No cambiar el esquema de IndexedDB ni JSON v3.
-- Actualizar pruebas E2E, accesibilidad, documentación y textos de privacidad para reflejar que el tutor no transmite consultas a proveedores externos.
-- Mantener IA como herramienta opcional de desarrollo/revisión de contenido, fuera del runtime publicado; los cursos deben ser completos, revisados y versionados antes de publicarse.
-**Aceptación:** no quedan llamadas, claves ni dependencias Gemini en el runtime; el área de ayuda tiene un comportamiento local honesto y probado; estudiar cursos no requiere IA ni cuentas externas.
+- [x] Auditoría inicial: integración opcional localizada en el tutor de `index.html`; no era dependencia del cargador curricular ni de los ejercicios.
+- [x] Identificados cliente, clave opcional en IndexedDB, controles y pruebas/workflow asociados.
+- [x] Eliminados la llamada remota, la configuración y la lectura/escritura de claves.
+- [x] Retirados el cliente, sus pruebas específicas y referencias del workflow.
+- [x] Sustituida la pantalla de chat por ayuda local con accesos al curso y al diccionario.
+- [x] La inicialización elimina únicamente `settings/geminiApiKey`; no cambia el esquema, otros ajustes, progreso ni JSON v3.
+- [x] Actualizadas pruebas E2E y pruebas de migración; la política de terceros ya prohíbe dependencias de IA durante el estudio.
+- [x] La IA queda fuera del runtime publicado y puede seguir utilizándose como herramienta interna de desarrollo/revisión.
+**Aceptación:** sin llamadas ni dependencias de IA en el runtime; ayuda local honesta y probada; estudiar no requiere IA ni cuentas externas.
 
 ### Fase 3 — retirar el requisito offline
 - Reducir la precarga del Service Worker y eliminar cachés dedicadas al estudio offline tras confirmar sus consumidores.
@@ -120,4 +120,4 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - 2026-12-25 — Aprobado: retirar el requisito de funcionamiento completamente offline; Guardi será online-first.
 - 2026-12-25 — Conservar progreso/preferencias locales y backups; no introducir cuentas o sincronización sin aprobación independiente.
 - 2026-12-25 — Dirección tecnológica: TypeScript para lógica/interfaz compartida, Kotlin para integración Android y Rust solo si las mediciones justifican un componente aislado.
-- 2026-12-25 — Aprobado: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión. La auditoría inicial localiza Gemini en el tutor opcional, no en la carga curricular.
+- 2026-12-25 — Aprobado y ejecutado en la fase 2B: retirar Gemini del runtime; mantener IA solo como herramienta de desarrollo/revisión.

@@ -120,3 +120,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - `MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100` limita clips verificados en cada caché de idioma.
 - Las revalidaciones eliminan y vuelven a insertar la entrada para mantener orden de recencia; el recorte quita las más antiguas.
 - La migración aplica el límite a clips verificables. Si falta el inventario, conserva la caché legacy hasta disponer de evidencia, sin bloquear la reproducción online.
+
+## 2026-12-25 — Fases online-first 3E–3F
+
+- PR #1345 fusionada como `93aa15eb9c7d0c63a6f3db9fb115c288bf2a4dc1`; los bloques curriculares usan `cache: 'no-store'` y no entran en Cache Storage.
+- Regression, TypeScript, auditorías curriculares/inglés, progresión y accesibilidad móvil pasaron en el HEAD exacto antes de fusionar.
+- La revisión de expiración no justifica un TTL genérico: los recursos de app se revalidan por red y se limitan por FIFO; los clips se verifican por SHA-256; las cachés legacy sin inventario siguen preservándose para no destruir la única copia no verificable.
+- Se conserva IndexedDB v1, progreso, preferencias y backup JSON v3. La siguiente fase del plan es estabilización y modularización gradual, precedida por inventario del código actual.

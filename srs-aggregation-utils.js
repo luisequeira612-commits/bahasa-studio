@@ -1,0 +1,37 @@
+(function (root) {
+    'use strict';
+
+    function normalizeSrsCount(value) {
+        return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+    }
+
+    function updateLatestSrsQuality(aggregate, record) {
+        if (!aggregate || typeof aggregate !== 'object' || !record || typeof record !== 'object') return aggregate;
+        const reviewedAt = Number.isSafeInteger(record.lastReviewed) && record.lastReviewed >= 0
+            ? record.lastReviewed
+            : null;
+        if (reviewedAt === null) return aggregate;
+        const currentReviewedAt = Number.isSafeInteger(aggregate.lastQualityReviewedAt) &&
+            aggregate.lastQualityReviewedAt >= 0 ? aggregate.lastQualityReviewedAt : null;
+        if (currentReviewedAt === null || reviewedAt >= currentReviewedAt) {
+            aggregate.lastQuality = Number.isSafeInteger(record.lastQuality) &&
+                record.lastQuality >= 0 && record.lastQuality <= 5 ? record.lastQuality : null;
+            aggregate.lastQualityReviewedAt = reviewedAt;
+        }
+        return aggregate;
+    }
+
+    function earliestValidTimestamp(current, candidate) {
+        const validCurrent = Number.isSafeInteger(current) && current >= 0 ? current : null;
+        const validCandidate = Number.isSafeInteger(candidate) && candidate >= 0 ? candidate : null;
+        if (validCurrent === null) return validCandidate;
+        if (validCandidate === null) return validCurrent;
+        return Math.min(validCurrent, validCandidate);
+    }
+
+    root.SrsAggregationUtils = Object.freeze({
+        normalizeSrsCount,
+        updateLatestSrsQuality,
+        earliestValidTimestamp
+    });
+})(typeof window !== 'undefined' ? window : globalThis);

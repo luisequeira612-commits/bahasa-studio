@@ -281,6 +281,7 @@ async function migrateLegacyAudioCache() {
                 migrationComplete = false;
             }
         }
+        await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
     }
 
     for (const name of legacyNames) {

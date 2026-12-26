@@ -15,9 +15,16 @@ class FakeElement {
         this.dataset = {};
         this.listeners = {};
         this.className = '';
-        this.textContent = '';
+        this._textContent = '';
         this.type = '';
         this.ownerDocument = null;
+    }
+    get textContent() {
+        return this._textContent + this.children.map(child => child.textContent || '').join('');
+    }
+    set textContent(value) {
+        this._textContent = String(value);
+        this.children = [];
     }
     appendChild(child) { this.children.push(child); return child; }
     replaceChildren(...children) { this.children = children; }

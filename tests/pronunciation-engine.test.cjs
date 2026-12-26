@@ -110,3 +110,62 @@ test('ignores empty targets and does not start a recognizer', () => {
     h.engine.start('Bonjour', null, h.button);
     assert.equal(h.instances.length, 0);
 });
+
+
+test('uses the WebKit-prefixed recognition API when the standard API is absent', () => {
+    const h = createHarness({ supported: false });
+    h.window.webkitSpeechRecognition = class {
+        constructor() { this.lang = ''; h.instances.push(this); }
+        start() { this.started = true; }
+        abort() {}
+    };
+    h.engine.start('Bonjour', h.status, h.button);
+    assert.equal(h.instances.length, 1);
+    assert.equal(h.status.textContent.startsWith('Escuchando'), true);
+    assert.equal(h.instances[0].lang, 'fr-FR');
+});
+
+test('updates live interim text and reports when recognition ends before a final result', () => {
+    const h = createHarness();
+    h.engine.start('Bonjour', h.status, h.button);
+    const recognition = h.instances[0];
+    const interim = [{ isFinal: false, 0: { transcript: 'Bon' } }];
+    recognition.onresult({ results: interim });
+    assert.match(h.status.textContent, /Te escucho: “Bon”/);
+    recognition.onend();
+    assert.match(h.status.textContent, /terminó antes de confirmar/);
+    assert.equal(h.button.disabled, false);
+});
+
+test('handles no-speech and audio-capture errors with actionable Spanish messages', () => {
+    const h = createHarness();
+    h.engine.start('Bonjour', h.status, h.button);
+    h.instances[0].onerror({ error: 'no-speech' });
+    assert.match(h.status.textContent, /No se detectó voz/);
+    h.engine.start('Bonjour', h.status, h.button);
+    h.instances[1].onerror({ error: 'audio-capture' });
+    assert.match(h.status.textContent, /No se encontró un micrófono/);
+});
+
+test('restores the microphone button when the browser throws during start', () => {
+    const h = createHarness();
+    h.instances.length = 0;
+    h.window.SpeechRecognition = class {
+        start() { throw new Error('not-allowed'); }
+        abort() {}
+    };
+    h.engine.start('Bonjour', h.status, h.button);
+    assert.equal(h.engine.activeRecognition, null);
+    assert.equal(h.button.disabled, false);
+    assert.match(h.status.textContent, /No se pudo iniciar el micrófono/);
+});
+
+test('ignores late end events from a recognizer that has already been replaced', () => {
+    const h = createHarness();
+    h.engine.start('Bonjour', h.status, h.button);
+    const first = h.instances[0];
+    h.engine.start('Bonsoir', h.status, h.button);
+    const second = h.instances[1];
+    first.onend();
+    assert.equal(h.engine.activeRecognition, second);
+});

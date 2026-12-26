@@ -234,3 +234,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 ## 2026-12-26 — Cobertura de regresión del motor de pronunciación
 - Se añaden pruebas aisladas del ciclo de reconocimiento: locale del curso, inicio/parada, alternativas reconocidas, errores de permiso y ausencia de API.
 - No se modifica el motor ni se almacenan grabaciones o transcripciones; la prueba se integra en Regression.
+
+
+## 2026-12-26 — Casos límite del reconocimiento de voz
+- Se amplía la cobertura de `PronunciationEngine` para API WebKit, resultados parciales, fin sin confirmación, errores de captura/sin voz y fallos al iniciar.
+- Se comprueba que un evento tardío de una sesión anterior no sustituye la referencia de la sesión activa.
+- Solo se usan dobles de prueba; no se captura ni persiste audio o transcripciones.

@@ -31,6 +31,7 @@
     "writing-practice-tasks.js",
     "navigation-pills-view.js",
     "learning-level-sheet.js",
-    "audio-voice-utils.js"
+    "audio-voice-utils.js",
+    "language-validation.js"
   ]
 }

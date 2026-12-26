@@ -7,9 +7,11 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
+const validationSource = fs.readFileSync(path.join(__dirname, '..', 'language-validation.js'), 'utf8');
 
 function createManager() {
     const sandbox = { window: {}, Object, Set, String, Error, Promise };
+    vm.runInNewContext(validationSource, sandbox);
     vm.runInNewContext(source, sandbox);
     return sandbox.window.LanguageManager;
 }

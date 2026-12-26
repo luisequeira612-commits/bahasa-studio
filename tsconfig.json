@@ -30,6 +30,7 @@
     "pronunciation-text-utils.js",
     "writing-practice-tasks.js",
     "navigation-pills-view.js",
-    "learning-level-sheet.js"
+    "learning-level-sheet.js",
+    "audio-voice-utils.js"
   ]
 }

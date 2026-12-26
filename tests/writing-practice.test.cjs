@@ -9,7 +9,10 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'writing-practice.js')
 const tasksSource = fs.readFileSync(path.join(__dirname, '..', 'writing-practice-tasks.js'), 'utf8');
 
 test('writing practice offers Portuguese A1 and A2 prompts', () => {
-  const levels = [...tasksSource.matchAll(/level: '(A1|A2)'/g)].map(match => match[1]);
+  const vm = require('node:vm');
+  const context = { window: {} };
+  vm.runInNewContext(tasksSource, context);
+  const levels = context.window.WritingPracticeTasks.map(task => task.level);
   assert.equal(levels.filter(level => level === 'A1').length, 4);
   assert.equal(levels.filter(level => level === 'A2').length, 4);
 });
@@ -92,16 +95,16 @@ test('A2 writing support vocabulary is rendered as a visible reference list', ()
   assert.match(source, /make\('h4', 'Vocabulario de apoyo'\)/);
   assert.match(source, /task\.vocabulary\.forEach\(term => vocabularyList\.appendChild\(make\('li', term\)\)\)/);
   assert.match(source, /host\.append\(vocabularyHeading, vocabularyList\)/);
-  assert.match(source, /id: 'budget'[\s\S]*?vocabulary: \[/);
-  assert.match(source, /id: 'online-meeting'[\s\S]*?vocabulary: \[/);
-  assert.match(source, /id: 'compare-decisions'[\s\S]*?vocabulary: \[/);
-  assert.match(source, /id: 'recent-experience'[\s\S]*?vocabulary: \[/);
+  assert.match(tasksSource, /id: 'budget'[\s\S]*?vocabulary: \[/);
+  assert.match(tasksSource, /id: 'online-meeting'[\s\S]*?vocabulary: \[/);
+  assert.match(tasksSource, /id: 'compare-decisions'[\s\S]*?vocabulary: \[/);
+  assert.match(tasksSource, /id: 'recent-experience'[\s\S]*?vocabulary: \[/);
 });
 
 
 test('progressive writing includes a routine prompt and an A2 chronological narrative', () => {
-  assert.match(source, /id: 'study-day'[\s\S]*?example: 'Estudo português todas as manhãs/);
-  assert.match(source, /id: 'recent-experience'[\s\S]*?level: 'A2'/);
-  assert.match(source, /vocabulary: \['ontem', 'primeiro', 'depois', 'em seguida', 'por fim'/);
+  assert.match(tasksSource, /id: 'study-day'[\s\S]*?example: 'Estudo português todas as manhãs/);
+  assert.match(tasksSource, /id: 'recent-experience'[\s\S]*?level: 'A2'/);
+  assert.match(tasksSource, /vocabulary: \['ontem', 'primeiro', 'depois', 'em seguida', 'por fim'/);
   assert.match(source, /Cuenta algo que hiciste ayer/);
 });

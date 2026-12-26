@@ -14,14 +14,13 @@
      * @property {number | null} [markedAt]
      * @property {number | null} [lastQuality]
      * @property {string} [wordId]
-     * @property {unknown} [key: string]
      */
     // Mirrored snapshots count once; distinct legacy histories add their counters.
     /** @param {unknown} records @param {string} wordId @returns {(SrsRecord & { wordId: string }) | null} */
     function merge(records, wordId) {
         if (!Array.isArray(records) || records.length === 0) return null;
         /** @type {SrsRecord[]} */
-        const validRecords = records.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+        const validRecords = /** @type {SrsRecord[]} */ (records.filter(item => item && typeof item === 'object' && !Array.isArray(item)));
         if (validRecords.length === 0) return null;
         const unique = new Map();
         for (const item of validRecords) {

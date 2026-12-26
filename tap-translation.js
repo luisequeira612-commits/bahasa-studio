@@ -197,7 +197,7 @@
             });
             window.addEventListener('keydown', event => {
                 const target = event.target;
-                const word = target && typeof target === 'object' && typeof target.closest === 'function' ? /** @type {HTMLButtonElement | null} */ (target.closest('.tap-translation-word')) : null;
+                const word = target && typeof target === 'object' && typeof /** @type {Element} */ (target).closest === 'function' ? /** @type {HTMLButtonElement | null} */ (/** @type {Element} */ (target).closest('.tap-translation-word')) : null;
                 if (word && (event.key === 'Enter' || event.key === ' ')) {
                     event.preventDefault();
                     open(word);

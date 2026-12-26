@@ -2,7 +2,7 @@
 
 importScripts('./language-manager.js');
 /** @type {ServiceWorkerGlobalScope} */
-const worker = /** @type {unknown} */ (self);
+const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 
 const CACHE_NAME = 'bahasa-studio-v3.8.190';
 // Force a worker update whenever the cache policy changes.
@@ -12,7 +12,7 @@ const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
-    if (url.origin !== worker.location.origin) return null;
+    if (url.origin !== self.location.origin) return null;
     const match = /\/audio\/([a-z]{2}(?:-[A-Z]{2})?)\/[^/]+\.(?:mp3|opus)$/i.exec(url.pathname);
     if (!match) return null;
     const requestedLanguage = match[1];
@@ -118,7 +118,7 @@ async function createRangeResponse(response, rangeHeader, request) {
     return new Response(partial, { status: 206, statusText: 'Partial Content', headers });
 }
 
-const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', worker.location.href).href);
+const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
 
 async function trimCache(cache, maxEntries) {
     try {
@@ -373,11 +373,11 @@ async function migrateLegacyAudioCache() {
 }
 
 // No install-time prefetch: same-origin assets enter the cache only when requested.
-worker.addEventListener('install', () => {
-    worker.skipWaiting();
+self.addEventListener('install', () => {
+    self.skipWaiting();
 });
 
-worker.addEventListener('activate', (e) => {
+self.addEventListener('activate', (e) => {
     e.waitUntil((async () => {
         try {
             await migrateLegacyAudioCache();
@@ -400,15 +400,15 @@ worker.addEventListener('activate', (e) => {
         } catch (_) {
             // Retry cleanup on the next activation.
         }
-        await worker.clients.claim();
+        await self.clients.claim();
     })());
 });
 
 // Stale-while-revalidate. MP3 and Ogg Opus use persistent caches and byte ranges.
-worker.addEventListener('fetch', (e) => {
+self.addEventListener('fetch', (e) => {
     const req = e.request;
     const requestUrl = new URL(req.url);
-    if (req.method !== 'GET' || requestUrl.origin !== worker.location.origin) return;
+    if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
     // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
     if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
@@ -425,7 +425,7 @@ worker.addEventListener('fetch', (e) => {
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;
 
-    /** @type {() => void} */
+    /** @type {(value?: void | PromiseLike<void>) => void} */
     let finishCacheUpdate = () => {};
     const cacheUpdateLifetime = new Promise((resolve) => {
         finishCacheUpdate = resolve;

@@ -11,7 +11,7 @@
 
     /** @param {unknown} value @returns {value is number} */
     function safeCount(value) {
-        return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
+        return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
 
     /** @param {string} date @returns {GuardiStudyHistoryDay} */
@@ -21,8 +21,10 @@
 
     /** @param {unknown} value @returns {GuardiStudyHistoryDay | null} */
     function normalizeDay(value) {
-        if (!value || typeof value !== 'object' || Array.isArray(value) || !validDateKey(value.date)) return null;
+        if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
         const source = /** @type {Record<string, unknown>} */ (value);
+        if (!validDateKey(source.date)) return null;
+        /** @type {{ date: string, xp: number, lessons: number, reviews: number, attempts: number, correct: number, sessions: number }} */
         const day = emptyDay(source.date);
         ['xp', 'lessons', 'reviews', 'attempts', 'correct', 'sessions'].forEach(key => {
             day[key] = safeCount(source[key]) ? source[key] : 0;

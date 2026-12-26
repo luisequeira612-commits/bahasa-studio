@@ -33,7 +33,7 @@
 
     /** @param {unknown} value @returns {value is number} */
     function safeCount(value) {
-        return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
+        return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
 
     /** @returns {GuardiStudySkillStatsMap} */

@@ -210,3 +210,8 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Se extraen `validateLanguageConfig` y `validateLanguageCatalog` a `language-validation.js`, módulo puro; `LanguageManager` conserva sus métodos públicos y delega.
 - La prueba de contrato del catálogo carga explícitamente el validador antes de `language-manager.js`, igual que la aplicación; evita que los harnesses de VM dependan del orden implícito.
 - Se mantienen intactos catálogo, selección, disponibilidad, persistencia y migraciones.
+
+
+## 2026-12-26 — Cobertura de regresión del motor de pronunciación
+- Se añaden pruebas aisladas del ciclo de reconocimiento: locale del curso, inicio/parada, alternativas reconocidas, errores de permiso y ausencia de API.
+- No se modifica el motor ni se almacenan grabaciones o transcripciones; la prueba se integra en Regression.

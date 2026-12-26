@@ -59,7 +59,10 @@ test('merge does not mutate persisted snapshots', () => {
     assert.equal(JSON.stringify(record), before);
 });
 test('app loads extracted SRS module before inline engine and delegates merge', () => {
-    assert.match(html, /<script src=["']\.\/srs-records\.js["']><\/script>\s*<script>/);
+    const moduleTag = html.indexOf('<script src="./srs-records.js"></script>');
+    const inlineEngine = html.indexOf('<script>', moduleTag);
+    assert.ok(moduleTag >= 0, 'SRS records module is included');
+    assert.ok(inlineEngine > moduleTag, 'SRS module loads before the inline engine');
     assert.match(html, /window\.SRSRecords\.merge\(records, wordId\)/);
     assert.doesNotMatch(html, /function mergeSrsRecords\s*\(/);
 });

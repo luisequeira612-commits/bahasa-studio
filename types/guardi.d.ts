@@ -181,3 +181,13 @@ interface GuardiProgressNamespaceApi {
 interface Window {
     ProgressNamespace: GuardiProgressNamespaceApi;
 }
+
+
+interface GuardiTopbarUiApi {
+    applyTopbarChipLabels(doc: Document, win: Window): void;
+    updateTopbarChipSpacing(doc: Document, win: Window): void;
+}
+
+interface Window {
+    GuardiTopbarUI: Readonly<GuardiTopbarUiApi>;
+}

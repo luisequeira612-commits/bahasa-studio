@@ -210,3 +210,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Tras fusionar #1359, esta extracción parte directamente de `main` para evitar una dependencia entre PR.
 - `tap-translation-text-utils.js` contiene escape HTML, tokenización Unicode y normalización localizada; el consumidor conserva vocabulario, candidatos, renderizado, parsers, burbuja y SRS.
 - El arnés portugués carga la dependencia y las pruebas cubren Unicode, offsets, locales y escape HTML.
+
+
+## 2026-12-26 — Modularización: normalización de reconocimiento de voz
+
+- Se extrae la normalización de transcripciones a `pronunciation-text-utils.js`; el motor conserva captura de micrófono, eventos, mensajes y comparación orientativa.
+- Se mantiene normalización locale-aware con Unicode NFD, eliminación de marcas diacríticas y puntuación; pruebas con portugués, francés, japonés y árabe.
+- No se guarda audio ni transcripciones y no se modifica la política de privacidad.

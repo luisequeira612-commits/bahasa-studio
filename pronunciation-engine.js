@@ -30,9 +30,7 @@
             recognition.continuous = false;
             recognition.interimResults = true;
             recognition.maxAlternatives = 3;
-            const normalize = value => String(value || '').toLocaleLowerCase(locale)
-                .normalize('NFD').replace(/\p{M}/gu, '')
-                .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+            const normalize = value => window.PronunciationTextUtils.normalizeRecognizedSpeech(value, locale);
             status.textContent = 'Escuchando… Di la frase en el idioma del curso con claridad.';
             if (button) button.disabled = true;
             recognition.onresult = event => {

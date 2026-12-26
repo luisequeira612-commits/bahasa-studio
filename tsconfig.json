@@ -19,6 +19,7 @@
     "progress-namespace.js",
     "topbar-ui.js",
     "dictionary-view.js",
-    "study-dashboard-view.js"
+    "study-dashboard-view.js",
+    "study-history-view.js"
   ]
 }

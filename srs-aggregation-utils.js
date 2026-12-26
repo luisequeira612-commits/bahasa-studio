@@ -1,10 +1,12 @@
 (function (root) {
     'use strict';
 
+    /** @param {unknown} value @returns {number} */
     function normalizeSrsCount(value) {
         return Number.isSafeInteger(value) && value >= 0 ? value : 0;
     }
 
+    /** @param {GuardiSrsQualityAggregate | null | undefined} aggregate @param {GuardiSrsQualityRecord | null | undefined} record @returns {GuardiSrsQualityAggregate | null | undefined} */
     function updateLatestSrsQuality(aggregate, record) {
         if (!aggregate || typeof aggregate !== 'object' || Array.isArray(aggregate) ||
             !record || typeof record !== 'object' || Array.isArray(record)) return aggregate;
@@ -22,6 +24,7 @@
         return aggregate;
     }
 
+    /** @param {unknown} current @param {unknown} candidate @returns {number | null} */
     function earliestValidTimestamp(current, candidate) {
         const validCurrent = Number.isSafeInteger(current) && current >= 0 ? current : null;
         const validCandidate = Number.isSafeInteger(candidate) && candidate >= 0 ? candidate : null;

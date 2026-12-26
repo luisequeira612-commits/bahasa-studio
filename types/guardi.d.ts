@@ -855,3 +855,11 @@ declare function getEmergencyUnitSkips(): string[];
 declare function getLearningLevels(): GuardiCourseLevel[];
 declare var CurriculumLoader: { adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null };
 declare var LessonEngine: { currentUnit?: { vocab?: readonly unknown[] } | null };
+
+
+interface Window {
+    getTapTranslationVocabulary?: () => GuardiAdaptedVocabulary[];
+    renderTapTranslationSentence?: (phrase: unknown, language: string) => string;
+    parseTapTranslationPrompt?: (prompt: unknown, language: string) => { label: string; phrase: string };
+    parseTapMeaningPrompt?: (prompt: unknown) => { label: string; phrase: string } | null;
+}

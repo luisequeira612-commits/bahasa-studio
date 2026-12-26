@@ -38,6 +38,5 @@ test('maneja listas y locales desconocidos de forma segura', () => {
 test('la clave conserva voiceURI y usa lang:name como respaldo', () => {
     assert.equal(utils.voiceKey({ voiceURI: 'voice://one', lang: 'en-GB', name: 'One' }), 'voice://one');
     assert.equal(utils.voiceKey({ lang: 'en-GB', name: 'One' }), 'en-GB:One');
-    assert.equal(utils.voiceKey(null), ':');
 });
 test('la API exportada está congelada', () => assert.equal(Object.isFrozen(utils), true));

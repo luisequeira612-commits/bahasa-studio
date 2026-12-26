@@ -46,3 +46,32 @@ test('none action is disabled and a failed callback restores the button for retr
   view.render({cards:[{hostId:'adaptiveLearningRecommendationLearn',visible:true,variant:'recommendation',recommendation:{title:'Siguiente',description:'Texto',label:'Reintentar',action:'lesson'}}],onAction:async()=>{throw Error('retry');}});
   const button=hosts[0].children[2]; await button.listeners.click(); assert.equal(button.disabled,false);
 });
+
+test('review action stays pending until its async callback settles and receives the review recommendation', async () => {
+  const {view,hosts}=setup(['adaptiveRecommendationLearn']);
+  const recommendation={title:'Repaso pendiente',action:'lesson'};
+  let release;
+  let received;
+  view.render({
+    cards:[{hostId:'adaptiveRecommendationLearn',visible:true,variant:'review',reviewCount:2,recommendation}],
+    onAction:(action,model)=>{received={action,model};return new Promise(resolve=>{release=resolve;});}
+  });
+  const button=hosts[0].children[0].children[1];
+  const pending=button.listeners.click();
+  assert.equal(button.disabled,true);
+  assert.equal(received.action,'review');
+  assert.equal(received.model,recommendation);
+  release();
+  await pending;
+  assert.equal(button.disabled,true,'a completed one-shot action remains disabled until the card is rendered again');
+});
+
+test('recommendation view leaves unrelated hosts untouched when no card model matches',()=>{
+  const {view,hosts}=setup(['adaptiveRecommendation','unrelatedHost']);
+  const untouched=hosts[1];
+  const child=new (class {constructor(){this.textContent='keep';}})();
+  untouched.children.push(child);
+  view.render({cards:[{hostId:'adaptiveRecommendation',visible:false}]});
+  assert.equal(untouched.children[0],child);
+  assert.equal(untouched.hidden,false);
+});

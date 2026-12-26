@@ -14,7 +14,8 @@
         if (shuffled.length > 1 && shuffled.length === expected.length &&
             shuffled.every((word, index) => word === expected[index])) {
             const swapIndex = shuffled.findIndex((word, index) => index > 0 && word !== shuffled[0]);
-            if (swapIndex > 0) [shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]];
+            if (swapIndex > 0)
+                [shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]];
         }
         return shuffled;
     }

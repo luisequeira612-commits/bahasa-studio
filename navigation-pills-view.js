@@ -1,8 +1,3 @@
-/**
- * @typedef {Object} GuardiNavigationPillsViewApi
- * @property {(doc?: Document | null) => void} render
- */
-
 (function (root) {
     'use strict';
 

@@ -814,3 +814,44 @@ interface Window {
     SpeechRecognition?: GuardiSpeechRecognitionConstructor;
     webkitSpeechRecognition?: GuardiSpeechRecognitionConstructor;
 }
+
+
+interface GuardiCourseUnit {
+    id: string;
+    title: string;
+    lessons?: readonly unknown[];
+    vocab?: readonly unknown[];
+    [key: string]: unknown;
+}
+
+interface GuardiCourseLevel {
+    id: string;
+    units: readonly GuardiCourseUnit[];
+    totalUnits?: number;
+    [key: string]: unknown;
+}
+
+interface GuardiCourseUnitProgress {
+    completed: boolean;
+    lessons: readonly unknown[];
+    completedLessonCount: number;
+}
+
+interface GuardiCourseRouteViewContext {
+    selectedLearningLevel?: string;
+    recentlyCompletedUnitId?: string | null;
+    getVisibleLearningUnits(level: GuardiCourseLevel): GuardiCourseUnit[];
+    populateEmergencyUnitSelect(): void;
+    updateJumpToCurrentVisibility(): void;
+    openUnitSheet(unitId: string, trigger: EventTarget | null): void;
+}
+
+declare var CourseData: { levels: readonly GuardiCourseLevel[] };
+declare var A2_RELEASE_ENABLED: boolean;
+declare function getCurrentLearningLevelId(): string;
+declare function getUnitProgressState(level: GuardiCourseLevel, unit: GuardiCourseUnit): GuardiCourseUnitProgress;
+declare function isUnitUnlocked(level: GuardiCourseLevel, unit: GuardiCourseUnit): boolean;
+declare function getEmergencyUnitSkips(): string[];
+declare function getLearningLevels(): GuardiCourseLevel[];
+declare var CurriculumLoader: { adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null };
+declare var LessonEngine: { currentUnit?: { vocab?: readonly unknown[] } | null };

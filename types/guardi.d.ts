@@ -761,3 +761,56 @@ interface GuardiWrittenResponseApi {
 interface Window {
     WrittenResponse: Readonly<GuardiWrittenResponseApi>;
 }
+
+
+/** Additional browser APIs used by the audio and tap-translation runtime. */
+interface GuardiTapTranslationTextUtilsApi {
+    escapeHtml(value: unknown): string;
+    wordTokens(value: unknown): RegExpMatchArray[];
+    normToken(value: unknown, locale?: string): string;
+}
+
+interface GuardiAppSrsViewApi {
+    recordSkillSession?: (skill: 'writing' | 'conversation') => Promise<unknown>;
+}
+
+interface GuardiAudioEngineApi {
+    speak(text: unknown): boolean;
+    init(): void;
+}
+
+interface GuardiPronunciationRecognitionResult {
+    readonly isFinal: boolean;
+    readonly length: number;
+    [index: number]: { readonly transcript: string };
+}
+
+interface GuardiPronunciationRecognitionEvent {
+    readonly results: ArrayLike<GuardiPronunciationRecognitionResult>;
+}
+
+interface GuardiSpeechRecognitionLike {
+    lang: string;
+    continuous: boolean;
+    interimResults: boolean;
+    maxAlternatives: number;
+    onresult: ((event: GuardiPronunciationRecognitionEvent) => void) | null;
+    onerror: ((event: { error: string }) => void) | null;
+    onend: (() => void) | null;
+    start(): void;
+    abort(): void;
+}
+
+type GuardiSpeechRecognitionConstructor = new () => GuardiSpeechRecognitionLike;
+
+interface GuardiPronunciationEngineApi {
+    stop(): void;
+    start(targetText: string, status: HTMLElement, button?: HTMLButtonElement | null): void;
+}
+
+interface Window {
+    AudioEngine: GuardiAudioEngineApi;
+    PronunciationEngine: GuardiPronunciationEngineApi;
+    SpeechRecognition?: GuardiSpeechRecognitionConstructor;
+    webkitSpeechRecognition?: GuardiSpeechRecognitionConstructor;
+}

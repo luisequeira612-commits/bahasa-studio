@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    /** @type {readonly GuardiStudyDailyGoal[]} */
     const DAILY_GOALS = [20, 30, 50, 100];
     const DEFAULT_GOAL = 30;
 
@@ -58,12 +59,12 @@
         const yesterday = previousDateKey(now);
         const activity = {
             dailyGoal: isDailyGoal(source.dailyGoal) ? source.dailyGoal : DEFAULT_GOAL,
-            todayDate: isDateKey(source.todayDate) ? source.todayDate : today,
+            todayDate: typeof source.todayDate === 'string' && isDateKey(source.todayDate) ? source.todayDate : today,
             todayXp: safeCount(source.todayXp) ? source.todayXp : 0,
             todayLessons: safeCount(source.todayLessons) ? source.todayLessons : 0,
             todayReviews: safeCount(source.todayReviews) ? source.todayReviews : 0,
-            lastStudyDate: source.lastStudyDate === null || source.lastStudyDate === undefined || isDateKey(source.lastStudyDate)
-                ? (source.lastStudyDate || null) : null,
+            lastStudyDate: source.lastStudyDate === null || source.lastStudyDate === undefined || (typeof source.lastStudyDate === 'string' && isDateKey(source.lastStudyDate))
+                ? (typeof source.lastStudyDate === 'string' && source.lastStudyDate ? source.lastStudyDate : null) : null,
             currentStreak: safeCount(source.currentStreak) ? source.currentStreak : 0,
             longestStreak: safeCount(source.longestStreak) ? source.longestStreak : 0,
             skillStats: normalizeSkillStats(source.skillStats)

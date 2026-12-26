@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    /** @type {Window['renderStudyLanguageSheetView']} */
     window.renderStudyLanguageSheetView = function (context) {
         const { languages, active, level, progress, onSelect } = context || {};
         const currentFlag = document.getElementById('studyLanguageCurrentFlag');

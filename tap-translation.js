@@ -94,19 +94,10 @@
             return '<div class="tap-translation-sentence">' + speaker + '<span class="tap-translation-phrase" lang="' + textUtils.escapeHtml(sourceLocale) + '">' + output + '</span></div>';
         };
 
-        window.parseTapTranslationPrompt = function (prompt, language) {
-            const text = String(prompt || '');
-            const colon = text.match(/^(.+?:)\s*(?:[«“"'](.+?)[»”"']|(.+))$/u);
-            if (colon) return { label: colon[1], phrase: (colon[2] || colon[3] || '').trim() };
-            const quoted = text.match(/^(.+?)\s*[«“"'](.+?)[»”"']\s*\??$/u);
-            if (quoted) return { label: quoted[1].trim(), phrase: quoted[2].trim() };
-            return { label: language === 'es' ? 'Traduce al idioma objetivo:' : text, phrase: text };
-        };
-
-        window.parseTapMeaningPrompt = function (prompt) {
-            const match = String(prompt || '').match(/^(¿Qué significa)\s*[«“"']?(.+?)[»”"']?\?$/iu);
-            return match ? { label: match[1] + ':', phrase: match[2].trim() } : null;
-        };
+        const promptParser = window.TapTranslationPromptParser;
+        if (!promptParser) throw new Error('TapTranslationPromptParser must load before tap-translation.js.');
+        window.parseTapTranslationPrompt = promptParser.parseTranslationPrompt;
+        window.parseTapMeaningPrompt = promptParser.parseMeaningPrompt;
 
         function initTapTranslationBubble() {
             const bubble = document.getElementById('tapTranslationBubble');

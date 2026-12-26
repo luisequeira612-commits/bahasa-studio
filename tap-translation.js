@@ -1,10 +1,8 @@
     (() => {
         'use strict';
-        const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        })[char]);
-        const wordTokens = value => [...String(value || '').matchAll(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)];
-        const normToken = (value, locale) => String(value || '').normalize('NFKC').toLocaleLowerCase(locale || 'und').replace(/[^\p{L}\p{M}]/gu, '');
+        const textUtils = window.TapTranslationTextUtils;
+        if (!textUtils) throw new Error('TapTranslationTextUtils must load before tap-translation.js.');
+
 
         window.getTapTranslationVocabulary = function () {
             const language = LanguageManager.getActiveLanguage();
@@ -39,7 +37,7 @@
                 const target = isSpanishSource ? String(word.text) : String(word.translation);
                 const variants = [source, ...source.split(/\s+\/\s+/u)].filter(Boolean);
                 for (const variant of variants) {
-                    const tokens = wordTokens(variant).map(match => normToken(match[0], sourceLocale)).filter(Boolean);
+                    const tokens = textUtils.wordTokens(variant).map(match => textUtils.normToken(match[0], sourceLocale)).filter(Boolean);
                     if (tokens.length) candidates.push({ source: variant, target, tokens, priority: item.priority, vocabId: word.id });
                 }
             }
@@ -49,7 +47,7 @@
 
         window.renderTapTranslationSentence = function (phrase, language) {
             const text = String(phrase || '');
-            const tokens = wordTokens(text);
+            const tokens = textUtils.wordTokens(text);
             const activeLanguage = LanguageManager.getActiveLanguage();
             const sourceLocale = language === 'es' ? 'es' : LanguageManager.getLocale(activeLanguage) || 'und';
             const candidates = translationCandidates(language);
@@ -58,11 +56,11 @@
             let i = 0;
             while (i < tokens.length) {
                 const current = tokens[i];
-                output += escapeHtml(text.slice(cursor, current.index));
+                output += textUtils.escapeHtml(text.slice(cursor, current.index));
                 let found = null;
                 for (const candidate of candidates) {
                     if (candidate.tokens.length < 1 || i + candidate.tokens.length > tokens.length) continue;
-                    const slice = tokens.slice(i, i + candidate.tokens.length).map(token => normToken(token[0], sourceLocale));
+                    const slice = tokens.slice(i, i + candidate.tokens.length).map(token => textUtils.normToken(token[0], sourceLocale));
                     if (!candidate.tokens.every((token, j) => token === slice[j])) continue;
                     const sameCandidates = candidates.filter(other => other.tokens.length === candidate.tokens.length &&
                         other.tokens.every((token, j) => token === candidate.tokens[j]));
@@ -77,23 +75,23 @@
                     const end = last.index + last[0].length;
                     const visible = text.slice(current.index, end);
                     output += '<button type="button" class="tap-translation-word" data-translation="' +
-                        escapeHtml(found.target) + '"' + (found.vocabId ? ' data-vocab-id="' + escapeHtml(found.vocabId) + '"' : '') +
-                        ' aria-label="Ver traducción de ' + escapeHtml(visible) + '" aria-controls="tapTranslationBubble" aria-expanded="false">' +
-                        escapeHtml(visible) + '</button>';
+                        textUtils.escapeHtml(found.target) + '"' + (found.vocabId ? ' data-vocab-id="' + textUtils.escapeHtml(found.vocabId) + '"' : '') +
+                        ' aria-label="Ver traducción de ' + textUtils.escapeHtml(visible) + '" aria-controls="tapTranslationBubble" aria-expanded="false">' +
+                        textUtils.escapeHtml(visible) + '</button>';
                     cursor = end;
                     i += found.tokens.length;
                 } else {
                     const end = current.index + current[0].length;
-                    output += escapeHtml(text.slice(current.index, end));
+                    output += textUtils.escapeHtml(text.slice(current.index, end));
                     cursor = end;
                     i++;
                 }
             }
-            output += escapeHtml(text.slice(cursor));
+            output += textUtils.escapeHtml(text.slice(cursor));
             const speaker = language !== 'es'
-                ? '<button type="button" class="tap-translation-speaker" aria-label="Escuchar frase" data-audio="' + escapeHtml(text) +
+                ? '<button type="button" class="tap-translation-speaker" aria-label="Escuchar frase" data-audio="' + textUtils.escapeHtml(text) +
                     '" onclick="AudioEngine.speak(this.dataset.audio)"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>' : '';
-            return '<div class="tap-translation-sentence">' + speaker + '<span class="tap-translation-phrase" lang="' + escapeHtml(sourceLocale) + '">' + output + '</span></div>';
+            return '<div class="tap-translation-sentence">' + speaker + '<span class="tap-translation-phrase" lang="' + textUtils.escapeHtml(sourceLocale) + '">' + output + '</span></div>';
         };
 
         window.parseTapTranslationPrompt = function (prompt, language) {

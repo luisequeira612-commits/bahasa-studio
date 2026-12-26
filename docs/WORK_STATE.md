@@ -203,3 +203,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1358 fusionada como `188b8bac64dfadcaa1651e267b4e305d341d5305`; la extracción de análisis de habilidades mantiene su API pública.
 - Siguiente extracción: mover la política pura de prioridades y recomendaciones a `adaptive-recommendation-policy.js`; `AdaptiveLearning.recommend()` seguirá disponible como fachada.
 - Se preservan el orden de prioridades, los mensajes, los tipos de acción, el tratamiento de errores SRS y la contextualización de habilidad. No se cambian datos persistidos ni acciones del dashboard.
+
+
+## 2026-12-26 — Modularización: utilidades de texto de traducción al tocar
+
+- Tras fusionar #1359, esta extracción parte directamente de `main` para evitar una dependencia entre PR.
+- `tap-translation-text-utils.js` contiene escape HTML, tokenización Unicode y normalización localizada; el consumidor conserva vocabulario, candidatos, renderizado, parsers, burbuja y SRS.
+- El arnés portugués carga la dependencia y las pruebas cubren Unicode, offsets, locales y escape HTML.

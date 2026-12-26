@@ -13,24 +13,16 @@ window.AudioEngine = {
         return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3' };
     },
     matchesActiveLanguage(voice) {
-        const language = this.getLanguageConfig();
-        const voiceLocale = String(voice && voice.lang || '').toLowerCase();
-        const fallbackLocales = Array.isArray(language.voiceFallbackLocales) ? language.voiceFallbackLocales : [];
-        if (fallbackLocales.length) return [language.locale, ...fallbackLocales].some(locale => String(locale).toLowerCase() === voiceLocale);
-        const languageTag = String(language.locale || 'pt-BR').toLowerCase().split('-')[0];
-        return voiceLocale.split('-')[0] === languageTag;
+        return window.AudioVoiceUtils.matchesActiveLanguage(voice, this.getLanguageConfig());
     },
     voicePriority(voice) {
-        const language = this.getLanguageConfig();
-        const preferred = [language.locale, ...(Array.isArray(language.voiceFallbackLocales) ? language.voiceFallbackLocales : [])].map(x => String(x).toLowerCase());
-        const index = preferred.indexOf(String(voice && voice.lang || '').toLowerCase());
-        return index < 0 ? preferred.length : index;
+        return window.AudioVoiceUtils.voicePriority(voice, this.getLanguageConfig());
     },
     getActiveLanguageVoices() {
-        return this.voices.filter(voice => this.matchesActiveLanguage(voice)).sort((a,b) => this.voicePriority(a)-this.voicePriority(b));
+        return window.AudioVoiceUtils.getActiveLanguageVoices(this.voices, this.getLanguageConfig());
     },
     voiceKey(voice) {
-        return voice.voiceURI || (String(voice.lang || '') + ':' + String(voice.name || ''));
+        return window.AudioVoiceUtils.voiceKey(voice);
     },
     hashText(text) {
         return window.AudioTextHash.hashText(text);

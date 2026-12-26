@@ -63,3 +63,20 @@ test('app loads extracted SRS module before inline engine and delegates merge', 
     assert.match(html, /window\.SRSRecords\.merge\(records, wordId\)/);
     assert.doesNotMatch(html, /function mergeSrsRecords\s*\(/);
 });
+
+
+test('malformed SRS entries are ignored and an all-malformed collection returns null', () => {
+    const api = load();
+    assert.equal(api.merge([null, undefined, 7, 'bad', []], 'word-invalid'), null);
+    const merged = api.merge([
+        null,
+        7,
+        [],
+        { attempts: 2, correct: 1, incorrect: 1, lastReviewed: 100, interval: 3, repetition: 1 },
+        undefined
+    ], 'word-valid');
+    assert.equal(merged.wordId, 'word-valid');
+    assert.equal(merged.attempts, 2);
+    assert.equal(merged.correct, 1);
+    assert.equal(merged.incorrect, 1);
+});

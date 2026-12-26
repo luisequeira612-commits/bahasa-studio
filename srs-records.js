@@ -3,8 +3,10 @@
     // Mirrored snapshots count once; distinct legacy histories add their counters.
     function merge(records, wordId) {
         if (!Array.isArray(records) || records.length === 0) return null;
+        const validRecords = records.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+        if (validRecords.length === 0) return null;
         const unique = new Map();
-        for (const item of records) {
+        for (const item of validRecords) {
             const signature = JSON.stringify([
                 item.attempts || 0, item.correct || 0, item.incorrect || 0,
                 item.lastReviewed ?? null, item.interval || 0, item.repetition || 0,

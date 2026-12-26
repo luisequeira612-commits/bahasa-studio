@@ -36,6 +36,7 @@
     "language-validation.js",
     "study-history-records.js",
     "adaptive-recommendation-policy.js",
-    "study-activity.js"
+    "study-activity.js",
+    "study-language-sheet.js"
   ]
 }

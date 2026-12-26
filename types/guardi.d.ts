@@ -240,13 +240,13 @@ interface Window {
 
 
 interface GuardiStudyHistoryDay {
-    readonly date: string;
-    readonly xp: number;
-    readonly lessons: number;
-    readonly reviews: number;
-    readonly attempts: number;
-    readonly correct: number;
-    readonly sessions: number;
+    date: string;
+    xp: number;
+    lessons: number;
+    reviews: number;
+    attempts: number;
+    correct: number;
+    sessions: number;
 }
 
 interface GuardiStudyHistoryApi {
@@ -735,13 +735,13 @@ interface GuardiWrittenResponseResult {
 }
 
 interface GuardiWrittenResponseLogEntry {
-    readonly exerciseId?: string;
-    readonly normalizedText?: string;
-    readonly type?: string;
-    readonly count?: number;
-    readonly date?: string;
-    readonly originalText?: string;
-    readonly [key: string]: unknown;
+    exerciseId?: string;
+    normalizedText?: string;
+    type?: string;
+    count?: number;
+    date?: string;
+    originalText?: string;
+    [key: string]: unknown;
 }
 
 interface GuardiWrittenResponseApi {
@@ -757,8 +757,6 @@ interface GuardiWrittenResponseApi {
     exportLog(): void;
     clearWithConfirmation(): void;
 }
-
-declare var WrittenResponse: Readonly<GuardiWrittenResponseApi>;
 
 interface Window {
     WrittenResponse: Readonly<GuardiWrittenResponseApi>;

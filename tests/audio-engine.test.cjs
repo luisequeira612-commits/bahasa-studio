@@ -47,6 +47,7 @@ function createEngine(options = {}) {
         play() {
             this.playCalls++;
             if (options.playError) throw options.playError;
+            if (options.playWithoutPromise) return undefined;
             return options.playPromise ? options.playPromise(this) : Promise.resolve();
         }
         pause() { this.paused = true; }
@@ -474,4 +475,15 @@ test('usa la voz del dispositivo si Audio.play lanza una excepción síncrona', 
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].text, 'frase con fallo síncrono');
     assert.equal(setup.spoken[0].lang, 'pt-BR');
+});
+
+
+test('mantiene la reproducción cuando Audio.play no devuelve una promesa', () => {
+    const setup = createEngine({ playWithoutPromise: true });
+
+    assert.equal(setup.engine.speak('frase sin promesa'), true);
+    assert.equal(setup.createdAudio.length, 1);
+    assert.equal(setup.createdAudio[0].playCalls, 1);
+    assert.equal(setup.engine.currentAudio, setup.createdAudio[0]);
+    assert.equal(setup.spoken.length, 0);
 });

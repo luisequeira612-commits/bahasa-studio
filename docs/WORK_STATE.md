@@ -203,3 +203,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1358 fusionada como `188b8bac64dfadcaa1651e267b4e305d341d5305`; la extracción de análisis de habilidades mantiene su API pública.
 - Siguiente extracción: mover la política pura de prioridades y recomendaciones a `adaptive-recommendation-policy.js`; `AdaptiveLearning.recommend()` seguirá disponible como fachada.
 - Se preservan el orden de prioridades, los mensajes, los tipos de acción, el tratamiento de errores SRS y la contextualización de habilidad. No se cambian datos persistidos ni acciones del dashboard.
+
+
+## 2026-12-26 — Modularización: validación del catálogo de idiomas
+
+- Se extraen `validateLanguageConfig` y `validateLanguageCatalog` a `language-validation.js`, un módulo puro sin almacenamiento ni efectos de interfaz.
+- `LanguageManager` conserva ambos métodos públicos y delega en el validador; se mantienen intactos catálogo, selección, persistencia y reglas de disponibilidad.
+- Se añade cobertura independiente de configuraciones parciales, rutas, niveles, voces alternativas, duplicados e inmutabilidad.

@@ -1,5 +1,5 @@
 # Guardi — estado de trabajo
-Actualizado: 22 dic 2026.
+Actualizado: 25 dic 2026.
 
 ## 2026-12-22 — Publicación completa de alemán A1
 
@@ -252,3 +252,12 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - `stop()` restaura el botón de su propia sesión de forma síncrona; el `end` posterior de esa sesión queda sin efecto.
 - Se añade una regresión que comprueba ambos lados de la carrera: el final tardío no desbloquea la sesión nueva y el final de la sesión activa sí restaura el botón.
 - No se modifica la política de privacidad ni se almacenan audio o transcripciones.
+
+
+## 2026-12-25 — Modularización: presentación de la barra superior
+
+- Se extraen el ajuste responsive del espacio y las etiquetas accesibles de racha/XP a `topbar-ui.js`.
+- `App` conserva sus métodos públicos como fachada y delega en el módulo nuevo.
+- No se cambia el cálculo ni el almacenamiento de racha, XP u objetivos diarios.
+- Se añaden pruebas unitarias de etiquetas compactas/completas, atributos accesibles, cambio de breakpoint y ausencia de elementos.
+- El módulo se incluye en el preview de PR; se incrementa la versión del Service Worker para actualizar el shell.

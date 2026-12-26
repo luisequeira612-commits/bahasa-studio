@@ -1,6 +1,6 @@
 importScripts('./language-manager.js');
 
-const CACHE_NAME = 'bahasa-studio-v3.8.189';
+const CACHE_NAME = 'bahasa-studio-v3.8.190';
 // Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;

@@ -89,5 +89,5 @@ test('U19-U21 introduce no exact normalized vocabulary duplicates against A1 and
 });
 test('service worker keeps curriculum online and does not precache A2 U19-U21 with cache v3.8.189',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source,/bahasa-studio-v3\.8.189/);
+ assert.match(source, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
 });

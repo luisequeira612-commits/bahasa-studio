@@ -228,3 +228,11 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - `stop()` restaura el botón de su propia sesión de forma síncrona; el `end` posterior de esa sesión queda sin efecto.
 - Se añade una regresión que comprueba ambos lados de la carrera: el final tardío no desbloquea la sesión nueva y el final de la sesión activa sí restaura el botón.
 - No se modifica la política de privacidad ni se almacenan audio o transcripciones.
+
+
+## 2026-12-25 — Modularización: presentación de la barra superior
+
+- Se separa la presentación responsive de racha/XP a `topbar-ui.js`; `App.updateTopbarChipSpacing()` y `App.applyTopbarChipLabels()` siguen disponibles como fachada.
+- La extracción conserva los textos completos, etiquetas accesibles y el breakpoint de 380 px.
+- No mueve lógica de actividad, XP, persistencia ni objetivos diarios.
+- Pruebas directas del módulo añadidas a Regression; el archivo forma parte del preview de PR.

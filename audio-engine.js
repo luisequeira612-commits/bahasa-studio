@@ -37,7 +37,7 @@ window.AudioEngine = {
         if (![0.5, 0.7, 0.85, 1].includes(rate)) return false;
         this.rate = rate;
         ['audioPlaybackRate', 'lessonAudioPlaybackRate'].forEach(id => {
-            const control = document.getElementById(id) as HTMLInputElement | null;
+            const control = /** @type {HTMLInputElement | null} */ (document.getElementById(id));
             if (control) control.value = String(rate);
         });
         if (this.currentAudio) this.currentAudio.playbackRate = rate;
@@ -48,7 +48,7 @@ window.AudioEngine = {
         return true;
     },
     renderVoiceOptions() {
-        const select = document.getElementById('audioVoiceSelect') as HTMLSelectElement | null;
+        const select = /** @type {HTMLSelectElement | null} */ (document.getElementById('audioVoiceSelect'));
         if (!select) return;
         select.replaceChildren();
         const automatic = document.createElement('option');

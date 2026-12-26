@@ -17,7 +17,7 @@
     }
 
     function normalizeDay(value) {
-        if (!value || typeof value !== 'object' || !validDateKey(value.date)) return null;
+        if (!value || typeof value !== 'object' || Array.isArray(value) || !validDateKey(value.date)) return null;
         const day = emptyDay(value.date);
         ['xp', 'lessons', 'reviews', 'attempts', 'correct', 'sessions'].forEach(key => {
             day[key] = safeCount(value[key]) ? value[key] : 0;

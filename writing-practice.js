@@ -142,7 +142,11 @@
                 status.textContent = 'Ejemplo visible. Compara las ideas y la claridad; no se ha asignado ninguna nota.';
                 if (!practiceRecorded && typeof App !== 'undefined' && typeof App.recordSkillSession === 'function') {
                     practiceRecorded = true;
-                    App.recordSkillSession('writing').catch(error => console.error('No se pudo registrar la práctica de escritura:', error));
+                    try {
+                        App.recordSkillSession('writing');
+                    } catch (error) {
+                        console.error('No se pudo registrar la práctica de escritura:', error);
+                    }
                 }
             });
             const disclaimer = make('p', 'Sin nota, sin XP ni registro SRS. Solo se cuenta una sesión al comparar tu borrador con el ejemplo; el texto no se guarda ni se incluye en las copias de seguridad.', 'text-muted');

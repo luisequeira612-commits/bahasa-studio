@@ -135,3 +135,41 @@ test('dictionary integration keeps vocabulary adaptation in App and preserves fi
     assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
         'application initialization continues loading the dictionary');
 });
+
+
+test('dictionary renderer falls back when replaceChildren is unavailable and uses the root document', () => {
+    const { view, container } = setup();
+    container.children.push({ textContent: 'stale card' });
+    container.replaceChildren = undefined;
+    container.textContent = 'old content';
+
+    assert.doesNotThrow(() => view.render({
+        container,
+        entries: [{ text: 'casa', translation: 'house' }]
+    }));
+    assert.equal(container.textContent, '');
+    assert.equal(container.children.length, 1);
+    assert.equal(container.children[0].children[0].children[0].textContent, 'casa');
+
+    const document = container.ownerDocument;
+    container.ownerDocument = null;
+    const fallbackContainer = {
+        textContent: 'old',
+        children: [],
+        replaceChildren: undefined
+    };
+    const root = { document, DictionaryView: view };
+    assert.doesNotThrow(() => {
+        // Exercise the public renderer with the document supplied by its root.
+        const source = require('node:fs').readFileSync(
+            require('node:path').join(__dirname, '..', 'dictionary-view.js'), 'utf8'
+        );
+        require('node:vm').runInNewContext(source, { window: root });
+        root.DictionaryView.render({
+            container: fallbackContainer,
+            entries: [{ text: 'sol', translation: 'sun' }]
+        });
+    });
+    assert.equal(fallbackContainer.children.length, 1);
+    assert.equal(fallbackContainer.children[0].children[0].children[0].textContent, 'sol');
+});

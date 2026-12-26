@@ -14,7 +14,16 @@
 
         if (!active || !Array.isArray(languages) || !availableList || !upcomingList) return false;
 
-        const safeProgress = progress || { total: 0, completed: 0, percent: 0 };
+        const rawProgress = progress && typeof progress === 'object' ? progress : {};
+        const total = Number.isSafeInteger(rawProgress.total) && rawProgress.total >= 0 ? rawProgress.total : 0;
+        const completedValue = Number.isSafeInteger(rawProgress.completed) && rawProgress.completed >= 0
+            ? rawProgress.completed : 0;
+        const safeProgress = {
+            total,
+            completed: Math.min(total, completedValue),
+            percent: Number.isFinite(rawProgress.percent)
+                ? Math.max(0, Math.min(100, rawProgress.percent)) : 0
+        };
         if (currentFlag) currentFlag.textContent = active.flag;
         if (currentName) currentName.textContent = active.name;
         if (currentProgress) {

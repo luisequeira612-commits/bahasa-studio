@@ -7,7 +7,9 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'study-activity.js'), 'utf8');
+const recordsSource = fs.readFileSync(path.join(__dirname, '..', 'study-activity-records.js'), 'utf8');
 const sandbox = { window: {} };
+vm.runInNewContext(recordsSource, sandbox);
 vm.runInNewContext(source, sandbox);
 const StudyActivity = sandbox.window.StudyActivity;
 

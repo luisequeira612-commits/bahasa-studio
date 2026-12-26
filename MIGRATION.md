@@ -150,3 +150,9 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 
 - PR #1351 fusionada como `a00afec937dc4fda8aa1c373a1ed3912c18e5541` tras Regression, TypeScript y Offline quality reports verdes en HEAD `73a6874e117a976ad320c66496d1c1e337ad5ce8`; las utilidades de agregación SRS se separaron sin cambiar la API de AdaptiveLearning.
 - Siguiente extracción acotada: normalización pura de registros diarios de actividad; conservar las claves `guardi_study_history_*`, versión de almacenamiento y retención de 30 días.
+
+## 2026-12-25 — Modularización gradual: PR #1353
+
+- En preparación: extraer utilidades puras de fecha, límites de contadores y normalización de estadísticas de habilidades a `study-activity-records.js`.
+- Se mantiene `StudyActivity` como fachada pública; no se cambian rachas, objetivos diarios, XP, formato de backup ni persistencia.
+- La extracción requiere Regression, TypeScript y quality reports verdes en el HEAD exacto antes de fusionar.

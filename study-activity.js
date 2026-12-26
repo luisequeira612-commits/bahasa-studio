@@ -3,60 +3,17 @@
 
     const DAILY_GOALS = [20, 30, 50, 100];
     const DEFAULT_GOAL = 30;
-    const SKILL_KEYS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
-    const SCORED_SKILLS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
+    const records = window.StudyActivityRecords;
+    if (!records) throw new Error('StudyActivityRecords must load before StudyActivity.');
 
-    function dateKey(value) {
-        const date = new Date(value == null ? Date.now() : value);
-        if (Number.isNaN(date.getTime())) throw new Error('Fecha de actividad no válida.');
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return year + '-' + month + '-' + day;
-    }
+    const SKILL_KEYS = records.skillKeys;
+    const SCORED_SKILLS = SKILL_KEYS;
 
-    function isDateKey(value) {
-        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-        const parts = value.split('-').map(Number);
-        const date = new Date(parts[0], parts[1] - 1, parts[2]);
-        return dateKey(date) === value;
-    }
-
-    function previousDateKey(value) {
-        const date = new Date(value == null ? Date.now() : value);
-        date.setDate(date.getDate() - 1);
-        return dateKey(date);
-    }
-
-    function isObject(value) {
-        return Boolean(value && typeof value === 'object' && !Array.isArray(value));
-    }
-
-    function safeCount(value) {
-        return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
-    }
-
-    function defaultSkillStats() {
-        const stats = {};
-        SKILL_KEYS.forEach(skill => { stats[skill] = { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }; });
-        return stats;
-    }
-
-    function normalizeSkillStats(value) {
-        const source = isObject(value) ? value : {};
-        const result = defaultSkillStats();
-        SKILL_KEYS.forEach(skill => {
-            const entry = isObject(source[skill]) ? source[skill] : {};
-            const correct = safeCount(entry.correct) ? entry.correct : 0;
-            const incorrect = safeCount(entry.incorrect) ? entry.incorrect : 0;
-            const totalResults = correct + incorrect;
-            if (!safeCount(totalResults)) return;
-            const attempts = safeCount(entry.attempts) ? Math.max(entry.attempts, totalResults) : totalResults;
-            if (!safeCount(attempts)) return;
-            result[skill] = { attempts: attempts, correct: correct, incorrect: incorrect, sessions: safeCount(entry.sessions) ? entry.sessions : 0 };
-        });
-        return result;
-    }
+    const dateKey = records.dateKey;
+    const previousDateKey = records.previousDateKey;
+    const safeCount = records.safeCount;
+    const defaultSkillStats = records.defaultSkillStats;
+    const normalizeSkillStats = records.normalizeSkillStats;
 
     function markStudyDay(activity, now) {
         const today = dateKey(now);

@@ -471,3 +471,32 @@ interface GuardiAdaptiveSkillUtilsApi {
 interface Window {
     AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
 }
+
+
+type GuardiStudySkillKey = 'recognition' | 'translation' | 'listening' | 'sentenceBuilding' | 'writing' | 'conversation';
+
+interface GuardiStudySkillStats {
+    attempts: number;
+    correct: number;
+    incorrect: number;
+    sessions: number;
+}
+
+type GuardiStudySkillStatsMap = Record<GuardiStudySkillKey, GuardiStudySkillStats>;
+
+interface GuardiStudyActivityRecordsApi {
+    readonly skillKeys: readonly GuardiStudySkillKey[];
+    dateKey(value?: Date | number | string | null): string;
+    isDateKey(value: unknown): boolean;
+    previousDateKey(value?: Date | number | string | null): string;
+    isObject(value: unknown): value is Record<string, unknown>;
+    safeCount(value: unknown): value is number;
+    defaultSkillStats(): GuardiStudySkillStatsMap;
+    normalizeSkillStats(value: unknown): GuardiStudySkillStatsMap;
+}
+
+declare var StudyActivityRecords: Readonly<GuardiStudyActivityRecordsApi>;
+
+interface Window {
+    StudyActivityRecords: Readonly<GuardiStudyActivityRecordsApi>;
+}

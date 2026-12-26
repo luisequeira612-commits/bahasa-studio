@@ -1,14 +1,18 @@
 (function (root) {
   'use strict';
+  /** @param {{ cards?: readonly GuardiAdaptiveRecommendationCard[], onAction?: (action: GuardiRecommendationAction, recommendation: GuardiAdaptiveRecommendation) => void | Promise<void> }} [options] */
   function render({ cards = [], onAction = () => {} } = {}) {
     if (!root.document) return;
-    const models = new Map(cards.map(card => [card.hostId, card]));
+    /** @type {Map<string, GuardiAdaptiveRecommendationCard>} */
+    const models = new Map();
+    cards.forEach(card => models.set(card.hostId, card));
     root.document.querySelectorAll('[data-adaptive-recommendation]').forEach(host => {
-      const card = models.get(host.id);
+      const element = /** @type {HTMLElement} */ (host);
+      const card = models.get(element.id);
       if (!card) return;
-      host.replaceChildren();
-      host.hidden = !card.visible;
-      if (host.hidden) return;
+      element.replaceChildren();
+      element.hidden = !card.visible;
+      if (element.hidden) return;
       if (card.showEmptyState) {
         const mascot = root.document.createElement('img');
         mascot.src = './assets/guardi/guardi-normal.svg'; mascot.width = 100; mascot.height = 100;
@@ -17,7 +21,7 @@
         message.className = 'guardi-empty-message'; message.textContent = 'Todo al día. Guardi está orgulloso.';
         host.append(mascot, message);
       }
-      const isReview = card.variant === 'review', recommendation = card.recommendation || {};
+      const isReview = card.variant === 'review', recommendation = card.recommendation;
       const heading = root.document.createElement('h3'); heading.textContent = recommendation.title || '';
       const description = root.document.createElement('p'); description.id = card.hostId + 'Description';
       let reviewRow = null;

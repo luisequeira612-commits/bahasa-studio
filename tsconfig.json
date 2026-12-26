@@ -42,6 +42,7 @@
     "srs-aggregation-utils.js",
     "tap-translation-text-utils.js",
     "srs-records.js",
-    "study-history.js"
+    "study-history.js",
+    "written-response.js"
   ]
 }

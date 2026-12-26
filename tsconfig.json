@@ -18,6 +18,7 @@
     "curriculum-loader.js",
     "progress-namespace.js",
     "topbar-ui.js",
-    "dictionary-view.js"
+    "dictionary-view.js",
+    "study-dashboard-view.js"
   ]
 }

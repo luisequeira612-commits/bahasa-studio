@@ -184,7 +184,7 @@
             }, true);
             document.addEventListener('click', event => {
                 const target = event.target;
-                const word = target instanceof Element ? target.closest<HTMLButtonElement>('.tap-translation-word') : null;
+                const word = target instanceof Element ? /** @type {HTMLButtonElement | null} */ (target.closest('.tap-translation-word')) : null;
                 if (word) {
                     event.preventDefault();
                     // Enter on a native button also emits a click; the keydown handler has already opened it.

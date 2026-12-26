@@ -42,7 +42,7 @@ test('skill lesson selection chooses greatest exercise coverage and preserves ea
     const before = JSON.stringify(lessons);
     const selected = utils.selectSkillLesson('translation', lessons);
     assert.deepEqual(JSON.parse(JSON.stringify(selected)), {
-        unitId: 'u2', lessonIndex: 1, unitTitle: undefined, title: 'Mayor cobertura'
+        unitId: 'u2', lessonIndex: 1, title: 'Mayor cobertura'
     });
     assert.equal(JSON.stringify(lessons), before);
     assert.equal(utils.selectSkillLesson('unknown', lessons), null);

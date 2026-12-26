@@ -177,3 +177,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1355 fusionada como `a6e5c51688641b91272f288d0659b3f72a4882ce` tras Regression y JavaScript type checks verdes en el HEAD exacto `30a86819b4fc8abf386ff6d69ba1483a950397f3`.
 - `audio-text-hash.js` contiene el hash SHA-1 para rutas de audio; `AudioEngine.hashText()` mantiene la API pública y el mismo resultado.
 - Se preservan normalización, UTF-8, hash truncado, rutas, clips, manifiestos y cachés.
+
+
+## 2026-12-25 — Modularización gradual: selección de voces de audio
+
+- En preparación: extraer coincidencia de locale, prioridad, selección ordenada y clave de voces del dispositivo a `audio-voice-utils.js`.
+- `AudioEngine` conserva sus métodos públicos y el motor mantiene la selección de voz, locales de respaldo y reproducción actuales.
+- La extracción no cambia audio grabado, TTS, preferencias, persistencia ni configuración de idiomas.

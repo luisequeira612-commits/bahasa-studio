@@ -1,6 +1,7 @@
 (function (root) {
     'use strict';
 
+    /** @param {unknown} text @returns {string | null} */
     function hashText(text) {
         const normalized = String(text ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
         if (!normalized) return null;

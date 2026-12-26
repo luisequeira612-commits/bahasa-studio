@@ -261,3 +261,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - No se cambia el cálculo ni el almacenamiento de racha, XP u objetivos diarios.
 - Se añaden pruebas unitarias de etiquetas compactas/completas, atributos accesibles, cambio de breakpoint y ausencia de elementos.
 - El módulo se incluye en el preview de PR; se incrementa la versión del Service Worker para actualizar el shell.
+
+
+## 2026-12-26 — Cobertura TypeScript de vistas independientes
+
+- PR #1390 incorpora `study-dashboard-view.js` al chequeo de TypeScript mediante contratos JSDoc/declaraciones compartidas; no cambia el renderizado ni los datos del dashboard.
+- La comprobación incluye la API pública de la vista y el modelo opcional de racha, objetivo diario, XP, lecciones, repasos y habilidades.
+- La vista mantiene su implementación JavaScript; esta etapa verifica tipos sin convertir módulos ni modificar el comportamiento en runtime.

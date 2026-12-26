@@ -39,6 +39,7 @@
     "study-activity.js",
     "study-language-sheet.js",
     "word-meaning-popup.js",
-    "srs-aggregation-utils.js"
+    "srs-aggregation-utils.js",
+    "tap-translation-text-utils.js"
   ]
 }

@@ -8,7 +8,7 @@
 
     /** @param {unknown} value @returns {number} */
     function count(value) {
-        return Number.isSafeInteger(value) && value > 0 ? value : 0;
+        return typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : 0;
     }
 
     /** @param {GuardiAdaptiveRecommendation} recommendation @param {GuardiAdaptiveWeakestSkill | null} focus @returns {GuardiAdaptiveRecommendation} */

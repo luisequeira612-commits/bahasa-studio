@@ -775,8 +775,33 @@ interface GuardiAppSrsViewApi {
 }
 
 interface GuardiAudioEngineApi {
-    speak(text: unknown): boolean;
+    synth: SpeechSynthesis | null;
+    voices: SpeechSynthesisVoice[];
+    activeLanguageVoice: SpeechSynthesisVoice | null;
+    selectedVoice: SpeechSynthesisVoice | null;
+    voicePreference: string;
+    currentAudio: HTMLAudioElement | null;
+    rate: number;
+    lessonLabelObserver?: MutationObserver;
+    getLanguageConfig(): GuardiLanguageConfig;
+    matchesActiveLanguage(voice: SpeechSynthesisVoice): boolean;
+    voicePriority(voice: SpeechSynthesisVoice): number;
+    getActiveLanguageVoices(): SpeechSynthesisVoice[];
+    voiceKey(voice: SpeechSynthesisVoice): string;
+    hashText(text: unknown): string | null;
+    stopCurrentAudio(): void;
+    setRate(value: unknown, persist?: boolean): boolean;
+    renderVoiceOptions(): void;
+    updateVoiceStatus(): void;
+    refreshVoices(): void;
+    setVoice(value: unknown, persist?: boolean): boolean;
+    localizeCourseLabels(): void;
+    observeCourseLabels(): void;
     init(): void;
+    speakWithDeviceVoice(text: string): boolean;
+    playRecorded(text: string): boolean;
+    speak(text: unknown): boolean;
+    testVoice(): boolean;
 }
 
 interface GuardiPronunciationRecognitionResult {
@@ -866,3 +891,7 @@ interface Window {
 
 /** Existing IndexedDB facade used by runtime settings. */
 declare var DB: { set(store: string, key: string, value: unknown): Promise<unknown> };
+
+interface Window {
+    renderCourseRouteView: (this: GuardiCourseRouteViewContext) => void;
+}

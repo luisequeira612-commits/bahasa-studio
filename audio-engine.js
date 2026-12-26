@@ -10,7 +10,7 @@ window.AudioEngine = {
         const manager = window.LanguageManager;
         const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3' };
+        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', testPhrase: undefined };
     },
     matchesActiveLanguage(voice) {
         return window.AudioVoiceUtils.matchesActiveLanguage(voice, this.getLanguageConfig());
@@ -37,7 +37,7 @@ window.AudioEngine = {
         if (![0.5, 0.7, 0.85, 1].includes(rate)) return false;
         this.rate = rate;
         ['audioPlaybackRate', 'lessonAudioPlaybackRate'].forEach(id => {
-            const control = document.getElementById(id);
+            const control = document.getElementById(id) as HTMLInputElement | null;
             if (control) control.value = String(rate);
         });
         if (this.currentAudio) this.currentAudio.playbackRate = rate;
@@ -48,7 +48,7 @@ window.AudioEngine = {
         return true;
     },
     renderVoiceOptions() {
-        const select = document.getElementById('audioVoiceSelect');
+        const select = document.getElementById('audioVoiceSelect') as HTMLSelectElement | null;
         if (!select) return;
         select.replaceChildren();
         const automatic = document.createElement('option');

@@ -17,6 +17,7 @@
     "language-manager.js",
     "curriculum-loader.js",
     "progress-namespace.js",
-    "topbar-ui.js"
+    "topbar-ui.js",
+    "dictionary-view.js"
   ]
 }

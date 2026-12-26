@@ -561,3 +561,35 @@ declare var StudyHistoryRecords: Readonly<GuardiStudyHistoryRecordsApi>;
 interface Window {
     StudyHistoryRecords: Readonly<GuardiStudyHistoryRecordsApi>;
 }
+
+
+interface GuardiStudyActivity {
+    dailyGoal: 20 | 30 | 50 | 100;
+    todayDate: string;
+    todayXp: number;
+    todayLessons: number;
+    todayReviews: number;
+    lastStudyDate: string | null;
+    currentStreak: number;
+    longestStreak: number;
+    skillStats: GuardiStudySkillStatsMap;
+}
+
+interface GuardiStudyActivityApi {
+    readonly dailyGoals: readonly (20 | 30 | 50 | 100)[];
+    readonly skillKeys: readonly GuardiStudySkillKey[];
+    dateKey(value?: Date | number | string | null): string;
+    createDefault(now?: Date | number | string | null): GuardiStudyActivity;
+    normalize(value: unknown, now?: Date | number | string | null): GuardiStudyActivity;
+    record(value: unknown, kind: 'points' | 'lesson' | 'review', amount: unknown, now?: Date | number | string | null): GuardiStudyActivity;
+    setGoal(value: unknown, goal: unknown, now?: Date | number | string | null): GuardiStudyActivity;
+    skillForExercise(type: unknown, hasAudio?: boolean): GuardiStudySkillKey | null;
+    recordSkill(value: unknown, skill: GuardiStudySkillKey, isCorrect: boolean, now?: Date | number | string | null): GuardiStudyActivity;
+    recordSkillSession(value: unknown, skill: 'writing' | 'conversation', now?: Date | number | string | null): GuardiStudyActivity;
+    validateBackup(value: unknown, now?: Date | number | string | null): GuardiStudyActivity;
+    currentStreak(value: unknown, now?: Date | number | string | null): number;
+}
+
+interface Window {
+    StudyActivity: GuardiStudyActivityApi;
+}

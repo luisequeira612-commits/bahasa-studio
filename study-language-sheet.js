@@ -25,8 +25,9 @@
 
         availableList.replaceChildren();
         upcomingList.replaceChildren();
-        const available = languages.filter(language => language.available);
-        const upcoming = languages.filter(language => !language.available);
+        const validLanguages = languages.filter(language => language && typeof language === 'object');
+        const available = validLanguages.filter(language => language.available);
+        const upcoming = validLanguages.filter(language => !language.available);
         if (availableSection) availableSection.hidden = available.length < 2;
 
         available.forEach(language => {

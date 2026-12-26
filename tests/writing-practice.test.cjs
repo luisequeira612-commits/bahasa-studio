@@ -106,5 +106,5 @@ test('progressive writing includes a routine prompt and an A2 chronological narr
   assert.match(tasksSource, /id: 'study-day'[\s\S]*?example: 'Estudo português todas as manhãs/);
   assert.match(tasksSource, /id: 'recent-experience'[\s\S]*?level: 'A2'/);
   assert.match(tasksSource, /vocabulary: \['ontem', 'primeiro', 'depois', 'em seguida', 'por fim'/);
-  assert.match(tasksSource, /id: 'recent-experience'[\\s\\S]*?situation: 'Cuenta algo que hiciste ayer/);
+  assert.match(tasksSource, /id: 'recent-experience'[\s\S]*?situation: 'Cuenta algo que hiciste ayer/);
 });

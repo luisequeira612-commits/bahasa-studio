@@ -6,10 +6,12 @@
     const skillStatsForLanguage = skillUtils.skillStatsForLanguage;
     const weakestSkill = skillUtils.weakestSkill;
 
+    /** @param {unknown} value @returns {number} */
     function count(value) {
         return Number.isSafeInteger(value) && value > 0 ? value : 0;
     }
 
+    /** @param {GuardiAdaptiveRecommendation} recommendation @param {GuardiAdaptiveWeakestSkill | null} focus @returns {GuardiAdaptiveRecommendation} */
     function contextualize(recommendation, focus) {
         if (!focus) return recommendation;
         const sampleNote = focus.attempts < 10
@@ -21,6 +23,7 @@
         });
     }
 
+    /** @param {GuardiAdaptiveRecommendationInput | null | undefined} input @returns {GuardiAdaptiveRecommendation} */
     function recommend(input) {
         const data = input && typeof input === 'object' ? input : {};
         const languageStats = data.skillStatsByLanguage

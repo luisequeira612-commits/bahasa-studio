@@ -29,6 +29,7 @@
     "tap-translation-prompt.js",
     "pronunciation-text-utils.js",
     "writing-practice-tasks.js",
-    "navigation-pills-view.js"
+    "navigation-pills-view.js",
+    "learning-level-sheet.js"
   ]
 }

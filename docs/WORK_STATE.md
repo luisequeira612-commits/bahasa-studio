@@ -55,11 +55,16 @@ Indonesio queda retirado. No se reactivará ni se regenerará audio hasta que ex
 - GitHub Pages construyó y desplegó correctamente el commit de publicación.
 - No afirmar que A1 completo está lingüísticamente certificado: U1–U35 están publicadas, pero el vocabulario conserva `not_checked`. Las unidades publicadas no deben presentarse como certificación MCER completa.
 
-## Próximos pasos
-1. Comprobar en el dispositivo que alemán aparece como idioma seleccionable y que U1–U4 se pueden abrir y usar sin conexión.
-2. Comprobar en el dispositivo que las 35 unidades de alemán A1 y sus audios funcionan sin conexión; mantener A2–B2 ocultos.
-3. Mantener A2–B2 ocultos hasta su validación independiente.
-4. Tratar zh-Hans como fase independiente.
+## Próximos pasos vigentes
+
+La dirección aprobada es online-first. Las comprobaciones de disponibilidad offline de cursos y audios que aparecen en secciones históricas ya no son criterios de aceptación.
+
+1. Completar la estabilización y modularización gradual del JavaScript, extrayendo únicamente límites con responsabilidades claras y pruebas suficientes.
+2. Verificar en navegador y, cuando haya acceso a dispositivo, en Android: carga online de cursos, navegación entre unidades, estados de red lenta/fallo/reintento y conservación del progreso.
+3. Mantener IndexedDB v1, preferencias y backup JSON v3 compatibles; no borrar progreso ni introducir backend, cuentas o sincronización multidispositivo sin aprobación.
+4. Mantener la reproducción de audio y la integración TTS del dispositivo; no prometer que cursos o contenido estén disponibles sin conexión.
+5. Evaluar la migración gradual a TypeScript cuando la modularización y las pruebas ofrezcan límites estables. Kotlin queda para integración Android nativa; Rust solo se considerará si mediciones reales justifican su uso.
+6. Mantener A2–B2 de alemán ocultos hasta su validación independiente. Tratar zh-Hans como fase curricular separada.
 
 ## Histórico supersedido
 Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indonesio quedan cerradas por la decisión de retirada del 11 dic 2026. No reanudar esos planes.

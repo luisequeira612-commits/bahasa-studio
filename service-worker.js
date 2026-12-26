@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 
 importScripts('./language-manager.js');
-const worker = self as unknown as ServiceWorkerGlobalScope;
+/** @type {ServiceWorkerGlobalScope} */
+const worker = /** @type {unknown} */ (self);
 
 const CACHE_NAME = 'bahasa-studio-v3.8.190';
 // Force a worker update whenever the cache policy changes.
@@ -391,7 +392,7 @@ worker.addEventListener('activate', (e) => {
             for (const name of cacheNames) {
                 if (!name.startsWith(audioCachePrefix)) continue;
                 const language = name.slice(audioCachePrefix.length);
-                if (!AUDIO_LANGUAGES.has(language as GuardiLanguageCode)) await caches.delete(name);
+                if (!AUDIO_LANGUAGES.has(/** @type {GuardiLanguageCode} */ (language))) await caches.delete(name);
             }
             // Start the new voice library without reusing old unnamespaced Piper caches.
             await caches.delete(AUDIO_CACHE_NAME);
@@ -424,7 +425,8 @@ worker.addEventListener('fetch', (e) => {
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;
 
-    let finishCacheUpdate: () => void = () => {};
+    /** @type {() => void} */
+    let finishCacheUpdate = () => {};
     const cacheUpdateLifetime = new Promise((resolve) => {
         finishCacheUpdate = resolve;
     });

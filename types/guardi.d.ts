@@ -900,3 +900,17 @@ interface Window {
     skipWaiting(): Promise<void>;
     clients: Clients;
 }
+
+interface Window {
+    PronunciationTextUtils: Readonly<{
+        normalizeRecognizedSpeech(value: unknown, locale?: string): string;
+    }>;
+    ExerciseShuffle: Readonly<{
+        shuffleArray<T>(items: readonly T[] | null | undefined, random?: () => number): T[];
+        shuffleOrderWords(words: readonly string[], correctOrder?: readonly string[] | null, random?: () => number): string[];
+    }>;
+    UnitProgressUtils: Readonly<{
+        unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
+        isUnitAssessmentPassed(correct: number, total: number): boolean;
+    }>;
+}

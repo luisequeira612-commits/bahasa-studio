@@ -16,5 +16,10 @@
     "alwaysStrict": false,
     "forceConsistentCasingInFileNames": true
   },
-  "files": ["src/tap-translation-text-utils.ts"]
+  "files": [
+    "src/tap-translation-text-utils.ts",
+    "src/pronunciation-text-utils.ts",
+    "src/exercise-shuffle.ts",
+    "src/unit-progress-utils.ts"
+  ]
 }

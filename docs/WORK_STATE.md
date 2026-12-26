@@ -158,9 +158,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - No se modifican registros SRS persistidos, IndexedDB v1 ni backup JSON v3.
 - Siguiente unidad aislable: validación y normalización pura de registros diarios del historial de estudio; mantener claves, versión y retención actuales.
 
-## 2026-12-25 — Modularización gradual: PR #1353 en preparación
+## 2026-12-25 — Modularización gradual: PR #1353
 
-- Se aisló el conjunto puro de utilidades de fecha, validación de contadores y normalización de estadísticas de habilidades en `study-activity-records.js`.
-- `StudyActivity` conserva su API pública y delega en el nuevo módulo; las reglas de rachas, XP, objetivos, registro de actividad y validación de backups no se rediseñan.
-- Se añadió cobertura específica y se mantiene la carga clásica de scripts, sin cambiar IndexedDB ni el contrato JSON v3.
-- La PR queda pendiente de CI completo y revisión del HEAD exacto antes de cualquier merge.
+- PR #1353 fusionada como `2bae899ff67cc1d797efa5c0ef9a35f9f018dce6` después de Regression y JavaScript type checks verdes en el HEAD exacto `cabe6bbb08c71773a8078b3777cb426f6dce9e39`.
+- Se extrajeron utilidades puras de fecha, validación de contadores y normalización de estadísticas de habilidades a `study-activity-records.js`; `StudyActivity` conserva su API pública.
+- Se mantienen las reglas de rachas, XP, objetivos y registro de actividad, además de IndexedDB v1 y el contrato JSON v3.
+- Siguiente paso: revisar los consumidores y límites del módulo antes de elegir otra extracción; no convertir refactorizaciones pequeñas en módulos artificiales.

@@ -4,6 +4,8 @@
     const STORAGE_PREFIX = 'guardi_study_history_';
     const MAX_DAYS = 30;
     const SKILLS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing'];
+    const records = root.StudyHistoryRecords;
+    if (!records) throw new Error('StudyHistoryRecords must load before StudyHistory.');
 
     function activeLanguage(language) {
         const code = language || (root.LanguageManager && root.LanguageManager.getActiveLanguage()) || 'pt-BR';
@@ -23,31 +25,6 @@
             String(date.getDate()).padStart(2, '0');
     }
 
-    function validDateKey(value) {
-        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-        const parts = value.split('-').map(Number);
-        const date = new Date(parts[0], parts[1] - 1, parts[2]);
-        return date.getFullYear() === parts[0] && date.getMonth() === parts[1] - 1 && date.getDate() === parts[2];
-    }
-
-    function safeCount(value) {
-        return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
-    }
-
-    function emptyDay(date) {
-        return { date, xp: 0, lessons: 0, reviews: 0, attempts: 0, correct: 0, sessions: 0 };
-    }
-
-    function normalizeDay(value) {
-        if (!value || typeof value !== 'object' || !validDateKey(value.date)) return null;
-        const day = emptyDay(value.date);
-        ['xp', 'lessons', 'reviews', 'attempts', 'correct', 'sessions'].forEach(key => {
-            day[key] = safeCount(value[key]) ? value[key] : 0;
-        });
-        if (day.correct > day.attempts) day.correct = day.attempts;
-        return day;
-    }
-
     function read(language) {
         try {
             const key = storageKey(language);
@@ -56,7 +33,7 @@
             const parsed = JSON.parse(raw);
             if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.days)) return [];
             const byDate = new Map();
-            parsed.days.map(normalizeDay).filter(Boolean).forEach(day => byDate.set(day.date, day));
+            parsed.days.map(records.normalizeDay).filter(Boolean).forEach(day => byDate.set(day.date, day));
             return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-MAX_DAYS);
         } catch (_) {
             return [];
@@ -78,7 +55,7 @@
         const days = read(language);
         let day = days.find(entry => entry.date === date);
         if (!day) {
-            day = emptyDay(date);
+            day = records.emptyDay(date);
             days.push(day);
         }
         updater(day);
@@ -88,13 +65,13 @@
 
     function increment(day, key, amount) {
         const value = Number(amount);
-        if (!Number.isFinite(value) || value < 0 || !safeCount(day[key] + Math.floor(value))) return;
+        if (!Number.isFinite(value) || value < 0 || !records.safeCount(day[key] + Math.floor(value))) return;
         day[key] += Math.floor(value);
     }
 
     function record(kind, amount, now, language) {
         if (!['points', 'lesson', 'review'].includes(kind)) return false;
-        if (kind === 'points' && (!Number.isFinite(Number(amount)) || Number(amount) < 0 || !safeCount(Math.floor(Number(amount))))) return false;
+        if (kind === 'points' && (!Number.isFinite(Number(amount)) || Number(amount) < 0 || !records.safeCount(Math.floor(Number(amount))))) return false;
         return update(now, day => increment(day, kind === 'points' ? 'xp' : kind === 'lesson' ? 'lessons' : 'reviews', kind === 'points' ? amount : 1), language);
     }
 
@@ -122,7 +99,7 @@
             const date = new Date(cursor);
             date.setDate(date.getDate() - offset);
             const key = dateKey(date);
-            result.push(byDate.get(key) || emptyDay(key));
+            result.push(byDate.get(key) || records.emptyDay(key));
         }
         return result;
     }

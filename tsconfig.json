@@ -16,6 +16,7 @@
     "types/guardi.d.ts",
     "language-manager.js",
     "curriculum-loader.js",
-    "progress-namespace.js"
+    "progress-namespace.js",
+    "topbar-ui.js"
   ]
 }

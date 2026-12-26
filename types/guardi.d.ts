@@ -776,18 +776,18 @@ interface GuardiAppSrsViewApi {
 
 interface GuardiAudioEngineApi {
     synth: SpeechSynthesis | null;
-    voices: SpeechSynthesisVoice[];
-    activeLanguageVoice: SpeechSynthesisVoice | null;
-    selectedVoice: SpeechSynthesisVoice | null;
+    voices: GuardiAudioVoice[];
+    activeLanguageVoice: GuardiAudioVoice | null;
+    selectedVoice: GuardiAudioVoice | null;
     voicePreference: string;
     currentAudio: HTMLAudioElement | null;
     rate: number;
     lessonLabelObserver?: MutationObserver;
     getLanguageConfig(): GuardiLanguageConfig;
-    matchesActiveLanguage(voice: SpeechSynthesisVoice): boolean;
-    voicePriority(voice: SpeechSynthesisVoice): number;
-    getActiveLanguageVoices(): SpeechSynthesisVoice[];
-    voiceKey(voice: SpeechSynthesisVoice): string;
+    matchesActiveLanguage(voice: GuardiAudioVoice): boolean;
+    voicePriority(voice: GuardiAudioVoice): number;
+    getActiveLanguageVoices(): GuardiAudioVoice[];
+    voiceKey(voice: GuardiAudioVoice): string;
     hashText(text: unknown): string | null;
     stopCurrentAudio(): void;
     setRate(value: unknown, persist?: boolean): boolean;
@@ -894,4 +894,9 @@ declare var DB: { set(store: string, key: string, value: unknown): Promise<unkno
 
 interface Window {
     renderCourseRouteView: (this: GuardiCourseRouteViewContext) => void;
+}
+
+interface Window {
+    skipWaiting(): Promise<void>;
+    clients: Clients;
 }

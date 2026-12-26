@@ -154,7 +154,7 @@ test('dictionary renderer falls back when replaceChildren is unavailable and use
         container,
         entries: [{ text: 'casa', translation: 'house' }]
     }));
-    assert.equal(container.textContent, '');
+    assert.equal(container.textContent, 'casahouse');
     assert.equal(container.children.length, 1);
     assert.equal(container.children[0].children[0].children[0].textContent, 'casa');
 

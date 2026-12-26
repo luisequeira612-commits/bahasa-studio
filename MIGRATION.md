@@ -198,3 +198,9 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Se extrae la normalización de transcripciones a `pronunciation-text-utils.js`; el motor conserva captura de micrófono, eventos, mensajes y comparación orientativa.
 - Se mantiene normalización locale-aware con Unicode NFD, eliminación de marcas diacríticas y puntuación; pruebas con portugués, francés, japonés y árabe.
 - No se guarda audio ni transcripciones y no se modifica la política de privacidad.
+
+
+## 2026-12-26 — Modularización: catálogo de práctica de escritura
+
+- La extracción del catálogo A1–A2 se rebasó sobre el `main` actual: `writing-practice-tasks.js` contiene ocho situaciones y `WritingPractice` conserva API, selección, renderizado y registro.
+- Las pruebas de catálogo e integración preservan textos, vocabulario, checklist y ejemplos; no cambia persistencia, XP ni SRS.

@@ -252,6 +252,7 @@ jobs:
             pronunciation-text-utils.js
             pronunciation-engine.js
             writing-practice.js
+            writing-practice-tasks.js
             styles.css
             manifest.json
           if-no-files-found: error

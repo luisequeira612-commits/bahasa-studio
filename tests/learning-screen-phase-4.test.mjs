@@ -30,7 +30,7 @@ test('phase four section banner, chips and active tab preserve readable contrast
   const navigationView = await read('navigation-pills-view.js');
   assert.match(navigationView, /background: active \? '#E6F1FB' : 'transparent'/);
   assert.match(navigationView, /color: active \? '#004A91' : ''/);
-  assert.match(html, /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
+  assert.match(await read('topbar-ui.js'), /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
 });
 
 test('the selected-level ring is derived from unit completion and does not persist progress', async () => {
@@ -151,7 +151,7 @@ test('topbar uses the approved Guardi mascot mark and flame SVG; navigation pill
   assert.match(navigationView, /color: active \? '#004A91' : ''/);
   assert.match(navigationView, /height: '100%'/);
   assert.match(navigationView, /padding: '0'/);
-  assert.match(html, /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
+  assert.match(await read('topbar-ui.js'), /metrics\.style\.gap = compact && compact\.matches \? '4px' : '8px'/);
 });
 
 

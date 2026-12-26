@@ -715,3 +715,51 @@ interface GuardiSrsRecordsApi {
 interface Window {
     SRSRecords: Readonly<GuardiSrsRecordsApi>;
 }
+
+
+interface GuardiWrittenResponseExercise {
+    readonly type?: string;
+    readonly answer?: string;
+    readonly answerLanguage?: string;
+    readonly answerLocale?: string;
+    readonly acceptedAnswers?: readonly (string | { readonly text: string; readonly status?: string })[];
+    readonly optionalWords?: readonly string[];
+}
+
+interface GuardiWrittenResponseResult {
+    readonly status: 'correct' | 'typo' | 'incorrect';
+    readonly normalizedInput: string;
+    readonly expected: string;
+    readonly correction?: string;
+    readonly difference?: { readonly input: string; readonly expected: string };
+}
+
+interface GuardiWrittenResponseLogEntry {
+    readonly exerciseId?: string;
+    readonly normalizedText?: string;
+    readonly type?: string;
+    readonly count?: number;
+    readonly date?: string;
+    readonly originalText?: string;
+    readonly [key: string]: unknown;
+}
+
+interface GuardiWrittenResponseApi {
+    readonly STORAGE_KEY: string;
+    readonly LIMIT: number;
+    normalize(value: unknown, language?: string): string;
+    compare(input: unknown, exercise: GuardiWrittenResponseExercise): GuardiWrittenResponseResult;
+    read(): GuardiWrittenResponseLogEntry[];
+    record(entry: GuardiWrittenResponseLogEntry): void;
+    recordResult(result: GuardiWrittenResponseResult, entry: GuardiWrittenResponseLogEntry): void;
+    recordIssue(entry: GuardiWrittenResponseLogEntry): void;
+    clear(): void;
+    exportLog(): void;
+    clearWithConfirmation(): void;
+}
+
+declare var WrittenResponse: Readonly<GuardiWrittenResponseApi>;
+
+interface Window {
+    WrittenResponse: Readonly<GuardiWrittenResponseApi>;
+}

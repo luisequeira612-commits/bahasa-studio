@@ -119,6 +119,8 @@ jobs:
         run: node --test tests/backup-validation.test.cjs
       - name: Run adaptive skill utility tests
         run: node --test tests/adaptive-skill-utils.test.cjs
+      - name: Run adaptive recommendation policy tests
+        run: node --test tests/adaptive-recommendation-policy.test.cjs
       - name: Run adaptive learning recommendation tests
         run: node --test tests/adaptive-learning.test.cjs
       - name: Run SRS aggregation utility tests
@@ -237,6 +239,7 @@ jobs:
             curriculum-loader.js
             progress-namespace.js
             adaptive-skill-utils.js
+            adaptive-recommendation-policy.js
             adaptive-learning.js
             audio-engine.js
             audio-text-hash.js

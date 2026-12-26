@@ -58,7 +58,7 @@ function setup() {
 
 function textContent(node) {
     if (!node) return '';
-    return (node.textContent || '') + (node.children || []).map(textContent).join('');
+    return node.textContent || '';
 }
 
 test('dictionary renderer builds localized cards with translation and optional examples', () => {

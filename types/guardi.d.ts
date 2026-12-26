@@ -385,3 +385,26 @@ interface GuardiLearningLevelSheetViewApi {
 interface Window {
     renderLearningLevelSheetView: GuardiLearningLevelSheetViewApi['render'];
 }
+
+
+interface GuardiAudioVoice {
+    readonly name?: string;
+    readonly lang?: string;
+    readonly voiceURI?: string;
+}
+
+interface GuardiAudioVoiceLanguage {
+    readonly locale?: string;
+    readonly voiceFallbackLocales?: readonly string[];
+}
+
+interface GuardiAudioVoiceUtilsApi {
+    matchesActiveLanguage(voice: GuardiAudioVoice | null | undefined, language: GuardiAudioVoiceLanguage | null | undefined): boolean;
+    voicePriority(voice: GuardiAudioVoice | null | undefined, language: GuardiAudioVoiceLanguage | null | undefined): number;
+    getActiveLanguageVoices(voices: readonly GuardiAudioVoice[] | null | undefined, language: GuardiAudioVoiceLanguage | null | undefined): GuardiAudioVoice[];
+    voiceKey(voice: GuardiAudioVoice): string;
+}
+
+interface Window {
+    AudioVoiceUtils: GuardiAudioVoiceUtilsApi;
+}

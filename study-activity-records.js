@@ -1,6 +1,7 @@
 (function (root) {
     'use strict';
 
+    /** @type {GuardiStudySkillKey[]} */
     const SKILL_KEYS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
 
     function dateKey(value) {

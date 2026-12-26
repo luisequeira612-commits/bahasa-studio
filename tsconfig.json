@@ -21,6 +21,11 @@
     "dictionary-view.js",
     "study-dashboard-view.js",
     "study-history-view.js",
-    "current-unit-jump-view.js"
+    "current-unit-jump-view.js",
+    "unit-progress-utils.js",
+    "exercise-shuffle.js",
+    "audio-text-hash.js",
+    "tap-translation-prompt.js",
+    "pronunciation-text-utils.js"
   ]
 }

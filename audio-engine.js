@@ -172,7 +172,7 @@ window.AudioEngine = {
         utter.lang = voice && this.matchesActiveLanguage(voice) ? voice.lang : (language.locale || 'pt-BR');
         if (voice && this.matchesActiveLanguage(voice)) {
             // A Portuguese (pt-PT) device voice is also a valid fallback for pt-BR.
-            utter.voice = voice;
+            utter.voice = /** @type {SpeechSynthesisVoice} */ (voice);
         }
         utter.rate = this.rate;
         this.synth.speak(utter);

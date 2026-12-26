@@ -240,13 +240,13 @@ interface Window {
 
 
 interface GuardiStudyHistoryDay {
-    readonly date: string;
-    readonly xp: number;
-    readonly lessons: number;
-    readonly reviews: number;
-    readonly attempts: number;
-    readonly correct: number;
-    readonly sessions: number;
+    date: string;
+    xp: number;
+    lessons: number;
+    reviews: number;
+    attempts: number;
+    correct: number;
+    sessions: number;
 }
 
 interface GuardiStudyHistoryApi {

@@ -27,3 +27,11 @@ test('A2 prompts retain vocabulary support and examples', () => {
  }
 });
 test('catalogue remains frozen', () => assert.equal(Object.isFrozen(tasks), true));
+
+test('catalogue entries and nested reference lists are immutable', () => {
+ for (const task of tasks) {
+  assert.equal(Object.isFrozen(task), true, task.id);
+  assert.equal(Object.isFrozen(task.checklist), true, task.id + ' checklist');
+  if (task.vocabulary) assert.equal(Object.isFrozen(task.vocabulary), true, task.id + ' vocabulary');
+ }
+});

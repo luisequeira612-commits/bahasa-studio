@@ -10,7 +10,7 @@ window.AudioEngine = {
         const manager = window.LanguageManager;
         const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3', testPhrase: undefined };
+        return config || manager.getLanguage('pt-BR') || manager.list()[0];
     },
     matchesActiveLanguage(voice) {
         return window.AudioVoiceUtils.matchesActiveLanguage(voice, this.getLanguageConfig());

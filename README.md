@@ -25,10 +25,10 @@ Guardi tiene una arquitectura multilingüe, pero un idioma registrado en el sist
 | Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |
 | Francés (fr) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
 | Italiano (it) | Disponible: A1, A2, B1 y B2; audio pregenerado incluido |
-| Alemán (de) | Disponible: A1 inicial (U1 de 35; audio pregenerado) |
+| Alemán (de) | Disponible: A1 (35 unidades publicadas; vocabulario pendiente de validación editorial; audio pregenerado) |
 | Neerlandés, ruso, japonés, coreano y chino mandarín simplificado | Planificados; no habilitados |
 
-La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán ya tiene acceso inicial A1: solo la unidad 1 está publicada; U2–U35 permanecen ocultas mientras continúa su validación lingüística y editorial. A2–B2 no están habilitados. El indonesio se retiró en diciembre de 2026 por falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
+La lista anterior describe el estado publicado, no una promesa de fecha para los cursos planificados. Alemán A1 tiene sus 35 unidades publicadas. Esto no equivale a una validación lingüística completa ni a una certificación MCER: el vocabulario conserva el estado interno `not_checked`. A2–B2 permanecen ocultos. El indonesio se retiró en diciembre de 2026 por falta de claridad suficiente sobre los derechos de la voz utilizada. El chino mandarín simplificado queda como reemplazo planificado; no está habilitado todavía. El griego moderno queda como posible idioma adicional si hay capacidad después de los diez objetivos.
 
 No selecciones un idioma como disponible solo porque exista su carpeta, configuración o contenido parcial.
 
@@ -39,7 +39,7 @@ No selecciones un idioma como disponible solo porque exista su carpeta, configur
 - Práctica y repaso de vocabulario, con progreso guardado en el dispositivo.
 - Diccionario del vocabulario incluido en los cursos.
 - Audio pregenerado incluido para inglés estadounidense, portugués brasileño, italiano, francés y alemán A1. El acceso alemán está limitado a U1; el resto de A1 sigue en validación.
-- Instalación como PWA en la versión actual. La retirada del requisito offline está aprobada, pero todavía pendiente de implementación; consulta docs/ARCHITECTURE.md y MIGRATION.md.
+- Instalación como PWA en la versión actual. Guardi sigue una arquitectura online-first: se requiere conexión para cargar cursos y contenido.
 - Exportación e importación del progreso mediante copias JSON versión 3.
 
 El audio sintético no equivale a una grabación de hablante nativo ni certifica pronunciación. La disponibilidad de clips depende del idioma y del material generado.
@@ -47,11 +47,11 @@ El audio sintético no equivale a una grabación de hablante nativo ni certifica
 ## Instalar y empezar
 
 1. Abre [Guardi](https://luisequeira612-commits.github.io/bahasa-studio/) en un navegador compatible.
-2. Realiza la primera carga con conexión para descargar la aplicación y los recursos disponibles.
+2. Mantén conexión a Internet para cargar Guardi, los cursos y el contenido que abras.
 3. En Android/Chrome, abre el menú del navegador y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**, si aparece.
 4. Abre Guardi desde el icono y elige uno de los cursos disponibles.
 
-La instalación y algunas funciones PWA dependen del navegador. Guardi ya no ofrece descargas manuales de audio, no precarga todos los módulos al instalar y no garantiza el estudio offline. Las lecciones y los clips se solicitan al utilizarlos. El manifiesto grande de audio ya no se descarga al iniciar: los archivos grabados se resuelven por idioma y el inventario de integridad se consulta al reproducir el primer clip. El navegador conserva como máximo 100 recursos dinámicos y 100 clips verificados por idioma; los más antiguos se sustituyen al superar el límite. Eso no garantiza disponibilidad sin conexión.
+La instalación y algunas funciones PWA dependen del navegador. Guardi requiere conexión para cargar cursos y contenido; ya no ofrece descargas manuales de audio ni precarga todos los módulos al instalar, y no garantiza el estudio offline. Las lecciones y los clips se solicitan al utilizarlos. El manifiesto grande de audio ya no se descarga al iniciar: los archivos grabados se resuelven por idioma y el inventario de integridad se consulta al reproducir el primer clip. El navegador conserva como máximo 100 recursos dinámicos y 100 clips verificados por idioma; los más antiguos se sustituyen al superar el límite. Eso no garantiza disponibilidad sin conexión.
 
 ## Progreso, privacidad y copias de seguridad
 

@@ -31,15 +31,21 @@
         return Boolean(value && typeof value === 'object' && !Array.isArray(value));
     }
 
+    /** @param {unknown} value @returns {value is number} */
     function safeCount(value) {
         return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
 
     /** @returns {GuardiStudySkillStatsMap} */
     function defaultSkillStats() {
-        const stats = {};
-        SKILL_KEYS.forEach(skill => { stats[skill] = { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }; });
-        return stats;
+        return {
+            recognition: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            translation: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            listening: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            sentenceBuilding: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            writing: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            conversation: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }
+        };
     }
 
     /** @param {unknown} value @returns {GuardiStudySkillStatsMap} */

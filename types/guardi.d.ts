@@ -659,3 +659,28 @@ interface Window {
 declare var TapTranslationTextUtils: Readonly<GuardiTapTranslationTextUtilsApi>;
 declare var SRSEngine: GuardiSrsEngineApi | undefined;
 declare var App: GuardiAppSrsViewApi | undefined;
+
+
+interface GuardiSrsQualityAggregate {
+    lastQuality?: number | null;
+    lastQualityReviewedAt?: number;
+    [key: string]: unknown;
+}
+
+interface GuardiSrsQualityRecord {
+    readonly lastReviewed?: number;
+    readonly lastQuality?: number;
+}
+
+interface GuardiSrsAggregationUtilsApi {
+    normalizeSrsCount(value: unknown): number;
+    updateLatestSrsQuality(
+        aggregate: GuardiSrsQualityAggregate | null | undefined,
+        record: GuardiSrsQualityRecord | null | undefined
+    ): GuardiSrsQualityAggregate | null | undefined;
+    earliestValidTimestamp(current: unknown, candidate: unknown): number | null;
+}
+
+interface Window {
+    SrsAggregationUtils: Readonly<GuardiSrsAggregationUtilsApi>;
+}

@@ -625,3 +625,37 @@ interface GuardiStudyLanguageSheetContext {
 interface Window {
     renderStudyLanguageSheetView(context?: GuardiStudyLanguageSheetContext | null): boolean;
 }
+
+
+/** Vocabulary entry indexed by the word-meaning popup. */
+interface GuardiWordMeaningEntry {
+    readonly id: string;
+    readonly text: string;
+    readonly translation: string;
+    readonly example: string;
+    readonly exampleTranslation: string;
+    readonly locale: string;
+}
+
+interface GuardiTapTranslationTextUtilsApi {
+    normToken(value: unknown, locale?: string): string;
+}
+
+interface GuardiSrsEngineApi {
+    markForReview(wordId: string): Promise<boolean>;
+}
+
+interface GuardiAppSrsViewApi {
+    updateSrsView?: () => void | Promise<void>;
+}
+
+interface Window {
+    TapTranslationTextUtils: Readonly<GuardiTapTranslationTextUtilsApi>;
+    SRSEngine?: GuardiSrsEngineApi;
+    getTapTranslationVocabulary?: () => GuardiAdaptedVocabulary[];
+    refreshWordTranslationIndex?: () => void;
+}
+
+declare var TapTranslationTextUtils: Readonly<GuardiTapTranslationTextUtilsApi>;
+declare var SRSEngine: GuardiSrsEngineApi | undefined;
+declare var App: GuardiAppSrsViewApi | undefined;

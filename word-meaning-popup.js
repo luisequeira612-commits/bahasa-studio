@@ -56,7 +56,7 @@
             const meaningNode = document.getElementById('wordMeaningText');
             const exampleNode = document.getElementById('wordMeaningExample');
             const closeButton = document.getElementById('wordMeaningClose');
-            const saveButton = document.getElementById('wordMeaningSave');
+            const saveButton = /** @type {HTMLButtonElement} */ (document.getElementById('wordMeaningSave'));
             let index = buildTapTranslationIndex();
             let activeTrigger = null;
             let activeTriggerTabIndex = null;
@@ -143,11 +143,13 @@
                 }
             });
             document.addEventListener('click', event => {
-                if (popup.contains(event.target)) return;
-                if (event.target.closest && event.target.closest('button, input, textarea, select, a, label')) return;
-                const zone = event.target.closest && event.target.closest('#exerciseArea, #dictContainer, #chatBox, .flashcard');
+                const target = event.target;
+                if (!(target instanceof Element)) return;
+                if (popup.contains(target)) return;
+                if (target.closest('button, input, textarea, select, a, label')) return;
+                const zone = target.closest('#exerciseArea, #dictContainer, #chatBox, .flashcard');
                 if (!zone) { closePopup(); return; }
-                const textTarget = event.target.closest('h2, h3, p, small, strong, span, .msg');
+                const textTarget = target.closest('h2, h3, p, small, strong, span, .msg');
                 if (!textTarget) return;
                 index = buildTapTranslationIndex();
                 const token = tokenAtPoint(event);

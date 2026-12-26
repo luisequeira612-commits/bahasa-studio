@@ -1,6 +1,5 @@
 (function (global) {
     'use strict';
-    /** @template T @param {readonly T[] | null | undefined} items @param {() => number} [random] @returns {T[]} */
     function shuffleArray(items, random = Math.random) {
         const shuffled = Array.from(items || []);
         for (let index = shuffled.length - 1; index > 0; index--) {
@@ -9,7 +8,6 @@
         }
         return shuffled;
     }
-    /** @param {readonly string[]} words @param {readonly string[] | null | undefined} [correctOrder] @param {() => number} [random] @returns {string[]} */
     function shuffleOrderWords(words, correctOrder, random = Math.random) {
         const shuffled = shuffleArray(words, random);
         const expected = Array.isArray(correctOrder) ? correctOrder : words;

@@ -198,3 +198,10 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Se extrae la normalización de transcripciones a `pronunciation-text-utils.js`; el motor conserva captura de micrófono, eventos, mensajes y comparación orientativa.
 - Se mantiene normalización locale-aware con Unicode NFD, eliminación de marcas diacríticas y puntuación; pruebas con portugués, francés, japonés y árabe.
 - No se guarda audio ni transcripciones y no se modifica la política de privacidad.
+
+
+## 2026-12-26 — Modularización: validación del catálogo de idiomas
+
+- Se extraen `validateLanguageConfig` y `validateLanguageCatalog` a `language-validation.js`, módulo puro; `LanguageManager` conserva sus métodos públicos y delega.
+- La prueba de contrato del catálogo carga explícitamente el validador antes de `language-manager.js`, igual que la aplicación; evita que los harnesses de VM dependan del orden implícito.
+- Se mantienen intactos catálogo, selección, disponibilidad, persistencia y migraciones.

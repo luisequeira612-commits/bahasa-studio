@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const tapUtilsScript = fs.readFileSync(path.join(__dirname, '..', 'tap-translation-text-utils.js'), 'utf8');
+const tapPromptScript = fs.readFileSync(path.join(__dirname, '..', 'tap-translation-prompt.js'), 'utf8');
 const tapScript = fs.readFileSync(path.join(__dirname, '..', 'tap-translation.js'), 'utf8');
 assert.ok(tapScript.includes('window.getTapTranslationVocabulary'), 'the shared tap-translation module exists');
 
@@ -70,6 +71,7 @@ function createPortugueseTapHarness() {
         Set, Array, String, Object, Number, Math, RegExp
     };
     vm.runInNewContext(tapUtilsScript, sandbox);
+    vm.runInNewContext(tapPromptScript, sandbox);
     vm.runInNewContext(tapScript, sandbox);
     return { window, documentListeners, bubble, translationText, saveButton };
 }

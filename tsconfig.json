@@ -34,6 +34,7 @@
     "learning-level-sheet.js",
     "audio-voice-utils.js",
     "language-validation.js",
-    "study-history-records.js"
+    "study-history-records.js",
+    "adaptive-recommendation-policy.js"
   ]
 }

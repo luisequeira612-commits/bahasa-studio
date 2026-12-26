@@ -277,6 +277,7 @@ interface GuardiWeakestSkill {
 }
 
 interface GuardiAdaptiveRecommendation {
+    readonly type?: GuardiAdaptiveRecommendationType;
     readonly title?: string;
     readonly description?: string;
     readonly label?: string;
@@ -284,6 +285,41 @@ interface GuardiAdaptiveRecommendation {
     readonly unitId?: string;
     readonly lessonIndex?: number;
     readonly wordIds?: readonly string[];
+}
+
+
+type GuardiAdaptiveRecommendationType = 'review-due' | 'complete-unit-assessment' | 'reinforce-weak' | 'review-isolated' | 'reinforce-skill' | 'reinforce-writing' | 'continue-lesson' | 'maintenance';
+
+interface GuardiAdaptiveRecommendationWord {
+    readonly id: string;
+    readonly term: string;
+    readonly lastQuality?: number;
+    readonly incorrect?: number;
+    readonly savedForReview?: boolean;
+}
+
+interface GuardiAdaptiveRecommendationLesson {
+    readonly unitId?: string;
+    readonly unitTitle?: string;
+    readonly title?: string;
+    readonly lessonIndex?: number;
+}
+
+interface GuardiAdaptiveRecommendationInput {
+    readonly skillStats?: GuardiAdaptiveSkillProfile | null;
+    readonly skillStatsByLanguage?: Record<string, GuardiAdaptiveSkillProfile> | null;
+    readonly language?: string;
+    readonly supportedLanguages?: readonly string[];
+    readonly dueCount?: number;
+    readonly weakWords?: readonly GuardiAdaptiveRecommendationWord[];
+    readonly isolatedWords?: readonly GuardiAdaptiveRecommendationWord[];
+    readonly nextAssessment?: GuardiAdaptiveRecommendationLesson | null;
+    readonly skillLesson?: GuardiAdaptiveRecommendationLesson | null;
+    readonly nextLesson?: GuardiAdaptiveRecommendationLesson | null;
+}
+
+interface GuardiAdaptiveRecommendationPolicyApi {
+    recommend(input?: GuardiAdaptiveRecommendationInput | null): GuardiAdaptiveRecommendation;
 }
 
 interface GuardiAdaptiveRecommendationCard {
@@ -305,6 +341,7 @@ interface GuardiAdaptiveRecommendationViewApi {
 
 interface Window {
     AdaptiveRecommendationView: Readonly<GuardiAdaptiveRecommendationViewApi>;
+    AdaptiveRecommendationPolicy: Readonly<GuardiAdaptiveRecommendationPolicyApi>;
 }
 
 

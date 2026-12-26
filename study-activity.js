@@ -10,6 +10,8 @@
     const SCORED_SKILLS = SKILL_KEYS;
 
     const dateKey = records.dateKey;
+    const isDateKey = records.isDateKey;
+    const isObject = records.isObject;
     const previousDateKey = records.previousDateKey;
     const safeCount = records.safeCount;
     const defaultSkillStats = records.defaultSkillStats;

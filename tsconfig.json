@@ -20,6 +20,7 @@
     "topbar-ui.js",
     "dictionary-view.js",
     "study-dashboard-view.js",
-    "study-history-view.js"
+    "study-history-view.js",
+    "current-unit-jump-view.js"
   ]
 }

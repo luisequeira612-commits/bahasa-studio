@@ -191,3 +191,10 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Tras fusionar #1359, esta extracción parte directamente de `main` para evitar una dependencia entre PR.
 - `tap-translation-text-utils.js` contiene escape HTML, tokenización Unicode y normalización localizada; el consumidor conserva vocabulario, candidatos, renderizado, parsers, burbuja y SRS.
 - El arnés portugués carga la dependencia y las pruebas cubren Unicode, offsets, locales y escape HTML.
+
+
+## 2026-12-26 — Modularización: validación del catálogo de idiomas
+
+- Se extraen `validateLanguageConfig` y `validateLanguageCatalog` a `language-validation.js`, un módulo puro sin almacenamiento ni efectos de interfaz.
+- `LanguageManager` conserva ambos métodos públicos y delega en el validador; se mantienen intactos catálogo, selección, persistencia y reglas de disponibilidad.
+- Se añade cobertura independiente de configuraciones parciales, rutas, niveles, voces alternativas, duplicados e inmutabilidad.

@@ -204,3 +204,8 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 
 - La extracción del catálogo A1–A2 se rebasó sobre el `main` actual: `writing-practice-tasks.js` contiene ocho situaciones y `WritingPractice` conserva API, selección, renderizado y registro.
 - Las pruebas de catálogo e integración preservan textos, vocabulario, checklist y ejemplos; no cambia persistencia, XP ni SRS.
+
+
+### Cobertura de regresión del reconocimiento de voz
+- Añadir pruebas del ciclo de vida de `PronunciationEngine` sin alterar su comportamiento ni la política de privacidad.
+- Validar locale, estados del micrófono, alternativas reconocidas, errores y navegadores sin soporte.

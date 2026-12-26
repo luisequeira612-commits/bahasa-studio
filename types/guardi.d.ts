@@ -500,3 +500,27 @@ declare var StudyActivityRecords: Readonly<GuardiStudyActivityRecordsApi>;
 interface Window {
     StudyActivityRecords: Readonly<GuardiStudyActivityRecordsApi>;
 }
+
+
+interface GuardiStudyHistoryDay {
+    date: string;
+    xp: number;
+    lessons: number;
+    reviews: number;
+    attempts: number;
+    correct: number;
+    sessions: number;
+}
+
+interface GuardiStudyHistoryRecordsApi {
+    validDateKey(value: unknown): value is string;
+    safeCount(value: unknown): value is number;
+    emptyDay(date: string): GuardiStudyHistoryDay;
+    normalizeDay(value: unknown): GuardiStudyHistoryDay | null;
+}
+
+declare var StudyHistoryRecords: Readonly<GuardiStudyHistoryRecordsApi>;
+
+interface Window {
+    StudyHistoryRecords: Readonly<GuardiStudyHistoryRecordsApi>;
+}

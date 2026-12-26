@@ -122,8 +122,9 @@ test('main learning screen exposes the accessible language sheet', () => {
     assert.match(indexSource, /window\.renderStudyLanguageSheetView\(\{/);
     assert.match(indexSource, /onSelect: code => this\.setStudyLanguage\(code\)/);
     assert.match(indexSource, /study-language-sheet\.js/);
-    assert.match(languageSheetSource, /const available = languages\.filter\(language => language\.available\)/);
-    assert.match(languageSheetSource, /const upcoming = languages\.filter\(language => !language\.available\)/);
+    assert.match(languageSheetSource, /const validLanguages = languages\.filter\(language => language && typeof language === 'object'/);
+    assert.match(languageSheetSource, /const available = validLanguages\.filter\(language => language\.available\)/);
+    assert.match(languageSheetSource, /const upcoming = validLanguages\.filter\(language => !language\.available\)/);
     assert.match(indexSource, /async setStudyLanguage\(code\)/);
     assert.match(indexSource, /await LanguageManager\.setActiveLanguage\(code\)/);
     assert.match(indexSource, /window\.location\.reload\(\)/);

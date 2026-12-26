@@ -257,3 +257,12 @@ interface Window {
     StudyHistory?: GuardiStudyHistoryApi;
     renderStudyHistoryView?: (studyHistory: GuardiStudyHistoryApi | null) => void;
 }
+
+
+interface GuardiCurrentUnitJumpViewApi {
+    updateVisibility(doc?: Document): void;
+}
+
+interface Window {
+    CurrentUnitJumpView: Readonly<GuardiCurrentUnitJumpViewApi>;
+}

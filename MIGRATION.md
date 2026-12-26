@@ -221,3 +221,10 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Se amplía la cobertura de `PronunciationEngine` para API WebKit, resultados parciales, fin sin confirmación, errores de captura/sin voz y fallos al iniciar.
 - Se comprueba que un evento tardío de una sesión anterior no sustituye la referencia de la sesión activa.
 - Solo se usan dobles de prueba; no se captura ni persiste audio o transcripciones.
+
+
+## 2026-12-26 — Corrección de eventos tardíos del micrófono
+- Los eventos `result`, `error` y `end` de una sesión sustituida ya no pueden modificar el estado de la sesión activa ni reactivar su botón.
+- `stop()` restaura el botón de su propia sesión de forma síncrona; el `end` posterior de esa sesión queda sin efecto.
+- Se añade una regresión que comprueba ambos lados de la carrera: el final tardío no desbloquea la sesión nueva y el final de la sesión activa sí restaura el botón.
+- No se modifica la política de privacidad ni se almacenan audio o transcripciones.

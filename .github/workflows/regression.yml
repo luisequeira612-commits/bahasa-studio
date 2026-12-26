@@ -61,6 +61,8 @@ jobs:
         run: node --test tests/service-worker-audio-cache.test.cjs
       - name: Run audio byte range tests
         run: node --test tests/service-worker-audio-range.test.cjs
+      - name: Run audio text hash utility tests
+        run: node --test tests/audio-text-hash.test.cjs
       - name: Run audio engine fallback tests
         run: node --test tests/audio-engine.test.cjs
       - name: Run multilingual audio manifest export tests
@@ -232,6 +234,7 @@ jobs:
             progress-namespace.js
             adaptive-learning.js
             audio-engine.js
+          audio-text-hash.js
             pronunciation-engine.js
             writing-practice.js
             styles.css

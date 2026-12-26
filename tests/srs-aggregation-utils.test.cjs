@@ -63,3 +63,15 @@ test('SRS aggregation utilities expose a frozen namespace', () => {
         'earliestValidTimestamp', 'normalizeSrsCount', 'updateLatestSrsQuality'
     ]);
 });
+
+
+test('array inputs are rejected without mutation', () => {
+    const { updateLatestSrsQuality } = loadUtils();
+    const aggregate = [];
+    const before = JSON.stringify(aggregate);
+    assert.equal(updateLatestSrsQuality(aggregate, { lastReviewed: 10, lastQuality: 4 }), aggregate);
+    assert.equal(JSON.stringify(aggregate), before);
+    const validAggregate = { lastQuality: 2, lastQualityReviewedAt: 5 };
+    assert.equal(updateLatestSrsQuality(validAggregate, []), validAggregate);
+    assert.deepEqual(validAggregate, { lastQuality: 2, lastQualityReviewedAt: 5 });
+});

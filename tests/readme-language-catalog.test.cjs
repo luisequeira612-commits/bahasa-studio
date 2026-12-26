@@ -25,5 +25,5 @@ test('README matches the retained published course catalog and records Indonesia
   assert.match(readme, /indonesio se retiró en diciembre de 2026/i);
   assert.ok(readme.includes('| Portugués brasileño (pt-BR) | Disponible: A1, A2, B1 y B2 |'));
   assert.ok(readme.includes('| Inglés estadounidense (en-US) | Disponible: A1, A2, B1 y B2 (sin audio) |'));
-  assert.ok(readme.includes('| Alemán (de) | Disponible: A1 inicial (U1 de 35; audio pregenerado) |'));
+  assert.ok(readme.includes('| Alemán (de) | Disponible: A1 (35 unidades publicadas; vocabulario pendiente de validación editorial; audio pregenerado) |'));
 });

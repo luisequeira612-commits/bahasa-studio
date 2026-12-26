@@ -14,6 +14,7 @@
   },
   "files": [
     "types/guardi.d.ts",
+    "study-activity-records.js",
     "language-manager.js",
     "curriculum-loader.js",
     "progress-namespace.js",

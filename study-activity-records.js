@@ -1,6 +1,7 @@
 (function (root) {
     'use strict';
 
+    /** @type {GuardiStudySkillKey[]} */
     const SKILL_KEYS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
 
     function dateKey(value) {
@@ -25,20 +26,29 @@
         return dateKey(date);
     }
 
+    /** @param {unknown} value @returns {value is Record<string, unknown>} */
     function isObject(value) {
         return Boolean(value && typeof value === 'object' && !Array.isArray(value));
     }
 
+    /** @param {unknown} value @returns {value is number} */
     function safeCount(value) {
-        return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
+        return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
 
+    /** @returns {GuardiStudySkillStatsMap} */
     function defaultSkillStats() {
-        const stats = {};
-        SKILL_KEYS.forEach(skill => { stats[skill] = { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }; });
-        return stats;
+        return {
+            recognition: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            translation: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            listening: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            sentenceBuilding: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            writing: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
+            conversation: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }
+        };
     }
 
+    /** @param {unknown} value @returns {GuardiStudySkillStatsMap} */
     function normalizeSkillStats(value) {
         const source = isObject(value) ? value : {};
         const result = defaultSkillStats();

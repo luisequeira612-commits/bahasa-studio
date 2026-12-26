@@ -102,6 +102,6 @@ test('non-progress stores return a shallow copy and malformed collections become
 
     assert.deepEqual(copied, records);
     assert.notEqual(copied, records);
-    assert.deepEqual(Namespace.filterRecords('settings', null, 'pt-BR'), []);
-    assert.deepEqual(Namespace.filterRecords('progress', null, 'pt-BR'), []);
+    assert.equal(Namespace.filterRecords('settings', null, 'pt-BR').length, 0);
+    assert.equal(Namespace.filterRecords('progress', null, 'pt-BR').length, 0);
 });

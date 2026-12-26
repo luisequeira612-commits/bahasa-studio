@@ -240,17 +240,24 @@ interface Window {
 
 
 interface GuardiStudyHistoryDay {
-    readonly date: string;
-    readonly xp: number;
-    readonly lessons: number;
-    readonly reviews: number;
-    readonly attempts: number;
-    readonly correct: number;
-    readonly sessions: number;
+    date: string;
+    xp: number;
+    lessons: number;
+    reviews: number;
+    attempts: number;
+    correct: number;
+    sessions: number;
 }
 
 interface GuardiStudyHistoryApi {
-    getRecentDays(count?: number, now?: Date | number | string, language?: string): GuardiStudyHistoryDay[];
+    readonly maxDays: number;
+    storageKey(language?: string): string;
+    record(kind: string, amount: number, now?: Date | number | string | null, language?: string): boolean;
+    recordSkill(skill: string, isCorrect: boolean, now?: Date | number | string | null, language?: string): boolean;
+    recordSession(skill: string, now?: Date | number | string | null, language?: string): boolean;
+    getRecentDays(count?: number, now?: Date | number | string | null, language?: string): GuardiStudyHistoryDay[];
+    clear(language?: string): boolean;
+    clearAll(): boolean;
 }
 
 interface Window {
@@ -707,4 +714,50 @@ interface GuardiSrsRecordsApi {
 
 interface Window {
     SRSRecords: Readonly<GuardiSrsRecordsApi>;
+}
+
+
+interface GuardiWrittenResponseExercise {
+    readonly type?: string;
+    readonly answer?: string;
+    readonly answerLanguage?: string;
+    readonly answerLocale?: string;
+    readonly acceptedAnswers?: readonly (string | { readonly text: string; readonly status?: string })[];
+    readonly optionalWords?: readonly string[];
+}
+
+interface GuardiWrittenResponseResult {
+    readonly status: 'correct' | 'typo' | 'incorrect';
+    readonly normalizedInput: string;
+    readonly expected: string;
+    readonly correction?: string;
+    readonly difference?: { readonly input: string; readonly expected: string };
+}
+
+interface GuardiWrittenResponseLogEntry {
+    exerciseId?: string;
+    normalizedText?: string;
+    type?: string;
+    count?: number;
+    date?: string;
+    originalText?: string;
+    [key: string]: unknown;
+}
+
+interface GuardiWrittenResponseApi {
+    readonly STORAGE_KEY: string;
+    readonly LIMIT: number;
+    normalize(value: unknown, language?: string): string;
+    compare(input: unknown, exercise: GuardiWrittenResponseExercise): GuardiWrittenResponseResult;
+    read(): GuardiWrittenResponseLogEntry[];
+    record(entry: GuardiWrittenResponseLogEntry): void;
+    recordResult(result: GuardiWrittenResponseResult, entry: GuardiWrittenResponseLogEntry): void;
+    recordIssue(entry: GuardiWrittenResponseLogEntry): void;
+    clear(): void;
+    exportLog(): void;
+    clearWithConfirmation(): void;
+}
+
+interface Window {
+    WrittenResponse: Readonly<GuardiWrittenResponseApi>;
 }

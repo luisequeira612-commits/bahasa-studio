@@ -19,7 +19,7 @@
             .sort((a, b) => voicePriority(a, language) - voicePriority(b, language));
     }
     function voiceKey(voice) {
-        return voice && voice.voiceURI || (String(voice && voice.lang || '') + ':' + String(voice && voice.name || ''));
+        return voice.voiceURI || (String(voice.lang || '') + ':' + String(voice.name || ''));
     }
     root.AudioVoiceUtils = Object.freeze({ matchesActiveLanguage, voicePriority, getActiveLanguageVoices, voiceKey });
 })(window);

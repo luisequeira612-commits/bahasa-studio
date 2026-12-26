@@ -23,9 +23,9 @@
     function normalizeDay(value) {
         if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
         const source = /** @type {Record<string, unknown>} */ (value);
-        if (!validDateKey(source.date)) return null;
-        /** @type {{ date: string, xp: number, lessons: number, reviews: number, attempts: number, correct: number, sessions: number }} */
-        const day = emptyDay(source.date);
+        const date = source.date;
+        if (!validDateKey(date)) return null;
+        const day = { date, xp: 0, lessons: 0, reviews: 0, attempts: 0, correct: 0, sessions: 0 };
         ['xp', 'lessons', 'reviews', 'attempts', 'correct', 'sessions'].forEach(key => {
             day[key] = safeCount(source[key]) ? source[key] : 0;
         });

@@ -7,17 +7,20 @@
     const records = root.StudyHistoryRecords;
     if (!records) throw new Error('StudyHistoryRecords must load before StudyHistory.');
 
+    /** @param {string | undefined} language @returns {string} */
     function activeLanguage(language) {
         const code = language || (root.LanguageManager && root.LanguageManager.getActiveLanguage()) || 'pt-BR';
         if (root.LanguageManager && root.LanguageManager.isSupported(code)) return code;
         return 'pt-BR';
     }
 
+    /** @param {string | undefined} language @returns {string} */
     function storageKey(language) {
         const code = activeLanguage(language);
         return STORAGE_PREFIX + code;
     }
 
+    /** @param {Date | number | string | null | undefined} value @returns {string} */
     function dateKey(value) {
         const date = new Date(value == null ? Date.now() : value);
         if (Number.isNaN(date.getTime())) throw new Error('Fecha de actividad no válida.');
@@ -25,6 +28,7 @@
             String(date.getDate()).padStart(2, '0');
     }
 
+    /** @param {string | undefined} language @returns {GuardiStudyHistoryDay[]} */
     function read(language) {
         try {
             const key = storageKey(language);
@@ -40,6 +44,7 @@
         }
     }
 
+    /** @param {GuardiStudyHistoryDay[]} days @param {string | undefined} language @returns {boolean} */
     function write(days, language) {
         try {
             if (!root.localStorage) return false;
@@ -50,6 +55,7 @@
         }
     }
 
+    /** @param {Date | number | string | null | undefined} now @param {(day: GuardiStudyHistoryDay) => void} updater @param {string | undefined} language @returns {boolean} */
     function update(now, updater, language) {
         const date = dateKey(now);
         const days = read(language);
@@ -63,18 +69,21 @@
         return write(retained, language);
     }
 
+    /** @param {GuardiStudyHistoryDay} day @param {'xp' | 'lessons' | 'reviews' | 'attempts' | 'correct' | 'sessions'} key @param {number} amount */
     function increment(day, key, amount) {
         const value = Number(amount);
         if (!Number.isFinite(value) || value < 0 || !records.safeCount(day[key] + Math.floor(value))) return;
         day[key] += Math.floor(value);
     }
 
+    /** @param {'points' | 'lesson' | 'review' | string} kind @param {number} amount @param {Date | number | string | null | undefined} now @param {string | undefined} language @returns {boolean} */
     function record(kind, amount, now, language) {
         if (!['points', 'lesson', 'review'].includes(kind)) return false;
         if (kind === 'points' && (!Number.isFinite(Number(amount)) || Number(amount) < 0 || !records.safeCount(Math.floor(Number(amount))))) return false;
         return update(now, day => increment(day, kind === 'points' ? 'xp' : kind === 'lesson' ? 'lessons' : 'reviews', kind === 'points' ? amount : 1), language);
     }
 
+    /** @param {string} skill @param {boolean} isCorrect @param {Date | number | string | null | undefined} now @param {string | undefined} language @returns {boolean} */
     function recordSkill(skill, isCorrect, now, language) {
         if (!SKILLS.includes(skill) || typeof isCorrect !== 'boolean') return false;
         return update(now, day => {
@@ -83,11 +92,13 @@
         }, language);
     }
 
+    /** @param {string} skill @param {Date | number | string | null | undefined} now @param {string | undefined} language @returns {boolean} */
     function recordSession(skill, now, language) {
         if (skill !== 'writing') return false;
         return update(now, day => increment(day, 'sessions', 1), language);
     }
 
+    /** @param {number | undefined} count @param {Date | number | string | null | undefined} now @param {string | undefined} language @returns {GuardiStudyHistoryDay[]} */
     function getRecentDays(count, now, language) {
         const requested = Number.isInteger(count) ? Math.max(1, Math.min(MAX_DAYS, count)) : 14;
         const byDate = new Map(read(language).map(day => [day.date, day]));
@@ -104,6 +115,7 @@
         return result;
     }
 
+    /** @param {string | undefined} language @returns {boolean} */
     function clear(language) {
         try {
             if (root.localStorage) root.localStorage.removeItem(storageKey(language));
@@ -113,6 +125,7 @@
         }
     }
 
+    /** @returns {boolean} */
     function clearAll() {
         const languages = root.LanguageManager && typeof root.LanguageManager.list === 'function'
             ? root.LanguageManager.list().map(language => language.code)

@@ -184,3 +184,15 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En preparación: extraer coincidencia de locale, prioridad, selección ordenada y clave de voces del dispositivo a `audio-voice-utils.js`.
 - `AudioEngine` conserva sus métodos públicos y el motor mantiene la selección de voz, locales de respaldo y reproducción actuales.
 - La extracción no cambia audio grabado, TTS, preferencias, persistencia ni configuración de idiomas.
+
+
+## 2026-12-26 — Modularización gradual: utilidades de análisis de habilidades
+
+- PR #1357 fusionada como `a5c634cbd764e37c1bd7d088d429faac7ed6f14e` después de Regression (70 pasos), JavaScript type checks y Offline quality reports verdes en el HEAD exacto `47b58a1672ab20fc812c88166a683d7cfb9e6d72`.
+- Se extrajeron coincidencia de locale, prioridad, orden estable y clave de voces a `audio-voice-utils.js`; `AudioEngine` conserva su API pública y el comportamiento de selección.
+
+## 2026-12-26 — En preparación: utilidades de habilidades adaptativas
+
+- Separar la lectura segura de estadísticas por idioma, selección de habilidad más débil y búsqueda de lección por cobertura de ejercicios a `adaptive-skill-utils.js`.
+- `AdaptiveLearning` conservará su API pública y la lógica de prioridades/recomendaciones; no cambiar perfiles, progreso ni persistencia.
+- La extracción requiere pruebas unitarias directas y de integración, Regression, TypeScript y quality reports verdes en el HEAD exacto.

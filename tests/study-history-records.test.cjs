@@ -16,6 +16,9 @@ function loadRecords() {
 test('history date keys accept only real calendar dates in YYYY-MM-DD format', () => {
     const { validDateKey } = loadRecords();
     assert.equal(validDateKey('2026-12-25'), true);
+    assert.equal(validDateKey('2024-02-29'), true);
+    assert.equal(validDateKey('2000-02-29'), true);
+    assert.equal(validDateKey('1900-02-29'), false);
     for (const value of ['2026-02-29', '2024-13-01', '2026-2-05', '2026-04-31', 20261225, null]) {
         assert.equal(validDateKey(value), false);
     }

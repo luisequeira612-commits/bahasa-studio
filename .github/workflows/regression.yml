@@ -87,6 +87,8 @@ jobs:
         run: node --test tests/learning-path-collapsible-sections.e2e.test.cjs
       - name: Run preview artifact coverage tests
         run: node --test tests/preview-artifact.test.cjs
+      - name: Run study activity record utility tests
+        run: node --test tests/study-activity-records.test.cjs
       - name: Run study activity unit tests
         run: node --test tests/study-activity.test.cjs
       - name: Run study dashboard view tests
@@ -208,6 +210,7 @@ jobs:
             word-meaning-popup.js
             tap-translation.js
             course-route-view.js
+            study-activity-records.js
             study-activity.js
             study-history.js
             study-history-records.js

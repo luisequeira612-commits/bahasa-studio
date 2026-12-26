@@ -156,6 +156,7 @@ test('dictionary renderer falls back when replaceChildren is unavailable and use
     const fallbackContainer = {
         textContent: 'old',
         children: [],
+        appendChild(child) { this.children.push(child); return child; },
         replaceChildren: undefined
     };
     const root = { document, DictionaryView: view };

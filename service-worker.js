@@ -1,4 +1,7 @@
+/// <reference lib="webworker" />
+
 importScripts('./language-manager.js');
+const worker = self as unknown as ServiceWorkerGlobalScope;
 
 const CACHE_NAME = 'bahasa-studio-v3.8.190';
 // Force a worker update whenever the cache policy changes.
@@ -8,7 +11,7 @@ const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
-    if (url.origin !== self.location.origin) return null;
+    if (url.origin !== worker.location.origin) return null;
     const match = /\/audio\/([a-z]{2}(?:-[A-Z]{2})?)\/[^/]+\.(?:mp3|opus)$/i.exec(url.pathname);
     if (!match) return null;
     const requestedLanguage = match[1];
@@ -114,7 +117,7 @@ async function createRangeResponse(response, rangeHeader, request) {
     return new Response(partial, { status: 206, statusText: 'Partial Content', headers });
 }
 
-const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
+const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', worker.location.href).href);
 
 async function trimCache(cache, maxEntries) {
     try {
@@ -369,11 +372,11 @@ async function migrateLegacyAudioCache() {
 }
 
 // No install-time prefetch: same-origin assets enter the cache only when requested.
-self.addEventListener('install', () => {
-    self.skipWaiting();
+worker.addEventListener('install', () => {
+    worker.skipWaiting();
 });
 
-self.addEventListener('activate', (e) => {
+worker.addEventListener('activate', (e) => {
     e.waitUntil((async () => {
         try {
             await migrateLegacyAudioCache();
@@ -388,7 +391,7 @@ self.addEventListener('activate', (e) => {
             for (const name of cacheNames) {
                 if (!name.startsWith(audioCachePrefix)) continue;
                 const language = name.slice(audioCachePrefix.length);
-                if (!AUDIO_LANGUAGES.has(language)) await caches.delete(name);
+                if (!AUDIO_LANGUAGES.has(language as GuardiLanguageCode)) await caches.delete(name);
             }
             // Start the new voice library without reusing old unnamespaced Piper caches.
             await caches.delete(AUDIO_CACHE_NAME);
@@ -396,15 +399,15 @@ self.addEventListener('activate', (e) => {
         } catch (_) {
             // Retry cleanup on the next activation.
         }
-        await self.clients.claim();
+        await worker.clients.claim();
     })());
 });
 
 // Stale-while-revalidate. MP3 and Ogg Opus use persistent caches and byte ranges.
-self.addEventListener('fetch', (e) => {
+worker.addEventListener('fetch', (e) => {
     const req = e.request;
     const requestUrl = new URL(req.url);
-    if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
+    if (req.method !== 'GET' || requestUrl.origin !== worker.location.origin) return;
     // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
     if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
@@ -421,7 +424,7 @@ self.addEventListener('fetch', (e) => {
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;
 
-    let finishCacheUpdate;
+    let finishCacheUpdate: () => void = () => {};
     const cacheUpdateLifetime = new Promise((resolve) => {
         finishCacheUpdate = resolve;
     });

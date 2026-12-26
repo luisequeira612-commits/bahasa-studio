@@ -1,14 +1,16 @@
 (function (root) {
   'use strict';
+  /** @param {{ cards?: readonly GuardiAdaptiveRecommendationCard[], onAction?: (action: GuardiRecommendationAction, recommendation: GuardiAdaptiveRecommendation) => void | Promise<void> }} [options] */
   function render({ cards = [], onAction = () => {} } = {}) {
     if (!root.document) return;
     const models = new Map(cards.map(card => [card.hostId, card]));
     root.document.querySelectorAll('[data-adaptive-recommendation]').forEach(host => {
-      const card = models.get(host.id);
+      const element = /** @type {HTMLElement} */ (host);
+      const card = models.get(element.id);
       if (!card) return;
-      host.replaceChildren();
-      host.hidden = !card.visible;
-      if (host.hidden) return;
+      element.replaceChildren();
+      element.hidden = !card.visible;
+      if (element.hidden) return;
       if (card.showEmptyState) {
         const mascot = root.document.createElement('img');
         mascot.src = './assets/guardi/guardi-normal.svg'; mascot.width = 100; mascot.height = 100;
@@ -51,8 +53,8 @@
           button.disabled = false;
         }
       });
-      if (isReview) { reviewRow.append(button); host.append(reviewRow); }
-      else host.append(heading, description, button);
+      if (isReview) { reviewRow.append(button); element.append(reviewRow); }
+      else element.append(heading, description, button);
     });
   }
   root.AdaptiveRecommendationView = Object.freeze({ render });

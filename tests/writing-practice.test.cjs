@@ -6,9 +6,10 @@ const path = require('node:path');
 const test = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'writing-practice.js'), 'utf8');
+const tasksSource = fs.readFileSync(path.join(__dirname, '..', 'writing-practice-tasks.js'), 'utf8');
 
 test('writing practice offers Portuguese A1 and A2 prompts', () => {
-  const levels = [...source.matchAll(/level: '(A1|A2)'/g)].map(match => match[1]);
+  const levels = [...tasksSource.matchAll(/level: '(A1|A2)'/g)].map(match => match[1]);
   assert.equal(levels.filter(level => level === 'A1').length, 4);
   assert.equal(levels.filter(level => level === 'A2').length, 4);
 });
@@ -57,6 +58,7 @@ test('Portuguese writing prompts are available without completing A1', () => {
     App: { completedUnits: [] },
     CourseData: { levels: [{ id: 'A1', units: [{ id: 'a1_u1' }, { id: 'a1_u2' }] }] }
   } };
+  vm.runInNewContext(tasksSource, context);
   vm.runInNewContext(source, context);
   const practice = context.window.WritingPractice;
   assert.deepEqual(Array.from(practice.getAvailableTasks(), task => task.level),
@@ -68,6 +70,7 @@ test('Portuguese writing prompts are available without completing A1', () => {
 test('Portuguese writing access is scoped to the active course language', () => {
   const vm = require('node:vm');
   const context = { window: { App: { completedUnits: [] } } };
+  vm.runInNewContext(tasksSource, context);
   vm.runInNewContext(source, context);
   assert.equal(context.window.WritingPractice.getTask('compare-decisions').level, 'A2');
   assert.doesNotMatch(source, /isA1Complete|Completa las 32 unidades de A1 para desbloquear/);

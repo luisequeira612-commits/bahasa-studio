@@ -2,6 +2,7 @@
     'use strict';
     const PronunciationEngine = {
         activeRecognition: null,
+        activeButton: null,
         getLanguageConfig() {
             const manager = window.LanguageManager;
             const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
@@ -12,6 +13,9 @@
             if (!this.activeRecognition) return;
             const recognition = this.activeRecognition;
             this.activeRecognition = null;
+            const button = this.activeButton;
+            this.activeButton = null;
+            if (button) button.disabled = false;
             try { recognition.abort(); } catch (_) {}
         },
         start(targetText, status, button) {
@@ -24,6 +28,7 @@
             this.stop();
             const recognition = new Recognition();
             this.activeRecognition = recognition;
+            this.activeButton = button || null;
             const language = this.getLanguageConfig();
             const locale = language.locale || 'pt-BR';
             recognition.lang = locale;
@@ -34,6 +39,7 @@
             status.textContent = 'Escuchando… Di la frase en el idioma del curso con claridad.';
             if (button) button.disabled = true;
             recognition.onresult = event => {
+                if (this.activeRecognition !== recognition) return;
                 const results = Array.from(event.results || []);
                 const latestResult = results[results.length - 1];
                 if (latestResult && !latestResult.isFinal) {
@@ -55,6 +61,7 @@
                     ' Esta comparación es orientativa, no una calificación de pronunciación.';
             };
             recognition.onerror = event => {
+                if (this.activeRecognition !== recognition) return;
                 const messages = {
                     'not-allowed': 'No se concedió permiso para usar el micrófono. Puedes continuar sin él.',
                     'service-not-allowed': 'El servicio de reconocimiento no está disponible. Puedes continuar sin él.',
@@ -64,7 +71,9 @@
                 status.textContent = messages[event.error] || 'No se pudo reconocer la voz. Puedes repetir el audio e intentarlo otra vez.';
             };
             recognition.onend = () => {
-                if (this.activeRecognition === recognition) this.activeRecognition = null;
+                if (this.activeRecognition !== recognition) return;
+                this.activeRecognition = null;
+                this.activeButton = null;
                 if (status.isConnected && status.textContent.startsWith('Te escucho:')) {
                     status.textContent = 'El reconocimiento terminó antes de confirmar la frase. Inténtalo otra vez.';
                 }
@@ -73,7 +82,8 @@
             try {
                 recognition.start();
             } catch (error) {
-                this.activeRecognition = null;
+                if (this.activeRecognition === recognition) this.activeRecognition = null;
+                if (this.activeButton === button) this.activeButton = null;
                 if (button) button.disabled = false;
                 status.textContent = 'No se pudo iniciar el micrófono. Comprueba los permisos del navegador.';
             }

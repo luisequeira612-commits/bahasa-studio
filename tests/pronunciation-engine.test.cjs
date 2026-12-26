@@ -169,3 +169,25 @@ test('ignores late end events from a recognizer that has already been replaced',
     first.onend();
     assert.equal(h.engine.activeRecognition, second);
 });
+
+
+test('keeps the active microphone disabled when a replaced recognizer ends late', () => {
+    const h = createHarness();
+    h.engine.start('Bonjour', h.status, h.button);
+    const first = h.instances[0];
+    h.engine.start('Bonsoir', h.status, h.button);
+    const second = h.instances[1];
+
+    assert.equal(first.aborted, true);
+    assert.equal(h.engine.activeRecognition, second);
+    assert.equal(h.button.disabled, true);
+
+    first.onend();
+    assert.equal(h.engine.activeRecognition, second);
+    assert.equal(h.button.disabled, true);
+    assert.match(h.status.textContent, /Escuchando/);
+
+    second.onend();
+    assert.equal(h.engine.activeRecognition, null);
+    assert.equal(h.button.disabled, false);
+});

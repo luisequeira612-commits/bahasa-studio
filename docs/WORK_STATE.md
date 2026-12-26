@@ -164,3 +164,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrajeron utilidades puras de fecha, validación de contadores y normalización de estadísticas de habilidades a `study-activity-records.js`; `StudyActivity` conserva su API pública.
 - Se mantienen las reglas de rachas, XP, objetivos y registro de actividad, además de IndexedDB v1 y el contrato JSON v3.
 - Siguiente paso: revisar los consumidores y límites del módulo antes de elegir otra extracción; no convertir refactorizaciones pequeñas en módulos artificiales.
+
+
+## 2026-12-25 — Modularización gradual: PR #1355
+
+- PR #1355 extrae el hash SHA-1 de texto usado para resolver rutas de audio a `audio-text-hash.js`; `AudioEngine.hashText` conserva su API y delega en el módulo.
+- La normalización de texto, el algoritmo, el identificador truncado de 12 caracteres y las rutas MP3/Opus deben permanecer idénticos.
+- Se añaden pruebas directas del módulo y se conserva la suite de integración del motor de audio. No se modifican clips, manifiestos, cachés ni configuración de idiomas.

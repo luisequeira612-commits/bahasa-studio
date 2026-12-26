@@ -101,6 +101,8 @@ jobs:
         run: node --test tests/study-activity.test.cjs
       - name: Run study dashboard view tests
         run: node --test tests/study-dashboard-view.test.cjs
+      - name: Run topbar UI utility tests
+        run: node --test tests/topbar-ui.test.cjs
       - name: Run dictionary view tests
         run: node --test tests/dictionary-view.test.cjs
       - name: Run local study history tests
@@ -256,6 +258,7 @@ jobs:
             pronunciation-engine.js
             writing-practice.js
             writing-practice-tasks.js
+            topbar-ui.js
             styles.css
             manifest.json
           if-no-files-found: error

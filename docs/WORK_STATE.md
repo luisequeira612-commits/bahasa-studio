@@ -223,3 +223,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 
 - La extracción del catálogo A1–A2 se rebasó sobre el `main` actual: `writing-practice-tasks.js` contiene ocho situaciones y `WritingPractice` conserva API, selección, renderizado y registro.
 - Las pruebas de catálogo e integración preservan textos, vocabulario, checklist y ejemplos; no cambia persistencia, XP ni SRS.
+
+
+## 2026-12-26 — Cobertura del motor de pronunciación
+- Se añaden pruebas aisladas del ciclo de reconocimiento de voz: locale del curso, inicio/parada, comparación orientativa, errores de permiso y ausencia de API.
+- No se modifica el motor, el envío de audio del navegador ni el almacenamiento de grabaciones/transcripciones.
+- La nueva batería se integra en Regression; no sustituye la validación de privacidad existente.

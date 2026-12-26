@@ -7,6 +7,7 @@ const crypto = require('node:crypto');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'audio-engine.js'), 'utf8');
 const hashSource = fs.readFileSync(path.join(__dirname, '..', 'audio-text-hash.js'), 'utf8');
+const voiceUtilsSource = fs.readFileSync(path.join(__dirname, '..', 'audio-voice-utils.js'), 'utf8');
 
 function createEngine(options = {}) {
     const spoken = [];
@@ -72,6 +73,7 @@ function createEngine(options = {}) {
         alert: () => {}
     };
     vm.runInNewContext(hashSource, context);
+    vm.runInNewContext(voiceUtilsSource, context);
     vm.runInNewContext(source, context);
     return {
         engine: context.window.AudioEngine,

@@ -6,7 +6,8 @@
     }
 
     function updateLatestSrsQuality(aggregate, record) {
-        if (!aggregate || typeof aggregate !== 'object' || !record || typeof record !== 'object') return aggregate;
+        if (!aggregate || typeof aggregate !== 'object' || Array.isArray(aggregate) ||
+            !record || typeof record !== 'object' || Array.isArray(record)) return aggregate;
         const reviewedAt = Number.isSafeInteger(record.lastReviewed) && record.lastReviewed >= 0
             ? record.lastReviewed
             : null;

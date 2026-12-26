@@ -77,6 +77,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_multilingual_audio_batching.py'
       - name: Run pronunciation text utility tests
         run: node --test tests/pronunciation-text-utils.test.cjs
+      - name: Run pronunciation engine lifecycle tests
+        run: node --test tests/pronunciation-engine.test.cjs
       - name: Run speech recognition privacy boundary tests
         run: node --test tests/speech-recognition-privacy-boundary.test.cjs
       - name: Run phase 1 UI navigation tests

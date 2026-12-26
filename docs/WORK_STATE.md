@@ -196,3 +196,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Separar la lectura segura de estadísticas por idioma, selección de habilidad más débil y búsqueda de lección por cobertura de ejercicios a `adaptive-skill-utils.js`.
 - `AdaptiveLearning` conservará su API pública y la lógica de prioridades/recomendaciones; no cambiar perfiles, progreso ni persistencia.
 - La extracción requiere pruebas unitarias directas y de integración, Regression, TypeScript y quality reports verdes en el HEAD exacto.
+
+
+## 2026-12-26 — Modularización gradual: catálogo de práctica de escritura
+
+- Se extrae el catálogo de ocho situaciones A1–A2 de portugués brasileño a `writing-practice-tasks.js`; `WritingPractice` conserva su fachada, selección por idioma, renderizado y registro de sesiones.
+- Las pruebas existentes de interfaz cargan la nueva dependencia; se añade cobertura de IDs únicos, contenido mínimo, niveles y vocabulario A2. El test nuevo entra en `npm run quality:tests`.
+- No se modifica contenido pedagógico, guardado de borradores, XP, SRS ni disponibilidad de idiomas.

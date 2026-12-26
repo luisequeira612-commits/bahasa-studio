@@ -234,7 +234,7 @@ jobs:
             progress-namespace.js
             adaptive-learning.js
             audio-engine.js
-          audio-text-hash.js
+            audio-text-hash.js
             pronunciation-engine.js
             writing-practice.js
             styles.css

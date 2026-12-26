@@ -266,3 +266,44 @@ interface GuardiCurrentUnitJumpViewApi {
 interface Window {
     CurrentUnitJumpView: Readonly<GuardiCurrentUnitJumpViewApi>;
 }
+
+type GuardiRecommendationAction = 'review' | 'assessment' | 'reinforce' | 'lesson' | 'writing' | 'none';
+
+interface GuardiWeakestSkill {
+    readonly key: string;
+    readonly label: string;
+    readonly attempts: number;
+    readonly accuracy: number;
+}
+
+interface GuardiAdaptiveRecommendation {
+    readonly title?: string;
+    readonly description?: string;
+    readonly label?: string;
+    readonly action: GuardiRecommendationAction;
+    readonly unitId?: string;
+    readonly lessonIndex?: number;
+    readonly wordIds?: readonly string[];
+}
+
+interface GuardiAdaptiveRecommendationCard {
+    readonly hostId: string;
+    readonly visible: boolean;
+    readonly variant: 'review' | 'recommendation';
+    readonly showEmptyState: boolean;
+    readonly reviewCount: number;
+    readonly weakestSkill: GuardiWeakestSkill | null;
+    readonly recommendation: GuardiAdaptiveRecommendation;
+}
+
+interface GuardiAdaptiveRecommendationViewApi {
+    render(options?: {
+        readonly cards?: readonly GuardiAdaptiveRecommendationCard[];
+        readonly onAction?: (action: GuardiRecommendationAction, recommendation: GuardiAdaptiveRecommendation) => void | Promise<void>;
+    }): void;
+}
+
+interface Window {
+    AdaptiveRecommendationView: Readonly<GuardiAdaptiveRecommendationViewApi>;
+}
+

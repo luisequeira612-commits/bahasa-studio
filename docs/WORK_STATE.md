@@ -171,3 +171,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1355 extrae el hash SHA-1 de texto usado para resolver rutas de audio a `audio-text-hash.js`; `AudioEngine.hashText` conserva su API y delega en el módulo.
 - La normalización de texto, el algoritmo, el identificador truncado de 12 caracteres y las rutas MP3/Opus deben permanecer idénticos.
 - Se añaden pruebas directas del módulo y se conserva la suite de integración del motor de audio. No se modifican clips, manifiestos, cachés ni configuración de idiomas.
+
+## 2026-12-25 — Modularización gradual: PR #1355
+
+- PR #1355 fusionada como `a6e5c51688641b91272f288d0659b3f72a4882ce` tras Regression y JavaScript type checks verdes en el HEAD exacto `30a86819b4fc8abf386ff6d69ba1483a950397f3`.
+- `audio-text-hash.js` contiene el hash SHA-1 para rutas de audio; `AudioEngine.hashText()` mantiene la API pública y el mismo resultado.
+- Se preservan normalización, UTF-8, hash truncado, rutas, clips, manifiestos y cachés.

@@ -20,7 +20,7 @@ test('HTML escaping protects all markup-sensitive characters', () => {
 test('word tokenization preserves accented letters, combining marks and internal apostrophes', () => {
     const tokens = utils.wordTokens("Olá, l'été e ão!");
     assert.deepEqual(Array.from(tokens, token => token[0]), ['Olá', "l'été", 'e', 'ão']);
-    assert.equal(tokens[1].index, 6);
+    assert.equal(tokens[1].index, 5);
 });
 
 test('token normalization applies Unicode compatibility normalization and locale casing', () => {

@@ -307,3 +307,34 @@ interface Window {
     AdaptiveRecommendationView: Readonly<GuardiAdaptiveRecommendationViewApi>;
 }
 
+
+interface GuardiUnitProgressUtilsApi {
+    unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
+    isUnitAssessmentPassed(correct: number, total: number): boolean;
+}
+
+interface GuardiExerciseShuffleApi {
+    shuffleArray<T>(items: readonly T[] | null | undefined, random?: () => number): T[];
+    shuffleOrderWords(words: readonly string[], correctOrder?: readonly string[] | null, random?: () => number): string[];
+}
+
+interface GuardiAudioTextHashApi {
+    hashText(text: unknown): string | null;
+}
+
+interface GuardiTapTranslationPromptParserApi {
+    parseTranslationPrompt(prompt: unknown, language: string): { label: string; phrase: string };
+    parseMeaningPrompt(prompt: unknown): { label: string; phrase: string } | null;
+}
+
+interface GuardiPronunciationTextUtilsApi {
+    normalizeRecognizedSpeech(value: unknown, locale?: string): string;
+}
+
+interface Window {
+    UnitProgressUtils: Readonly<GuardiUnitProgressUtilsApi>;
+    ExerciseShuffle: Readonly<GuardiExerciseShuffleApi>;
+    AudioTextHash: Readonly<GuardiAudioTextHashApi>;
+    TapTranslationPromptParser: Readonly<GuardiTapTranslationPromptParserApi>;
+    PronunciationTextUtils: Readonly<GuardiPronunciationTextUtilsApi>;
+}

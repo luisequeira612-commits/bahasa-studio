@@ -250,7 +250,14 @@ interface GuardiStudyHistoryDay {
 }
 
 interface GuardiStudyHistoryApi {
-    getRecentDays(count?: number, now?: Date | number | string, language?: string): GuardiStudyHistoryDay[];
+    readonly maxDays: number;
+    storageKey(language?: string): string;
+    record(kind: string, amount: number, now?: Date | number | string | null, language?: string): boolean;
+    recordSkill(skill: string, isCorrect: boolean, now?: Date | number | string | null, language?: string): boolean;
+    recordSession(skill: string, now?: Date | number | string | null, language?: string): boolean;
+    getRecentDays(count?: number, now?: Date | number | string | null, language?: string): GuardiStudyHistoryDay[];
+    clear(language?: string): boolean;
+    clearAll(): boolean;
 }
 
 interface Window {

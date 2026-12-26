@@ -595,3 +595,33 @@ interface GuardiStudyActivityApi {
 interface Window {
     StudyActivity: GuardiStudyActivityApi;
 }
+
+
+interface GuardiStudyLanguageSheetLanguage {
+    readonly code: string;
+    readonly name: string;
+    readonly flag: string;
+    readonly available: boolean;
+}
+
+interface GuardiStudyLanguageSheetProgress {
+    readonly total?: number;
+    readonly completed?: number;
+    readonly percent?: number;
+}
+
+interface GuardiStudyLanguageSheetLevel {
+    readonly id: string;
+}
+
+interface GuardiStudyLanguageSheetContext {
+    readonly languages?: readonly (GuardiStudyLanguageSheetLanguage | null | undefined)[];
+    readonly active?: GuardiStudyLanguageSheetLanguage | null;
+    readonly level?: GuardiStudyLanguageSheetLevel | null;
+    readonly progress?: GuardiStudyLanguageSheetProgress | null;
+    readonly onSelect?: (languageCode: string) => void;
+}
+
+interface Window {
+    renderStudyLanguageSheetView(context?: GuardiStudyLanguageSheetContext | null): boolean;
+}

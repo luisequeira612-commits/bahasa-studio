@@ -1,8 +1,9 @@
 (function (root) {
     'use strict';
-    const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+    const htmlEntities = {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[char]);
+    };
+    const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, char => htmlEntities[char]);
 
     const wordTokens = (value) =>
         [...String(value || '').matchAll(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)];

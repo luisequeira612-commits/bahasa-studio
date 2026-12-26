@@ -1,4 +1,4 @@
-/**
+/** 
  * Shared structural types for Guardi's existing multi-language runtime.
  * These describe current compatibility shapes; they do not define new runtime data.
  */
@@ -182,7 +182,6 @@ interface Window {
     ProgressNamespace: GuardiProgressNamespaceApi;
 }
 
-
 interface GuardiTopbarUiApi {
     applyTopbarChipLabels(doc: Document, win: Window): void;
     updateTopbarChipSpacing(doc: Document, win: Window): void;
@@ -191,7 +190,6 @@ interface GuardiTopbarUiApi {
 interface Window {
     GuardiTopbarUI: Readonly<GuardiTopbarUiApi>;
 }
-
 
 interface GuardiDictionaryEntry {
     text: string;
@@ -213,4 +211,29 @@ interface GuardiDictionaryViewApi {
 
 interface Window {
     DictionaryView: Readonly<GuardiDictionaryViewApi>;
+}
+
+interface GuardiStudyDashboardSkill {
+    readonly id: string;
+    readonly text: string;
+}
+
+interface GuardiStudyDashboardModel {
+    readonly streakLabel?: string;
+    readonly recordLabel?: string;
+    readonly goal?: number;
+    readonly earned?: number;
+    readonly percent?: number;
+    readonly goalStatus?: string;
+    readonly lessonsLabel?: string;
+    readonly reviewsLabel?: string;
+    readonly skills?: readonly GuardiStudyDashboardSkill[];
+}
+
+interface GuardiStudyDashboardViewApi {
+    render(model?: GuardiStudyDashboardModel): void;
+}
+
+interface Window {
+    StudyDashboardView: Readonly<GuardiStudyDashboardViewApi>;
 }

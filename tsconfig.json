@@ -41,6 +41,7 @@
     "word-meaning-popup.js",
     "srs-aggregation-utils.js",
     "tap-translation-text-utils.js",
-    "adaptive-skill-utils.js"
+    "adaptive-skill-utils.js",
+    "srs-records.js"
   ]
 }

@@ -338,3 +338,18 @@ interface Window {
     TapTranslationPromptParser: Readonly<GuardiTapTranslationPromptParserApi>;
     PronunciationTextUtils: Readonly<GuardiPronunciationTextUtilsApi>;
 }
+
+
+interface GuardiWritingPracticeTask {
+    readonly id: string;
+    readonly level: 'A1' | 'A2';
+    readonly title: string;
+    readonly situation: string;
+    readonly checklist: readonly string[];
+    readonly example: string;
+    readonly vocabulary?: readonly string[];
+}
+
+interface Window {
+    WritingPracticeTasks: readonly GuardiWritingPracticeTask[];
+}

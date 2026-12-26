@@ -1,13 +1,10 @@
 (function (root) {
     'use strict';
-
     function render(document) {
         const doc = document || root.document;
         if (!doc || typeof doc.querySelectorAll !== 'function') return;
-
         doc.querySelectorAll('.nav-bottom .nav-btn').forEach(button => {
             if (!button || !button.style || !button.classList) return;
-
             let pill = button.querySelector('.nav-pill-content');
             if (!pill) {
                 pill = doc.createElement('span');
@@ -15,7 +12,6 @@
                 while (button.firstChild) pill.appendChild(button.firstChild);
                 button.appendChild(pill);
             }
-
             const active = button.classList.contains('active');
             Object.assign(button.style, {
                 display: 'flex',
@@ -40,7 +36,6 @@
                 background: active ? '#E6F1FB' : 'transparent',
                 color: active ? '#004A91' : ''
             });
-
             const icon = pill.querySelector('svg');
             if (icon) Object.assign(icon.style, {
                 width: '21px',
@@ -52,11 +47,9 @@
                 color: active ? '#004A91' : '',
                 stroke: 'currentColor'
             });
-
             const label = pill.querySelector('span');
             if (label) label.style.lineHeight = '1.1';
         });
     }
-
     root.NavigationPillsView = Object.freeze({ render });
 })(window);

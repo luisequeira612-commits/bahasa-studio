@@ -1,6 +1,8 @@
 (function (root) {
     'use strict';
-    const tasks = Object.freeze([
+    /** @typedef {{ id: string, level: 'A1' | 'A2', title: string, situation: string, checklist: string[], example: string, vocabulary?: string[] }} GuardiWritingPracticeTask */
+    /** @type {GuardiWritingPracticeTask[]} */
+    const tasks = [
         {
             id: 'profile',
             level: 'A1',
@@ -69,6 +71,12 @@
             checklist: ['Presenté dos alternativas.', 'Mencioné una ventaja y una desventaja.', 'Expliqué al menos un riesgo o consecuencia.', 'Justifiqué mi elección.', 'Terminé con una conclusión y el siguiente paso.'],
             example: 'Considero duas alternativas. Avalio os riscos e os benefícios. Também analiso as desvantagens e as consequências. Na minha opinião, a primeira alternativa está de acordo com os objetivos. Escolho a primeira alternativa e explico os próximos passos.'
         },
-    ]);
+    ];
+    tasks.forEach(task => {
+        Object.freeze(task.checklist);
+        if (task.vocabulary) Object.freeze(task.vocabulary);
+        Object.freeze(task);
+    });
+    Object.freeze(tasks);
     root.WritingPracticeTasks = tasks;
 })(typeof window !== 'undefined' ? window : globalThis);

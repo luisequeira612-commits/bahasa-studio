@@ -9,9 +9,11 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'adaptive-learning.js'), 'utf8');
 const aggregationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-aggregation-utils.js'), 'utf8');
 const skillUtilsSource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-skill-utils.js'), 'utf8');
+const recommendationPolicySource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-policy.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(aggregationSource, sandbox);
 vm.runInNewContext(skillUtilsSource, sandbox);
+vm.runInNewContext(recommendationPolicySource, sandbox);
 vm.runInNewContext(source, sandbox);
 const AdaptiveLearning = sandbox.window.AdaptiveLearning;
 

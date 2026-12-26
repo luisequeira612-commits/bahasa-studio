@@ -8,6 +8,12 @@ const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'pronunciation-engine.js'), 'utf8');
 
+function finalResult(transcripts) {
+    const result = transcripts.map(transcript => ({ transcript }));
+    result.isFinal = true;
+    return result;
+}
+
 function createHarness(options = {}) {
     const instances = [];
     class MockRecognition {
@@ -60,8 +66,8 @@ test('compares final recognition alternatives against normalized target without 
     const recognition = h.instances[0];
     recognition.onresult({
         results: [
-            { isFinal: true, 0: { transcript: 'Bonjour' }, length: 1, [Symbol.iterator]: function* () { yield this[0]; } },
-            { isFinal: true, 0: { transcript: 'monde!' }, length: 1, [Symbol.iterator]: function* () { yield this[0]; } }
+            finalResult(['Bonjour']),
+            finalResult(['monde!'])
         ]
     });
     assert.match(h.status.textContent, /coincide/);
@@ -72,8 +78,7 @@ test('reports an approximate mismatch and exposes only the recognized text in th
     const h = createHarness();
     h.engine.start('Bonjour', h.status, h.button);
     const recognition = h.instances[0];
-    const final = [{ transcript: 'Bonsoir' }];
-    recognition.onresult({ results: [{ isFinal: true, ...final }] });
+    recognition.onresult({ results: [finalResult(['Bonsoir'])] });
     assert.match(h.status.textContent, /Bonsoir/);
     assert.match(h.status.textContent, /No coincide exactamente/);
 });

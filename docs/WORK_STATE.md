@@ -223,3 +223,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 
 - La extracción del catálogo A1–A2 se rebasó sobre el `main` actual: `writing-practice-tasks.js` contiene ocho situaciones y `WritingPractice` conserva API, selección, renderizado y registro.
 - Las pruebas de catálogo e integración preservan textos, vocabulario, checklist y ejemplos; no cambia persistencia, XP ni SRS.
+
+## 2026-12-26 — Modularización: validación del catálogo de idiomas
+
+- Se extraen `validateLanguageConfig` y `validateLanguageCatalog` a `language-validation.js`, módulo puro; `LanguageManager` conserva sus métodos públicos y delega.
+- La prueba de contrato del catálogo carga explícitamente el validador antes de `language-manager.js`, igual que la aplicación; evita que los harnesses de VM dependan del orden implícito.
+- Se mantienen intactos catálogo, selección, disponibilidad, persistencia y migraciones.

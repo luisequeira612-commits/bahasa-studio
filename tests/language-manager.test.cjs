@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'language-manager.js'), 'utf8');
+const validationSource = fs.readFileSync(path.join(__dirname, '..', 'language-validation.js'), 'utf8');
 function createManager(initial = {}) {
     const values = new Map(Object.entries(initial));
     const document = { documentElement: { lang: 'es' } };
@@ -15,6 +16,7 @@ function createManager(initial = {}) {
         setItem(key, value) { values.set(key, String(value)); }
     };
     const sandbox = { window: { document, localStorage }, Object, Set, String, Error, Promise };
+    vm.runInNewContext(validationSource, sandbox);
     vm.runInNewContext(source, sandbox);
     return { api: sandbox.window.LanguageManager, values, document };
 }

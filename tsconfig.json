@@ -38,6 +38,7 @@
     "adaptive-recommendation-policy.js",
     "study-activity.js",
     "study-language-sheet.js",
-    "word-meaning-popup.js"
+    "word-meaning-popup.js",
+    "srs-aggregation-utils.js"
   ]
 }

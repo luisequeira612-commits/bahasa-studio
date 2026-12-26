@@ -1,11 +1,12 @@
 (function () {
     'use strict';
 
+    /** @this {GuardiCourseRouteViewContext} */
     window.renderCourseRouteView = function () {
                 const container = document.getElementById('courseContainer');
                 const selector = document.getElementById('learningLevelSelector');
                 if (!this.selectedLearningLevel) this.selectedLearningLevel = getCurrentLearningLevelId();
-                if (selector) selector.querySelectorAll('[data-level]').forEach(button => {
+                if (selector) /** @type {NodeListOf<HTMLButtonElement>} */ (selector.querySelectorAll('[data-level]')).forEach(button => {
                     const active = button.dataset.level === this.selectedLearningLevel;
                     button.classList.toggle('active', active);
                     button.setAttribute('aria-pressed', String(active));

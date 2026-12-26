@@ -10,7 +10,7 @@ window.AudioEngine = {
         const manager = window.LanguageManager;
         const code = manager && typeof manager.getActiveLanguage === 'function' ? manager.getActiveLanguage() : 'pt-BR';
         const config = manager && typeof manager.getLanguage === 'function' ? manager.getLanguage(code) : null;
-        return config || { code: 'pt-BR', locale: 'pt-BR', name: 'idioma del curso', audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3' };
+        return config || manager.getLanguage('pt-BR') || manager.list()[0];
     },
     matchesActiveLanguage(voice) {
         return window.AudioVoiceUtils.matchesActiveLanguage(voice, this.getLanguageConfig());
@@ -37,7 +37,7 @@ window.AudioEngine = {
         if (![0.5, 0.7, 0.85, 1].includes(rate)) return false;
         this.rate = rate;
         ['audioPlaybackRate', 'lessonAudioPlaybackRate'].forEach(id => {
-            const control = document.getElementById(id);
+            const control = /** @type {HTMLInputElement | null} */ (document.getElementById(id));
             if (control) control.value = String(rate);
         });
         if (this.currentAudio) this.currentAudio.playbackRate = rate;
@@ -48,7 +48,7 @@ window.AudioEngine = {
         return true;
     },
     renderVoiceOptions() {
-        const select = document.getElementById('audioVoiceSelect');
+        const select = /** @type {HTMLSelectElement | null} */ (document.getElementById('audioVoiceSelect'));
         if (!select) return;
         select.replaceChildren();
         const automatic = document.createElement('option');
@@ -172,7 +172,7 @@ window.AudioEngine = {
         utter.lang = voice && this.matchesActiveLanguage(voice) ? voice.lang : (language.locale || 'pt-BR');
         if (voice && this.matchesActiveLanguage(voice)) {
             // A Portuguese (pt-PT) device voice is also a valid fallback for pt-BR.
-            utter.voice = voice;
+            utter.voice = /** @type {SpeechSynthesisVoice} */ (voice);
         }
         utter.rate = this.rate;
         this.synth.speak(utter);

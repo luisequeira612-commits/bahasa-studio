@@ -761,3 +761,142 @@ interface GuardiWrittenResponseApi {
 interface Window {
     WrittenResponse: Readonly<GuardiWrittenResponseApi>;
 }
+
+
+/** Additional browser APIs used by the audio and tap-translation runtime. */
+interface GuardiTapTranslationTextUtilsApi {
+    escapeHtml(value: unknown): string;
+    wordTokens(value: unknown): RegExpMatchArray[];
+    normToken(value: unknown, locale?: string): string;
+}
+
+interface GuardiAppSrsViewApi {
+    recordSkillSession?: (skill: 'writing' | 'conversation') => GuardiStudyActivity;
+}
+
+interface GuardiAudioEngineApi {
+    synth: SpeechSynthesis | null;
+    voices: GuardiAudioVoice[];
+    activeLanguageVoice: GuardiAudioVoice | null;
+    selectedVoice: GuardiAudioVoice | null;
+    voicePreference: string;
+    currentAudio: HTMLAudioElement | null;
+    rate: number;
+    lessonLabelObserver?: MutationObserver;
+    getLanguageConfig(): GuardiLanguageConfig;
+    matchesActiveLanguage(voice: GuardiAudioVoice): boolean;
+    voicePriority(voice: GuardiAudioVoice): number;
+    getActiveLanguageVoices(): GuardiAudioVoice[];
+    voiceKey(voice: GuardiAudioVoice): string;
+    hashText(text: unknown): string | null;
+    stopCurrentAudio(): void;
+    setRate(value: unknown, persist?: boolean): boolean;
+    renderVoiceOptions(): void;
+    updateVoiceStatus(): void;
+    refreshVoices(): void;
+    setVoice(value: unknown, persist?: boolean): boolean;
+    localizeCourseLabels(): void;
+    observeCourseLabels(): void;
+    init(): void;
+    speakWithDeviceVoice(text: string): boolean;
+    playRecorded(text: string): boolean;
+    speak(text: unknown): boolean;
+    testVoice(): boolean;
+}
+
+interface GuardiPronunciationRecognitionResult {
+    readonly isFinal: boolean;
+    readonly length: number;
+    [index: number]: { readonly transcript: string };
+}
+
+interface GuardiPronunciationRecognitionEvent {
+    readonly results: ArrayLike<GuardiPronunciationRecognitionResult>;
+}
+
+interface GuardiSpeechRecognitionLike {
+    lang: string;
+    continuous: boolean;
+    interimResults: boolean;
+    maxAlternatives: number;
+    onresult: ((event: GuardiPronunciationRecognitionEvent) => void) | null;
+    onerror: ((event: { error: string }) => void) | null;
+    onend: (() => void) | null;
+    start(): void;
+    abort(): void;
+}
+
+type GuardiSpeechRecognitionConstructor = new () => GuardiSpeechRecognitionLike;
+
+interface GuardiPronunciationEngineApi {
+    stop(): void;
+    start(targetText: string, status: HTMLElement, button?: HTMLButtonElement | null): void;
+}
+
+interface Window {
+    AudioEngine: GuardiAudioEngineApi;
+    PronunciationEngine: GuardiPronunciationEngineApi;
+    SpeechRecognition?: GuardiSpeechRecognitionConstructor;
+    webkitSpeechRecognition?: GuardiSpeechRecognitionConstructor;
+}
+
+
+interface GuardiCourseUnit {
+    id: string;
+    title: string;
+    lessons?: readonly unknown[];
+    vocab?: readonly unknown[];
+    [key: string]: unknown;
+}
+
+interface GuardiCourseLevel {
+    id: string;
+    units: readonly GuardiCourseUnit[];
+    totalUnits?: number;
+    [key: string]: unknown;
+}
+
+interface GuardiCourseUnitProgress {
+    completed: boolean;
+    lessons: readonly unknown[];
+    completedLessonCount: number;
+}
+
+interface GuardiCourseRouteViewContext {
+    selectedLearningLevel?: string;
+    recentlyCompletedUnitId?: string | null;
+    getVisibleLearningUnits(level: GuardiCourseLevel): GuardiCourseUnit[];
+    populateEmergencyUnitSelect(): void;
+    updateJumpToCurrentVisibility(): void;
+    openUnitSheet(unitId: string, trigger: EventTarget | null): void;
+}
+
+declare var CourseData: { levels: readonly GuardiCourseLevel[] };
+declare var A2_RELEASE_ENABLED: boolean;
+declare function getCurrentLearningLevelId(): string;
+declare function getUnitProgressState(level: GuardiCourseLevel, unit: GuardiCourseUnit): GuardiCourseUnitProgress;
+declare function isUnitUnlocked(level: GuardiCourseLevel, unit: GuardiCourseUnit): boolean;
+declare function getEmergencyUnitSkips(): string[];
+declare function getLearningLevels(): GuardiCourseLevel[];
+declare var CurriculumLoader: { adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null };
+declare var LessonEngine: { currentUnit?: { vocab?: readonly unknown[] } | null };
+
+
+interface Window {
+    getTapTranslationVocabulary?: () => GuardiAdaptedVocabulary[];
+    renderTapTranslationSentence?: (phrase: unknown, language: string) => string;
+    parseTapTranslationPrompt?: (prompt: unknown, language: string) => { label: string; phrase: string };
+    parseTapMeaningPrompt?: (prompt: unknown) => { label: string; phrase: string } | null;
+}
+
+/** Existing IndexedDB facade used by runtime settings. */
+declare var DB: { set(store: string, key: string, value: unknown): Promise<unknown> };
+
+interface Window {
+    renderCourseRouteView: (this: GuardiCourseRouteViewContext) => void;
+}
+
+interface Window {
+    skipWaiting(): Promise<void>;
+    clients: Clients;
+}

@@ -105,7 +105,7 @@
             bubble.dataset.initialized = 'true';
             let activeButton = null;
             const translationText = document.getElementById('tapTranslationText');
-            const saveButton = document.getElementById('tapTranslationSave');
+            const saveButton = /** @type {HTMLButtonElement | null} */ (document.getElementById('tapTranslationSave'));
             function close(restoreFocus = false) {
                 const trigger = activeButton;
                 const shouldRestoreFocus = restoreFocus || bubble.contains(document.activeElement);
@@ -180,10 +180,11 @@
             });
             document.addEventListener('pointerdown', event => {
                 const target = event.target;
-                if (target.closest && target.closest('#actionArea') && !bubble.hidden) close();
+                if (target && typeof target === 'object' && typeof /** @type {Element} */ (target).closest === 'function' && /** @type {Element} */ (target).closest('#actionArea') && !bubble.hidden) close();
             }, true);
             document.addEventListener('click', event => {
-                const word = event.target.closest && event.target.closest('.tap-translation-word');
+                const target = event.target;
+                const word = target && typeof target === 'object' && typeof /** @type {Element} */ (target).closest === 'function' ? /** @type {HTMLButtonElement | null} */ (/** @type {Element} */ (target).closest('.tap-translation-word')) : null;
                 if (word) {
                     event.preventDefault();
                     // Enter on a native button also emits a click; the keydown handler has already opened it.
@@ -192,10 +193,11 @@
                     return;
                 }
                 if (event.target === bubble) return;
-                if (!bubble.hidden && !bubble.contains(event.target)) close();
+                if (!bubble.hidden && target && typeof target === 'object' && 'nodeType' in target && !bubble.contains(/** @type {Node} */ (target))) close();
             });
             window.addEventListener('keydown', event => {
-                const word = event.target.closest && event.target.closest('.tap-translation-word');
+                const target = event.target;
+                const word = target && typeof target === 'object' && typeof /** @type {Element} */ (target).closest === 'function' ? /** @type {HTMLButtonElement | null} */ (/** @type {Element} */ (target).closest('.tap-translation-word')) : null;
                 if (word && (event.key === 'Enter' || event.key === ' ')) {
                     event.preventDefault();
                     open(word);
@@ -206,7 +208,7 @@
                     close(true);
                 }
             }, true);
-            window.addEventListener('resize', close);
+            window.addEventListener('resize', () => close());
             window.addEventListener('scroll', () => {
                 if (bubble.hidden) return;
                 // Keyboard activation can scroll the focused word into view after Enter.

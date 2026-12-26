@@ -563,8 +563,10 @@ interface Window {
 }
 
 
+type GuardiStudyDailyGoal = 20 | 30 | 50 | 100;
+
 interface GuardiStudyActivity {
-    dailyGoal: 20 | 30 | 50 | 100;
+    dailyGoal: GuardiStudyDailyGoal;
     todayDate: string;
     todayXp: number;
     todayLessons: number;
@@ -576,7 +578,7 @@ interface GuardiStudyActivity {
 }
 
 interface GuardiStudyActivityApi {
-    readonly dailyGoals: readonly (20 | 30 | 50 | 100)[];
+    readonly dailyGoals: readonly GuardiStudyDailyGoal[];
     readonly skillKeys: readonly GuardiStudySkillKey[];
     dateKey(value?: Date | number | string | null): string;
     createDefault(now?: Date | number | string | null): GuardiStudyActivity;

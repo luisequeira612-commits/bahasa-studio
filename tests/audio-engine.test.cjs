@@ -46,6 +46,7 @@ function createEngine(options = {}) {
         }
         play() {
             this.playCalls++;
+            if (options.playError) throw options.playError;
             return options.playPromise ? options.playPromise(this) : Promise.resolve();
         }
         pause() { this.paused = true; }
@@ -460,4 +461,17 @@ test('ignora rechazos tardíos de una reproducción sustituida por otra más rec
     assert.equal(setup.engine.currentAudio, current);
     assert.equal(current.paused, false);
     assert.equal(setup.spoken.length, 0);
+});
+
+
+test('usa la voz del dispositivo si Audio.play lanza una excepción síncrona', () => {
+    const setup = createEngine({ playError: new Error('reproducción no disponible') });
+
+    assert.equal(setup.engine.speak('frase con fallo síncrono'), true);
+    assert.equal(setup.createdAudio.length, 1);
+    assert.equal(setup.createdAudio[0].playCalls, 1);
+    assert.equal(setup.engine.currentAudio, null);
+    assert.equal(setup.spoken.length, 1);
+    assert.equal(setup.spoken[0].text, 'frase con fallo síncrono');
+    assert.equal(setup.spoken[0].lang, 'pt-BR');
 });

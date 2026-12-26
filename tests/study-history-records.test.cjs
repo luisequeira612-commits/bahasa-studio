@@ -54,3 +54,18 @@ test('study history record utilities expose a frozen namespace', () => {
     assert.equal(Object.isFrozen(records), true);
     assert.deepEqual(Object.keys(records).sort(), ['emptyDay', 'normalizeDay', 'safeCount', 'validDateKey']);
 });
+
+
+test('history normalization rejects array-shaped records even when date properties are attached', () => {
+    const { normalizeDay } = loadRecords();
+    const malformed = Object.assign([], {
+        date: '2026-12-25',
+        xp: 10,
+        lessons: 1,
+        reviews: 0,
+        attempts: 1,
+        correct: 1,
+        sessions: 0
+    });
+    assert.equal(normalizeDay(malformed), null);
+});

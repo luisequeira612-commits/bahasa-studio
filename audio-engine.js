@@ -157,6 +157,7 @@ window.AudioEngine = {
         }
     },
     speakWithDeviceVoice(text) {
+        this.stopCurrentAudio();
         const language = this.getLanguageConfig();
         const languageName = String(language.name || language.code || 'idioma del curso').toLowerCase();
         if (!this.synth) {

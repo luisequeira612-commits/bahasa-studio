@@ -400,3 +400,22 @@ test('un rechazo de reproducción distinto de NotAllowedError activa el respaldo
     assert.equal(setup.spoken[0].text, 'bom dia');
     assert.equal(setup.spoken[0].lang, 'pt-BR');
 });
+
+
+test('al pasar de audio grabado a voz del dispositivo se detiene el clip anterior', () => {
+    const language = {
+        code: 'pt-BR', locale: 'pt-BR', name: 'Portugués',
+        audioPath: './audio/pt-BR/', audioMode: 'recorded', audioFormat: 'mp3'
+    };
+    const setup = createEngine({ language });
+    assert.equal(setup.engine.speak('primeira frase'), true);
+    const previousAudio = setup.createdAudio[0];
+    assert.equal(setup.engine.currentAudio, previousAudio);
+
+    language.audioMode = 'speechSynthesis';
+    assert.equal(setup.engine.speak('segunda frase'), true);
+    assert.equal(previousAudio.paused, true);
+    assert.equal(setup.engine.currentAudio, null);
+    assert.equal(setup.spoken.length, 1);
+    assert.equal(setup.spoken[0].text, 'segunda frase');
+});

@@ -353,3 +353,12 @@ interface GuardiWritingPracticeTask {
 interface Window {
     WritingPracticeTasks: readonly GuardiWritingPracticeTask[];
 }
+
+
+interface GuardiNavigationPillsViewApi {
+    render(doc?: Document | null): void;
+}
+
+interface Window {
+    NavigationPillsView: Readonly<GuardiNavigationPillsViewApi>;
+}

@@ -684,3 +684,27 @@ interface GuardiSrsAggregationUtilsApi {
 interface Window {
     SrsAggregationUtils: Readonly<GuardiSrsAggregationUtilsApi>;
 }
+
+
+interface GuardiSrsRecord {
+    readonly attempts?: number;
+    readonly correct?: number;
+    readonly incorrect?: number;
+    readonly lastReviewed?: number;
+    readonly interval?: number;
+    readonly repetition?: number;
+    readonly efactor?: number;
+    readonly nextReview?: number | null;
+    readonly savedForReview?: boolean;
+    readonly markedAt?: number | null;
+    readonly lastQuality?: number | null;
+    readonly wordId?: string;
+}
+
+interface GuardiSrsRecordsApi {
+    merge(records: unknown, wordId: string): (GuardiSrsRecord & { readonly wordId: string }) | null;
+}
+
+interface Window {
+    SRSRecords: Readonly<GuardiSrsRecordsApi>;
+}

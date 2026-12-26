@@ -1,9 +1,25 @@
 (function (global) {
     'use strict';
+    /**
+     * @typedef {object} SrsRecord
+     * @property {number} [attempts]
+     * @property {number} [correct]
+     * @property {number} [incorrect]
+     * @property {number} [lastReviewed]
+     * @property {number} [interval]
+     * @property {number} [repetition]
+     * @property {number} [efactor]
+     * @property {number | null} [nextReview]
+     * @property {boolean} [savedForReview]
+     * @property {number | null} [markedAt]
+     * @property {number | null} [lastQuality]
+     * @property {string} [wordId]
+     */
     // Mirrored snapshots count once; distinct legacy histories add their counters.
+    /** @param {unknown} records @param {string} wordId @returns {(SrsRecord & { wordId: string }) | null} */
     function merge(records, wordId) {
         if (!Array.isArray(records) || records.length === 0) return null;
-        const validRecords = records.filter(item => item && typeof item === 'object' && !Array.isArray(item));
+        const validRecords = /** @type {SrsRecord[]} */ (records.filter(item => item && typeof item === 'object' && !Array.isArray(item)));
         if (validRecords.length === 0) return null;
         const unique = new Map();
         for (const item of validRecords) {

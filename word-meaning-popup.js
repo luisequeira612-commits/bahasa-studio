@@ -1,8 +1,5 @@
 (() => {
         'use strict';
-        const normalizeTapWord = (value, locale) => String(value == null ? '' : value)
-            .normalize('NFKC').toLocaleLowerCase(locale || 'und').replace(/[^\p{L}\p{M}]/gu, '');
-
         function buildTapTranslationIndex() {
             const index = new Map();
             const language = LanguageManager.getActiveLanguage();
@@ -10,7 +7,7 @@
             const vocabulary = typeof window.getTapTranslationVocabulary === 'function'
                 ? window.getTapTranslationVocabulary() : [];
             for (const word of vocabulary) {
-                const key = normalizeTapWord(word && word.text, locale);
+                const key = TapTranslationTextUtils.normToken(word && word.text, locale);
                 if (!key || !word || !word.translation) continue;
                 const entries = index.get(key) || [];
                 if (!entries.some(entry => entry.translation === word.translation &&
@@ -77,7 +74,7 @@
                 activeTriggerTabIndex = null;
             }
             function showMeaning(token, trigger) {
-                const matches = index.get(normalizeTapWord(token, LanguageManager.getLocale(LanguageManager.getActiveLanguage())));
+                const matches = index.get(TapTranslationTextUtils.normToken(token, LanguageManager.getLocale(LanguageManager.getActiveLanguage())));
                 if (!matches || !matches.length) {
                     closePopup();
                     return;

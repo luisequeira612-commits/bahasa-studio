@@ -8,8 +8,8 @@ type PronunciationTextUtilsRoot = typeof globalThis & {
     'use strict';
     function normalizeRecognizedSpeech(value: unknown, locale?: string): string {
         return String(value || '').toLocaleLowerCase(locale || 'pt-BR')
-            .normalize('NFD').replace(/\\p{M}/gu, '')
-            .replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();
+            .normalize('NFD').replace(/\p{M}/gu, '')
+            .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
     }
     root.PronunciationTextUtils = Object.freeze({ normalizeRecognizedSpeech });
 })(typeof window !== 'undefined' ? window : globalThis);

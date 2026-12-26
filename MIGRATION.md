@@ -156,3 +156,5 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - En preparación: extraer utilidades puras de fecha, límites de contadores y normalización de estadísticas de habilidades a `study-activity-records.js`.
 - Se mantiene `StudyActivity` como fachada pública; no se cambian rachas, objetivos diarios, XP, formato de backup ni persistencia.
 - La extracción requiere Regression, TypeScript y quality reports verdes en el HEAD exacto antes de fusionar.
+
+- PR #1355 fusionada como `a6e5c51688641b91272f288d0659b3f72a4882ce` tras Regression y JavaScript type checks verdes en el HEAD exacto `30a86819b4fc8abf386ff6d69ba1483a950397f3`; el hash SHA-1 de texto para rutas de audio se separó en `audio-text-hash.js`, conservando `AudioEngine.hashText()` y la compatibilidad de rutas.

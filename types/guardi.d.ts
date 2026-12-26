@@ -771,7 +771,7 @@ interface GuardiTapTranslationTextUtilsApi {
 }
 
 interface GuardiAppSrsViewApi {
-    recordSkillSession?: (skill: 'writing' | 'conversation') => Promise<unknown>;
+    recordSkillSession?: (skill: 'writing' | 'conversation') => GuardiStudyActivity;
 }
 
 interface GuardiAudioEngineApi {
@@ -863,3 +863,6 @@ interface Window {
     parseTapTranslationPrompt?: (prompt: unknown, language: string) => { label: string; phrase: string };
     parseTapMeaningPrompt?: (prompt: unknown) => { label: string; phrase: string } | null;
 }
+
+/** Existing IndexedDB facade used by runtime settings. */
+declare var DB: { set(store: string, key: string, value: unknown): Promise<unknown> };

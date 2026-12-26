@@ -115,7 +115,7 @@ test('skips malformed language entries while preserving valid available and upco
         progress: { total: 0, completed: 0, percent: 0 }
     }));
     assert.equal(elements.studyLanguageAvailableList.children.length, 1);
-    assert.equal(elements.studyLanguageAvailableList.children[0].children[1].textContent, 'Listo');
+    assert.equal(elements.studyLanguageAvailableList.children[0].children[1].textContent, 'Actual');
     assert.equal(elements.studyLanguageUpcomingList.children.length, 1);
     assert.equal(elements.studyLanguageUpcomingList.children[0].children[1].textContent, 'Pronto');
 });

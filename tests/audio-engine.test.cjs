@@ -419,3 +419,22 @@ test('al pasar de audio grabado a voz del dispositivo se detiene el clip anterio
     assert.equal(setup.spoken.length, 1);
     assert.equal(setup.spoken[0].text, 'segunda frase');
 });
+
+
+test('ignora errores y finales tardíos de un clip sustituido sin afectar al nuevo audio', () => {
+    const setup = createEngine();
+    setup.engine.speak('primeira frase');
+    const previousAudio = setup.createdAudio[0];
+
+    setup.engine.speak('segunda frase');
+    const currentAudio = setup.createdAudio[1];
+    assert.equal(previousAudio.paused, true);
+    assert.equal(setup.engine.currentAudio, currentAudio);
+
+    previousAudio.fail();
+    previousAudio.end();
+
+    assert.equal(setup.engine.currentAudio, currentAudio);
+    assert.equal(setup.spoken.length, 0);
+    assert.equal(currentAudio.paused, false);
+});

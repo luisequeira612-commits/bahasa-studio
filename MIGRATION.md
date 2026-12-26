@@ -165,3 +165,15 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - La selección de voces del dispositivo se separa en `audio-voice-utils.js`: coincidencia de locale, prioridad, orden de voces y clave estable.
 - `AudioEngine` conserva los métodos públicos que delegan en el módulo; no se modifican preferencias, configuración de idiomas, reproducción grabada ni speechSynthesis.
 - La extracción requiere pruebas directas del módulo, pruebas de integración del motor, Regression, TypeScript y quality reports verdes en el HEAD exacto.
+
+
+## 2026-12-26 — Modularización gradual: utilidades de análisis de habilidades
+
+- PR #1357 fusionada como `a5c634cbd764e37c1bd7d088d429faac7ed6f14e` después de Regression (70 pasos), JavaScript type checks y Offline quality reports verdes en el HEAD exacto `47b58a1672ab20fc812c88166a683d7cfb9e6d72`.
+- Se extrajeron coincidencia de locale, prioridad, orden estable y clave de voces a `audio-voice-utils.js`; `AudioEngine` conserva su API pública y el comportamiento de selección.
+
+## 2026-12-26 — En preparación: utilidades de habilidades adaptativas
+
+- Separar la lectura segura de estadísticas por idioma, selección de habilidad más débil y búsqueda de lección por cobertura de ejercicios a `adaptive-skill-utils.js`.
+- `AdaptiveLearning` conservará su API pública y la lógica de prioridades/recomendaciones; no cambiar perfiles, progreso ni persistencia.
+- La extracción requiere pruebas unitarias directas y de integración, Regression, TypeScript y quality reports verdes en el HEAD exacto.

@@ -191,3 +191,26 @@ interface GuardiTopbarUiApi {
 interface Window {
     GuardiTopbarUI: Readonly<GuardiTopbarUiApi>;
 }
+
+
+interface GuardiDictionaryEntry {
+    text: string;
+    translation: string;
+    example?: string;
+    exampleTranslation?: string;
+}
+
+interface GuardiDictionaryViewOptions {
+    container: HTMLElement | null;
+    entries?: readonly GuardiDictionaryEntry[];
+    locale?: string;
+    onSpeak?: (word: string) => void;
+}
+
+interface GuardiDictionaryViewApi {
+    render(options: GuardiDictionaryViewOptions): void;
+}
+
+interface Window {
+    DictionaryView: Readonly<GuardiDictionaryViewApi>;
+}

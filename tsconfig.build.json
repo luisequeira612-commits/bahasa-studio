@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": false,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "none",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": ".",
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": true,
+    "alwaysStrict": false,
+    "forceConsistentCasingInFileNames": true
+  },
+  "files": ["src/tap-translation-text-utils.ts"]
+}

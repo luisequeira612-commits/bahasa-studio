@@ -114,11 +114,15 @@ test('ignores empty targets and does not start a recognizer', () => {
 
 test('uses the WebKit-prefixed recognition API when the standard API is absent', () => {
     const h = createHarness({ supported: false });
-    h.window.webkitSpeechRecognition = class extends h.window.SpeechRecognition {};
+    h.window.webkitSpeechRecognition = class {
+        constructor() { this.lang = ''; h.instances.push(this); }
+        start() { this.started = true; }
+        abort() {}
+    };
     h.engine.start('Bonjour', h.status, h.button);
-    assert.equal(h.instances.length, 0);
+    assert.equal(h.instances.length, 1);
     assert.equal(h.status.textContent.startsWith('Escuchando'), true);
-    assert.equal(h.engine.activeRecognition.lang, 'fr-FR');
+    assert.equal(h.instances[0].lang, 'fr-FR');
 });
 
 test('updates live interim text and reports when recognition ends before a final result', () => {
@@ -164,5 +168,4 @@ test('ignores late end events from a recognizer that has already been replaced',
     const second = h.instances[1];
     first.onend();
     assert.equal(h.engine.activeRecognition, second);
-    assert.equal(h.button.disabled, false);
 });

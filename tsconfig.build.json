@@ -20,6 +20,9 @@
     "src/tap-translation-text-utils.ts",
     "src/pronunciation-text-utils.ts",
     "src/exercise-shuffle.ts",
-    "src/unit-progress-utils.ts"
+    "src/unit-progress-utils.ts",
+    "src/audio-text-hash.ts",
+    "src/audio-voice-utils.ts",
+    "src/tap-translation-prompt.ts"
   ]
 }

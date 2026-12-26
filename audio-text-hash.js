@@ -1,7 +1,5 @@
 (function (root) {
     'use strict';
-
-    /** @param {unknown} text @returns {string | null} */
     function hashText(text) {
         const normalized = String(text ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
         if (!normalized) return null;
@@ -35,6 +33,5 @@
         }
         return [h0, h1, h2, h3, h4].map(value => value.toString(16).padStart(8, '0')).join('').slice(0, 12);
     }
-
     root.AudioTextHash = Object.freeze({ hashText });
 })(typeof window !== 'undefined' ? window : globalThis);

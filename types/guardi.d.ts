@@ -373,8 +373,8 @@ interface GuardiLearningLevelSheetEntry {
 }
 
 interface GuardiLearningLevelSheetOptions {
-    readonly content: HTMLElement | null;
-    readonly levels: readonly GuardiLearningLevelSheetEntry[];
+    readonly content?: HTMLElement | null;
+    readonly levels?: readonly GuardiLearningLevelSheetEntry[];
     readonly onSelect?: (levelId: string) => void;
 }
 

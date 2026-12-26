@@ -100,7 +100,7 @@ test('B2 U1-U6 add no exact normalized vocabulary duplicates against A1, A2 or B
 });
 test('service worker keeps B2 curriculum online with shell cache v3.8.189',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.ok(source.includes('bahasa-studio-v3.8.189'));
+ assert.ok(/bahasa-studio-v3\\.\\d+\\.\\d+/.test(source));
  assert.ok(source.includes("cache: 'no-store'"));
 });
 

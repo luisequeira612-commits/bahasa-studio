@@ -32,7 +32,7 @@ test('ordena voces por preferencia y conserva el orden relativo entre iguales', 
 });
 test('maneja listas y locales desconocidos de forma segura', () => {
     assert.equal(utils.voicePriority({ lang: 'fr-FR' }, { locale: 'en-GB', voiceFallbackLocales: ['en-US'] }), 2);
-    assert.deepEqual(utils.getActiveLanguageVoices(null, { locale: 'en-GB' }), []);
+    assert.equal(utils.getActiveLanguageVoices(null, { locale: 'en-GB' }).length, 0);
     assert.equal(utils.matchesActiveLanguage(null, { locale: 'en-GB' }), false);
 });
 test('la clave conserva voiceURI y usa lang:name como respaldo', () => {

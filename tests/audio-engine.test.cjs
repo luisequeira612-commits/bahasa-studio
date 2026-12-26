@@ -6,6 +6,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'audio-engine.js'), 'utf8');
+const hashSource = fs.readFileSync(path.join(__dirname, '..', 'audio-text-hash.js'), 'utf8');
 
 function createEngine(options = {}) {
     const spoken = [];
@@ -70,6 +71,7 @@ function createEngine(options = {}) {
         DataView,
         alert: () => {}
     };
+    vm.runInNewContext(hashSource, context);
     vm.runInNewContext(source, context);
     return {
         engine: context.window.AudioEngine,

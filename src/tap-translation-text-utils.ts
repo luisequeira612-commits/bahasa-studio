@@ -10,9 +10,10 @@ type TapTranslationRoot = typeof globalThis & {
 
 (function (root: TapTranslationRoot) {
     'use strict';
-    const escapeHtml = (value: unknown): string => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+    const htmlEntities: Record<string, string> = {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[char]);
+    };
+    const escapeHtml = (value: unknown): string => String(value == null ? '' : value).replace(/[&<>"']/g, char => htmlEntities[char]);
 
     const wordTokens = (value: unknown): RegExpMatchArray[] =>
         [...String(value || '').matchAll(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)];

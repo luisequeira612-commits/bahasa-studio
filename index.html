@@ -1992,31 +1992,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.NavigationPillsView.render(document);
             },
             updateTopbarChipSpacing() {
-                const metrics = document.querySelector('.topbar-metrics');
-                if (!metrics) return;
-                const compact = window.matchMedia ? window.matchMedia('(max-width: 380px)') : null;
-                const apply = () => { metrics.style.gap = compact && compact.matches ? '4px' : '8px'; this.applyTopbarChipLabels(); };
-                apply();
-                if (compact && compact.addEventListener) compact.addEventListener('change', apply);
-                else if (compact && compact.addListener) compact.addListener(apply);
+                return window.GuardiTopbarUI.updateTopbarChipSpacing(document, window);
             },
             applyTopbarChipLabels() {
-                const compact = window.matchMedia && window.matchMedia('(max-width: 380px)').matches;
-                const streak = document.getElementById('studyStreakText');
-                const xp = document.getElementById('studyDailyXpText');
-                const update = (node, label, ariaPrefix, transform) => {
-                    if (!node) return;
-                    const full = node.dataset.fullLabel || node.textContent.trim();
-                    node.dataset.fullLabel = full;
-                    const parent = node.closest('.topbar-chip');
-                    if (parent) {
-                        parent.title = ariaPrefix + full;
-                        parent.setAttribute('aria-label', ariaPrefix + full);
-                    }
-                    node.textContent = compact ? transform(full) : full;
-                };
-                update(streak, '', 'Racha actual: ', value => value.replace(/\s+d[ií]as?$/i, ''));
-                update(xp, '', 'XP de hoy frente a tu meta: ', value => value.replace(/^Meta:\s*/i, ''));
+                return window.GuardiTopbarUI.applyTopbarChipLabels(document, window);
             },
             switchView(viewId, btn) {
                 document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
@@ -2987,6 +2966,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./adaptive-learning.js"></script>
     <script src="./writing-practice-tasks.js"></script>
     <script src="./writing-practice.js"></script>
+    <script src="./topbar-ui.js"></script>
 
 </body>
 </html>

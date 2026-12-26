@@ -191,3 +191,22 @@ test('keeps the active microphone disabled when a replaced recognizer ends late'
     assert.equal(h.engine.activeRecognition, null);
     assert.equal(h.button.disabled, false);
 });
+
+
+test('ignores late result and error events from a recognizer replaced by a newer session', () => {
+    const h = createHarness();
+    h.engine.start('Bonjour', h.status, h.button);
+    const previous = h.instances[0];
+
+    h.engine.start('Bonsoir', h.status, h.button);
+    const current = h.instances[1];
+    const activeStatus = h.status.textContent;
+
+    previous.onresult({ results: [finalResult(['Bonjour'])] });
+    previous.onerror({ error: 'not-allowed' });
+
+    assert.equal(h.engine.activeRecognition, current);
+    assert.equal(h.button.disabled, true);
+    assert.equal(h.status.textContent, activeStatus);
+    assert.match(h.status.textContent, /Escuchando/);
+});

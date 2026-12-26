@@ -105,6 +105,8 @@ jobs:
         run: node --test tests/study-history-records.test.cjs
       - name: Run German A1 curriculum tests
         run: node --test tests/german-a1-curriculum.test.cjs tests/german-a1-u1.test.cjs tests/german-a1-audio-seed.test.cjs
+      - name: Run language validation utility tests
+        run: node --test tests/language-validation.test.cjs
       - name: Run language manager tests
         run: node --test tests/language-manager.test.cjs
       - name: Run study language sheet module tests
@@ -235,6 +237,7 @@ jobs:
             exercise-shuffle.js
             unit-progress-utils.js
             srs-aggregation-utils.js
+            language-validation.js
             language-manager.js
             curriculum-loader.js
             progress-namespace.js

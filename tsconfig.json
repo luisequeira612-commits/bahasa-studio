@@ -27,6 +27,7 @@
     "exercise-shuffle.js",
     "audio-text-hash.js",
     "tap-translation-prompt.js",
-    "pronunciation-text-utils.js"
+    "pronunciation-text-utils.js",
+    "writing-practice-tasks.js"
   ]
 }

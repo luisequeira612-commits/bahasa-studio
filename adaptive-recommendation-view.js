@@ -3,7 +3,9 @@
   /** @param {{ cards?: readonly GuardiAdaptiveRecommendationCard[], onAction?: (action: GuardiRecommendationAction, recommendation: GuardiAdaptiveRecommendation) => void | Promise<void> }} [options] */
   function render({ cards = [], onAction = () => {} } = {}) {
     if (!root.document) return;
-    const models = new Map(cards.map(card => [card.hostId, card]));
+    /** @type {Map<string, GuardiAdaptiveRecommendationCard>} */
+    const models = new Map();
+    cards.forEach(card => models.set(card.hostId, card));
     root.document.querySelectorAll('[data-adaptive-recommendation]').forEach(host => {
       const element = /** @type {HTMLElement} */ (host);
       const card = models.get(element.id);
@@ -53,8 +55,8 @@
           button.disabled = false;
         }
       });
-      if (isReview) { reviewRow.append(button); element.append(reviewRow); }
-      else element.append(heading, description, button);
+      if (isReview) { reviewRow.append(button); host.append(reviewRow); }
+      else host.append(heading, description, button);
     });
   }
   root.AdaptiveRecommendationView = Object.freeze({ render });

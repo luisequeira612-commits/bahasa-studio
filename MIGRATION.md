@@ -158,3 +158,10 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - La extracción requiere Regression, TypeScript y quality reports verdes en el HEAD exacto antes de fusionar.
 
 - PR #1355 fusionada como `a6e5c51688641b91272f288d0659b3f72a4882ce` tras Regression y JavaScript type checks verdes en el HEAD exacto `30a86819b4fc8abf386ff6d69ba1483a950397f3`; el hash SHA-1 de texto para rutas de audio se separó en `audio-text-hash.js`, conservando `AudioEngine.hashText()` y la compatibilidad de rutas.
+
+
+## 2026-12-25 — Modularización gradual: utilidades de voz de audio
+
+- La selección de voces del dispositivo se separa en `audio-voice-utils.js`: coincidencia de locale, prioridad, orden de voces y clave estable.
+- `AudioEngine` conserva los métodos públicos que delegan en el módulo; no se modifican preferencias, configuración de idiomas, reproducción grabada ni speechSynthesis.
+- La extracción requiere pruebas directas del módulo, pruebas de integración del motor, Regression, TypeScript y quality reports verdes en el HEAD exacto.

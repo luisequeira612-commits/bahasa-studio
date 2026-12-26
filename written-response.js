@@ -1,6 +1,7 @@
 const WrittenResponse = (() => {
     const STORAGE_KEY = 'bahasaStudioWrittenAnswerReviewLog';
     const LIMIT = 300;
+    /** @param {unknown} value @param {string} [language] @returns {string} */
     function normalize(value, language = 'pt-BR') {
         let text = String(value ?? '').normalize('NFKC').toLowerCase();
         text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
@@ -8,6 +9,7 @@ const WrittenResponse = (() => {
         text = text.replace(/[.,!?¿¡;:…()[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
         return text.replace(/'/g, '');
     }
+    /** @param {unknown} input @param {unknown} expected @returns {{ input: string, expected: string } | null} */
     function singleWordDifference(input, expected) {
         const words = value => String(value ?? '').replace(/[.,!?¿¡;:…()[\]{}]/g, ' ').trim().split(/\s+/).filter(Boolean);
         const inputWords = words(input);
@@ -21,6 +23,7 @@ const WrittenResponse = (() => {
         }
         return mismatch === -1 ? null : { input: inputWords[mismatch], expected: expectedWords[mismatch] };
     }
+    /** @param {string} a @param {string} b @returns {boolean} */
     function oneCharacterApart(a, b) {
         if (a === b || Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
         let i=0,j=0,edits=0;
@@ -32,6 +35,7 @@ const WrittenResponse = (() => {
         if(i<a.length||j<b.length)edits++;
         return edits===1;
     }
+    /** @param {string} answer @param {unknown} words @param {string} language @returns {string[]} */
     function optionalVariants(answer, words, language) {
         let variants=[answer];
         for(const optional of (Array.isArray(words)?words:[]).map(w=>normalize(w,language)).filter(Boolean)){
@@ -45,6 +49,7 @@ const WrittenResponse = (() => {
         }
         return variants;
     }
+    /** @param {unknown} input @param {GuardiWrittenResponseExercise} exercise @returns {GuardiWrittenResponseResult} */
     function compare(input, exercise) {
         const language=exercise.answerLanguage||exercise.answerLocale||(exercise.type==='translate_target_es'?'es':(LanguageManager.getLocale(LanguageManager.getActiveLanguage())||'pt-BR'));
         const normalizedInput=normalize(input,language);
@@ -69,10 +74,12 @@ const WrittenResponse = (() => {
         const difference=singleWordDifference(input,exercise.answer);
         return{status:'incorrect',normalizedInput,expected:exercise.answer||'',...(difference?{difference}:{})};
     }
+    /** @returns {GuardiWrittenResponseLogEntry[]} */
     function read(){
         try{const value=JSON.parse(window.localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[];}
         catch(_){return[];}
     }
+    /** @param {GuardiWrittenResponseLogEntry} entry */
     function record(entry){
         try{
             const entries=read();
@@ -83,10 +90,12 @@ const WrittenResponse = (() => {
             window.localStorage.setItem(STORAGE_KEY,JSON.stringify(entries.slice(-LIMIT)));
         }catch(_){/* Logging must never interrupt a lesson. */}
     }
+    /** @param {GuardiWrittenResponseResult} result @param {GuardiWrittenResponseLogEntry} entry */
     function recordResult(result,entry){
         if(result.status==='correct')return;
         record({...entry,type:result.status==='typo'?'accepted-typo':'rejected'});
     }
+    /** @param {GuardiWrittenResponseLogEntry} entry */
     function recordIssue(entry){
         record({...entry,type:'reported-issue',issueCategory:'exercise-content',normalizedText:''});
     }

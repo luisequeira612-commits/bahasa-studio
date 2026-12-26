@@ -17,6 +17,7 @@
     const defaultSkillStats = records.defaultSkillStats;
     const normalizeSkillStats = records.normalizeSkillStats;
 
+    /** @param {GuardiStudyActivity} activity @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function markStudyDay(activity, now) {
         const today = dateKey(now);
         const yesterday = previousDateKey(now);
@@ -30,6 +31,7 @@
         return activity;
     }
 
+    /** @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function createDefault(now) {
         return {
             dailyGoal: DEFAULT_GOAL,
@@ -44,6 +46,7 @@
         };
     }
 
+    /** @param {unknown} value @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function normalize(value, now) {
         const source = isObject(value) ? value : {};
         const today = dateKey(now);
@@ -71,6 +74,7 @@
         return activity;
     }
 
+    /** @param {unknown} value @param {'points' | 'lesson' | 'review'} kind @param {unknown} amount @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function record(value, kind, amount, now) {
         const activity = normalize(value, now);
         if (!['points', 'lesson', 'review'].includes(kind)) throw new Error('Tipo de actividad no válido.');
@@ -94,6 +98,7 @@
         return activity;
     }
 
+    /** @param {unknown} value @param {unknown} goal @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function setGoal(value, goal, now) {
         const numericGoal = Number(goal);
         if (!DAILY_GOALS.includes(numericGoal)) throw new Error('Objetivo diario no válido.');
@@ -102,12 +107,14 @@
         return activity;
     }
 
+    /** @param {unknown} type @param {boolean} [hasAudio] @returns {GuardiStudySkillKey | null} */
     function skillForExercise(type, hasAudio) {
         if (hasAudio) return 'listening';
         const mapping = { mc: 'recognition', match: 'recognition', translate_es_target: 'translation', listen: 'listening', order: 'sentenceBuilding', write: 'writing' };
         return mapping[type] || null;
     }
 
+    /** @param {unknown} value @param {GuardiStudySkillKey} skill @param {boolean} isCorrect @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function recordSkill(value, skill, isCorrect, now) {
         if (!SCORED_SKILLS.includes(skill)) throw new Error('Habilidad de práctica no válida.');
         if (typeof isCorrect !== 'boolean') throw new Error('Resultado de práctica no válido.');
@@ -123,6 +130,7 @@
         return activity;
     }
 
+    /** @param {unknown} value @param {'writing' | 'conversation'} skill @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function recordSkillSession(value, skill, now) {
         if (!['writing', 'conversation'].includes(skill)) throw new Error('Sesión de práctica no válida.');
         const activity = normalize(value, now);
@@ -132,6 +140,7 @@
         return activity;
     }
 
+    /** @param {unknown} value @param {Date | number | string | null | undefined} now @returns {GuardiStudyActivity} */
     function validateBackup(value, now) {
         if (value === undefined || value === null) return createDefault(now);
         if (!isObject(value)) throw new Error('Actividad diaria no válida.');

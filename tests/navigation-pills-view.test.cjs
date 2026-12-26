@@ -134,3 +134,11 @@ test('App retains navigation state and delegates only pill presentation', () => 
     assert.match(html, /el\.setAttribute\('aria-current', 'page'\)/);
     assert.doesNotMatch(view, /App\.|aria-current|switchView|innerHTML/);
 });
+
+test('navigation pills skip malformed entries and continue rendering valid buttons', () => {
+    const valid = makeButton(true);
+    const { view, document } = setup([null, { style: {} }, valid]);
+    assert.doesNotThrow(() => view.render(document));
+    assert.equal(valid.children[0].className, 'nav-pill-content');
+    assert.equal(valid.children[0].style.background, '#E6F1FB');
+});

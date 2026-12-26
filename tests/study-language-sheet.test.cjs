@@ -119,3 +119,26 @@ test('skips malformed language entries while preserving valid available and upco
     assert.equal(elements.studyLanguageUpcomingList.children.length, 1);
     assert.equal(elements.studyLanguageUpcomingList.children[0].children[1].textContent, 'Pronto');
 });
+
+
+test('normalizes malformed progress values and clamps visual progress to valid bounds', () => {
+    const { render, elements } = loadModule();
+    const active = { code: 'id', name: 'Indonesio', flag: '🇮🇩', available: true };
+    assert.equal(render({
+        languages: [active],
+        active,
+        level: { id: 'A1' },
+        progress: { total: 4, completed: 9, percent: 140 }
+    }), true);
+    assert.equal(elements.studyLanguageCurrentProgress.textContent, 'A1 · 100% completado · 4/4 unidades');
+    assert.equal(elements.studyLanguageCurrentProgressBar.style.width, '100%');
+
+    assert.equal(render({
+        languages: [active],
+        active,
+        level: { id: 'A1' },
+        progress: { total: -1, completed: '3', percent: NaN }
+    }), true);
+    assert.equal(elements.studyLanguageCurrentProgress.textContent, 'A1 · 0% completado · 0/0 unidades');
+    assert.equal(elements.studyLanguageCurrentProgressBar.style.width, '0%');
+});

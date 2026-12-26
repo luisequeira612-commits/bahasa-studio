@@ -105,7 +105,7 @@
             bubble.dataset.initialized = 'true';
             let activeButton = null;
             const translationText = document.getElementById('tapTranslationText');
-            const saveButton = document.getElementById('tapTranslationSave') as HTMLButtonElement | null;
+            const saveButton = /** @type {HTMLButtonElement | null} */ (document.getElementById('tapTranslationSave'));
             function close(restoreFocus = false) {
                 const trigger = activeButton;
                 const shouldRestoreFocus = restoreFocus || bubble.contains(document.activeElement);

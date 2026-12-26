@@ -56,8 +56,7 @@
             const meaningNode = document.getElementById('wordMeaningText');
             const exampleNode = document.getElementById('wordMeaningExample');
             const closeButton = document.getElementById('wordMeaningClose');
-            /** @type {HTMLButtonElement} */
-            const saveButton = document.getElementById('wordMeaningSave');
+            const saveButton = /** @type {HTMLButtonElement} */ (document.getElementById('wordMeaningSave'));
             let index = buildTapTranslationIndex();
             let activeTrigger = null;
             let activeTriggerTabIndex = null;

@@ -362,3 +362,26 @@ interface GuardiNavigationPillsViewApi {
 interface Window {
     NavigationPillsView: Readonly<GuardiNavigationPillsViewApi>;
 }
+
+
+interface GuardiLearningLevelSheetEntry {
+    readonly id: string;
+    readonly completed?: number;
+    readonly total?: number;
+    readonly selected?: boolean;
+    readonly disabled?: boolean;
+}
+
+interface GuardiLearningLevelSheetOptions {
+    readonly content?: HTMLElement | null;
+    readonly levels?: readonly GuardiLearningLevelSheetEntry[];
+    readonly onSelect?: (levelId: string) => void;
+}
+
+interface GuardiLearningLevelSheetViewApi {
+    render(options?: GuardiLearningLevelSheetOptions): boolean;
+}
+
+interface Window {
+    renderLearningLevelSheetView: GuardiLearningLevelSheetViewApi['render'];
+}

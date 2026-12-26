@@ -101,3 +101,21 @@ test('does not mutate the sheet when required data or list containers are missin
     const { render } = loadModule();
     assert.equal(render({ languages: [], active: null }), false);
 });
+
+
+test('skips malformed language entries while preserving valid available and upcoming choices', () => {
+    const { render, elements } = loadModule();
+    const available = { code: 'id', name: 'Indonesio', flag: '🇮🇩', available: true };
+    const upcoming = { code: 'de', name: 'Alemán', flag: '🇩🇪', available: false };
+
+    assert.doesNotThrow(() => render({
+        languages: [null, undefined, false, 'invalid', {}, available, upcoming],
+        active: available,
+        level: null,
+        progress: { total: 0, completed: 0, percent: 0 }
+    }));
+    assert.equal(elements.studyLanguageAvailableList.children.length, 1);
+    assert.equal(elements.studyLanguageAvailableList.children[0].children[1].textContent, 'Actual');
+    assert.equal(elements.studyLanguageUpcomingList.children.length, 1);
+    assert.equal(elements.studyLanguageUpcomingList.children[0].children[1].textContent, 'Pronto');
+});

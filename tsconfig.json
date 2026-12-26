@@ -43,6 +43,14 @@
     "tap-translation-text-utils.js",
     "srs-records.js",
     "study-history.js",
-    "written-response.js"
+    "written-response.js",
+    "adaptive-skill-utils.js",
+    "adaptive-learning.js",
+    "audio-engine.js",
+    "course-route-view.js",
+    "pronunciation-engine.js",
+    "service-worker.js",
+    "tap-translation.js",
+    "writing-practice.js"
   ]
 }

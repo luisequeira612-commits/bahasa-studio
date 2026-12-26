@@ -40,7 +40,6 @@
     "study-language-sheet.js",
     "word-meaning-popup.js",
     "srs-aggregation-utils.js",
-    "tap-translation-text-utils.js",
     "srs-records.js",
     "study-history.js",
     "written-response.js",

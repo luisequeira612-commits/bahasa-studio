@@ -19,6 +19,10 @@ jobs:
           node-version: 22
       - name: Install browser test dependencies
         run: npm install
+      - name: Build the TypeScript browser-module pilot
+        run: npm run build:web:pilot
+      - name: Verify the committed browser artifact is current
+        run: git diff --exit-code -- tap-translation-text-utils.js
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax

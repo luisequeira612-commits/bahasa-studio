@@ -95,6 +95,7 @@ test('A2 writing support vocabulary is rendered as a visible reference list', ()
   assert.match(source, /id: 'budget'[\s\S]*?vocabulary: \[/);
   assert.match(source, /id: 'online-meeting'[\s\S]*?vocabulary: \[/);
   assert.match(source, /id: 'compare-decisions'[\s\S]*?vocabulary: \[/);
+  assert.match(source, /id: 'recent-experience'[\s\S]*?vocabulary: \[/);
 });
 
 

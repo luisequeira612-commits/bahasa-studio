@@ -73,3 +73,35 @@ test('uses Portuguese as the default namespace and rejects retired or unknown co
     assert.throws(() => Namespace.storageKey('srs', 'vocab_1', '../id'), /no soportado/);
     assert.throws(() => Namespace.filterRecords('srs', [], 'xx'), /no soportado/);
 });
+
+
+test('progress filtering ignores malformed and unscoped records without mutating source data', () => {
+    const records = [
+        null,
+        undefined,
+        {},
+        { key: null, val: { attempts: 9 } },
+        { key: 'legacy_vocab', val: { attempts: 8 } },
+        { key: 'pt-BR::valid_vocab', val: { attempts: 2 } },
+        { key: 'en::other_vocab', val: { attempts: 4 } }
+    ];
+    const original = records.slice();
+    const filtered = Namespace.filterRecords('srs', records, 'pt-BR');
+
+    assert.equal(filtered.length, 1);
+    assert.equal(filtered[0].key, 'valid_vocab');
+    assert.equal(filtered[0].id, 'valid_vocab');
+    assert.equal(filtered[0].wordId, 'valid_vocab');
+    assert.deepEqual(records, original);
+    assert.equal(records[5].key, 'pt-BR::valid_vocab');
+});
+
+test('non-progress stores return a shallow copy and malformed collections become empty', () => {
+    const records = [{ key: 'shared-setting', val: true }];
+    const copied = Namespace.filterRecords('settings', records, 'pt-BR');
+
+    assert.deepEqual(copied, records);
+    assert.notEqual(copied, records);
+    assert.equal(Namespace.filterRecords('settings', null, 'pt-BR').length, 0);
+    assert.equal(Namespace.filterRecords('progress', null, 'pt-BR').length, 0);
+});

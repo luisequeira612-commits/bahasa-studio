@@ -237,3 +237,23 @@ interface GuardiStudyDashboardViewApi {
 interface Window {
     StudyDashboardView: Readonly<GuardiStudyDashboardViewApi>;
 }
+
+
+interface GuardiStudyHistoryDay {
+    readonly date: string;
+    readonly xp: number;
+    readonly lessons: number;
+    readonly reviews: number;
+    readonly attempts: number;
+    readonly correct: number;
+    readonly sessions: number;
+}
+
+interface GuardiStudyHistoryApi {
+    getRecentDays(count?: number, now?: Date | number | string, language?: string): GuardiStudyHistoryDay[];
+}
+
+interface Window {
+    StudyHistory?: GuardiStudyHistoryApi;
+    renderStudyHistoryView?: (studyHistory: GuardiStudyHistoryApi | null) => void;
+}

@@ -74,5 +74,5 @@ test('B2 U31-U33 add no exact normalized vocabulary duplicates against A1, A2, B
 });
 test('service worker keeps curriculum online and does not precache B2 U1-U40 and advances the online curriculum shell',()=>{
  const source=fs.readFileSync(path.join(repo,'service-worker.js'),'utf8');
- assert.match(source, /CACHE_NAME\\s*=\\s*'bahasa-studio-v\\d+\\.\\d+\\.\\d+'/);
+ assert.match(source, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
 });

@@ -408,3 +408,66 @@ interface GuardiAudioVoiceUtilsApi {
 interface Window {
     AudioVoiceUtils: GuardiAudioVoiceUtilsApi;
 }
+
+
+type GuardiAdaptiveSkillKey = 'recognition' | 'translation' | 'listening' | 'sentenceBuilding' | 'writing';
+
+interface GuardiAdaptiveSkillStats {
+    readonly attempts?: number;
+    readonly correct?: number;
+}
+
+interface GuardiAdaptiveSkillProfile {
+    readonly recognition?: GuardiAdaptiveSkillStats;
+    readonly translation?: GuardiAdaptiveSkillStats;
+    readonly listening?: GuardiAdaptiveSkillStats;
+    readonly sentenceBuilding?: GuardiAdaptiveSkillStats;
+    readonly writing?: GuardiAdaptiveSkillStats;
+    readonly [key: string]: GuardiAdaptiveSkillStats | undefined;
+}
+
+interface GuardiAdaptiveSkillLessonExercise {
+    readonly type?: string;
+    readonly audioText?: unknown;
+}
+
+interface GuardiAdaptiveSkillLesson {
+    readonly unitId: string;
+    readonly lessonIndex: number;
+    readonly unitTitle?: string;
+    readonly title?: string;
+    readonly exercises: readonly (GuardiAdaptiveSkillLessonExercise | null | undefined)[];
+}
+
+interface GuardiAdaptiveWeakestSkill {
+    readonly key: GuardiAdaptiveSkillKey;
+    readonly label: string;
+    readonly attempts: number;
+    readonly precision: number;
+    readonly accuracy: number;
+    readonly order: number;
+}
+
+interface GuardiAdaptiveSkillLessonSelection {
+    readonly unitId: string;
+    readonly lessonIndex: number;
+    readonly unitTitle?: string;
+    readonly title?: string;
+}
+
+interface GuardiAdaptiveSkillUtilsApi {
+    skillStatsForLanguage(
+        profiles: Record<string, GuardiAdaptiveSkillProfile> | null | undefined,
+        language: string,
+        supportedLanguages: readonly string[] | null | undefined
+    ): GuardiAdaptiveSkillProfile;
+    weakestSkill(value: GuardiAdaptiveSkillProfile | null | undefined): GuardiAdaptiveWeakestSkill | null;
+    selectSkillLesson(
+        skill: GuardiAdaptiveSkillKey,
+        lessons: readonly (GuardiAdaptiveSkillLesson | null | undefined)[] | null | undefined
+    ): GuardiAdaptiveSkillLessonSelection | null;
+}
+
+interface Window {
+    AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
+}

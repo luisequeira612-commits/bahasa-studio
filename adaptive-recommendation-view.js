@@ -21,7 +21,7 @@
         message.className = 'guardi-empty-message'; message.textContent = 'Todo al día. Guardi está orgulloso.';
         host.append(mascot, message);
       }
-      const isReview = card.variant === 'review', recommendation = card.recommendation || {};
+      const isReview = card.variant === 'review', recommendation = card.recommendation;
       const heading = root.document.createElement('h3'); heading.textContent = recommendation.title || '';
       const description = root.document.createElement('p'); description.id = card.hostId + 'Description';
       let reviewRow = null;

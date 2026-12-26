@@ -4,7 +4,10 @@
     "checkJs": false,
     "noEmit": false,
     "target": "ES2022",
-    "lib": ["ES2022", "DOM"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
     "module": "none",
     "strict": true,
     "skipLibCheck": true,
@@ -16,13 +19,7 @@
     "alwaysStrict": false,
     "forceConsistentCasingInFileNames": true
   },
-  "files": [
-    "src/tap-translation-text-utils.ts",
-    "src/pronunciation-text-utils.ts",
-    "src/exercise-shuffle.ts",
-    "src/unit-progress-utils.ts",
-    "src/audio-text-hash.ts",
-    "src/audio-voice-utils.ts",
-    "src/tap-translation-prompt.ts"
+  "include": [
+    "src/**/*.ts"
   ]
 }

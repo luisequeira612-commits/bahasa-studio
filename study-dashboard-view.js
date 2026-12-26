@@ -16,8 +16,7 @@
         }
         setText('studyLongestStreakText', model.recordLabel || '');
 
-        /** @type {HTMLSelectElement | null} */
-        const goalSelect = document.getElementById('dailyXpGoal');
+        const goalSelect = /** @type {HTMLSelectElement | null} */ (document.getElementById('dailyXpGoal'));
         if (goalSelect && goalSelect.value !== String(model.goal)) goalSelect.value = String(model.goal);
 
         const xpText = document.getElementById('studyDailyXpText');

@@ -180,11 +180,11 @@
             });
             document.addEventListener('pointerdown', event => {
                 const target = event.target;
-                if (target instanceof Element && target.closest('#actionArea') && !bubble.hidden) close();
+                if (target && typeof target === 'object' && typeof target.closest === 'function' && target.closest('#actionArea') && !bubble.hidden) close();
             }, true);
             document.addEventListener('click', event => {
                 const target = event.target;
-                const word = target instanceof Element ? /** @type {HTMLButtonElement | null} */ (target.closest('.tap-translation-word')) : null;
+                const word = target && typeof target === 'object' && typeof target.closest === 'function' ? /** @type {HTMLButtonElement | null} */ (target.closest('.tap-translation-word')) : null;
                 if (word) {
                     event.preventDefault();
                     // Enter on a native button also emits a click; the keydown handler has already opened it.
@@ -193,11 +193,11 @@
                     return;
                 }
                 if (event.target === bubble) return;
-                if (!bubble.hidden && target instanceof Node && !bubble.contains(target)) close();
+                if (!bubble.hidden && target && typeof target === 'object' && 'nodeType' in target && !bubble.contains(/** @type {Node} */ (target))) close();
             });
             window.addEventListener('keydown', event => {
                 const target = event.target;
-                const word = target instanceof Element ? target.closest<HTMLButtonElement>('.tap-translation-word') : null;
+                const word = target && typeof target === 'object' && typeof target.closest === 'function' ? /** @type {HTMLButtonElement | null} */ (target.closest('.tap-translation-word')) : null;
                 if (word && (event.key === 'Enter' || event.key === ' ')) {
                     event.preventDefault();
                     open(word);

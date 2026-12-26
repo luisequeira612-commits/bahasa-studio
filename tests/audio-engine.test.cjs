@@ -438,3 +438,26 @@ test('ignora errores y finales tardíos de un clip sustituido sin afectar al nue
     assert.equal(setup.spoken.length, 0);
     assert.equal(currentAudio.paused, false);
 });
+
+
+test('ignora rechazos tardíos de una reproducción sustituida por otra más reciente', async () => {
+    const pending = [];
+    const setup = createEngine({
+        playPromise: audio => new Promise((resolve, reject) => pending.push({ audio, resolve, reject }))
+    });
+
+    setup.engine.speak('primera frase');
+    const previous = setup.createdAudio[0];
+    setup.engine.speak('segunda frase');
+    const current = setup.createdAudio[1];
+
+    assert.equal(previous.paused, true);
+    assert.equal(setup.engine.currentAudio, current);
+
+    pending[0].reject(new Error('fallo tardío de reproducción'));
+    await new Promise(resolve => setImmediate(resolve));
+
+    assert.equal(setup.engine.currentAudio, current);
+    assert.equal(current.paused, false);
+    assert.equal(setup.spoken.length, 0);
+});

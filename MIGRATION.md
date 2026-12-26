@@ -191,3 +191,9 @@ Estos puntos deben comprobarse de nuevo al iniciar cada fase; no sustituyen una 
 - Tras fusionar #1359, esta extracción parte directamente de `main` para evitar una dependencia entre PR.
 - `tap-translation-text-utils.js` contiene escape HTML, tokenización Unicode y normalización localizada; el consumidor conserva vocabulario, candidatos, renderizado, parsers, burbuja y SRS.
 - El arnés portugués carga la dependencia y las pruebas cubren Unicode, offsets, locales y escape HTML.
+
+
+## 2026-12-26 — Modularización: catálogo de práctica de escritura
+
+- La extracción del catálogo A1–A2 se rebasó sobre `main`: `writing-practice-tasks.js` contiene las ocho situaciones y `WritingPractice` conserva API, filtrado, renderizado y registro.
+- Las pruebas de catálogo e integración preservan textos, vocabulario, checklist y ejemplos; no cambia persistencia, XP ni SRS.

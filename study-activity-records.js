@@ -26,6 +26,7 @@
         return dateKey(date);
     }
 
+    /** @param {unknown} value @returns {value is Record<string, unknown>} */
     function isObject(value) {
         return Boolean(value && typeof value === 'object' && !Array.isArray(value));
     }
@@ -34,12 +35,14 @@
         return Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
 
+    /** @returns {GuardiStudySkillStatsMap} */
     function defaultSkillStats() {
         const stats = {};
         SKILL_KEYS.forEach(skill => { stats[skill] = { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }; });
         return stats;
     }
 
+    /** @param {unknown} value @returns {GuardiStudySkillStatsMap} */
     function normalizeSkillStats(value) {
         const source = isObject(value) ? value : {};
         const result = defaultSkillStats();

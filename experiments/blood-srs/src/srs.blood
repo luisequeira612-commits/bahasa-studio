@@ -246,7 +246,7 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
         initial.push("lastReviewed", .Null)
         initial.finish()
     }
-    let quality = number(field(input.clone(), "quality"), 0.0)
+    let quality = number(field(input.clone(), "quality"), 0.0 / 0.0)
     let now = number(field(input.clone(), "now"), 0.0)
     let next_now = number(field(input.clone(), "nextReviewNow"), now)
     let previous = field(item.clone(), "lastReviewed")
@@ -276,20 +276,23 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     if !successful { incorrect += 1.0 }
     updates.push("incorrect", std.json.Value.from_f64(incorrect))
     updates.push("lastReviewed", std.json.Value.from_f64(now))
-    let previous_repetition = number(field(item.clone(), "repetition"), 0.0 / 0.0)
+    let repetition_value = field(item.clone(), "repetition")
+    let has_repetition = has_key(item.clone(), "repetition")
+    let previous_repetition = if has_repetition { number(repetition_value.clone(), 0.0 / 0.0) } else { 0.0 / 0.0 }
     let interval = if successful {
-        if previous_repetition == 0.0 { 1.0 }
-        else if previous_repetition == 1.0 { 6.0 }
+        if is_number_equal(repetition_value.clone(), 0.0) { 1.0 }
+        else if is_number_equal(repetition_value.clone(), 1.0) { 6.0 }
         else {
-            let product = number(field(item.clone(), "interval"), 0.0 / 0.0) *
-                number(field(item.clone(), "efactor"), 0.0 / 0.0)
+            let interval_value = if has_key(item.clone(), "interval") { number(field(item.clone(), "interval"), 0.0 / 0.0) } else { 0.0 / 0.0 }
+            let factor_value = if has_key(item.clone(), "efactor") { number(field(item.clone(), "efactor"), 0.0 / 0.0) } else { 0.0 / 0.0 }
+            let product = interval_value * factor_value
             std.num.max(1.0, std.f64.floor(product + 0.5))
         }
     } else {
         1.0
     }
-    let repetition = if successful { previous_repetition + 1.0 } else { 0.0 }
-    let old_factor = number(field(item.clone(), "efactor"), 0.0 / 0.0)
+    let repetition = if successful { if has_repetition { previous_repetition + 1.0 } else { 0.0 / 0.0 } } else { 0.0 }
+    let old_factor = if has_key(item.clone(), "efactor") { number(field(item.clone(), "efactor"), 0.0 / 0.0) } else { 0.0 / 0.0 }
     let raw_factor = old_factor + (0.1 - (5.0 - quality) * (0.08 + (5.0 - quality) * 0.02))
     let factor = std.num.max(1.3, raw_factor)
     updates.push("repetition", std.json.Value.from_f64(repetition))

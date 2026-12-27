@@ -902,7 +902,19 @@ interface Window {
 }
 
 /** Existing IndexedDB facade used by runtime settings. */
-declare var DB: { set(store: string, key: string, value: unknown): Promise<unknown> };
+interface GuardiDatabaseApi {
+    set(store: string, key: string, value: unknown): Promise<unknown>;
+    get(store: string, key: string): Promise<GuardiSrsRecord | null>;
+    getAll(store: string): Promise<GuardiSrsDueItem[]>;
+    setMany(store: string, records: readonly { key: string; val: GuardiSrsRecord }[]): Promise<unknown>;
+}
+declare var DB: GuardiDatabaseApi;
+declare function adaptSrsVocabulary(word: unknown, language: string): GuardiSrsWord | null;
+declare const App: {
+    recordStudyActivity(kind: string, amount: number): Promise<unknown>;
+    addXp(amount: number): void;
+    updateSrsView(): Promise<void>;
+};
 
 interface Window {
     renderCourseRouteView: (this: GuardiCourseRouteViewContext) => void;

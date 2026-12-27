@@ -1,0 +1,3291 @@
+{
+  "version": 3,
+  "language": "ja-JP",
+  "exportedAt": "2026-12-27T10:00:00.000Z",
+  "customUnits": [],
+  "syllabusPos": 12,
+  "xp": 12500,
+  "completedUnits": [
+    "ja_a1_u1",
+    "ja_a1_u2",
+    "ja_a1_u3",
+    "ja_a1_u4",
+    "ja_a1_u5",
+    "ja_a1_u6",
+    "ja_a1_u7",
+    "ja_a1_u8",
+    "ja_a1_u9",
+    "ja_a1_u10",
+    "ja_a1_u11",
+    "ja_a1_u12",
+    "ja_a1_u13",
+    "ja_a1_u14",
+    "ja_a1_u15",
+    "ja_a1_u16",
+    "ja_a1_u17",
+    "ja_a1_u18",
+    "ja_a1_u19",
+    "ja_a1_u20",
+    "ja_a1_u21",
+    "ja_a1_u22",
+    "ja_a1_u23",
+    "ja_a1_u24",
+    "ja_a1_u25",
+    "ja_a1_u26",
+    "ja_a1_u27",
+    "ja_a1_u28",
+    "ja_a1_u29",
+    "ja_a1_u30",
+    "ja_a1_u31",
+    "ja_a1_u32",
+    "ja_a1_u33",
+    "ja_a1_u34",
+    "ja_a1_u35",
+    "ja_a1_u36",
+    "ja_a1_u37",
+    "ja_a1_u38",
+    "ja_a1_u39",
+    "ja_a1_u40",
+    "ja_a1_u41",
+    "ja_a1_u42",
+    "ja_a1_u43",
+    "ja_a1_u44",
+    "ja_a1_u45",
+    "ja_a1_u46",
+    "ja_a1_u47",
+    "ja_a1_u48",
+    "ja_a1_u49",
+    "ja_a1_u50",
+    "ja_a1_u51",
+    "ja_a1_u52",
+    "ja_a1_u53",
+    "ja_a1_u54",
+    "ja_a1_u55",
+    "ja_a1_u56",
+    "ja_a1_u57",
+    "ja_a1_u58",
+    "ja_a1_u59",
+    "ja_a1_u60",
+    "ja_a1_u61",
+    "ja_a1_u62",
+    "ja_a1_u63",
+    "ja_a1_u64",
+    "ja_a1_u65",
+    "ja_a1_u66",
+    "ja_a1_u67",
+    "ja_a1_u68",
+    "ja_a1_u69",
+    "ja_a1_u70",
+    "ja_a1_u71",
+    "ja_a1_u72",
+    "ja_a1_u73",
+    "ja_a1_u74",
+    "ja_a1_u75",
+    "ja_a1_u76",
+    "ja_a1_u77",
+    "ja_a1_u78",
+    "ja_a1_u79",
+    "ja_a1_u80",
+    "ja_a1_u81",
+    "ja_a1_u82",
+    "ja_a1_u83",
+    "ja_a1_u84",
+    "ja_a1_u85",
+    "ja_a1_u86",
+    "ja_a1_u87",
+    "ja_a1_u88",
+    "ja_a1_u89",
+    "ja_a1_u90",
+    "ja_a1_u91",
+    "ja_a1_u92",
+    "ja_a1_u93",
+    "ja_a1_u94",
+    "ja_a1_u95",
+    "ja_a1_u96",
+    "ja_a1_u97",
+    "ja_a1_u98",
+    "ja_a1_u99",
+    "ja_a1_u100"
+  ],
+  "completedLessons": [
+    "ja_a1_u1|0",
+    "ja_a1_u1|1",
+    "ja_a1_u1|2",
+    "ja_a1_u2|0",
+    "ja_a1_u2|1",
+    "ja_a1_u2|2",
+    "ja_a1_u3|0",
+    "ja_a1_u3|1",
+    "ja_a1_u3|2",
+    "ja_a1_u4|0",
+    "ja_a1_u4|1",
+    "ja_a1_u4|2",
+    "ja_a1_u5|0",
+    "ja_a1_u5|1",
+    "ja_a1_u5|2",
+    "ja_a1_u6|0",
+    "ja_a1_u6|1",
+    "ja_a1_u6|2",
+    "ja_a1_u7|0",
+    "ja_a1_u7|1",
+    "ja_a1_u7|2",
+    "ja_a1_u8|0",
+    "ja_a1_u8|1",
+    "ja_a1_u8|2",
+    "ja_a1_u9|0",
+    "ja_a1_u9|1",
+    "ja_a1_u9|2",
+    "ja_a1_u10|0",
+    "ja_a1_u10|1",
+    "ja_a1_u10|2",
+    "ja_a1_u11|0",
+    "ja_a1_u11|1",
+    "ja_a1_u11|2",
+    "ja_a1_u12|0",
+    "ja_a1_u12|1",
+    "ja_a1_u12|2",
+    "ja_a1_u13|0",
+    "ja_a1_u13|1",
+    "ja_a1_u13|2",
+    "ja_a1_u14|0",
+    "ja_a1_u14|1",
+    "ja_a1_u14|2",
+    "ja_a1_u15|0",
+    "ja_a1_u15|1",
+    "ja_a1_u15|2",
+    "ja_a1_u16|0",
+    "ja_a1_u16|1",
+    "ja_a1_u16|2",
+    "ja_a1_u17|0",
+    "ja_a1_u17|1",
+    "ja_a1_u17|2",
+    "ja_a1_u18|0",
+    "ja_a1_u18|1",
+    "ja_a1_u18|2",
+    "ja_a1_u19|0",
+    "ja_a1_u19|1",
+    "ja_a1_u19|2",
+    "ja_a1_u20|0",
+    "ja_a1_u20|1",
+    "ja_a1_u20|2",
+    "ja_a1_u21|0",
+    "ja_a1_u21|1",
+    "ja_a1_u21|2",
+    "ja_a1_u22|0",
+    "ja_a1_u22|1",
+    "ja_a1_u22|2",
+    "ja_a1_u23|0",
+    "ja_a1_u23|1",
+    "ja_a1_u23|2",
+    "ja_a1_u24|0",
+    "ja_a1_u24|1",
+    "ja_a1_u24|2",
+    "ja_a1_u25|0",
+    "ja_a1_u25|1",
+    "ja_a1_u25|2",
+    "ja_a1_u26|0",
+    "ja_a1_u26|1",
+    "ja_a1_u26|2",
+    "ja_a1_u27|0",
+    "ja_a1_u27|1",
+    "ja_a1_u27|2",
+    "ja_a1_u28|0",
+    "ja_a1_u28|1",
+    "ja_a1_u28|2",
+    "ja_a1_u29|0",
+    "ja_a1_u29|1",
+    "ja_a1_u29|2",
+    "ja_a1_u30|0",
+    "ja_a1_u30|1",
+    "ja_a1_u30|2",
+    "ja_a1_u31|0",
+    "ja_a1_u31|1",
+    "ja_a1_u31|2",
+    "ja_a1_u32|0",
+    "ja_a1_u32|1",
+    "ja_a1_u32|2",
+    "ja_a1_u33|0",
+    "ja_a1_u33|1",
+    "ja_a1_u33|2",
+    "ja_a1_u34|0",
+    "ja_a1_u34|1",
+    "ja_a1_u34|2",
+    "ja_a1_u35|0",
+    "ja_a1_u35|1",
+    "ja_a1_u35|2",
+    "ja_a1_u36|0",
+    "ja_a1_u36|1",
+    "ja_a1_u36|2",
+    "ja_a1_u37|0",
+    "ja_a1_u37|1",
+    "ja_a1_u37|2",
+    "ja_a1_u38|0",
+    "ja_a1_u38|1",
+    "ja_a1_u38|2",
+    "ja_a1_u39|0",
+    "ja_a1_u39|1",
+    "ja_a1_u39|2",
+    "ja_a1_u40|0",
+    "ja_a1_u40|1",
+    "ja_a1_u40|2",
+    "ja_a1_u41|0",
+    "ja_a1_u41|1",
+    "ja_a1_u41|2",
+    "ja_a1_u42|0",
+    "ja_a1_u42|1",
+    "ja_a1_u42|2",
+    "ja_a1_u43|0",
+    "ja_a1_u43|1",
+    "ja_a1_u43|2",
+    "ja_a1_u44|0",
+    "ja_a1_u44|1",
+    "ja_a1_u44|2",
+    "ja_a1_u45|0",
+    "ja_a1_u45|1",
+    "ja_a1_u45|2",
+    "ja_a1_u46|0",
+    "ja_a1_u46|1",
+    "ja_a1_u46|2",
+    "ja_a1_u47|0",
+    "ja_a1_u47|1",
+    "ja_a1_u47|2",
+    "ja_a1_u48|0",
+    "ja_a1_u48|1",
+    "ja_a1_u48|2",
+    "ja_a1_u49|0",
+    "ja_a1_u49|1",
+    "ja_a1_u49|2",
+    "ja_a1_u50|0",
+    "ja_a1_u50|1",
+    "ja_a1_u50|2",
+    "ja_a1_u51|0",
+    "ja_a1_u51|1",
+    "ja_a1_u51|2",
+    "ja_a1_u52|0",
+    "ja_a1_u52|1",
+    "ja_a1_u52|2",
+    "ja_a1_u53|0",
+    "ja_a1_u53|1",
+    "ja_a1_u53|2",
+    "ja_a1_u54|0",
+    "ja_a1_u54|1",
+    "ja_a1_u54|2",
+    "ja_a1_u55|0",
+    "ja_a1_u55|1",
+    "ja_a1_u55|2",
+    "ja_a1_u56|0",
+    "ja_a1_u56|1",
+    "ja_a1_u56|2",
+    "ja_a1_u57|0",
+    "ja_a1_u57|1",
+    "ja_a1_u57|2",
+    "ja_a1_u58|0",
+    "ja_a1_u58|1",
+    "ja_a1_u58|2",
+    "ja_a1_u59|0",
+    "ja_a1_u59|1",
+    "ja_a1_u59|2",
+    "ja_a1_u60|0",
+    "ja_a1_u60|1",
+    "ja_a1_u60|2",
+    "ja_a1_u61|0",
+    "ja_a1_u61|1",
+    "ja_a1_u61|2",
+    "ja_a1_u62|0",
+    "ja_a1_u62|1",
+    "ja_a1_u62|2",
+    "ja_a1_u63|0",
+    "ja_a1_u63|1",
+    "ja_a1_u63|2",
+    "ja_a1_u64|0",
+    "ja_a1_u64|1",
+    "ja_a1_u64|2",
+    "ja_a1_u65|0",
+    "ja_a1_u65|1",
+    "ja_a1_u65|2",
+    "ja_a1_u66|0",
+    "ja_a1_u66|1",
+    "ja_a1_u66|2",
+    "ja_a1_u67|0",
+    "ja_a1_u67|1",
+    "ja_a1_u67|2",
+    "ja_a1_u68|0",
+    "ja_a1_u68|1",
+    "ja_a1_u68|2",
+    "ja_a1_u69|0",
+    "ja_a1_u69|1",
+    "ja_a1_u69|2",
+    "ja_a1_u70|0",
+    "ja_a1_u70|1",
+    "ja_a1_u70|2",
+    "ja_a1_u71|0",
+    "ja_a1_u71|1",
+    "ja_a1_u71|2",
+    "ja_a1_u72|0",
+    "ja_a1_u72|1",
+    "ja_a1_u72|2",
+    "ja_a1_u73|0",
+    "ja_a1_u73|1",
+    "ja_a1_u73|2",
+    "ja_a1_u74|0",
+    "ja_a1_u74|1",
+    "ja_a1_u74|2",
+    "ja_a1_u75|0",
+    "ja_a1_u75|1",
+    "ja_a1_u75|2",
+    "ja_a1_u76|0",
+    "ja_a1_u76|1",
+    "ja_a1_u76|2",
+    "ja_a1_u77|0",
+    "ja_a1_u77|1",
+    "ja_a1_u77|2",
+    "ja_a1_u78|0",
+    "ja_a1_u78|1",
+    "ja_a1_u78|2",
+    "ja_a1_u79|0",
+    "ja_a1_u79|1",
+    "ja_a1_u79|2",
+    "ja_a1_u80|0",
+    "ja_a1_u80|1",
+    "ja_a1_u80|2",
+    "ja_a1_u81|0",
+    "ja_a1_u81|1",
+    "ja_a1_u81|2",
+    "ja_a1_u82|0",
+    "ja_a1_u82|1",
+    "ja_a1_u82|2",
+    "ja_a1_u83|0",
+    "ja_a1_u83|1",
+    "ja_a1_u83|2",
+    "ja_a1_u84|0",
+    "ja_a1_u84|1",
+    "ja_a1_u84|2",
+    "ja_a1_u85|0",
+    "ja_a1_u85|1",
+    "ja_a1_u85|2",
+    "ja_a1_u86|0",
+    "ja_a1_u86|1",
+    "ja_a1_u86|2",
+    "ja_a1_u87|0",
+    "ja_a1_u87|1",
+    "ja_a1_u87|2",
+    "ja_a1_u88|0",
+    "ja_a1_u88|1",
+    "ja_a1_u88|2",
+    "ja_a1_u89|0",
+    "ja_a1_u89|1",
+    "ja_a1_u89|2",
+    "ja_a1_u90|0",
+    "ja_a1_u90|1",
+    "ja_a1_u90|2",
+    "ja_a1_u91|0",
+    "ja_a1_u91|1",
+    "ja_a1_u91|2",
+    "ja_a1_u92|0",
+    "ja_a1_u92|1",
+    "ja_a1_u92|2",
+    "ja_a1_u93|0",
+    "ja_a1_u93|1",
+    "ja_a1_u93|2",
+    "ja_a1_u94|0",
+    "ja_a1_u94|1",
+    "ja_a1_u94|2",
+    "ja_a1_u95|0",
+    "ja_a1_u95|1",
+    "ja_a1_u95|2",
+    "ja_a1_u96|0",
+    "ja_a1_u96|1",
+    "ja_a1_u96|2",
+    "ja_a1_u97|0",
+    "ja_a1_u97|1",
+    "ja_a1_u97|2",
+    "ja_a1_u98|0",
+    "ja_a1_u98|1",
+    "ja_a1_u98|2",
+    "ja_a1_u99|0",
+    "ja_a1_u99|1",
+    "ja_a1_u99|2",
+    "ja_a1_u100|0",
+    "ja_a1_u100|1",
+    "ja_a1_u100|2"
+  ],
+  "studyActivity": {
+    "currentStreak": 8,
+    "longestStreak": 14,
+    "dailyGoal": 30,
+    "days": [
+      {
+        "date": "2026-12-01",
+        "xp": 0,
+        "lessons": 0
+      },
+      {
+        "date": "2026-12-02",
+        "xp": 5,
+        "lessons": 1
+      },
+      {
+        "date": "2026-12-03",
+        "xp": 10,
+        "lessons": 2
+      },
+      {
+        "date": "2026-12-04",
+        "xp": 15,
+        "lessons": 3
+      },
+      {
+        "date": "2026-12-05",
+        "xp": 20,
+        "lessons": 0
+      },
+      {
+        "date": "2026-12-06",
+        "xp": 25,
+        "lessons": 1
+      },
+      {
+        "date": "2026-12-07",
+        "xp": 30,
+        "lessons": 2
+      },
+      {
+        "date": "2026-12-08",
+        "xp": 35,
+        "lessons": 3
+      },
+      {
+        "date": "2026-12-09",
+        "xp": 40,
+        "lessons": 0
+      },
+      {
+        "date": "2026-12-10",
+        "xp": 45,
+        "lessons": 1
+      },
+      {
+        "date": "2026-12-11",
+        "xp": 50,
+        "lessons": 2
+      },
+      {
+        "date": "2026-12-12",
+        "xp": 55,
+        "lessons": 3
+      },
+      {
+        "date": "2026-12-13",
+        "xp": 60,
+        "lessons": 0
+      },
+      {
+        "date": "2026-12-14",
+        "xp": 65,
+        "lessons": 1
+      }
+    ]
+  },
+  "srs": [
+    {
+      "key": "ja_a1_v1",
+      "val": {
+        "savedForReview": true,
+        "interval": 0,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360000000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000000000
+      }
+    },
+    {
+      "key": "ja_a1_v2",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360001000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000000500
+      }
+    },
+    {
+      "key": "ja_a1_v3",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360002000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000001000
+      }
+    },
+    {
+      "key": "ja_a1_v4",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360003000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000001500
+      }
+    },
+    {
+      "key": "ja_a1_v5",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360004000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000002000
+      }
+    },
+    {
+      "key": "ja_a1_v6",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360005000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000002500
+      }
+    },
+    {
+      "key": "ja_a1_v7",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360006000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000003000
+      }
+    },
+    {
+      "key": "ja_a1_v8",
+      "val": {
+        "savedForReview": true,
+        "interval": 7,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360007000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000003500
+      }
+    },
+    {
+      "key": "ja_a1_v9",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360008000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000004000
+      }
+    },
+    {
+      "key": "ja_a1_v10",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360009000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000004500
+      }
+    },
+    {
+      "key": "ja_a1_v11",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360010000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000005000
+      }
+    },
+    {
+      "key": "ja_a1_v12",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360011000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000005500
+      }
+    },
+    {
+      "key": "ja_a1_v13",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360012000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000006000
+      }
+    },
+    {
+      "key": "ja_a1_v14",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360013000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000006500
+      }
+    },
+    {
+      "key": "ja_a1_v15",
+      "val": {
+        "savedForReview": true,
+        "interval": 14,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360014000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000007000
+      }
+    },
+    {
+      "key": "ja_a1_v16",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360015000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000007500
+      }
+    },
+    {
+      "key": "ja_a1_v17",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360016000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000008000
+      }
+    },
+    {
+      "key": "ja_a1_v18",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360017000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000008500
+      }
+    },
+    {
+      "key": "ja_a1_v19",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360018000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000009000
+      }
+    },
+    {
+      "key": "ja_a1_v20",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360019000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000009500
+      }
+    },
+    {
+      "key": "ja_a1_v21",
+      "val": {
+        "savedForReview": false,
+        "interval": 20,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360020000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000010000
+      }
+    },
+    {
+      "key": "ja_a1_v22",
+      "val": {
+        "savedForReview": true,
+        "interval": 21,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360021000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000010500
+      }
+    },
+    {
+      "key": "ja_a1_v23",
+      "val": {
+        "savedForReview": false,
+        "interval": 22,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360022000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000011000
+      }
+    },
+    {
+      "key": "ja_a1_v24",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360023000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000011500
+      }
+    },
+    {
+      "key": "ja_a1_v25",
+      "val": {
+        "savedForReview": false,
+        "interval": 24,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360024000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000012000
+      }
+    },
+    {
+      "key": "ja_a1_v26",
+      "val": {
+        "savedForReview": false,
+        "interval": 25,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360025000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000012500
+      }
+    },
+    {
+      "key": "ja_a1_v27",
+      "val": {
+        "savedForReview": false,
+        "interval": 26,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360026000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000013000
+      }
+    },
+    {
+      "key": "ja_a1_v28",
+      "val": {
+        "savedForReview": false,
+        "interval": 27,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360027000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000013500
+      }
+    },
+    {
+      "key": "ja_a1_v29",
+      "val": {
+        "savedForReview": true,
+        "interval": 28,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360028000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000014000
+      }
+    },
+    {
+      "key": "ja_a1_v30",
+      "val": {
+        "savedForReview": false,
+        "interval": 29,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360029000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000014500
+      }
+    },
+    {
+      "key": "ja_a1_v31",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360030000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000015000
+      }
+    },
+    {
+      "key": "ja_a1_v32",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360031000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000015500
+      }
+    },
+    {
+      "key": "ja_a1_v33",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360032000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000016000
+      }
+    },
+    {
+      "key": "ja_a1_v34",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360033000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000016500
+      }
+    },
+    {
+      "key": "ja_a1_v35",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360034000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000017000
+      }
+    },
+    {
+      "key": "ja_a1_v36",
+      "val": {
+        "savedForReview": true,
+        "interval": 5,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360035000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000017500
+      }
+    },
+    {
+      "key": "ja_a1_v37",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360036000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000018000
+      }
+    },
+    {
+      "key": "ja_a1_v38",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360037000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000018500
+      }
+    },
+    {
+      "key": "ja_a1_v39",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360038000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000019000
+      }
+    },
+    {
+      "key": "ja_a1_v40",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360039000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000019500
+      }
+    },
+    {
+      "key": "ja_a1_v41",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360040000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000020000
+      }
+    },
+    {
+      "key": "ja_a1_v42",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360041000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000020500
+      }
+    },
+    {
+      "key": "ja_a1_v43",
+      "val": {
+        "savedForReview": true,
+        "interval": 12,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360042000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000021000
+      }
+    },
+    {
+      "key": "ja_a1_v44",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360043000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000021500
+      }
+    },
+    {
+      "key": "ja_a1_v45",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360044000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000022000
+      }
+    },
+    {
+      "key": "ja_a1_v46",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360045000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000022500
+      }
+    },
+    {
+      "key": "ja_a1_v47",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360046000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000023000
+      }
+    },
+    {
+      "key": "ja_a1_v48",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360047000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000023500
+      }
+    },
+    {
+      "key": "ja_a1_v49",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360048000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000024000
+      }
+    },
+    {
+      "key": "ja_a1_v50",
+      "val": {
+        "savedForReview": true,
+        "interval": 19,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360049000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000024500
+      }
+    },
+    {
+      "key": "ja_a1_v51",
+      "val": {
+        "savedForReview": false,
+        "interval": 20,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360050000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000025000
+      }
+    },
+    {
+      "key": "ja_a1_v52",
+      "val": {
+        "savedForReview": false,
+        "interval": 21,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360051000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000025500
+      }
+    },
+    {
+      "key": "ja_a1_v53",
+      "val": {
+        "savedForReview": false,
+        "interval": 22,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360052000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000026000
+      }
+    },
+    {
+      "key": "ja_a1_v54",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360053000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000026500
+      }
+    },
+    {
+      "key": "ja_a1_v55",
+      "val": {
+        "savedForReview": false,
+        "interval": 24,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360054000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000027000
+      }
+    },
+    {
+      "key": "ja_a1_v56",
+      "val": {
+        "savedForReview": false,
+        "interval": 25,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360055000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000027500
+      }
+    },
+    {
+      "key": "ja_a1_v57",
+      "val": {
+        "savedForReview": true,
+        "interval": 26,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360056000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000028000
+      }
+    },
+    {
+      "key": "ja_a1_v58",
+      "val": {
+        "savedForReview": false,
+        "interval": 27,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360057000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000028500
+      }
+    },
+    {
+      "key": "ja_a1_v59",
+      "val": {
+        "savedForReview": false,
+        "interval": 28,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360058000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000029000
+      }
+    },
+    {
+      "key": "ja_a1_v60",
+      "val": {
+        "savedForReview": false,
+        "interval": 29,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360059000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000029500
+      }
+    },
+    {
+      "key": "ja_a1_v61",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360060000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000030000
+      }
+    },
+    {
+      "key": "ja_a1_v62",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360061000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000030500
+      }
+    },
+    {
+      "key": "ja_a1_v63",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360062000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000031000
+      }
+    },
+    {
+      "key": "ja_a1_v64",
+      "val": {
+        "savedForReview": true,
+        "interval": 3,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360063000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000031500
+      }
+    },
+    {
+      "key": "ja_a1_v65",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360064000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000032000
+      }
+    },
+    {
+      "key": "ja_a1_v66",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360065000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000032500
+      }
+    },
+    {
+      "key": "ja_a1_v67",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360066000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000033000
+      }
+    },
+    {
+      "key": "ja_a1_v68",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360067000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000033500
+      }
+    },
+    {
+      "key": "ja_a1_v69",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360068000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000034000
+      }
+    },
+    {
+      "key": "ja_a1_v70",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360069000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000034500
+      }
+    },
+    {
+      "key": "ja_a1_v71",
+      "val": {
+        "savedForReview": true,
+        "interval": 10,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360070000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000035000
+      }
+    },
+    {
+      "key": "ja_a1_v72",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360071000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000035500
+      }
+    },
+    {
+      "key": "ja_a1_v73",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360072000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000036000
+      }
+    },
+    {
+      "key": "ja_a1_v74",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360073000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000036500
+      }
+    },
+    {
+      "key": "ja_a1_v75",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360074000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000037000
+      }
+    },
+    {
+      "key": "ja_a1_v76",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360075000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000037500
+      }
+    },
+    {
+      "key": "ja_a1_v77",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360076000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000038000
+      }
+    },
+    {
+      "key": "ja_a1_v78",
+      "val": {
+        "savedForReview": true,
+        "interval": 17,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360077000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000038500
+      }
+    },
+    {
+      "key": "ja_a1_v79",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360078000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000039000
+      }
+    },
+    {
+      "key": "ja_a1_v80",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360079000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000039500
+      }
+    },
+    {
+      "key": "ja_a1_v81",
+      "val": {
+        "savedForReview": false,
+        "interval": 20,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360080000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000040000
+      }
+    },
+    {
+      "key": "ja_a1_v82",
+      "val": {
+        "savedForReview": false,
+        "interval": 21,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360081000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000040500
+      }
+    },
+    {
+      "key": "ja_a1_v83",
+      "val": {
+        "savedForReview": false,
+        "interval": 22,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360082000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000041000
+      }
+    },
+    {
+      "key": "ja_a1_v84",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360083000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000041500
+      }
+    },
+    {
+      "key": "ja_a1_v85",
+      "val": {
+        "savedForReview": true,
+        "interval": 24,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360084000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000042000
+      }
+    },
+    {
+      "key": "ja_a1_v86",
+      "val": {
+        "savedForReview": false,
+        "interval": 25,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360085000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000042500
+      }
+    },
+    {
+      "key": "ja_a1_v87",
+      "val": {
+        "savedForReview": false,
+        "interval": 26,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360086000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000043000
+      }
+    },
+    {
+      "key": "ja_a1_v88",
+      "val": {
+        "savedForReview": false,
+        "interval": 27,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360087000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000043500
+      }
+    },
+    {
+      "key": "ja_a1_v89",
+      "val": {
+        "savedForReview": false,
+        "interval": 28,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360088000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000044000
+      }
+    },
+    {
+      "key": "ja_a1_v90",
+      "val": {
+        "savedForReview": false,
+        "interval": 29,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360089000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000044500
+      }
+    },
+    {
+      "key": "ja_a1_v91",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360090000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000045000
+      }
+    },
+    {
+      "key": "ja_a1_v92",
+      "val": {
+        "savedForReview": true,
+        "interval": 1,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360091000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000045500
+      }
+    },
+    {
+      "key": "ja_a1_v93",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360092000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000046000
+      }
+    },
+    {
+      "key": "ja_a1_v94",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360093000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000046500
+      }
+    },
+    {
+      "key": "ja_a1_v95",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360094000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000047000
+      }
+    },
+    {
+      "key": "ja_a1_v96",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360095000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000047500
+      }
+    },
+    {
+      "key": "ja_a1_v97",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360096000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000048000
+      }
+    },
+    {
+      "key": "ja_a1_v98",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360097000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000048500
+      }
+    },
+    {
+      "key": "ja_a1_v99",
+      "val": {
+        "savedForReview": true,
+        "interval": 8,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360098000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000049000
+      }
+    },
+    {
+      "key": "ja_a1_v100",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360099000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000049500
+      }
+    },
+    {
+      "key": "ja_a1_v101",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360100000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000050000
+      }
+    },
+    {
+      "key": "ja_a1_v102",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360101000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000050500
+      }
+    },
+    {
+      "key": "ja_a1_v103",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360102000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000051000
+      }
+    },
+    {
+      "key": "ja_a1_v104",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360103000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000051500
+      }
+    },
+    {
+      "key": "ja_a1_v105",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360104000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000052000
+      }
+    },
+    {
+      "key": "ja_a1_v106",
+      "val": {
+        "savedForReview": true,
+        "interval": 15,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360105000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000052500
+      }
+    },
+    {
+      "key": "ja_a1_v107",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360106000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000053000
+      }
+    },
+    {
+      "key": "ja_a1_v108",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360107000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000053500
+      }
+    },
+    {
+      "key": "ja_a1_v109",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360108000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000054000
+      }
+    },
+    {
+      "key": "ja_a1_v110",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360109000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000054500
+      }
+    },
+    {
+      "key": "ja_a1_v111",
+      "val": {
+        "savedForReview": false,
+        "interval": 20,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360110000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000055000
+      }
+    },
+    {
+      "key": "ja_a1_v112",
+      "val": {
+        "savedForReview": false,
+        "interval": 21,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360111000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000055500
+      }
+    },
+    {
+      "key": "ja_a1_v113",
+      "val": {
+        "savedForReview": true,
+        "interval": 22,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360112000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000056000
+      }
+    },
+    {
+      "key": "ja_a1_v114",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360113000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000056500
+      }
+    },
+    {
+      "key": "ja_a1_v115",
+      "val": {
+        "savedForReview": false,
+        "interval": 24,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360114000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000057000
+      }
+    },
+    {
+      "key": "ja_a1_v116",
+      "val": {
+        "savedForReview": false,
+        "interval": 25,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360115000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000057500
+      }
+    },
+    {
+      "key": "ja_a1_v117",
+      "val": {
+        "savedForReview": false,
+        "interval": 26,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360116000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000058000
+      }
+    },
+    {
+      "key": "ja_a1_v118",
+      "val": {
+        "savedForReview": false,
+        "interval": 27,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360117000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000058500
+      }
+    },
+    {
+      "key": "ja_a1_v119",
+      "val": {
+        "savedForReview": false,
+        "interval": 28,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360118000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000059000
+      }
+    },
+    {
+      "key": "ja_a1_v120",
+      "val": {
+        "savedForReview": true,
+        "interval": 29,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360119000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000059500
+      }
+    },
+    {
+      "key": "ja_a1_v121",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360120000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000060000
+      }
+    },
+    {
+      "key": "ja_a1_v122",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360121000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000060500
+      }
+    },
+    {
+      "key": "ja_a1_v123",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360122000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000061000
+      }
+    },
+    {
+      "key": "ja_a1_v124",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360123000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000061500
+      }
+    },
+    {
+      "key": "ja_a1_v125",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360124000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000062000
+      }
+    },
+    {
+      "key": "ja_a1_v126",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360125000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000062500
+      }
+    },
+    {
+      "key": "ja_a1_v127",
+      "val": {
+        "savedForReview": true,
+        "interval": 6,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360126000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000063000
+      }
+    },
+    {
+      "key": "ja_a1_v128",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360127000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000063500
+      }
+    },
+    {
+      "key": "ja_a1_v129",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360128000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000064000
+      }
+    },
+    {
+      "key": "ja_a1_v130",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360129000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000064500
+      }
+    },
+    {
+      "key": "ja_a1_v131",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360130000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000065000
+      }
+    },
+    {
+      "key": "ja_a1_v132",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360131000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000065500
+      }
+    },
+    {
+      "key": "ja_a1_v133",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360132000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000066000
+      }
+    },
+    {
+      "key": "ja_a1_v134",
+      "val": {
+        "savedForReview": true,
+        "interval": 13,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360133000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000066500
+      }
+    },
+    {
+      "key": "ja_a1_v135",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360134000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000067000
+      }
+    },
+    {
+      "key": "ja_a1_v136",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360135000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000067500
+      }
+    },
+    {
+      "key": "ja_a1_v137",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360136000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000068000
+      }
+    },
+    {
+      "key": "ja_a1_v138",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360137000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000068500
+      }
+    },
+    {
+      "key": "ja_a1_v139",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360138000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000069000
+      }
+    },
+    {
+      "key": "ja_a1_v140",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360139000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000069500
+      }
+    },
+    {
+      "key": "ja_a1_v141",
+      "val": {
+        "savedForReview": true,
+        "interval": 20,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360140000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000070000
+      }
+    },
+    {
+      "key": "ja_a1_v142",
+      "val": {
+        "savedForReview": false,
+        "interval": 21,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360141000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000070500
+      }
+    },
+    {
+      "key": "ja_a1_v143",
+      "val": {
+        "savedForReview": false,
+        "interval": 22,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360142000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000071000
+      }
+    },
+    {
+      "key": "ja_a1_v144",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360143000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000071500
+      }
+    },
+    {
+      "key": "ja_a1_v145",
+      "val": {
+        "savedForReview": false,
+        "interval": 24,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360144000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000072000
+      }
+    },
+    {
+      "key": "ja_a1_v146",
+      "val": {
+        "savedForReview": false,
+        "interval": 25,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360145000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000072500
+      }
+    },
+    {
+      "key": "ja_a1_v147",
+      "val": {
+        "savedForReview": false,
+        "interval": 26,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360146000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000073000
+      }
+    },
+    {
+      "key": "ja_a1_v148",
+      "val": {
+        "savedForReview": true,
+        "interval": 27,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360147000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000073500
+      }
+    },
+    {
+      "key": "ja_a1_v149",
+      "val": {
+        "savedForReview": false,
+        "interval": 28,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360148000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000074000
+      }
+    },
+    {
+      "key": "ja_a1_v150",
+      "val": {
+        "savedForReview": false,
+        "interval": 29,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360149000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000074500
+      }
+    },
+    {
+      "key": "ja_a1_v151",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360150000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000075000
+      }
+    },
+    {
+      "key": "ja_a1_v152",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360151000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000075500
+      }
+    },
+    {
+      "key": "ja_a1_v153",
+      "val": {
+        "savedForReview": false,
+        "interval": 2,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360152000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000076000
+      }
+    },
+    {
+      "key": "ja_a1_v154",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360153000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000076500
+      }
+    },
+    {
+      "key": "ja_a1_v155",
+      "val": {
+        "savedForReview": true,
+        "interval": 4,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360154000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000077000
+      }
+    },
+    {
+      "key": "ja_a1_v156",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360155000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000077500
+      }
+    },
+    {
+      "key": "ja_a1_v157",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360156000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000078000
+      }
+    },
+    {
+      "key": "ja_a1_v158",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360157000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000078500
+      }
+    },
+    {
+      "key": "ja_a1_v159",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360158000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000079000
+      }
+    },
+    {
+      "key": "ja_a1_v160",
+      "val": {
+        "savedForReview": false,
+        "interval": 9,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360159000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000079500
+      }
+    },
+    {
+      "key": "ja_a1_v161",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360160000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000080000
+      }
+    },
+    {
+      "key": "ja_a1_v162",
+      "val": {
+        "savedForReview": true,
+        "interval": 11,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360161000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000080500
+      }
+    },
+    {
+      "key": "ja_a1_v163",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360162000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000081000
+      }
+    },
+    {
+      "key": "ja_a1_v164",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360163000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000081500
+      }
+    },
+    {
+      "key": "ja_a1_v165",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360164000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000082000
+      }
+    },
+    {
+      "key": "ja_a1_v166",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360165000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000082500
+      }
+    },
+    {
+      "key": "ja_a1_v167",
+      "val": {
+        "savedForReview": false,
+        "interval": 16,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360166000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000083000
+      }
+    },
+    {
+      "key": "ja_a1_v168",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360167000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000083500
+      }
+    },
+    {
+      "key": "ja_a1_v169",
+      "val": {
+        "savedForReview": true,
+        "interval": 18,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360168000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000084000
+      }
+    },
+    {
+      "key": "ja_a1_v170",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360169000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000084500
+      }
+    },
+    {
+      "key": "ja_a1_v171",
+      "val": {
+        "savedForReview": false,
+        "interval": 20,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360170000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000085000
+      }
+    },
+    {
+      "key": "ja_a1_v172",
+      "val": {
+        "savedForReview": false,
+        "interval": 21,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360171000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000085500
+      }
+    },
+    {
+      "key": "ja_a1_v173",
+      "val": {
+        "savedForReview": false,
+        "interval": 22,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360172000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000086000
+      }
+    },
+    {
+      "key": "ja_a1_v174",
+      "val": {
+        "savedForReview": false,
+        "interval": 23,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360173000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000086500
+      }
+    },
+    {
+      "key": "ja_a1_v175",
+      "val": {
+        "savedForReview": false,
+        "interval": 24,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360174000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000087000
+      }
+    },
+    {
+      "key": "ja_a1_v176",
+      "val": {
+        "savedForReview": true,
+        "interval": 25,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360175000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000087500
+      }
+    },
+    {
+      "key": "ja_a1_v177",
+      "val": {
+        "savedForReview": false,
+        "interval": 26,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360176000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000088000
+      }
+    },
+    {
+      "key": "ja_a1_v178",
+      "val": {
+        "savedForReview": false,
+        "interval": 27,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360177000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000088500
+      }
+    },
+    {
+      "key": "ja_a1_v179",
+      "val": {
+        "savedForReview": false,
+        "interval": 28,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360178000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000089000
+      }
+    },
+    {
+      "key": "ja_a1_v180",
+      "val": {
+        "savedForReview": false,
+        "interval": 29,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360179000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000089500
+      }
+    },
+    {
+      "key": "ja_a1_v181",
+      "val": {
+        "savedForReview": false,
+        "interval": 0,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360180000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000090000
+      }
+    },
+    {
+      "key": "ja_a1_v182",
+      "val": {
+        "savedForReview": false,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360181000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000090500
+      }
+    },
+    {
+      "key": "ja_a1_v183",
+      "val": {
+        "savedForReview": true,
+        "interval": 2,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360182000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000091000
+      }
+    },
+    {
+      "key": "ja_a1_v184",
+      "val": {
+        "savedForReview": false,
+        "interval": 3,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360183000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000091500
+      }
+    },
+    {
+      "key": "ja_a1_v185",
+      "val": {
+        "savedForReview": false,
+        "interval": 4,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360184000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000092000
+      }
+    },
+    {
+      "key": "ja_a1_v186",
+      "val": {
+        "savedForReview": false,
+        "interval": 5,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360185000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000092500
+      }
+    },
+    {
+      "key": "ja_a1_v187",
+      "val": {
+        "savedForReview": false,
+        "interval": 6,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360186000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000093000
+      }
+    },
+    {
+      "key": "ja_a1_v188",
+      "val": {
+        "savedForReview": false,
+        "interval": 7,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360187000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000093500
+      }
+    },
+    {
+      "key": "ja_a1_v189",
+      "val": {
+        "savedForReview": false,
+        "interval": 8,
+        "repetition": 8,
+        "efactor": 2.5,
+        "nextReview": 1798360188000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000094000
+      }
+    },
+    {
+      "key": "ja_a1_v190",
+      "val": {
+        "savedForReview": true,
+        "interval": 9,
+        "repetition": 9,
+        "efactor": 2.5,
+        "nextReview": 1798360189000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000094500
+      }
+    },
+    {
+      "key": "ja_a1_v191",
+      "val": {
+        "savedForReview": false,
+        "interval": 10,
+        "repetition": 10,
+        "efactor": 2.5,
+        "nextReview": 1798360190000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000095000
+      }
+    },
+    {
+      "key": "ja_a1_v192",
+      "val": {
+        "savedForReview": false,
+        "interval": 11,
+        "repetition": 11,
+        "efactor": 2.5,
+        "nextReview": 1798360191000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000095500
+      }
+    },
+    {
+      "key": "ja_a1_v193",
+      "val": {
+        "savedForReview": false,
+        "interval": 12,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 1798360192000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000096000
+      }
+    },
+    {
+      "key": "ja_a1_v194",
+      "val": {
+        "savedForReview": false,
+        "interval": 13,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 1798360193000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000096500
+      }
+    },
+    {
+      "key": "ja_a1_v195",
+      "val": {
+        "savedForReview": false,
+        "interval": 14,
+        "repetition": 2,
+        "efactor": 2.5,
+        "nextReview": 1798360194000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000097000
+      }
+    },
+    {
+      "key": "ja_a1_v196",
+      "val": {
+        "savedForReview": false,
+        "interval": 15,
+        "repetition": 3,
+        "efactor": 2.5,
+        "nextReview": 1798360195000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000097500
+      }
+    },
+    {
+      "key": "ja_a1_v197",
+      "val": {
+        "savedForReview": true,
+        "interval": 16,
+        "repetition": 4,
+        "efactor": 2.5,
+        "nextReview": 1798360196000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000098000
+      }
+    },
+    {
+      "key": "ja_a1_v198",
+      "val": {
+        "savedForReview": false,
+        "interval": 17,
+        "repetition": 5,
+        "efactor": 2.5,
+        "nextReview": 1798360197000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000098500
+      }
+    },
+    {
+      "key": "ja_a1_v199",
+      "val": {
+        "savedForReview": false,
+        "interval": 18,
+        "repetition": 6,
+        "efactor": 2.5,
+        "nextReview": 1798360198000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000099000
+      }
+    },
+    {
+      "key": "ja_a1_v200",
+      "val": {
+        "savedForReview": false,
+        "interval": 19,
+        "repetition": 7,
+        "efactor": 2.5,
+        "nextReview": 1798360199000,
+        "attempts": 12,
+        "correct": 9,
+        "incorrect": 3,
+        "lastReviewed": 1798000099500
+      }
+    }
+  ]
+}

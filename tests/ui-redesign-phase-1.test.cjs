@@ -11,6 +11,8 @@ const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'ut
 const appAndRouteSource = html + '\n' + routeSource;
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
+const progressionSource = fs.readFileSync(path.join(root, 'course-progression.js'), 'utf8');
+
 test('primary navigation exposes exactly four requested destinations', () => {
     const nav = html.match(/<nav class="nav-bottom"[\s\S]*?<\/nav>/);
     assert.ok(nav, 'primary navigation exists');
@@ -69,8 +71,8 @@ test('unit path groups official levels in sections of eight and draws numbered, 
     assert.match(appAndRouteSource, /node\.dataset\.pathState = state/);
     assert.match(appAndRouteSource, /node\.innerHTML = '<svg class="node-state-icon"/);
     assert.match(appAndRouteSource, /node\.innerHTML = '<svg class="node-progress-ring"/);
-    assert.match(html, /function getUnitProgressState/);
-    assert.match(html, /function isUnitUnlocked/);
+    assert.match(progressionSource, /function getUnitProgressState/);
+    assert.match(progressionSource, /function isUnitUnlocked/);
     assert.match(css, /\.learning-unit-node\.node-completed[\s\S]*?background: #16834b/);
     assert.match(css, /\.learning-unit-node\.node-current[\s\S]*?background: var\(--accent\)/);
     assert.match(css, /\.learning-unit-node\.node-locked[\s\S]*?background: #e5e7eb/);
@@ -84,8 +86,8 @@ test('B2 shows implemented U1–U5, keeps later units as placeholders and preser
     assert.match(routeSource, /Las demás unidades B2 todavía no están implementadas/);
     assert.match(routeSource, /unit-path-coming-soon-circle/);
     assert.ok(css.includes('.unit-path-coming-soon .unit-path-coming-soon-circle'));
-    assert.match(html, /if \(level\.id === 'B2'\) \{[\s\S]*?const previousLevel = levels\[levelIndex - 1\]/);
-    assert.match(html, /skipIds\.includes\(unit\.id\)/);
+    assert.match(progressionSource, /if \(level\.id === 'B2'\) \{[\s\S]*?const previousLevel = levels\[levelIndex - 1\]/);
+    assert.match(progressionSource, /skipIds\.includes\(unit\.id\)/);
     assert.match(html, /const availableUnits = level\.id === 'B2' \? level\.units\.slice\(0, 5\) : level\.units/);
 });
 

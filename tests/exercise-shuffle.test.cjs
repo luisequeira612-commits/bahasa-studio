@@ -5,7 +5,8 @@ const vm = require('node:vm');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') +
+    fs.readFileSync(path.join(root, 'course-progression.js'), 'utf8');
 
 function loadShuffleHelpers() {
   const source = fs.readFileSync(path.join(root, 'exercise-shuffle.js'), 'utf8');

@@ -1,6 +1,11 @@
 # Guardi — estado de trabajo
 Actualizado: 25 dic 2026.
 
+## Migración TypeScript — progresión del curso (27 dic 2026)
+
+- Extraídas del bloque inline de index.html las funciones de lecciones, evaluación final, desbloqueo y nivel actual a src/course-progression.ts (artefacto: course-progression.js). Sin cambios de comportamiento ni de persistencia.
+- Pendiente: el resto del inline (DB, SRSEngine, LessonEngine, App), scripts/*.mjs y tests/.
+
 ## 2026-12-22 — Publicación completa de alemán A1
 
 - Decisión aprobada: publicar las 35 unidades A1 en una sola entrega, conservando `verification.status: not_checked` como metadato interno. La publicación no se presenta como certificación lingüística/MCER.

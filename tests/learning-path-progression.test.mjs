@@ -6,9 +6,10 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
 async function loadProgressionApi() {
-  const [indexSource, progressUtilsSource] = await Promise.all([
+  const [indexSource, progressUtilsSource, progressionSource] = await Promise.all([
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
-    readFile(new URL('../unit-progress-utils.js', import.meta.url), 'utf8')
+    readFile(new URL('../unit-progress-utils.js', import.meta.url), 'utf8'),
+    readFile(new URL('../course-progression.js', import.meta.url), 'utf8')
   ]);
   const start = indexSource.indexOf('const CourseData =');
   const end = indexSource.indexOf('/* 3. AUDIO Y AUDIO FALLBACK */', start);
@@ -21,7 +22,7 @@ async function loadProgressionApi() {
   };
   context.window = context;
   vm.runInNewContext(progressUtilsSource, context, { timeout: 5000 });
-  const api = vm.runInNewContext(indexSource.slice(start, end) +
+  const api = vm.runInNewContext(indexSource.slice(start, end) + progressionSource +
     '\nconst A2_RELEASE_ENABLED = true; ({ CourseData, buildUnitLessons, getUnitProgressState, isUnitUnlocked, hasUnitFinalAssessment, getCurrentLearningLevelId, syncLearningLevelAfterUnitCompletion, App })',
     context, { timeout: 5000 });
   const makeUnit = (id) => {

@@ -730,7 +730,7 @@ interface GuardiSrsRecord {
     readonly attempts?: number;
     readonly correct?: number;
     readonly incorrect?: number;
-    readonly lastReviewed?: number;
+    readonly lastReviewed?: number | null;
     readonly interval?: number;
     readonly repetition?: number;
     readonly efactor?: number;

@@ -10,6 +10,7 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'adaptive-learning.js'
 const aggregationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-aggregation-utils.js'), 'utf8');
 const skillUtilsSource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-skill-utils.js'), 'utf8');
 const recommendationPolicySource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-policy.js'), 'utf8');
+const srsEngineSource = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(aggregationSource, sandbox);
 vm.runInNewContext(skillUtilsSource, sandbox);
@@ -595,7 +596,7 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
 
 test('successful SRS grades are recorded and do not remain adaptive weak words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /item\.lastQuality = quality/);
+  assert.match(srsEngineSource, /item\.lastQuality = quality/);
   assert.match(html, /lastQuality: history\.lastQuality/);
   assert.match(html, /AdaptiveLearning\.updateLatestSrsQuality\(aggregate, item\.val\)/);
   assert.match(html, /lastQualityReviewedAt: null/);
@@ -636,14 +637,14 @@ test('successful SRS grades are recorded and do not remain adaptive weak words',
 
 test('reinforcement recommendations start a session limited to their selected words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /async startSession\(wordIds = null\)/);
-  assert.match(html, /const sessionDue = selectedIds\s*\?/);
+  assert.match(srsEngineSource, /async startSession\(wordIds = null\)/);
+  assert.match(srsEngineSource, /const sessionDue = selectedIds\s*\?/);
   assert.match(html, /await SRSEngine\.startSession\(actionRecommendation\.wordIds\)/);
 });
 
 test('a successful same-day SRS reinforcement advances the next review date', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /item\.repetition = Math\.max\(1, item\.repetition \|\| 0\)/);
-  assert.match(html, /item\.interval = Math\.max\(1, item\.interval \|\| 0\)/);
-  assert.match(html, /item\.lastReviewed = now;\s*item\.nextReview = now \+ \(item\.interval \* 86400000\)/);
+  assert.match(srsEngineSource, /item\.repetition = Math\.max\(1, item\.repetition \|\| 0\)/);
+  assert.match(srsEngineSource, /item\.interval = Math\.max\(1, item\.interval \|\| 0\)/);
+  assert.match(srsEngineSource, /item\.lastReviewed = now;\s*item\.nextReview = now \+ \(item\.interval \* 86400000\)/);
 });

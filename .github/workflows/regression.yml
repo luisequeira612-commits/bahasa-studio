@@ -77,6 +77,8 @@ jobs:
         run: node --test tests/exercise-shuffle.test.cjs
       - name: Run unit progress utility tests
         run: node --test tests/unit-progress-utils.test.cjs
+      - name: Run SRS engine extraction tests
+        run: node --test tests/srs-engine-extraction.test.cjs
       - name: Run retired AI runtime and credential migration tests
         run: node --test tests/gemini-removal.test.cjs
       - name: Run resilient service worker install tests
@@ -274,6 +276,7 @@ jobs:
             exercise-shuffle.js
             unit-progress-utils.js
             course-progression.js
+            srs-engine.js
             srs-aggregation-utils.js
             language-validation.js
             language-manager.js

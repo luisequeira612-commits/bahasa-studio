@@ -6,6 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'srs-records.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 function load() { const sandbox = { window: {} }; vm.runInNewContext(source, sandbox); return sandbox.window.SRSRecords; }
 
 test('empty and invalid collections return null', () => {
@@ -59,11 +60,13 @@ test('merge does not mutate persisted snapshots', () => {
     assert.equal(JSON.stringify(record), before);
 });
 test('app loads extracted SRS module before inline engine and delegates merge', () => {
-    const moduleTag = html.indexOf('<script src="./srs-records.js"></script>');
+    const recordsTag = html.indexOf('<script src="./srs-records.js"></script>');
+    const moduleTag = html.indexOf('<script src="./srs-engine.js"></script>');
     const inlineEngine = html.indexOf('<script>', moduleTag);
-    assert.ok(moduleTag >= 0, 'SRS records module is included');
-    assert.ok(inlineEngine > moduleTag, 'SRS module loads before the inline engine');
-    assert.match(html, /window\.SRSRecords\.merge\(records, wordId\)/);
+    assert.ok(recordsTag >= 0, 'SRS records module is included');
+    assert.ok(moduleTag > recordsTag, 'SRS engine loads after the record merger');
+    assert.ok(inlineEngine > moduleTag, 'SRS engine loads before the inline runtime');
+    assert.match(srsEngine, /window\.SRSRecords\.merge\(records, wordId\)/);
     assert.doesNotMatch(html, /function mergeSrsRecords\s*\(/);
 });
 

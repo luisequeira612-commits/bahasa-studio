@@ -7,6 +7,7 @@ const path = require('node:path');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const dashboardView = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-view.js'), 'utf8');
+const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 
 function methodSource(signature, nextSignature) {
   const start = html.indexOf(signature);
@@ -49,8 +50,10 @@ test('unit assessments do not award lesson XP', () => {
 });
 
 test('each graded SRS card awards 2 XP and keeps the double-submit guard', () => {
-  const review = methodSource('async submitGrade(grade) {', '/* 5. MOTOR DE LECCIONES INTERACTIVAS */');
-  assert.match(review, /if \(this\.isGrading \|\| !\[1, 3, 5\]\.includes\(normalizedGrade\)\) return;/);
+  const reviewStart = srsEngine.indexOf('async submitGrade(grade) {');
+  assert.notEqual(reviewStart, -1, 'SRS grade handler is present in its extracted runtime module');
+  const review = srsEngine.slice(reviewStart);
+  assert.match(review, /if \(this\.isGrading \|\| !\[1, 3, 5\]\.includes\(normalizedGrade\)\)\s*return;/);
   assert.match(review, /App\.addXp\(2\);/);
   assert.doesNotMatch(review, /App\.addXp\(5\)/);
 });

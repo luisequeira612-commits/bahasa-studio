@@ -662,11 +662,31 @@ interface GuardiTapTranslationTextUtilsApi {
 }
 
 interface GuardiSrsEngineApi {
+    activeQueue: GuardiSrsQueueItem[];
+    currentIndex: number;
+    sessionStats: { correct: number; incorrect: number };
+    sessionNumber: number;
+    maxSessionItems: number;
+    isGrading: boolean;
+    getA1Vocabulary(): GuardiSrsWord[];
     markForReview(wordId: string): Promise<boolean>;
+    recordAttempt(wordId: string, quality: number): Promise<void>;
+    getDuplicateWordIds(wordId: string): Promise<string[]>;
+    getMergedSrsItem(wordId: string): Promise<GuardiMutableSrsRecord | null>;
+    saveAttemptForDuplicateWords(wordId: string, item: GuardiMutableSrsRecord): Promise<void>;
+    getDueItems(): Promise<GuardiSrsDueItem[]>;
+    startSession(wordIds?: string[] | null): Promise<void>;
+    renderCard(): void;
+    exitSession(): void;
+    updateDashboardAfterExit(): Promise<void>;
+    revealAnswer(): void;
+    submitGrade(grade: number): Promise<void>;
 }
 
 interface GuardiAppSrsViewApi {
-    updateSrsView?: () => void | Promise<void>;
+    updateSrsView: () => void | Promise<void>;
+    recordStudyActivity: (kind: string, amount: number) => Promise<unknown>;
+    addXp: (amount: number) => void;
 }
 
 interface Window {
@@ -710,7 +730,7 @@ interface GuardiSrsRecord {
     readonly attempts?: number;
     readonly correct?: number;
     readonly incorrect?: number;
-    readonly lastReviewed?: number;
+    readonly lastReviewed?: number | null;
     readonly interval?: number;
     readonly repetition?: number;
     readonly efactor?: number;
@@ -720,6 +740,8 @@ interface GuardiSrsRecord {
     readonly lastQuality?: number | null;
     readonly wordId?: string;
 }
+
+type GuardiMutableSrsRecord = { -readonly [Key in keyof GuardiSrsRecord]: GuardiSrsRecord[Key] };
 
 interface GuardiSrsRecordsApi {
     merge(records: unknown, wordId: string): (GuardiSrsRecord & { readonly wordId: string }) | null;
@@ -902,7 +924,14 @@ interface Window {
 }
 
 /** Existing IndexedDB facade used by runtime settings. */
-declare var DB: { set(store: string, key: string, value: unknown): Promise<unknown> };
+interface GuardiDatabaseApi {
+    set(store: string, key: string, value: unknown): Promise<unknown>;
+    get(store: string, key: string): Promise<GuardiMutableSrsRecord | null>;
+    getAll(store: string): Promise<GuardiSrsDueItem[]>;
+    setMany(store: string, records: readonly { key: string; val: GuardiMutableSrsRecord }[]): Promise<unknown>;
+}
+declare var DB: GuardiDatabaseApi;
+declare function adaptSrsVocabulary(word: unknown, language: string): GuardiSrsWord | null;
 
 interface Window {
     renderCourseRouteView: (this: GuardiCourseRouteViewContext) => void;
@@ -927,7 +956,7 @@ interface Window {
     }>;
 }
 
-interface GuardiSrsRecord { attempts?: number; correct?: number; incorrect?: number; lastReviewed?: number; interval?: number; repetition?: number; efactor?: number; nextReview?: number | null; savedForReview?: boolean; markedAt?: number | null; lastQuality?: number | null; wordId?: string; }
+interface GuardiSrsRecord { attempts?: number; correct?: number; incorrect?: number; lastReviewed?: number | null; interval?: number; repetition?: number; efactor?: number; nextReview?: number | null; savedForReview?: boolean; markedAt?: number | null; lastQuality?: number | null; wordId?: string; }
 interface GuardiSrsRecordsApi { merge(records: unknown, wordId: string): (GuardiSrsRecord & { wordId: string }) | null; }
 interface GuardiStudyHistoryRecordsApi { normalizeDay(value: unknown): GuardiStudyHistoryDay | null; emptyDay(date: string): GuardiStudyHistoryDay; safeCount(value: unknown): boolean; }
 interface GuardiAdaptiveSkillUtilsApi {

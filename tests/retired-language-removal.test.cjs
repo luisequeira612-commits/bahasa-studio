@@ -79,9 +79,9 @@ test('the retired Indonesian-only conversation and standalone assessment files a
 });
 
 test('backup validation refuses legacy Indonesian backups and audio never falls back to Indonesian', () => {
-    const index = read('index.html');
-    assert.match(index, /current\.direction\.startsWith\('es-'\)/);
-    assert.doesNotMatch(index, /current\.direction === 'es-id'/);
+    const srsEngine = read('srs-engine.js');
+    assert.match(srsEngine, /\(current\.direction \|\| ''\)\.startsWith\('es-'\)/);
+    assert.doesNotMatch(srsEngine, /current\.direction === 'es-id'/);
     assert.match(read('index.html'), /El curso de indonesio fue retirado/);
     assert.doesNotMatch(read('audio-engine.js'), /id-ID/);
     assert.doesNotMatch(read('pronunciation-engine.js'), /id-ID/);

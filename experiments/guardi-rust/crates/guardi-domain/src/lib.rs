@@ -11,7 +11,7 @@ pub use curriculum::{
     CourseManifest, CurriculumBlock, CurriculumLesson, CurriculumTrap, CurriculumUnit,
     CurriculumVocabulary,
 };
-pub use exercise::CurriculumExercise;
+pub use exercise::{CurriculumExercise, ExerciseEvaluation};
 pub use progress::{BackupSrsEntry, BackupValidationError, LearnerBackupV3};
 
 /// A canonicalized BCP-47 language identifier.

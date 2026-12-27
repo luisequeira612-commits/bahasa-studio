@@ -35,6 +35,16 @@ jobs:
         run: cargo test --workspace
       - name: Compile the WebAssembly bridge
         run: cargo check --workspace --target wasm32-unknown-unknown
+      - name: Build browser package
+        run: |
+          cargo install wasm-pack --locked
+          wasm-pack build crates/guardi-wasm --target web --out-dir ../../web/pkg
+      - name: Upload browser demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-rust-browser-demo
+          path: experiments/guardi-rust/web/
+          if-no-files-found: error
       - name: Benchmark the shared backup v3 workload
         run: |
           cargo run --release --example backup_benchmark -p guardi-domain

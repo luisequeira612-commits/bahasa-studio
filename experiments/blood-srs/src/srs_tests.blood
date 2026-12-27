@@ -72,3 +72,14 @@ test "duplicate SRS records are merged once and counters are summed" {
     assert number(field(result, "incorrect"), -1.0) == 1.0
     assert number(field(result, "lastReviewed"), -1.0) == 200.0
 }
+
+test "due review filters new items and orders saved, difficulty, and effort" {
+    let input = std.json.Value.parse("{\"op\":\"dueItems\",\"now\":1000,\"allowedIds\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\"],\"records\":[{\"key\":\"w1\",\"val\":{\"attempts\":1,\"lastReviewed\":100,\"interval\":1,\"repetition\":1,\"incorrect\":0,\"efactor\":2.5,\"nextReview\":500}},{\"key\":\"w2\",\"val\":{\"savedForReview\":true,\"attempts\":0,\"lastReviewed\":null,\"interval\":0,\"repetition\":0,\"incorrect\":0,\"efactor\":2.5,\"nextReview\":5000}},{\"key\":\"w3\",\"val\":{\"attempts\":0,\"lastReviewed\":null,\"interval\":0,\"repetition\":0,\"nextReview\":500}},{\"key\":\"w4\",\"val\":{\"attempts\":3,\"lastReviewed\":100,\"interval\":1,\"repetition\":1,\"incorrect\":3,\"efactor\":2.5,\"nextReview\":300}},{\"key\":\"w5\",\"val\":{\"attempts\":1,\"lastReviewed\":100,\"interval\":1,\"repetition\":1,\"incorrect\":1,\"efactor\":2.0,\"nextReview\":300}},{\"key\":\"not-allowed\",\"val\":{\"attempts\":1,\"lastReviewed\":100,\"interval\":1,\"repetition\":1,\"nextReview\":300}}]}") ?? .Null
+    let result = dispatch(input)
+    let .List { items } = result else { assert false; return }
+    assert items.len() == 4
+    assert (field(items.get(0).clone(), "key").as_str() ?? "") == "w2"
+    assert (field(items.get(1).clone(), "key").as_str() ?? "") == "w4"
+    assert (field(items.get(2).clone(), "key").as_str() ?? "") == "w5"
+    assert (field(items.get(3).clone(), "key").as_str() ?? "") == "w1"
+}

@@ -33,3 +33,7 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Run tests
         run: cargo test --workspace
+      - name: Benchmark the shared backup v3 workload
+        run: |
+          cargo run --release --example backup_benchmark -p guardi-domain
+          node benchmarks/backup-v3.mjs

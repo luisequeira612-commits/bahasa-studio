@@ -358,7 +358,7 @@ fn due_items(input: std.json.Value) -> std.json.Value {
     let ids = field(input.clone(), "allowedIds")
     let now = number(field(input, "now"), 0.0)
     let .List { items } = records else { return .Null }
-    let mut due = std.buf.new<std.json.Value>()
+    let due = std.buf.new<std.json.Value>()
     for i in 0..items.len() {
         let item = items.get(i).clone()
         if due_eligible(item.clone(), ids.clone(), now) { due.push(item) }

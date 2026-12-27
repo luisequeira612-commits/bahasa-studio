@@ -7,6 +7,7 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const database = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
 const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
 const appAndRouteSource = html + '\n' + routeSource;
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
@@ -129,7 +130,7 @@ test('lesson progress and JSON v3 import/export fields remain unchanged', () => 
     assert.match(html, /App\.completedLessons\.push\(lessonKey\)/);
     assert.match(html, /DB\.set\('settings', 'completedLessons', App\.completedLessons\)/);
     assert.match(html, /completedLessons: this\.completedLessons/);
-    assert.match(html, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
+    assert.match(database, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
     assert.match(html, /bahasaStudioUnitSkipId/);
     const manifest = fs.readFileSync(path.join(root, 'manifest.json'), 'utf8');
     const serviceWorker = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');

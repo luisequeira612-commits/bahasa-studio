@@ -69,6 +69,9 @@ jobs:
           test -s out/srs.wasm
           file out/srs.wasm
 
+      - name: Compare Blood WebAssembly with the original JavaScript SRS
+        run: node --test experiments/blood-srs/tests/parity.test.cjs
+
       - name: Upload experimental WebAssembly
         uses: actions/upload-artifact@v4
         with:

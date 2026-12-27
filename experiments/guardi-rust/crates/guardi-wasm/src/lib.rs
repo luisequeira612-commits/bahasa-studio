@@ -15,6 +15,7 @@ pub fn evaluate_exercise(exercise_json: &str, response_json: &str) -> String {
 
         let evaluation = match exercise.evaluate_response(&response) {
             ExerciseEvaluation::Correct => "correct",
+            ExerciseEvaluation::Typo => "typo",
             ExerciseEvaluation::Incorrect => "incorrect",
             ExerciseEvaluation::Unsupported => "unsupported",
         };

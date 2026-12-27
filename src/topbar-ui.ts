@@ -8,7 +8,7 @@
             if (!node) return;
             const full = node.dataset.fullLabel || node.textContent?.trim() || '';
             node.dataset.fullLabel = full;
-            const parent = node.closest('.topbar-chip');
+            const parent = node.closest<HTMLElement>('.topbar-chip');
             if (parent) {
                 parent.title = ariaPrefix + full;
                 parent.setAttribute('aria-label', ariaPrefix + full);

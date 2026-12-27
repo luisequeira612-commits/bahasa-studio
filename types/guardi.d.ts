@@ -956,7 +956,7 @@ interface Window {
     }>;
 }
 
-interface GuardiSrsRecord { attempts?: number; correct?: number; incorrect?: number; lastReviewed?: number; interval?: number; repetition?: number; efactor?: number; nextReview?: number | null; savedForReview?: boolean; markedAt?: number | null; lastQuality?: number | null; wordId?: string; }
+interface GuardiSrsRecord { attempts?: number; correct?: number; incorrect?: number; lastReviewed?: number | null; interval?: number; repetition?: number; efactor?: number; nextReview?: number | null; savedForReview?: boolean; markedAt?: number | null; lastQuality?: number | null; wordId?: string; }
 interface GuardiSrsRecordsApi { merge(records: unknown, wordId: string): (GuardiSrsRecord & { wordId: string }) | null; }
 interface GuardiStudyHistoryRecordsApi { normalizeDay(value: unknown): GuardiStudyHistoryDay | null; emptyDay(date: string): GuardiStudyHistoryDay; safeCount(value: unknown): boolean; }
 interface GuardiAdaptiveSkillUtilsApi {

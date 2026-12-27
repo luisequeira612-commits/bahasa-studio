@@ -99,7 +99,7 @@ test('nodes, bubble and sheet have 44px targets and motion respects reduced-moti
 });
 
 test('phase four increments the offline cache without changing the storage schema', async () => {
-  const [sw, html] = await Promise.all([read('service-worker.js'), read('index.html')]);
+  const [sw, html, database] = await Promise.all([read('service-worker.js'), read('index.html'), read('db.js')]);
   assert.match(sw, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
   assert.match(html, /completedLessons: this\.completedLessons/);
   assert.match(database, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);

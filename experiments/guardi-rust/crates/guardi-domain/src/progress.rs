@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::HashSet;
+use std::{collections::HashSet, str::FromStr};
 
 use crate::LanguageTag;
 
@@ -63,7 +63,8 @@ impl LearnerBackupV3 {
         if self.version != 3 {
             return Err(BackupValidationError::UnsupportedVersion);
         }
-        LanguageTag::from_str(&self.language).map_err(|_| BackupValidationError::InvalidLanguage)?;
+        LanguageTag::from_str(&self.language)
+            .map_err(|_| BackupValidationError::InvalidLanguage)?;
         if self.language.eq_ignore_ascii_case("id") {
             return Err(BackupValidationError::RetiredLanguage);
         }
@@ -88,9 +89,10 @@ impl LearnerBackupV3 {
             return Err(BackupValidationError::UnsupportedCustomUnits);
         }
         if self.srs.len() > 10_000
-            || self.srs.iter().any(|entry| {
-                entry.key.is_empty() || !entry.val.is_object()
-            })
+            || self
+                .srs
+                .iter()
+                .any(|entry| entry.key.is_empty() || !entry.val.is_object())
         {
             return Err(if self.srs.len() > 10_000 {
                 BackupValidationError::TooManySrsEntries
@@ -108,12 +110,11 @@ impl LearnerBackupV3 {
 
 fn unique_bounded_ids(values: &[String], max_len: usize) -> bool {
     let mut seen = HashSet::with_capacity(values.len());
-    values.iter().all(|value| {
-        !value.is_empty() && value.len() <= max_len && seen.insert(value)
-    })
+    values
+        .iter()
+        .all(|value| !value.is_empty() && value.len() <= max_len && seen.insert(value))
 }
 
-use std::str::FromStr;
 
 #[cfg(test)]
 mod tests {
@@ -136,7 +137,9 @@ mod tests {
     fn reads_and_round_trips_current_v3_backup_without_losing_unicode_or_extensions() {
         let backup: LearnerBackupV3 =
             serde_json::from_str(BACKUP).expect("v3 backup should deserialize");
-        backup.validate().expect("v3 backup should be structurally valid");
+        backup
+            .validate()
+            .expect("v3 backup should be structurally valid");
         let encoded = serde_json::to_value(backup).expect("backup should serialize");
         let original: Value = serde_json::from_str(BACKUP).expect("fixture is valid JSON");
         assert_eq!(encoded, original);
@@ -187,10 +190,7 @@ mod tests {
 
     #[test]
     fn rejects_unknown_top_level_backup_fields() {
-        let source = BACKUP.replace(
-            "\"xp\":1250",
-            "\"xp\":1250,\"unrecognized\":true"
-        );
+        let source = BACKUP.replace("\"xp\":1250", "\"xp\":1250,\"unrecognized\":true");
         assert!(serde_json::from_str::<LearnerBackupV3>(&source).is_err());
     }
 }

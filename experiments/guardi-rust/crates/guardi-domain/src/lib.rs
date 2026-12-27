@@ -44,9 +44,7 @@ pub enum CourseLevel {
 }
 
 impl CourseLevel {
-    pub const ALL: [Self; 6] = [
-        Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2,
-    ];
+    pub const ALL: [Self; 6] = [Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2];
 
     pub const fn as_str(self) -> &'static str {
         match self {

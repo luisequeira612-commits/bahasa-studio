@@ -3,6 +3,7 @@
     "allowJs": false,
     "checkJs": false,
     "noEmit": false,
+    "noEmitOnError": true,
     "target": "ES2022",
     "lib": [
       "ES2022",
@@ -12,7 +13,7 @@
     "strict": true,
     "skipLibCheck": true,
     "rootDir": "src",
-    "outDir": ".",
+    "outDir": "build",
     "declaration": false,
     "sourceMap": false,
     "removeComments": true,
@@ -20,10 +21,8 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": [
+    "types/guardi.d.ts",
     "src/*.ts",
     "src/**/*.ts"
-  ],
-  "files": [
-    "types/guardi.d.ts"
   ]
 }

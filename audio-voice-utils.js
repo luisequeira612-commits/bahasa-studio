@@ -4,7 +4,8 @@
         const config = language && typeof language === 'object' ? language : {};
         const voiceLocale = String(voice && voice.lang || '').toLowerCase();
         const fallbackLocales = Array.isArray(config.voiceFallbackLocales) ? config.voiceFallbackLocales : [];
-        if (fallbackLocales.length) return [config.locale, ...fallbackLocales].some(locale => String(locale).toLowerCase() === voiceLocale);
+        if (fallbackLocales.length)
+            return [config.locale, ...fallbackLocales].some(locale => String(locale).toLowerCase() === voiceLocale);
         const languageTag = String(config.locale || 'pt-BR').toLowerCase().split('-')[0];
         return voiceLocale.split('-')[0] === languageTag;
     }

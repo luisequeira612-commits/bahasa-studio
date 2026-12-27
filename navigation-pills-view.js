@@ -2,14 +2,17 @@
     'use strict';
     function render(document) {
         const doc = document || root.document;
-        if (!doc || typeof doc.querySelectorAll !== 'function') return;
+        if (!doc || typeof doc.querySelectorAll !== 'function')
+            return;
         doc.querySelectorAll('.nav-bottom .nav-btn').forEach(button => {
-            if (!button || !button.style || !button.classList) return;
+            if (!button || !button.style || !button.classList)
+                return;
             let pill = button.querySelector('.nav-pill-content');
             if (!pill) {
                 pill = doc.createElement('span');
                 pill.className = 'nav-pill-content';
-                while (button.firstChild) pill.appendChild(button.firstChild);
+                while (button.firstChild)
+                    pill.appendChild(button.firstChild);
                 button.appendChild(pill);
             }
             const active = button.classList.contains('active');
@@ -37,18 +40,20 @@
                 color: active ? '#004A91' : ''
             });
             const icon = pill.querySelector('svg');
-            if (icon) Object.assign(icon.style, {
-                width: '21px',
-                height: '21px',
-                padding: '0',
-                background: 'transparent',
-                borderRadius: '0',
-                boxSizing: 'border-box',
-                color: active ? '#004A91' : '',
-                stroke: 'currentColor'
-            });
+            if (icon)
+                Object.assign(icon.style, {
+                    width: '21px',
+                    height: '21px',
+                    padding: '0',
+                    background: 'transparent',
+                    borderRadius: '0',
+                    boxSizing: 'border-box',
+                    color: active ? '#004A91' : '',
+                    stroke: 'currentColor'
+                });
             const label = pill.querySelector('span');
-            if (label) label.style.lineHeight = '1.1';
+            if (label)
+                label.style.lineHeight = '1.1';
         });
     }
     root.NavigationPillsView = Object.freeze({ render });

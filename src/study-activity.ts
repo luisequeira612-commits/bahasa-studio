@@ -148,8 +148,9 @@ function validateBackup(value: unknown, now?: Date | number | string | null): Gu
     }
     if (value.skillStats !== undefined) {
         if (!isObject(value.skillStats)) throw new Error('Perfil de habilidades no válido.');
+        const skillStats = value.skillStats;
         SKILL_KEYS.forEach(skill => {
-            const stats = value.skillStats[skill];
+            const stats = skillStats[skill];
             if (stats === undefined) return;
             if (!isObject(stats)) throw new Error('Estadísticas de habilidad no válidas.');
             for (const key of ['attempts', 'correct', 'incorrect', 'sessions']) {

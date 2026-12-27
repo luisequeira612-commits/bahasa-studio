@@ -1,7 +1,8 @@
 (function (root) {
     'use strict';
     function validDateKey(value) {
-        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+            return false;
         const parts = value.split('-').map(Number);
         const date = new Date(parts[0], parts[1] - 1, parts[2]);
         return date.getFullYear() === parts[0] && date.getMonth() === parts[1] - 1 && date.getDate() === parts[2];
@@ -13,15 +14,18 @@
         return { date, xp: 0, lessons: 0, reviews: 0, attempts: 0, correct: 0, sessions: 0 };
     }
     function normalizeDay(value) {
-        if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+        if (!value || typeof value !== 'object' || Array.isArray(value))
+            return null;
         const source = value;
         const date = source.date;
-        if (!validDateKey(date)) return null;
+        if (!validDateKey(date))
+            return null;
         const day = { date, xp: 0, lessons: 0, reviews: 0, attempts: 0, correct: 0, sessions: 0 };
         ['xp', 'lessons', 'reviews', 'attempts', 'correct', 'sessions'].forEach(key => {
             day[key] = safeCount(source[key]) ? source[key] : 0;
         });
-        if (day.correct > day.attempts) day.correct = day.attempts;
+        if (day.correct > day.attempts)
+            day.correct = day.attempts;
         return day;
     }
     root.StudyHistoryRecords = Object.freeze({ validDateKey, safeCount, emptyDay, normalizeDay });

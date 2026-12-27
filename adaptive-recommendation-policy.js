@@ -1,19 +1,16 @@
 (function (root) {
     'use strict';
-
     const skillUtils = root.AdaptiveSkillUtils;
-    if (!skillUtils) throw new Error('AdaptiveSkillUtils must load before AdaptiveRecommendationPolicy.');
+    if (!skillUtils)
+        throw new Error('AdaptiveSkillUtils must load before AdaptiveRecommendationPolicy.');
     const skillStatsForLanguage = skillUtils.skillStatsForLanguage;
     const weakestSkill = skillUtils.weakestSkill;
-
-    /** @param {unknown} value @returns {number} */
     function count(value) {
         return typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : 0;
     }
-
-    /** @param {GuardiAdaptiveRecommendation} recommendation @param {GuardiAdaptiveWeakestSkill | null} focus @returns {GuardiAdaptiveRecommendation} */
     function contextualize(recommendation, focus) {
-        if (!focus) return recommendation;
+        if (!focus)
+            return recommendation;
         const sampleNote = focus.attempts < 10
             ? ' La muestra todavía es pequeña; toma este porcentaje como orientación y no como una conclusión firme.'
             : ' El resultado se basa en ' + focus.attempts + ' intentos registrados.';
@@ -22,17 +19,14 @@
                 focus.label + ': ' + focus.accuracy + '% (' + focus.attempts + ' intentos).' + sampleNote
         });
     }
-
-    /** @param {GuardiAdaptiveRecommendationInput | null | undefined} input @returns {GuardiAdaptiveRecommendation} */
     function recommend(input) {
         const data = input && typeof input === 'object' ? input : {};
         const languageStats = data.skillStatsByLanguage
-            ? skillStatsForLanguage(data.skillStatsByLanguage, data.language, data.supportedLanguages)
+            ? skillStatsForLanguage(data.skillStatsByLanguage, data.language || '', data.supportedLanguages || [])
             : data.skillStats;
         const focus = weakestSkill(languageStats);
         const dueCount = count(data.dueCount);
-        const hasUnsuccessfulLatestGrade = word =>
-            !Number.isSafeInteger(word.lastQuality) || word.lastQuality < 3;
+        const hasUnsuccessfulLatestGrade = (word) => typeof word.lastQuality !== 'number' || !Number.isSafeInteger(word.lastQuality) || word.lastQuality < 3;
         const weakWords = Array.isArray(data.weakWords)
             ? data.weakWords.filter(word => word && typeof word.id === 'string' && word.id &&
                 typeof word.term === 'string' && word.term &&
@@ -45,7 +39,6 @@
                 typeof word.term === 'string' && word.term && word.savedForReview !== true &&
                 hasUnsuccessfulLatestGrade(word)).slice(0, 5)
             : [];
-
         if (dueCount > 0) {
             return contextualize({
                 type: 'review-due',
@@ -57,7 +50,6 @@
                 label: 'Repasar ahora'
             }, focus);
         }
-
         const assessment = data.nextAssessment;
         if (assessment && typeof assessment.unitId === 'string' && assessment.unitId) {
             return contextualize({
@@ -69,7 +61,6 @@
                 unitId: assessment.unitId
             }, focus);
         }
-
         if (weakWords.length) {
             return contextualize({
                 type: 'reinforce-weak',
@@ -81,7 +72,6 @@
                 wordIds: weakWords.map(word => word.id)
             }, focus);
         }
-
         if (isolatedWords.length) {
             return contextualize({
                 type: 'review-isolated',
@@ -93,11 +83,10 @@
                 wordIds: isolatedWords.map(word => word.id)
             }, focus);
         }
-
         const skillLesson = data.skillLesson;
         if (focus && focus.key !== 'writing' && skillLesson &&
             typeof skillLesson.unitId === 'string' && skillLesson.unitId &&
-            Number.isInteger(skillLesson.lessonIndex) && skillLesson.lessonIndex >= 0) {
+            typeof skillLesson.lessonIndex === 'number' && Number.isInteger(skillLesson.lessonIndex) && skillLesson.lessonIndex >= 0) {
             return contextualize({
                 type: 'reinforce-skill',
                 title: 'Practica ' + focus.label,
@@ -108,7 +97,6 @@
                 lessonIndex: skillLesson.lessonIndex
             }, focus);
         }
-
         if (focus && focus.key === 'writing') {
             return contextualize({
                 type: 'reinforce-writing',
@@ -118,10 +106,9 @@
                 label: 'Practicar escritura'
             }, focus);
         }
-
         const lesson = data.nextLesson;
         if (lesson && typeof lesson.unitId === 'string' && lesson.unitId &&
-            Number.isInteger(lesson.lessonIndex) && lesson.lessonIndex >= 0) {
+            typeof lesson.lessonIndex === 'number' && Number.isInteger(lesson.lessonIndex) && lesson.lessonIndex >= 0) {
             return contextualize({
                 type: 'continue-lesson',
                 title: 'Continúa con la siguiente lección',
@@ -132,7 +119,6 @@
                 lessonIndex: lesson.lessonIndex
             }, focus);
         }
-
         return contextualize({
             type: 'maintenance',
             title: 'Buen trabajo: no hay una tarea urgente',
@@ -141,6 +127,5 @@
             label: 'Sin tarea pendiente'
         }, focus);
     }
-
     root.AdaptiveRecommendationPolicy = Object.freeze({ recommend });
 })(typeof window !== 'undefined' ? window : globalThis);

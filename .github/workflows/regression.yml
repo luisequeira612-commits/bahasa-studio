@@ -21,8 +21,28 @@ jobs:
         run: npm install
       - name: Build the TypeScript browser modules
         run: npm run build:web:modules
+      - name: Capture TypeScript build diagnostics
+        if: failure()
+        run: |
+          mkdir -p artifacts
+          npx tsc --project tsconfig.build.json --pretty false > artifacts/typescript-build-diagnostics.log 2>&1 || true
+          cat artifacts/typescript-build-diagnostics.log
+      - name: Copy compiled browser modules to their runtime paths
+        run: cp build/*.js .
+      - name: Report emitted TypeScript browser artifacts
+        run: npx tsc --project tsconfig.build.json --listEmittedFiles
+      - name: Upload generated TypeScript browser artifacts for migration review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typescript-browser-batch-9
+          path: |
+            build/*.js
+            artifacts/typescript-build-diagnostics.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js study-activity.js written-response.js word-meaning-popup.js adaptive-learning.js adaptive-recommendation-policy.js pronunciation-engine.js
+        run: git diff --exit-code -- $(find build -maxdepth 1 -name '*.js' -printf '%f ')
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax

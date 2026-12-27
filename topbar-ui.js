@@ -5,8 +5,9 @@
         const streak = doc.getElementById('studyStreakText');
         const xp = doc.getElementById('studyDailyXpText');
         const update = (node, ariaPrefix, transform) => {
-            if (!node) return;
-            const full = node.dataset.fullLabel || node.textContent.trim();
+            if (!node)
+                return;
+            const full = node.dataset.fullLabel || node.textContent?.trim() || '';
             node.dataset.fullLabel = full;
             const parent = node.closest('.topbar-chip');
             if (parent) {
@@ -20,15 +21,18 @@
     }
     function updateTopbarChipSpacing(doc, win) {
         const metrics = doc.querySelector('.topbar-metrics');
-        if (!metrics) return;
+        if (!metrics)
+            return;
         const compact = win.matchMedia ? win.matchMedia('(max-width: 380px)') : null;
         const apply = () => {
             metrics.style.gap = compact && compact.matches ? '4px' : '8px';
             applyTopbarChipLabels(doc, win);
         };
         apply();
-        if (compact && compact.addEventListener) compact.addEventListener('change', apply);
-        else if (compact && compact.addListener) compact.addListener(apply);
+        if (compact && compact.addEventListener)
+            compact.addEventListener('change', apply);
+        else if (compact && compact.addListener)
+            compact.addListener(apply);
     }
     global.GuardiTopbarUI = Object.freeze({ applyTopbarChipLabels, updateTopbarChipSpacing });
 })(window);

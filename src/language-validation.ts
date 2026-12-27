@@ -51,7 +51,7 @@ interface GuardiLanguageValidationApi {
                     !initialLevels.includes('A1') || !initialLevels.includes('A2') ||
                     initialLevels.some((level: unknown) => !['A1', 'A2', 'B1', 'B2'].includes(String(level))) ||
                     new Set(initialLevels).size !== initialLevels.length ||
-                    initialLevels.some((level: unknown) => !Object.prototype.hasOwnProperty.call(curriculum, level))) {
+                    initialLevels.some((level: unknown) => !Object.prototype.hasOwnProperty.call(curriculum, String(level)))) {
                     errors.push('initialLevels_invalid');
                 }
             }

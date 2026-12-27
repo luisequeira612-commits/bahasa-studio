@@ -66,10 +66,7 @@ impl CurriculumExercise {
                 if let Some(value) = item.as_str() {
                     answers.push(value.to_owned());
                 } else if item.get("text").and_then(Value::as_str).is_some()
-                    && item
-                        .get("status")
-                        .and_then(Value::as_str)
-                        .is_none_or(|status| status == "approved")
+                    && accepted_status(item.get("status"))
                 {
                     answers.push(item["text"].as_str().unwrap_or_default().to_owned());
                 }
@@ -120,6 +117,15 @@ impl CurriculumExercise {
             return ExerciseEvaluation::Typo;
         }
         ExerciseEvaluation::Incorrect
+    }
+}
+
+fn accepted_status(status: Option<&Value>) -> bool {
+    match status {
+        None | Some(Value::Null) | Some(Value::Bool(false)) => true,
+        Some(Value::Number(number)) if number.as_f64() == Some(0.0) => true,
+        Some(Value::String(value)) => value.is_empty() || value == "approved",
+        _ => false,
     }
 }
 

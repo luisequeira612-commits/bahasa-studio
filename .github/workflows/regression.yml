@@ -79,6 +79,8 @@ jobs:
         run: node --test tests/unit-progress-utils.test.cjs
       - name: Run SRS engine extraction tests
         run: node --test tests/srs-engine-extraction.test.cjs
+      - name: Run IndexedDB engine extraction tests
+        run: node --test tests/db-engine-extraction.test.cjs
       - name: Run retired AI runtime and credential migration tests
         run: node --test tests/gemini-removal.test.cjs
       - name: Run resilient service worker install tests

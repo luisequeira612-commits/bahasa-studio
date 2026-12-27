@@ -1,9 +1,3 @@
-interface GuardiDatabaseRecord {
-    key: string;
-    val: GuardiMutableSrsRecord;
-    id?: string;
-    wordId?: string;
-}
 interface GuardiBackupDatabaseData {
     language: string;
     srs: readonly { key: string; val: unknown }[];
@@ -28,10 +22,10 @@ interface GuardiDatabaseApi {
     set(store: string, key: unknown, val: unknown): Promise<void>;
     setMany(store: string, entries: readonly { key: unknown; val: unknown }[]): Promise<void>;
     delete(store: string, key: unknown): Promise<void>;
-    getAll(store: string): Promise<GuardiDatabaseRecord[]>;
+    getAll(store: string): Promise<GuardiSrsDueItem[]>;
     replaceBackupData(data: GuardiBackupDatabaseData): Promise<void>;
 }
-const DB: GuardiDatabaseApi = {
+var DB: GuardiDatabaseApi = {
     dbName: 'BahasaStudio3DB',
     version: 1,
     db: null,
@@ -41,7 +35,7 @@ const DB: GuardiDatabaseApi = {
         this.activeLanguage = code;
     },
     scopedKey(store: string, key: unknown, language = this.activeLanguage) {
-        return ProgressNamespace.storageKey(store, key, language);
+        return window.ProgressNamespace.storageKey(store, key, language);
     },
     belongsToLanguage(store: string, key: unknown, language = this.activeLanguage) {
         return ProgressNamespace.belongsToLanguage(store, key, language);
@@ -101,7 +95,7 @@ const DB: GuardiDatabaseApi = {
             const req = tx.objectStore(store).getAll();
             req.onsuccess = () => {
                 const records = req.result || [];
-                resolve(ProgressNamespace.filterRecords(store, records, this.activeLanguage) as GuardiDatabaseRecord[]);
+                resolve(ProgressNamespace.filterRecords(store, records, this.activeLanguage) as GuardiSrsDueItem[]);
             };
             req.onerror = () => reject(req.error || new Error('No se pudieron leer los datos.'));
         });
@@ -134,7 +128,7 @@ const DB: GuardiDatabaseApi = {
             putSetting('completedLessons', data.completedLessons || []);
             putSetting('customUnits', data.customUnits);
             putSetting('syllabusPos', data.syllabusPos);
-            putSetting('studyActivity', data.studyActivity || StudyActivity.createDefault());
+            putSetting('studyActivity', data.studyActivity || window.StudyActivity.createDefault());
             settingsStore.put({ id: 'activeLanguage', wordId: 'activeLanguage', key: 'activeLanguage', val: language });
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error || new Error('No se pudo restaurar la copia.'));

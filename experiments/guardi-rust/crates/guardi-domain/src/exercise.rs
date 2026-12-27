@@ -180,7 +180,13 @@ fn one_word_typo(input: &str, expected: &str) -> bool {
         if left == right {
             continue;
         }
-        if left.encode_utf16().count().min(right.encode_utf16().count()) < 5 || !one_edit_apart(left, right) {
+        if left
+            .encode_utf16()
+            .count()
+            .min(right.encode_utf16().count())
+            < 5
+            || !one_edit_apart(left, right)
+        {
             return false;
         }
         differences += 1;

@@ -44,7 +44,9 @@ pub enum CourseLevel {
 }
 
 impl CourseLevel {
-    pub const ALL: [Self; 6] = [Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2];
+    pub const ALL: [Self; 6] = [
+        Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2,
+    ];
 
     pub const fn as_str(self) -> &'static str {
         match self {
@@ -94,15 +96,23 @@ mod tests {
 
     #[test]
     fn accepts_language_tags_used_by_multiple_writing_systems() {
-        for tag in ["es", "en-US", "pt-BR", "zh-Hans", "ja-JP", "ko-KR", "sr-Latn"] {
-            assert!(LanguageTag::from_str(tag).is_ok(), "expected {tag} to be valid");
+        for tag in [
+            "es", "en-US", "pt-BR", "zh-Hans", "ja-JP", "ko-KR", "sr-Latn",
+        ] {
+            assert!(
+                LanguageTag::from_str(tag).is_ok(),
+                "expected {tag} to be valid"
+            );
         }
     }
 
     #[test]
     fn rejects_malformed_language_tags() {
         for tag in ["", "not_a_locale", "en--US", "123"] {
-            assert!(LanguageTag::from_str(tag).is_err(), "expected {tag:?} to be rejected");
+            assert!(
+                LanguageTag::from_str(tag).is_err(),
+                "expected {tag:?} to be rejected"
+            );
         }
     }
 

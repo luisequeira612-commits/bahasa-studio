@@ -73,7 +73,7 @@
         function closePopup(restoreFocus = false): void {
             if ((popup as HTMLElement).hidden) return;
             const trigger = activeTrigger;
-            const shouldRestoreFocus = restoreFocus || popup.contains(document.activeElement);
+            const shouldRestoreFocus = restoreFocus || (popup as HTMLElement).contains(document.activeElement);
             (popup as HTMLElement).hidden = true;
             if (shouldRestoreFocus && trigger && trigger.isConnected) trigger.focus();
             if (trigger && activeTriggerTabIndex !== null) trigger.setAttribute('tabindex', activeTriggerTabIndex);

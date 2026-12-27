@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/guardi-domain"]
+resolver = "2"

@@ -22,7 +22,7 @@
     "quality:ambiguity": "node scripts/detect-semantic-ambiguities.mjs --output artifacts/semantic-ambiguity-candidates.json",
     "curriculum:lesson-inventory": "node scripts/audit-authored-lesson-inventory.mjs",
     "curriculum:lesson-inventory:strict": "node scripts/audit-authored-lesson-inventory.mjs --strict",
-    "typecheck": "tsc --project tsconfig.json",
+    "typecheck": "tsc --project tsconfig.build.json --noEmit && tsc --project tsconfig.sw.json --noEmit",
     "test:multilingual-contracts": "node --test tests/language-config-validation.test.cjs tests/curriculum-manifest-validation.test.cjs",
     "new-lang": "node scripts/new-lang.mjs",
     "validate": "node scripts/validate-curriculum.mjs",
@@ -45,6 +45,6 @@
     "autonomous:curriculum-handoff": "node scripts/build-curriculum-human-integration-handoff.mjs",
     "autonomous:reviewed-batch-finalize": "node scripts/finalize-reviewed-curriculum-batch.mjs",
     "autonomous:author-batch-assemble": "node scripts/assemble-agent-authored-curriculum-batch.mjs",
-    "build:web:modules": "tsc --project tsconfig.build.json"
+    "build:web:modules": "tsc --project tsconfig.build.json && tsc --project tsconfig.sw.json"
   }
 }

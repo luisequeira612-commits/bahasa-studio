@@ -394,8 +394,20 @@ interface GuardiWritingPracticeTask {
     readonly vocabulary?: readonly string[];
 }
 
+interface GuardiWritingPracticeApi {
+    readonly tasks: readonly GuardiWritingPracticeTask[];
+    getAvailableTasks(): GuardiWritingPracticeTask[];
+    getTask(taskId: string): GuardiWritingPracticeTask | null;
+    showView(viewId: string): void;
+    open(): void;
+    close(): void;
+    renderList(): void;
+    renderTask(taskId: string): void;
+}
+
 interface Window {
     WritingPracticeTasks: readonly GuardiWritingPracticeTask[];
+    WritingPractice?: GuardiWritingPracticeApi;
 }
 
 

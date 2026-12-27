@@ -124,7 +124,7 @@ test('service worker skips shell precache, removes only older app caches and cla
   const cacheName = cacheNameMatch[1];
   assert.match(cacheName, /^bahasa-studio-v\d+\.\d+\.\d+$/);
   assert.match(source, /const ASSETS = \[\]/);
-  assert.match(source, /self\.addEventListener\('install', \(\) => \{\s*self\.skipWaiting\(\);/);
+  assert.match(source, /(?:self|worker)\.addEventListener\('install', \(\) => \{\s*(?:self|worker)\.skipWaiting\(\);/);
   assert.doesNotMatch(source, /indexedDB\.deleteDatabase|indexedDB\.deleteObjectStore/i);
 
   const handlers = {};

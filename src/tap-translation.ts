@@ -1,0 +1,242 @@
+(() => {
+    'use strict';
+    const textUtils = window.TapTranslationTextUtils;
+    if (!textUtils) throw new Error('TapTranslationTextUtils must load before tap-translation.js.');
+
+    interface TapTranslationCandidate {
+        source: string;
+        target: string;
+        tokens: string[];
+        priority: number;
+        vocabId: string | null;
+    }
+
+    function readWordId(word: unknown): string | null {
+        if (!word || typeof word !== 'object') return null;
+        const id = (word as { id?: unknown }).id;
+        return typeof id === 'string' ? id : null;
+    }
+
+    window.getTapTranslationVocabulary = function (): GuardiAdaptedVocabulary[] {
+        const language = LanguageManager.getActiveLanguage();
+        const levels = typeof getLearningLevels === 'function' ? getLearningLevels() : [];
+        const vocabulary = levels.flatMap(level => (level.units || []).flatMap(unit => unit.vocab || []));
+        const seen = new Set<string>();
+        return vocabulary.map(word => CurriculumLoader.adaptVocabulary(word, language)).filter((word): word is GuardiAdaptedVocabulary => {
+            if (!word || !word.id || !word.text || !word.translation || seen.has(word.id)) return false;
+            seen.add(word.id);
+            return true;
+        });
+    };
+
+    function translationCandidates(sourceLanguage: string): TapTranslationCandidate[] {
+        const activeLanguage = LanguageManager.getActiveLanguage();
+        const isSpanishSource = sourceLanguage === 'es';
+        const sourceLocale = isSpanishSource ? 'es' : LanguageManager.getLocale(activeLanguage) || 'und';
+        const candidates: TapTranslationCandidate[] = [];
+        const localVocabulary: readonly unknown[] = typeof LessonEngine !== 'undefined' && LessonEngine.currentUnit &&
+            Array.isArray(LessonEngine.currentUnit.vocab) ? LessonEngine.currentUnit.vocab : [];
+        const allVocabulary = typeof window.getTapTranslationVocabulary === 'function'
+            ? window.getTapTranslationVocabulary() : [];
+        const orderedVocabulary = [
+            ...localVocabulary.map(word => ({ word: CurriculumLoader.adaptVocabulary(word, activeLanguage), priority: 0 })),
+            ...allVocabulary.filter(word => !localVocabulary.some(local => local && word && readWordId(local) === word.id))
+                .map(word => ({ word, priority: 1 }))
+        ];
+        for (const item of orderedVocabulary) {
+            const word = item.word;
+            if (!word || !word.text || !word.translation) continue;
+            const source = isSpanishSource ? String(word.translation) : String(word.text);
+            const target = isSpanishSource ? String(word.text) : String(word.translation);
+            const variants = [source, ...source.split(/\s+\/\s+/u)].filter(Boolean);
+            for (const variant of variants) {
+                const tokens = textUtils.wordTokens(variant).map(match => textUtils.normToken(match[0], sourceLocale)).filter(Boolean);
+                if (tokens.length) candidates.push({ source: variant, target, tokens, priority: item.priority, vocabId: word.id });
+            }
+        }
+
+        return candidates.sort((a, b) => b.tokens.length - a.tokens.length || a.priority - b.priority);
+    }
+
+    window.renderTapTranslationSentence = function (phrase: unknown, language: string): string {
+        const text = String(phrase || '');
+        const tokens = textUtils.wordTokens(text);
+        const activeLanguage = LanguageManager.getActiveLanguage();
+        const sourceLocale = language === 'es' ? 'es' : LanguageManager.getLocale(activeLanguage) || 'und';
+        const candidates = translationCandidates(language);
+        let output = '';
+        let cursor = 0;
+        let i = 0;
+        while (i < tokens.length) {
+            const current = tokens[i];
+            const currentIndex = current.index ?? 0;
+            output += textUtils.escapeHtml(text.slice(cursor, currentIndex));
+            let found: TapTranslationCandidate | null = null;
+            for (const candidate of candidates) {
+                if (candidate.tokens.length < 1 || i + candidate.tokens.length > tokens.length) continue;
+                const slice = tokens.slice(i, i + candidate.tokens.length).map(token => textUtils.normToken(token[0], sourceLocale));
+                if (!candidate.tokens.every((token, j) => token === slice[j])) continue;
+                const sameCandidates = candidates.filter(other => other.tokens.length === candidate.tokens.length &&
+                    other.tokens.every((token, j) => token === candidate.tokens[j]));
+                const bestPriority = Math.min(...sameCandidates.map(other => other.priority));
+                const equivalentTargets = new Set(sameCandidates
+                    .filter(other => other.priority === bestPriority)
+                    .map(other => other.target));
+                if (equivalentTargets.size === 1) { found = candidate; break; }
+            }
+            if (found) {
+                const last = tokens[i + found.tokens.length - 1];
+                const end = (last.index ?? 0) + last[0].length;
+                const visible = text.slice(currentIndex, end);
+                output += '<button type="button" class="tap-translation-word" data-translation="' +
+                    textUtils.escapeHtml(found.target) + '"' + (found.vocabId ? ' data-vocab-id="' + textUtils.escapeHtml(found.vocabId) + '"' : '') +
+                    ' aria-label="Ver traducción de ' + textUtils.escapeHtml(visible) + '" aria-controls="tapTranslationBubble" aria-expanded="false">' +
+                    textUtils.escapeHtml(visible) + '</button>';
+                cursor = end;
+                i += found.tokens.length;
+            } else {
+                const end = currentIndex + current[0].length;
+                output += textUtils.escapeHtml(text.slice(currentIndex, end));
+                cursor = end;
+                i++;
+            }
+        }
+        output += textUtils.escapeHtml(text.slice(cursor));
+        const speaker = language !== 'es'
+            ? '<button type="button" class="tap-translation-speaker" aria-label="Escuchar frase" data-audio="' + textUtils.escapeHtml(text) +
+                '" onclick="AudioEngine.speak(this.dataset.audio)"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>' : '';
+        return '<div class="tap-translation-sentence">' + speaker + '<span class="tap-translation-phrase" lang="' + textUtils.escapeHtml(sourceLocale) + '">' + output + '</span></div>';
+    };
+
+    const promptParser = window.TapTranslationPromptParser;
+    if (!promptParser) throw new Error('TapTranslationPromptParser must load before tap-translation.js.');
+    window.parseTapTranslationPrompt = promptParser.parseTranslationPrompt;
+    window.parseTapMeaningPrompt = promptParser.parseMeaningPrompt;
+
+    function initTapTranslationBubble(): void {
+        const bubble = document.getElementById('tapTranslationBubble');
+        if (!bubble || bubble.dataset.initialized === 'true') return;
+        bubble.dataset.initialized = 'true';
+        let activeButton: HTMLButtonElement | null = null;
+        const translationText = document.getElementById('tapTranslationText');
+        const saveButton = document.getElementById('tapTranslationSave') as HTMLButtonElement | null;
+        function close(restoreFocus = false): void {
+            const trigger = activeButton;
+            const shouldRestoreFocus = restoreFocus || bubble!.contains(document.activeElement);
+            if (activeButton) activeButton.setAttribute('aria-expanded', 'false');
+            bubble!.hidden = true;
+            activeButton = null;
+            bubble!.classList.remove('above');
+            if (shouldRestoreFocus && trigger && trigger.isConnected) trigger.focus();
+        }
+        function open(button: HTMLButtonElement): void {
+            if (activeButton === button && !bubble!.hidden) { close(true); return; }
+            if (activeButton) activeButton.setAttribute('aria-expanded', 'false');
+            activeButton = button;
+            button.setAttribute('aria-controls', 'tapTranslationBubble');
+            button.setAttribute('aria-expanded', 'true');
+            if (translationText) translationText.textContent = button.dataset.translation || '';
+            if (saveButton) {
+                saveButton.dataset.vocabId = button.dataset.vocabId || '';
+                saveButton.hidden = !saveButton.dataset.vocabId;
+                saveButton.disabled = false;
+                saveButton.textContent = '＋ Guardar';
+            }
+            bubble!.hidden = false;
+            bubble!.classList.remove('above');
+            position(button);
+        }
+        function position(button: HTMLButtonElement): void {
+            const rect = button.getBoundingClientRect();
+            const width = bubble!.getBoundingClientRect().width;
+            const height = bubble!.getBoundingClientRect().height;
+            const margin = 8;
+            let left = rect.left + rect.width / 2 - width / 2;
+            left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+            const viewportHeight = window.innerHeight;
+            const maxTop = Math.max(margin, viewportHeight - height - margin);
+            const belowTop = rect.bottom + 9;
+            const aboveTop = rect.top - height - 9;
+            let top: number;
+            bubble!.classList.remove('above');
+            if (belowTop + height <= viewportHeight - margin) {
+                top = belowTop;
+            } else if (aboveTop >= margin) {
+                top = aboveTop;
+                bubble!.classList.add('above');
+            } else if (viewportHeight - rect.bottom >= rect.top) {
+                top = Math.min(belowTop, maxTop);
+            } else {
+                top = Math.max(margin, Math.min(aboveTop, maxTop));
+                bubble!.classList.add('above');
+            }
+            bubble!.style.left = left + 'px';
+            bubble!.style.top = Math.max(margin, Math.min(top, maxTop)) + 'px';
+            const arrowLeft = Math.max(12, Math.min(width - 12, rect.left + rect.width / 2 - left));
+            bubble!.style.setProperty('--tap-arrow-left', arrowLeft + 'px');
+        }
+        if (saveButton) {
+            saveButton.addEventListener('click', async event => {
+                event.preventDefault();
+                event.stopPropagation();
+                const wordId = saveButton.dataset.vocabId;
+                if (!wordId || typeof SRSEngine === 'undefined') return;
+                saveButton.disabled = true;
+                try {
+                    const saved = await SRSEngine.markForReview(wordId);
+                    if (!saved) throw new Error('La palabra ya no está disponible en el vocabulario.');
+                    saveButton.textContent = '✓ Guardada';
+                    if (typeof App !== 'undefined' && typeof App.updateSrsView === 'function') await App.updateSrsView();
+                } catch (error) {
+                    console.error('No se pudo guardar la palabra para repasar:', error);
+                    saveButton.disabled = false;
+                    saveButton.textContent = 'Reintentar';
+                }
+            });
+        }
+        document.addEventListener('pointerdown', event => {
+            const target = event.target;
+            if (target && typeof target === 'object' && 'closest' in target && typeof (target as Element).closest === 'function' && (target as Element).closest('#actionArea') && !bubble.hidden) close();
+        }, true);
+        document.addEventListener('click', event => {
+            const target = event.target;
+            const word = target && typeof target === 'object' && 'closest' in target && typeof (target as Element).closest === 'function'
+                ? (target as Element).closest('.tap-translation-word') as HTMLButtonElement | null
+                : null;
+            if (word) {
+                event.preventDefault();
+                if (event.detail === 0 && activeButton === word && !bubble.hidden) return;
+                open(word);
+                return;
+            }
+            if (event.target === bubble) return;
+            if (!bubble.hidden && target && typeof target === 'object' && 'nodeType' in target && !bubble.contains(target as Node)) close();
+        });
+        window.addEventListener('keydown', event => {
+            const target = event.target;
+            const word = target && typeof target === 'object' && 'closest' in target && typeof (target as Element).closest === 'function'
+                ? (target as Element).closest('.tap-translation-word') as HTMLButtonElement | null
+                : null;
+            if (word && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                open(word);
+                return;
+            }
+            if (event.key === 'Escape' && !bubble.hidden) {
+                event.preventDefault();
+                close(true);
+            }
+        }, true);
+        window.addEventListener('resize', () => close());
+        window.addEventListener('scroll', () => {
+            if (bubble.hidden) return;
+            if (activeButton && document.activeElement === activeButton) {
+                position(activeButton);
+                return;
+            }
+            close();
+        }, true);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTapTranslationBubble, { once: true });
+    else initTapTranslationBubble();
+})();

@@ -341,7 +341,7 @@ fn due_before(a: std.json.Value, b: std.json.Value) -> bool {
     if a_saved != b_saved { return a_saved }
     let difficulty = number(js_or_zero(field(bv.clone(), "incorrect")), 0.0) -
         number(js_or_zero(field(av.clone(), "incorrect")), 0.0)
-    if difficulty != 0.0 { return difficulty > 0.0 }
+    if difficulty != 0.0 { return difficulty < 0.0 }
     let a_ef = field(av.clone(), "efactor")
     let b_ef = field(bv.clone(), "efactor")
     let a_effort = if a_ef is .Null { 2.5 } else { number(a_ef, 0.0 / 0.0) }

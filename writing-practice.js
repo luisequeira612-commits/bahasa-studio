@@ -1,12 +1,14 @@
 (function (root) {
     'use strict';
     const tasks = root.WritingPracticeTasks;
-    if (!Array.isArray(tasks)) throw new Error('WritingPracticeTasks must load before writing-practice.js.');
-
+    if (!Array.isArray(tasks))
+        throw new Error('WritingPracticeTasks must load before writing-practice.js.');
     function make(tag, text, className) {
         const node = document.createElement(tag);
-        if (text !== undefined) node.textContent = text;
-        if (className) node.className = className;
+        if (text !== undefined)
+            node.textContent = text;
+        if (className)
+            node.className = className;
         return node;
     }
     const WritingPractice = {
@@ -23,10 +25,12 @@
             document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
             const view = document.getElementById('view-' + viewId);
-            if (view) view.classList.add('active');
+            if (view)
+                view.classList.add('active');
             if (viewId === 'route') {
                 const courseButton = document.querySelector('.nav-btn');
-                if (courseButton) courseButton.classList.add('active');
+                if (courseButton)
+                    courseButton.classList.add('active');
             }
         },
         open() {
@@ -38,7 +42,8 @@
         },
         renderList() {
             const host = document.getElementById('writingPracticeContent');
-            if (!host) return;
+            if (!host)
+                return;
             host.replaceChildren();
             const availableTasks = this.getAvailableTasks();
             if (!availableTasks.length) {
@@ -62,7 +67,8 @@
         renderTask(taskId) {
             const task = this.getTask(taskId);
             const host = document.getElementById('writingPracticeContent');
-            if (!task || !host) return;
+            if (!task || !host)
+                return;
             host.replaceChildren();
             const back = make('button', 'Ver otras situaciones');
             back.type = 'button';
@@ -74,7 +80,7 @@
             const vocabularyHeading = task.vocabulary && task.vocabulary.length
                 ? make('h4', 'Vocabulario de apoyo') : null;
             const vocabularyList = task.vocabulary && task.vocabulary.length ? make('ul') : null;
-            if (vocabularyList) {
+            if (vocabularyList && task.vocabulary) {
                 vocabularyList.className = 'writing-vocabulary';
                 task.vocabulary.forEach(term => vocabularyList.appendChild(make('li', term)));
             }
@@ -130,8 +136,7 @@
             const example = make('section');
             example.hidden = true;
             example.className = 'card';
-            example.append(make('h4', 'Un ejemplo posible'), make('p', task.example),
-                make('p', 'Es solo una referencia, no una respuesta única ni una corrección de tu borrador. El contenido es orientativo y no ha sido validado por un hablante nativo.', 'text-muted'));
+            example.append(make('h4', 'Un ejemplo posible'), make('p', task.example), make('p', 'Es solo una referencia, no una respuesta única ni una corrección de tu borrador. El contenido es orientativo y no ha sido validado por un hablante nativo.', 'text-muted'));
             reveal.addEventListener('click', () => {
                 if (!textarea.value.trim()) {
                     status.textContent = 'Escribe primero un borrador; después podrás compararlo con el ejemplo.';
@@ -144,14 +149,16 @@
                     practiceRecorded = true;
                     try {
                         App.recordSkillSession('writing');
-                    } catch (error) {
+                    }
+                    catch (error) {
                         console.error('No se pudo registrar la práctica de escritura:', error);
                     }
                 }
             });
             const disclaimer = make('p', 'Sin nota, sin XP ni registro SRS. Solo se cuenta una sesión al comparar tu borrador con el ejemplo; el texto no se guarda ni se incluye en las copias de seguridad.', 'text-muted');
             host.append(back, levelLabel, heading, situation);
-            if (vocabularyHeading && vocabularyList) host.append(vocabularyHeading, vocabularyList);
+            if (vocabularyHeading && vocabularyList)
+                host.append(vocabularyHeading, vocabularyList);
             host.append(label, textarea, draftCount, checklistHeading, checklist, checklistStatus, note, reveal, status, example, disclaimer);
         }
     };

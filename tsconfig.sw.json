@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "allowJs": false,
+    "checkJs": false,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "WebWorker"
+    ],
+    "module": "none",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "build",
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": true,
+    "alwaysStrict": false,
+    "forceConsistentCasingInFileNames": true
+  },
+  "files": [
+    "src/service-worker.ts"
+  ]
+}

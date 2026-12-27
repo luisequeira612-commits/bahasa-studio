@@ -13,10 +13,6 @@
     "skipLibCheck": true
   },
   "files": [
-    "types/guardi.d.ts",
-    "curriculum-loader.js",
-    "service-worker.js",
-    "tap-translation.js",
-    "writing-practice.js"
+    "types/guardi.d.ts"
   ]
 }

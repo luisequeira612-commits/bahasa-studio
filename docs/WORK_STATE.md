@@ -268,3 +268,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - PR #1390 incorpora `study-dashboard-view.js` al chequeo de TypeScript mediante contratos JSDoc/declaraciones compartidas; no cambia el renderizado ni los datos del dashboard.
 - La comprobación incluye la API pública de la vista y el modelo opcional de racha, objetivo diario, XP, lecciones, repasos y habilidades.
 - La vista mantiene su implementación JavaScript; esta etapa verifica tipos sin convertir módulos ni modificar el comportamiento en runtime.
+
+## 2026-12-27 — Migración TypeScript de los 38 módulos de runtime en raíz
+
+- PR #1452 fusionada como `a800c230`: `language-manager.js`, `audio-engine.js` y `course-route-view.js` migrados a `src/*.ts`, artefactos compilados sincronizados, guard `Array.isArray(supportedLanguages)` restaurado en `src/adaptive-skill-utils.ts` y verificación de paridad ampliada en CI a todos los `.js` emitidos en `build/`.
+- Lote 10 (`typescript/final-root-modules-batch-10`): migra los 4 módulos raíz restantes (`curriculum-loader.js`, `service-worker.js`, `tap-translation.js` y `writing-practice.js`) a `src/*.ts` con `strict: true`.
+- `src/service-worker.ts` se compila con `tsconfig.sw.json` (`lib: ["ES2022", "WebWorker"]`, `strict: true`, `noEmitOnError: true`) para evitar conflictos con `DOM`.
+- `npm run typecheck` ahora ejecuta `tsc --project tsconfig.build.json --noEmit && tsc --project tsconfig.sw.json --noEmit`.
+- Los 223 archivos curriculares bajo `languages/` permanecen en JavaScript por alcance. Queda únicamente el bloque `<script>` inline dentro de `index.html` (~2.382 líneas) como lógica JS pendiente de extracción en una fase posterior si se aprueba.

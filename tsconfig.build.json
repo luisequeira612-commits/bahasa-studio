@@ -24,5 +24,8 @@
     "types/guardi.d.ts",
     "src/*.ts",
     "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/service-worker.ts"
   ]
 }

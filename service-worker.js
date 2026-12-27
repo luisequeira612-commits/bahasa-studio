@@ -1,46 +1,32 @@
-/// <reference lib="webworker" />
-
 importScripts('./language-manager.js');
-/** @type {ServiceWorkerGlobalScope} */
-const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-
+const worker = self;
 const CACHE_NAME = 'bahasa-studio-v3.8.190';
-// Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;
 const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;
 const AUDIO_LANGUAGES = new Set(LanguageManager.list().map(({ code }) => code));
+const ASSETS = [];
 function audioLanguageFromRequest(request) {
     const url = new URL(request.url);
-    if (url.origin !== self.location.origin) return null;
+    if (url.origin !== worker.location.origin)
+        return null;
     const match = /\/audio\/([a-z]{2}(?:-[A-Z]{2})?)\/[^/]+\.(?:mp3|opus)$/i.exec(url.pathname);
-    if (!match) return null;
+    if (!match)
+        return null;
     const requestedLanguage = match[1];
-    // URL matching is case-insensitive; resolve to the canonical catalog code
-    // so pt-BR always selects the same metadata path and cache namespace.
-    return [...AUDIO_LANGUAGES].find((language) =>
-        language.toLowerCase() === requestedLanguage.toLowerCase()
-    ) || null;
+    return [...AUDIO_LANGUAGES].find((language) => language.toLowerCase() === requestedLanguage.toLowerCase()) || null;
 }
-
 function audioCacheName(language) {
     return AUDIO_CACHE_NAME + '-' + language;
 }
-const ASSETS = [];
-
 const inFlightAudioFetches = new Map();
-
-function isAudioClipRequest(request) {
-    return audioLanguageFromRequest(request) !== null;
-}
-
 function withoutRangeHeader(request) {
-    if (!request.headers || !request.headers.has('range')) return request;
+    if (!request.headers || !request.headers.has('range'))
+        return request;
     const headers = new Headers(request.headers);
     headers.delete('range');
     return new Request(request, { headers });
 }
-
 function fetchAudioOnce(request) {
     const key = request.url;
     let pending = inFlightAudioFetches.get(key);
@@ -52,61 +38,64 @@ function fetchAudioOnce(request) {
     }
     return pending.then((response) => response.clone());
 }
-
 function parseByteRange(header, size) {
-    if (typeof header !== 'string') return { type: 'ignore' };
+    if (typeof header !== 'string')
+        return { type: 'ignore' };
     const match = /^bytes=(\d*)-(\d*)$/i.exec(header.trim());
-    if (!match || (!match[1] && !match[2])) return { type: 'ignore' };
-
-    if (size === 0) return { type: 'unsatisfiable' };
-
+    if (!match || (!match[1] && !match[2]))
+        return { type: 'ignore' };
+    if (size === 0)
+        return { type: 'unsatisfiable' };
     if (!match[1]) {
         const suffixLength = Number(match[2]);
-        if (!Number.isSafeInteger(suffixLength)) return { type: 'ignore' };
-        if (suffixLength === 0) return { type: 'unsatisfiable' };
+        if (!Number.isSafeInteger(suffixLength))
+            return { type: 'ignore' };
+        if (suffixLength === 0)
+            return { type: 'unsatisfiable' };
         return {
             type: 'range',
             start: Math.max(0, size - suffixLength),
             end: size - 1
         };
     }
-
     const start = Number(match[1]);
-    if (!Number.isSafeInteger(start)) return { type: 'ignore' };
-    if (start >= size) return { type: 'unsatisfiable' };
-
+    if (!Number.isSafeInteger(start))
+        return { type: 'ignore' };
+    if (start >= size)
+        return { type: 'unsatisfiable' };
     let end = size - 1;
     if (match[2]) {
         const requestedEnd = Number(match[2]);
-        if (!Number.isSafeInteger(requestedEnd)) return { type: 'ignore' };
-        if (requestedEnd < start) return { type: 'ignore' };
+        if (!Number.isSafeInteger(requestedEnd))
+            return { type: 'ignore' };
+        if (requestedEnd < start)
+            return { type: 'ignore' };
         end = Math.min(requestedEnd, size - 1);
     }
     return { type: 'range', start, end };
 }
-
 function rangeNotSatisfiable(size, contentType) {
     const headers = new Headers({
         'Accept-Ranges': 'bytes',
         'Content-Range': `bytes */${size}`,
         'Content-Length': '0'
     });
-    if (contentType) headers.set('Content-Type', contentType);
+    if (contentType)
+        headers.set('Content-Type', contentType);
     return new Response(null, { status: 416, statusText: 'Range Not Satisfiable', headers });
 }
-
 async function createRangeResponse(response, rangeHeader, request) {
-    if (!rangeHeader || !response || response.status !== 200) return response;
+    if (!rangeHeader || !response || response.status !== 200)
+        return response;
     const bytes = await response.clone().arrayBuffer();
     const parsed = parseByteRange(rangeHeader, bytes.byteLength);
-    if (parsed.type === 'ignore') return response;
+    if (parsed.type === 'ignore')
+        return response;
     const contentType = audioContentType(request);
-    if (parsed.type === 'unsatisfiable') return rangeNotSatisfiable(bytes.byteLength, contentType);
-
+    if (parsed.type === 'unsatisfiable')
+        return rangeNotSatisfiable(bytes.byteLength, contentType);
     const partial = bytes.slice(parsed.start, parsed.end + 1);
     const headers = new Headers(response.headers);
-    // Fetch exposes decoded bytes; don't forward encoding/length metadata for the
-    // complete response into a newly constructed partial response.
     headers.delete('Content-Encoding');
     headers.delete('Content-Length');
     headers.delete('Content-Range');
@@ -117,9 +106,7 @@ async function createRangeResponse(response, rangeHeader, request) {
     headers.set('Content-Length', String(partial.byteLength));
     return new Response(partial, { status: 206, statusText: 'Partial Content', headers });
 }
-
-const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', self.location.href).href);
-
+const audioMetadataRequest = (language) => new Request(new URL('./audio/' + language + '/metadata.json', worker.location.href).href);
 async function trimCache(cache, maxEntries) {
     try {
         const requests = await cache.keys();
@@ -127,36 +114,39 @@ async function trimCache(cache, maxEntries) {
         for (let index = 0; index < excess; index++) {
             await cache.delete(requests[index]);
         }
-    } catch (_) {
-        // Cache trimming is best-effort and must not block online playback.
+    }
+    catch {
     }
 }
-
 async function putBoundedCache(cache, request, response, maxEntries) {
-    let previous = null;
+    let previous;
     try {
-        if (typeof cache.match === 'function') previous = await cache.match(request);
-    } catch (_) {
-        // A missing previous entry is fine; the network response can still be cached.
+        if (typeof cache.match === 'function')
+            previous = await cache.match(request);
+    }
+    catch {
     }
     try {
-        // Delete before put so a refreshed resource moves to the newest position.
         if (typeof cache.delete === 'function') {
-            try { await cache.delete(request); } catch (_) {}
+            try {
+                await cache.delete(request);
+            }
+            catch { }
         }
         await cache.put(request, response.clone());
         await trimCache(cache, maxEntries);
         return true;
-    } catch (_) {
-        // Restore the previous response when replacing it fails (for example, quota).
+    }
+    catch {
         if (previous) {
-            try { await cache.put(request, previous.clone()); } catch (_) {}
+            try {
+                await cache.put(request, previous.clone());
+            }
+            catch { }
         }
-        // Cache failure must never break online playback.
         return false;
     }
 }
-
 async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true) {
     try {
         const request = audioMetadataRequest(language);
@@ -166,48 +156,49 @@ async function readAudioHashes(cache, language = 'pt-BR', fetchIfMissing = true)
             response = await fetch(request, { cache: 'no-cache' });
             fetched = true;
         }
-        if (!response || response.status !== 200) return null;
+        if (!response || response.status !== 200)
+            return null;
         const metadata = await response.clone().json();
         const hashes = metadata && metadata.audio_hashes;
-        if (!hashes || typeof hashes !== 'object' || !Object.keys(hashes).length) return null;
+        if (!hashes || typeof hashes !== 'object' || !Object.keys(hashes).length)
+            return null;
         if (fetched) {
             try {
                 await putBoundedCache(cache, request, response, MAX_APP_CACHE_ENTRIES);
-            } catch (_) {
-                // Playback must continue even if the metadata cache is full.
+            }
+            catch {
             }
         }
         return hashes;
-    } catch (_) {
+    }
+    catch {
         return null;
     }
 }
-
 function isValidAudioHash(value) {
     return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value);
 }
-
 async function sha256Hex(bytes) {
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
-
 function audioClipIdFromRequest(request) {
     const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
     return match ? match[1].toLowerCase() : null;
 }
-
 function audioContentType(request) {
     return new URL(request.url).pathname.toLowerCase().endsWith('.opus')
         ? 'audio/ogg; codecs=opus'
         : 'audio/mpeg';
 }
-
 async function normalizeAudioResponse(response, request) {
-    if (!response || response.status !== 200) return response;
-    const headers = Object.fromEntries(
-        Array.from(response.headers.entries()).filter(([key]) => key.toLowerCase() !== 'content-type')
-    );
+    if (!response || response.status !== 200)
+        return response;
+    const headers = {};
+    response.headers.forEach((value, key) => {
+        if (key.toLowerCase() !== 'content-type')
+            headers[key] = value;
+    });
     headers['Content-Type'] = audioContentType(request);
     return new Response(response.clone().body, {
         status: response.status,
@@ -215,51 +206,49 @@ async function normalizeAudioResponse(response, request) {
         headers
     });
 }
-
 async function hasValidAudioHash(response, expectedHash) {
-    if (!response || response.status !== 200 || !isValidAudioHash(expectedHash)) return false;
+    if (!response || response.status !== 200 || !isValidAudioHash(expectedHash))
+        return false;
     try {
         const bytes = await response.clone().arrayBuffer();
         return bytes.byteLength > 0 && await sha256Hex(bytes) === expectedHash.toLowerCase();
-    } catch (_) {
+    }
+    catch {
         return false;
     }
 }
-
 async function migrateLegacyAudioCache() {
     let migrationComplete = true;
     let appCache;
     let legacyNames;
     const hashesByLanguage = new Map();
     const audioCaches = new Map();
-
     try {
         appCache = await caches.open(CACHE_NAME);
         const keys = await caches.keys();
         legacyNames = keys.filter((name) => name.startsWith('bahasa-studio-') && name !== CACHE_NAME);
         for (const language of AUDIO_LANGUAGES) {
             const name = audioCacheName(language);
-            if (!keys.includes(name)) continue;
+            if (!keys.includes(name))
+                continue;
             const audioCache = await caches.open(name);
             audioCaches.set(language, audioCache);
             hashesByLanguage.set(language, await readAudioHashes(appCache, language, false));
         }
-    } catch (_) {
+    }
+    catch {
         return false;
     }
-
-    // Validate every existing language cache against the matching language inventory.
     for (const [language, audioCache] of audioCaches) {
         const currentHashes = hashesByLanguage.get(language);
         if (!currentHashes) {
-            // If the current cache already contains audio, keep legacy sources until
-            // an inventory is available to verify (and, if needed, replace) those bytes.
             try {
                 const unverifiedRequests = await audioCache.keys();
                 if (unverifiedRequests.some((request) => audioLanguageFromRequest(request) === language)) {
                     migrationComplete = false;
                 }
-            } catch (_) {
+            }
+            catch {
                 return false;
             }
             continue;
@@ -268,12 +257,14 @@ async function migrateLegacyAudioCache() {
         let cacheFullyVerified = true;
         try {
             cachedRequests = await audioCache.keys();
-        } catch (_) {
+        }
+        catch {
             return false;
         }
         for (const request of cachedRequests) {
             const requestLanguage = audioLanguageFromRequest(request);
-            if (requestLanguage !== language) continue;
+            if (requestLanguage !== language)
+                continue;
             const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
             if (!match) {
                 cacheFullyVerified = false;
@@ -288,8 +279,6 @@ async function migrateLegacyAudioCache() {
                     continue;
                 }
                 if (!isValidAudioHash(expectedHash)) {
-                    // Missing or malformed fingerprints are unavailable evidence, not proof
-                    // that cached bytes are corrupt. Preserve the bytes and legacy sources.
                     migrationComplete = false;
                     cacheFullyVerified = false;
                     continue;
@@ -298,28 +287,30 @@ async function migrateLegacyAudioCache() {
                 if (!bytes.byteLength || await sha256Hex(bytes) !== expectedHash.toLowerCase()) {
                     await audioCache.delete(request);
                 }
-            } catch (_) {
+            }
+            catch {
                 migrationComplete = false;
                 cacheFullyVerified = false;
             }
         }
-        if (cacheFullyVerified) await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
+        if (cacheFullyVerified)
+            await trimCache(audioCache, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE);
     }
-
     for (const name of legacyNames) {
         let source;
         let requests;
         try {
             source = await caches.open(name);
             requests = await source.keys();
-        } catch (_) {
+        }
+        catch {
             migrationComplete = false;
             continue;
         }
-
         for (const request of requests) {
             const language = audioLanguageFromRequest(request);
-            if (!language) continue;
+            if (!language)
+                continue;
             try {
                 let audioCache = audioCaches.get(language);
                 if (!audioCache) {
@@ -327,94 +318,84 @@ async function migrateLegacyAudioCache() {
                     audioCaches.set(language, audioCache);
                     hashesByLanguage.set(language, await readAudioHashes(appCache, language, false));
                 }
-                if (await audioCache.match(request)) continue;
+                if (await audioCache.match(request))
+                    continue;
                 const response = await source.match(request);
-                if (!response || response.status !== 200) continue;
+                if (!response || response.status !== 200)
+                    continue;
                 const bytes = await response.clone().arrayBuffer();
-                if (!bytes.byteLength) continue;
-
+                if (!bytes.byteLength)
+                    continue;
                 const currentHashes = hashesByLanguage.get(language);
                 if (!currentHashes) {
-                    // Without the matching inventory, do not move an unverified clip
-                    // or delete the only legacy copy during cache cleanup.
                     migrationComplete = false;
                     continue;
                 }
                 const match = new URL(request.url).pathname.match(/\/audio\/[a-z]{2}(?:-[A-Z]{2})?\/([a-f0-9]{12})\.(?:mp3|opus)$/i);
                 const expectedHash = match ? currentHashes[match[1].toLowerCase()] : null;
                 if (!isValidAudioHash(expectedHash)) {
-                    // Missing or malformed fingerprints cannot verify the legacy copy.
-                    // Keep the source cache until a valid inventory is available.
                     migrationComplete = false;
                     continue;
                 }
-                if (await sha256Hex(bytes) !== expectedHash.toLowerCase()) continue;
+                if (await sha256Hex(bytes) !== expectedHash.toLowerCase())
+                    continue;
                 if (!await putBoundedCache(audioCache, request, response, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE)) {
                     migrationComplete = false;
                 }
-            } catch (_) {
-                // Keep every legacy cache if any eligible audio entry could not be copied.
+            }
+            catch {
                 migrationComplete = false;
             }
         }
     }
-
-    if (!migrationComplete) return false;
-
-    // Delete old app caches only after eligible audio clips have been copied.
+    if (!migrationComplete)
+        return false;
     for (const name of legacyNames) {
         try {
             await caches.delete(name);
-        } catch (_) {
-            // A failed delete is harmless; the next activation retries it.
+        }
+        catch {
         }
     }
     return true;
 }
-
-// No install-time prefetch: same-origin assets enter the cache only when requested.
-self.addEventListener('install', () => {
-    self.skipWaiting();
+worker.addEventListener('install', () => {
+    worker.skipWaiting();
 });
-
-self.addEventListener('activate', (e) => {
+worker.addEventListener('activate', (e) => {
     e.waitUntil((async () => {
         try {
             await migrateLegacyAudioCache();
-        } catch (_) {
-            // Activation must remain available even if storage migration fails.
         }
-        // Remove only per-language audio caches whose language is no longer supported.
-        // Keep every retained language cache intact while pruning unsupported caches.
+        catch {
+        }
         try {
             const audioCachePrefix = AUDIO_CACHE_NAME + '-';
             const cacheNames = await caches.keys();
             for (const name of cacheNames) {
-                if (!name.startsWith(audioCachePrefix)) continue;
+                if (!name.startsWith(audioCachePrefix))
+                    continue;
                 const language = name.slice(audioCachePrefix.length);
-                if (!AUDIO_LANGUAGES.has(/** @type {GuardiLanguageCode} */ (language))) await caches.delete(name);
+                if (!AUDIO_LANGUAGES.has(language))
+                    await caches.delete(name);
             }
-            // Start the new voice library without reusing old unnamespaced Piper caches.
             await caches.delete(AUDIO_CACHE_NAME);
             await caches.delete('guardi-audio-v1');
-        } catch (_) {
-            // Retry cleanup on the next activation.
         }
-        await self.clients.claim();
+        catch {
+        }
+        await worker.clients.claim();
     })());
 });
-
-// Stale-while-revalidate. MP3 and Ogg Opus use persistent caches and byte ranges.
-self.addEventListener('fetch', (e) => {
+worker.addEventListener('fetch', (e) => {
     const req = e.request;
     const requestUrl = new URL(req.url);
-    if (req.method !== 'GET' || requestUrl.origin !== self.location.origin) return;
-    // Temporary voice-comparison media is online-only and must never enter the app's offline cache.
+    if (req.method !== 'GET' || requestUrl.origin !== worker.location.origin)
+        return;
     if (/\/audio-samples\/multilingual(?:\/|$)/.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
         return;
     }
-    // Curriculum blocks are online-only and must never enter the app's opportunistic cache.
     if (/\/languages\/[^/]+\/curriculum\//.test(requestUrl.pathname)) {
         e.respondWith(fetch(req, { cache: 'no-store' }));
         return;
@@ -424,119 +405,123 @@ self.addEventListener('fetch', (e) => {
     const targetCacheName = audioRequest ? audioCacheName(audioLanguage) : CACHE_NAME;
     const cacheRequest = audioRequest ? withoutRangeHeader(req) : req;
     const rangeHeader = audioRequest ? req.headers.get('range') : null;
-
-    /** @type {(value?: void | PromiseLike<void>) => void} */
-    let finishCacheUpdate = () => {};
+    let finishCacheUpdate = () => { };
     const cacheUpdateLifetime = new Promise((resolve) => {
         finishCacheUpdate = resolve;
     });
     try {
         e.waitUntil(cacheUpdateLifetime);
-    } catch (_) {
+    }
+    catch {
         finishCacheUpdate();
     }
-
-    e.respondWith(
-        caches.open(targetCacheName).then(async (cache) => {
-            let expectedHash = null;
-            if (audioRequest) {
-                const clipId = audioClipIdFromRequest(cacheRequest);
-                try {
-                    const appCache = await caches.open(CACHE_NAME);
-                    const hashes = await readAudioHashes(appCache, audioLanguage);
-                    expectedHash = clipId && hashes ? hashes[clipId] : null;
-                } catch (_) {
-                    // Playback may continue online, but audio without an inventory
-                    // fingerprint must never be trusted or persisted as offline-ready.
-                }
+    e.respondWith(caches.open(targetCacheName).then(async (cache) => {
+        let expectedHash = null;
+        if (audioRequest) {
+            const clipId = audioClipIdFromRequest(cacheRequest);
+            try {
+                const appCache = await caches.open(CACHE_NAME);
+                const hashes = await readAudioHashes(appCache, audioLanguage);
+                expectedHash = clipId && hashes ? hashes[clipId] : null;
             }
-
-            let cached = await cache.match(cacheRequest);
-            if (cached && audioRequest) {
-                if (await hasValidAudioHash(cached, expectedHash)) {
-                    // A cache hit is trusted only when its bytes match the active inventory.
-                    cached = await normalizeAudioResponse(cached, cacheRequest);
-                } else {
-                    if (isValidAudioHash(expectedHash)) {
-                        try { await cache.delete(cacheRequest); } catch (_) {}
-                    }
-                    cached = null;
-                }
+            catch {
             }
-
-            if (!cached && audioRequest) {
-                try {
-                    const keys = await caches.keys();
-                    for (const name of keys) {
-                        if (!name.startsWith('bahasa-studio-') || name === CACHE_NAME) continue;
-                        const legacy = await caches.open(name);
-                        const candidate = await legacy.match(cacheRequest);
-                        if (candidate && await hasValidAudioHash(candidate, expectedHash)) {
-                            cached = await normalizeAudioResponse(candidate, cacheRequest);
-                            break;
-                        }
-                    }
-                } catch (_) {
-                    // Continue to network if legacy lookup is unavailable.
-                }
+        }
+        let cached = await cache.match(cacheRequest);
+        if (cached && audioRequest) {
+            if (await hasValidAudioHash(cached, expectedHash)) {
+                cached = await normalizeAudioResponse(cached, cacheRequest);
             }
-
-            const fetchFresh = audioRequest
-                ? fetchAudioOnce(cacheRequest)
-                : fetch(cacheRequest, { cache: 'no-cache' });
-            const network = fetchFresh.then(async (res) => {
-                if (audioRequest) {
-                    res = await normalizeAudioResponse(res, cacheRequest);
-                    if (res && res.status === 200 && isValidAudioHash(expectedHash)) {
-                        const verified = await hasValidAudioHash(res, expectedHash);
-                        if (!verified) {
-                            finishCacheUpdate();
-                            return null;
-                        }
-                        try {
-                            Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE))
-                                .finally(finishCacheUpdate);
-                        } catch (_) {
-                            finishCacheUpdate();
-                        }
-                    } else if (res && res.status === 200) {
-                        // Missing or malformed inventory/hash: allow online playback,
-                        // but do not trust or persist the clip as available offline.
-                        finishCacheUpdate();
-                    } else {
-                        finishCacheUpdate();
-                    }
-                } else if (res && res.status === 200) {
+            else {
+                if (isValidAudioHash(expectedHash)) {
                     try {
-                        Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_APP_CACHE_ENTRIES))
+                        await cache.delete(cacheRequest);
+                    }
+                    catch { }
+                }
+                cached = null;
+            }
+        }
+        if (!cached && audioRequest) {
+            try {
+                const keys = await caches.keys();
+                for (const name of keys) {
+                    if (!name.startsWith('bahasa-studio-') || name === CACHE_NAME)
+                        continue;
+                    const legacy = await caches.open(name);
+                    const candidate = await legacy.match(cacheRequest);
+                    if (candidate && await hasValidAudioHash(candidate, expectedHash)) {
+                        cached = await normalizeAudioResponse(candidate, cacheRequest);
+                        break;
+                    }
+                }
+            }
+            catch {
+            }
+        }
+        const fetchFresh = audioRequest
+            ? fetchAudioOnce(cacheRequest)
+            : fetch(cacheRequest, { cache: 'no-cache' });
+        const network = fetchFresh.then(async (res) => {
+            if (audioRequest) {
+                res = await normalizeAudioResponse(res, cacheRequest);
+                if (res && res.status === 200 && isValidAudioHash(expectedHash)) {
+                    const verified = await hasValidAudioHash(res, expectedHash);
+                    if (!verified) {
+                        finishCacheUpdate();
+                        return null;
+                    }
+                    try {
+                        Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE))
                             .finally(finishCacheUpdate);
-                    } catch (_) {
+                    }
+                    catch {
                         finishCacheUpdate();
                     }
-                } else {
+                }
+                else if (res && res.status === 200) {
                     finishCacheUpdate();
                 }
-                return res;
-            }).catch(() => {
+                else {
+                    finishCacheUpdate();
+                }
+            }
+            else if (res && res.status === 200) {
+                try {
+                    Promise.resolve(putBoundedCache(cache, cacheRequest, res, MAX_APP_CACHE_ENTRIES))
+                        .finally(finishCacheUpdate);
+                }
+                catch {
+                    finishCacheUpdate();
+                }
+            }
+            else {
                 finishCacheUpdate();
-                return null;
-            });
-
-            if (cached) {
-                if (rangeHeader) return createRangeResponse(cached, rangeHeader, cacheRequest);
-                return cached;
             }
-
-            const res = await network;
-            if (res) {
-                if (rangeHeader) return createRangeResponse(res, rangeHeader, cacheRequest);
-                return res;
-            }
-            if (req.mode === 'navigate') return cache.match('./index.html');
-            return Response.error();
-        }).catch((error) => {
+            return res;
+        }).catch(() => {
             finishCacheUpdate();
-            throw error;
-        })
-    );
+            return null;
+        });
+        if (cached) {
+            if (rangeHeader)
+                return createRangeResponse(cached, rangeHeader, cacheRequest);
+            return cached;
+        }
+        const res = await network;
+        if (res) {
+            if (rangeHeader)
+                return createRangeResponse(res, rangeHeader, cacheRequest);
+            return res;
+        }
+        if (req.mode === 'navigate') {
+            const shell = await cache.match('./index.html');
+            if (shell)
+                return shell;
+        }
+        return Response.error();
+    }).catch((error) => {
+        finishCacheUpdate();
+        throw error;
+    }));
 });

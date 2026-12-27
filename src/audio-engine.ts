@@ -37,7 +37,7 @@ window.AudioEngine = {
         if (![0.5, 0.7, 0.85, 1].includes(rate)) return false;
         this.rate = rate;
         ['audioPlaybackRate', 'lessonAudioPlaybackRate'].forEach(id => {
-            const control = /** @type {HTMLInputElement | null} */ (document.getElementById(id));
+            const control = document.getElementById(id) as HTMLInputElement | null;
             if (control) control.value = String(rate);
         });
         if (this.currentAudio) this.currentAudio.playbackRate = rate;
@@ -48,7 +48,7 @@ window.AudioEngine = {
         return true;
     },
     renderVoiceOptions() {
-        const select = /** @type {HTMLSelectElement | null} */ (document.getElementById('audioVoiceSelect'));
+        const select = document.getElementById('audioVoiceSelect') as HTMLSelectElement | null;
         if (!select) return;
         select.replaceChildren();
         const automatic = document.createElement('option');
@@ -68,7 +68,7 @@ window.AudioEngine = {
         select.value = available ? this.voicePreference : 'auto';
     },
     updateVoiceStatus() {
-        const status = document.getElementById('audioVoiceStatus');
+        const status = document.getElementById('audioVoiceStatus') as HTMLElement | null;
         if (!status) return;
         const language = this.getLanguageConfig();
         const voices = this.getActiveLanguageVoices();
@@ -169,10 +169,10 @@ window.AudioEngine = {
         const voice = this.selectedVoice || this.activeLanguageVoice;
         this.synth.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = voice && this.matchesActiveLanguage(voice) ? voice.lang : (language.locale || 'pt-BR');
+        utter.lang = voice && this.matchesActiveLanguage(voice) ? (voice.lang || language.locale || 'pt-BR') : (language.locale || 'pt-BR');
         if (voice && this.matchesActiveLanguage(voice)) {
             // A Portuguese (pt-PT) device voice is also a valid fallback for pt-BR.
-            utter.voice = /** @type {SpeechSynthesisVoice} */ (voice);
+            utter.voice = voice as unknown as SpeechSynthesisVoice;
         }
         utter.rate = this.rate;
         this.synth.speak(utter);

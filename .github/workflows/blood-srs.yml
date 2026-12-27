@@ -1,0 +1,70 @@
+name: Blood SRS experiment
+
+on:
+  push:
+    branches: [experiment/blood-srs]
+    paths:
+      - "experiments/blood-srs/**"
+      - ".github/workflows/blood-srs.yml"
+  pull_request:
+    paths:
+      - "experiments/blood-srs/**"
+      - ".github/workflows/blood-srs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blood-wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Blood WebAssembly linker prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+
+      - name: Install pinned Blood v0.0.25
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/blood-0.0.25-linux-x86_64.tar.gz"
+          curl -fsSL "https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz" -o "$archive"
+          echo "0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84  $archive" | sha256sum -c -
+          mkdir -p "$HOME/.local/blood"
+          tar -xzf "$archive" -C "$HOME/.local/blood"
+          echo "$HOME/.local/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_CC=$(command -v clang)" >> "$GITHUB_ENV"
+          echo "BLOOD_WASM_LD=$(command -v wasm-ld)" >> "$GITHUB_ENV"
+
+      - name: Verify pinned compiler and linker
+        run: |
+          blood --version
+          clang --version
+          wasm-ld --version
+
+      - name: Check and test Blood source
+        working-directory: experiments/blood-srs
+        run: |
+          blood check
+          blood test
+
+      - name: Build WebAssembly module
+        working-directory: experiments/blood-srs
+        run: |
+          mkdir -p out
+          blood build srs.main --target wasm32-unknown-unknown --emit cdylib -o out/srs.wasm
+          test -s out/srs.wasm
+          file out/srs.wasm
+
+      - name: Upload experimental WebAssembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardi-blood-srs-wasm
+          path: experiments/blood-srs/out/srs.wasm
+          if-no-files-found: error
+          retention-days: 14

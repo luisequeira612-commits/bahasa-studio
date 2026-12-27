@@ -342,7 +342,11 @@ mod tests {
                 ExerciseEvaluation::Incorrect => "incorrect",
                 ExerciseEvaluation::Unsupported => "unsupported",
             };
-            assert_eq!(actual, fixture["expected"].as_str().unwrap(), "fixture {id}");
+            assert_eq!(
+                actual,
+                fixture["expected"].as_str().unwrap(),
+                "fixture {id}"
+            );
         }
     }
 }

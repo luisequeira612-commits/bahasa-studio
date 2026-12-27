@@ -30,20 +30,20 @@ var DB: GuardiDatabaseApi = {
     version: 1,
     db: null,
     activeLanguage: 'pt-BR',
-    setActiveLanguage(code: string) {
+    setActiveLanguage(this: GuardiDatabaseApi, code: string) {
         if (!LanguageManager.isSupported(code)) throw new Error('Código de idioma no soportado.');
         this.activeLanguage = code;
     },
-    scopedKey(store: string, key: unknown, language = this.activeLanguage) {
+    scopedKey(this: GuardiDatabaseApi, store: string, key: unknown, language = this.activeLanguage) {
         return window.ProgressNamespace.storageKey(store, key, language);
     },
-    belongsToLanguage(store: string, key: unknown, language = this.activeLanguage) {
-        return ProgressNamespace.belongsToLanguage(store, key, language);
+    belongsToLanguage(this: GuardiDatabaseApi, store: string, key: unknown, language = this.activeLanguage) {
+        return window.ProgressNamespace.belongsToLanguage(store, key, language);
     },
-    logicalKey(store: string, key: unknown, language = this.activeLanguage) {
-        return ProgressNamespace.logicalKey(store, key, language);
+    logicalKey(this: GuardiDatabaseApi, store: string, key: unknown, language = this.activeLanguage) {
+        return window.ProgressNamespace.logicalKey(store, key, language);
     },
-    init() {
+    init(this: GuardiDatabaseApi) {
         return new Promise<void>((resolve, reject) => {
             const req = indexedDB.open(this.dbName, this.version);
             req.onupgradeneeded = () => {
@@ -56,7 +56,7 @@ var DB: GuardiDatabaseApi = {
             req.onerror = (event) => reject(event);
         });
     },
-    async get(store: string, key: unknown) {
+    async get(this: GuardiDatabaseApi, store: string, key: unknown) {
         return new Promise<unknown>((resolve) => {
             const tx = this.db!.transaction(store, 'readonly');
             const req = tx.objectStore(store).get(this.scopedKey(store, key));
@@ -64,10 +64,10 @@ var DB: GuardiDatabaseApi = {
             req.onerror = () => resolve(null);
         });
     },
-    async set(store: string, key: unknown, val: unknown) {
+    async set(this: GuardiDatabaseApi, store: string, key: unknown, val: unknown) {
         return this.setMany(store, [{ key, val }]);
     },
-    async setMany(store: string, entries: readonly { key: unknown; val: unknown }[]) {
+    async setMany(this: GuardiDatabaseApi, store: string, entries: readonly { key: unknown; val: unknown }[]) {
         return new Promise<void>((resolve, reject) => {
             const tx = this.db!.transaction(store, 'readwrite');
             const objectStore = tx.objectStore(store);
@@ -80,7 +80,7 @@ var DB: GuardiDatabaseApi = {
             tx.onabort = () => reject(tx.error || new Error('La transacción de guardado fue cancelada.'));
         });
     },
-    async delete(store: string, key: unknown) {
+    async delete(this: GuardiDatabaseApi, store: string, key: unknown) {
         return new Promise<void>((resolve, reject) => {
             const tx = this.db!.transaction(store, 'readwrite');
             tx.objectStore(store).delete(this.scopedKey(store, key));
@@ -89,18 +89,18 @@ var DB: GuardiDatabaseApi = {
             tx.onabort = () => reject(tx.error || new Error('Se canceló la eliminación.'));
         });
     },
-    async getAll(store: string) {
-        return new Promise<GuardiDatabaseRecord[]>((resolve, reject) => {
+    async getAll(this: GuardiDatabaseApi, store: string) {
+        return new Promise<GuardiSrsDueItem[]>((resolve, reject) => {
             const tx = this.db!.transaction(store, 'readonly');
             const req = tx.objectStore(store).getAll();
             req.onsuccess = () => {
                 const records = req.result || [];
-                resolve(ProgressNamespace.filterRecords(store, records, this.activeLanguage) as GuardiSrsDueItem[]);
+                resolve(window.ProgressNamespace.filterRecords(store, records, this.activeLanguage) as GuardiSrsDueItem[]);
             };
             req.onerror = () => reject(req.error || new Error('No se pudieron leer los datos.'));
         });
     },
-    async replaceBackupData(data: GuardiBackupDatabaseData) {
+    async replaceBackupData(this: GuardiDatabaseApi, data: GuardiBackupDatabaseData) {
         return new Promise<void>((resolve, reject) => {
             const tx = this.db!.transaction(['srs', 'settings'], 'readwrite');
             const srsStore = tx.objectStore('srs');

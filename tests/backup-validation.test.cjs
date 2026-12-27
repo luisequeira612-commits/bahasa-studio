@@ -8,6 +8,7 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const database = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
 
 function loadValidator() {
     const match = html.match(/validateBackup\(parsed\) \{([\s\S]*?)\n\s{12}\},\n\s{12}importProgress\(e\)/);
@@ -78,13 +79,13 @@ test('storage persistence request and accessible status are already wired into s
 });
 
 test('backup replacement remains a single IndexedDB v1 transaction', () => {
-    assert.match(html, /version:\s*1/);
-    assert.match(html, /transaction\(\['srs', 'settings'\], 'readwrite'\)/);
-    assert.match(html, /srsStore\.openCursor\(\)/);
-    assert.match(html, /this\.scopedKey\('srs', item\.key, language\)/);
-    assert.match(html, /ProgressNamespace\.filterRecords\(store, records, this\.activeLanguage\)/);
+    assert.match(database, /version:\s*1/);
+    assert.match(database, /transaction\(\['srs', 'settings'\], 'readwrite'\)/);
+    assert.match(database, /srsStore\.openCursor\(\)/);
+    assert.match(database, /this\.scopedKey\('srs', item\.key, language\)/);
+    assert.match(database, /ProgressNamespace\.filterRecords\(store, records, this\.activeLanguage\)/);
     assert.match(html, /LanguageManager\.init\(/);
-    assert.match(html, /tx\.oncomplete/);
+    assert.match(database, /tx\.oncomplete/);
     assert.match(html, /await LanguageManager\.setActiveLanguage\(backup\.language, \{ persist: false \}\)/,
         'after the backup transaction commits, synchronize in-memory language state without a second IndexedDB write');
 });

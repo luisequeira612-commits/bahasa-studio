@@ -65,17 +65,20 @@ jobs:
         working-directory: experiments/blood-srs
         run: |
           mkdir -p out
-          blood build srs.main --target wasm32-unknown-unknown --emit cdylib -o out/srs.wasm
+          blood build srs.main --target wasm32-unknown-unknown --emit cdylib --opt 3 -o out/srs.wasm
           test -s out/srs.wasm
           file out/srs.wasm
 
       - name: Compare Blood WebAssembly with the original JavaScript SRS
         run: node --test experiments/blood-srs/tests/parity.test.cjs
 
-      - name: Upload experimental WebAssembly
+      - name: Benchmark JavaScript and Blood SRS
+        run: node --expose-gc experiments/blood-srs/benchmarks/bench.cjs experiments/blood-srs/benchmarks/results.json | tee "$RUNNER_TEMP/blood-srs-benchmark.json"
+
+      - name: Upload experimental WebAssembly and benchmark results
         uses: actions/upload-artifact@v4
         with:
-          name: guardi-blood-srs-wasm
-          path: experiments/blood-srs/out/srs.wasm
+          name: guardi-blood-srs-experiment
+          path: |\n            experiments/blood-srs/out/srs.wasm\n            experiments/blood-srs/benchmarks/results.json
           if-no-files-found: error
           retention-days: 14

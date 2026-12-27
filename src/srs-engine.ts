@@ -107,15 +107,15 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 if (quality >= 3) {
                     if (item.repetition === 0) item.interval = 1;
                     else if (item.repetition === 1) item.interval = 6;
-                    else item.interval = Math.max(1, Math.round(item.interval * item.efactor));
-                    item.repetition += 1;
+                    else item.interval = Math.max(1, Math.round(item.interval! * item.efactor!));
+                    item.repetition = item.repetition! + 1;
                 } else {
                     item.repetition = 0;
                     item.interval = 1;
                 }
 
-                item.efactor = item.efactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-                if (item.efactor < 1.3) item.efactor = 1.3;
+                item.efactor = item.efactor! + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+                if (item.efactor! < 1.3) item.efactor = 1.3;
                 item.nextReview = Date.now() + (item.interval * 86400000);
                 await this.saveAttemptForDuplicateWords(wordId, item);
             },

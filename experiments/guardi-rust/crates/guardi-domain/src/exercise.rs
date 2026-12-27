@@ -69,7 +69,7 @@ impl CurriculumExercise {
                     && item
                         .get("status")
                         .and_then(Value::as_str)
-                        .map_or(true, |status| status == "approved")
+                        .is_none_or(|status| status == "approved")
                 {
                     answers.push(item["text"].as_str().unwrap_or_default().to_owned());
                 }

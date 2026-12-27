@@ -74,9 +74,15 @@ mod tests {
 
         let exercise: CurriculumExercise =
             serde_json::from_str(source).expect("authored optional fields should deserialize");
-        assert_eq!(exercise.field("answer"), Some(&Value::String("Guten Tag".into())));
         assert_eq!(
-            exercise.field("acceptedAnswers").and_then(Value::as_array).map(Vec::len),
+            exercise.field("answer"),
+            Some(&Value::String("Guten Tag".into()))
+        );
+        assert_eq!(
+            exercise
+                .field("acceptedAnswers")
+                .and_then(Value::as_array)
+                .map(Vec::len),
             Some(2)
         );
         assert!(exercise.field("metadata").is_some());

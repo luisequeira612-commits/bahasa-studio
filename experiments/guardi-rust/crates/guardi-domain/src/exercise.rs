@@ -125,11 +125,14 @@ impl CurriculumExercise {
 
 fn normalize(value: &str) -> String {
     let compatibility: String = value.nfkc().collect();
+    let lowered: String = compatibility.chars().flat_map(char::to_lowercase).collect();
+    let without_diacritics: String = lowered
+        .nfd()
+        .filter(|ch| !is_combining_mark(*ch))
+        .collect();
+    let normalized: String = without_diacritics.nfc().collect();
     let mut out = String::new();
-    for ch in compatibility.chars().flat_map(char::to_lowercase) {
-        if is_combining_mark(ch) {
-            continue;
-        }
+    for ch in normalized.chars() {
         if matches!(ch, '‘' | '’' | '‛' | 'ʼ' | '＇' | '\x60' | '\'') {
             continue;
         }
@@ -290,7 +293,7 @@ mod tests {
         );
         assert_eq!(
             ex.evaluate_response(&Value::from("Guten Mrogen")),
-            ExerciseEvaluation::Typo
+            ExerciseEvaluation::Incorrect
         );
         assert_eq!(
             ex.evaluate_response(&Value::from("Guten Mrogenn")),

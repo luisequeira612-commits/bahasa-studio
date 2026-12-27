@@ -260,9 +260,10 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     updates.push("markedAt", std.json.Value.from_f64(now))
     updates.push("attempts", std.json.Value.from_f64(attempts))
     updates.push("correct", std.json.Value.from_f64(correct))
+    let previous_numeric = number(previous, 0.0 / 0.0)
     let same_day = successful && !(previous is .Null) &&
-        now - number(previous, 0.0) >= 0.0 &&
-        now - number(previous, 0.0) < 43200000.0
+        now - previous_numeric >= 0.0 &&
+        now - previous_numeric < 43200000.0
     if same_day {
         let repetition = std.num.max(1.0, number(js_or_zero(field(item.clone(), "repetition")), 0.0))
         let interval = std.num.max(1.0, number(js_or_zero(field(item.clone(), "interval")), 0.0))
@@ -273,7 +274,7 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
         return object_set(item, updates.finish())
     }
     let incorrect = number(js_or_zero(field(item.clone(), "incorrect")), 0.0)
-    if !successful { incorrect += 1.0 }
+    if quality < 3.0 { incorrect += 1.0 }
     updates.push("incorrect", std.json.Value.from_f64(incorrect))
     updates.push("lastReviewed", std.json.Value.from_f64(now))
     let repetition_value = field(item.clone(), "repetition")

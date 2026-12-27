@@ -1,5 +1,5 @@
 # Guardi — estado de trabajo
-Actualizado: 25 dic 2026.
+Actualizado: 27 dic 2026.
 
 ## Migración TypeScript — runtime y motor SRS (27 dic 2026)
 

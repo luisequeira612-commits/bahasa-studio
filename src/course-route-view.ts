@@ -6,7 +6,7 @@
                 const container = document.getElementById('courseContainer');
                 const selector = document.getElementById('learningLevelSelector');
                 if (!this.selectedLearningLevel) this.selectedLearningLevel = getCurrentLearningLevelId();
-                if (selector) /** @type {NodeListOf<HTMLButtonElement>} */ (selector.querySelectorAll('[data-level]')).forEach(button => {
+                if (selector) /** @type {NodeListOf<HTMLButtonElement>} */ (selector.querySelectorAll<HTMLButtonElement>('[data-level]')).forEach(button => {
                     const active = button.dataset.level === this.selectedLearningLevel;
                     button.classList.toggle('active', active);
                     button.setAttribute('aria-pressed', String(active));
@@ -25,7 +25,7 @@
                 const activeLanguage = LanguageManager.getLanguage(LanguageManager.getActiveLanguage());
                 if (languageFlag && activeLanguage) languageFlag.textContent = activeLanguage.flag;
                 const levelTotal = visibleUnits.length;
-                const levelCompleted = levelTotal ? visibleUnits.filter(unit => getUnitProgressState(level, unit).completed).length : 0;
+                const levelCompleted = level && levelTotal ? visibleUnits.filter(unit => getUnitProgressState(level, unit).completed).length : 0;
                 const levelPercent = levelTotal ? Math.round(levelCompleted / levelTotal * 100) : 0;
                 if (levelProgressRing) {
                     levelProgressRing.style.setProperty('--level-progress', levelPercent + '%');
@@ -82,8 +82,8 @@
                     stage.id = stageId;
                     stage.hidden = !isInitialOpen;
                     stage.style.marginTop = '0px';
-                    const sectionToggle = section.querySelector('.unit-section-toggle');
-                    sectionToggle.addEventListener('click', () => {
+                    const sectionToggle = section.querySelector<HTMLButtonElement>('.unit-section-toggle');
+                    if (sectionToggle) sectionToggle.addEventListener('click', () => {
                         if (isCurrentSection) return;
                         const expanded = sectionToggle.getAttribute('aria-expanded') === 'true';
                         sectionToggle.setAttribute('aria-expanded', String(!expanded));
@@ -182,7 +182,7 @@
                 }
                 if (this.recentlyCompletedUnitId) this.recentlyCompletedUnitId = null;
 
-                if (level.id === 'B2' && visibleUnits.length < (Number.isInteger(level.totalUnits) ? level.totalUnits : 60)) {
+                if (level && level.id === 'B2' && visibleUnits.length < (Number.isInteger(level.totalUnits) ? level.totalUnits! : 60)) {
                     const placeholder = document.createElement('div');
                     placeholder.className = 'unit-path-coming-soon';
                     placeholder.innerHTML = '<span class="unit-path-coming-soon-circle" aria-hidden="true">···</span><strong>Próximamente</strong><p>Las demás unidades B2 todavía no están implementadas.</p>';

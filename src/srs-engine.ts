@@ -20,8 +20,8 @@ interface GuardiSrsEngineApi {
     markForReview(wordId: string): Promise<boolean>;
     recordAttempt(wordId: string, quality: number): Promise<void>;
     getDuplicateWordIds(wordId: string): Promise<string[]>;
-    getMergedSrsItem(wordId: string): Promise<(GuardiSrsRecord & { wordId: string }) | null>;
-    saveAttemptForDuplicateWords(wordId: string, item: GuardiSrsRecord): Promise<void>;
+    getMergedSrsItem(wordId: string): Promise<GuardiMutableSrsRecord | null>;
+    saveAttemptForDuplicateWords(wordId: string, item: GuardiMutableSrsRecord): Promise<void>;
     getDueItems(): Promise<GuardiSrsDueItem[]>;
     startSession(wordIds?: string[] | null): Promise<void>;
     renderCard(): void;
@@ -70,7 +70,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 const item: GuardiMutableSrsRecord = (await this.getMergedSrsItem(wordId)) || {
                     wordId, interval: 0, repetition: 0, efactor: 2.5,
                     nextReview: Date.now(), attempts: 0, correct: 0, incorrect: 0, lastReviewed: null
-                } as GuardiSrsEngineApi;
+                };
                 item.savedForReview = true;
                 item.markedAt = Date.now();
                 await this.saveAttemptForDuplicateWords(wordId, item);
@@ -79,7 +79,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
 
             async recordAttempt(wordId: string, quality: number) {
                 if (!wordId) return;
-                const item = await this.getMergedSrsItem(wordId) || {
+                const item: GuardiMutableSrsRecord = (await this.getMergedSrsItem(wordId)) || {
                     wordId: wordId, interval: 0, repetition: 0, efactor: 2.5,
                     nextReview: Date.now(), attempts: 0, correct: 0, incorrect: 0, lastReviewed: null
                 };
@@ -147,7 +147,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
             },
 
             async getDueItems() {
-                const allWords = getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []));
+                const allWords = getSrsWords();
                 const vocabIds = new Set<string>([...allWords.map(v => v.id), ...Object.keys(LEGACY_SRS_ID_ALIASES)]);
                 const all = await DB.getAll('srs');
                 const now = Date.now();
@@ -158,7 +158,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                     if (canonicalWord) byId.set(legacyId, adaptSrsVocabulary(canonicalWord, language));
                 }
                 const due = all.filter(i => i.val && vocabIds.has(i.key) &&
-                    (i.val.savedForReview === true || (i.val.nextReview !== undefined && i.val.nextReview <= now)) &&
+                    (i.val.savedForReview === true || (i.val.nextReview === null || (typeof i.val.nextReview === 'number' && i.val.nextReview <= now))) &&
                     (i.val.savedForReview === true || !(i.val.attempts === 0 && i.val.lastReviewed === null && i.val.interval === 0 && i.val.repetition === 0)))
                     .sort((a, b) => {
                         const savedPriority = Number(b.val.savedForReview === true) - Number(a.val.savedForReview === true);
@@ -290,7 +290,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                             '\nRevisadas: ' + this.activeQueue.length);
                         document.getElementById('srsDashboard')!.style.display = 'block';
                         document.getElementById('srsPracticeArea')!.style.display = 'none';
-                        await App.updateSrsView();
+                        await App!.updateSrsView();
                     }
                 } catch (error) {
                     console.error('No se pudo guardar la calificación del repaso:', error);
@@ -299,4 +299,4 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                     this.isGrading = false;
                 }
             }
-        };
+        } as GuardiSrsEngineApi;

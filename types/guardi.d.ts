@@ -873,6 +873,9 @@ interface GuardiCourseUnitProgress {
     completed: boolean;
     lessons: readonly unknown[];
     completedLessonCount: number;
+    allLessonsComplete: boolean;
+    requiresAssessment: boolean;
+    approved: boolean;
 }
 
 interface GuardiCourseRouteViewContext {
@@ -886,10 +889,6 @@ interface GuardiCourseRouteViewContext {
 
 declare var CourseData: { levels: readonly GuardiCourseLevel[] };
 declare var A2_RELEASE_ENABLED: boolean;
-declare function getCurrentLearningLevelId(): string;
-declare function getUnitProgressState(level: GuardiCourseLevel, unit: GuardiCourseUnit): GuardiCourseUnitProgress;
-declare function isUnitUnlocked(level: GuardiCourseLevel, unit: GuardiCourseUnit): boolean;
-declare function getEmergencyUnitSkips(): string[];
 declare function getLearningLevels(): GuardiCourseLevel[];
 declare var CurriculumLoader: { adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null };
 declare var LessonEngine: { currentUnit?: { vocab?: readonly unknown[] } | null };
@@ -942,3 +941,9 @@ interface Window {
  StudyHistory?: GuardiStudyHistoryApi;
  AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
 }
+
+declare var UnitProgressUtils: Readonly<{
+    unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
+    isUnitAssessmentPassed(correct: number, total: number): boolean;
+}>;
+declare var ExerciseShuffle: Readonly<{ shuffleArray<T>(items: T[]): T[] }>;

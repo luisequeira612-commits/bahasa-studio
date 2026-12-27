@@ -15,3 +15,60 @@ test "the exported ABI probe refuses a short output buffer" {
     let output: [u8; 1] = [0]
     assert ping(input, mut output) == -1
 }
+
+test "safe count normalization rejects negative and fractional values" {
+    assert number(normalize_count(std.json.Value.from_i64(9)), -1.0) == 9.0
+    assert number(normalize_count(std.json.Value.from_f64(1.5)), -1.0) == 0.0
+    assert number(normalize_count(std.json.Value.from_i64(-1)), -1.0) == 0.0
+}
+
+test "earliest valid timestamp ignores invalid candidates" {
+    assert number(earliest_timestamp(std.json.Value.from_i64(30), std.json.Value.from_i64(12)), -1.0) == 12.0
+    assert earliest_timestamp(.Null, std.json.Value.from_f64(2.5)) is .Null
+}
+
+test "record attempt follows the modified SM-2 first-success interval" {
+    let input = std.json.Value.parse("{\"item\":{\"wordId\":\"w1\",\"interval\":0,\"repetition\":0,\"efactor\":2.5,\"attempts\":0,\"correct\":0,\"incorrect\":0,\"lastReviewed\":null},\"quality\":3,\"now\":1000,\"nextReviewNow\":1100}") ?? .Null
+    let result = record_attempt(input)
+    assert number(field(result, "interval"), -1.0) == 1.0
+    assert number(field(result, "repetition"), -1.0) == 1.0
+    assert number(field(result, "attempts"), -1.0) == 1.0
+    assert number(field(result, "correct"), -1.0) == 1.0
+    assert number(field(result, "nextReview"), -1.0) == 86401100.0
+}
+
+test "same-day successful reinforcement preserves interval and factor" {
+    let input = std.json.Value.parse("{\"item\":{\"wordId\":\"w1\",\"interval\":6,\"repetition\":2,\"efactor\":2.4,\"attempts\":3,\"correct\":2,\"incorrect\":1,\"lastReviewed\":500},\"quality\":3,\"now\":1000,\"nextReviewNow\":1100}") ?? .Null
+    let result = record_attempt(input)
+    assert number(field(result, "interval"), -1.0) == 6.0
+    assert number(field(result, "repetition"), -1.0) == 2.0
+    assert number(field(result, "efactor"), -1.0) == 2.4
+    assert number(field(result, "incorrect"), -1.0) == 1.0
+    assert number(field(result, "nextReview"), -1.0) == 518401000.0
+}
+
+test "failed attempt resets the SM-2 repetition and one-day interval" {
+    let input = std.json.Value.parse("{\"item\":{\"wordId\":\"w1\",\"interval\":6,\"repetition\":2,\"efactor\":2.4,\"attempts\":3,\"correct\":2,\"incorrect\":1,\"lastReviewed\":500},\"quality\":1,\"now\":1000,\"nextReviewNow\":1100}") ?? .Null
+    let result = record_attempt(input)
+    assert number(field(result, "interval"), -1.0) == 1.0
+    assert number(field(result, "repetition"), -1.0) == 0.0
+    assert number(field(result, "incorrect"), -1.0) == 2.0
+    assert number(field(result, "nextReview"), -1.0) == 86401100.0
+}
+
+test "manual review marking sets both saved state and timestamp" {
+    let input = std.json.Value.parse("{\"wordId\":\"w1\",\"item\":{\"wordId\":\"w1\",\"interval\":2},\"markedAt\":1234}") ?? .Null
+    let result = mark_for_review(input)
+    assert is_true(field(result, "savedForReview"))
+    assert number(field(result, "markedAt"), -1.0) == 1234.0
+}
+
+test "duplicate SRS records are merged once and counters are summed" {
+    let input = std.json.Value.parse("{\"op\":\"merge\",\"wordId\":\"canonical\",\"records\":[{\"attempts\":1,\"correct\":1,\"incorrect\":0,\"lastReviewed\":100,\"interval\":1,\"repetition\":1,\"efactor\":2.5,\"nextReview\":86400100},{\"attempts\":2,\"correct\":1,\"incorrect\":1,\"lastReviewed\":200,\"interval\":6,\"repetition\":2,\"efactor\":2.4,\"nextReview\":518400200}]}") ?? .Null
+    let result = dispatch(input)
+    assert field(result, "wordId").as_str() ?? "" == "canonical"
+    assert number(field(result, "attempts"), -1.0) == 3.0
+    assert number(field(result, "correct"), -1.0) == 2.0
+    assert number(field(result, "incorrect"), -1.0) == 1.0
+    assert number(field(result, "lastReviewed"), -1.0) == 200.0
+}

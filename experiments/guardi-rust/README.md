@@ -27,6 +27,9 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
+## First comparison workload
+The Rust and JavaScript prototypes run the same committed JSON v3 fixture through parse, structural validation, and serialization. GitHub Actions executes both on the same runner and reports median time per operation. This is a narrow codec workload, not an end-to-end app benchmark; it does not establish which full application is better. The fixture and scripts are shared with the later Blood experiment.
+
 ## Promotion rule
 No Rust component is promoted into production unless it has:
 1. A clearly bounded responsibility and stable interface.

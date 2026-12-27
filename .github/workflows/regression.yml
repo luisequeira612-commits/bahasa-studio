@@ -21,6 +21,8 @@ jobs:
         run: npm install
       - name: Build the TypeScript browser modules
         run: npm run build:web:modules
+      - name: Copy compiled browser modules to their runtime paths
+        run: cp build/*.js .
       - name: Report emitted TypeScript browser artifacts
         run: npx tsc --project tsconfig.build.json --listEmittedFiles
       - name: Upload generated TypeScript browser artifacts for migration review
@@ -29,9 +31,7 @@ jobs:
         with:
           name: typescript-browser-batch-9
           path: |
-            language-manager.js
-            audio-engine.js
-            course-route-view.js
+            build/*.js
           if-no-files-found: ignore
           retention-days: 7
       - name: Verify the committed browser artifact is current

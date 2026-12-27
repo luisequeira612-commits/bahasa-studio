@@ -39,7 +39,6 @@ jobs:
           tar -xzf "$archive" -C "$HOME/.local/blood"
           echo "$HOME/.local/blood" >> "$GITHUB_PATH"
           echo "BLOOD_CC=$(command -v clang)" >> "$GITHUB_ENV"
-          echo "BLOOD_WASM_LD=$(command -v wasm-ld)" >> "$GITHUB_ENV"
 
       - name: Verify pinned compiler and linker
         run: |
@@ -52,6 +51,15 @@ jobs:
         run: |
           blood check
           blood test
+
+      - name: Configure WebAssembly memory export
+        run: |
+          cat > "$RUNNER_TEMP/wasm-ld-export-memory" <<'EOF'
+          #!/bin/sh
+          exec /usr/bin/wasm-ld "$@" --export-memory
+          EOF
+          chmod +x "$RUNNER_TEMP/wasm-ld-export-memory"
+          echo "BLOOD_WASM_LD=$RUNNER_TEMP/wasm-ld-export-memory" >> "$GITHUB_ENV"
 
       - name: Build WebAssembly module
         working-directory: experiments/blood-srs

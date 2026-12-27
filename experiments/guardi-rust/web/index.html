@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Guardi Rust — prueba de ejercicios</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">EXPERIMENTO · WEBASSEMBLY</p>
+      <h1>Guardi <span>Rust</span></h1>
+      <p class="intro">Prueba el evaluador Rust desde el navegador. No modifica ni guarda datos de Guardi.</p>
+    </header>
+    <section class="panel" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Ejercicio de selección múltiple</h2>
+      <p>Selecciona la traducción correcta de <strong>hello</strong>.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-answer="0">Adiós</button>
+        <button type="button" class="choice" data-answer="1">Hola</button>
+        <button type="button" class="choice" data-answer="2">Gracias</button>
+      </div>
+      <p id="result" class="result" role="status" aria-live="polite">Cargando motor Rust…</p>
+    </section>
+    <details>
+      <summary>Ver entrada JSON utilizada</summary>
+      <pre id="payload"></pre>
+    </details>
+    <footer>Prototipo aislado · No es la aplicación Guardi de producción</footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

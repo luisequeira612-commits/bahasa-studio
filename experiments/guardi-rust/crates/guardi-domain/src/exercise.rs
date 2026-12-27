@@ -324,4 +324,25 @@ mod tests {
             serde_json::from_str::<Value>(source).unwrap()
         );
     }
+
+    #[test]
+    fn shared_parity_fixtures_match_expected_statuses() {
+        let fixtures: Vec<Value> = serde_json::from_str(include_str!(
+            "../../../fixtures/exercise-parity.json"
+        ))
+        .expect("shared exercise fixtures parse");
+
+        for fixture in fixtures {
+            let id = fixture["id"].as_str().expect("fixture id");
+            let exercise: CurriculumExercise =
+                serde_json::from_value(fixture["exercise"].clone()).expect("exercise parses");
+            let actual = match exercise.evaluate_response(&fixture["response"]) {
+                ExerciseEvaluation::Correct => "correct",
+                ExerciseEvaluation::Typo => "typo",
+                ExerciseEvaluation::Incorrect => "incorrect",
+                ExerciseEvaluation::Unsupported => "unsupported",
+            };
+            assert_eq!(actual, fixture["expected"].as_str().unwrap(), "fixture {id}");
+        }
+    }
 }

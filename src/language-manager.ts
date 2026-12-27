@@ -61,7 +61,7 @@
     }
 
     /** @returns {GuardiLanguageCode} */
-    function getActiveLanguage() { return activeLanguage; }
+    function getActiveLanguage(): GuardiLanguageCode { return activeLanguage; }
     /** @param {string} code @returns {string | null} */
     function getLocale(code: string): string | null { return supported(code) ? LANGUAGES[code].locale : null; }
     /** @param {string} code @returns {GuardiLanguageConfig | null} */

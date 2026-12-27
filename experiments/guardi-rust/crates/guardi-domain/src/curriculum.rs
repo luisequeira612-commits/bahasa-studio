@@ -42,7 +42,7 @@ pub struct CurriculumUnit {
     pub desc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grammar: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trap: Option<CurriculumTrap>,
     #[serde(default)]
     pub vocab: Vec<CurriculumVocabulary>,

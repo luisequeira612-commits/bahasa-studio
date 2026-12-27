@@ -38,9 +38,105 @@ impl CurriculumExercise {
     }
 }
 
+
+/// Result of evaluating an authored response with the deliberately strict
+/// first-pass rules supported by this experimental domain crate.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ExerciseEvaluation {
+    Correct,
+    Incorrect,
+    Unsupported,
+}
+
+impl CurriculumExercise {
+    /// Evaluates exact authored answers for multiple-choice, ordering, and
+    /// short-answer exercises. It does not infer semantic equivalence,
+    /// transliteration, spelling tolerance, or pronunciation quality.
+    pub fn evaluate_response(&self, response: &Value) -> ExerciseEvaluation {
+        let expected = match self.exercise_type.as_str() {
+            "mc" => self.field("answer"),
+            "order" => self.field("correctOrder"),
+            "fill" | "translate_es_id" | "translate_es_target" | "write" => {
+                if let Some(accepted) = self.field("acceptedAnswers").and_then(Value::as_array) {
+                    return if accepted.iter().any(|answer| answer == response) {
+                        ExerciseEvaluation::Correct
+                    } else {
+                        ExerciseEvaluation::Incorrect
+                    };
+                }
+                self.field("answer")
+            }
+            _ => return ExerciseEvaluation::Unsupported,
+        };
+
+        match expected {
+            Some(value) if value == response => ExerciseEvaluation::Correct,
+            Some(_) => ExerciseEvaluation::Incorrect,
+            None => ExerciseEvaluation::Unsupported,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+
+    #[test]
+    fn evaluates_multiple_choice_and_ordering_responses() {
+        let multiple_choice: CurriculumExercise = serde_json::from_str(
+            r#"{"type":"mc","prompt":"Choose","options":["hola","adiós"],"answer":0}"#,
+        )
+        .expect("multiple choice fixture should deserialize");
+        assert_eq!(
+            multiple_choice.evaluate_response(&Value::from(0)),
+            ExerciseEvaluation::Correct
+        );
+        assert_eq!(
+            multiple_choice.evaluate_response(&Value::from(1)),
+            ExerciseEvaluation::Incorrect
+        );
+
+        let ordering: CurriculumExercise = serde_json::from_str(
+            r#"{"type":"order","words":["I","am","Luis"],"correctOrder":["I","am","Luis"]}"#,
+        )
+        .expect("ordering fixture should deserialize");
+        assert_eq!(
+            ordering.evaluate_response(&serde_json::json!(["I", "am", "Luis"])),
+            ExerciseEvaluation::Correct
+        );
+        assert_eq!(
+            ordering.evaluate_response(&serde_json::json!(["Luis", "I", "am"])),
+            ExerciseEvaluation::Incorrect
+        );
+    }
+
+    #[test]
+    fn evaluates_authored_accepted_answers_without_semantic_guessing() {
+        let exercise: CurriculumExercise = serde_json::from_str(
+            r#"{"type":"fill","answer":"hello","acceptedAnswers":["hello","hi"]}"#,
+        )
+        .expect("text fixture should deserialize");
+        assert_eq!(
+            exercise.evaluate_response(&Value::from("hi")),
+            ExerciseEvaluation::Correct
+        );
+        assert_eq!(
+            exercise.evaluate_response(&Value::from("hey")),
+            ExerciseEvaluation::Incorrect
+        );
+    }
+
+    #[test]
+    fn reports_unimplemented_exercise_kinds_as_unsupported() {
+        let exercise: CurriculumExercise =
+            serde_json::from_str(r#"{"type":"listen","audioText":"hello"}"#)
+                .expect("listen fixture should deserialize");
+        assert_eq!(
+            exercise.evaluate_response(&Value::from("hello")),
+            ExerciseEvaluation::Unsupported
+        );
+    }
 
     #[test]
     fn preserves_multiple_existing_exercise_kinds_and_authored_payloads() {

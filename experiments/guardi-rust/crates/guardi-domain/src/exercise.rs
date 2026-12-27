@@ -101,7 +101,7 @@ mod tests {
             serde_json::from_str(source).expect("unknown exercise kinds remain readable");
         assert_eq!(exercise.exercise_type, "future_custom_kind");
         assert_eq!(
-            exercise.field("prompt").and_then(Value::as_str),
+            exercise.prompt.as_deref(),
             Some("¿Qué significa こんにちは?")
         );
         let encoded = serde_json::to_value(exercise).expect("future kind should round-trip");

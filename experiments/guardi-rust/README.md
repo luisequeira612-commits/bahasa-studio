@@ -1,0 +1,36 @@
+# Guardi Rust — experimental implementation
+
+This directory is an isolated Rust research track for Guardi. It is not the production application and is not deployed to GitHub Pages.
+
+## Goals
+- Evaluate whether Rust improves correctness, maintainability, performance, and AI-agent workflows for selected Guardi components.
+- Establish explicit domain contracts before porting application behavior.
+- Preserve the production application's IndexedDB v1 data and progress backup JSON v3 contracts.
+- Keep the current online-first product direction: course content is fetched online; user progress and preferences remain local.
+- Support multilingual identifiers and Unicode without language-specific assumptions.
+
+## Non-goals
+- Replacing or modifying the production PWA.
+- Reimplementing the entire application before a measured comparison.
+- Introducing accounts, a backend, or cross-device synchronization.
+- Promising offline course access.
+- Porting curriculum content until its current schema and licensing are explicitly reviewed.
+
+## First vertical slice
+The initial crate, `guardi-domain`, defines validated BCP-47 language identifiers and CEFR course levels. It is deliberately small: this establishes a tested foundation without guessing at the existing curriculum schema.
+
+## Local commands
+Run from this directory:
+```sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+## Promotion rule
+No Rust component is promoted into production unless it has:
+1. A clearly bounded responsibility and stable interface.
+2. A correctness test suite against the existing behavior/contract.
+3. Reproducible performance or maintenance evidence when performance is the justification.
+4. A documented integration and fallback strategy.
+5. Explicit review and approval.

@@ -1,4 +1,4 @@
-const AudioEngine: GuardiAudioEngineApi = {
+window.AudioEngine = {
     synth: window.speechSynthesis || null,
     voices: [],
     activeLanguageVoice: null,
@@ -249,4 +249,3 @@ const AudioEngine: GuardiAudioEngineApi = {
         return this.speak(phrase);
     }
 };
-window.AudioEngine = AudioEngine;

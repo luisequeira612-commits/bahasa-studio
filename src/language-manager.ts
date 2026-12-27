@@ -73,10 +73,9 @@
     /** @returns {readonly GuardiLanguageConfig[]} */
     function list() { return Object.values(LANGUAGES); }
 
-    const LanguageManager: GuardiLanguageManagerApi = Object.freeze({
+    root.LanguageManager = Object.freeze({
         STORAGE_KEY, LANGUAGES, init, setActiveLanguage, getActiveLanguage,
         getLanguage, getLocale, isSupported, isAvailable, list,
         validateLanguageConfig, validateLanguageCatalog
     });
-    root.LanguageManager = LanguageManager;
 })(typeof window !== 'undefined' ? window : globalThis);

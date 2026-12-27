@@ -20,10 +20,8 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": [
+    "types/guardi.d.ts",
     "src/*.ts",
     "src/**/*.ts"
-  ],
-  "files": [
-    "types/guardi.d.ts"
   ]
 }

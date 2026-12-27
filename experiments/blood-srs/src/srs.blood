@@ -158,7 +158,7 @@ fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
     let status_quality = field(latest_status, "lastQuality")
     let quality = if status_quality is .Null { field(latest.clone(), "lastQuality") } else { status_quality }
     let updates = std.json.object()
-    updates.push("wordId", .Str { value: word_id })
+    updates.push("wordId", .Str { value: word_id.clone() })
     updates.push("savedForReview", .Bool { value: is_true(field(latest_status, "savedForReview")) })
     updates.push("lastQuality", quality)
     updates.push("attempts", std.json.Value.from_f64(attempts))

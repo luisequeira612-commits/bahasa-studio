@@ -105,7 +105,7 @@ fn merge_signature(item: std.json.Value) -> str {
 
 fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
     let .List { items } = records else { return .Null }
-    if items.is_empty() { return .Null }
+    if items.len() == 0 { return .Null }
     let histories = std.buf.new<std.json.Value>()
     let signatures = std.buf.new<str>()
     for i in 0..items.len() {
@@ -121,7 +121,7 @@ fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
             histories.push(item)
         }
     }
-    if histories.is_empty() { return .Null }
+    if histories.len() == 0 { return .Null }
     let latest_index: u64 = 0
     let status_index: u64 = 0
     for i in 1..histories.len() {
@@ -186,16 +186,16 @@ fn earliest_timestamp(current: std.json.Value, candidate: std.json.Value) -> std
 }
 
 fn update_latest_quality(aggregate: std.json.Value, record: std.json.Value) -> std.json.Value {
-    if !is_object(aggregate) || !is_object(record) { return aggregate }
+    if !is_object(aggregate) || !is_object(record) { return aggregate.clone() }
     let Some(reviewed_at) = safe_nonnegative_integer(field(record.clone(), "lastReviewed")) else {
-        return aggregate
+        return aggregate.clone()
     }
     let current_at = safe_nonnegative_integer(field(aggregate.clone(), "lastQualityReviewedAt"))
     let should_update = match current_at {
         .None => true,
         .Some(value) => reviewed_at >= value,
     }
-    if !should_update { return aggregate }
+    if !should_update { return aggregate.clone() }
     let quality = safe_nonnegative_integer(field(record, "lastQuality"))
     let updates = std.json.object()
     match quality {
@@ -203,7 +203,7 @@ fn update_latest_quality(aggregate: std.json.Value, record: std.json.Value) -> s
         _ => updates.push("lastQuality", .Null),
     }
     updates.push("lastQualityReviewedAt", std.json.Value.from_f64(reviewed_at))
-    object_set(aggregate, updates.finish())
+    object_set(aggregate.clone(), updates.finish())
 }
 
 fn mark_for_review(input: std.json.Value) -> std.json.Value {

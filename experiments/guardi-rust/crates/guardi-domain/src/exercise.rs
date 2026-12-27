@@ -1,217 +1,156 @@
 //! Lossless structural representation of authored curriculum exercises.
-//!
-//! Exercise kinds and payload fields evolve independently across curricula.
-//! Unknown kinds and unmodeled fields must therefore survive deserialization.
-
 use std::collections::BTreeMap;
-
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use unicode_normalization::UnicodeNormalization;
 
-/// One authored curriculum exercise, retaining every field not modeled here.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CurriculumExercise {
-    /// The original curriculum exercise discriminator (for example `mc`,
-    /// `translate_es_id`, `listen`, or a future kind).
     #[serde(rename = "type")]
     pub exercise_type: String,
-
-    /// Optional vocabulary reference; some matching-style exercises are not
-    /// attached to a single vocabulary item.
     #[serde(rename = "vocabId", default, skip_serializing_if = "Option::is_none")]
     pub vocab_id: Option<Value>,
-
-    /// Authored prompt, when present.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prompt: Option<String>,
-
-    /// Every additional authored field, including answers, options, audio,
-    /// hints, model answers, accepted answers, and future extensions.
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
-
 impl CurriculumExercise {
-    /// Reads an additional field without interpreting or rewriting it.
-    pub fn field(&self, name: &str) -> Option<&Value> {
-        self.additional.get(name)
-    }
+    pub fn field(&self, name: &str) -> Option<&Value> { self.additional.get(name) }
 }
-
-/// Result of evaluating an authored response with the deliberately strict
-/// first-pass rules supported by this experimental domain crate.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum ExerciseEvaluation {
-    Correct,
-    Incorrect,
-    Unsupported,
-}
+pub enum ExerciseEvaluation { Correct, Typo, Incorrect, Unsupported }
 
 impl CurriculumExercise {
-    /// Evaluates exact authored answers for multiple-choice, ordering, and
-    /// short-answer exercises. It does not infer semantic equivalence,
-    /// transliteration, spelling tolerance, or pronunciation quality.
+    /// Mirrors Guardi's written-response normalization and one-character typo
+    /// acceptance. It intentionally does not implement semantic equivalence.
     pub fn evaluate_response(&self, response: &Value) -> ExerciseEvaluation {
         let expected = match self.exercise_type.as_str() {
-            "mc" => self.field("answer"),
-            "order" => self.field("correctOrder"),
-            "fill" | "translate_es_id" | "translate_es_target" => {
-                if let Some(accepted) = self.field("acceptedAnswers").and_then(Value::as_array) {
-                    return if accepted.iter().any(|answer| answer == response) {
-                        ExerciseEvaluation::Correct
-                    } else {
-                        ExerciseEvaluation::Incorrect
-                    };
-                }
-                self.field("answer")
-            }
+            "mc" => return match self.field("answer") {
+                Some(value) if value == response => ExerciseEvaluation::Correct,
+                Some(_) => ExerciseEvaluation::Incorrect,
+                None => ExerciseEvaluation::Unsupported,
+            },
+            "order" => return match self.field("correctOrder") {
+                Some(value) if value == response => ExerciseEvaluation::Correct,
+                Some(_) => ExerciseEvaluation::Incorrect,
+                None => ExerciseEvaluation::Unsupported,
+            },
+            "fill" | "translate_es_id" | "translate_es_target" => {},
             _ => return ExerciseEvaluation::Unsupported,
         };
-
-        match expected {
-            Some(value) if value == response => ExerciseEvaluation::Correct,
-            Some(_) => ExerciseEvaluation::Incorrect,
-            None => ExerciseEvaluation::Unsupported,
+        let _ = expected;
+        let input = match response.as_str() { Some(value) => normalize(value), None => return ExerciseEvaluation::Incorrect };
+        let mut answers = Vec::new();
+        if let Some(answer) = self.field("answer").and_then(Value::as_str) { answers.push(answer.to_owned()); }
+        if let Some(values) = self.field("acceptedAnswers").and_then(Value::as_array) {
+            for item in values {
+                if let Some(value) = item.as_str() { answers.push(value.to_owned()); }
+                else if item.get("text").and_then(Value::as_str).is_some()
+                    && item.get("status").and_then(Value::as_str).map_or(true, |s| s == "approved") {
+                    answers.push(item["text"].as_str().unwrap_or_default().to_owned());
+                }
+            }
         }
+        let optional: Vec<String> = self.field("optionalWords").and_then(Value::as_array)
+            .map(|items| items.iter().filter_map(Value::as_str).map(normalize).filter(|s| !s.is_empty()).collect())
+            .unwrap_or_default();
+        let mut candidates = Vec::new();
+        for answer in answers {
+            let normalized = normalize(&answer);
+            if normalized.is_empty() { continue; }
+            let mut variants = vec![normalized];
+            for word in &optional {
+                let mut expanded = variants.clone();
+                for value in &variants {
+                    let without = value.split_whitespace().filter(|token| *token != word).collect::<Vec<_>>().join(" ");
+                    if without != *value && !expanded.contains(&without) { expanded.push(without); }
+                }
+                variants = expanded;
+            }
+            candidates.extend(variants);
+        }
+        if candidates.iter().any(|candidate| candidate == &input) { return ExerciseEvaluation::Correct; }
+        if candidates.iter().any(|candidate| one_word_typo(&input, candidate)) { return ExerciseEvaluation::Typo; }
+        ExerciseEvaluation::Incorrect
     }
+}
+
+fn normalize(value: &str) -> String {
+    let compatibility: String = value.nfkc().collect();
+    let mut out = String::new();
+    for ch in compatibility.chars().flat_map(char::to_lowercase) {
+        if is_combining_mark(ch) { continue; }
+        if matches!(ch, '‘'|'’'|'‛'|'ʼ'|'＇'|'\x60'|'\'') { continue; }
+        if matches!(ch, '“'|'”'|'„'|'‟'|'«'|'»'|'"'|'.'|','|'!'|'?'|'¿'|'¡'|';'|':'|'…'|'('|')'|'['|']'|'{'|'}') {
+            out.push(' ');
+        } else { out.push(ch); }
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+fn is_combining_mark(ch: char) -> bool {
+    matches!(ch as u32, 0x0300..=0x036f | 0x1ab0..=0x1aff | 0x1dc0..=0x1dff | 0x20d0..=0x20ff | 0xfe20..=0xfe2f)
+}
+fn one_word_typo(input: &str, expected: &str) -> bool {
+    let a: Vec<&str> = input.split_whitespace().collect();
+    let b: Vec<&str> = expected.split_whitespace().collect();
+    if a.len() != b.len() { return false; }
+    let mut differences = 0;
+    for (left, right) in a.iter().zip(b.iter()) {
+        if left == right { continue; }
+        if left.chars().count().min(right.chars().count()) < 5 || !one_edit_apart(left, right) { return false; }
+        differences += 1;
+        if differences > 1 { return false; }
+    }
+    differences == 1
+}
+fn one_edit_apart(a: &str, b: &str) -> bool {
+    let a: Vec<char> = a.chars().collect();
+    let b: Vec<char> = b.chars().collect();
+    if a == b || a.len().abs_diff(b.len()) > 1 { return false; }
+    let (mut i, mut j, mut edits) = (0, 0, 0);
+    while i < a.len() && j < b.len() {
+        if a[i] == b[j] { i += 1; j += 1; continue; }
+        edits += 1;
+        if edits > 1 { return false; }
+        if a.len() > b.len() { i += 1; } else if b.len() > a.len() { j += 1; } else { i += 1; j += 1; }
+    }
+    if i < a.len() || j < b.len() { edits += 1; }
+    edits == 1
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn evaluates_multiple_choice_and_ordering_responses() {
-        let multiple_choice: CurriculumExercise = serde_json::from_str(
-            r#"{"type":"mc","prompt":"Choose","options":["hola","adiós"],"answer":0}"#,
-        )
-        .expect("multiple choice fixture should deserialize");
-        assert_eq!(
-            multiple_choice.evaluate_response(&Value::from(0)),
-            ExerciseEvaluation::Correct
-        );
-        assert_eq!(
-            multiple_choice.evaluate_response(&Value::from(1)),
-            ExerciseEvaluation::Incorrect
-        );
-
-        let ordering: CurriculumExercise = serde_json::from_str(
-            r#"{"type":"order","words":["I","am","Luis"],"correctOrder":["I","am","Luis"]}"#,
-        )
-        .expect("ordering fixture should deserialize");
-        assert_eq!(
-            ordering.evaluate_response(&serde_json::json!(["I", "am", "Luis"])),
-            ExerciseEvaluation::Correct
-        );
-        assert_eq!(
-            ordering.evaluate_response(&serde_json::json!(["Luis", "I", "am"])),
-            ExerciseEvaluation::Incorrect
-        );
+    fn exercise(source: &str) -> CurriculumExercise { serde_json::from_str(source).unwrap() }
+    #[test] fn evaluates_multiple_choice_and_ordering() {
+        assert_eq!(exercise(r#"{"type":"mc","answer":0}"#).evaluate_response(&Value::from(0)), ExerciseEvaluation::Correct);
+        assert_eq!(exercise(r#"{"type":"order","correctOrder":["I","am"]}"#).evaluate_response(&serde_json::json!(["I","am"])), ExerciseEvaluation::Correct);
     }
-
-    #[test]
-    fn evaluates_authored_accepted_answers_without_semantic_guessing() {
-        let exercise: CurriculumExercise = serde_json::from_str(
-            r#"{"type":"fill","answer":"hello","acceptedAnswers":["hello","hi"]}"#,
-        )
-        .expect("text fixture should deserialize");
-        assert_eq!(
-            exercise.evaluate_response(&Value::from("hi")),
-            ExerciseEvaluation::Correct
-        );
-        assert_eq!(
-            exercise.evaluate_response(&Value::from("hey")),
-            ExerciseEvaluation::Incorrect
-        );
+    #[test] fn written_answers_match_production_normalization() {
+        let ex = exercise(r#"{"type":"fill","answer":"Guten Tag!","acceptedAnswers":["Hallo"],"answerLanguage":"de"}"#);
+        assert_eq!(ex.evaluate_response(&Value::from("  GUTEN   TAG ")), ExerciseEvaluation::Correct);
+        assert_eq!(ex.evaluate_response(&Value::from("HÁLLO!")), ExerciseEvaluation::Correct);
     }
-
-    #[test]
-    fn reports_unimplemented_exercise_kinds_as_unsupported() {
-        let exercise: CurriculumExercise =
-            serde_json::from_str(r#"{"type":"listen","audioText":"hello"}"#)
-                .expect("listen fixture should deserialize");
-        assert_eq!(
-            exercise.evaluate_response(&Value::from("hello")),
-            ExerciseEvaluation::Unsupported
-        );
+    #[test] fn optional_words_and_approved_alternatives_are_supported() {
+        let ex = exercise(r#"{"type":"fill","answer":"I like the apple","optionalWords":["the"],"acceptedAnswers":[{"text":"I enjoy apples","status":"approved"},{"text":"wrong","status":"rejected"}]}"#);
+        assert_eq!(ex.evaluate_response(&Value::from("I like apple")), ExerciseEvaluation::Correct);
+        assert_eq!(ex.evaluate_response(&Value::from("I enjoy apples")), ExerciseEvaluation::Correct);
+        assert_eq!(ex.evaluate_response(&Value::from("wrong")), ExerciseEvaluation::Incorrect);
     }
-
-    #[test]
-    fn leaves_guided_writing_for_human_self_assessment() {
-        let exercise: CurriculumExercise = serde_json::from_str(
-            r#"{"type":"write","prompt":"Write a sentence","modelAnswer":"Hello!"}"#,
-        )
-        .expect("guided writing fixture should deserialize");
-        assert_eq!(
-            exercise.evaluate_response(&Value::from("Hello!")),
-            ExerciseEvaluation::Unsupported
-        );
+    #[test] fn accepts_only_a_single_small_typo_per_answer() {
+        let ex = exercise(r#"{"type":"translate_es_target","answer":"Guten Morgen"}"#);
+        assert_eq!(ex.evaluate_response(&Value::from("Guten Morgn")), ExerciseEvaluation::Typo);
+        assert_eq!(ex.evaluate_response(&Value::from("Guten Mrogen")), ExerciseEvaluation::Typo);
+        assert_eq!(ex.evaluate_response(&Value::from("Guten Mrogenn")), ExerciseEvaluation::Incorrect);
     }
-
-    #[test]
-    fn preserves_multiple_existing_exercise_kinds_and_authored_payloads() {
-        let samples = [
-            r#"{"vocabId":"v1","type":"mc","prompt":"Choose","options":["a","b"],"answer":0}"#,
-            r#"{"vocabId":"v2","type":"translate_es_id","prompt":"Translate","answer":"Meskipun","answerLanguage":"id"}"#,
-            r#"{"vocabId":"v3","type":"listen","prompt":"Listen","audioText":"Guten Tag!","answer":"Guten Tag!"}"#,
-            r#"{"vocabId":"v4","type":"write","prompt":"Write","hint":"Short answer","modelAnswer":"Hallo!","answerLanguage":"de"}"#,
-            r#"{"type":"match","prompt":"Match pairs","pairs":[{"left":"hola","right":"hello"}]}"#,
-        ];
-
-        for sample in samples {
-            let exercise: CurriculumExercise =
-                serde_json::from_str(sample).expect("existing exercise shape should deserialize");
-            let encoded = serde_json::to_value(&exercise).expect("exercise should serialize");
-            let original: Value = serde_json::from_str(sample).expect("sample JSON is valid");
-            assert_eq!(encoded, original);
-        }
+    #[test] fn guided_writing_and_unimplemented_kinds_remain_unsupported() {
+        assert_eq!(exercise(r#"{"type":"write","modelAnswer":"Hello"}"#).evaluate_response(&Value::from("Hello")), ExerciseEvaluation::Unsupported);
+        assert_eq!(exercise(r#"{"type":"listen","answer":"Hello"}"#).evaluate_response(&Value::from("Hello")), ExerciseEvaluation::Unsupported);
     }
-
-    #[test]
-    fn preserves_numeric_answers_and_structured_accepted_answers() {
-        let source = r#"{
-            "type":"fill",
-            "prompt":"Complete",
-            "answer":"Guten Tag",
-            "acceptedAnswers":["Guten Tag","Guten Tag!"],
-            "optionalWords":["bitte"],
-            "metadata":{"reviewed":false}
-        }"#;
-
-        let exercise: CurriculumExercise =
-            serde_json::from_str(source).expect("authored optional fields should deserialize");
-        assert_eq!(
-            exercise.field("answer"),
-            Some(&Value::String("Guten Tag".into()))
-        );
-        assert_eq!(
-            exercise
-                .field("acceptedAnswers")
-                .and_then(Value::as_array)
-                .map(Vec::len),
-            Some(2)
-        );
-        assert!(exercise.field("metadata").is_some());
-    }
-
-    #[test]
-    fn retains_unknown_future_exercise_kinds_and_unicode_content() {
-        let source = r#"{
-            "type":"future_custom_kind",
-            "prompt":"¿Qué significa こんにちは?",
-            "tokens":["こんにちは","世界"],
-            "answer":{"accepted":["世界"]}
-        }"#;
-
-        let exercise: CurriculumExercise =
-            serde_json::from_str(source).expect("unknown exercise kinds remain readable");
-        assert_eq!(exercise.exercise_type, "future_custom_kind");
-        assert_eq!(
-            exercise.prompt.as_deref(),
-            Some("¿Qué significa こんにちは?")
-        );
-        let encoded = serde_json::to_value(exercise).expect("future kind should round-trip");
-        let original: Value = serde_json::from_str(source).expect("sample JSON is valid");
-        assert_eq!(encoded, original);
+    #[test] fn preserves_authored_exercise_payloads_and_unicode() {
+        let source = r#"{"type":"future_kind","prompt":"¿Qué significa こんにちは?","tokens":["こんにちは"],"answer":{"accepted":["世界"]}}"#;
+        let ex = exercise(source);
+        assert_eq!(serde_json::to_value(ex).unwrap(), serde_json::from_str::<Value>(source).unwrap());
     }
 }

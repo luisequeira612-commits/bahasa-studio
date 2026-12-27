@@ -24,13 +24,12 @@ test('startup removes only the obsolete Gemini credential', () => {
   assert.match(html, /await DB\.delete\('settings', 'geminiApiKey'\)/);
   assert.doesNotMatch(html, /DB\.get\('settings', 'geminiApiKey'\)|DB\.set\('settings', 'geminiApiKey'/);
 
-  const start = html.indexOf('const DB = {');
-  const end = html.indexOf('/* 2. CURRÍCULOS POR IDIOMA:', start);
-  assert.ok(start >= 0 && end > start, 'DB wrapper block must exist');
-  const dbSource = html.slice(start, end);
+  const dbSource = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
   const db = vm.runInNewContext(dbSource + '\nDB', {
     Promise, Error,
-    ProgressNamespace: { storageKey: (_store, key) => String(key) }
+    window: {
+      ProgressNamespace: { storageKey: (_store, key) => String(key) }
+    }
   });
 
   const settings = new Map([

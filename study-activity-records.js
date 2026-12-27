@@ -1,9 +1,6 @@
 (function (root) {
     'use strict';
-
-    /** @type {GuardiStudySkillKey[]} */
     const SKILL_KEYS = ['recognition', 'translation', 'listening', 'sentenceBuilding', 'writing', 'conversation'];
-
     function dateKey(value) {
         const date = new Date(value == null ? Date.now() : value);
         if (Number.isNaN(date.getTime())) throw new Error('Fecha de actividad no válida.');
@@ -12,31 +9,23 @@
         const day = String(date.getDate()).padStart(2, '0');
         return year + '-' + month + '-' + day;
     }
-
     function isDateKey(value) {
         if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
         const parts = value.split('-').map(Number);
         const date = new Date(parts[0], parts[1] - 1, parts[2]);
         return dateKey(date) === value;
     }
-
     function previousDateKey(value) {
         const date = new Date(value == null ? Date.now() : value);
         date.setDate(date.getDate() - 1);
         return dateKey(date);
     }
-
-    /** @param {unknown} value @returns {value is Record<string, unknown>} */
     function isObject(value) {
         return Boolean(value && typeof value === 'object' && !Array.isArray(value));
     }
-
-    /** @param {unknown} value @returns {value is number} */
     function safeCount(value) {
         return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
     }
-
-    /** @returns {GuardiStudySkillStatsMap} */
     function defaultSkillStats() {
         return {
             recognition: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 },
@@ -47,8 +36,6 @@
             conversation: { attempts: 0, correct: 0, incorrect: 0, sessions: 0 }
         };
     }
-
-    /** @param {unknown} value @returns {GuardiStudySkillStatsMap} */
     function normalizeSkillStats(value) {
         const source = isObject(value) ? value : {};
         const result = defaultSkillStats();
@@ -64,7 +51,6 @@
         });
         return result;
     }
-
     root.StudyActivityRecords = Object.freeze({
         skillKeys: SKILL_KEYS.slice(),
         dateKey,
@@ -75,4 +61,4 @@
         defaultSkillStats,
         normalizeSkillStats
     });
-})(typeof window !== 'undefined' ? window : globalThis);
+})(window);

@@ -22,7 +22,7 @@ jobs:
       - name: Build the TypeScript browser modules
         run: npm run build:web:modules
       - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js
+        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax
@@ -125,6 +125,10 @@ jobs:
         run: node --test tests/curriculum-loader.test.cjs
       - name: Run progress namespace tests
         run: node --test tests/progress-namespace.test.cjs
+      - name: Run language validation utility tests
+        run: node --test tests/language-validation.test.cjs
+      - name: Run writing practice task catalogue tests
+        run: node --test tests/writing-practice-tasks.test.cjs
       - name: Run strict backup validation tests
         run: node --test tests/backup-validation.test.cjs
       - name: Run adaptive skill utility tests

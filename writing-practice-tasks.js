@@ -1,7 +1,5 @@
 (function (root) {
     'use strict';
-    /** @typedef {{ id: string, level: 'A1' | 'A2', title: string, situation: string, checklist: string[], example: string, vocabulary?: string[] }} GuardiWritingPracticeTask */
-    /** @type {GuardiWritingPracticeTask[]} */
     const tasks = [
         {
             id: 'profile',

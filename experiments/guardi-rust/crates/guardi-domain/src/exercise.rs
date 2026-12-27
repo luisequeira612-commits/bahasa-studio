@@ -1,0 +1,105 @@
+//! Lossless structural representation of authored curriculum exercises.
+//!
+//! Exercise kinds and payload fields evolve independently across curricula.
+//! Unknown kinds and unmodeled fields must therefore survive deserialization.
+
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// One authored curriculum exercise, retaining every field not modeled here.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CurriculumExercise {
+    /// The original curriculum exercise discriminator (for example `mc`,
+    /// `translate_es_id`, `listen`, or a future kind).
+    #[serde(rename = "type")]
+    pub exercise_type: String,
+
+    /// Optional vocabulary reference; some matching-style exercises are not
+    /// attached to a single vocabulary item.
+    #[serde(rename = "vocabId", default, skip_serializing_if = "Option::is_none")]
+    pub vocab_id: Option<Value>,
+
+    /// Authored prompt, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
+
+    /// Every additional authored field, including answers, options, audio,
+    /// hints, model answers, accepted answers, and future extensions.
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+impl CurriculumExercise {
+    /// Reads an additional field without interpreting or rewriting it.
+    pub fn field(&self, name: &str) -> Option<&Value> {
+        self.additional.get(name)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn preserves_multiple_existing_exercise_kinds_and_authored_payloads() {
+        let samples = [
+            r#"{"vocabId":"v1","type":"mc","prompt":"Choose","options":["a","b"],"answer":0}"#,
+            r#"{"vocabId":"v2","type":"translate_es_id","prompt":"Translate","answer":"Meskipun","answerLanguage":"id"}"#,
+            r#"{"vocabId":"v3","type":"listen","prompt":"Listen","audioText":"Guten Tag!","answer":"Guten Tag!"}"#,
+            r#"{"vocabId":"v4","type":"write","prompt":"Write","hint":"Short answer","modelAnswer":"Hallo!","answerLanguage":"de"}"#,
+            r#"{"type":"match","prompt":"Match pairs","pairs":[{"left":"hola","right":"hello"}]}"#,
+        ];
+
+        for sample in samples {
+            let exercise: CurriculumExercise =
+                serde_json::from_str(sample).expect("existing exercise shape should deserialize");
+            let encoded = serde_json::to_value(&exercise).expect("exercise should serialize");
+            let original: Value = serde_json::from_str(sample).expect("sample JSON is valid");
+            assert_eq!(encoded, original);
+        }
+    }
+
+    #[test]
+    fn preserves_numeric_answers_and_structured_accepted_answers() {
+        let source = r#"{
+            "type":"fill",
+            "prompt":"Complete",
+            "answer":"Guten Tag",
+            "acceptedAnswers":["Guten Tag","Guten Tag!"],
+            "optionalWords":["bitte"],
+            "metadata":{"reviewed":false}
+        }"#;
+
+        let exercise: CurriculumExercise =
+            serde_json::from_str(source).expect("authored optional fields should deserialize");
+        assert_eq!(exercise.field("answer"), Some(&Value::String("Guten Tag".into())));
+        assert_eq!(
+            exercise.field("acceptedAnswers").and_then(Value::as_array).map(Vec::len),
+            Some(2)
+        );
+        assert!(exercise.field("metadata").is_some());
+    }
+
+    #[test]
+    fn retains_unknown_future_exercise_kinds_and_unicode_content() {
+        let source = r#"{
+            "type":"future_custom_kind",
+            "prompt":"¿Qué significa こんにちは?",
+            "tokens":["こんにちは","世界"],
+            "answer":{"accepted":["世界"]}
+        }"#;
+
+        let exercise: CurriculumExercise =
+            serde_json::from_str(source).expect("unknown exercise kinds remain readable");
+        assert_eq!(exercise.exercise_type, "future_custom_kind");
+        assert_eq!(
+            exercise.field("prompt").and_then(Value::as_str),
+            Some("¿Qué significa こんにちは?")
+        );
+        let encoded = serde_json::to_value(exercise).expect("future kind should round-trip");
+        let original: Value = serde_json::from_str(source).expect("sample JSON is valid");
+        assert_eq!(encoded, original);
+    }
+}

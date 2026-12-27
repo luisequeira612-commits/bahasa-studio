@@ -10,9 +10,9 @@ const fixtures = JSON.parse(readFileSync(join(here, '../fixtures/exercise-parity
 // keeps the production reference behavior independent from the Rust evaluator.
 function normalize(value) {
   let text = String(value ?? '').normalize('NFKC').toLowerCase();
-  text = text.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').normalize('NFC');
-  text = text.replace(/[‘’‛ʼ＇\\x60]/g, "'").replace(/[“”„‟«»"]/g, ' ');
-  text = text.replace(/[.,!?¿¡;:…()[\\]{}]/g, ' ').replace(/\\s+/g, ' ').trim();
+  text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+  text = text.replace(/[‘’‛ʼ＇\x60]/g, "'").replace(/[“”„‟«»"]/g, ' ');
+  text = text.replace(/[.,!?¿¡;:…()[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
   return text.replace(/'/g, '');
 }
 function oneCharacterApart(a, b) {

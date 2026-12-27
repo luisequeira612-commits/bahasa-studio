@@ -1,17 +1,11 @@
 (function (root) {
     'use strict';
-    /**
-     * Validate one language registry entry without requiring every CEFR level to exist.
-     * Partial catalog entries are intentional while a course is still being prepared.
-     * @param {unknown} value
-     * @returns {GuardiValidationResult}
-     */
     function validateLanguageConfig(value) {
         const errors = [];
         if (!value || typeof value !== 'object' || Array.isArray(value)) {
             return Object.freeze({ valid: false, errors: Object.freeze(['config_not_object']) });
         }
-        const config = /** @type {Record<string, unknown>} */ (value);
+        const config = value;
         const requiredStrings = ['code', 'locale', 'name', 'flag', 'audioPath'];
         for (const field of requiredStrings) {
             if (typeof config[field] !== 'string' || !config[field].trim()) errors.push(field + '_required');
@@ -24,7 +18,7 @@
         if (!config.piper || typeof config.piper !== 'object' || Array.isArray(config.piper)) {
             errors.push('piper_required');
         } else {
-            const piper = /** @type {Record<string, unknown>} */ (config.piper);
+            const piper = config.piper;
             for (const field of ['model', 'repository', 'modelPath', 'revision', 'attribution']) {
                 if (typeof piper[field] !== 'string' || !piper[field].trim()) errors.push('piper_' + field + '_required');
             }
@@ -41,17 +35,18 @@
         if (!config.curriculum || typeof config.curriculum !== 'object' || Array.isArray(config.curriculum)) {
             errors.push('curriculum_required');
         } else {
-            const curriculum = /** @type {Record<string, unknown>} */ (config.curriculum);
+            const curriculum = config.curriculum;
             for (const [level, path] of Object.entries(curriculum)) {
                 if (!['A1', 'A2', 'B1', 'B2'].includes(level)) errors.push('curriculum_level_invalid:' + level);
                 if (typeof path !== 'string' || !path.startsWith('./') || path.includes('..')) errors.push('curriculum_path_invalid:' + level);
             }
             if (config.initialLevels !== undefined) {
-                if (!Array.isArray(config.initialLevels) || config.initialLevels.length === 0 ||
-                    !config.initialLevels.includes('A1') || !config.initialLevels.includes('A2') ||
-                    config.initialLevels.some(level => !['A1', 'A2', 'B1', 'B2'].includes(level)) ||
-                    new Set(config.initialLevels).size !== config.initialLevels.length ||
-                    config.initialLevels.some(level => !Object.prototype.hasOwnProperty.call(curriculum, level))) {
+                const initialLevels = config.initialLevels;
+                if (!Array.isArray(initialLevels) || initialLevels.length === 0 ||
+                    !initialLevels.includes('A1') || !initialLevels.includes('A2') ||
+                    initialLevels.some(level => !['A1', 'A2', 'B1', 'B2'].includes(String(level))) ||
+                    new Set(initialLevels).size !== initialLevels.length ||
+                    initialLevels.some(level => !Object.prototype.hasOwnProperty.call(curriculum, level))) {
                     errors.push('initialLevels_invalid');
                 }
             }
@@ -76,12 +71,6 @@
         }
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
-
-    /**
-     * Validate catalog uniqueness and each entry's current structural contract.
-     * @param {unknown} entries
-     * @returns {GuardiValidationResult}
-     */
     function validateLanguageCatalog(entries) {
         if (!Array.isArray(entries)) return Object.freeze({ valid: false, errors: Object.freeze(['catalog_not_array']) });
         const errors = [];
@@ -97,7 +86,5 @@
         if (entries.length === 0) errors.push('catalog_empty');
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
-
-
     root.LanguageValidation = Object.freeze({ validateLanguageConfig, validateLanguageCatalog });
 })(typeof window !== 'undefined' ? window : globalThis);

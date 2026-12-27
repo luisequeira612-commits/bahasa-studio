@@ -4,11 +4,12 @@ var DB = {
     db: null,
     activeLanguage: 'pt-BR',
     setActiveLanguage(code) {
-        if (!LanguageManager.isSupported(code)) throw new Error('Código de idioma no soportado.');
+        if (!LanguageManager.isSupported(code))
+            throw new Error('Código de idioma no soportado.');
         this.activeLanguage = code;
     },
     scopedKey(store, key, language = this.activeLanguage) {
-        return ProgressNamespace.storageKey(store, key, language);
+        return window.ProgressNamespace.storageKey(store, key, language);
     },
     belongsToLanguage(store, key, language = this.activeLanguage) {
         return window.ProgressNamespace.belongsToLanguage(store, key, language);
@@ -21,9 +22,12 @@ var DB = {
             const req = indexedDB.open(this.dbName, this.version);
             req.onupgradeneeded = () => {
                 const db = req.result;
-                if (!db.objectStoreNames.contains('progress')) db.createObjectStore('progress', { keyPath: 'id' });
-                if (!db.objectStoreNames.contains('srs')) db.createObjectStore('srs', { keyPath: 'wordId' });
-                if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+                if (!db.objectStoreNames.contains('progress'))
+                    db.createObjectStore('progress', { keyPath: 'id' });
+                if (!db.objectStoreNames.contains('srs'))
+                    db.createObjectStore('srs', { keyPath: 'wordId' });
+                if (!db.objectStoreNames.contains('settings'))
+                    db.createObjectStore('settings', { keyPath: 'key' });
             };
             req.onsuccess = () => { this.db = req.result; resolve(); };
             req.onerror = (event) => reject(event);
@@ -87,7 +91,8 @@ var DB = {
             cursorRequest.onsuccess = () => {
                 const cursor = cursorRequest.result;
                 if (cursor) {
-                    if (this.belongsToLanguage('srs', cursor.key, language)) cursor.delete();
+                    if (this.belongsToLanguage('srs', cursor.key, language))
+                        cursor.delete();
                     cursor.continue();
                     return;
                 }

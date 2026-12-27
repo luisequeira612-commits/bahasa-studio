@@ -12,7 +12,7 @@
     }
 
     /** @param {GuardiAdaptiveRecommendation} recommendation @param {GuardiAdaptiveWeakestSkill | null} focus @returns {GuardiAdaptiveRecommendation} */
-    function contextualize(recommendation: GuardiAdaptiveRecommendation, focus: GuardiAdaptiveWeakestSkill | null): GuardiAdaptiveRecommendation {
+    function contextualize(recommendation: GuardiAdaptiveRecommendation, focus: Omit<GuardiAdaptiveWeakestSkill, 'order'> | null): GuardiAdaptiveRecommendation {
         if (!focus) return recommendation;
         const sampleNote = focus.attempts < 10
             ? ' La muestra todavía es pequeña; toma este porcentaje como orientación y no como una conclusión firme.'
@@ -27,7 +27,7 @@
     function recommend(input: GuardiAdaptiveRecommendationInput | null | undefined): GuardiAdaptiveRecommendation {
         const data: GuardiAdaptiveRecommendationInput = input && typeof input === 'object' ? input : {};
         const languageStats = data.skillStatsByLanguage
-            ? skillStatsForLanguage(data.skillStatsByLanguage, data.language, data.supportedLanguages)
+            ? skillStatsForLanguage(data.skillStatsByLanguage, data.language || '', data.supportedLanguages || [])
             : data.skillStats;
         const focus = weakestSkill(languageStats);
         const dueCount = count(data.dueCount);

@@ -34,13 +34,13 @@ pub struct CurriculumBlock {
 /// A unit as authored in a curriculum block.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CurriculumUnit {
-    #[serde(rename = "unitNumber", default)]
+    #[serde(rename = "unitNumber", default, skip_serializing_if = "Option::is_none")]
     pub unit_number: Option<u32>,
     pub id: String,
     pub title: String,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub desc: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grammar: Option<String>,
     #[serde(default)]
     pub trap: Option<CurriculumTrap>,
@@ -67,17 +67,15 @@ pub struct CurriculumTrap {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CurriculumVocabulary {
     pub id: String,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub idn: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub esp: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ex: Option<String>,
-    #[serde(default)]
-    pub ex_esp: Option<String>,
-    #[serde(rename = "exEsp", default)]
+    #[serde(rename = "exEsp", default, skip_serializing_if = "Option::is_none")]
     pub legacy_ex_esp: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -87,9 +85,9 @@ pub struct CurriculumVocabulary {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CurriculumLesson {
     pub title: String,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub objective: Option<String>,
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grammar: Option<String>,
     #[serde(rename = "vocabIds", default)]
     pub vocab_ids: Vec<Value>,

@@ -54,8 +54,8 @@ fn js_or_zero(v: std.json.Value) -> std.json.Value {
 }
 
 fn object_set(base: std.json.Value, updates: std.json.Value) -> std.json.Value {
-    let mut out = std.json.object()
-    let mut seen = std.buf.new<str>()
+    let out = std.json.object()
+    let seen = std.buf.new<str>()
     match base {
         .Object { keys, values } => {
             for i in 0..std.num.min<u64>(keys.len(), values.len()) {
@@ -74,7 +74,7 @@ fn object_set(base: std.json.Value, updates: std.json.Value) -> std.json.Value {
         .Object { keys, values } => {
             for i in 0..std.num.min<u64>(keys.len(), values.len()) {
                 let key = keys.get(i).clone()
-                let mut found = false
+                let found = false
                 for j in 0..seen.len() {
                     if seen.get(j) == key { found = true }
                 }
@@ -86,14 +86,8 @@ fn object_set(base: std.json.Value, updates: std.json.Value) -> std.json.Value {
     out.finish()
 }
 
-fn update_object(fields: [(str, std.json.Value); 0]) -> std.json.Value {
-    let mut out = std.json.object()
-    for (key, value) in fields { out.push(key, value) }
-    out.finish()
-}
-
 fn merge_signature(item: std.json.Value) -> str {
-    let mut parts = std.buf.new<std.json.Value>()
+    let parts = std.buf.new<std.json.Value>()
     parts.push(js_or_zero(field(item, "attempts")))
     parts.push(js_or_zero(field(item, "correct")))
     parts.push(js_or_zero(field(item, "incorrect")))
@@ -112,13 +106,13 @@ fn merge_signature(item: std.json.Value) -> str {
 fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
     let .List { items } = records else { return .Null }
     if items.is_empty() { return .Null }
-    let mut histories = std.buf.new<std.json.Value>()
-    let mut signatures = std.buf.new<str>()
+    let histories = std.buf.new<std.json.Value>()
+    let signatures = std.buf.new<str>()
     for i in 0..items.len() {
         let item = items.get(i).clone()
         if !is_object(item) { continue }
         let signature = merge_signature(item.clone())
-        let mut duplicate = false
+        let duplicate = false
         for j in 0..signatures.len() {
             if signatures.get(j) == signature { duplicate = true }
         }
@@ -128,8 +122,8 @@ fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
         }
     }
     if histories.is_empty() { return .Null }
-    let mut latest_index: u64 = 0
-    let mut status_index: u64 = 0
+    let latest_index: u64 = 0
+    let status_index: u64 = 0
     for i in 1..histories.len() {
         let candidate = histories.get(i).clone()
         let latest = histories.get(latest_index).clone()
@@ -152,9 +146,9 @@ fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
     }
     let latest = histories.get(latest_index).clone()
     let latest_status = histories.get(status_index).clone()
-    let mut attempts = 0.0
-    let mut correct = 0.0
-    let mut incorrect = 0.0
+    let attempts = 0.0
+    let correct = 0.0
+    let incorrect = 0.0
     for i in 0..histories.len() {
         let item = histories.get(i).clone()
         attempts += number(js_or_zero(field(item.clone(), "attempts")), 0.0)
@@ -163,7 +157,7 @@ fn merge_records(records: std.json.Value, word_id: str) -> std.json.Value {
     }
     let status_quality = field(latest_status, "lastQuality")
     let quality = if status_quality is .Null { field(latest.clone(), "lastQuality") } else { status_quality }
-    let mut updates = std.json.object()
+    let updates = std.json.object()
     updates.push("wordId", .Str { value: word_id })
     updates.push("savedForReview", .Bool { value: is_true(field(latest_status, "savedForReview")) })
     updates.push("lastQuality", quality)
@@ -203,7 +197,7 @@ fn update_latest_quality(aggregate: std.json.Value, record: std.json.Value) -> s
     }
     if !should_update { return aggregate }
     let quality = safe_nonnegative_integer(field(record, "lastQuality"))
-    let mut updates = std.json.object()
+    let updates = std.json.object()
     match quality {
         .Some(value) if value <= 5.0 => updates.push("lastQuality", std.json.Value.from_f64(value)),
         _ => updates.push("lastQuality", .Null),
@@ -217,7 +211,7 @@ fn mark_for_review(input: std.json.Value) -> std.json.Value {
     let base = if is_object(item) {
         item
     } else {
-        let mut initial = std.json.object()
+        let initial = std.json.object()
         initial.push("wordId", field(input.clone(), "wordId"))
         initial.push("interval", std.json.Value.from_i64(0))
         initial.push("repetition", std.json.Value.from_i64(0))
@@ -229,7 +223,7 @@ fn mark_for_review(input: std.json.Value) -> std.json.Value {
         initial.push("lastReviewed", .Null)
         initial.finish()
     }
-    let mut updates = std.json.object()
+    let updates = std.json.object()
     updates.push("savedForReview", .Bool { value: true })
     updates.push("markedAt", field(input, "markedAt"))
     object_set(base, updates.finish())
@@ -240,7 +234,7 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     let item = if is_object(supplied) {
         supplied
     } else {
-        let mut initial = std.json.object()
+        let initial = std.json.object()
         initial.push("wordId", field(input.clone(), "wordId"))
         initial.push("interval", std.json.Value.from_i64(0))
         initial.push("repetition", std.json.Value.from_i64(0))
@@ -257,10 +251,10 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     let next_now = number(field(input.clone(), "nextReviewNow"), now)
     let previous = field(item.clone(), "lastReviewed")
     let successful = quality >= 3.0
-    let mut attempts = number(js_or_zero(field(item.clone(), "attempts")), 0.0) + 1.0
-    let mut correct = number(js_or_zero(field(item.clone(), "correct")), 0.0)
+    let attempts = number(js_or_zero(field(item.clone(), "attempts")), 0.0) + 1.0
+    let correct = number(js_or_zero(field(item.clone(), "correct")), 0.0)
     if successful { correct += 1.0 }
-    let mut updates = std.json.object()
+    let updates = std.json.object()
     updates.push("savedForReview", .Bool { value: false })
     updates.push("lastQuality", field(input.clone(), "quality"))
     updates.push("markedAt", std.json.Value.from_f64(now))
@@ -278,7 +272,7 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
         updates.push("nextReview", std.json.Value.from_f64(now + interval * 86400000.0))
         return object_set(item, updates.finish())
     }
-    let mut incorrect = number(js_or_zero(field(item.clone(), "incorrect")), 0.0)
+    let incorrect = number(js_or_zero(field(item.clone(), "incorrect")), 0.0)
     if !successful { incorrect += 1.0 }
     updates.push("incorrect", std.json.Value.from_f64(incorrect))
     updates.push("lastReviewed", std.json.Value.from_f64(now))

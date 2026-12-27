@@ -6,11 +6,13 @@ use unic_langid::LanguageIdentifier;
 
 mod curriculum;
 mod exercise;
+mod progress;
 pub use curriculum::{
     CourseManifest, CurriculumBlock, CurriculumLesson, CurriculumTrap, CurriculumUnit,
     CurriculumVocabulary,
 };
 pub use exercise::CurriculumExercise;
+pub use progress::{BackupSrsEntry, BackupValidationError, LearnerBackupV3};
 
 /// A canonicalized BCP-47 language identifier.
 ///

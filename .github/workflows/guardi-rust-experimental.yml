@@ -33,6 +33,8 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Run tests
         run: cargo test --workspace
+      - name: Compare Rust and production-reference exercise fixtures
+        run: node benchmarks/exercise-parity.mjs
       - name: Compile the WebAssembly bridge
         run: cargo check --workspace --target wasm32-unknown-unknown
       - name: Build browser package

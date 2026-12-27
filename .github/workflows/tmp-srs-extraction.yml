@@ -1,0 +1,33 @@
+name: Temporary SRS TypeScript extraction
+
+on:
+  push:
+    branches: [typescript/srs-engine]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Typecheck and build extracted SRS engine
+        run: |
+          npm install
+          npm run typecheck
+          npm run build:web:modules
+          cp build/srs-engine.js .
+          git add srs-engine.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build: add compiled SRS engine artifact"
+          git push
+      - name: Capture TypeScript diagnostics
+        if: failure()
+        run: |
+          npx tsc --project tsconfig.build.json --pretty false || true

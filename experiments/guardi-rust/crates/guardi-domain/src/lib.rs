@@ -4,6 +4,9 @@ use std::{fmt, str::FromStr};
 
 use unic_langid::LanguageIdentifier;
 
+mod exercise;
+pub use exercise::CurriculumExercise;
+
 /// A canonicalized BCP-47 language identifier.
 ///
 /// A valid identifier does not imply that Guardi currently publishes a course

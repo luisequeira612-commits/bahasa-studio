@@ -102,7 +102,7 @@ test('phase four increments the offline cache without changing the storage schem
   const [sw, html] = await Promise.all([read('service-worker.js'), read('index.html')]);
   assert.match(sw, /CACHE_NAME\s*=\s*'bahasa-studio-v\d+\.\d+\.\d+'/);
   assert.match(html, /completedLessons: this\.completedLessons/);
-  assert.match(html, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
+  assert.match(database, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
 });
 
 test('phase four layout uses one spacing rule, a separated red progress ring and bounded title', async () => {

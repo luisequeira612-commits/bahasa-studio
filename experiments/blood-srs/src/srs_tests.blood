@@ -12,6 +12,6 @@ test "the exported ABI probe copies bytes without changing them" {
 
 test "the exported ABI probe refuses a short output buffer" {
     let input: [u8; 2] = [1, 2]
-    let mut output: [u8; 1] = [0]
+    let output: [u8; 1] = [0]
     assert ping(input, mut output) == -1
 }

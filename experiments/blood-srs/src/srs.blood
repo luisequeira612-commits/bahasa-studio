@@ -287,7 +287,8 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
             let interval_value = if has_key(item.clone(), "interval") { number(field(item.clone(), "interval"), 0.0 / 0.0) } else { 0.0 / 0.0 }
             let factor_value = if has_key(item.clone(), "efactor") { number(field(item.clone(), "efactor"), 0.0 / 0.0) } else { 0.0 / 0.0 }
             let product = interval_value * factor_value
-            std.num.max(1.0, std.f64.floor(product + 0.5))
+            let rounded = std.f64.floor(product + 0.5)
+            if rounded < 1.0 { 1.0 } else { rounded }
         }
     } else {
         1.0
@@ -295,7 +296,7 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     let repetition = if successful { if has_repetition { previous_repetition + 1.0 } else { 0.0 / 0.0 } } else { 0.0 }
     let old_factor = if has_key(item.clone(), "efactor") { number(field(item.clone(), "efactor"), 0.0 / 0.0) } else { 0.0 / 0.0 }
     let raw_factor = old_factor + (0.1 - (5.0 - quality) * (0.08 + (5.0 - quality) * 0.02))
-    let factor = std.num.max(1.3, raw_factor)
+    let factor = if raw_factor < 1.3 { 1.3 } else { raw_factor }
     updates.push("repetition", std.json.Value.from_f64(repetition))
     updates.push("interval", std.json.Value.from_f64(interval))
     updates.push("efactor", std.json.Value.from_f64(factor))

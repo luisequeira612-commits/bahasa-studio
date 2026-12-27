@@ -35,10 +35,7 @@ mod tests {
     #[test]
     fn evaluates_a_multiple_choice_exercise_through_the_browser_boundary() {
         let exercise = r#"{"type":"mc","prompt":"Choose","answer":1}"#;
-        assert_eq!(
-            evaluate_exercise(exercise, "1"),
-            r#"{"status":"correct"}"#
-        );
+        assert_eq!(evaluate_exercise(exercise, "1"), r#"{"status":"correct"}"#);
     }
 
     #[test]

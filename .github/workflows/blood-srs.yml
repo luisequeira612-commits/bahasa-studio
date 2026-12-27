@@ -73,7 +73,9 @@ jobs:
         run: node --test experiments/blood-srs/tests/run-parity.cjs
 
       - name: Benchmark JavaScript and Blood SRS
-        run: node --expose-gc experiments/blood-srs/benchmarks/run-benchmark.cjs experiments/blood-srs/benchmarks/results.json | tee "$RUNNER_TEMP/blood-srs-benchmark.json"
+        run: |
+          set -o pipefail
+          node --expose-gc experiments/blood-srs/benchmarks/run-benchmark.cjs experiments/blood-srs/benchmarks/results.json | tee "$RUNNER_TEMP/blood-srs-benchmark.json"
 
       - name: Upload experimental WebAssembly and benchmark results
         uses: actions/upload-artifact@v4

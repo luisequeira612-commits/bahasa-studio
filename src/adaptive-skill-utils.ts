@@ -12,11 +12,11 @@
     function count(value: unknown): number {
         return Number.isSafeInteger(value) && (value as number) > 0 ? value as number : 0;
     }
-    function skillStatsForLanguage(profiles: unknown, language: string, supportedLanguages: readonly string[]): Record<string, unknown> {
+    function skillStatsForLanguage(profiles: unknown, language: string, supportedLanguages: readonly string[]): GuardiAdaptiveSkillProfile {
         if (!profiles || typeof profiles !== 'object' || Array.isArray(profiles) ||
             typeof language !== 'string' || !supportedLanguages.includes(language)) return {};
         const stats = (profiles as Record<string, unknown>)[language];
-        return stats && typeof stats === 'object' && !Array.isArray(stats) ? stats as Record<string, unknown> : {};
+        return stats && typeof stats === 'object' && !Array.isArray(stats) ? stats as GuardiAdaptiveSkillProfile : {};
     }
     function weakestSkill(value: unknown): Omit<WeakestSkill, 'order'> | null {
         const stats = value && typeof value === 'object' ? value as Record<string, SkillEntry> : {};

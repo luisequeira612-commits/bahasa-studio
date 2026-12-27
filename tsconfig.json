@@ -16,11 +16,8 @@
     "types/guardi.d.ts",
     "language-manager.js",
     "curriculum-loader.js",
-    "adaptive-recommendation-policy.js",
-    "adaptive-learning.js",
     "audio-engine.js",
     "course-route-view.js",
-    "pronunciation-engine.js",
     "service-worker.js",
     "tap-translation.js",
     "writing-practice.js"

@@ -15,8 +15,8 @@
         ja: Object.freeze({ code: 'ja', locale: 'ja-JP', name: 'Japonés', flag: '🇯🇵', writingSystem: 'japanese', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ja_JP-hi_fi_captain-medium', repository: 'rhasspy/piper-voices', modelPath: 'ja/ja_JP/hi_fi_captain/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Japanese Hi-Fi Captain voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ja/', curriculum: Object.freeze({}), available: false }),
         ko: Object.freeze({ code: 'ko', locale: 'ko-KR', name: 'Coreano', flag: '🇰🇷', writingSystem: 'hangul', readingAid: 'optional', audioPolicy: 'planned', piper: Object.freeze({ engine: 'piper', model: 'ko_KR-kss-medium', repository: 'rhasspy/piper-voices', modelPath: 'ko/ko_KR/kss/medium', revision: '5ec43b186ef915a195d3ddbcfd9916e76c503c3f', attribution: 'Piper Korean KSS voice' }), get piperVoice() { return this.piper.model; }, voiceStatus: 'unverified', audioPath: './audio/ko/', curriculum: Object.freeze({}), available: false }),
     });;
-    const validateLanguageConfig = value => root.LanguageValidation.validateLanguageConfig(value);
-    const validateLanguageCatalog = entries => root.LanguageValidation.validateLanguageCatalog(entries);
+    const validateLanguageConfig = (value: unknown) => root.LanguageValidation.validateLanguageConfig(value);
+    const validateLanguageCatalog = (entries: unknown) => root.LanguageValidation.validateLanguageCatalog(entries);
 
     /** @param {unknown} code @returns {code is GuardiLanguageCode} */
     const supported = code => typeof code === 'string' && Object.prototype.hasOwnProperty.call(LANGUAGES, code);

@@ -4,10 +4,9 @@ Actualizado: 27 dic 2026.
 ## Migración TypeScript vigente
 - La lógica propia de Guardi se migra por módulos, primero tipando y adaptando con compatibilidad y después consolidando fuentes `.ts`; no convertir currículos, traducciones, dependencias ni artefactos generados como si fueran fuentes.
 - PR #1455 fusionada: `course-progression.ts` / `course-progression.js`.
-- Siguiente lote en rama `typescript/srs-engine`: extracción del motor SRS a `src/srs-engine.ts` y artefacto `srs-engine.js`. Typecheck y build pasaron en GitHub Actions; la PR de implementación aún está pendiente de abrir y validar.
-- Mantener el algoritmo SM-2, alias históricos, IndexedDB v1, almacén SRS y backup JSON v3 sin cambios de esquema. No usar `any` indiscriminado ni `@ts-nocheck`.
-- Pendiente después de SRS: DB, LessonEngine, App, scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`.
-
+- PR #1456 fusionada en `main` como `6ca57dc8bbd9b5f2f8142c42de08c9e866f99e26`: motor SRS extraído a `src/srs-engine.ts` / `srs-engine.js`. Regression post-merge, typecheck y despliegue Pages completados correctamente.
+- En curso, rama `typescript/db-engine`: extracción de IndexedDB a `src/db.ts` / `db.js`. Se preservan IndexedDB v1, stores `progress`, `srs`, `settings`, namespacing y backup JSON v3; CI aún pendiente.
+- No usar `any` indiscriminado ni `@ts-nocheck`. Pendiente después de DB: LessonEngine, App, scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`.
 ## Decisión vigente del dueño
 - Indonesio (id) se retira definitivamente de la app porque los derechos de la voz/modelo de audio no estaban suficientemente claros. No volver a generar ni distribuir su audio sin una revisión independiente que aclare derechos.
 - El reemplazo estratégico será chino mandarín simplificado (zh-Hans), pero todavía no está registrado ni disponible. Griego moderno (el) queda como posible idioma adicional después de los diez objetivos.

@@ -115,7 +115,6 @@ fn unique_bounded_ids(values: &[String], max_len: usize) -> bool {
         .all(|value| !value.is_empty() && value.len() <= max_len && seen.insert(value))
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;

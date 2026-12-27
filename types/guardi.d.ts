@@ -976,3 +976,38 @@ declare var UnitProgressUtils: Readonly<{
     isUnitAssessmentPassed(correct: number, total: number): boolean;
 }>;
 declare var ExerciseShuffle: Readonly<{ shuffleArray<T>(items: T[]): T[] }>;
+
+interface GuardiDatabaseRecord {
+    key: string;
+    val: GuardiMutableSrsRecord;
+    id?: string;
+    wordId?: string;
+}
+interface GuardiBackupDatabaseData {
+    language: string;
+    srs: readonly { key: string; val: unknown }[];
+    xp: unknown;
+    completedUnits: unknown;
+    completedLessons?: unknown;
+    customUnits: unknown;
+    syllabusPos: unknown;
+    studyActivity?: unknown;
+}
+interface GuardiDatabaseApi {
+    readonly dbName: string;
+    readonly version: 1;
+    db: IDBDatabase | null;
+    activeLanguage: string;
+    setActiveLanguage(code: string): void;
+    scopedKey(store: string, key: unknown, language?: string): string;
+    belongsToLanguage(store: string, key: unknown, language?: string): boolean;
+    logicalKey(store: string, key: unknown, language?: string): string;
+    init(): Promise<void>;
+    get(store: string, key: unknown): Promise<unknown>;
+    set(store: string, key: unknown, val: unknown): Promise<void>;
+    setMany(store: string, entries: readonly { key: unknown; val: unknown }[]): Promise<void>;
+    delete(store: string, key: unknown): Promise<void>;
+    getAll(store: string): Promise<GuardiDatabaseRecord[]>;
+    replaceBackupData(data: GuardiBackupDatabaseData): Promise<void>;
+}
+declare const DB: GuardiDatabaseApi;

@@ -19,13 +19,19 @@ fn status(exercise: &CurriculumExercise, response: &Value) -> &'static str {
 
 fn main() {
     let fixtures: Vec<Value> = serde_json::from_str(FIXTURES).expect("fixtures parse");
-    let cases: Vec<(CurriculumExercise, Value, String)> = fixtures.iter().map(|fixture| {
-        (
-            serde_json::from_value(fixture["exercise"].clone()).expect("exercise parses"),
-            fixture["response"].clone(),
-            fixture["expected"].as_str().expect("expected status").to_owned(),
-        )
-    }).collect();
+    let cases: Vec<(CurriculumExercise, Value, String)> = fixtures
+        .iter()
+        .map(|fixture| {
+            (
+                serde_json::from_value(fixture["exercise"].clone()).expect("exercise parses"),
+                fixture["response"].clone(),
+                fixture["expected"]
+                    .as_str()
+                    .expect("expected status")
+                    .to_owned(),
+            )
+        })
+        .collect();
 
     for (exercise, response, expected) in &cases {
         assert_eq!(status(exercise, response), expected);
@@ -44,8 +50,8 @@ fn main() {
                 black_box(status(black_box(exercise), black_box(response)));
             }
         }
-        samples.push(start.elapsed().as_secs_f64() * 1_000_000.0 /
-            (ITERATIONS * cases.len()) as f64);
+        samples
+            .push(start.elapsed().as_secs_f64() * 1_000_000.0 / (ITERATIONS * cases.len()) as f64);
     }
     samples.sort_by(f64::total_cmp);
     println!(

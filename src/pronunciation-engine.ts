@@ -1,6 +1,6 @@
 (function () {
     'use strict';
-    const PronunciationEngine: GuardiPronunciationEngineApi & { activeRecognition: GuardiSpeechRecognitionLike | null; activeButton: HTMLButtonElement | null } = {
+    const PronunciationEngine: GuardiPronunciationEngineApi & { activeRecognition: GuardiSpeechRecognitionLike | null; activeButton: HTMLButtonElement | null; getLanguageConfig(): GuardiLanguageConfig | { code: string; locale: string; name: string } } = {
         activeRecognition: null,
         activeButton: null,
         getLanguageConfig() {

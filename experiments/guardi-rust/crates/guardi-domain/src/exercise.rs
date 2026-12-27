@@ -80,7 +80,6 @@ impl CurriculumExercise {
 mod tests {
     use super::*;
 
-
     #[test]
     fn evaluates_multiple_choice_and_ordering_responses() {
         let multiple_choice: CurriculumExercise = serde_json::from_str(

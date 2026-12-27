@@ -1,4 +1,4 @@
-const DB = {
+var DB = {
     dbName: 'BahasaStudio3DB',
     version: 1,
     db: null,

@@ -10,7 +10,8 @@
         const availableList = document.getElementById('studyLanguageAvailableList');
         const upcomingList = document.getElementById('studyLanguageUpcomingList');
         const status = document.getElementById('studyLanguageSheetStatus');
-        if (!active || !Array.isArray(languages) || !availableList || !upcomingList) return false;
+        if (!active || !Array.isArray(languages) || !availableList || !upcomingList)
+            return false;
         const rawProgress = progress && typeof progress === 'object' ? progress : {};
         const total = typeof rawProgress.total === 'number' && Number.isSafeInteger(rawProgress.total) && rawProgress.total >= 0 ? rawProgress.total : 0;
         const completedValue = typeof rawProgress.completed === 'number' && Number.isSafeInteger(rawProgress.completed) && rawProgress.completed >= 0
@@ -21,21 +22,25 @@
             percent: typeof rawProgress.percent === 'number' && Number.isFinite(rawProgress.percent)
                 ? Math.max(0, Math.min(100, rawProgress.percent)) : 0
         };
-        if (currentFlag) currentFlag.textContent = active.flag;
-        if (currentName) currentName.textContent = active.name;
+        if (currentFlag)
+            currentFlag.textContent = active.flag;
+        if (currentName)
+            currentName.textContent = active.name;
         if (currentProgress) {
             currentProgress.textContent = (level ? level.id : '—') + ' · ' + safeProgress.percent +
                 '% completado · ' + safeProgress.completed + '/' + safeProgress.total + ' unidades';
         }
-        if (progressBar) progressBar.style.width = safeProgress.percent + '%';
+        if (progressBar)
+            progressBar.style.width = safeProgress.percent + '%';
         availableList.replaceChildren();
         upcomingList.replaceChildren();
-        const validLanguages = languages.filter(language => language && typeof language === 'object' &&
-            typeof language.code === 'string' && typeof language.name === 'string' &&
-            typeof language.flag === 'string' && typeof language.available === 'boolean');
+        const validLanguages = languages.filter((language) => Boolean(language && typeof language === 'object' && typeof language.code === 'string' &&
+            typeof language.name === 'string' && typeof language.flag === 'string' &&
+            typeof language.available === 'boolean'));
         const available = validLanguages.filter(language => language.available);
         const upcoming = validLanguages.filter(language => !language.available);
-        if (availableSection) availableSection.hidden = available.length < 2;
+        if (availableSection)
+            availableSection.hidden = available.length < 2;
         available.forEach(language => {
             const row = document.createElement('button');
             row.type = 'button';
@@ -57,7 +62,8 @@
             state.textContent = language.code === active.code ? 'Actual' : 'Listo';
             row.append(name, state);
             row.addEventListener('click', () => {
-                if (typeof onSelect === 'function') onSelect(language.code);
+                if (typeof onSelect === 'function')
+                    onSelect(language.code);
             });
             availableList.appendChild(row);
         });
@@ -80,7 +86,8 @@
             row.append(name, soon);
             upcomingList.appendChild(row);
         });
-        if (status) status.textContent = '';
+        if (status)
+            status.textContent = '';
         return true;
     };
 })();

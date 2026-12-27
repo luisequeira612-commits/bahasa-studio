@@ -8,49 +8,67 @@
         const config = value;
         const requiredStrings = ['code', 'locale', 'name', 'flag', 'audioPath'];
         for (const field of requiredStrings) {
-            if (typeof config[field] !== 'string' || !config[field].trim()) errors.push(field + '_required');
+            if (typeof config[field] !== 'string' || !config[field].trim())
+                errors.push(field + '_required');
         }
-        if (typeof config.code === 'string' && !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(config.code)) errors.push('code_invalid');
-        if (typeof config.piperVoice !== 'string' || !config.piperVoice.trim()) errors.push('piperVoice_required');
-        if (!['latin', 'cyrillic', 'japanese', 'hangul'].includes(String(config.writingSystem))) errors.push('writingSystem_invalid');
-        if (!['none', 'optional'].includes(String(config.readingAid))) errors.push('readingAid_invalid');
-        if (!['recorded', 'device_speech', 'planned', 'none'].includes(String(config.audioPolicy))) errors.push('audioPolicy_invalid');
+        if (typeof config.code === 'string' && !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(config.code))
+            errors.push('code_invalid');
+        if (typeof config.piperVoice !== 'string' || !config.piperVoice.trim())
+            errors.push('piperVoice_required');
+        if (!['latin', 'cyrillic', 'japanese', 'hangul'].includes(String(config.writingSystem)))
+            errors.push('writingSystem_invalid');
+        if (!['none', 'optional'].includes(String(config.readingAid)))
+            errors.push('readingAid_invalid');
+        if (!['recorded', 'device_speech', 'planned', 'none'].includes(String(config.audioPolicy)))
+            errors.push('audioPolicy_invalid');
         if (!config.piper || typeof config.piper !== 'object' || Array.isArray(config.piper)) {
             errors.push('piper_required');
-        } else {
+        }
+        else {
             const piper = config.piper;
             for (const field of ['model', 'repository', 'modelPath', 'revision', 'attribution']) {
-                if (typeof piper[field] !== 'string' || !piper[field].trim()) errors.push('piper_' + field + '_required');
+                if (typeof piper[field] !== 'string' || !piper[field].trim())
+                    errors.push('piper_' + field + '_required');
             }
-            if (piper.engine !== 'piper') errors.push('piper_engine_invalid');
+            if (piper.engine !== 'piper')
+                errors.push('piper_engine_invalid');
             if (typeof piper.modelPath === 'string' && (piper.modelPath.startsWith('/') || piper.modelPath.includes('..'))) {
                 errors.push('piper_modelPath_invalid');
             }
         }
-        if (config.audioPolicy === 'recorded' && config.audioMode !== 'recorded') errors.push('audioPolicy_mode_mismatch');
-        if (config.audioPolicy === 'device_speech' && config.audioMode !== 'speechSynthesis') errors.push('audioPolicy_mode_mismatch');
-        if (!['configured', 'candidate', 'unverified'].includes(String(config.voiceStatus))) errors.push('voiceStatus_invalid');
-        if (typeof config.available !== 'boolean') errors.push('available_required');
-        if (typeof config.audioPath === 'string' && !config.audioPath.startsWith('./audio/')) errors.push('audioPath_invalid');
+        if (config.audioPolicy === 'recorded' && config.audioMode !== 'recorded')
+            errors.push('audioPolicy_mode_mismatch');
+        if (config.audioPolicy === 'device_speech' && config.audioMode !== 'speechSynthesis')
+            errors.push('audioPolicy_mode_mismatch');
+        if (!['configured', 'candidate', 'unverified'].includes(String(config.voiceStatus)))
+            errors.push('voiceStatus_invalid');
+        if (typeof config.available !== 'boolean')
+            errors.push('available_required');
+        if (typeof config.audioPath === 'string' && !config.audioPath.startsWith('./audio/'))
+            errors.push('audioPath_invalid');
         if (!config.curriculum || typeof config.curriculum !== 'object' || Array.isArray(config.curriculum)) {
             errors.push('curriculum_required');
-        } else {
+        }
+        else {
             const curriculum = config.curriculum;
             for (const [level, path] of Object.entries(curriculum)) {
-                if (!['A1', 'A2', 'B1', 'B2'].includes(level)) errors.push('curriculum_level_invalid:' + level);
-                if (typeof path !== 'string' || !path.startsWith('./') || path.includes('..')) errors.push('curriculum_path_invalid:' + level);
+                if (!['A1', 'A2', 'B1', 'B2'].includes(level))
+                    errors.push('curriculum_level_invalid:' + level);
+                if (typeof path !== 'string' || !path.startsWith('./') || path.includes('..'))
+                    errors.push('curriculum_path_invalid:' + level);
             }
             if (config.initialLevels !== undefined) {
                 const initialLevels = config.initialLevels;
                 if (!Array.isArray(initialLevels) || initialLevels.length === 0 ||
                     !initialLevels.includes('A1') || !initialLevels.includes('A2') ||
-                    initialLevels.some(level => !['A1', 'A2', 'B1', 'B2'].includes(String(level))) ||
+                    initialLevels.some((level) => !['A1', 'A2', 'B1', 'B2'].includes(String(level))) ||
                     new Set(initialLevels).size !== initialLevels.length ||
-                    initialLevels.some(level => !Object.prototype.hasOwnProperty.call(curriculum, level))) {
+                    initialLevels.some((level) => !Object.prototype.hasOwnProperty.call(curriculum, String(level)))) {
                     errors.push('initialLevels_invalid');
                 }
             }
-            if (config.available === true && Object.keys(curriculum).length === 0) errors.push('available_without_curriculum');
+            if (config.available === true && Object.keys(curriculum).length === 0)
+                errors.push('available_without_curriculum');
         }
         if (config.testPhrase !== undefined && (typeof config.testPhrase !== 'string' || !config.testPhrase.trim())) {
             errors.push('testPhrase_invalid');
@@ -66,24 +84,28 @@
         }
         if (config.voiceFallbackLocales !== undefined &&
             (!Array.isArray(config.voiceFallbackLocales) ||
-                config.voiceFallbackLocales.some(locale => typeof locale !== 'string' || !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(locale)))) {
+                config.voiceFallbackLocales.some((locale) => typeof locale !== 'string' || !/^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(locale)))) {
             errors.push('voiceFallbackLocales_invalid');
         }
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
     function validateLanguageCatalog(entries) {
-        if (!Array.isArray(entries)) return Object.freeze({ valid: false, errors: Object.freeze(['catalog_not_array']) });
+        if (!Array.isArray(entries))
+            return Object.freeze({ valid: false, errors: Object.freeze(['catalog_not_array']) });
         const errors = [];
         const seen = new Set();
         for (const entry of entries) {
             const result = validateLanguageConfig(entry);
             errors.push(...result.errors);
             if (entry && typeof entry === 'object' && typeof entry.code === 'string') {
-                if (seen.has(entry.code)) errors.push('code_duplicate:' + entry.code);
-                seen.add(entry.code);
+                const code = entry.code;
+                if (seen.has(code))
+                    errors.push('code_duplicate:' + code);
+                seen.add(code);
             }
         }
-        if (entries.length === 0) errors.push('catalog_empty');
+        if (entries.length === 0)
+            errors.push('catalog_empty');
         return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
     }
     root.LanguageValidation = Object.freeze({ validateLanguageConfig, validateLanguageCatalog });

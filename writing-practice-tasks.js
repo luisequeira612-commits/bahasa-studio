@@ -72,7 +72,8 @@
     ];
     tasks.forEach(task => {
         Object.freeze(task.checklist);
-        if (task.vocabulary) Object.freeze(task.vocabulary);
+        if (task.vocabulary)
+            Object.freeze(task.vocabulary);
         Object.freeze(task);
     });
     Object.freeze(tasks);

@@ -1,10 +1,12 @@
 (function (root) {
     'use strict';
     root.renderLearningLevelSheetView = function ({ content, levels, onSelect } = {}) {
-        if (!content || typeof content.replaceChildren !== 'function' || !Array.isArray(levels)) return false;
+        if (!content || typeof content.replaceChildren !== 'function' || !Array.isArray(levels))
+            return false;
         content.replaceChildren();
         levels.forEach(level => {
-            if (!level || typeof level.id !== 'string') return;
+            if (!level || typeof level.id !== 'string')
+                return;
             const completed = Number.isFinite(level.completed) ? Math.max(0, level.completed) : 0;
             const total = Number.isFinite(level.total) ? Math.max(0, level.total) : 0;
             const row = document.createElement('button');
@@ -24,7 +26,8 @@
             check.textContent = level.selected ? '✓' : '';
             row.append(details, check);
             row.addEventListener('click', () => {
-                if (!row.disabled && typeof onSelect === 'function') onSelect(level.id);
+                if (!row.disabled && typeof onSelect === 'function')
+                    onSelect(level.id);
             });
             content.appendChild(row);
         });

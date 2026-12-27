@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js study-activity.js written-response.js word-meaning-popup.js adaptive-learning.js adaptive-recommendation-policy.js pronunciation-engine.js language-manager.js audio-engine.js course-route-view.js
+        run: git diff --exit-code -- $(find build -maxdepth 1 -name '*.js' -printf '%f ')
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax

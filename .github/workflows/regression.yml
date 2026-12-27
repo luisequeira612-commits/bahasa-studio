@@ -21,19 +21,8 @@ jobs:
         run: npm install
       - name: Build the TypeScript browser modules
         run: npm run build:web:modules
-      - name: Upload generated TypeScript browser artifacts for migration review
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: typescript-browser-batch-8
-          path: |
-            adaptive-learning.js
-            adaptive-recommendation-policy.js
-            pronunciation-engine.js
-          if-no-files-found: ignore
-          retention-days: 7
       - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js study-activity.js written-response.js word-meaning-popup.js
+        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js study-activity.js written-response.js word-meaning-popup.js adaptive-learning.js adaptive-recommendation-policy.js pronunciation-engine.js
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax

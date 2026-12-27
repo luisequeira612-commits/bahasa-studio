@@ -70,10 +70,10 @@ jobs:
           file out/srs.wasm
 
       - name: Compare Blood WebAssembly with the original JavaScript SRS
-        run: node --test experiments/blood-srs/tests/parity.test.cjs
+        run: node --test experiments/blood-srs/tests/run-parity.cjs
 
       - name: Benchmark JavaScript and Blood SRS
-        run: node --expose-gc experiments/blood-srs/benchmarks/bench.cjs experiments/blood-srs/benchmarks/results.json | tee "$RUNNER_TEMP/blood-srs-benchmark.json"
+        run: node --expose-gc experiments/blood-srs/benchmarks/run-benchmark.cjs experiments/blood-srs/benchmarks/results.json | tee "$RUNNER_TEMP/blood-srs-benchmark.json"
 
       - name: Upload experimental WebAssembly and benchmark results
         uses: actions/upload-artifact@v4

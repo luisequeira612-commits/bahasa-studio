@@ -1,14 +1,14 @@
 /** Spaced-repetition runtime extracted without changing its persistence contract. */
-interface GuardiSrsWord extends GuardiAdaptedVocabulary {
+interface GuardiSrsWord extends Omit<GuardiAdaptedVocabulary, 'example' | 'exampleTranslation'> {
     id: string;
     text: string;
     translation: string;
-    example?: string;
-    exampleTranslation?: string;
+    example: string | null;
+    exampleTranslation: string | null;
 }
 interface GuardiSrsCourseLevel { id: string; units: readonly { vocab?: readonly GuardiSrsWord[] }[]; }
-interface GuardiSrsQueueItem { vocab: GuardiSrsWord; srs: GuardiSrsRecord; direction?: string; }
-interface GuardiSrsDueItem { key: string; val: GuardiSrsRecord; }
+interface GuardiSrsQueueItem { vocab: GuardiSrsWord; srs: GuardiMutableSrsRecord; direction?: string; }
+interface GuardiSrsDueItem { key: string; val: GuardiMutableSrsRecord; }
 interface GuardiSrsEngineApi {
     activeQueue: GuardiSrsQueueItem[];
     currentIndex: number;
@@ -43,7 +43,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
 });
 
 /* 4. MOTOR DE REPASO ESPACIADO SM-2 */
-        const SRSEngine: GuardiSrsEngineApi = {
+        SRSEngine = {
             activeQueue: [],
             currentIndex: 0,
             sessionStats: { correct: 0, incorrect: 0 },
@@ -67,10 +67,10 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 const knownWord = getSrsWords()
                     .find(word => word && word.id === wordId);
                 if (!knownWord) return false;
-                const item = await this.getMergedSrsItem(wordId) || {
+                const item: GuardiMutableSrsRecord = (await this.getMergedSrsItem(wordId)) || {
                     wordId, interval: 0, repetition: 0, efactor: 2.5,
                     nextReview: Date.now(), attempts: 0, correct: 0, incorrect: 0, lastReviewed: null
-                };
+                } as GuardiSrsEngineApi;
                 item.savedForReview = true;
                 item.markedAt = Date.now();
                 await this.saveAttemptForDuplicateWords(wordId, item);
@@ -121,7 +121,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
             },
 
             async getDuplicateWordIds(wordId: string) {
-                const allWords = getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []));
+                const allWords = getSrsWords();
                 const sourceWord = allWords.find(word => word.id === wordId);
                 const language = LanguageManager.getActiveLanguage();
                 const key = String(adaptSrsVocabulary(sourceWord, language)?.text || '').trim().toLocaleLowerCase();
@@ -138,10 +138,10 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 const ids = await this.getDuplicateWordIds(wordId);
                 const records = (await Promise.all(ids.map(id => DB.get('srs', id))))
                     .filter(item => item && typeof item === 'object');
-                return window.SRSRecords.merge(records, wordId);
+                return window.SRSRecords.merge(records, wordId) as GuardiMutableSrsRecord | null;
             },
 
-            async saveAttemptForDuplicateWords(wordId: string, item: GuardiSrsRecord) {
+            async saveAttemptForDuplicateWords(wordId: string, item: GuardiMutableSrsRecord) {
                 const ids = await this.getDuplicateWordIds(wordId);
                 await DB.setMany('srs', ids.map(id => ({ key: id, val: { ...item, wordId: id } })));
             },
@@ -158,7 +158,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                     if (canonicalWord) byId.set(legacyId, adaptSrsVocabulary(canonicalWord, language));
                 }
                 const due = all.filter(i => i.val && vocabIds.has(i.key) &&
-                    (i.val.savedForReview === true || i.val.nextReview <= now) &&
+                    (i.val.savedForReview === true || (i.val.nextReview !== undefined && i.val.nextReview <= now)) &&
                     (i.val.savedForReview === true || !(i.val.attempts === 0 && i.val.lastReviewed === null && i.val.interval === 0 && i.val.repetition === 0)))
                     .sort((a, b) => {
                         const savedPriority = Number(b.val.savedForReview === true) - Number(a.val.savedForReview === true);
@@ -190,7 +190,7 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                     : rawDue;
                 const language = LanguageManager.getActiveLanguage();
                 const vocabById = new Map(getSrsWords().map(v => [v.id, adaptSrsVocabulary(v, language)] as const));
-                const selectedSize = Number(document.getElementById('srsSessionSize')?.value || this.maxSessionItems);
+                const selectedSize = Number((document.getElementById('srsSessionSize') as HTMLInputElement | null)?.value || this.maxSessionItems);
                 const sessionLimit = selectedSize === 0 ? sessionDue.length : Math.max(1, Math.min(50, selectedSize));
                 this.activeQueue = sessionDue.map(item => ({ vocab: vocabById.get(item.key), srs: item.val }))
                     .filter((item): item is GuardiSrsQueueItem => Boolean(item.vocab)).slice(0, sessionLimit);
@@ -204,13 +204,13 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 this.sessionNumber += 1;
                 this.sessionStats = { correct: 0, incorrect: 0 };
                 this.isGrading = false;
-                document.getElementById('srsDashboard').style.display = 'none';
-                document.getElementById('srsPracticeArea').style.display = 'block';
+                document.getElementById('srsDashboard')!.style.display = 'none';
+                document.getElementById('srsPracticeArea')!.style.display = 'block';
                 this.renderCard();
             },
 
             renderCard() {
-                const current = this.activeQueue[this.currentIndex];
+                const current = this.activeQueue[this.currentIndex]!;
                 const progress = document.getElementById('srsProgressText');
                 if (progress) progress.textContent = 'Tarjeta ' + (this.currentIndex + 1) + ' de ' + this.activeQueue.length;
                 const reverse = (this.currentIndex + this.sessionNumber) % 2 === 1;
@@ -218,15 +218,15 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 const targetName = language && language.name ? language.name : 'idioma objetivo';
                 const activeCode = LanguageManager.getActiveLanguage();
                 current.direction = reverse ? 'es-' + activeCode : activeCode + '-es';
-                document.getElementById('srsDirectionText').innerText = reverse
+                document.getElementById('srsDirectionText')!.innerText = reverse
                     ? 'Español → ' + targetName.toLocaleLowerCase()
                     : targetName + ' → español';
-                document.getElementById('srsPromptText').innerText = reverse ? current.vocab.translation : current.vocab.text;
-                document.getElementById('srsContextText').innerText = reverse ? (current.vocab.exampleTranslation || '') : (current.vocab.example || '');
-                document.getElementById('srsContextText').style.display = 'block';
-                document.getElementById('srsAnswerArea').style.display = 'none';
-                document.getElementById('srsRevealBtn').style.display = 'inline-flex';
-                if (!reverse) AudioEngine.speak(current.vocab.text);
+                document.getElementById('srsPromptText')!.innerText = reverse ? current.vocab.translation : current.vocab.text;
+                document.getElementById('srsContextText')!.innerText = reverse ? (current.vocab.exampleTranslation || '') : (current.vocab.example || '');
+                document.getElementById('srsContextText')!.style.display = 'block';
+                document.getElementById('srsAnswerArea')!.style.display = 'none';
+                document.getElementById('srsRevealBtn')!.style.display = 'inline-flex';
+                if (!reverse) window.AudioEngine.speak(current.vocab.text);
             },
 
             exitSession() {
@@ -235,26 +235,26 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                 // Leaving a session does not grade the current card; it remains due for next time.
                 this.activeQueue = [];
                 this.currentIndex = 0;
-                document.getElementById('srsDashboard').style.display = 'block';
-                document.getElementById('srsPracticeArea').style.display = 'none';
+                document.getElementById('srsDashboard')!.style.display = 'block';
+                document.getElementById('srsPracticeArea')!.style.display = 'none';
                 this.updateDashboardAfterExit();
             },
 
             async updateDashboardAfterExit() {
                 if (typeof App !== 'undefined' && typeof App.updateSrsView === 'function') {
-                    await App.updateSrsView();
+                    await App!.updateSrsView();
                 }
             },
 
             revealAnswer() {
                 const current = this.activeQueue[this.currentIndex];
-                if (current.direction.startsWith('es-')) {
-                    document.getElementById('srsAnswerText').innerText = current.vocab.text + (current.vocab.example ? ' (' + current.vocab.example + ')' : '');
+                if ((current.direction || '').startsWith('es-')) {
+                    document.getElementById('srsAnswerText')!.innerText = current.vocab.text + (current.vocab.example ? ' (' + current.vocab.example + ')' : '');
                 } else {
-                    document.getElementById('srsAnswerText').innerText = current.vocab.translation + (current.vocab.exampleTranslation ? ' (' + current.vocab.exampleTranslation + ')' : '');
+                    document.getElementById('srsAnswerText')!.innerText = current.vocab.translation + (current.vocab.exampleTranslation ? ' (' + current.vocab.exampleTranslation + ')' : '');
                 }
-                document.getElementById('srsAnswerArea').style.display = 'block';
-                document.getElementById('srsRevealBtn').style.display = 'none';
+                document.getElementById('srsAnswerArea')!.style.display = 'block';
+                document.getElementById('srsRevealBtn')!.style.display = 'none';
             },
 
             async submitGrade(grade: number) {
@@ -273,11 +273,11 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                     await this.recordAttempt(current.vocab.id, normalizedGrade);
                     if (this.activeQueue !== queue || this.currentIndex !== index) return;
                     try {
-                        await App.recordStudyActivity('review', 0);
+                        await App!.recordStudyActivity('review', 0);
                     } catch (activityError) {
                         console.error('No se pudo guardar la actividad de repaso:', activityError);
                     }
-                    App.addXp(2);
+                    App!.addXp(2);
                     if (normalizedGrade >= 3) this.sessionStats.correct++;
                     else this.sessionStats.incorrect++;
                     this.currentIndex++;
@@ -288,8 +288,8 @@ const LEGACY_SRS_ID_ALIASES: Readonly<Record<string, string>> = Object.freeze({
                         alert('¡Repaso completado!\nCorrectas: ' + this.sessionStats.correct +
                             '\nPara reforzar: ' + this.sessionStats.incorrect +
                             '\nRevisadas: ' + this.activeQueue.length);
-                        document.getElementById('srsDashboard').style.display = 'block';
-                        document.getElementById('srsPracticeArea').style.display = 'none';
+                        document.getElementById('srsDashboard')!.style.display = 'block';
+                        document.getElementById('srsPracticeArea')!.style.display = 'none';
                         await App.updateSrsView();
                     }
                 } catch (error) {

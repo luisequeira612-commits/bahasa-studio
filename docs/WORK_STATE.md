@@ -1,17 +1,15 @@
 # Guardi — estado de trabajo
 Actualizado: 27 dic 2026.
 
-## Migración TypeScript — runtime y motor SRS (27 dic 2026)
+## Migración TypeScript — runtime, SRS e IndexedDB (27 dic 2026)
 
-- PR #1455 fusionada en `main` como `e78c28e35f7563bac93adf8aa7151083d3450a56`. Se extrajeron las funciones de lecciones, evaluación final, desbloqueo y nivel actual a `src/course-progression.ts` / `course-progression.js`.
-- En la rama `typescript/srs-engine` se extrajo `SRSEngine` a `src/srs-engine.ts` / `srs-engine.js`; el script externo se carga después de `srs-records.js` y antes del runtime inline.
-- Se trasladó con el motor el mapa de alias históricos de vocabulario. Se conserva el algoritmo SM-2, la ventana de 12 horas, la deduplicación por palabra, las operaciones de guardado y la API utilizada por la interfaz.
-- Se mantienen el almacén IndexedDB `srs`, IndexedDB v1 y el backup JSON v3; no se cambia ningún esquema ni formato persistido.
-- Se añadieron comprobaciones de extracción y carga del módulo. Typecheck y compilación del módulo pasaron en GitHub Actions para el HEAD `713309bc980d76152c07220f7503b34c36a90224` ([ejecución](https://github.com/luisequeira612-commits/bahasa-studio/actions/runs/52182463365)).
-- La PR de este lote aún debe abrirse y pasar Regression, typecheck, calidad offline y preview antes de fusionar. No se ha hecho validación visual en Android.
-- El workflow temporal usado para compilar el artefacto y el archivo de activación se eliminaron de la rama.
-- Pendiente: extraer DB, LessonEngine y App por límites coherentes; después revisar `scripts/*.mjs` y pruebas propias `.cjs` / `.mjs`.
-
+- PR #1455 fusionada en `main` como `e78c28e35f7563bac93adf8aa7151083d3450a56`; se extrajeron las funciones de progresión de curso a `src/course-progression.ts` / `course-progression.js`.
+- PR #1456 fusionada como `6ca57dc8bbd9b5f2f8142c42de08c9e866f99e26`; `SRSEngine` y sus alias históricos viven en `src/srs-engine.ts` / `srs-engine.js`. Se conservan SM-2, la ventana de 12 horas, deduplicación, persistencia y API pública.
+- Validación post-merge de #1456: Regression completa, typecheck y despliegue de GitHub Pages completados correctamente.
+- Rama activa `typescript/db-engine`: extracción del objeto DB de `index.html` a `src/db.ts` / `db.js`. El módulo se carga después de `progress-namespace.js` y antes del runtime inline.
+- Se preserva IndexedDB v1 y sus stores `progress`, `srs`, `settings`; no se introducen migraciones ni operaciones destructivas. Se mantienen namespacing por idioma, reemplazo transaccional de backup y JSON v3.
+- Añadidas pruebas específicas de extracción y contrato; CI de la rama aún pendiente. No se ha hecho validación visual en Android.
+- Próximos bloques, una PR a la vez: terminar DB, después LessonEngine y App; revisar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs` al completar el runtime.
 ## 2026-12-22 — Publicación completa de alemán A1
 
 - Decisión aprobada: publicar las 35 unidades A1 en una sola entrega, conservando `verification.status: not_checked` como metadato interno. La publicación no se presenta como certificación lingüística/MCER.

@@ -11,10 +11,10 @@ var DB = {
         return ProgressNamespace.storageKey(store, key, language);
     },
     belongsToLanguage(store, key, language = this.activeLanguage) {
-        return ProgressNamespace.belongsToLanguage(store, key, language);
+        return window.ProgressNamespace.belongsToLanguage(store, key, language);
     },
     logicalKey(store, key, language = this.activeLanguage) {
-        return ProgressNamespace.logicalKey(store, key, language);
+        return window.ProgressNamespace.logicalKey(store, key, language);
     },
     init() {
         return new Promise((resolve, reject) => {
@@ -68,7 +68,7 @@ var DB = {
             const req = tx.objectStore(store).getAll();
             req.onsuccess = () => {
                 const records = req.result || [];
-                resolve(ProgressNamespace.filterRecords(store, records, this.activeLanguage));
+                resolve(window.ProgressNamespace.filterRecords(store, records, this.activeLanguage));
             };
             req.onerror = () => reject(req.error || new Error('No se pudieron leer los datos.'));
         });
@@ -101,7 +101,7 @@ var DB = {
             putSetting('completedLessons', data.completedLessons || []);
             putSetting('customUnits', data.customUnits);
             putSetting('syllabusPos', data.syllabusPos);
-            putSetting('studyActivity', data.studyActivity || StudyActivity.createDefault());
+            putSetting('studyActivity', data.studyActivity || window.StudyActivity.createDefault());
             settingsStore.put({ id: 'activeLanguage', wordId: 'activeLanguage', key: 'activeLanguage', val: language });
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error || new Error('No se pudo restaurar la copia.'));

@@ -299,6 +299,85 @@ fn record_attempt(input: std.json.Value) -> std.json.Value {
     object_set(item, updates.finish())
 }
 
+fn is_number_equal(v: std.json.Value, expected: f64) -> bool {
+    if !(v is .Number { .. }) { return false }
+    number(v, 0.0 / 0.0) == expected
+}
+
+fn allowed_id(ids: std.json.Value, key: str) -> bool {
+    match ids {
+        .List { items } => {
+            for i in 0..items.len() {
+                if (items.get(i).as_str() ?? "") == key { return true }
+            }
+            false
+        },
+        _ => false,
+    }
+}
+
+fn due_eligible(candidate: std.json.Value, ids: std.json.Value, now: f64) -> bool {
+    let value = field(candidate.clone(), "val")
+    if !is_object(value) { return false }
+    let key = field(candidate.clone(), "key").as_str() ?? ""
+    if key == "" || !allowed_id(ids, key) { return false }
+    if is_true(field(value.clone(), "savedForReview")) { return true }
+    if !has_key(value.clone(), "nextReview") { return false }
+    if !(number(field(value.clone(), "nextReview"), 0.0 / 0.0) <= now) { return false }
+    let never_started =
+        is_number_equal(field(value.clone(), "attempts"), 0.0) &&
+        has_key(value.clone(), "lastReviewed") &&
+        (field(value.clone(), "lastReviewed") is .Null) &&
+        is_number_equal(field(value.clone(), "interval"), 0.0) &&
+        is_number_equal(field(value, "repetition"), 0.0)
+    !never_started
+}
+
+fn due_before(a: std.json.Value, b: std.json.Value) -> bool {
+    let av = field(a.clone(), "val")
+    let bv = field(b.clone(), "val")
+    let a_saved = is_true(field(av.clone(), "savedForReview"))
+    let b_saved = is_true(field(bv.clone(), "savedForReview"))
+    if a_saved != b_saved { return a_saved }
+    let difficulty = number(js_or_zero(field(bv.clone(), "incorrect")), 0.0) -
+        number(js_or_zero(field(av.clone(), "incorrect")), 0.0)
+    if difficulty != 0.0 { return difficulty > 0.0 }
+    let a_ef = field(av.clone(), "efactor")
+    let b_ef = field(bv.clone(), "efactor")
+    let a_effort = if a_ef is .Null { 2.5 } else { number(a_ef, 0.0 / 0.0) }
+    let b_effort = if b_ef is .Null { 2.5 } else { number(b_ef, 0.0 / 0.0) }
+    let effort = a_effort - b_effort
+    if effort != 0.0 { return effort < 0.0 }
+    let a_next = number(js_or_zero(field(av, "nextReview")), 0.0)
+    let b_next = number(js_or_zero(field(bv, "nextReview")), 0.0)
+    a_next < b_next
+}
+
+fn due_items(input: std.json.Value) -> std.json.Value {
+    let records = field(input.clone(), "records")
+    let ids = field(input.clone(), "allowedIds")
+    let now = number(field(input, "now"), 0.0)
+    let .List { items } = records else { return .Null }
+    let mut due = std.buf.new<std.json.Value>()
+    for i in 0..items.len() {
+        let item = items.get(i).clone()
+        if due_eligible(item.clone(), ids.clone(), now) { due.push(item) }
+    }
+    let n = due.len()
+    if n > 1 {
+        for i in 0..n {
+            for j in 0..(n - i - 1) {
+                if due_before(due[j + 1].clone(), due[j].clone()) {
+                    let previous = due[j].clone()
+                    due[j] = due[j + 1].clone()
+                    due[j + 1] = previous
+                }
+            }
+        }
+    }
+    .List { items: due }
+}
+
 fn dispatch(input: std.json.Value) -> std.json.Value {
     let op = field(input.clone(), "op").as_str() ?? ""
     if op == "merge" {

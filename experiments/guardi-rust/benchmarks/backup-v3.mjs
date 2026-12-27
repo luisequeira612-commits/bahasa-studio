@@ -7,18 +7,19 @@ const here = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(join(here, '../fixtures/backup-v3.json'), 'utf8');
 
 function validateBackup(data) {
-  const uniqueIds = (values, max) => Array.isArray(values) &&
-    values.length <= max && values.every((value, index) =>
-      typeof value === 'string' && value.length > 0 &&
-      value.length <= (max === 200 ? 100 : 120) &&
-      values.indexOf(value) === index);
-  if (!data || data.version !== 3 || typeof data.language !== 'string' ||
+  const uniqueIds = (values, max, maxLength) => Array.isArray(values) &&
+    values.length <= max && new Set(values).size === values.length &&
+    values.every(value => typeof value === 'string' &&
+      value.length > 0 && value.length <= maxLength);
+  let validLanguage = false;
+  try { validLanguage = typeof data?.language === 'string' && Boolean(new Intl.Locale(data.language)); } catch {}
+  if (!data || data.version !== 3 || !validLanguage ||
       data.language.toLowerCase() === 'id' ||
       !Number.isSafeInteger(data.xp) || data.xp < 0 || data.xp > 1_000_000_000 ||
       !Number.isSafeInteger(data.syllabusPos) || data.syllabusPos < 0 || data.syllabusPos > 1000 ||
       data.customUnits.length !== 0 ||
-      !uniqueIds(data.completedUnits, 200) ||
-      !uniqueIds(data.completedLessons, 1000) ||
+      !uniqueIds(data.completedUnits, 200, 100) ||
+      !uniqueIds(data.completedLessons, 1000, 120) ||
       !Array.isArray(data.srs) || data.srs.length > 10_000) {
     throw new Error('Backup fixture failed the JS contract check');
   }

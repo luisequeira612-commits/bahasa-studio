@@ -46,7 +46,7 @@ vm.createContext(sandbox);
 vm.runInContext(recordsSource, sandbox);
 vm.runInContext(aggregationSource, sandbox);
 const SRSRecords = sandbox.window.SRSRecords;
-const SrsAggregationUtils = sandbox.SrsAggregationUtils;
+const SrsAggregationUtils = sandbox.SrsAggregationUtils || sandbox.window.SrsAggregationUtils;
 
 const attemptBody = extractBody(htmlSource, 'async recordAttempt(wordId, quality) {');
 const markBody = extractBody(htmlSource, 'async markForReview(wordId) {');

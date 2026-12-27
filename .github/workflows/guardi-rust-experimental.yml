@@ -39,6 +39,30 @@ jobs:
         run: |
           cargo install wasm-pack --locked
           wasm-pack build crates/guardi-wasm --target web --out-dir ../../web/pkg
+      - name: Smoke-test the generated browser binding
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import init, { evaluate_exercise } from "./web/pkg/guardi_wasm.js";
+
+          const wasm = await readFile("./web/pkg/guardi_wasm_bg.wasm");
+          await init({ module_or_path: wasm });
+          const exercise = JSON.stringify({
+            type: "mc",
+            prompt: "Choose",
+            answer: 1
+          });
+          assert.equal(
+            evaluate_exercise(exercise, JSON.stringify(1)),
+            JSON.stringify({ status: "correct" })
+          );
+          assert.equal(
+            JSON.parse(evaluate_exercise(exercise, JSON.stringify(0))).status,
+            "incorrect"
+          );
+          console.log("WASM browser binding smoke test passed.");
+          NODE
       - name: Upload browser demo
         uses: actions/upload-artifact@v4
         with:

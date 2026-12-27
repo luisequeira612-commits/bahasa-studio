@@ -1,0 +1,42 @@
+name: Temporary course progression extraction
+
+on:
+  push:
+    branches:
+      - typescript/course-progression
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: typescript/course-progression
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run deterministic extraction and verification
+        run: |
+          set -e
+          python3 tools/tmp-apply.py
+          npm install
+          npm run typecheck
+          npm run build:web:modules
+          cp build/course-progression.js .
+          rm -rf build package-lock.json node_modules
+          sha256sum -c tools/tmp-apply.sha256
+          rm tools/tmp-apply.py tools/tmp-apply.sha256
+      - name: Commit and push extraction
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "typescript: extract course progression from inline runtime"
+          git push origin HEAD:typescript/course-progression

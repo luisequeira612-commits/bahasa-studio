@@ -924,8 +924,18 @@ interface Window {
 }
 
 /** Existing IndexedDB facade used by runtime settings. */
+interface GuardiBackupDatabaseData {
+    language: string;
+    srs: readonly { key: string; val: unknown }[];
+    xp: unknown;
+    completedUnits: unknown;
+    completedLessons?: unknown;
+    customUnits: unknown;
+    syllabusPos: unknown;
+    studyActivity?: unknown;
+}
+
 interface GuardiDatabaseApi {
-    readonly dbName: string;
     readonly dbName: string;
     readonly version: 1;
     db: IDBDatabase | null;

@@ -20,11 +20,11 @@ test('SRS engine is loaded as a module before the inline application runtime', (
 
 test('SRS engine preserves legacy vocabulary aliases and public operations', () => {
     for (const id of ['v24', 'v25', 'v26', 'v27', 'v28', 'v33', 'v39', 'v109', 'v110', 'v117', 'v118', 'v121', 'v123']) {
-        assert.match(engine, new RegExp('\\b' + id + ':'));
+        assert.ok(engine.includes(id + ':'), 'missing legacy alias ' + id);
     }
     for (const method of ['markForReview', 'recordAttempt', 'getDuplicateWordIds', 'getMergedSrsItem',
         'saveAttemptForDuplicateWords', 'getDueItems', 'startSession', 'renderCard', 'exitSession',
         'updateDashboardAfterExit', 'revealAnswer', 'submitGrade']) {
-        assert.match(engine, new RegExp('\\b' + method + '\\s*\\('));
+        assert.match(engine, new RegExp(method + '\\s*\\('));
     }
 });

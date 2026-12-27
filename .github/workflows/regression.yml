@@ -273,6 +273,7 @@ jobs:
             srs-records.js
             exercise-shuffle.js
             unit-progress-utils.js
+            course-progression.js
             srs-aggregation-utils.js
             language-validation.js
             language-manager.js

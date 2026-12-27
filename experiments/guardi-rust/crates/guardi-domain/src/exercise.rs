@@ -38,7 +38,6 @@ impl CurriculumExercise {
     }
 }
 
-
 /// Result of evaluating an authored response with the deliberately strict
 /// first-pass rules supported by this experimental domain crate.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

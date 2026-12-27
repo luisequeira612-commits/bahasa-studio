@@ -13,6 +13,7 @@ test('SRS engine is loaded as a module before the inline application runtime', (
     const moduleTag = html.indexOf('<script src="./srs-engine.js"></script>');
     const inlineRuntime = html.indexOf('<script>', moduleTag);
     assert.ok(moduleTag >= 0, 'SRS engine module is included');
+    assert.ok(html.indexOf('<script src="./srs-records.js"></script>') < moduleTag, 'SRS record merger loads first');
     assert.ok(inlineRuntime > moduleTag, 'SRS engine loads before the inline runtime');
     assert.doesNotMatch(html, /const SRSEngine\s*=/);
 });

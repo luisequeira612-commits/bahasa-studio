@@ -5,7 +5,8 @@
             return;
         const models = new Map();
         cards.forEach(card => models.set(card.hostId, card));
-        root.document.querySelectorAll('[data-adaptive-recommendation]').forEach(element => {
+        root.document.querySelectorAll('[data-adaptive-recommendation]').forEach(host => {
+            const element = host;
             const card = models.get(element.id);
             if (!card)
                 return;
@@ -76,7 +77,7 @@
                 element.append(reviewRow);
             }
             else
-                element.append(heading, description, button);
+                host.append(heading, description, button);
         });
     }
     root.AdaptiveRecommendationView = Object.freeze({ render });

@@ -4,7 +4,8 @@
     if (!root.document) return;
     const models: Map<string, GuardiAdaptiveRecommendationCard> = new Map();
     cards.forEach(card => models.set(card.hostId, card));
-    root.document.querySelectorAll<HTMLElement>('[data-adaptive-recommendation]').forEach(element => {
+    root.document.querySelectorAll<HTMLElement>('[data-adaptive-recommendation]').forEach(host => {
+      const element = host;
       const card = models.get(element.id);
       if (!card) return;
       element.replaceChildren();
@@ -53,7 +54,7 @@
         }
       });
       if (isReview) { reviewRow!.append(button); element.append(reviewRow!); }
-      else element.append(heading, description, button);
+      else host.append(heading, description, button);
     });
   }
   root.AdaptiveRecommendationView = Object.freeze({ render });

@@ -1,5 +1,12 @@
 # Guardi — memoria operativa
-Actualizado: 11 dic 2026.
+Actualizado: 27 dic 2026.
+
+## Migración TypeScript vigente
+- La lógica propia de Guardi se migra por módulos, primero tipando y adaptando con compatibilidad y después consolidando fuentes `.ts`; no convertir currículos, traducciones, dependencias ni artefactos generados como si fueran fuentes.
+- PR #1455 fusionada: `course-progression.ts` / `course-progression.js`.
+- Siguiente lote en rama `typescript/srs-engine`: extracción del motor SRS a `src/srs-engine.ts` y artefacto `srs-engine.js`. Typecheck y build pasaron en GitHub Actions; la PR de implementación aún está pendiente de abrir y validar.
+- Mantener el algoritmo SM-2, alias históricos, IndexedDB v1, almacén SRS y backup JSON v3 sin cambios de esquema. No usar `any` indiscriminado ni `@ts-nocheck`.
+- Pendiente después de SRS: DB, LessonEngine, App, scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`.
 
 ## Decisión vigente del dueño
 - Indonesio (id) se retira definitivamente de la app porque los derechos de la voz/modelo de audio no estaban suficientemente claros. No volver a generar ni distribuir su audio sin una revisión independiente que aclare derechos.
@@ -7,7 +14,7 @@ Actualizado: 11 dic 2026.
 - Esta decisión supersede las tareas históricas de extracción, metadata, audio y currículo indonesio B1/B2. Los archivos curriculares y trackers que aún existan en el repositorio son archivo histórico, no runtime.
 
 ## Estado de Guardi
-- PWA estática, gratuita, offline-first, vanilla JS, GitHub Pages; interfaz y explicaciones en español.
+- PWA estática, gratuita, online-first, vanilla JS/TypeScript gradual, GitHub Pages; interfaz y explicaciones en español. Se conserva almacenamiento local ligero para progreso y preferencias.
 - Cursos disponibles: portugués brasileño (pt-BR), inglés estadounidense (en), italiano (it) y francés (fr), A1–B2.
 - Catálogo técnico actual: pt-BR, en, it, fr, de, nl, ru, ja, ko. Solo los cuatro primeros están disponibles. Alemán sigue en trabajo separado y no debe tratarse como publicado.
 - Hoja de ruta objetivo: pt-BR → en → it → fr → de → nl → ru → ja → ko → zh-Hans; completar A1–B2 antes de avanzar al siguiente idioma.

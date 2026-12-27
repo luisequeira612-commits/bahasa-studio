@@ -44,9 +44,7 @@ pub enum CourseLevel {
 }
 
 impl CourseLevel {
-    pub const ALL: [Self; 6] = [
-        Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2,
-    ];
+    pub const ALL: [Self; 6] = [Self::A1, Self::A2, Self::B1, Self::B2, Self::C1, Self::C2];
 
     pub const fn as_str(self) -> &'static str {
         match self {
@@ -120,6 +118,9 @@ mod tests {
 
     #[test]
     fn exposes_all_six_cefr_levels() {
-        assert_eq!(CourseLevel::ALL.map(CourseLevel::as_str), ["A1", "A2", "B1", "B2", "C1", "C2"]);
+        assert_eq!(
+            CourseLevel::ALL.map(CourseLevel::as_str),
+            ["A1", "A2", "B1", "B2", "C1", "C2"]
+        );
     }
 }

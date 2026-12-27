@@ -18,8 +18,8 @@ fn main() {
     for _ in 0..5 {
         let start = Instant::now();
         for _ in 0..iterations {
-            let value: LearnerBackupV3 = serde_json::from_str(black_box(FIXTURE))
-                .expect("fixture parses");
+            let value: LearnerBackupV3 =
+                serde_json::from_str(black_box(FIXTURE)).expect("fixture parses");
             value.validate().expect("fixture validates");
             black_box(serde_json::to_string(&value).expect("fixture serializes"));
         }

@@ -1,4 +1,4 @@
-name: Blood SRS experiment
+name: Blood SRS experiment (pinned toolchain)
 
 on:
   push:

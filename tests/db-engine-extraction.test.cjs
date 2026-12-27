@@ -35,7 +35,7 @@ test('backup replacement keeps its existing transaction, cursor order and langua
     assert.match(runtime, /srsStore\.openCursor\(\)/);
     assert.match(runtime, /this\.belongsToLanguage\('srs', cursor\.key, language\)/);
     assert.match(runtime, /this\.scopedKey\('srs', item\.key, language\)/);
-    assert.match(runtime, /putSetting\('studyActivity', data\.studyActivity \|\| StudyActivity\.createDefault\(\)\)/);
+    assert.match(runtime, /putSetting\('studyActivity', data\.studyActivity \|\| window\.StudyActivity\.createDefault\(\)\)/);
     assert.match(runtime, /ProgressNamespace\.filterRecords\(store, records, this\.activeLanguage\)/);
     assert.match(runtime, /tx\.oncomplete/);
 });

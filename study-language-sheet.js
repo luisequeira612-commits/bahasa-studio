@@ -1,7 +1,5 @@
 (function () {
     'use strict';
-
-    /** @type {Window['renderStudyLanguageSheetView']} */
     window.renderStudyLanguageSheetView = function (context) {
         const { languages, active, level, progress, onSelect } = context || {};
         const currentFlag = document.getElementById('studyLanguageCurrentFlag');
@@ -12,17 +10,15 @@
         const availableList = document.getElementById('studyLanguageAvailableList');
         const upcomingList = document.getElementById('studyLanguageUpcomingList');
         const status = document.getElementById('studyLanguageSheetStatus');
-
         if (!active || !Array.isArray(languages) || !availableList || !upcomingList) return false;
-
         const rawProgress = progress && typeof progress === 'object' ? progress : {};
-        const total = Number.isSafeInteger(rawProgress.total) && rawProgress.total >= 0 ? rawProgress.total : 0;
-        const completedValue = Number.isSafeInteger(rawProgress.completed) && rawProgress.completed >= 0
+        const total = typeof rawProgress.total === 'number' && Number.isSafeInteger(rawProgress.total) && rawProgress.total >= 0 ? rawProgress.total : 0;
+        const completedValue = typeof rawProgress.completed === 'number' && Number.isSafeInteger(rawProgress.completed) && rawProgress.completed >= 0
             ? rawProgress.completed : 0;
         const safeProgress = {
             total,
             completed: Math.min(total, completedValue),
-            percent: Number.isFinite(rawProgress.percent)
+            percent: typeof rawProgress.percent === 'number' && Number.isFinite(rawProgress.percent)
                 ? Math.max(0, Math.min(100, rawProgress.percent)) : 0
         };
         if (currentFlag) currentFlag.textContent = active.flag;
@@ -32,7 +28,6 @@
                 '% completado · ' + safeProgress.completed + '/' + safeProgress.total + ' unidades';
         }
         if (progressBar) progressBar.style.width = safeProgress.percent + '%';
-
         availableList.replaceChildren();
         upcomingList.replaceChildren();
         const validLanguages = languages.filter(language => language && typeof language === 'object' &&
@@ -41,7 +36,6 @@
         const available = validLanguages.filter(language => language.available);
         const upcoming = validLanguages.filter(language => !language.available);
         if (availableSection) availableSection.hidden = available.length < 2;
-
         available.forEach(language => {
             const row = document.createElement('button');
             row.type = 'button';
@@ -67,7 +61,6 @@
             });
             availableList.appendChild(row);
         });
-
         upcoming.forEach(language => {
             const row = document.createElement('div');
             row.className = 'language-picker-row is-upcoming';
@@ -87,7 +80,6 @@
             row.append(name, soon);
             upcomingList.appendChild(row);
         });
-
         if (status) status.textContent = '';
         return true;
     };

@@ -134,7 +134,29 @@ test('latest quality aggregation matches JavaScript', () => {
 });
 
 test('recordAttempt matches original code, including its Date.now reads', async () => {
-  for (const input of fixtures.attempts) {
+  const edgeCases = [
+    {
+      name: 'exactly-twelve-hour-boundary',
+      item: { wordId: 'boundary', interval: 1, repetition: 1, efactor: 2.5, attempts: 1, correct: 1, incorrect: 0, lastReviewed: 0 },
+      quality: 3, initialNextReview: 900, now: 43200000, nextReviewNow: 43200100
+    },
+    {
+      name: 'clock-moved-backwards',
+      item: { wordId: 'backwards', interval: 1, repetition: 1, efactor: 2.5, attempts: 1, correct: 1, incorrect: 0, lastReviewed: 200 },
+      quality: 3, initialNextReview: 900, now: 100, nextReviewNow: 110
+    },
+    {
+      name: 'missing-repetition-field',
+      item: { wordId: 'missing-repetition', interval: 2, efactor: 2.5, attempts: 1, correct: 0, incorrect: 0, lastReviewed: 500 },
+      quality: 3, initialNextReview: 900, now: 1000, nextReviewNow: 1100
+    },
+    {
+      name: 'non-numeric-quality',
+      item: { wordId: 'invalid-quality', interval: 6, repetition: 2, efactor: 2.4, attempts: 3, correct: 2, incorrect: 1, lastReviewed: 500 },
+      quality: 'not-a-number', initialNextReview: 900, now: 1000, nextReviewNow: 1100
+    }
+  ];
+  for (const input of [...fixtures.attempts, ...edgeCases]) {
     const times = input.item
       ? [input.now, input.nextReviewNow]
       : [input.initialNextReview, input.now, input.nextReviewNow];

@@ -14,10 +14,7 @@
   },
   "files": [
     "types/guardi.d.ts",
-    "language-manager.js",
     "curriculum-loader.js",
-    "audio-engine.js",
-    "course-route-view.js",
     "service-worker.js",
     "tap-translation.js",
     "writing-practice.js"

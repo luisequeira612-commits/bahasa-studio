@@ -18,7 +18,7 @@ test('IndexedDB engine is loaded after its namespace dependency and before inlin
     assert.ok(namespace >= 0 && database > namespace && curriculum > database);
     assert.doesNotMatch(html, /const DB\s*=/);
     assert.doesNotMatch(source, /@ts-nocheck|\bany\b/);
-    assert.match(runtime, /const DB =/);
+    assert.match(runtime, /var DB =/);
 });
 
 test('extracted database preserves IndexedDB v1 and the three existing object stores', () => {

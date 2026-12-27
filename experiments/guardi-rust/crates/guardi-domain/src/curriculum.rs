@@ -34,7 +34,11 @@ pub struct CurriculumBlock {
 /// A unit as authored in a curriculum block.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CurriculumUnit {
-    #[serde(rename = "unitNumber", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "unitNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub unit_number: Option<u32>,
     pub id: String,
     pub title: String,
@@ -129,7 +133,10 @@ mod tests {
             serde_json::from_str(source).expect("vocabulary should deserialize");
         assert_eq!(vocab.target.as_deref(), Some("こんにちは"));
         assert_eq!(
-            vocab.additional.get("transliteration").and_then(Value::as_str),
+            vocab
+                .additional
+                .get("transliteration")
+                .and_then(Value::as_str),
             Some("konnichiwa")
         );
         let encoded = serde_json::to_value(vocab).expect("vocabulary should serialize");
@@ -153,8 +160,7 @@ mod tests {
             "exercises":[{"type":"future_kind","prompt":"世界","payload":{"ok":true}}],
             "futureUnitField":"preserve me"
         }"#;
-        let unit: CurriculumUnit =
-            serde_json::from_str(source).expect("unit should deserialize");
+        let unit: CurriculumUnit = serde_json::from_str(source).expect("unit should deserialize");
         assert_eq!(unit.unit_number, Some(1));
         assert_eq!(unit.vocab[0].target.as_deref(), Some("こんにちは"));
         assert_eq!(unit.lessons[0].vocab_ids, vec![Value::String("v1".into())]);

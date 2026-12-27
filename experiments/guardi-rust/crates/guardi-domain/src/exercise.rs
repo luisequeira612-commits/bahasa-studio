@@ -55,7 +55,7 @@ impl CurriculumExercise {
         let expected = match self.exercise_type.as_str() {
             "mc" => self.field("answer"),
             "order" => self.field("correctOrder"),
-            "fill" | "translate_es_id" | "translate_es_target" | "write" => {
+            "fill" | "translate_es_id" | "translate_es_target" => {
                 if let Some(accepted) = self.field("acceptedAnswers").and_then(Value::as_array) {
                     return if accepted.iter().any(|answer| answer == response) {
                         ExerciseEvaluation::Correct
@@ -132,6 +132,18 @@ mod tests {
                 .expect("listen fixture should deserialize");
         assert_eq!(
             exercise.evaluate_response(&Value::from("hello")),
+            ExerciseEvaluation::Unsupported
+        );
+    }
+
+    #[test]
+    fn leaves_guided_writing_for_human_self_assessment() {
+        let exercise: CurriculumExercise = serde_json::from_str(
+            r#"{"type":"write","prompt":"Write a sentence","modelAnswer":"Hello!"}"#,
+        )
+        .expect("guided writing fixture should deserialize");
+        assert_eq!(
+            exercise.evaluate_response(&Value::from("Hello!")),
             ExerciseEvaluation::Unsupported
         );
     }

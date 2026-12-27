@@ -393,6 +393,8 @@ fn dispatch(input: std.json.Value) -> std.json.Value {
         mark_for_review(input)
     } else if op == "recordAttempt" {
         record_attempt(input)
+    } else if op == "dueItems" {
+        due_items(input)
     } else {
         .Null
     }

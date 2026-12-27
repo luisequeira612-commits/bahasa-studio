@@ -708,7 +708,7 @@ interface GuardiSrsQualityAggregate {
 }
 
 interface GuardiSrsQualityRecord {
-    readonly lastReviewed?: number | null;
+    readonly lastReviewed?: number;
     readonly lastQuality?: number;
 }
 

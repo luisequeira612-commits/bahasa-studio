@@ -4,7 +4,12 @@ use std::{fmt, str::FromStr};
 
 use unic_langid::LanguageIdentifier;
 
+mod curriculum;
 mod exercise;
+pub use curriculum::{
+    CourseManifest, CurriculumBlock, CurriculumLesson, CurriculumTrap, CurriculumUnit,
+    CurriculumVocabulary,
+};
 pub use exercise::CurriculumExercise;
 
 /// A canonicalized BCP-47 language identifier.

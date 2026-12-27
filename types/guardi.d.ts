@@ -505,7 +505,7 @@ interface GuardiAdaptiveSkillUtilsApi {
         language: string,
         supportedLanguages: readonly string[] | null | undefined
     ): GuardiAdaptiveSkillProfile;
-    weakestSkill(value: GuardiAdaptiveSkillProfile | null | undefined): GuardiAdaptiveWeakestSkill | null;
+    weakestSkill(value: GuardiAdaptiveSkillProfile | null | undefined): Omit<GuardiAdaptiveWeakestSkill, 'order'> | null;
     selectSkillLesson(
         skill: GuardiAdaptiveSkillKey,
         lessons: readonly (GuardiAdaptiveSkillLesson | null | undefined)[] | null | undefined

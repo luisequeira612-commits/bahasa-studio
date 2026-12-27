@@ -49,7 +49,7 @@ impl CurriculumExercise {
                     None => ExerciseEvaluation::Unsupported,
                 };
             }
-            "fill" | "translate_es_id" | "translate_es_target" => {}
+            "fill" | "translate_es_id" | "translate_es_target" | "translate_target_es" => {}
             _ => return ExerciseEvaluation::Unsupported,
         }
 
@@ -166,10 +166,7 @@ fn normalize(value: &str) -> String {
 }
 
 fn is_combining_mark(ch: char) -> bool {
-    matches!(
-        ch as u32,
-        0x0300..=0x036f | 0x1ab0..=0x1aff | 0x1dc0..=0x1dff | 0x20d0..=0x20ff | 0xfe20..=0xfe2f
-    )
+    matches!(ch as u32, 0x0300..=0x036f)
 }
 
 fn one_word_typo(input: &str, expected: &str) -> bool {
@@ -183,7 +180,7 @@ fn one_word_typo(input: &str, expected: &str) -> bool {
         if left == right {
             continue;
         }
-        if left.chars().count().min(right.chars().count()) < 5 || !one_edit_apart(left, right) {
+        if left.encode_utf16().count().min(right.encode_utf16().count()) < 5 || !one_edit_apart(left, right) {
             return false;
         }
         differences += 1;
@@ -195,8 +192,8 @@ fn one_word_typo(input: &str, expected: &str) -> bool {
 }
 
 fn one_edit_apart(a: &str, b: &str) -> bool {
-    let a: Vec<char> = a.chars().collect();
-    let b: Vec<char> = b.chars().collect();
+    let a: Vec<u16> = a.encode_utf16().collect();
+    let b: Vec<u16> = b.encode_utf16().collect();
     if a == b || a.len().abs_diff(b.len()) > 1 {
         return false;
     }

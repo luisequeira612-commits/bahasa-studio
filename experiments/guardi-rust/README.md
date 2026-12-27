@@ -27,6 +27,10 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
+## Browser bridge
+
+The `guardi-wasm` crate exposes the first strict exercise evaluator through a small WebAssembly boundary. It accepts exercise and response JSON strings and returns a compact JSON result. The CI workflow checks the `wasm32-unknown-unknown` target. This is a browser-callable Rust core, not yet a complete course UI or a production integration.
+
 ## First comparison workload
 The Rust and JavaScript prototypes run the same committed JSON v3 fixture through parse, structural validation, and serialization. GitHub Actions executes both on the same runner and reports median time per operation. This is a narrow codec workload, not an end-to-end app benchmark; it does not establish which full application is better. The fixture and scripts are shared with the later Blood experiment.
 

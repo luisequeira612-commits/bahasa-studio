@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const fixtures = JSON.parse(readFileSync(join(here, '../fixtures/exercise-parity.json'), 'utf8'));
+export const fixtures = JSON.parse(readFileSync(join(here, '../fixtures/exercise-parity.json'), 'utf8'));
 
 // Pure comparison logic copied from src/written-response.ts. The fixture runner
 // keeps the production reference behavior independent from the Rust evaluator.
@@ -41,7 +41,7 @@ function optionalVariants(answer, words) {
   }
   return variants;
 }
-function referenceStatus(exercise, response) {
+export function referenceStatus(exercise, response) {
   if (exercise.type === 'mc') return exercise.answer === response ? 'correct' : 'incorrect';
   if (exercise.type === 'order') return JSON.stringify(exercise.correctOrder) === JSON.stringify(response) ? 'correct' : 'incorrect';
   if (!['fill', 'translate_es_id', 'translate_es_target', 'translate_target_es'].includes(exercise.type)) return 'unsupported';

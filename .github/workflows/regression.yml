@@ -21,18 +21,8 @@ jobs:
         run: npm install
       - name: Build the TypeScript browser modules
         run: npm run build:web:modules
-      - name: Upload generated TypeScript browser modules for artifact verification
-        uses: actions/upload-artifact@v4
-        with:
-          name: typescript-browser-batch-7
-          path: |
-            study-activity.js
-            written-response.js
-            word-meaning-popup.js
-          if-no-files-found: error
-          retention-days: 2
       - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js
+        run: git diff --exit-code -- tap-translation-text-utils.js pronunciation-text-utils.js exercise-shuffle.js unit-progress-utils.js language-validation.js progress-namespace.js writing-practice-tasks.js study-activity.js written-response.js word-meaning-popup.js
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax

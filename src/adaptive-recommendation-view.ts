@@ -5,6 +5,7 @@
     const models: Map<string, GuardiAdaptiveRecommendationCard> = new Map();
     cards.forEach(card => models.set(card.hostId, card));
     root.document.querySelectorAll<HTMLElement>('[data-adaptive-recommendation]').forEach(host => {
+      // Retain the host reference for the existing DOM append contract.
       const element = host;
       const card = models.get(element.id);
       if (!card) return;

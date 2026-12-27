@@ -1,0 +1,12 @@
+namespace srs;
+
+@export("srs_ping")
+pub fn ping(input: [u8], mut output: [u8]) -> i32 {
+    if output.len() < input.len() { return -1 }
+    for i in 0..input.len() {
+        output[i] = input[i]
+    }
+    input.len().to_i32()
+}
+
+pub fn main() -> u8 { 0 }

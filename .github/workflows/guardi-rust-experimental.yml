@@ -75,3 +75,5 @@ jobs:
         run: |
           cargo run --release --example backup_benchmark -p guardi-domain
           node benchmarks/backup-v3.mjs
+          cargo run --release --example exercise_benchmark -p guardi-domain
+          node benchmarks/exercise-benchmark.mjs

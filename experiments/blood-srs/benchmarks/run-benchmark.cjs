@@ -163,7 +163,7 @@ async function main() {
     },
     record_attempt: {
       javascript: await measureAsync(() => jsAttempt(attemptInput)),
-      blood_wasm_bridge: measureSync(() => blood.call({
+      blood_wasm_bridge: await measureAsync(async () => blood.call({
         op: 'recordAttempt', item: attemptInput.item, quality: attemptInput.quality,
         initialNextReview: attemptInput.initialNextReview, now: attemptInput.now,
         nextReviewNow: attemptInput.nextReviewNow
@@ -171,7 +171,7 @@ async function main() {
     },
     mark_for_review: {
       javascript: await measureAsync(() => jsMark(markInput)),
-      blood_wasm_bridge: measureSync(() => blood.call({ op: 'markForReview', ...markInput }))
+      blood_wasm_bridge: await measureAsync(async () => blood.call({ op: 'markForReview', ...markInput }))
     },
     due_items: {
       javascript: measureSync(() => jsDue(dueInput)),

@@ -514,6 +514,7 @@ interface GuardiAdaptiveSkillUtilsApi {
 
 interface Window {
     AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
+    LanguageValidation: Readonly<{ validateLanguageConfig(value: unknown): GuardiValidationResult; validateLanguageCatalog(entries: unknown): GuardiValidationResult }>;
 }
 
 
@@ -919,8 +920,8 @@ interface GuardiSrsRecord { attempts?: number; correct?: number; incorrect?: num
 interface GuardiSrsRecordsApi { merge(records: unknown, wordId: string): (GuardiSrsRecord & { wordId: string }) | null; }
 interface GuardiStudyHistoryRecordsApi { normalizeDay(value: unknown): GuardiStudyHistoryDay | null; emptyDay(date: string): GuardiStudyHistoryDay; safeCount(value: unknown): boolean; }
 interface GuardiAdaptiveSkillUtilsApi {
- skillStatsForLanguage(profiles: unknown, language: string, supportedLanguages: readonly string[]): Record<string, unknown>;
- weakestSkill(value: unknown): { key: string; label: string; attempts: number; accuracy: number } | null;
+ skillStatsForLanguage(profiles: unknown, language: string, supportedLanguages: readonly string[]): GuardiAdaptiveSkillProfile;
+ weakestSkill(value: unknown): Omit<GuardiAdaptiveWeakestSkill, 'order'> | null;
  selectSkillLesson(skill: string, lessons: unknown): { unitId: string; lessonIndex: number; unitTitle?: string; title?: string } | null;
 }
 interface Window {

@@ -188,5 +188,112 @@
     },
     "response": "Hello",
     "expected": "unsupported"
+  },
+  {
+    "id": "empty-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": ""
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "null-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": null
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "false-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": false
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "zero-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": 0
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "numeric-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": 1
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
+  },
+  {
+    "id": "truthy-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": true
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
+  },
+  {
+    "id": "object-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": {
+            "reviewed": true
+          }
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
   }
 ]

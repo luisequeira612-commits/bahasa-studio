@@ -1,0 +1,228 @@
+{
+  "blood_version": "0.0.25",
+  "build": "wasm32-unknown-unknown; cdylib; --export-memory; Blood release build with --opt 3",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "startup_ms": 1.175,
+  "size_bytes": {
+    "wasm_raw": 242015,
+    "wasm_gzip": 92200,
+    "javascript_srs_raw": 8483,
+    "javascript_srs_gzip": 2049,
+    "blood_wasm_plus_bridge_raw": 243591,
+    "blood_wasm_plus_bridge_gzip": 92965
+  },
+  "memory_snapshot_bytes": {
+    "node_heap_after_gc": 5245968,
+    "node_heap_delta_after_10000_blood_calls": 10464,
+    "blood_wasm_linear_memory_capacity": 2162688,
+    "note": "WASM linear-memory capacity is reserved memory, not live heap usage; Node heap is process-wide and not a directly equivalent metric."
+  },
+  "benchmarks": {
+    "merge": {
+      "javascript": {
+        "median_ns_per_op": 5523,
+        "samples_ns_per_op": [
+          9759,
+          14285,
+          5804,
+          5234,
+          5452,
+          5337,
+          5523
+        ],
+        "iterations": 1500,
+        "samples": 7
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 19756,
+        "samples_ns_per_op": [
+          34798,
+          23284,
+          24993,
+          19469,
+          19220,
+          18967,
+          19756
+        ],
+        "iterations": 1500,
+        "samples": 7
+      }
+    },
+    "normalize": {
+      "javascript": {
+        "median_ns_per_op": 185,
+        "samples_ns_per_op": [
+          201,
+          235,
+          218,
+          185,
+          156,
+          154,
+          161
+        ],
+        "iterations": 1500,
+        "samples": 7
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 1640,
+        "samples_ns_per_op": [
+          1695,
+          1907,
+          1640,
+          1725,
+          1518,
+          1502,
+          1447
+        ],
+        "iterations": 1500,
+        "samples": 7
+      }
+    },
+    "earliest_timestamp": {
+      "javascript": {
+        "median_ns_per_op": 495,
+        "samples_ns_per_op": [
+          547,
+          585,
+          603,
+          495,
+          469,
+          473,
+          474
+        ],
+        "iterations": 1500,
+        "samples": 7
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 1802,
+        "samples_ns_per_op": [
+          1866,
+          1951,
+          1868,
+          1802,
+          1758,
+          1793,
+          1786
+        ],
+        "iterations": 1500,
+        "samples": 7
+      }
+    },
+    "update_latest_quality": {
+      "javascript": {
+        "median_ns_per_op": 647,
+        "samples_ns_per_op": [
+          701,
+          735,
+          760,
+          639,
+          640,
+          638,
+          647
+        ],
+        "iterations": 1500,
+        "samples": 7
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 4531,
+        "samples_ns_per_op": [
+          4606,
+          4701,
+          4531,
+          4460,
+          4433,
+          4457,
+          4701
+        ],
+        "iterations": 1500,
+        "samples": 7
+      }
+    },
+    "record_attempt": {
+      "javascript": {
+        "median_ns_per_op": 4271,
+        "samples_ns_per_op": [
+          4244,
+          4302,
+          4271,
+          4183,
+          4568
+        ],
+        "iterations": 300,
+        "samples": 5
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 13608,
+        "samples_ns_per_op": [
+          13608,
+          19214,
+          19103,
+          12462,
+          11840
+        ],
+        "iterations": 300,
+        "samples": 5
+      }
+    },
+    "mark_for_review": {
+      "javascript": {
+        "median_ns_per_op": 5668,
+        "samples_ns_per_op": [
+          5668,
+          5591,
+          5166,
+          6380,
+          5729
+        ],
+        "iterations": 300,
+        "samples": 5
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 6085,
+        "samples_ns_per_op": [
+          6638,
+          6320,
+          6085,
+          5857,
+          5859
+        ],
+        "iterations": 300,
+        "samples": 5
+      }
+    },
+    "due_items": {
+      "javascript": {
+        "median_ns_per_op": 1620,
+        "samples_ns_per_op": [
+          2418,
+          1806,
+          1747,
+          1620,
+          1597,
+          1586,
+          1590
+        ],
+        "iterations": 1500,
+        "samples": 7
+      },
+      "blood_wasm_bridge": {
+        "median_ns_per_op": 51014,
+        "samples_ns_per_op": [
+          55780,
+          51335,
+          51014,
+          50894,
+          50811,
+          50889,
+          51119
+        ],
+        "iterations": 1500,
+        "samples": 7
+      }
+    }
+  }
+}

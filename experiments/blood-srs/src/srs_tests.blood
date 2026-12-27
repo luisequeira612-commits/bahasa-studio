@@ -1,0 +1,17 @@
+namespace srs;
+
+test "the exported ABI probe copies bytes without changing them" {
+    let input: [u8; 4] = [71, 117, 97, 114]
+    let mut output: [u8; 4] = [0, 0, 0, 0]
+    assert ping(input, mut output) == 4
+    assert output[0] == 71
+    assert output[1] == 117
+    assert output[2] == 97
+    assert output[3] == 114
+}
+
+test "the exported ABI probe refuses a short output buffer" {
+    let input: [u8; 2] = [1, 2]
+    let mut output: [u8; 1] = [0]
+    assert ping(input, mut output) == -1
+}

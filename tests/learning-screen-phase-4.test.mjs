@@ -112,7 +112,7 @@ test('phase four layout uses one spacing rule, a separated red progress ring and
   assert.match(route, /const nodeStep = nodeDiameter \+ 18/);
   assert.match(route, /const currentTitleExtra = 38/);
   assert.match(route, /const currentBubbleClearance = 56/);
-  assert.ok(route.includes('if (isCurrent && index > 0) nextNodeTop += currentBubbleClearance'));
+  assert.match(route, /if \(isCurrent && index > 0\)\s+nextNodeTop \+= currentBubbleClearance/);
   assert.match(route, /let nextNodeTop = nodeRadius \+ 24/);
   assert.ok(route.includes('nextNodeTop += currentBubbleClearance'));
   assert.match(route, /node\.style\.width = '56px'/);

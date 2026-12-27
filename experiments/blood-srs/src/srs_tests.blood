@@ -2,7 +2,7 @@ namespace srs;
 
 test "the exported ABI probe copies bytes without changing them" {
     let input: [u8; 4] = [71, 117, 97, 114]
-    let mut output: [u8; 4] = [0, 0, 0, 0]
+    let output: [u8; 4] = [0, 0, 0, 0]
     assert ping(input, mut output) == 4
     assert output[0] == 71
     assert output[1] == 117

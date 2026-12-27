@@ -20,8 +20,7 @@
 
     /** @param {unknown} code @returns {code is GuardiLanguageCode} */
     const supported = (code: unknown): code is GuardiLanguageCode => typeof code === 'string' && Object.prototype.hasOwnProperty.call(LANGUAGES, code);
-    /** @type {GuardiLanguageCode} */
-    let activeLanguage = 'pt-BR';
+    let activeLanguage: GuardiLanguageCode = 'pt-BR';
     /** @type {GuardiLanguageManagerOptions | null} */
     let adapter: GuardiLanguageManagerOptions | null = null;
 

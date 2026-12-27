@@ -150,11 +150,12 @@ test('leaving a lesson early does not write a completed lesson key', async () =>
 });
 
 test('the new path is mobile-first and keeps the backup format and offline worker untouched', async () => {
-  const [indexSource, css, manifest, worker] = await Promise.all([
+  const [indexSource, css, manifest, worker, databaseSource] = await Promise.all([
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../styles.css', import.meta.url), 'utf8'),
     readFile(new URL('../manifest.json', import.meta.url), 'utf8'),
-    readFile(new URL('../service-worker.js', import.meta.url), 'utf8')
+    readFile(new URL('../service-worker.js', import.meta.url), 'utf8'),
+    readFile(new URL('../db.js', import.meta.url), 'utf8')
   ]);
   assert.match(indexSource, /unitBottomSheet/);
   assert.match(indexSource, /bahasaStudioUnitSkipId/);
@@ -162,7 +163,7 @@ test('the new path is mobile-first and keeps the backup format and offline worke
   assert.match(css, /min-width: 44px/);
   assert.match(css, /min-height: 44px/);
   assert.match(indexSource, /completedLessons: this\.completedLessons/);
-  assert.match(indexSource, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
+  assert.match(databaseSource, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
   assert.match(manifest, /"display":\s*"standalone"/);
   assert.match(worker, /bahasa-studio-v3\.8\./);
 });

@@ -924,11 +924,33 @@ interface Window {
 }
 
 /** Existing IndexedDB facade used by runtime settings. */
+interface GuardiBackupDatabaseData {
+    language: string;
+    srs: readonly { key: string; val: unknown }[];
+    xp: unknown;
+    completedUnits: unknown;
+    completedLessons?: unknown;
+    customUnits: unknown;
+    syllabusPos: unknown;
+    studyActivity?: unknown;
+}
+
 interface GuardiDatabaseApi {
-    set(store: string, key: string, value: unknown): Promise<unknown>;
-    get(store: string, key: string): Promise<GuardiMutableSrsRecord | null>;
+    readonly dbName: string;
+    readonly version: 1;
+    db: IDBDatabase | null;
+    activeLanguage: string;
+    setActiveLanguage(code: string): void;
+    scopedKey(store: string, key: unknown, language?: string): string;
+    belongsToLanguage(store: string, key: unknown, language?: string): boolean;
+    logicalKey(store: string, key: unknown, language?: string): string;
+    init(): Promise<void>;
+    set(store: string, key: unknown, value: unknown): Promise<void>;
+    get(store: string, key: unknown): Promise<unknown>;
     getAll(store: string): Promise<GuardiSrsDueItem[]>;
-    setMany(store: string, records: readonly { key: string; val: GuardiMutableSrsRecord }[]): Promise<unknown>;
+    setMany(store: string, records: readonly { key: unknown; val: unknown }[]): Promise<void>;
+    delete(store: string, key: unknown): Promise<void>;
+    replaceBackupData(data: GuardiBackupDatabaseData): Promise<void>;
 }
 declare var DB: GuardiDatabaseApi;
 declare function adaptSrsVocabulary(word: unknown, language: string): GuardiSrsWord | null;
@@ -976,3 +998,5 @@ declare var UnitProgressUtils: Readonly<{
     isUnitAssessmentPassed(correct: number, total: number): boolean;
 }>;
 declare var ExerciseShuffle: Readonly<{ shuffleArray<T>(items: T[]): T[] }>;
+
+

@@ -5,6 +5,5 @@ Package {
     toolchain: "0.0.25"
     ffi: Ffi {
         symbols: ["srs_ping"]
-        common: Link { ld_flags: ["--export-memory"] }
     }
 }

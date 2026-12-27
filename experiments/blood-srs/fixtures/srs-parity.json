@@ -1,0 +1,144 @@
+{
+  "merge": {
+    "wordId": "canonical-word",
+    "records": [
+      {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "lastReviewed": 100,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 86400100,
+        "savedForReview": false,
+        "markedAt": 100,
+        "lastQuality": 3
+      },
+      {
+        "attempts": 2,
+        "correct": 1,
+        "incorrect": 1,
+        "lastReviewed": 200,
+        "interval": 6,
+        "repetition": 2,
+        "efactor": 2.4,
+        "nextReview": 518400200,
+        "savedForReview": true,
+        "markedAt": 250,
+        "lastQuality": 4
+      },
+      {
+        "attempts": 1,
+        "correct": 1,
+        "incorrect": 0,
+        "lastReviewed": 100,
+        "interval": 1,
+        "repetition": 1,
+        "efactor": 2.5,
+        "nextReview": 86400100,
+        "savedForReview": false,
+        "markedAt": 100,
+        "lastQuality": 3
+      },
+      null,
+      []
+    ]
+  },
+  "attempts": [
+    {
+      "name": "first-success",
+      "item": {
+        "wordId": "w1",
+        "interval": 0,
+        "repetition": 0,
+        "efactor": 2.5,
+        "nextReview": 0,
+        "attempts": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "lastReviewed": null,
+        "savedForReview": true
+      },
+      "quality": 3,
+      "initialNextReview": 900,
+      "now": 1000,
+      "nextReviewNow": 1100
+    },
+    {
+      "name": "same-day-reinforcement",
+      "item": {
+        "wordId": "w2",
+        "interval": 6,
+        "repetition": 2,
+        "efactor": 2.4,
+        "nextReview": 0,
+        "attempts": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "lastReviewed": 500,
+        "savedForReview": true
+      },
+      "quality": 3,
+      "initialNextReview": 900,
+      "now": 1000,
+      "nextReviewNow": 1100
+    },
+    {
+      "name": "failed-answer",
+      "item": {
+        "wordId": "w3",
+        "interval": 6,
+        "repetition": 2,
+        "efactor": 2.4,
+        "nextReview": 0,
+        "attempts": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "lastReviewed": 500,
+        "savedForReview": false
+      },
+      "quality": 1,
+      "initialNextReview": 900,
+      "now": 1000,
+      "nextReviewNow": 1100
+    },
+    {
+      "name": "new-word",
+      "item": null,
+      "quality": 1,
+      "initialNextReview": 900,
+      "now": 1000,
+      "nextReviewNow": 1100
+    }
+  ],
+  "markForReview": {
+    "wordId": "w4",
+    "item": {
+      "wordId": "w4",
+      "interval": 2,
+      "repetition": 1,
+      "efactor": 2.5,
+      "nextReview": 100,
+      "attempts": 2,
+      "correct": 1,
+      "incorrect": 1,
+      "lastReviewed": 100,
+      "savedForReview": false
+    },
+    "initialNextReview": 900,
+    "markedAt": 1234
+  },
+  "due": {
+    "now": 1000,
+    "allowedIds": ["w1", "w2", "w3", "w4", "w5"],
+    "records": [
+      {"key": "w1", "val": {"attempts": 1, "lastReviewed": 100, "interval": 1, "repetition": 1, "incorrect": 0, "efactor": 2.5, "nextReview": 500}},
+      {"key": "w2", "val": {"savedForReview": true, "attempts": 0, "lastReviewed": null, "interval": 0, "repetition": 0, "incorrect": 0, "efactor": 2.5, "nextReview": 5000}},
+      {"key": "w3", "val": {"attempts": 0, "lastReviewed": null, "interval": 0, "repetition": 0, "nextReview": 500}},
+      {"key": "w4", "val": {"attempts": 3, "lastReviewed": 100, "interval": 1, "repetition": 1, "incorrect": 3, "efactor": 2.5, "nextReview": 300}},
+      {"key": "w5", "val": {"attempts": 1, "lastReviewed": 100, "interval": 1, "repetition": 1, "incorrect": 1, "efactor": 2.0, "nextReview": 300}},
+      {"key": "not-allowed", "val": {"attempts": 1, "lastReviewed": 100, "interval": 1, "repetition": 1, "nextReview": 300}}
+    ]
+  }
+}

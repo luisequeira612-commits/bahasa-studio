@@ -1045,8 +1045,8 @@ interface GuardiLessonSrsEngineApi {
     recordAttempt(wordId: string, quality: number): Promise<void>;
 }
 interface GuardiLessonEngineApi {
-    currentUnit: GuardiCourseUnit | null;
-    currentLesson: GuardiUnitLesson | null;
+    currentUnit: GuardiCourseUnit;
+    currentLesson: GuardiUnitLesson;
     queue: GuardiLessonExercise[];
     retry: GuardiLessonExercise[];
     intro: boolean;

@@ -913,7 +913,7 @@ declare var CourseData: { levels: readonly GuardiCourseLevel[] };
 declare var A2_RELEASE_ENABLED: boolean;
 declare function getLearningLevels(): GuardiCourseLevel[];
 declare var CurriculumLoader: { adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null };
-declare var LessonEngine: { currentUnit?: { vocab?: readonly unknown[] } | null };
+declare var LessonEngine: GuardiLessonEngineApi;
 
 
 interface Window {
@@ -1000,3 +1000,106 @@ declare var UnitProgressUtils: Readonly<{
 declare var ExerciseShuffle: Readonly<{ shuffleArray<T>(items: T[]): T[] }>;
 
 
+
+
+interface GuardiLessonExercise {
+    id?: string;
+    vocabId?: string;
+    type?: string;
+    prompt?: string;
+    options?: string[];
+    answer?: string | number;
+    correctOrder?: string[];
+    modelAnswer?: string;
+    pairs?: GuardiMatchingPair[];
+    words?: string[];
+    audioText?: string;
+    explanation?: string;
+    answerLocale?: string;
+    targetLocale?: string;
+    direction?: string;
+    hint?: string;
+    _auditExerciseId?: string;
+    _firstAttempted?: boolean;
+    _r?: number;
+}
+interface GuardiLessonAppApi {
+    xp: number;
+    completedLessons: string[];
+    completedUnits: string[];
+    studyActivity: GuardiStudyActivity;
+    switchView(view: string): void;
+    recordSkillActivity(skill: GuardiStudySkillKey, isCorrect: boolean): Promise<unknown>;
+    escapeHtml(value: unknown): string;
+    markUnitCompleted(unitId: string): Promise<void>;
+    addXp(amount: number): void;
+    recordStudyActivity(kind: string, amount: number): Promise<unknown>;
+    renderCourseRoute(): void;
+}
+interface GuardiLessonCurriculumLoaderApi {
+    adaptExercise(exercise: unknown, language: string): GuardiLessonExercise | null;
+    adaptMatchingPairs(vocabulary: readonly unknown[], language: string): GuardiMatchingPair[];
+    adaptVocabulary(word: unknown, language: string): GuardiAdaptedVocabulary | null;
+}
+interface GuardiLessonSrsEngineApi {
+    recordAttempt(wordId: string, quality: number): Promise<void>;
+}
+interface GuardiLessonEngineApi {
+    currentUnit: GuardiCourseUnit | null;
+    currentLesson: GuardiUnitLesson | null;
+    queue: GuardiLessonExercise[];
+    retry: GuardiLessonExercise[];
+    intro: boolean;
+    assessmentMode: boolean;
+    assessmentCorrect: number;
+    stepIndex: number;
+    lessonIndex: number;
+    selectedOption: number | null;
+    userOrder: string[];
+    matchSelection: { target: number | null; esp: number | null };
+    matchSolved: Set<number>;
+    matchMistakes: number;
+    sessionXpStart: number;
+    sessionExerciseCount: number;
+    sessionAnswered: number;
+    sessionCorrect: number;
+    startUnitAssessment(unitId: string): void;
+    startUnitById(id: string, requestedLessonIndex?: number): void;
+    startUnit(unit: GuardiCourseUnit, lessonIndex?: number): void;
+    requestExit(): void;
+    vibrateFeedback(): void;
+    exit(): void;
+    recordFirstAttempt(exercise: GuardiLessonExercise, isCorrect: boolean): void;
+    correctAnswerText(exercise: GuardiLessonExercise): string;
+    reportCurrentExercise(button: HTMLButtonElement): void;
+    sessionSummaryMarkup(): string;
+    renderIntro(): void;
+    renderStep(): void;
+    stopPronunciationPractice(): void;
+    startPronunciationPractice(): void;
+    selectMc(index: number, button: HTMLButtonElement): void;
+    pickWord(word: string, element: HTMLElement): void;
+    selectMatch(side: 'target' | 'esp', index: number, button: HTMLButtonElement): void;
+    checkMc(): void;
+    checkTranslate(): void;
+    checkWriting(): void;
+    rateWriting(isCorrect: boolean): void;
+    checkOrder(): void;
+    showFeedback(isCorrect: boolean, explanation?: string, feedbackMessage?: string): void;
+    nextStep(): void;
+    finishUnit(): Promise<void>;
+}
+interface GuardiCourseUnit {
+    grammar?: string;
+    unitNumber?: number;
+}
+declare function getLevels(): GuardiCourseLevel[];
+declare function getUnitProgressState(level: GuardiCourseLevel, unit: GuardiCourseUnit): GuardiCourseUnitProgress;
+declare function isUnitUnlocked(level: GuardiCourseLevel, unit: GuardiCourseUnit): boolean;
+declare function isUnitAssessmentPassed(correct: number, total: number): boolean;
+declare function unitLessonProgressKey(unitId: string, lessonIndex: number): string;
+declare function getGuidedWritingChecklist(exercise: GuardiLessonExercise, unit: GuardiCourseUnit | null): string[];
+declare function syncLearningLevelAfterUnitCompletion(unitId: string): void;
+declare function isA1Complete(completedUnits: readonly string[]): boolean;
+declare function isB1Complete(completedUnits: readonly string[]): boolean;
+declare function isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;

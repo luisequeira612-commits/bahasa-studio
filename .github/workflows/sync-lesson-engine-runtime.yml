@@ -1,0 +1,46 @@
+name: Sync LessonEngine browser runtime
+
+on:
+  push:
+    branches:
+      - typescript/lesson-engine
+    paths:
+      - 'src/lesson-engine.ts'
+      - 'types/guardi.d.ts'
+      - 'tsconfig.build.json'
+      - 'package-lock.json'
+      - '.github/workflows/sync-lesson-engine-runtime.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: typescript/lesson-engine
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci
+      - name: Build TypeScript browser modules
+        run: npm run build:web:modules
+      - name: Copy LessonEngine runtime
+        run: cp build/lesson-engine.js lesson-engine.js
+      - name: Commit exact compiler output
+        run: |
+          if git diff --quiet -- lesson-engine.js; then
+            echo "LessonEngine runtime is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lesson-engine.js
+          git commit -m "build: sync LessonEngine runtime artifact"
+          git push origin HEAD:typescript/lesson-engine

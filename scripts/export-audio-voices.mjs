@@ -6,14 +6,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = await readFile(path.join(ROOT, 'language-manager.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { filename: 'language-manager.js', timeout: 5000 });
 const manager = sandbox.window.LanguageManager;
-if (!manager || typeof manager.list !== 'function') throw new Error('LanguageManager no disponible');
-
+if (!manager || typeof manager.list !== 'function')
+    throw new Error('LanguageManager no disponible');
 const manifest = {};
 for (const language of manager.list()) {
     const voice = language.piper;
@@ -32,7 +31,6 @@ for (const language of manager.list()) {
         attribution: voice.attribution
     };
 }
-
 const destination = path.join(ROOT, 'tools', 'audio-voices.json');
 const expected = JSON.stringify(manifest, null, 2) + '\n';
 if (process.argv.includes('--check')) {
@@ -40,10 +38,12 @@ if (process.argv.includes('--check')) {
     if (actual !== expected) {
         console.error('tools/audio-voices.json está desactualizado. Ejecuta npm run audio:voices:export.');
         process.exitCode = 1;
-    } else {
+    }
+    else {
         process.stdout.write('audio-voices.json sincronizado con LanguageManager.\n');
     }
-} else {
+}
+else {
     await writeFile(destination, expected, 'utf8');
     process.stdout.write('tools/audio-voices.json generado desde LanguageManager.\n');
 }

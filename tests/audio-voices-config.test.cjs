@@ -38,3 +38,20 @@ test('all registered languages have complete Piper metadata and generated paths'
     assert.equal(sandbox.window.LanguageManager.getLanguage('ja').writingSystem, 'japanese');
     assert.equal(sandbox.window.LanguageManager.getLanguage('ko').writingSystem, 'hangul');
 });
+
+const hasTypeScript = fs.existsSync(path.join(root, 'node_modules', 'typescript'));
+
+test('the voice export script is current with its TypeScript source', { skip: !hasTypeScript && 'TypeScript no instalado' }, () => {
+    const outDir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guardi-scripts-'));
+    const tsc = require.resolve('typescript/bin/tsc');
+    const result = spawnSync(process.execPath, [tsc, '--project', 'tsconfig.scripts.json', '--outDir', outDir], {
+        cwd: root,
+        encoding: 'utf8'
+    });
+    assert.equal(result.status, 0, result.stdout || result.stderr);
+    assert.equal(
+        fs.readFileSync(path.join(outDir, 'export-audio-voices.mjs'), 'utf8'),
+        fs.readFileSync(path.join(root, 'scripts', 'export-audio-voices.mjs'), 'utf8')
+    );
+    fs.rmSync(outDir, { recursive: true, force: true });
+});

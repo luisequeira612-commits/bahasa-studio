@@ -12,11 +12,11 @@ Actualizado: 28 dic 2026.
 - Rama activa: `typescript/lesson-engine`. Extrae el objeto de 683 líneas aprox. `LessonEngine` de `index.html` a `src/lesson-engine.ts` y su runtime `lesson-engine.js`.
 - El runtime se carga después de `srs-engine.js` y antes del script principal que declara `App`; los accesos a `App`, `CurriculumLoader` y `SRSEngine` se resuelven de forma diferida para conservar el orden de inicialización.
 - Se actualizan pruebas que inspeccionaban el bloque inline, se añade prueba de extracción y se incorpora el archivo al preview estático.
-- PR #1460 abierta: extracción de `LessonEngine` (aprox. 683 líneas) a `src/lesson-engine.ts` y runtime generado `lesson-engine.js`.
+- PR #1460 fusionada por squash en `main`: commit `046cc1d9bfe1a90df6eb9aaa4ac9926f004f796b`. Extracción de `LessonEngine` (aprox. 683 líneas) a `src/lesson-engine.ts` y runtime generado `lesson-engine.js`.
 - Se tipan ejercicios, progreso, fachadas de `App`, `CurriculumLoader` y `SRSEngine`, DOM y motores auxiliares. Los accesos a dependencias inicializadas después se resuelven mediante funciones diferidas.
 - Se mantiene el comportamiento del motor: progresión, evaluaciones, XP, reintentos, escritura guiada, matching, pronunciación y persistencia. No cambian IndexedDB v1, stores, namespacing ni backup JSON v3.
 - Se adaptan pruebas que inspeccionaban el código inline; se añaden pruebas de extracción y orden de carga, y se incluye el runtime en el artefacto de preview.
-- Regression completa y JavaScript type checks pasaron en el HEAD exacto `9a2098f63a583321b8b59566bc5d8de27d03a206`. El despliegue de GitHub Pages queda pendiente del merge. No se ha hecho validación visual en Android.
+- Post-merge en `046cc1d9bfe1a90df6eb9aaa4ac9926f004f796b`: Regression run `52269015206` y JavaScript type checks run `52269015181` completados correctamente; GitHub Pages build/deploy run `52269013465` completado correctamente. No se ha hecho validación visual en Android.
 - Siguiente bloque después de esta PR: extraer/tipar `App`; después revisar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`. Los 223 archivos curriculares de `languages/` permanecen fuera del alcance.
 ## 2026-12-22 — Publicación completa de alemán A1
 

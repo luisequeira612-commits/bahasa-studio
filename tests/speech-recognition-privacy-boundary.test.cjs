@@ -23,7 +23,7 @@ function assertNoAppOwnedAudioTransport(source, label) {
 }
 
 test('pronunciation recognition follows the active retained language and requires explicit practice', () => {
-    assert.match(app, /onclick="LessonEngine\.startPronunciationPractice\(\)"/);
+    assert.match(lessonEngine, /onclick="LessonEngine\.startPronunciationPractice\(\)"/);
     assert.match(pronunciation, /window\.SpeechRecognition\s*\|\|\s*window\.webkitSpeechRecognition/);
     assert.match(pronunciation, /manager\.getActiveLanguage\(\)/);
     assert.match(pronunciation, /manager\.getLanguage\(code\)/);
@@ -31,7 +31,7 @@ test('pronunciation recognition follows the active retained language and require
     assert.match(pronunciation, /const locale = language\.locale \|\| 'pt-BR'/);
     assert.match(pronunciation, /recognition\.continuous\s*=\s*false/);
     assert.doesNotMatch(pronunciation, /id-ID|Indonesian|Indonesio/);
-    assert.match(app, /El micrófono solo se activa al pulsar\. El navegador puede enviar audio a su proveedor de reconocimiento\./);
+    assert.match(lessonEngine, /El micrófono solo se activa al pulsar\. El navegador puede enviar audio a su proveedor de reconocimiento\./);
     assertNoAppOwnedAudioTransport(pronunciation, 'PronunciationEngine');
 });
 

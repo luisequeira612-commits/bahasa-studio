@@ -41,10 +41,10 @@ test('learning levels preserve A2 gate and return only published B2 units', () =
         { id: 'B2', totalUnits: 2, units: [{ id: 'b2_u1', unitNumber: 1 }, { id: 'b2_u3', unitNumber: 3 }] }
     ];
     const closed = getLearningLevels(levels, false);
-    assert.deepEqual(closed.map(level => level.id), ['A1', 'B2']);
-    assert.deepEqual(closed[1].units.map(unit => unit.id), ['b2_u1']);
+    assert.deepEqual(Array.from(closed, level => level.id), ['A1', 'B2']);
+    assert.deepEqual(Array.from(closed[1].units, unit => unit.id), ['b2_u1']);
     const open = getLearningLevels(levels, true);
-    assert.deepEqual(open.map(level => level.id), ['A1', 'A2', 'B2']);
+    assert.deepEqual(Array.from(open, level => level.id), ['A1', 'A2', 'B2']);
     assert.equal(levels[2].units.length, 2, 'source curriculum remains unchanged');
 });
 

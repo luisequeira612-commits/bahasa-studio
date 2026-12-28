@@ -8,6 +8,7 @@ const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const pronunciation = read('pronunciation-engine.js');
 const app = read('index.html');
+const lessonEngine = read('lesson-engine.js');
 const worker = read('service-worker.js');
 
 function assertNoAppOwnedAudioTransport(source, label) {

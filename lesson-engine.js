@@ -56,7 +56,6 @@ var LessonEngine = {
                 for (const level of getLevels()) {
                     const unit = level.units.find(entry => entry.id === id);
                     if (!unit) continue;
-                    // B2 units open sequentially after B1 is complete; the existing emergency-skip rules remain unchanged.
                     if (!isUnitUnlocked(level, unit)) return;
                     const lessons = buildUnitLessons(unit);
                     const nextIndex = lessons.findIndex(lesson => !getLessonApp().completedLessons.includes(unitLessonProgressKey(id, lesson.index)));
@@ -75,7 +74,6 @@ var LessonEngine = {
             },
             startUnit(unit, lessonIndex = 0) {
                 const level = getLevels().find(entry => entry.units.some(candidate => candidate.id === unit.id));
-                // isUnitUnlocked preserves the B2 development guard while allowing implemented units in sequence.
                 if (level && !isUnitUnlocked(level, unit)) return;
                 const lessons = buildUnitLessons(unit);
                 const nextIndex = lessons.findIndex(item => !getLessonApp().completedLessons.includes(unitLessonProgressKey(unit.id, item.index)));
@@ -132,7 +130,7 @@ var LessonEngine = {
             },
             vibrateFeedback() {
                 if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
-                try { navigator.vibrate(24); } catch (error) { /* La vibración es opcional y nunca bloquea la lección. */ }
+                try { navigator.vibrate(24); } catch (error) {  }
             },
             exit() { this.stopPronunciationPractice(); getLessonApp().switchView('route'); },
             recordFirstAttempt(exercise, isCorrect) {
@@ -497,7 +495,6 @@ var LessonEngine = {
                 this.vibrateFeedback();
                 if (!this.assessmentMode && !isCorrect && !ex._r) this.retry.push({ ...ex, _r: true });
                 if (ex.vocabId && !this.assessmentMode) getLessonSrsEngine().recordAttempt(ex.vocabId, isCorrect ? 3 : 1).catch(err => console.error('No se pudo registrar el intento SRS:', err));
-                // Lesson XP is granted once, after the first successful completion.
                 const actionArea = getLessonElement('actionArea');
                 actionArea.classList.add('lesson-feedback-sheet', isCorrect ? 'correct' : 'wrong');
                 actionArea.innerHTML = `
@@ -534,7 +531,6 @@ var LessonEngine = {
                     </div>
                     <button class="btn" type="button" onclick="LessonEngine.nextStep(${isCorrect})">Continuar</button>
                 `;
-                // Lesson XP is granted once, after the first successful completion.
             },
             nextStep() {
                 if (this.stepIndex + 1 >= this.queue.length && this.retry.length) { this.queue.push(...this.retry); this.retry = []; }
@@ -598,7 +594,6 @@ var LessonEngine = {
                 if (!getLessonApp().completedLessons.includes(lessonKey)) {
                     getLessonApp().completedLessons.push(lessonKey);
                     await DB.set('settings', 'completedLessons', getLessonApp().completedLessons);
-                    // Reward only a first completion; count first-attempt correct answers and cap each lesson at 10 XP.
                     getLessonApp().addXp(Math.min(this.sessionCorrect, 10));
                     getLessonApp().recordStudyActivity('lesson', 0).catch(err => console.error('No se pudo guardar la actividad diaria:', err));
                 }
@@ -642,9 +637,8 @@ var LessonEngine = {
             },
         };
 
-        /* 5b. LECCIONES GENERADAS CON IA */
+        
         function getLevels() { return CourseData.levels; }
-        // A2 is available in beta independently of A1 completion; linguistic certification remains pending.
         const A2_RELEASE_ENABLED = true;
         function isA1Complete(completedUnits) {
             const a1 = CourseData.levels.find(level => level.id === 'A1');
@@ -690,5 +684,5 @@ var LessonEngine = {
 
 
 
-        /* 6. CONTROLADOR PRINCIPAL Y TUTOR SECUNDARIO */
+        
         let STUDY_LANGUAGE_LABEL = (LanguageManager.getLanguage(LanguageManager.getActiveLanguage()) || {}).name || 'Idioma del curso';

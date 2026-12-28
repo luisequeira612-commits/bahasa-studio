@@ -27,8 +27,8 @@ test('lesson answers do not award XP immediately; guided writing counts toward f
   assert.doesNotMatch(feedback, /getLessonApp\(\)\.addXp\(/);
   assert.match(writing, /this\.recordFirstAttempt\(ex, isCorrect\)/);
   assert.match(feedback, /this\.recordFirstAttempt\(ex, isCorrect\)/);
-  assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\) return;/);
-  assert.match(tracking, /if \(isCorrect\) this\.sessionCorrect\+\+;/);
+  assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\)\s*return;/);
+  assert.match(tracking, /if \(isCorrect\)\s*this\.sessionCorrect\+\+;/);
   assert.match(lessonEngine, /1 XP, hasta 10 XP al completarla por primera vez/);
   assert.match(lessonEngine, /no sustituye una revisión lingüística/);
 });
@@ -71,7 +71,7 @@ test('incorrect answers can be retried without increasing the first-attempt XP c
   const feedback = methodSource(lessonEngine, 'showFeedback(isCorrect, explanation, feedbackMessage) {', 'nextStep() {');
   const tracking = methodSource(lessonEngine, 'recordFirstAttempt(exercise, isCorrect) {', 'correctAnswerText(exercise) {');
 
-  assert.match(writing, /!isCorrect && !ex\._r\) this\.retry\.push/);
+  assert.match(writing, /!isCorrect && !ex\._r\)\s*this\.retry\.push/);
   assert.match(feedback, /!isCorrect && !ex\._r\) \{/);
   assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\) return;/);
 });

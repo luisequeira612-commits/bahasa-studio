@@ -293,3 +293,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - `src/service-worker.ts` se compila con `tsconfig.sw.json` (`lib: ["ES2022", "WebWorker"]`, `strict: true`, `noEmitOnError: true`) para evitar conflictos con `DOM`.
 - `npm run typecheck` ahora ejecuta `tsc --project tsconfig.build.json --noEmit && tsc --project tsconfig.sw.json --noEmit`.
 - Los 223 archivos curriculares bajo `languages/` permanecen en JavaScript por alcance. Queda únicamente el bloque `<script>` inline dentro de `index.html` (~2.382 líneas) como lógica JS pendiente de extracción en una fase posterior si se aprueba.
+
+
+## 2026-12-28 — Migración TypeScript del helper de escritura guiada
+- En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
+- Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
+- Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.

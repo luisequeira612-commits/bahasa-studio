@@ -893,7 +893,7 @@ interface GuardiCourseLevel {
 
 interface GuardiCourseUnitProgress {
     completed: boolean;
-    lessons: readonly unknown[];
+    lessons: readonly GuardiUnitLesson[];
     completedLessonCount: number;
     allLessonsComplete: boolean;
     requiresAssessment: boolean;
@@ -997,7 +997,10 @@ declare var UnitProgressUtils: Readonly<{
     unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
     isUnitAssessmentPassed(correct: number, total: number): boolean;
 }>;
-declare var ExerciseShuffle: Readonly<{ shuffleArray<T>(items: T[]): T[] }>;
+declare var ExerciseShuffle: Readonly<{
+    shuffleArray<T>(items: T[]): T[];
+    shuffleOrderWords(words: readonly string[], correctOrder?: readonly string[] | null, random?: () => number): string[];
+}>;
 
 
 
@@ -1021,7 +1024,7 @@ interface GuardiLessonExercise {
     hint?: string;
     _auditExerciseId?: string;
     _firstAttempted?: boolean;
-    _r?: number;
+    _r?: boolean;
 }
 interface GuardiLessonAppApi {
     xp: number;

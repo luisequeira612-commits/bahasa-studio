@@ -475,13 +475,13 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
 });
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(html.includes('const first = unfinishedLessons[0]'));
-  assert.ok(html.includes('if (weakestSkill && Array.isArray(first.exercises))'));
-  assert.ok(html.includes('lessonIndex: first.index'));
-  assert.ok(html.includes('lessonIndex > firstIncomplete'),
+  const lessonEngine = fs.readFileSync(path.join(__dirname, '..', 'lesson-engine.js'), 'utf8');
+  assert.ok(lessonEngine.includes('const first = unfinishedLessons[0]'));
+  assert.ok(lessonEngine.includes('if (weakestSkill && Array.isArray(first.exercises))'));
+  assert.ok(lessonEngine.includes('lessonIndex: first.index'));
+  assert.ok(lessonEngine.includes('lessonIndex > firstIncomplete'),
     'lesson navigation must reject skipping ahead, so adaptive recommendations must respect that boundary');
-  assert.ok(!html.includes('unfinishedLessons.forEach(entry =>'),
+  assert.ok(!lessonEngine.includes('unfinishedLessons.forEach(entry =>'),
     'later unfinished lessons must not be recommended while earlier lessons remain locked');
 });
 

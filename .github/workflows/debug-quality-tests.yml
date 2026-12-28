@@ -21,14 +21,15 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Capture quality test output
+      - name: Capture Node quality test output
         shell: bash
         run: |
           set +e
-          npm run quality:tests > quality-tests.log 2>&1
+          NODE_TESTS="$(node -e "const s=require('./package.json').scripts['quality:tests']; process.stdout.write(s.split('&& node --test --test-concurrency=1 ')[1])")"
+          node --test --test-concurrency=1 $NODE_TESTS > quality-tests.log 2>&1
           status=$?
-          echo "QUALITY_TEST_EXIT=$status" >> quality-tests.log
-          tail -n 100 quality-tests.log
+          echo "NODE_QUALITY_TEST_EXIT=$status" >> quality-tests.log
+          tail -n 120 quality-tests.log
           exit 0
       - uses: actions/upload-artifact@v4
         with:

@@ -19,7 +19,7 @@ var LessonEngine = {
             retry: [],
             intro: false,
             matchSelection: { target: null, esp: null },
-            matchSolved: new Set<number>(),
+            matchSolved: new Set(),
             matchMistakes: 0,
 
             startUnitAssessment(unitId) {
@@ -201,7 +201,7 @@ var LessonEngine = {
                     const exampleTranslation = word.exampleTranslation || '';
                     return `<div class="card lesson-word-card">
                     <div class="lesson-word-card-main"><strong lang="${getLessonApp().escapeHtml(locale)}">${getLessonApp().escapeHtml(word.text)}</strong>${word.translation ? ' — ' + getLessonApp().escapeHtml(word.translation) : ''}${reading ? `<br><small>Lectura / transliteración: ${getLessonApp().escapeHtml(reading)}</small>` : ''}${example || exampleTranslation ? `<br><small>${example ? `<span lang="${getLessonApp().escapeHtml(locale)}">${getLessonApp().escapeHtml(example)}</span>` : ''}${example && exampleTranslation ? ' ' : ''}${exampleTranslation ? '(' + getLessonApp().escapeHtml(exampleTranslation) + ')' : ''}</small>` : ''}</div>
-                    <button class="btn btn-outline btn-sm lesson-word-audio" type="button" data-word="${getLessonApp().escapeHtml(word.text)}" onclick="window.AudioEngine.speak(this.dataset.word)" aria-label="Escuchar ${getLessonApp().escapeHtml(word.text)}"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button></div>`;
+                    <button class="btn btn-outline btn-sm lesson-word-audio" type="button" data-word="${getLessonApp().escapeHtml(word.text)}" onclick="window.window.AudioEngine.speak(this.dataset.word)" aria-label="Escuchar ${getLessonApp().escapeHtml(word.text)}"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button></div>`;
                 };
                 getLessonElement('exerciseArea').innerHTML = `<div>
                     <h3>${getLessonApp().escapeHtml(u.title)}</h3>
@@ -236,7 +236,7 @@ var LessonEngine = {
                         ? `<h3>${getLessonApp().escapeHtml(tapPrompt.label)}</h3>${window.renderTapTranslationSentence(tapPrompt.phrase, 'target')}`
                         : `<h3>${getLessonApp().escapeHtml(ex.prompt)}</h3>`;
                     const listenMarkup = ex.audioText
-                        ? `<button class="btn btn-outline" style="margin-top:12px;" data-audio-text="${getLessonApp().escapeHtml(ex.audioText)}" onclick="AudioEngine.speak(this.dataset.audioText)" aria-label="Repetir audio"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg><span>Repetir audio</span></button>
+                        ? `<button class="btn btn-outline" style="margin-top:12px;" data-audio-text="${getLessonApp().escapeHtml(ex.audioText)}" onclick="window.AudioEngine.speak(this.dataset.audioText)" aria-label="Repetir audio"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg><span>Repetir audio</span></button>
                             <button class="btn btn-outline pronunciation-practice-btn" type="button" title="Practicar pronunciación" onclick="LessonEngine.startPronunciationPractice()" aria-label="Practicar pronunciación">🎙️</button>
                             <p id="pronunciationStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">El micrófono solo se activa al pulsar. El navegador puede enviar audio a su proveedor de reconocimiento.</p>`
                         : '';
@@ -254,7 +254,7 @@ var LessonEngine = {
                             <button class="btn" id="checkMcButton" onclick="LessonEngine.checkMc()" disabled aria-disabled="true">Comprobar</button>
                         </div>
                     `;
-                    if (ex.audioText) AudioEngine.speak(ex.audioText);
+                    if (ex.audioText) window.AudioEngine.speak(ex.audioText);
                 } else if (ex.type === 'fill') {
                     const fillLanguage = ex.answerLocale || ex.targetLocale || 'und';
                     const fillPlaceholder = fillLanguage === 'es' ? 'Escribe tu respuesta en español...' : 'Escribe la respuesta en el idioma objetivo...';
@@ -273,14 +273,14 @@ var LessonEngine = {
                     container.innerHTML = `
                         <div>
                             <h3>${getLessonApp().escapeHtml(ex.prompt)}</h3>
-                            <button class="btn btn-outline" style="margin-top:12px;" data-answer="${getLessonApp().escapeHtml(ex.answer)}" onclick="AudioEngine.speak(this.dataset.answer)"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg> Escuchar de nuevo</button>
+                            <button class="btn btn-outline" style="margin-top:12px;" data-answer="${getLessonApp().escapeHtml(ex.answer)}" onclick="window.AudioEngine.speak(this.dataset.answer)"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg> Escuchar de nuevo</button>
                             <button class="btn btn-outline pronunciation-practice-btn" type="button" title="Practicar pronunciación" onclick="LessonEngine.startPronunciationPractice()" aria-label="Practicar pronunciación">🎙️</button>
                             <p id="pronunciationStatus" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">El micrófono solo se activa al pulsar. El navegador puede enviar audio a su proveedor de reconocimiento.</p>
                             <input type="text" id="textAnswer" class="input-field" placeholder="Escribe lo que escuchas..." style="margin-top:20px;">
                         </div>
                         <div id="actionArea"><button class="btn" onclick="LessonEngine.checkTranslate()">Comprobar</button></div>
                     `;
-                    AudioEngine.speak(ex.answer);
+                    window.AudioEngine.speak(ex.answer);
                 } else if (ex.type === 'write') {
                     const writingChecklist = getGuidedWritingChecklist(ex, this.currentUnit);
                     const checklistMarkup = writingChecklist.map(item => '<li>' + getLessonApp().escapeHtml(item) + '</li>').join('');
@@ -357,7 +357,7 @@ var LessonEngine = {
                 const targetText = ex && (ex.audioText || (ex.type === 'listen' ? ex.answer : ''));
                 const status = getLessonElement('pronunciationStatus');
                 const button = document.querySelector('[aria-label="Practicar pronunciación"]');
-                window.PronunciationEngine.start(targetText || '', status, button);
+                window.PronunciationEngine.start(targetText, status, button);
             },
             selectMc(idx, btn) {
                 document.querySelectorAll('.option-btn').forEach(b => {
@@ -391,7 +391,7 @@ var LessonEngine = {
             selectMatch(side, index, button) {
                 if (!button || button.disabled || !['target', 'esp'].includes(side) || this.matchSolved.has(index)) return;
                 this.matchSelection[side] = index;
-                document.querySelectorAll<HTMLButtonElement>('.match-option-btn').forEach(item => {
+                document.querySelectorAll('.match-option-btn').forEach(item => {
                     item.classList.toggle('selected',
                         !item.disabled && item.dataset.side === side && Number(item.dataset.pairIndex) === index);
                 });
@@ -603,7 +603,7 @@ var LessonEngine = {
                 if (unitCompletedNow) {
                     await getLessonApp().markUnitCompleted(unit.id);
                     syncLearningLevelAfterUnitCompletion(unit.id);
-                    for (const word of unit.vocab || []) {
+                    for (const word of (unit.vocab || [])) {
                         if (!(await DB.get('srs', word.id))) await getLessonSrsEngine().recordAttempt(word.id, 4);
                     }
                 }

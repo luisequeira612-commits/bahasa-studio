@@ -1,28 +1,26 @@
-function getLessonApp() {
-    return ((App));
-}
-function getLessonCurriculumLoader() {
-    return ((CurriculumLoader));
-}
-function getLessonSrsEngine() {
-    return ((SRSEngine));
-}
-function getLessonElement(id) {
-    return (getLessonElement(id));
-}
+function getLessonApp() { return App; }
+function getLessonCurriculumLoader() { return CurriculumLoader; }
+function getLessonSrsEngine() { return SRSEngine; }
+function getLessonElement(id) { return document.getElementById(id); }
 var LessonEngine = {
-            currentUnit: null,
+            currentUnit: null as unknown as GuardiCourseUnit,
             stepIndex: 0,
             selectedOption: null,
             userOrder: [],
             assessmentMode: false,
             assessmentCorrect: 0,
-            currentLesson: null,
+            currentLesson: null as unknown as GuardiUnitLesson,
             lessonIndex: 0,
             sessionXpStart: 0,
             sessionExerciseCount: 0,
             sessionAnswered: 0,
             sessionCorrect: 0,
+            queue: [] as GuardiLessonExercise[],
+            retry: [] as GuardiLessonExercise[],
+            intro: false,
+            matchSelection: { target: null, esp: null },
+            matchSolved: new Set<number>(),
+            matchMistakes: 0,
 
             startUnitAssessment(unitId) {
                 const level = getLevels().find(entry => entry.units.some(unit => unit.id === unitId));
@@ -34,7 +32,7 @@ var LessonEngine = {
                 const questions = buildUnitAssessmentItems(unit);
                 if (!questions.length) return;
                 this.currentUnit = unit;
-                this.currentLesson = null;
+                this.currentLesson = null as unknown as GuardiUnitLesson;
                 this.queue = questions.map((exercise, index) => ({
                     ...exercise,
                     _auditExerciseId: exercise.id || unit.id + ':assessment:exercise-' + (index + 1)
@@ -138,7 +136,7 @@ var LessonEngine = {
                 exercise._firstAttempted = true;
                 this.sessionAnswered++;
                 if (isCorrect) this.sessionCorrect++;
-                const skill = typeof StudyActivity !== 'undefined' ? StudyActivity.skillForExercise(exercise.type, Boolean(exercise.audioText)) : null;
+                const skill = typeof window.StudyActivity !== 'undefined' ? window.StudyActivity.skillForExercise(exercise.type, Boolean(exercise.audioText)) : null;
                 if (skill && typeof App !== 'undefined' && typeof getLessonApp().recordSkillActivity === 'function') {
                     getLessonApp().recordSkillActivity(skill, Boolean(isCorrect)).catch(error => console.error('No se pudo guardar el perfil de práctica:', error));
                 }
@@ -155,7 +153,7 @@ var LessonEngine = {
                 if (!exercise || !button || button.disabled) return;
                 const unit = this.currentUnit || {};
                 const lesson = this.currentLesson || {};
-                WrittenResponse.recordIssue({
+                window.WrittenResponse.recordIssue({
                     exerciseId: exercise._auditExerciseId || unit.id + ':lesson-' + ((lesson.index ?? this.lessonIndex) + 1) + ':exercise-' + (this.stepIndex + 1),
                     unit: unit.id || '',
                     unitTitle: unit.title || '',
@@ -177,8 +175,8 @@ var LessonEngine = {
                 const total = this.sessionExerciseCount || this.queue.length || 0;
                 const accuracy = total ? Math.round(this.sessionCorrect / total * 100) : 0;
                 const xp = Math.max(0, getLessonApp().xp - this.sessionXpStart);
-                const streak = typeof StudyActivity !== 'undefined' && getLessonApp().studyActivity
-                    ? StudyActivity.currentStreak(getLessonApp().studyActivity, new Date()) : 0;
+                const streak = typeof window.StudyActivity !== 'undefined' && getLessonApp().studyActivity
+                    ? window.StudyActivity.currentStreak(getLessonApp().studyActivity, new Date()) : 0;
                 return `<div class="lesson-results-grid">
                     <div class="lesson-result-stat"><strong>${xp}</strong><span>XP ganado</span></div>
                     <div class="lesson-result-stat"><strong>${accuracy}%</strong><span>Precisión</span></div>
@@ -431,7 +429,7 @@ var LessonEngine = {
                 this.stopPronunciationPractice();
                 const ex = this.queue[this.stepIndex];
                 const originalText = getLessonElement('textAnswer').value || '';
-                const result = WrittenResponse.compare(originalText, ex);
+                const result = window.WrittenResponse.compare(originalText, ex);
                 const direction = ex.direction || (ex.type === 'fill' ? 'es→idioma objetivo' : '');
                 const unit = this.currentUnit || {};
                 const lesson = this.currentLesson || {};
@@ -445,7 +443,7 @@ var LessonEngine = {
                     originalText,
                     normalizedText: result.normalizedInput
                 };
-                WrittenResponse.recordResult(result, logEntry);
+                window.WrittenResponse.recordResult(result, logEntry);
                 if (result.status === 'typo') {
                     this.showFeedback(true, ex.explanation, 'Casi: se escribe ' + result.correction);
                 } else {

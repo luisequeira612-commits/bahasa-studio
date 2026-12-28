@@ -8,7 +8,8 @@
     "strict": true,
     "noEmitOnError": true,
     "rootDir": "scripts/src",
+    "rootDirs": ["scripts", "."],
     "outDir": "scripts"
   },
-  "files": ["types/node-scripts.d.ts", "scripts/src/export-audio-voices.mts", "scripts/src/verification-contract.mts"]
+  "files": ["types/node-scripts.d.ts", "scripts/src/export-audio-voices.mts", "scripts/src/verification-contract.mts", "scripts/src/validate-curriculum-batch.mts", "scripts/src/validate-curriculum-proposal.mts", "scripts/src/validate-optional-curriculum-fields.mts"]
 }

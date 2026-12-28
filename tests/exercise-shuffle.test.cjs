@@ -6,7 +6,8 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') +
-    fs.readFileSync(path.join(root, 'course-progression.js'), 'utf8');
+    fs.readFileSync(path.join(root, 'course-progression.js'), 'utf8') +
+    fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
 
 function loadShuffleHelpers() {
   const source = fs.readFileSync(path.join(root, 'exercise-shuffle.js'), 'utf8');
@@ -53,7 +54,7 @@ test('order exercises never render the canonical answer when a different arrange
 
 test('all exercise shuffle call sites use Fisher–Yates and order-specific protection', () => {
   assert.match(html, /const options = ExerciseShuffle\.shuffleArray\(\[translation, \.\.\.meanings\]\);/);
-  assert.match(html, /const shuffled = ExerciseShuffle\.shuffleOrderWords\(ex\.words, ex\.correctOrder\);/);
+  assert.match(html, /const shuffled = ExerciseShuffle\.shuffleOrderWords\(ex\.words \|\| \[\], ex\.correctOrder \|\| \[\]\);/);
   assert.match(html, /const targetOptions = ExerciseShuffle\.shuffleArray\(ex\.pairs\.map/);
   assert.match(html, /const espOptions = ExerciseShuffle\.shuffleArray\(ex\.pairs\.map/);
   assert.doesNotMatch(html, /sort\(\(\) => Math\.random\(\) - 0\.5\)/);

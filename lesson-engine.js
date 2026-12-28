@@ -8,7 +8,7 @@ function getLessonSrsEngine() {
     return ((SRSEngine));
 }
 function getLessonElement(id) {
-    return (document.getElementById(id));
+    return (getLessonElement(id));
 }
 var LessonEngine = {
             currentUnit: null,
@@ -636,53 +636,3 @@ var LessonEngine = {
                 getLessonApp().renderCourseRoute();
             },
         };
-
-        
-        function getLevels() { return CourseData.levels; }
-        const A2_RELEASE_ENABLED = true;
-        function isA1Complete(completedUnits) {
-            const a1 = CourseData.levels.find(level => level.id === 'A1');
-            const completed = Array.isArray(completedUnits) ? completedUnits : [];
-            return Boolean(a1 && a1.units.length > 0 && a1.units.every(unit => completed.includes(unit.id)));
-        }
-        function isB1Complete(completedUnits) {
-            const b1 = CourseData.levels.find(level => level.id === 'B1');
-            const completed = Array.isArray(completedUnits) ? completedUnits : [];
-            return Boolean(b1 && b1.units.length > 0 && b1.units.every(unit => completed.includes(unit.id)));
-        }
-        function isPublishedB2Unit(unit, level) {
-            const maximum = Number.isInteger(level.totalUnits) ? level.totalUnits : 60;
-            return Number.isInteger(unit.unitNumber)
-                ? unit.unitNumber >= 1 && unit.unitNumber <= maximum
-                : /^(?:ptbr_)?b2_u(?:[1-9]|[1-5]\d|60)$/.test(unit.id);
-        }
-        function getLearningLevels() {
-            return getLevels().filter(level =>
-                (level.id !== 'B2' || level.units.some(unit => isPublishedB2Unit(unit, level))) &&
-                (level.id !== 'A2' || A2_RELEASE_ENABLED)
-            ).map(level => level.id === 'B2'
-                ? { ...level, units: level.units.filter(unit => isPublishedB2Unit(unit, level)) }
-                : level);
-        }
-        function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
-            const adapted = getLessonCurriculumLoader().adaptVocabulary(word, language);
-            return adapted && adapted.text && adapted.translation ? adapted : null;
-        }
-
-        function getUniqueLearningVocabulary() {
-            const seen = new Set();
-            const language = LanguageManager.getActiveLanguage();
-            return getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []))
-                .filter(word => {
-                    const adapted = adaptSrsVocabulary(word, language);
-                    const key = String(adapted && adapted.text || '').trim().toLocaleLowerCase();
-                    if (!key || seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                });
-        }
-
-
-
-        
-        let STUDY_LANGUAGE_LABEL = (LanguageManager.getLanguage(LanguageManager.getActiveLanguage()) || {}).name || 'Idioma del curso';

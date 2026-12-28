@@ -41,7 +41,7 @@ test('light and dark themes use the same requested red accent', () => {
 test('exercise feedback vibrates briefly only when the browser supports the API', () => {
     assert.match(lessonEngine, /vibrateFeedback\(\)\s*\{[\s\S]*?typeof navigator\.vibrate !== 'function'[\s\S]*?navigator\.vibrate\(24\)/);
     assert.match(lessonEngine, /this\.vibrateFeedback\(\)/);
-    assert.match(lessonEngine, /try \{ navigator\.vibrate\(24\); \} catch/);
+    assert.match(lessonEngine, /try\s*\{\s*navigator\.vibrate\(24\);\s*\}\s*catch/);
 });
 
 test('visual motion is CSS-only and respects reduced-motion preferences', () => {

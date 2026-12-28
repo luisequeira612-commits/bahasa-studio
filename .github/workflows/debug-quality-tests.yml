@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Install Chromium
+        run: npx playwright install chromium
       - name: Capture Node quality test output
         shell: bash
         run: |

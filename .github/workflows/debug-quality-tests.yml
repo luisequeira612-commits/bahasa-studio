@@ -1,0 +1,37 @@
+name: Debug local quality tests
+
+on:
+  push:
+    branches:
+      - typescript/lesson-engine
+    paths:
+      - '.github/workflows/debug-quality-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: typescript/lesson-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Capture quality test output
+        shell: bash
+        run: |
+          set +e
+          npm run quality:tests > quality-tests.log 2>&1
+          status=$?
+          echo "QUALITY_TEST_EXIT=$status" >> quality-tests.log
+          tail -n 100 quality-tests.log
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-tests-debug
+          path: quality-tests.log
+          if-no-files-found: error

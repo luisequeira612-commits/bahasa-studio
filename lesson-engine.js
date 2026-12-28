@@ -3,23 +3,23 @@ function getLessonCurriculumLoader() { return CurriculumLoader; }
 function getLessonSrsEngine() { return SRSEngine; }
 function getLessonElement(id) { return document.getElementById(id); }
 var LessonEngine = {
-            currentUnit: null as unknown as GuardiCourseUnit,
+            currentUnit: null,
             stepIndex: 0,
             selectedOption: null,
             userOrder: [],
             assessmentMode: false,
             assessmentCorrect: 0,
-            currentLesson: null as unknown as GuardiUnitLesson,
+            currentLesson: null,
             lessonIndex: 0,
             sessionXpStart: 0,
             sessionExerciseCount: 0,
             sessionAnswered: 0,
             sessionCorrect: 0,
-            queue: [] as GuardiLessonExercise[],
-            retry: [] as GuardiLessonExercise[],
+            queue: [],
+            retry: [],
             intro: false,
             matchSelection: { target: null, esp: null },
-            matchSolved: new Set<number>(),
+            matchSolved: new Set(),
             matchMistakes: 0,
 
             startUnitAssessment(unitId) {
@@ -32,7 +32,7 @@ var LessonEngine = {
                 const questions = buildUnitAssessmentItems(unit);
                 if (!questions.length) return;
                 this.currentUnit = unit;
-                this.currentLesson = null as unknown as GuardiUnitLesson;
+                this.currentLesson = null;
                 this.queue = questions.map((exercise, index) => ({
                     ...exercise,
                     _auditExerciseId: exercise.id || unit.id + ':assessment:exercise-' + (index + 1)

@@ -552,6 +552,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./srs-records.js"></script>
     <script src="./exercise-shuffle.js"></script>
     <script src="./unit-progress-utils.js"></script>
+    <script src="./course-level-policy.js"></script>
     <script src="./course-progression.js"></script>
     <script src="./srs-engine.js"></script>
         <script src="./lesson-engine.js"></script>
@@ -621,28 +622,16 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         // A2 is available in beta independently of A1 completion; linguistic certification remains pending.
         const A2_RELEASE_ENABLED = true;
         function isA1Complete(completedUnits) {
-            const a1 = CourseData.levels.find(level => level.id === 'A1');
-            const completed = Array.isArray(completedUnits) ? completedUnits : [];
-            return Boolean(a1 && a1.units.length > 0 && a1.units.every(unit => completed.includes(unit.id)));
+            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'A1', completedUnits);
         }
         function isB1Complete(completedUnits) {
-            const b1 = CourseData.levels.find(level => level.id === 'B1');
-            const completed = Array.isArray(completedUnits) ? completedUnits : [];
-            return Boolean(b1 && b1.units.length > 0 && b1.units.every(unit => completed.includes(unit.id)));
+            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'B1', completedUnits);
         }
         function isPublishedB2Unit(unit, level) {
-            const maximum = Number.isInteger(level.totalUnits) ? level.totalUnits : 60;
-            return Number.isInteger(unit.unitNumber)
-                ? unit.unitNumber >= 1 && unit.unitNumber <= maximum
-                : /^(?:ptbr_)?b2_u(?:[1-9]|[1-5]\d|60)$/.test(unit.id);
+            return CourseLevelPolicy.isPublishedB2Unit(unit, level);
         }
         function getLearningLevels() {
-            return getLevels().filter(level =>
-                (level.id !== 'B2' || level.units.some(unit => isPublishedB2Unit(unit, level))) &&
-                (level.id !== 'A2' || A2_RELEASE_ENABLED)
-            ).map(level => level.id === 'B2'
-                ? { ...level, units: level.units.filter(unit => isPublishedB2Unit(unit, level)) }
-                : level);
+            return CourseLevelPolicy.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
         }
         function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
             const adapted = CurriculumLoader.adaptVocabulary(word, language);

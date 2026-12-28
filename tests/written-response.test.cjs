@@ -6,6 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const languageManagerSource=fs.readFileSync(path.join(__dirname,'..','language-manager.js'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'..','tap-translation.js'),'utf8');
+const lessonEngine=fs.readFileSync(path.join(__dirname,'..','lesson-engine.js'),'utf8');
 const writtenResponseSource=fs.readFileSync(path.join(__dirname,'..','written-response.js'),'utf8');
 assert.match(html,/script src=[\"']\.\/written-response\.js[\"']/,'written-response module must be loaded before the app');
 function makeStorage(initial='[]',fail=false){
@@ -134,24 +135,24 @@ test('storage errors never escape log methods',()=>{
  assert.doesNotThrow(()=>api.clear());
 });
 test('UI wiring is separate from backups and keeps tap translation and SRS hooks',()=>{
- assert.match(html,/WrittenResponse\.compare\(originalText, ex\)/);
- assert.match(html,/WrittenResponse\.recordResult\(result, logEntry\)/);
- assert.match(html,/WrittenResponse\.recordIssue\(/);
- assert.match(html,/exercise-report-btn/);
+ assert.match(lessonEngine,/window\.WrittenResponse\.compare\(originalText, ex/);
+ assert.match(lessonEngine,/window\.WrittenResponse\.recordResult\(result, logEntry\)/);
+ assert.match(lessonEngine,/window\.WrittenResponse\.recordIssue\(/);
+ assert.match(lessonEngine,/exercise-report-btn/);
  assert.match(html,/WrittenResponse\.exportLog\(\)/);
  assert.match(html,/WrittenResponse\.clearWithConfirmation\(\)/);
  assert.doesNotMatch(html,/putSetting\(['"]writtenAnswerReviewLog/);
  assert.doesNotMatch(html,/writtenAnswerReviewLog\s*:/);
  assert.match(html,/renderTapTranslationSentence/);
- assert.match(html,/SRSEngine\.recordAttempt/);
+ assert.match(lessonEngine,/getLessonSrsEngine\(\)\.recordAttempt/);
 });
 
 test('guided writing copy makes clear that the model answer is an example, not an exact-match target', () => {
- assert.match(html, /Antes de revisar tu escritura, comprueba:/);
- assert.match(html, />Revisar mi escritura<\/button>/);
- assert.match(html, /Un ejemplo posible:/);
- assert.match(html, /auto-evaluación|autoevaluación/i);
- assert.doesNotMatch(html, />Comparar con el ejemplo<\/button>/);
+ assert.match(lessonEngine, /Antes de revisar tu escritura, comprueba:/);
+ assert.match(lessonEngine, />Revisar mi escritura<\/button>/);
+ assert.match(lessonEngine, /Un ejemplo posible:/);
+ assert.match(lessonEngine, /auto-evaluación|autoevaluación/i);
+ assert.doesNotMatch(lessonEngine, />Comparar con el ejemplo<\/button>/);
 });
 
 test('only approved or explicitly unreviewed legacy alternatives can be accepted',()=>{
@@ -184,9 +185,9 @@ test('the active Portuguese course remains registered for language-aware written
 });
 
 test('wrong text-answer feedback never reuses unrelated curriculum explanations',()=>{
- const start=html.indexOf('checkTranslate() {');
- const end=html.indexOf('checkWriting() {',start);
- const handler=html.slice(start,end);
+ const start=lessonEngine.indexOf('checkTranslate() {');
+ const end=lessonEngine.indexOf('checkWriting() {',start);
+ const handler=lessonEngine.slice(start,end);
  assert.match(handler,/result\.status === 'correct'\s*\?\s*ex\.explanation/);
  assert.match(handler,/result\.difference/);
  assert.match(handler,/this\.showFeedback\(result\.status === 'correct', explanation\)/);

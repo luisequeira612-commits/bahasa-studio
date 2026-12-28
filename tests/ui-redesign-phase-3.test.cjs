@@ -7,6 +7,7 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const lessonEngine = fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('all buttons have at least 48px touch height and a press-down border treatment', () => {
@@ -38,9 +39,9 @@ test('light and dark themes use the same requested red accent', () => {
 });
 
 test('exercise feedback vibrates briefly only when the browser supports the API', () => {
-    assert.match(html, /vibrateFeedback\(\)\s*\{[\s\S]*?typeof navigator\.vibrate !== 'function'[\s\S]*?navigator\.vibrate\(24\)/);
-    assert.match(html, /this\.vibrateFeedback\(\)/);
-    assert.match(html, /try \{ navigator\.vibrate\(24\); \} catch/);
+    assert.match(lessonEngine, /vibrateFeedback\(\)\s*\{[\s\S]*?typeof navigator\.vibrate !== 'function'[\s\S]*?navigator\.vibrate\(24\)/);
+    assert.match(lessonEngine, /this\.vibrateFeedback\(\)/);
+    assert.match(lessonEngine, /try\s*\{\s*navigator\.vibrate\(24\);\s*\}\s*catch/);
 });
 
 test('visual motion is CSS-only and respects reduced-motion preferences', () => {

@@ -81,6 +81,8 @@ jobs:
         run: node --test tests/srs-engine-extraction.test.cjs
       - name: Run IndexedDB engine extraction tests
         run: node --test tests/db-engine-extraction.test.cjs
+      - name: Run LessonEngine extraction tests
+        run: node --test tests/lesson-engine-extraction.test.cjs
       - name: Run retired AI runtime and credential migration tests
         run: node --test tests/gemini-removal.test.cjs
       - name: Run resilient service worker install tests
@@ -279,6 +281,7 @@ jobs:
             unit-progress-utils.js
             course-progression.js
             srs-engine.js
+            lesson-engine.js
             db.js
             srs-aggregation-utils.js
             language-validation.js

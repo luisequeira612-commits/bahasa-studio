@@ -1,15 +1,23 @@
 # Guardi — estado de trabajo
-Actualizado: 27 dic 2026.
+Actualizado: 28 dic 2026.
 
-## Migración TypeScript — runtime, SRS e IndexedDB (27 dic 2026)
+## Migración TypeScript — runtime (28 dic 2026)
 
-- PR #1455 fusionada en `main` como `e78c28e35f7563bac93adf8aa7151083d3450a56`; se extrajeron las funciones de progresión de curso a `src/course-progression.ts` / `course-progression.js`.
-- PR #1456 fusionada como `6ca57dc8bbd9b5f2f8142c42de08c9e866f99e26`; `SRSEngine` y sus alias históricos viven en `src/srs-engine.ts` / `srs-engine.js`. Se conservan SM-2, la ventana de 12 horas, deduplicación, persistencia y API pública.
-- Validación post-merge de #1456: Regression completa, typecheck y despliegue de GitHub Pages completados correctamente.
-- Rama activa `typescript/db-engine`: extracción del objeto DB de `index.html` a `src/db.ts` / `db.js`. El módulo se carga después de `progress-namespace.js` y antes del runtime inline.
-- Se preserva IndexedDB v1 y sus stores `progress`, `srs`, `settings`; no se introducen migraciones ni operaciones destructivas. Se mantienen namespacing por idioma, reemplazo transaccional de backup y JSON v3.
-- Añadidas pruebas específicas de extracción y contrato; CI de la rama aún pendiente. No se ha hecho validación visual en Android.
-- Próximos bloques, una PR a la vez: terminar DB, después LessonEngine y App; revisar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs` al completar el runtime.
+- PR #1455 fusionada: progresión de curso en `src/course-progression.ts` / `course-progression.js`.
+- PR #1456 fusionada: motor SRS en `src/srs-engine.ts` / `srs-engine.js`.
+- PR #1457 fusionada: IndexedDB en `src/db.ts` / `db.js`; se preservan IndexedDB v1, stores, namespacing y backup JSON v3.
+- Verificación posterior a #1457: Regression, JavaScript type checks y GitHub Pages build/deploy completados correctamente en el commit `43516a7affa21b6e204e8af4747ebddecb2c5487`.
+- PR #1459 fusionada: contrato de verificación de fuentes y cobertura de sincronía de scripts propios TypeScript.
+- HEAD de `main` verificado antes de esta tarea: `fa96e3df19c1486a5447d781d5010098b4119ecb`; Regression, type checks y Pages completados correctamente.
+- Rama activa: `typescript/lesson-engine`. Extrae el objeto de 683 líneas aprox. `LessonEngine` de `index.html` a `src/lesson-engine.ts` y su runtime `lesson-engine.js`.
+- El runtime se carga después de `srs-engine.js` y antes del script principal que declara `App`; los accesos a `App`, `CurriculumLoader` y `SRSEngine` se resuelven de forma diferida para conservar el orden de inicialización.
+- Se actualizan pruebas que inspeccionaban el bloque inline, se añade prueba de extracción y se incorpora el archivo al preview estático.
+- PR #1460 abierta: extracción de `LessonEngine` (aprox. 683 líneas) a `src/lesson-engine.ts` y runtime generado `lesson-engine.js`.
+- Se tipan ejercicios, progreso, fachadas de `App`, `CurriculumLoader` y `SRSEngine`, DOM y motores auxiliares. Los accesos a dependencias inicializadas después se resuelven mediante funciones diferidas.
+- Se mantiene el comportamiento del motor: progresión, evaluaciones, XP, reintentos, escritura guiada, matching, pronunciación y persistencia. No cambian IndexedDB v1, stores, namespacing ni backup JSON v3.
+- Se adaptan pruebas que inspeccionaban el código inline; se añaden pruebas de extracción y orden de carga, y se incluye el runtime en el artefacto de preview.
+- Regression completa y JavaScript type checks pasaron en el HEAD exacto `9a2098f63a583321b8b59566bc5d8de27d03a206`. El despliegue de GitHub Pages queda pendiente del merge. No se ha hecho validación visual en Android.
+- Siguiente bloque después de esta PR: extraer/tipar `App`; después revisar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`. Los 223 archivos curriculares de `languages/` permanecen fuera del alcance.
 ## 2026-12-22 — Publicación completa de alemán A1
 
 - Decisión aprobada: publicar las 35 unidades A1 en una sola entrega, conservando `verification.status: not_checked` como metadato interno. La publicación no se presenta como certificación lingüística/MCER.

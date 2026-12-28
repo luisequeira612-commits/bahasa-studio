@@ -8,6 +8,7 @@ const { test } = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const database = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
+const lessonEngine = fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
 const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
 const appAndRouteSource = html + '\n' + routeSource;
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
@@ -127,8 +128,8 @@ test('mobile path controls preserve 44px minimum targets and responsive 360–40
 });
 
 test('lesson progress and JSON v3 import/export fields remain unchanged', () => {
-    assert.match(html, /App\.completedLessons\.push\(lessonKey\)/);
-    assert.match(html, /DB\.set\('settings', 'completedLessons', App\.completedLessons\)/);
+    assert.match(lessonEngine, /getLessonApp\(\)\.completedLessons\.push\(lessonKey\)/);
+    assert.match(lessonEngine, /DB\.set\('settings', 'completedLessons', getLessonApp\(\)\.completedLessons\)/);
     assert.match(html, /completedLessons: this\.completedLessons/);
     assert.match(database, /putSetting\('completedLessons', data\.completedLessons \|\| \[\]\)/);
     assert.match(html, /bahasaStudioUnitSkipId/);

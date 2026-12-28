@@ -138,15 +138,15 @@ test('completing the last B1 unit selects B2 so the next current node can be sho
 });
 
 test('leaving a lesson early does not write a completed lesson key', async () => {
-  const indexSource = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const exitStart = indexSource.indexOf('requestExit() {');
-  const finishStart = indexSource.indexOf('async finishUnit() {');
+  const lessonEngineSource = await readFile(new URL('../lesson-engine.js', import.meta.url), 'utf8');
+  const exitStart = lessonEngineSource.indexOf('requestExit() {');
+  const finishStart = lessonEngineSource.indexOf('async finishUnit() {');
   assert.ok(exitStart >= 0 && finishStart > exitStart);
-  const exitSource = indexSource.slice(exitStart, indexSource.indexOf('vibrateFeedback()', exitStart));
+  const exitSource = lessonEngineSource.slice(exitStart, lessonEngineSource.indexOf('vibrateFeedback()', exitStart));
   assert.doesNotMatch(exitSource, /completedLessons\.push|DB\.set\('settings', 'completedLessons'/);
-  const finishSource = indexSource.slice(finishStart, indexSource.indexOf('/* 5b. LECCIONES GENERADAS', finishStart));
-  assert.match(finishSource, /App\.completedLessons\.push\(lessonKey\)/);
-  assert.match(finishSource, /await DB\.set\('settings', 'completedLessons', App\.completedLessons\)/);
+  const finishSource = lessonEngineSource.slice(finishStart, lessonEngineSource.indexOf('\n};', finishStart));
+  assert.match(finishSource, /getLessonApp\(\)\.completedLessons\.push\(lessonKey\)/);
+  assert.match(finishSource, /await DB\.set\('settings', 'completedLessons', getLessonApp\(\)\.completedLessons\)/);
 });
 
 test('the new path is mobile-first and keeps the backup format and offline worker untouched', async () => {

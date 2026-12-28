@@ -6,7 +6,8 @@ Actualizado: 28 dic 2026.
 - PR #1455: progresión de curso; #1456: motor SRS; #1457: IndexedDB. Todas fusionadas.
 - Post-merge de #1457: Regression, JavaScript type checks y Pages completados correctamente en `43516a7affa21b6e204e8af4747ebddecb2c5487`.
 - PR #1459 fusionada: contrato de verificación de fuentes y sincronía de scripts TS.
-- PR #1460 abierta en `typescript/lesson-engine`: `LessonEngine` migrado a `src/lesson-engine.ts` con runtime `lesson-engine.js`; se conserva su API global y se tipan sus dependencias. Regression y JavaScript type checks completados correctamente en el HEAD `9a2098f63a583321b8b59566bc5d8de27d03a206`; el despliegue Pages queda pendiente del merge.
+- PR #1460 fusionada en `main` como `046cc1d9bfe1a90df6eb9aaa4ac9926f004f796b`: `LessonEngine` migrado a `src/lesson-engine.ts` con runtime `lesson-engine.js`; se conserva su API global y se tipan sus dependencias. Regression, JavaScript type checks y GitHub Pages build/deploy completados correctamente tras el merge.
+- Siguiente bloque autorizado: extraer y tipar `App`; después inventariar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`.
 - Próximo: App; después inventariar scripts propios `.mjs` y pruebas `.cjs` / `.mjs`. Los 223 archivos curriculares bajo `languages/` quedan fuera del alcance.
 - No usar `any` indiscriminado ni `@ts-nocheck`; no cambiar comportamiento, UI, contenido curricular, IndexedDB v1 ni backup JSON v3.
 ## Decisión vigente del dueño

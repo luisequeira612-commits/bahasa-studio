@@ -16,7 +16,7 @@ Actualizado: 28 dic 2026.
 - Se tipan ejercicios, progreso, fachadas de `App`, `CurriculumLoader` y `SRSEngine`, DOM y motores auxiliares. Los accesos a dependencias inicializadas después se resuelven mediante funciones diferidas.
 - Se mantiene el comportamiento del motor: progresión, evaluaciones, XP, reintentos, escritura guiada, matching, pronunciación y persistencia. No cambian IndexedDB v1, stores, namespacing ni backup JSON v3.
 - Se adaptan pruebas que inspeccionaban el código inline; se añaden pruebas de extracción y orden de carga, y se incluye el runtime en el artefacto de preview.
-- Regression completa y JavaScript type checks pasaron en el commit de implementación `52fdadba`; el HEAD final se volverá a validar tras esta actualización documental. No se ha hecho validación visual en Android.
+- Regression completa y JavaScript type checks pasaron en el HEAD exacto `9a2098f63a583321b8b59566bc5d8de27d03a206`. El despliegue de GitHub Pages queda pendiente del merge. No se ha hecho validación visual en Android.
 - Siguiente bloque después de esta PR: extraer/tipar `App`; después revisar scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`. Los 223 archivos curriculares de `languages/` permanecen fuera del alcance.
 ## 2026-12-22 — Publicación completa de alemán A1
 

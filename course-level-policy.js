@@ -12,10 +12,8 @@
             : /^(?:ptbr_)?b2_u(?:[1-9]|[1-5]\d|60)$/.test(unit.id);
     }
     function getLearningLevels(levels, a2ReleaseEnabled) {
-        return levels.filter(level =>
-            (level.id !== 'B2' || level.units.some(unit => isPublishedB2Unit(unit, level))) &&
-            (level.id !== 'A2' || a2ReleaseEnabled)
-        ).map(level => level.id === 'B2'
+        return levels.filter(level => (level.id !== 'B2' || level.units.some(unit => isPublishedB2Unit(unit, level))) &&
+            (level.id !== 'A2' || a2ReleaseEnabled)).map(level => level.id === 'B2'
             ? { ...level, units: level.units.filter(unit => isPublishedB2Unit(unit, level)) }
             : level);
     }

@@ -185,9 +185,9 @@ test('the active Portuguese course remains registered for language-aware written
 });
 
 test('wrong text-answer feedback never reuses unrelated curriculum explanations',()=>{
- const start=html.indexOf('checkTranslate() {');
- const end=html.indexOf('checkWriting() {',start);
- const handler=html.slice(start,end);
+ const start=lessonEngine.indexOf('checkTranslate() {');
+ const end=lessonEngine.indexOf('checkWriting() {',start);
+ const handler=lessonEngine.slice(start,end);
  assert.match(handler,/result\.status === 'correct'\s*\?\s*ex\.explanation/);
  assert.match(handler,/result\.difference/);
  assert.match(handler,/this\.showFeedback\(result\.status === 'correct', explanation\)/);

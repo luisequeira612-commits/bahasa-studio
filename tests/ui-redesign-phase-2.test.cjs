@@ -8,6 +8,7 @@ const { test } = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+const lessonEngine = fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
 
 test('lesson is presented as a dedicated full-screen view with progress, exit and audio settings', () => {
     assert.match(html, /id="view-lesson" class="app-view lesson-screen"/);
@@ -31,20 +32,20 @@ test('exit asks for confirmation and the lesson still renders one queued exercis
 test('objective feedback is shown in a colored bottom sheet with the model answer', () => {
     assert.match(html, /classList\.add\('lesson-feedback-sheet', isCorrect \? 'correct' : 'wrong'\)/);
     assert.match(html, /correctAnswerText\(exercise\)/);
-    assert.match(html, /lesson-correct-answer/);
+    assert.match(lessonEngine, /lesson-correct-answer/);
     assert.match(html, /onclick="LessonEngine\.nextStep\(\$\{isCorrect\}\)">Continuar/);
     assert.match(css, /#view-lesson #actionArea\.lesson-feedback-sheet\.correct/);
     assert.match(css, /#view-lesson #actionArea\.lesson-feedback-sheet\.wrong/);
 });
 
 test('lesson completion summarizes session XP, first-attempt precision and current streak', () => {
-    assert.match(html, /sessionXpStart/);
-    assert.match(html, /sessionExerciseCount/);
-    assert.match(html, /sessionCorrect/);
+    assert.match(lessonEngine, /sessionXpStart/);
+    assert.match(lessonEngine, /sessionExerciseCount/);
+    assert.match(lessonEngine, /sessionCorrect/);
     assert.match(html, /sessionSummaryMarkup\(\)/);
-    assert.match(html, /XP ganado/);
-    assert.match(html, /Precisión/);
-    assert.match(html, /Días de racha/);
+    assert.match(lessonEngine, /XP ganado/);
+    assert.match(lessonEngine, /Precisión/);
+    assert.match(lessonEngine, /Días de racha/);
     assert.match(css, /\.lesson-results-grid/);
 });
 

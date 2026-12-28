@@ -1,12 +1,14 @@
 # Guardi — memoria operativa
-Actualizado: 27 dic 2026.
+Actualizado: 28 dic 2026.
 
 ## Migración TypeScript vigente
-- La lógica propia de Guardi se migra por módulos, primero tipando y adaptando con compatibilidad y después consolidando fuentes `.ts`; no convertir currículos, traducciones, dependencias ni artefactos generados como si fueran fuentes.
-- PR #1455 fusionada: `course-progression.ts` / `course-progression.js`.
-- PR #1456 fusionada en `main` como `6ca57dc8bbd9b5f2f8142c42de08c9e866f99e26`: motor SRS extraído a `src/srs-engine.ts` / `srs-engine.js`. Regression post-merge, typecheck y despliegue Pages completados correctamente.
-- En curso, rama `typescript/db-engine`: extracción de IndexedDB a `src/db.ts` / `db.js`. Se preservan IndexedDB v1, stores `progress`, `srs`, `settings`, namespacing y backup JSON v3; CI aún pendiente.
-- No usar `any` indiscriminado ni `@ts-nocheck`. Pendiente después de DB: LessonEngine, App, scripts propios `.mjs` y pruebas propias `.cjs` / `.mjs`.
+- Migrar la lógica propia por módulos, primero tipando y adaptando con compatibilidad y después consolidando fuentes `.ts`; excluir currículos, traducciones, dependencias y artefactos generados como fuentes.
+- PR #1455: progresión de curso; #1456: motor SRS; #1457: IndexedDB. Todas fusionadas.
+- Post-merge de #1457: Regression, JavaScript type checks y Pages completados correctamente en `43516a7affa21b6e204e8af4747ebddecb2c5487`.
+- PR #1459 fusionada: contrato de verificación de fuentes y sincronía de scripts TS.
+- Rama activa `typescript/lesson-engine`: extracción de LessonEngine a `src/lesson-engine.ts` y runtime `lesson-engine.js`; CI pendiente.
+- Próximo: App; después inventariar scripts propios `.mjs` y pruebas `.cjs` / `.mjs`. Los 223 archivos curriculares bajo `languages/` quedan fuera del alcance.
+- No usar `any` indiscriminado ni `@ts-nocheck`; no cambiar comportamiento, UI, contenido curricular, IndexedDB v1 ni backup JSON v3.
 ## Decisión vigente del dueño
 - Indonesio (id) se retira definitivamente de la app porque los derechos de la voz/modelo de audio no estaban suficientemente claros. No volver a generar ni distribuir su audio sin una revisión independiente que aclare derechos.
 - El reemplazo estratégico será chino mandarín simplificado (zh-Hans), pero todavía no está registrado ni disponible. Griego moderno (el) queda como posible idioma adicional después de los diez objetivos.

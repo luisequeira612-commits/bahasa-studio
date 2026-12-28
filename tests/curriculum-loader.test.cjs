@@ -251,7 +251,7 @@ test('App.init resolves the active A1/A2 curricula through CurriculumLoader befo
 
 
 test('lesson vocabulary cards use the common adapter and the active target locale', () => {
-    const start = lessonEngineSource.indexOf('const wordCard = v => {', lessonEngineSource.indexOf('renderIntro()'));
+    const start = lessonEngineSource.indexOf('const wordCard = (v) => {', lessonEngineSource.indexOf('renderIntro()'));
     const end = lessonEngineSource.indexOf('getLessonElement(\'exerciseArea\').innerHTML', start);
     const renderer = lessonEngineSource.slice(start, end);
 

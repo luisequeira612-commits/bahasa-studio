@@ -279,6 +279,7 @@ jobs:
             unit-progress-utils.js
             course-progression.js
             srs-engine.js
+            lesson-engine.js
             db.js
             srs-aggregation-utils.js
             language-validation.js

@@ -29,8 +29,8 @@ test('lesson answers do not award XP immediately; guided writing counts toward f
   assert.match(feedback, /this\.recordFirstAttempt\(ex, isCorrect\)/);
   assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\) return;/);
   assert.match(tracking, /if \(isCorrect\) this\.sessionCorrect\+\+;/);
-  assert.match(html, /1 XP, hasta 10 XP al completarla por primera vez/);
-  assert.match(html, /no sustituye una revisión lingüística/);
+  assert.match(lessonEngine, /1 XP, hasta 10 XP al completarla por primera vez/);
+  assert.match(lessonEngine, /no sustituye una revisión lingüística/);
 });
 
 test('lesson XP is capped at 10 and awarded only when completed for the first time', () => {

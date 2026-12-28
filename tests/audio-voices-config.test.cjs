@@ -41,7 +41,7 @@ test('all registered languages have complete Piper metadata and generated paths'
 
 const hasTypeScript = fs.existsSync(path.join(root, 'node_modules', 'typescript'));
 
-test('the voice export script is current with its TypeScript source', { skip: !hasTypeScript && 'TypeScript no instalado' }, () => {
+test('generated scripts are current with their TypeScript sources', { skip: !hasTypeScript && 'TypeScript no instalado' }, () => {
     const outDir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guardi-scripts-'));
     const tsc = require.resolve('typescript/bin/tsc');
     const result = spawnSync(process.execPath, [tsc, '--project', 'tsconfig.scripts.json', '--outDir', outDir], {
@@ -49,9 +49,12 @@ test('the voice export script is current with its TypeScript source', { skip: !h
         encoding: 'utf8'
     });
     assert.equal(result.status, 0, result.stdout || result.stderr);
-    assert.equal(
-        fs.readFileSync(path.join(outDir, 'export-audio-voices.mjs'), 'utf8'),
-        fs.readFileSync(path.join(root, 'scripts', 'export-audio-voices.mjs'), 'utf8')
-    );
+    for (const name of fs.readdirSync(outDir)) {
+        assert.equal(
+            fs.readFileSync(path.join(outDir, name), 'utf8'),
+            fs.readFileSync(path.join(root, 'scripts', name), 'utf8'),
+            name
+        );
+    }
     fs.rmSync(outDir, { recursive: true, force: true });
 });

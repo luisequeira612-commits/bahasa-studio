@@ -10,5 +10,5 @@
     "rootDir": "scripts/src",
     "outDir": "scripts"
   },
-  "files": ["types/node-scripts.d.ts", "scripts/src/export-audio-voices.mts"]
+  "files": ["types/node-scripts.d.ts", "scripts/src/export-audio-voices.mts", "scripts/src/verification-contract.mts"]
 }

@@ -19,7 +19,7 @@ var LessonEngine = {
             retry: [],
             intro: false,
             matchSelection: { target: null, esp: null },
-            matchSolved: new Set(),
+            matchSolved: new Set<number>(),
             matchMistakes: 0,
 
             startUnitAssessment(unitId) {
@@ -82,13 +82,15 @@ var LessonEngine = {
                 this.currentUnit = unit;
                 this.currentLesson = lesson;
                 this.lessonIndex = lessonIndex;
-                this.queue = lesson.exercises.map((exercise, index) => {
+                this.queue = lesson.exercises.map((rawExercise, index) => {
+                    const exercise = rawExercise;
+                    const options = Array.isArray(exercise.options) ? exercise.options : [];
+                    const answerIndex = typeof exercise.answer === 'number' ? exercise.answer : Number.NaN;
                     const isSentenceCompletion = exercise.type === 'mc' &&
                         /^Completa:/i.test(exercise.prompt || '') && /_{2,}/.test(exercise.prompt || '') &&
-                        Array.isArray(exercise.options) && Number.isInteger(exercise.answer) &&
-                        typeof exercise.options[exercise.answer] === 'string';
+                        Number.isInteger(answerIndex) && typeof options[answerIndex] === 'string';
                     const prepared = isSentenceCompletion
-                        ? { ...exercise, type: 'fill', answer: exercise.options[exercise.answer], answerLanguage: LanguageManager.getActiveLanguage(), direction: 'id→id (completar)' }
+                        ? { ...exercise, type: 'fill', answer: options[answerIndex], answerLanguage: LanguageManager.getActiveLanguage(), direction: 'id→id (completar)' }
                         : { ...exercise };
                     const adapted = getLessonCurriculumLoader().adaptExercise(prepared, LanguageManager.getActiveLanguage()) || prepared;
                     return {
@@ -143,7 +145,7 @@ var LessonEngine = {
             },
             correctAnswerText(exercise) {
                 if (!exercise) return '';
-                if (exercise.type === 'mc' && Array.isArray(exercise.options)) return exercise.options[exercise.answer] || '';
+                if (exercise.type === 'mc' && Array.isArray(exercise.options) && typeof exercise.answer === 'number') return exercise.options[exercise.answer] || '';
                 if (exercise.type === 'order' && Array.isArray(exercise.correctOrder)) return exercise.correctOrder.join(' ');
                 if (exercise.type === 'match' && Array.isArray(exercise.pairs)) return exercise.pairs.map(pair => pair.target + ' — ' + pair.translation).join('; ');
                 return String(exercise.modelAnswer || exercise.answer || '');
@@ -151,8 +153,8 @@ var LessonEngine = {
             reportCurrentExercise(button) {
                 const exercise = this.queue && this.queue[this.stepIndex];
                 if (!exercise || !button || button.disabled) return;
-                const unit = this.currentUnit || {};
-                const lesson = this.currentLesson || {};
+                const unit = this.currentUnit;
+                const lesson = this.currentLesson;
                 window.WrittenResponse.recordIssue({
                     exerciseId: exercise._auditExerciseId || unit.id + ':lesson-' + ((lesson.index ?? this.lessonIndex) + 1) + ':exercise-' + (this.stepIndex + 1),
                     unit: unit.id || '',
@@ -199,7 +201,7 @@ var LessonEngine = {
                     const exampleTranslation = word.exampleTranslation || '';
                     return `<div class="card lesson-word-card">
                     <div class="lesson-word-card-main"><strong lang="${getLessonApp().escapeHtml(locale)}">${getLessonApp().escapeHtml(word.text)}</strong>${word.translation ? ' — ' + getLessonApp().escapeHtml(word.translation) : ''}${reading ? `<br><small>Lectura / transliteración: ${getLessonApp().escapeHtml(reading)}</small>` : ''}${example || exampleTranslation ? `<br><small>${example ? `<span lang="${getLessonApp().escapeHtml(locale)}">${getLessonApp().escapeHtml(example)}</span>` : ''}${example && exampleTranslation ? ' ' : ''}${exampleTranslation ? '(' + getLessonApp().escapeHtml(exampleTranslation) + ')' : ''}</small>` : ''}</div>
-                    <button class="btn btn-outline btn-sm lesson-word-audio" type="button" data-word="${getLessonApp().escapeHtml(word.text)}" onclick="AudioEngine.speak(this.dataset.word)" aria-label="Escuchar ${getLessonApp().escapeHtml(word.text)}"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button></div>`;
+                    <button class="btn btn-outline btn-sm lesson-word-audio" type="button" data-word="${getLessonApp().escapeHtml(word.text)}" onclick="window.AudioEngine.speak(this.dataset.word)" aria-label="Escuchar ${getLessonApp().escapeHtml(word.text)}"><svg class="ui-icon lesson-speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button></div>`;
                 };
                 getLessonElement('exerciseArea').innerHTML = `<div>
                     <h3>${getLessonApp().escapeHtml(u.title)}</h3>
@@ -282,7 +284,7 @@ var LessonEngine = {
                 } else if (ex.type === 'write') {
                     const writingChecklist = getGuidedWritingChecklist(ex, this.currentUnit);
                     const checklistMarkup = writingChecklist.map(item => '<li>' + getLessonApp().escapeHtml(item) + '</li>').join('');
-                    const writingRows = /diálogo|dos frases|Tarea integradora/i.test(ex.prompt) ? 6 : 3;
+                    const writingRows = /diálogo|dos frases|Tarea integradora/i.test(ex.prompt || '') ? 6 : 3;
                     const writingLanguage = ex.answerLocale || ex.targetLocale || 'und';
                     const writingPlaceholder = writingLanguage === 'es' ? 'Escribe tu paráfrasis en español...' : 'Escribe tu respuesta en el idioma objetivo...';
                     container.innerHTML = `
@@ -302,7 +304,7 @@ var LessonEngine = {
                         </div>
                     `;
                 } else if (ex.type === 'order') {
-                    const shuffled = ExerciseShuffle.shuffleOrderWords(ex.words, ex.correctOrder);
+                    const shuffled = ExerciseShuffle.shuffleOrderWords(ex.words || [], ex.correctOrder || []);
                     container.innerHTML = `
                         <div>
                             <h3>${getLessonApp().escapeHtml(ex.prompt)}</h3>
@@ -348,14 +350,14 @@ var LessonEngine = {
                 }
             },
             stopPronunciationPractice() {
-                PronunciationEngine.stop();
+                window.PronunciationEngine.stop();
             },
             startPronunciationPractice() {
                 const ex = this.queue[this.stepIndex];
                 const targetText = ex && (ex.audioText || (ex.type === 'listen' ? ex.answer : ''));
                 const status = getLessonElement('pronunciationStatus');
                 const button = document.querySelector('[aria-label="Practicar pronunciación"]');
-                PronunciationEngine.start(targetText, status, button);
+                window.PronunciationEngine.start(targetText || '', status, button);
             },
             selectMc(idx, btn) {
                 document.querySelectorAll('.option-btn').forEach(b => {
@@ -389,7 +391,7 @@ var LessonEngine = {
             selectMatch(side, index, button) {
                 if (!button || button.disabled || !['target', 'esp'].includes(side) || this.matchSolved.has(index)) return;
                 this.matchSelection[side] = index;
-                document.querySelectorAll('.match-option-btn').forEach(item => {
+                document.querySelectorAll<HTMLButtonElement>('.match-option-btn').forEach(item => {
                     item.classList.toggle('selected',
                         !item.disabled && item.dataset.side === side && Number(item.dataset.pairIndex) === index);
                 });
@@ -569,7 +571,7 @@ var LessonEngine = {
                 const level = getLevels().find(entry => entry.units.some(candidate => candidate.id === unit.id));
                 if (!level) {
                     await getLessonApp().markUnitCompleted(unit.id);
-                    for (const word of unit.vocab || []) {
+                    for (const word of (unit.vocab || [])) {
                         if (!(await DB.get('srs', word.id))) await getLessonSrsEngine().recordAttempt(word.id, 4);
                     }
                     getLessonElement('exerciseArea').classList.add('lesson-results-screen');

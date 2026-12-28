@@ -52,7 +52,7 @@ test('lesson completion summarizes session XP, first-attempt precision and curre
 test('lesson flow preserves first-completion XP and progress recording entry points', () => {
     assert.doesNotMatch(lessonEngine, /if \(isCorrect && !this\.assessmentMode\) App\.addXp\(3\)/);
     assert.match(lessonEngine, /App\.addXp\(Math\.min\(this\.sessionCorrect, 10\)\)/);
-    assert.match(lessonEngine, /SRSEngine\.recordAttempt\(ex\.vocabId/);
+    assert.match(lessonEngine, /getLessonSrsEngine\\(\\)\\.recordAttempt\\(ex\\.vocabId/);
     assert.match(lessonEngine, /DB\.set\('settings', 'completedLessons', App\.completedLessons\)/);
     assert.match(lessonEngine, /App\.recordStudyActivity\('lesson', 0\)/);
 });

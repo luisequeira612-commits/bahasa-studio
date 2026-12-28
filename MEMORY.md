@@ -47,3 +47,9 @@ Actualizado: 28 dic 2026.
 - Mantener cursos separados por idioma/nivel/unidad, carga offline y pruebas de importación/exportación.
 - Actualizar README al publicar idiomas; distinguir disponibilidad real del catálogo técnico.
 - Trabajar en microtareas, una PR de implementación a la vez; indicar qué se cambió, qué se probó y qué falta.
+
+
+## 2026-12-28 — Migración TypeScript del helper de escritura guiada
+- En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
+- Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
+- Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.

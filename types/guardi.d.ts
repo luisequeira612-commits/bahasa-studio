@@ -1096,10 +1096,10 @@ interface GuardiCourseUnit {
 declare function getLevels(): GuardiCourseLevel[];
 declare function getUnitProgressState(level: GuardiCourseLevel, unit: GuardiCourseUnit): GuardiCourseUnitProgress;
 declare function isUnitUnlocked(level: GuardiCourseLevel, unit: GuardiCourseUnit): boolean;
-declare function isUnitAssessmentPassed(correct: number, total: number): boolean;
-declare function unitLessonProgressKey(unitId: string, lessonIndex: number): string;
 declare function getGuidedWritingChecklist(exercise: GuardiLessonExercise, unit: GuardiCourseUnit | null): string[];
 declare function syncLearningLevelAfterUnitCompletion(unitId: string): void;
 declare function isA1Complete(completedUnits: readonly string[]): boolean;
 declare function isB1Complete(completedUnits: readonly string[]): boolean;
 declare function isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;
+
+interface GuardiAssessmentItem { id?: string; }

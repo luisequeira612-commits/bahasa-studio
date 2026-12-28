@@ -32,6 +32,7 @@ test('PWA icon purposes are separated and mascot assets remain available without
 });
 test('study help points to course resources; Repasar uses zero-due state',()=>{
  const h=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const lessonEngine=fs.readFileSync(path.join(root,'lesson-engine.js'),'utf8');
  const recommendationView=fs.readFileSync(path.join(root,'adaptive-recommendation-view.js'),'utf8');
  assert.match(h,/<h1>Ayuda de estudio<\/h1>/);
  assert.match(h,/No hay un chat automático/);
@@ -39,5 +40,5 @@ test('study help points to course resources; Repasar uses zero-due state',()=>{
  assert.match(h,/Abrir diccionario/);
  assert.match(recommendationView,/Todo al día. Guardi está orgulloso./);
  assert.match(recommendationView,/guardi-normal.svg/);
- assert.match(h,/guardi-triste\.svg/);
+ assert.match(lessonEngine,/guardi-triste\.svg/);
 });

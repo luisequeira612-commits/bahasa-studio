@@ -6,8 +6,9 @@ const { test } = require('node:test');
 
 test('lesson vocabulary hint follows the active course without hardcoding Indonesian', () => {
     const runtime = fs.readFileSync(path.join(__dirname, '..', 'lesson-engine.js'), 'utf8');
+    const expected = '💡 Toca una palabra en ${getLessonApp().escapeHtml(languageName.toLowerCase())} para consultar su significado sin salir de la lección.';
     assert.ok(
-        runtime.includes('💡 Toca una palabra en ${getLessonApp()}.escapeHtml(languageName.toLowerCase()) para consultar su significado sin salir de la lección.'),
+        runtime.includes(expected),
         'the lesson hint should use the active course language rather than a fixed Indonesian label'
     );
     assert.equal(

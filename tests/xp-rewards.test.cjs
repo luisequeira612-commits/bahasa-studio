@@ -73,7 +73,7 @@ test('incorrect answers can be retried without increasing the first-attempt XP c
 
   assert.match(writing, /!isCorrect && !ex\._r\)\s*this\.retry\.push/);
   assert.match(feedback, /!isCorrect && !ex\._r\) \{/);
-  assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\) return;/);
+  assert.match(tracking, /if \(!exercise \|\| exercise\._firstAttempted\)\s*return;/);
 });
 
 test('earned XP stays synchronized between lifetime total and the daily goal UI', () => {

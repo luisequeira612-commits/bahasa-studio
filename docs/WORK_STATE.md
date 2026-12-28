@@ -293,3 +293,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - `src/service-worker.ts` se compila con `tsconfig.sw.json` (`lib: ["ES2022", "WebWorker"]`, `strict: true`, `noEmitOnError: true`) para evitar conflictos con `DOM`.
 - `npm run typecheck` ahora ejecuta `tsc --project tsconfig.build.json --noEmit && tsc --project tsconfig.sw.json --noEmit`.
 - Los 223 archivos curriculares bajo `languages/` permanecen en JavaScript por alcance. Queda únicamente el bloque `<script>` inline dentro de `index.html` (~2.382 líneas) como lógica JS pendiente de extracción en una fase posterior si se aprueba.
+
+
+## 2026-12-28 — Migración TypeScript de políticas de nivel de curso
+- En PR: se extraen `isA1Complete`, `isB1Complete`, `isPublishedB2Unit` y `getLearningLevels` del bloque inline a `src/course-level-policy.ts` con `strict: true`; el artefacto `course-level-policy.js` conserva el contrato global.
+- Se añaden pruebas de finalización, filtro A2, publicación B2, no mutación del currículo y API congelada. No se cambian reglas, contenido, progreso ni persistencia.
+- El bloque `App` principal sigue pendiente; esta extracción prepara su reducción por responsabilidades.

@@ -16,7 +16,7 @@ test('builds SRS dashboard totals and percentages from aggregated records', () =
         { attempts: 3, correct: 2, incorrect: 1, repetition: 2, savedForReview: true },
         { attempts: 0, correct: 0, incorrect: 0, repetition: 0, savedForReview: true }
     ], 10);
-    assert.deepEqual(summary, {
+    assert.deepEqual({ ...summary }, {
         totalVocab: 10, trackedVocab: 3, mastered: 1, masteredPercent: 10,
         attempts: 8, correct: 6, accuracyLabel: '75%', needsPractice: 1, savedForReview: 2
     });

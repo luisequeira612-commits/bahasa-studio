@@ -113,7 +113,7 @@
                     attempts,
                     correct,
                     incorrect,
-                    lastReviewed
+                    lastReviewed: lastReviewed
                 }
             });
         }

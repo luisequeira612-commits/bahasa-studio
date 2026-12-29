@@ -5,7 +5,7 @@ type HtmlEscapeRoot = typeof globalThis & { HtmlEscape?: HtmlEscapeApi };
     function escapeHtml(value: unknown): string {
         return String(value == null ? '' : value).replace(/[&<>"']/g, character => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-        })[character] as string);
+        } as Record<string, string>)[character]);
     }
     root.HtmlEscape = Object.freeze({ escapeHtml });
 })(typeof window !== 'undefined' ? window as HtmlEscapeRoot : globalThis);

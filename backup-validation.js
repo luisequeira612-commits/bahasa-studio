@@ -16,7 +16,6 @@
             backup.version !== 3 || typeof backup.xp !== 'number' ||
             !Number.isSafeInteger(backup.xp) || backup.xp < 0 || backup.xp > 1000000000)
             fail();
-        // Historical v3 files without a language field belong to the retired Indonesian course.
         const languageValue = backup.language === undefined ? 'id' : backup.language;
         if (languageValue === 'id') {
             throw new Error('El curso de indonesio fue retirado. Esta copia v3 se conserva, pero no puede restaurarse en otro idioma.');
@@ -27,7 +26,7 @@
         const language = languageValue;
         if (backup.exportedAt !== undefined &&
             (typeof backup.exportedAt !== 'string' || !Number.isFinite(Date.parse(backup.exportedAt)) ||
-            new Date(backup.exportedAt).toISOString() !== backup.exportedAt))
+                new Date(backup.exportedAt).toISOString() !== backup.exportedAt))
             fail();
         const completedUnitsValue = backup.completedUnits === undefined ? [] : backup.completedUnits;
         if (!Array.isArray(completedUnitsValue) || completedUnitsValue.length > 200 ||
@@ -47,9 +46,7 @@
         }
         const customUnits = [];
         const knownIds = new Set([
-            ...dependencies.levels.flatMap(level =>
-                level.units.flatMap(unit => (unit.vocab || []).map(word => word.id))
-            ),
+            ...dependencies.levels.flatMap(level => level.units.flatMap(unit => (unit.vocab || []).map(word => word.id))),
             ...customUnits.flatMap(unit => isObject(unit) && Array.isArray(unit.vocab)
                 ? unit.vocab.filter(isObject).map(word => word.id).filter((id) => typeof id === 'string')
                 : []),
@@ -119,13 +116,10 @@
         }
         if (backup.syllabusPos !== undefined &&
             (typeof backup.syllabusPos !== 'number' || !Number.isSafeInteger(backup.syllabusPos) ||
-            backup.syllabusPos < 0 || backup.syllabusPos > 1000))
+                backup.syllabusPos < 0 || backup.syllabusPos > 1000))
             fail();
         const syllabusPos = backup.syllabusPos === undefined ? 0 : backup.syllabusPos;
-        const studyActivity = dependencies.validateStudyActivity(
-            backup.studyActivity,
-            dependencies.now ? dependencies.now() : new Date()
-        );
+        const studyActivity = dependencies.validateStudyActivity(backup.studyActivity, dependencies.now ? dependencies.now() : new Date());
         return {
             version: 3,
             language,

@@ -903,7 +903,7 @@ interface GuardiCourseUnitProgress {
 interface GuardiCourseRouteViewContext {
     selectedLearningLevel?: string;
     recentlyCompletedUnitId?: string | null;
-    getVisibleLearningUnits(level: GuardiCourseLevel): GuardiCourseUnit[];
+    getVisibleLearningUnits(level: GuardiCourseLevel): readonly GuardiCourseUnit[];
     populateEmergencyUnitSelect(): void;
     updateJumpToCurrentVisibility(): void;
     openUnitSheet(unitId: string, trigger: EventTarget | null): void;
@@ -1166,4 +1166,20 @@ interface NetworkStatusViewApi {
 }
 interface Window {
     NetworkStatusView: Readonly<NetworkStatusViewApi>;
+}
+
+
+interface CourseLevelPolicyApi {
+    isLevelComplete(levels: readonly GuardiCourseLevel[], levelId: string, completedUnits: unknown): boolean;
+    isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;
+    getLearningLevels<TLevel extends GuardiCourseLevel>(levels: readonly TLevel[], a2ReleaseEnabled: boolean): TLevel[];
+    getVisibleLearningUnits(level: GuardiCourseLevel | null | undefined): readonly GuardiCourseUnit[];
+    getLearningLevelProgress(
+        level: GuardiCourseLevel | null | undefined,
+        getUnitProgressState: (level: GuardiCourseLevel, unit: GuardiCourseUnit) => GuardiCourseUnitProgress
+    ): { total: number; completed: number; percent: number };
+    getUnitUnlockMessage(level: GuardiCourseLevel, unit: GuardiCourseUnit, levels: readonly GuardiCourseLevel[]): string;
+}
+interface Window {
+    CourseLevelPolicy: Readonly<CourseLevelPolicyApi>;
 }

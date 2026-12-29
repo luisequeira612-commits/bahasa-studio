@@ -17,6 +17,14 @@
             ? { ...level, units: level.units.filter(unit => isPublishedB2Unit(unit, level)) }
             : level);
     }
+    function findCourseUnit(levels, unitId) {
+        for (const level of levels) {
+            const unit = level.units.find(entry => entry.id === unitId);
+            if (unit)
+                return { level, unit };
+        }
+        return null;
+    }
     function getVisibleLearningUnits(level) {
         if (!level)
             return [];
@@ -50,6 +58,7 @@
         isLevelComplete,
         isPublishedB2Unit,
         getLearningLevels,
+        findCourseUnit,
         getVisibleLearningUnits,
         getLearningLevelProgress,
         getUnitUnlockMessage

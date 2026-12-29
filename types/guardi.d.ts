@@ -1174,6 +1174,7 @@ interface GuardiCourseLevelPolicyApi {
     isLevelComplete(levels: readonly GuardiCourseLevel[], levelId: string, completedUnits: unknown): boolean;
     isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;
     getLearningLevels<TLevel extends GuardiCourseLevel>(levels: readonly TLevel[], a2ReleaseEnabled: boolean): TLevel[];
+    findCourseUnit(levels: readonly GuardiCourseLevel[], unitId: string): { level: GuardiCourseLevel; unit: GuardiCourseUnit } | null;
     getVisibleLearningUnits(level: GuardiCourseLevel | null | undefined): readonly GuardiCourseUnit[];
     getLearningLevelProgress(
         level: GuardiCourseLevel | null | undefined,

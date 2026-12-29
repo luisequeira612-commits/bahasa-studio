@@ -358,3 +358,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: src/current-unit-jump-view.ts incorpora populateSelect y App delega populateEmergencyUnitSelect.
 - Pruebas cubren selección previa, placeholder, cinco unidades B2, bloqueo de A2 antes de publicación y selector ausente.
 - No cambia la navegación ni la lógica de desbloqueo de unidades.
+
+
+## 2026-12-29 — Extracción de búsqueda de unidades
+- En PR: src/course-level-policy.ts incorpora findCourseUnit y App delega la búsqueda de unidad.
+- La función no clona, ordena ni modifica el currículo; devuelve las referencias originales o null.
+- Se amplían las pruebas del módulo de política de niveles y la declaración global TypeScript.

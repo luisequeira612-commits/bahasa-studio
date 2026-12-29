@@ -106,3 +106,21 @@ test('App keeps compatibility methods while delegating level models to CourseLev
     assert.match(html, /getLearningLevelProgress\(level\)\s*\{\s*return CourseLevelPolicy\.getLearningLevelProgress\(level, getUnitProgressState\);/);
     assert.match(html, /getUnitUnlockMessage\(level, unit\)\s*\{\s*return CourseLevelPolicy\.getUnitUnlockMessage\(level, unit, CourseData\.levels\);/);
 });
+
+
+test('course unit lookup returns the first matching unit and preserves curriculum references', () => {
+    const { findCourseUnit } = loadPolicy();
+    const firstUnit = { id: 'pt_a1_u1' };
+    const firstLevel = { id: 'A1', units: [firstUnit] };
+    const duplicateUnit = { id: 'pt_a1_u1' };
+    const secondLevel = { id: 'A2', units: [duplicateUnit] };
+    const found = findCourseUnit([firstLevel, secondLevel], 'pt_a1_u1');
+    assert.equal(found.level, firstLevel);
+    assert.equal(found.unit, firstUnit);
+    assert.equal(findCourseUnit([firstLevel, secondLevel], 'missing'), null);
+});
+
+test('App keeps findCourseUnit as a compatibility facade over CourseLevelPolicy', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    assert.match(html, /findCourseUnit\(unitId\)\s*\{\s*return CourseLevelPolicy\.findCourseUnit\(CourseData\.levels, unitId\);/);
+});

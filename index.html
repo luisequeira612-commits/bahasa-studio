@@ -1204,11 +1204,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.unitPathNoticeTimer = window.setTimeout(() => { notice.hidden = true; }, 3200);
             },
             findCourseUnit(unitId) {
-                for (const level of getLevels()) {
-                    const unit = level.units.find(entry => entry.id === unitId);
-                    if (unit) return { level, unit };
-                }
-                return null;
+                return CourseLevelPolicy.findCourseUnit(CourseData.levels, unitId);
             },
             getUnitUnlockMessage(level, unit) {
                 return CourseLevelPolicy.getUnitUnlockMessage(level, unit, CourseData.levels);

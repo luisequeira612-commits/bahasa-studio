@@ -82,7 +82,7 @@ test('backup validation refuses legacy Indonesian backups and audio never falls 
     const srsEngine = read('srs-engine.js');
     assert.match(srsEngine, /\(current\.direction \|\| ''\)\.startsWith\('es-'\)/);
     assert.doesNotMatch(srsEngine, /current\.direction === 'es-id'/);
-    assert.match(read('index.html'), /El curso de indonesio fue retirado/);
+    assert.match(read('backup-validation.js'), /El curso de indonesio fue retirado/);
     assert.doesNotMatch(read('audio-engine.js'), /id-ID/);
     assert.doesNotMatch(read('pronunciation-engine.js'), /id-ID/);
     assert.doesNotMatch(read('adaptive-learning.js'), /conversation|translate_es_id/);

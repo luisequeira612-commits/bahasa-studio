@@ -554,6 +554,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./exercise-shuffle.js"></script>
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
+    <script src="./backup-validation.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
@@ -1589,71 +1590,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 a.click();
             },
             validateBackup(parsed) {
-                const fail = () => { throw new Error('Formato de copia no válido.'); };
-                const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
-                const validText = (value, max = 500) => typeof value === 'string' && value.length > 0 && value.length <= max;
-                const allowedFields = new Set(['version', 'language', 'exportedAt', 'customUnits', 'syllabusPos', 'xp', 'completedUnits', 'completedLessons', 'studyActivity', 'srs']);
-                if (!isObject(parsed) || Object.keys(parsed).some(key => !allowedFields.has(key)) ||
-                    parsed.version !== 3 || !Number.isSafeInteger(parsed.xp) || parsed.xp < 0 || parsed.xp > 1000000000) fail();
-                // Historical v3 files without a language field belong to the retired Indonesian course.
-                const language = parsed.language === undefined ? 'id' : parsed.language;
-                if (language === 'id') throw new Error('El curso de indonesio fue retirado. Esta copia v3 se conserva, pero no puede restaurarse en otro idioma.');
-                if (!LanguageManager.isAvailable(language)) throw new Error('Esta copia pertenece a un idioma cuyo curso todavía no está disponible en esta versión.');
-                if (parsed.exportedAt !== undefined &&
-                    (typeof parsed.exportedAt !== 'string' || !Number.isFinite(Date.parse(parsed.exportedAt)) ||
-                    new Date(parsed.exportedAt).toISOString() !== parsed.exportedAt)) fail();
-                const completedUnits = parsed.completedUnits === undefined ? [] : parsed.completedUnits;
-                if (!Array.isArray(completedUnits) || completedUnits.length > 200 || completedUnits.some(id => !validText(id, 100)) || new Set(completedUnits).size !== completedUnits.length) fail();
-                const completedLessons = parsed.completedLessons === undefined ? [] : parsed.completedLessons;
-                if (!Array.isArray(completedLessons) || completedLessons.length > 1000 || completedLessons.some(id => !validText(id, 120)) || new Set(completedLessons).size !== completedLessons.length) fail();
-                const customRaw = parsed.customUnits === undefined ? [] : parsed.customUnits;
-                if (!Array.isArray(customRaw) || customRaw.length !== 0) {
-                    throw new Error('Las lecciones personalizadas de versiones anteriores ya no se pueden restaurar.');
-                }
-                const customUnits = [];
-                const knownIds = new Set([
-                    ...CourseData.levels.flatMap(level => level.units.flatMap(unit => unit.vocab || []).map(word => word.id)),
-                    ...customUnits.flatMap(unit => unit.vocab.map(word => word.id)),
-                    ...Object.keys(LEGACY_SRS_ID_ALIASES)
-                ]);
-                const rawSrs = parsed.srs === undefined ? [] : parsed.srs;
-                if (!Array.isArray(rawSrs) || rawSrs.length > 10000) fail();
-                const seenSrs = new Set(), srs = [];
-                for (const item of rawSrs) {
-                    if (!isObject(item) || typeof item.key !== 'string' || !item.key || !isObject(item.val)) fail();
-                    if (!knownIds.has(item.key)) continue;
-                    if (seenSrs.has(item.key)) fail();
-                    seenSrs.add(item.key);
-                    const value = item.val;
-                    const num = (key, fallback, min = 0, max = 1000000000) => {
-                        if (value[key] === undefined) return fallback;
-                        if (!Number.isFinite(value[key]) || value[key] < min || value[key] > max) fail();
-                        return value[key];
-                    };
-                    const count = key => {
-                        if (value[key] === undefined) return 0;
-                        if (!Number.isSafeInteger(value[key]) || value[key] < 0 || value[key] > 10000000) fail();
-                        return value[key];
-                    };
-                    const attempts = count('attempts');
-                    const correct = count('correct');
-                    const incorrect = count('incorrect');
-                    if (correct + incorrect > attempts) fail();
-                    if (value.savedForReview !== undefined && typeof value.savedForReview !== 'boolean') fail();
-                    const lastReviewed = value.lastReviewed === null || value.lastReviewed === undefined ? null : value.lastReviewed;
-                    if (lastReviewed !== null && (!Number.isFinite(lastReviewed) || lastReviewed < 0)) fail();
-                    srs.push({ key: item.key, val: {
-                        savedForReview: value.savedForReview === true,
-                        interval: num('interval', 0, 0, 1000000), repetition: count('repetition'),
-                        efactor: num('efactor', 2.5, 1.3, 5), nextReview: num('nextReview', Date.now(), 0, Number.MAX_SAFE_INTEGER),
-                        attempts, correct, incorrect, lastReviewed
-                    }});
-                }
-                if (parsed.syllabusPos !== undefined &&
-                    (!Number.isSafeInteger(parsed.syllabusPos) || parsed.syllabusPos < 0 || parsed.syllabusPos > 1000)) fail();
-                const syllabusPos = parsed.syllabusPos === undefined ? 0 : parsed.syllabusPos;
-                const studyActivity = StudyActivity.validateBackup(parsed.studyActivity, new Date());
-                return { version: 3, language, xp: parsed.xp, completedUnits, completedLessons, customUnits, syllabusPos, srs, studyActivity };
+                return window.BackupValidation.validateBackup(parsed, {
+                    isLanguageAvailable: language => LanguageManager.isAvailable(language),
+                    levels: CourseData.levels,
+                    legacySrsIdAliases: LEGACY_SRS_ID_ALIASES,
+                    validateStudyActivity: (value, now) => StudyActivity.validateBackup(value, now)
+                });
             },
             importProgress(e) {
                 const file = e.target.files[0];

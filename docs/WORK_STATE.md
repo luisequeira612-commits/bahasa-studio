@@ -340,3 +340,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: CourseLevelPolicy incorpora getVisibleLearningUnits, getLearningLevelProgress y getUnitUnlockMessage.
 - App conserva los mismos métodos como fachadas y pasa el lector de progreso como callback; no se duplica el estado ni se toca IndexedDB, progreso, currículo o backups.
 - Se añaden pruebas para límite B2, porcentaje redondeado, niveles vacíos, mensajes entre niveles y compatibilidad de App.
+
+
+## 2026-12-29 — Migración de validación de backups v3
+- En PR: src/backup-validation.ts + backup-validation.js separan validación pura del método App.
+- La fachada inyecta disponibilidad de idioma, niveles del currículo, alias SRS y StudyActivity.validateBackup; se preservan formato v3 y mensajes de error.
+- Se incorpora tests/backup-validation.test.cjs a quality:tests y se añade el artefacto a la verificación CI.

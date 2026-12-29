@@ -1183,3 +1183,43 @@ interface GuardiCourseLevelPolicyApi {
 interface Window {
     CourseLevelPolicy: Readonly<GuardiCourseLevelPolicyApi>;
 }
+
+
+interface GuardiBackupValidationDependencies {
+    isLanguageAvailable(language: string): boolean;
+    levels: readonly {
+        units: readonly { vocab?: readonly { id: string }[] }[];
+    }[];
+    legacySrsIdAliases: Readonly<Record<string, unknown>>;
+    validateStudyActivity(value: unknown, now: Date): unknown;
+    now?: () => Date;
+    nowMs?: () => number;
+}
+interface GuardiValidatedBackupSrsValue {
+    savedForReview: boolean;
+    interval: number;
+    repetition: number;
+    efactor: number;
+    nextReview: number;
+    attempts: number;
+    correct: number;
+    incorrect: number;
+    lastReviewed: number | null;
+}
+interface GuardiValidatedBackup {
+    version: 3;
+    language: string;
+    xp: number;
+    completedUnits: string[];
+    completedLessons: string[];
+    customUnits: unknown[];
+    syllabusPos: number;
+    srs: Array<{ key: string; val: GuardiValidatedBackupSrsValue }>;
+    studyActivity: unknown;
+}
+interface GuardiBackupValidationApi {
+    validateBackup(parsed: unknown, dependencies: GuardiBackupValidationDependencies): GuardiValidatedBackup;
+}
+interface Window {
+    BackupValidation: Readonly<GuardiBackupValidationApi>;
+}

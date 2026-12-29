@@ -83,14 +83,15 @@ test('unit path groups official levels in sections of eight and draws numbered, 
 
 test('B2 shows implemented U1–U5, keeps later units as placeholders and preserves development restrictions', () => {
     const routeSource = fs.readFileSync(path.join(root, 'course-route-view.js'), 'utf8');
-    assert.match(html, /getVisibleLearningUnits\(level\)[\s\S]*?level\.id === 'B2' \? level\.units\.slice\(0, 5\) : level\.units/);
+    const jumpViewSource = fs.readFileSync(path.join(root, 'current-unit-jump-view.js'), 'utf8');
+    assert.match(html, /getVisibleLearningUnits\(level\)\s*\{\s*return CourseLevelPolicy\.getVisibleLearningUnits\(level\);/);
+    assert.match(jumpViewSource, /const availableUnits = level\.id === 'B2' \? level\.units\.slice\(0, 5\) : level\.units/);
     assert.match(routeSource, /unit-path-coming-soon/);
     assert.match(routeSource, /Las demás unidades B2 todavía no están implementadas/);
     assert.match(routeSource, /unit-path-coming-soon-circle/);
     assert.ok(css.includes('.unit-path-coming-soon .unit-path-coming-soon-circle'));
     assert.match(progressionSource, /if \(level\.id === 'B2'\) \{[\s\S]*?const previousLevel = levels\[levelIndex - 1\]/);
     assert.match(progressionSource, /skipIds\.includes\(unit\.id\)/);
-    assert.match(html, /const availableUnits = level\.id === 'B2' \? level\.units\.slice\(0, 5\) : level\.units/);
 });
 
 test('unit bottom sheet includes title, description, lesson progress, lesson CTA and grammar', () => {

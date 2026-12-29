@@ -130,6 +130,7 @@ test('dictionary renderer clears old cards, skips incomplete entries and tolerat
 test('dictionary integration keeps vocabulary adaptation in App and preserves filter and refresh call sites', () => {
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const moduleSource = fs.readFileSync(path.join(root, 'dictionary-view.js'), 'utf8');
     const appRender = html.match(/renderDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}filterDict\(\)/);
     assert.ok(appRender, 'App.renderDict remains present');
     assert.match(appRender[1], /LanguageManager\.getActiveLanguage\(\)/);

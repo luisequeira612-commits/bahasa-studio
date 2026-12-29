@@ -536,6 +536,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     </nav>
 
         <script src="./guided-writing-checklist.js"></script>
+    <script src="./storage-persistence-view.js"></script>
     <script src="./html-escape.js"></script>
     <script src="./language-validation.js"></script>
         <script src="./language-manager.js"></script>
@@ -852,22 +853,15 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 }
             },
             async updateStoragePersistenceStatus() {
-                const status = document.getElementById('storagePersistenceStatus');
-                if (!status) return;
+                if (!document.getElementById('storagePersistenceStatus')) return;
                 if (!navigator.storage || typeof navigator.storage.persisted !== 'function') {
-                    status.textContent = 'Este navegador no permite consultar el estado de persistencia.';
-                    status.dataset.persisted = 'unsupported';
-                    return;
+                    return window.StoragePersistenceView.render(document, 'unsupported');
                 }
                 try {
                     const persisted = await navigator.storage.persisted();
-                    status.dataset.persisted = String(persisted);
-                    status.textContent = persisted
-                        ? 'Almacenamiento persistente concedido por el navegador.'
-                        : 'El navegador no ha concedido persistencia. Exporta tu copia JSON con regularidad.';
+                    window.StoragePersistenceView.render(document, persisted ? 'persisted' : 'not-persisted');
                 } catch (error) {
-                    status.dataset.persisted = 'unknown';
-                    status.textContent = 'No se pudo consultar la persistencia. Exporta tu copia JSON con regularidad.';
+                    window.StoragePersistenceView.render(document, 'unknown');
                 }
             },
             toggleLearningTool(id) {

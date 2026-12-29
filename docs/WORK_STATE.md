@@ -305,3 +305,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
 - Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
 - Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.
+
+
+## 2026-12-29 — Migración TypeScript de la vista de persistencia
+- Se extrae el renderizado del estado de almacenamiento persistente a `src/storage-persistence-view.ts`; App conserva la consulta de la API del navegador y delega la presentación.
+- Se mantienen los cuatro estados, textos y el atributo `data-persisted`; no se modifica IndexedDB, backups ni permisos de almacenamiento.
+- Se añaden pruebas unitarias y ejecución en CI.

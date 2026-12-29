@@ -263,6 +263,7 @@ jobs:
             index.html
             course-level-policy.js
             guided-writing-checklist.js
+            html-escape.js
             word-meaning-popup.js
             tap-translation.js
             tap-translation-prompt.js

@@ -17,6 +17,7 @@ vm.runInNewContext(skillUtilsSource, sandbox);
 vm.runInNewContext(recommendationPolicySource, sandbox);
 vm.runInNewContext(source, sandbox);
 const AdaptiveLearning = sandbox.window.AdaptiveLearning;
+const recommendationPolicy = sandbox.window.AdaptiveRecommendationPolicy;
 
 
 test('latest SRS quality follows the most recently reviewed duplicate record', () => {
@@ -191,7 +192,8 @@ test('adaptive dashboard passes the saved skill profile into recommendation logi
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /language: LanguageManager\.getActiveLanguage\(\)/);
   assert.match(html, /skillStatsByLanguage:/);
-  assert.match(html, /AdaptiveLearning\.recommend\(/);
+  assert.match(html, /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
+  assert.match(recommendationPolicySource, /function recommend\(/);
 });
 
 
@@ -576,11 +578,11 @@ test('Learn shows a compact SRS-only row with live counts and hides it when no r
   assert.match(html, /adaptive-review-card-focus/);
   assert.match(html, /min-height:64px/);
   const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
-  assert.match(html, /const reviewCount = AdaptiveLearning\.normalizeSrsCount\(input\.dueCount\)/);
-  assert.match(html, /const weakestSkill = AdaptiveLearning\.weakestSkill\(skillStats\)/);
+  assert.match(recommendationPolicySource, /const reviewCount = count\(data\.dueCount\)/);
+  assert.match(recommendationPolicySource, /const focus = weakestSkill\(skillStats\)/);
   assert.match(view, /Punto débil: /);
   assert.match(view, /button\.textContent = isReview \? 'Repasar'/);
-  assert.match(html, /visible: isLearnReviewCard \? reviewCount > 0/);
+  assert.match(recommendationPolicySource, /visible: isLearnReviewCard \? reviewCount > 0/);
   assert.match(html, /if \(action === 'review'\) \{\s*App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
   assert.match(view, /card\.reviewCount \+ \(card\.reviewCount === 1/);
 });
@@ -590,9 +592,9 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="adaptiveRecommendationLearn"[^>]*aria-label="Repaso pendiente" hidden/);
   assert.match(html, /id="adaptiveLearningRecommendationLearn"[^>]*aria-label="Tu siguiente paso recomendado" hidden/);
-  assert.match(html, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);
-  assert.match(html, /reviewCount === 0 && recommendation\.action !== 'none'/);
-  assert.match(html, /hostId === 'adaptiveRecommendation' && input\.dueCount === 0/);
+  assert.match(recommendationPolicySource, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);
+  assert.match(recommendationPolicySource, /reviewCount === 0 && recommendation\.action !== 'none'/);
+  assert.match(recommendationPolicySource, /hostId === 'adaptiveRecommendation' && data\.dueCount === 0/);
   assert.match(html, /App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
 });
 

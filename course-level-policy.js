@@ -18,7 +18,8 @@
             : level);
     }
     function getVisibleLearningUnits(level) {
-        if (!level) return [];
+        if (!level)
+            return [];
         return level.id === 'B2' ? level.units.slice(0, 60) : level.units;
     }
     function getLearningLevelProgress(level, getUnitProgressState) {
@@ -31,7 +32,8 @@
         };
     }
     function getUnitUnlockMessage(level, unit, levels) {
-        if (level.id === 'B2') return 'B2 continúa en desarrollo.';
+        if (level.id === 'B2')
+            return 'B2 continúa en desarrollo.';
         const levelIndex = levels.findIndex(entry => entry.id === level.id);
         const unitIndex = level.units.findIndex(entry => entry.id === unit.id);
         const previousUnit = unitIndex > 0 ? level.units[unitIndex - 1] :

@@ -558,9 +558,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
     <script src="./html-escape.js"></script>
+
+
     <script src="./course-progression.js"></script>
     <script src="./srs-engine.js"></script>
         <script src="./lesson-engine.js"></script>
+        <script src="./study-dashboard-model.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -996,30 +999,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 const goal = this.studyActivity.dailyGoal;
                 const earned = this.studyActivity.todayXp;
                 const percent = goal > 0 ? Math.min(100, Math.round(earned / goal * 100)) : 0;
-                const skillStats = this.studyActivity.skillStats || {};
-                const skillLabels = [
-                    ['recognition', 'studySkillRecognitionText'],
-                    ['translation', 'studySkillTranslationText'],
-                    ['listening', 'studySkillListeningText'],
-                    ['sentenceBuilding', 'studySkillSentenceText'],
-                    ['writing', 'studySkillWritingText']
-                ].map(([key, id]) => {
-                    const stats = skillStats[key] || { attempts: 0, correct: 0, incorrect: 0, sessions: 0 };
-                    const accuracy = stats.attempts ? Math.round(stats.correct / stats.attempts * 100) : 0;
-                    const resultCounts = stats.attempts
-                        ? stats.attempts + (stats.attempts === 1 ? ' intento · ' : ' intentos · ') +
-                            stats.correct + ' aciertos · ' + stats.incorrect + ' errores'
-                        : '';
-                    const base = stats.attempts
-                        ? (stats.attempts < 10
-                            ? resultCounts + ' · datos iniciales (mínimo 10)'
-                            : resultCounts + ' · ' + accuracy + '% acierto')
-                        : 'Sin intentos';
-                    return {
-                        id,
-                        text: key === 'writing' && stats.sessions ? base + ' · ' + stats.sessions + ' prácticas libres' : base
-                    };
-                });
+                const skillLabels = StudyDashboardModel.buildSkillLabels(this.studyActivity.skillStats || {});
                 if (typeof window.StudyDashboardView !== 'undefined') {
                     window.StudyDashboardView.render({
                         streakLabel: streak + (streak === 1 ? ' día' : ' días'),

@@ -71,3 +71,8 @@ If no measured bottleneck justifies it, do not add Rust.
 - Making Rust mandatory.
 - Reintroducing Gemini or another runtime AI chat provider.
 - Requiring courses or audio to be downloadable for offline use.
+
+
+## 2026-12-29 — Modelo de habilidades del panel de estudio
+- Se extrae a TypeScript el formateo determinista de etiquetas de habilidades del dashboard.
+- Se conservan umbral de 10 intentos y sesiones de escritura libre; no se toca persistencia ni historial.

@@ -323,3 +323,8 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrae el renderizado del estado de almacenamiento persistente a `src/storage-persistence-view.ts`; App conserva la consulta de la API del navegador y delega la presentación.
 - Se mantienen los cuatro estados, textos y el atributo `data-persisted`; no se modifica IndexedDB, backups ni permisos de almacenamiento.
 - Se añaden pruebas unitarias y ejecución en CI.
+
+
+## 2026-12-29 — Modelo de habilidades del panel de estudio
+- Se extrae a TypeScript el formateo determinista de etiquetas de habilidades del dashboard.
+- Se conservan umbral de 10 intentos y sesiones de escritura libre; no se toca persistencia ni historial.

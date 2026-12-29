@@ -599,7 +599,8 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
 test('successful SRS grades are recorded and do not remain adaptive weak words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /item\.lastQuality = quality/);
-  assert.match(html, /lastQuality: history\.lastQuality/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(prioritization, /lastQuality: history\.lastQuality/);
   assert.match(html, /AdaptiveLearning\.updateLatestSrsQuality\(aggregate, item\.val\)/);
   assert.match(html, /lastQualityReviewedAt: null/);
 

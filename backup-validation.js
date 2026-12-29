@@ -11,6 +11,7 @@
         if (!isObject(parsed))
             fail();
         const backup = parsed;
+        const xp = backup.xp;
         if (Object.keys(backup).some(key => !allowedFields.has(key)) ||
             backup.version !== 3 || typeof backup.xp !== 'number' ||
             !Number.isSafeInteger(backup.xp) || backup.xp < 0 || backup.xp > 1000000000)
@@ -54,9 +55,10 @@
                 : []),
             ...Object.keys(dependencies.legacySrsIdAliases)
         ]);
-        const rawSrs = backup.srs === undefined ? [] : backup.srs;
-        if (!Array.isArray(rawSrs) || rawSrs.length > 10000)
+        const rawSrsValue = backup.srs === undefined ? [] : backup.srs;
+        if (!Array.isArray(rawSrsValue) || rawSrsValue.length > 10000)
             fail();
+        const rawSrs = rawSrsValue;
         const seenSrs = new Set();
         const srs = [];
         for (const item of rawSrs) {
@@ -124,7 +126,7 @@
         return {
             version: 3,
             language,
-            xp: backup.xp,
+            xp,
             completedUnits,
             completedLessons,
             customUnits,

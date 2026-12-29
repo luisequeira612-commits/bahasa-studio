@@ -1217,9 +1217,9 @@ interface GuardiValidatedBackup {
     srs: Array<{ key: string; val: GuardiValidatedBackupSrsValue }>;
     studyActivity: unknown;
 }
-interface BackupValidationApi {
+interface GuardiBackupValidationApi {
     validateBackup(parsed: unknown, dependencies: GuardiBackupValidationDependencies): GuardiValidatedBackup;
 }
 interface Window {
-    BackupValidation: Readonly<BackupValidationApi>;
+    BackupValidation: Readonly<GuardiBackupValidationApi>;
 }

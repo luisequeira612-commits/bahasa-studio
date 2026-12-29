@@ -16,5 +16,8 @@
             return true;
         });
     }
-    global.SrsVocabularyUtils = Object.freeze({ adaptSrsVocabulary, getUniqueLearningVocabulary });
+    global.SrsVocabularyUtils = Object.freeze({
+        adaptSrsVocabulary,
+        getUniqueLearningVocabulary
+    });
 })(window);

@@ -1278,3 +1278,28 @@ interface GuardiSrsWordAggregate {
 interface Window {
     SrsDashboardAggregation: Readonly<GuardiSrsDashboardAggregationApi>;
 }
+
+interface GuardiSrsDashboardSummaryInput {
+    readonly attempts: number;
+    readonly correct: number;
+    readonly incorrect: number;
+    readonly repetition: number;
+    readonly savedForReview: boolean;
+}
+interface GuardiSrsDashboardSummary {
+    readonly totalVocab: number;
+    readonly trackedVocab: number;
+    readonly mastered: number;
+    readonly masteredPercent: number;
+    readonly attempts: number;
+    readonly correct: number;
+    readonly accuracyLabel: string;
+    readonly needsPractice: number;
+    readonly savedForReview: number;
+}
+interface GuardiSrsDashboardSummaryApi {
+    buildSummary(records: readonly GuardiSrsDashboardSummaryInput[], totalVocabulary: number): GuardiSrsDashboardSummary;
+}
+interface Window {
+    SrsDashboardSummary: Readonly<GuardiSrsDashboardSummaryApi>;
+}

@@ -382,3 +382,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrae el agrupamiento y deduplicación de registros SRS por texto normalizado a `src/srs-dashboard-aggregation.ts` con artefacto de navegador `srs-dashboard-aggregation.js`.
 - App conserva la lectura de IndexedDB y entrega registros, IDs curriculares válidos y vocabulario al módulo puro; se preservan contadores, calidad más reciente, fecha de revisión más antigua, guardado manual y deduplicación de estados.
 - Se añaden pruebas de agregación, deduplicación, entradas inválidas y API congelada. No se modifica el esquema IndexedDB v1 ni el backup JSON v3.
+
+
+## 2026-12-29 — Extracción del modelo de estadísticas del dashboard SRS
+- Se extrae a `src/srs-dashboard-summary.ts` el cálculo de vocabulario seguido, palabras dominadas, precisión, intentos, palabras que necesitan práctica y elementos guardados.
+- App conserva el renderizado del DOM y delega únicamente el cálculo de métricas; se preservan los umbrales y textos visibles.
+- Se añaden pruebas para totales, porcentajes, listas vacías y API congelada. No se altera el historial ni los datos almacenados.

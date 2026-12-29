@@ -1169,7 +1169,7 @@ interface Window {
 }
 
 
-interface CourseLevelPolicyApi {
+interface GuardiCourseLevelPolicyApi {
     isLevelComplete(levels: readonly GuardiCourseLevel[], levelId: string, completedUnits: unknown): boolean;
     isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;
     getLearningLevels<TLevel extends GuardiCourseLevel>(levels: readonly TLevel[], a2ReleaseEnabled: boolean): TLevel[];
@@ -1181,5 +1181,5 @@ interface CourseLevelPolicyApi {
     getUnitUnlockMessage(level: GuardiCourseLevel, unit: GuardiCourseUnit, levels: readonly GuardiCourseLevel[]): string;
 }
 interface Window {
-    CourseLevelPolicy: Readonly<CourseLevelPolicyApi>;
+    CourseLevelPolicy: Readonly<GuardiCourseLevelPolicyApi>;
 }

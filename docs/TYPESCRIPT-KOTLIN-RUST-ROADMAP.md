@@ -87,3 +87,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: se amplía CourseLevelPolicy con selección de unidades visibles, cálculo de progreso y mensajes de desbloqueo.
 - App conserva los métodos de compatibilidad y delega las operaciones deterministas; el estado de finalización sigue viniendo de CourseProgression.
 - Se mantienen el límite visual B2 de 60 unidades, el redondeo porcentual y los mensajes existentes; no cambia el desbloqueo ni el progreso persistido.
+
+
+## 2026-12-29 — Validación de backups v3
+- En PR: la validación del formato de backup v3 pasa a BackupValidation, con dependencias inyectadas para idioma, currículo, alias SRS y validación de actividad.
+- App conserva validateBackup como fachada; el módulo no accede a IndexedDB ni modifica estado.
+- Se añade la prueba de backup al conjunto de calidad y se cubren campos desconocidos, duplicados, rangos, aliases y fechas.

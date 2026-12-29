@@ -15,7 +15,7 @@ interface BackupValidationDependencies {
     readonly now?: () => Date;
     readonly nowMs?: () => number;
 }
-interface ValidatedBackupSrsValue {
+interface BackupValidationSrsValue {
     savedForReview: boolean;
     interval: number;
     repetition: number;
@@ -26,7 +26,7 @@ interface ValidatedBackupSrsValue {
     incorrect: number;
     lastReviewed: number | null;
 }
-interface ValidatedBackup {
+interface BackupValidationResult {
     version: 3;
     language: string;
     xp: number;
@@ -34,17 +34,17 @@ interface ValidatedBackup {
     completedLessons: string[];
     customUnits: unknown[];
     syllabusPos: number;
-    srs: Array<{ key: string; val: ValidatedBackupSrsValue }>;
+    srs: Array<{ key: string; val: BackupValidationSrsValue }>;
     studyActivity: unknown;
 }
 type BackupValidationApi = Readonly<{
-    validateBackup(parsed: unknown, dependencies: BackupValidationDependencies): ValidatedBackup;
+    validateBackup(parsed: unknown, dependencies: BackupValidationDependencies): BackupValidationResult;
 }>;
 type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValidationApi };
 
 (function (global: BackupValidationRoot) {
     'use strict';
-    function validateBackup(parsed: unknown, dependencies: BackupValidationDependencies): ValidatedBackup {
+    function validateBackup(parsed: unknown, dependencies: BackupValidationDependencies): BackupValidationResult {
         const fail = (): never => { throw new Error('Formato de copia no válido.'); };
         const isObject = (value: unknown): value is Record<string, unknown> =>
             Boolean(value && typeof value === 'object' && !Array.isArray(value));
@@ -103,7 +103,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
         const rawSrs = parsed.srs === undefined ? [] : parsed.srs;
         if (!Array.isArray(rawSrs) || rawSrs.length > 10000) fail();
         const seenSrs = new Set<string>();
-        const srs: ValidatedBackup['srs'] = [];
+        const srs: BackupValidationResult['srs'] = [];
         for (const item of rawSrs) {
             if (!isObject(item) || typeof item.key !== 'string' || !item.key || !isObject(item.val)) fail();
             const key = item.key;

@@ -127,7 +127,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
                 if (value[field] === undefined) return 0;
                 const raw = value[field];
                 if (typeof raw !== 'number' || !Number.isSafeInteger(raw) || raw < 0 || raw > 10000000) fail();
-                return raw;
+                return raw as number;
             };
             const attempts = count('attempts');
             const correct = count('correct');

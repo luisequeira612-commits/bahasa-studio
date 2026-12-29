@@ -47,3 +47,9 @@ Actualizado: 28 dic 2026.
 - Mantener cursos separados por idioma/nivel/unidad, carga offline y pruebas de importación/exportación.
 - Actualizar README al publicar idiomas; distinguir disponibilidad real del catálogo técnico.
 - Trabajar en microtareas, una PR de implementación a la vez; indicar qué se cambió, qué se probó y qué falta.
+
+
+## 2026-12-28 — Migración TypeScript de políticas de nivel de curso
+- En PR: se extraen `isA1Complete`, `isB1Complete`, `isPublishedB2Unit` y `getLearningLevels` del bloque inline a `src/course-level-policy.ts` con `strict: true`; el artefacto `course-level-policy.js` conserva el contrato global.
+- Se añaden pruebas de finalización, filtro A2, publicación B2, no mutación del currículo y API congelada. No se cambian reglas, contenido, progreso ni persistencia.
+- El bloque `App` principal sigue pendiente; esta extracción prepara su reducción por responsabilidades.

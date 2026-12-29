@@ -89,5 +89,14 @@
             container.appendChild(card);
         });
     }
-    root.DictionaryView = { render };
+    function filterCards(document, query) {
+        if (!document || typeof document.querySelectorAll !== 'function')
+            return;
+        const normalizedQuery = String(query || '').toLowerCase();
+        document.querySelectorAll('#dictContainer .card').forEach(card => {
+            const element = card;
+            element.style.display = (element.innerText || '').toLowerCase().includes(normalizedQuery) ? 'block' : 'none';
+        });
+    }
+    root.DictionaryView = { render, filterCards };
 })(typeof window !== 'undefined' ? window : globalThis);

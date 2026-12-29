@@ -81,3 +81,9 @@ If no measured bottleneck justifies it, do not add Rust.
 ## 2026-12-29 — Vista de estado de red
 - La presentación de conectividad se extrae a TypeScript manteniendo `App.checkNetwork()` como fachada.
 - Los eventos de red y la lectura de `navigator.onLine` permanecen en App; solo se delega el renderizado.
+
+
+## 2026-12-29 — Modelo de progreso y desbloqueo de niveles
+- En PR: se amplía CourseLevelPolicy con selección de unidades visibles, cálculo de progreso y mensajes de desbloqueo.
+- App conserva los métodos de compatibilidad y delega las operaciones deterministas; el estado de finalización sigue viniendo de CourseProgression.
+- Se mantienen el límite visual B2 de 60 unidades, el redondeo porcentual y los mensajes existentes; no cambia el desbloqueo ni el progreso persistido.

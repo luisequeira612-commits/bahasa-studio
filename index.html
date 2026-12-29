@@ -1109,13 +1109,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return true;
             },
             getVisibleLearningUnits(level) {
-                if (!level) return [];
-                return level.id === 'B2' ? level.units.slice(0, 60) : level.units;
+                return CourseLevelPolicy.getVisibleLearningUnits(level);
             },
             getLearningLevelProgress(level) {
-                const units = this.getVisibleLearningUnits(level);
-                const completed = units.filter(unit => getUnitProgressState(level, unit).completed).length;
-                return { total: units.length, completed, percent: units.length ? Math.round(completed / units.length * 100) : 0 };
+                return CourseLevelPolicy.getLearningLevelProgress(level, getUnitProgressState);
             },
             renderLearningLevelSheet() {
                 const languageLabel = document.getElementById('learningLevelLanguageLabel');
@@ -1212,14 +1209,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return null;
             },
             getUnitUnlockMessage(level, unit) {
-                if (level.id === 'B2') return 'B2 continúa en desarrollo.';
-                const levelIndex = CourseData.levels.findIndex(entry => entry.id === level.id);
-                const unitIndex = level.units.findIndex(entry => entry.id === unit.id);
-                const previousUnit = unitIndex > 0 ? level.units[unitIndex - 1] :
-                    levelIndex > 0 ? CourseData.levels[levelIndex - 1].units.slice(-1)[0] : null;
-                const previousLevel = unitIndex > 0 ? level : levelIndex > 0 ? CourseData.levels[levelIndex - 1] : null;
-                const previousNumber = previousLevel ? previousLevel.units.findIndex(entry => entry.id === previousUnit.id) + 1 : 1;
-                return previousUnit ? 'Completa la Unidad ' + previousNumber + ' para desbloquear esta' : 'Esta unidad todavía está bloqueada.';
+                return CourseLevelPolicy.getUnitUnlockMessage(level, unit, CourseData.levels);
             },
             openUnitSheet(unitId, trigger) {
                 const found = this.findCourseUnit(unitId);

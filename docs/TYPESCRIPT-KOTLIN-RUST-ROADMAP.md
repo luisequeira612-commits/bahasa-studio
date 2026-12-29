@@ -93,3 +93,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: la validación del formato de backup v3 pasa a BackupValidation, con dependencias inyectadas para idioma, currículo, alias SRS y validación de actividad.
 - App conserva validateBackup como fachada; el módulo no accede a IndexedDB ni modifica estado.
 - Se añade la prueba de backup al conjunto de calidad y se cubren campos desconocidos, duplicados, rangos, aliases y fechas.
+
+
+## 2026-12-29 — Serialización de backups v3
+- En PR: BackupExport construye el payload v3 de forma determinista a partir del idioma, XP, unidades/lecciones completadas, actividad, SRS y fecha proporcionados por App.
+- App conserva la descarga JSON y la lectura de IndexedDB; el módulo no obtiene estado global ni realiza operaciones de almacenamiento.
+- Se añade una suite de calidad para el contrato, el orden de campos, referencias de datos y ausencia de mutaciones.

@@ -555,6 +555,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
     <script src="./backup-validation.js"></script>
+    <script src="./backup-export.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
@@ -1571,18 +1572,15 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return HtmlEscape.escapeHtml(str);
             },
             async exportProgress() {
-                const data = {
-                    version: 3,
+                const data = window.BackupExport.createBackupPayload({
                     language: LanguageManager.getActiveLanguage(),
-                    customUnits: [],
-                    syllabusPos: 0,
                     xp: this.xp,
                     completedUnits: this.completedUnits,
                     completedLessons: this.completedLessons,
                     studyActivity: this.studyActivity,
                     srs: await DB.getAll('srs'),
                     exportedAt: new Date().toISOString()
-                };
+                });
                 const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);

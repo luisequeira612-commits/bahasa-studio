@@ -265,6 +265,7 @@ jobs:
             index.html
             course-level-policy.js
             backup-validation.js
+            backup-export.js
             guided-writing-checklist.js
             html-escape.js
             storage-persistence-view.js

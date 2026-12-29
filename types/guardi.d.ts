@@ -1256,3 +1256,25 @@ interface GuardiBackupExportApi {
 interface Window {
     BackupExport: Readonly<GuardiBackupExportApi>;
 }
+
+interface GuardiSrsDashboardAggregationApi {
+    aggregateSrsRecords(
+        records: readonly unknown[],
+        validWordIds: ReadonlySet<string>,
+        vocabularyById: ReadonlyMap<string, { text?: unknown } | null | undefined>
+    ): Map<string, GuardiSrsWordAggregate>;
+}
+interface GuardiSrsWordAggregate {
+    attempts: number;
+    correct: number;
+    incorrect: number;
+    repetition: number;
+    savedForReview: boolean;
+    lastQuality: number | null;
+    lastQualityReviewedAt: number | null;
+    lastReviewed?: number | null;
+    seenStates: Set<string>;
+}
+interface Window {
+    SrsDashboardAggregation: Readonly<GuardiSrsDashboardAggregationApi>;
+}

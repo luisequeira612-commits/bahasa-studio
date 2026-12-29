@@ -1371,33 +1371,9 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     const canonicalWord = vocabById.get(canonicalId);
                     if (canonicalWord) vocabById.set(legacyId, canonicalWord);
                 }
-                const srsByWord = new Map();
-                for (const item of await DB.getAll('srs')) {
-                    if (!item.val || !allIds.has(item.key)) continue;
-                    const word = vocabById.get(item.key);
-                    const key = String(word && word.text || '').trim().toLocaleLowerCase();
-                    if (!key) continue;
-                    if (!srsByWord.has(key)) srsByWord.set(key, { attempts: 0, correct: 0, incorrect: 0, repetition: 0, savedForReview: false, lastQuality: null, lastQualityReviewedAt: null, seenStates: new Set() });
-                    const aggregate = srsByWord.get(key);
-                    aggregate.savedForReview = aggregate.savedForReview || item.val.savedForReview === true;
-                    const signature = JSON.stringify([
-                        item.val.attempts || 0, item.val.correct || 0, item.val.incorrect || 0,
-                        item.val.lastReviewed ?? null, item.val.interval || 0, item.val.repetition || 0,
-                        item.val.efactor ?? 2.5, item.val.nextReview ?? null, item.val.lastQuality ?? null
-                    ]);
-                    if (!aggregate.seenStates) aggregate.seenStates = new Set();
-                    if (aggregate.seenStates.has(signature)) continue;
-                    aggregate.seenStates.add(signature);
-                    const attempts = AdaptiveLearning.normalizeSrsCount(item.val.attempts);
-                    aggregate.attempts += attempts;
-                    aggregate.correct += Math.min(AdaptiveLearning.normalizeSrsCount(item.val.correct), attempts);
-                    aggregate.incorrect += Math.min(AdaptiveLearning.normalizeSrsCount(item.val.incorrect), attempts);
-                    aggregate.repetition = Math.max(aggregate.repetition,
-                        AdaptiveLearning.normalizeSrsCount(item.val.repetition));
-                    aggregate.lastReviewed = AdaptiveLearning.earliestValidTimestamp(
-                        aggregate.lastReviewed, item.val.lastReviewed);
-                    AdaptiveLearning.updateLatestSrsQuality(aggregate, item.val);
-                }
+                const srsByWord = SrsDashboardAggregation.aggregateSrsRecords(
+                    await DB.getAll('srs'), allIds, vocabById
+                );
                 const allSrs = [...srsByWord.values()];
                 const attempts = allSrs.reduce((sum, item) => sum + item.attempts, 0);
                 const correct = allSrs.reduce((sum, item) => sum + item.correct, 0);
@@ -1619,6 +1595,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./srs-aggregation-utils.js"></script>
     <script src="./adaptive-skill-utils.js"></script>
     <script src="./adaptive-recommendation-policy.js"></script>
+    <script src="./srs-dashboard-aggregation.js"></script>
     <script src="./adaptive-learning.js"></script>
     <script src="./writing-practice-tasks.js"></script>
     <script src="./writing-practice.js"></script>

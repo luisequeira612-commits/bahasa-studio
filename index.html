@@ -1324,26 +1324,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 if (event.target && event.target.id === 'unitSheetOverlay') this.closeUnitSheet();
             },
             populateEmergencyUnitSelect() {
-                const select = document.getElementById('emergencyUnitSelect');
-                if (!select) return;
-                const previous = select.value;
-                select.replaceChildren();
-                const placeholder = document.createElement('option');
-                placeholder.value = '';
-                placeholder.textContent = 'Selecciona una unidad';
-                select.appendChild(placeholder);
-                CourseData.levels.forEach(level => {
-                    const availableUnits = level.id === 'B2' ? level.units.slice(0, 5) : level.units;
-                    availableUnits.forEach((unit, index) => {
-                    const option = document.createElement('option');
-                    option.value = unit.id;
-                    option.textContent = level.id + ' · Unidad ' + (index + 1) + ' — ' + unit.title;
-                    if ((level.id === 'A2' && !A2_RELEASE_ENABLED) || level.id === 'B2') option.disabled = true;
-                    
-                    select.appendChild(option);
-                    });
-                });
-                if (previous) select.value = previous;
+                return window.CurrentUnitJumpView.populateSelect(document, CourseData.levels, A2_RELEASE_ENABLED);
             },
             confirmUnitJump(trigger) {
                 const select = document.getElementById('emergencyUnitSelect');

@@ -8,12 +8,15 @@
             'version', 'language', 'exportedAt', 'customUnits', 'syllabusPos',
             'xp', 'completedUnits', 'completedLessons', 'studyActivity', 'srs'
         ]);
-        if (!isObject(parsed) || Object.keys(parsed).some(key => !allowedFields.has(key)) ||
-            parsed.version !== 3 || typeof parsed.xp !== 'number' ||
-            !Number.isSafeInteger(parsed.xp) || parsed.xp < 0 || parsed.xp > 1000000000)
+        if (!isObject(parsed))
+            fail();
+        const backup = parsed;
+        if (Object.keys(backup).some(key => !allowedFields.has(key)) ||
+            backup.version !== 3 || typeof backup.xp !== 'number' ||
+            !Number.isSafeInteger(backup.xp) || backup.xp < 0 || backup.xp > 1000000000)
             fail();
         // Historical v3 files without a language field belong to the retired Indonesian course.
-        const languageValue = parsed.language === undefined ? 'id' : parsed.language;
+        const languageValue = backup.language === undefined ? 'id' : backup.language;
         if (languageValue === 'id') {
             throw new Error('El curso de indonesio fue retirado. Esta copia v3 se conserva, pero no puede restaurarse en otro idioma.');
         }
@@ -21,23 +24,23 @@
             throw new Error('Esta copia pertenece a un idioma cuyo curso todavía no está disponible en esta versión.');
         }
         const language = languageValue;
-        if (parsed.exportedAt !== undefined &&
-            (typeof parsed.exportedAt !== 'string' || !Number.isFinite(Date.parse(parsed.exportedAt)) ||
-            new Date(parsed.exportedAt).toISOString() !== parsed.exportedAt))
+        if (backup.exportedAt !== undefined &&
+            (typeof backup.exportedAt !== 'string' || !Number.isFinite(Date.parse(backup.exportedAt)) ||
+            new Date(backup.exportedAt).toISOString() !== backup.exportedAt))
             fail();
-        const completedUnitsValue = parsed.completedUnits === undefined ? [] : parsed.completedUnits;
+        const completedUnitsValue = backup.completedUnits === undefined ? [] : backup.completedUnits;
         if (!Array.isArray(completedUnitsValue) || completedUnitsValue.length > 200 ||
             completedUnitsValue.some(id => !validText(id, 100)) ||
             new Set(completedUnitsValue).size !== completedUnitsValue.length)
             fail();
         const completedUnits = completedUnitsValue;
-        const completedLessonsValue = parsed.completedLessons === undefined ? [] : parsed.completedLessons;
+        const completedLessonsValue = backup.completedLessons === undefined ? [] : backup.completedLessons;
         if (!Array.isArray(completedLessonsValue) || completedLessonsValue.length > 1000 ||
             completedLessonsValue.some(id => !validText(id, 120)) ||
             new Set(completedLessonsValue).size !== completedLessonsValue.length)
             fail();
         const completedLessons = completedLessonsValue;
-        const customRaw = parsed.customUnits === undefined ? [] : parsed.customUnits;
+        const customRaw = backup.customUnits === undefined ? [] : backup.customUnits;
         if (!Array.isArray(customRaw) || customRaw.length !== 0) {
             throw new Error('Las lecciones personalizadas de versiones anteriores ya no se pueden restaurar.');
         }
@@ -51,7 +54,7 @@
                 : []),
             ...Object.keys(dependencies.legacySrsIdAliases)
         ]);
-        const rawSrs = parsed.srs === undefined ? [] : parsed.srs;
+        const rawSrs = backup.srs === undefined ? [] : backup.srs;
         if (!Array.isArray(rawSrs) || rawSrs.length > 10000)
             fail();
         const seenSrs = new Set();
@@ -109,19 +112,19 @@
                 }
             });
         }
-        if (parsed.syllabusPos !== undefined &&
-            (typeof parsed.syllabusPos !== 'number' || !Number.isSafeInteger(parsed.syllabusPos) ||
-            parsed.syllabusPos < 0 || parsed.syllabusPos > 1000))
+        if (backup.syllabusPos !== undefined &&
+            (typeof backup.syllabusPos !== 'number' || !Number.isSafeInteger(backup.syllabusPos) ||
+            backup.syllabusPos < 0 || backup.syllabusPos > 1000))
             fail();
-        const syllabusPos = parsed.syllabusPos === undefined ? 0 : parsed.syllabusPos;
+        const syllabusPos = backup.syllabusPos === undefined ? 0 : backup.syllabusPos;
         const studyActivity = dependencies.validateStudyActivity(
-            parsed.studyActivity,
+            backup.studyActivity,
             dependencies.now ? dependencies.now() : new Date()
         );
         return {
             version: 3,
             language,
-            xp: parsed.xp,
+            xp: backup.xp,
             completedUnits,
             completedLessons,
             customUnits,

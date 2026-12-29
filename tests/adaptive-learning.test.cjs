@@ -470,10 +470,12 @@ test('earliest valid SRS timestamp ignores malformed values and keeps the oldest
 
 test('SRS dashboard sanitizes aggregated counters and records the oldest valid review timestamp', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /AdaptiveLearning\.normalizeSrsCount\(item\.val\.attempts\)/);
-  assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.correct\), attempts\)/);
-  assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.incorrect\), attempts\)/);
-  assert.match(html, /aggregate\.lastReviewed = AdaptiveLearning\.earliestValidTimestamp\(/);
+  const aggregation = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-aggregation.js'), 'utf8');
+  assert.match(html, /SrsDashboardAggregation\.aggregateSrsRecords\(/);
+  assert.match(aggregation, /root\.SrsAggregationUtils\.normalizeSrsCount\(value\.attempts\)/);
+  assert.match(aggregation, /Math\.min\(root\.SrsAggregationUtils\.normalizeSrsCount\(value\.correct\), attempts\)/);
+  assert.match(aggregation, /Math\.min\(root\.SrsAggregationUtils\.normalizeSrsCount\(value\.incorrect\), attempts\)/);
+  assert.match(aggregation, /aggregate\.lastReviewed = root\.SrsAggregationUtils\.earliestValidTimestamp\(/);
   const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
   assert.match(prioritization, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
 });
@@ -602,8 +604,9 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
 test('successful SRS grades are recorded and do not remain adaptive weak words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /item\.lastQuality = quality/);
-  assert.match(html, /AdaptiveLearning\.updateLatestSrsQuality\(aggregate, item\.val\)/);
-  assert.match(html, /lastQualityReviewedAt: null/);
+  const aggregation = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-aggregation.js'), 'utf8');
+  assert.match(aggregation, /root\.SrsAggregationUtils\.updateLatestSrsQuality\(aggregate, value\)/);
+  assert.match(aggregation, /lastQualityReviewedAt: null/);
 
   const prioritizationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
   const context = { window: {} };

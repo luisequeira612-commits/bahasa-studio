@@ -1159,3 +1159,11 @@ interface StudyDashboardModelApi {
 interface Window {
     StudyDashboardModel: Readonly<StudyDashboardModelApi>;
 }
+
+
+interface NetworkStatusViewApi {
+    render(documentRef: Document, online: boolean): void;
+}
+interface Window {
+    NetworkStatusView: Readonly<NetworkStatusViewApi>;
+}

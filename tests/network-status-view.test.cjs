@@ -1,0 +1,6 @@
+'use strict';const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),test=require('node:test');
+function load(){const c={window:{},Object};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','network-status-view.js'),'utf8'),c);return c.window.NetworkStatusView;}
+function fixture(){const classes=new Set();const el={classList:{toggle:(k,on)=>on?classes.add(k):classes.delete(k)},textContent:'',title:''};return{el,classes,document:{getElementById:id=>id==='connectionStatus'?el:null}};}
+test('renders online and offline state without replacing unrelated UI',()=>{const api=load(),f=fixture();api.render(f.document,true);assert.equal(f.el.textContent,'Online');assert.equal(f.el.title,'El dispositivo tiene conexión');assert.equal(f.classes.has('online'),true);api.render(f.document,false);assert.equal(f.el.textContent,'Sin conexión');assert.equal(f.classes.has('offline'),true);assert.equal(f.classes.has('online'),false);});
+test('missing status element is a safe no-op',()=>{assert.doesNotThrow(()=>load().render({getElementById:()=>null},false));});
+test('public namespace is frozen',()=>assert.equal(Object.isFrozen(load()),true));

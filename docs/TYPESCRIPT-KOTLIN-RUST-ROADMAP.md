@@ -76,3 +76,8 @@ If no measured bottleneck justifies it, do not add Rust.
 ## 2026-12-29 — Modelo de habilidades del panel de estudio
 - Se extrae a TypeScript el formateo determinista de etiquetas de habilidades del dashboard.
 - Se conservan umbral de 10 intentos y sesiones de escritura libre; no se toca persistencia ni historial.
+
+
+## 2026-12-29 — Vista de estado de red
+- La presentación de conectividad se extrae a TypeScript manteniendo `App.checkNetwork()` como fachada.
+- Los eventos de red y la lectura de `navigator.onLine` permanecen en App; solo se delega el renderizado.

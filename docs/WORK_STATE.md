@@ -328,3 +328,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 ## 2026-12-29 — Modelo de habilidades del panel de estudio
 - Se extrae a TypeScript el formateo determinista de etiquetas de habilidades del dashboard.
 - Se conservan umbral de 10 intentos y sesiones de escritura libre; no se toca persistencia ni historial.
+
+
+## 2026-12-29 — Vista de estado de red
+- Se extrae el renderizado online/offline a `src/network-status-view.ts`; App conserva la lectura de `navigator.onLine` y los listeners.
+- Se mantienen clases, textos y tooltip existentes; no cambia la política de conectividad ni la carga de contenido.
+- Se añaden pruebas unitarias de estados, clases y ausencia del elemento.

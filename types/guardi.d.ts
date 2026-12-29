@@ -1223,3 +1223,32 @@ interface GuardiBackupValidationApi {
 interface Window {
     BackupValidation: Readonly<GuardiBackupValidationApi>;
 }
+
+
+interface GuardiBackupExportInput {
+    language: string;
+    xp: number;
+    completedUnits: readonly string[];
+    completedLessons: readonly string[];
+    studyActivity: unknown;
+    srs: readonly unknown[];
+    exportedAt: string;
+}
+interface GuardiBackupExportPayload {
+    readonly version: 3;
+    readonly language: string;
+    readonly customUnits: [];
+    readonly syllabusPos: 0;
+    readonly xp: number;
+    readonly completedUnits: readonly string[];
+    readonly completedLessons: readonly string[];
+    readonly studyActivity: unknown;
+    readonly srs: readonly unknown[];
+    readonly exportedAt: string;
+}
+interface GuardiBackupExportApi {
+    createBackupPayload(input: GuardiBackupExportInput): GuardiBackupExportPayload;
+}
+interface Window {
+    BackupExport: Readonly<GuardiBackupExportApi>;
+}

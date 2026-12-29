@@ -39,7 +39,7 @@ test('backup export creates the exact v3 payload and preserves the supplied stat
     ]);
     assert.equal(payload.version, 3);
     assert.equal(payload.language, 'pt-BR');
-    assert.deepEqual(payload.customUnits, []);
+    assert.equal(payload.customUnits.length, 0);
     assert.equal(payload.syllabusPos, 0);
     assert.equal(payload.xp, 125);
     assert.equal(payload.completedUnits, completedUnits);

@@ -38,8 +38,9 @@ test('the app shell no longer embeds or loads Indonesian curriculum or practice 
     assert.doesNotMatch(read('study-activity.js'), /translate_es_id/);
     assert.doesNotMatch(index, /0\/32 unidades|0\/40 unidades/);
     assert.doesNotMatch(index, /word\.idn|\bidn\b|translate_es_id|translate_id_es|Selamat pagi|tidak makan|bukan air/);
-    assert.match(index, /customUnits:\s*\[\]/);
-    assert.match(index, /syllabusPos:\s*0/);
+    const backupExport = read('backup-export.js');
+    assert.match(backupExport, /customUnits:\s*\[\]/);
+    assert.match(backupExport, /syllabusPos:\s*0/);
     for (const retiredMarker of [
         'Indonesio', 'Bahasa Indonesia', 'id-ID', './audio/id/', 'curriculum-a1.js',
         'curriculum-a2.js', 'conversation-engine.js', 'ConversationEngine',

@@ -81,7 +81,7 @@ type SrsDashboardAggregationRoot = typeof globalThis & {
             aggregate.repetition = Math.max(aggregate.repetition, root.SrsAggregationUtils.normalizeSrsCount(value.repetition));
             aggregate.lastReviewed = root.SrsAggregationUtils.earliestValidTimestamp(aggregate.lastReviewed, value.lastReviewed);
             root.SrsAggregationUtils.updateLatestSrsQuality(
-                aggregate as GuardiSrsQualityAggregate,
+                aggregate as unknown as GuardiSrsQualityAggregate,
                 value as GuardiSrsQualityRecord
             );
         }

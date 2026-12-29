@@ -298,6 +298,8 @@ jobs:
             lesson-engine.js
             db.js
             srs-aggregation-utils.js
+            srs-dashboard-aggregation.js
+            srs-dashboard-summary.js
             language-validation.js
             language-manager.js
             curriculum-loader.js

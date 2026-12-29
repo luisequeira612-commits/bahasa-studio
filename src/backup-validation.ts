@@ -56,6 +56,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
         ]);
         if (!isObject(parsed)) fail();
         const backup = parsed as Record<string, unknown>;
+        const xp = backup.xp as number;
         if (Object.keys(backup).some(key => !allowedFields.has(key)) ||
             backup.version !== 3 || typeof backup.xp !== 'number' ||
             !Number.isSafeInteger(backup.xp) || backup.xp < 0 || backup.xp > 1000000000) fail();
@@ -102,8 +103,9 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
             ...Object.keys(dependencies.legacySrsIdAliases)
         ]);
 
-        const rawSrs = backup.srs === undefined ? [] : backup.srs;
-        if (!Array.isArray(rawSrs) || rawSrs.length > 10000) fail();
+        const rawSrsValue = backup.srs === undefined ? [] : backup.srs;
+        if (!Array.isArray(rawSrsValue) || rawSrsValue.length > 10000) fail();
+        const rawSrs = rawSrsValue as unknown[];
         const seenSrs = new Set<string>();
         const srs: BackupValidationResult['srs'] = [];
         for (const item of rawSrs) {
@@ -161,7 +163,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
         return {
             version: 3,
             language,
-            xp: backup.xp,
+            xp,
             completedUnits,
             completedLessons,
             customUnits,

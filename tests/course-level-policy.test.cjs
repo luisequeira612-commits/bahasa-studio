@@ -71,6 +71,11 @@ test('learning level progress keeps the rounded completion percentage and empty-
     assert.equal(progress.total, 3);
     assert.equal(progress.completed, 2);
     assert.equal(progress.percent, 67);
+    const b2 = { id: 'B2', units: Array.from({ length: 65 }, (_, index) => ({ id: 'b2_u' + (index + 1) })) };
+    const b2Progress = getLearningLevelProgress(b2, () => ({ completed: true }));
+    assert.equal(b2Progress.total, 60);
+    assert.equal(b2Progress.completed, 60);
+    assert.equal(b2Progress.percent, 100);
     const empty = getLearningLevelProgress(null, () => {
         throw new Error('progress callback must not run without a level');
     });

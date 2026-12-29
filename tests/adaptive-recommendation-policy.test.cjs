@@ -64,3 +64,42 @@ test('invalid data falls back safely without mutating caller input', () => {
 });
 
 test('policy API is frozen', () => assert.equal(Object.isFrozen(policy), true));
+
+
+test('card builder preserves review priority, visibility and shared recommendation model', () => {
+    const cards = policy.buildCards({
+        dueCount: 2,
+        skillStats: { writing: { attempts: 10, correct: 4 } }
+    });
+    assert.equal(cards.length, 3);
+    assert.equal(cards[0].hostId, 'adaptiveRecommendation');
+    assert.equal(cards[0].visible, true);
+    assert.equal(cards[0].variant, 'recommendation');
+    assert.equal(cards[0].reviewCount, 2);
+    assert.equal(cards[1].visible, true);
+    assert.equal(cards[1].variant, 'review');
+    assert.equal(cards[2].visible, false);
+    assert.equal(cards[0].recommendation, cards[1].recommendation);
+    assert.ok(cards[0].weakestSkill);
+});
+
+test('card builder shows the empty state only for an exact zero due count', () => {
+    const nextLesson = { unitId: 'u1', lessonIndex: 0 };
+    const noReviews = policy.buildCards({ dueCount: 0, nextLesson });
+    assert.equal(noReviews[0].showEmptyState, true);
+    assert.equal(noReviews[1].visible, false);
+    assert.equal(noReviews[2].visible, true);
+    const missingCount = policy.buildCards({ nextLesson });
+    assert.equal(missingCount[0].showEmptyState, false);
+    assert.equal(missingCount[2].visible, true);
+});
+
+test('App delegates recommendation card modeling while retaining activity actions', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const method = html.match(/renderAdaptiveRecommendation\(input\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}renderDict\(\)/);
+    assert.ok(method, 'App.renderAdaptiveRecommendation remains present');
+    assert.match(method[1], /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
+    assert.match(method[1], /SRSEngine\.startSession/);
+    assert.match(method[1], /LessonEngine\.startUnitAssessment/);
+    assert.doesNotMatch(method[1], /AdaptiveLearning\.(recommend|normalizeSrsCount|skillStatsForLanguage|weakestSkill)/);
+});

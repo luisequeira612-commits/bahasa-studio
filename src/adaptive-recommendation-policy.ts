@@ -142,5 +142,31 @@
         }, focus);
     }
 
-    root.AdaptiveRecommendationPolicy = Object.freeze({ recommend });
+    /** @param {GuardiAdaptiveRecommendationInput | null | undefined} input @returns {GuardiAdaptiveRecommendationCard[]} */
+    function buildCards(input: GuardiAdaptiveRecommendationInput | null | undefined): GuardiAdaptiveRecommendationCard[] {
+        const data: GuardiAdaptiveRecommendationInput = input && typeof input === 'object' ? input : {};
+        const recommendation = recommend(data);
+        const reviewCount = count(data.dueCount);
+        const skillStats = data.skillStatsByLanguage
+            ? skillStatsForLanguage(data.skillStatsByLanguage, data.language || '', data.supportedLanguages || [])
+            : data.skillStats;
+        const focus = weakestSkill(skillStats);
+        const hostIds = ['adaptiveRecommendation', 'adaptiveRecommendationLearn', 'adaptiveLearningRecommendationLearn'];
+        return hostIds.map((hostId): GuardiAdaptiveRecommendationCard => {
+            const isLearnReviewCard = hostId === 'adaptiveRecommendationLearn';
+            const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn';
+            return {
+                hostId,
+                visible: isLearnReviewCard ? reviewCount > 0
+                    : isLearnRecommendationCard ? reviewCount === 0 && recommendation.action !== 'none' : true,
+                variant: isLearnReviewCard ? 'review' : 'recommendation',
+                showEmptyState: hostId === 'adaptiveRecommendation' && data.dueCount === 0,
+                reviewCount,
+                weakestSkill: focus,
+                recommendation
+            };
+        });
+    }
+
+    root.AdaptiveRecommendationPolicy = Object.freeze({ recommend, buildCards });
 })(typeof window !== 'undefined' ? window : globalThis as unknown as Window);

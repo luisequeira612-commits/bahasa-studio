@@ -370,3 +370,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: src/dictionary-view.ts incorpora filterCards y App delega el filtrado de tarjetas.
 - Se preserva la búsqueda sobre innerText, el uso de minúsculas y los estados display block/none.
 - Se amplía la suite dictionary-view.test.cjs; no cambia el contenido ni el orden del diccionario.
+
+
+## 2026-12-29 — Extracción del modelo de tarjetas adaptativas
+- En PR: src/adaptive-recommendation-policy.ts incorpora buildCards; App delega la preparación de tarjetas a la política.
+- AdaptiveRecommendationView continúa renderizando el DOM; App mantiene las acciones asíncronas y sus efectos.
+- Se amplía adaptive-recommendation-policy.test.cjs y el contrato global TypeScript.

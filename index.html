@@ -1481,28 +1481,9 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             renderAdaptiveRecommendation(input) {
-                if (typeof AdaptiveLearning === 'undefined' || typeof AdaptiveRecommendationView === 'undefined') return;
-                const recommendation = AdaptiveLearning.recommend(input);
-                const reviewCount = AdaptiveLearning.normalizeSrsCount(input.dueCount);
-                const skillStats = AdaptiveLearning.skillStatsForLanguage(
-                    input.skillStatsByLanguage, input.language, input.supportedLanguages
-                );
-                const weakestSkill = AdaptiveLearning.weakestSkill(skillStats);
-                const hostIds = ['adaptiveRecommendation', 'adaptiveRecommendationLearn', 'adaptiveLearningRecommendationLearn'];
-                const cards = hostIds.map(hostId => {
-                    const isLearnReviewCard = hostId === 'adaptiveRecommendationLearn';
-                    const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn';
-                    return {
-                        hostId,
-                        visible: isLearnReviewCard ? reviewCount > 0
-                            : isLearnRecommendationCard ? reviewCount === 0 && recommendation.action !== 'none' : true,
-                        variant: isLearnReviewCard ? 'review' : 'recommendation',
-                        showEmptyState: hostId === 'adaptiveRecommendation' && input.dueCount === 0,
-                        reviewCount, weakestSkill, recommendation
-                    };
-                });
-                AdaptiveRecommendationView.render({
-                    cards,
+                if (!window.AdaptiveRecommendationPolicy || !window.AdaptiveRecommendationView) return;
+                window.AdaptiveRecommendationView.render({
+                    cards: window.AdaptiveRecommendationPolicy.buildCards(input),
                     onAction: async (action, actionRecommendation) => {
                         if (action === 'review') {
                             App.switchView('srs');

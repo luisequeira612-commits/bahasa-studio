@@ -10,6 +10,7 @@ type CourseLevelPolicyApi = Readonly<{
     isLevelComplete(levels: readonly CoursePolicyLevel[], levelId: string, completedUnits: unknown): boolean;
     isPublishedB2Unit(unit: CoursePolicyUnit, level: CoursePolicyLevel): boolean;
     getLearningLevels<TLevel extends CoursePolicyLevel>(levels: readonly TLevel[], a2ReleaseEnabled: boolean): TLevel[];
+    findCourseUnit<TLevel extends CoursePolicyLevel>(levels: readonly TLevel[], unitId: string): { level: TLevel; unit: TLevel['units'][number] } | null;
     getVisibleLearningUnits<TUnit extends CoursePolicyUnit>(level: CoursePolicyLevel<TUnit> | null | undefined): readonly TUnit[];
     getLearningLevelProgress<TUnit extends CoursePolicyUnit>(
         level: CoursePolicyLevel<TUnit> | null | undefined,
@@ -42,6 +43,16 @@ type CourseLevelPolicyRoot = typeof globalThis & { CourseLevelPolicy?: CourseLev
         ).map(level => level.id === 'B2'
             ? { ...level, units: level.units.filter(unit => isPublishedB2Unit(unit, level)) } as TLevel
             : level);
+    }
+    function findCourseUnit<TLevel extends CoursePolicyLevel>(
+        levels: readonly TLevel[],
+        unitId: string
+    ): { level: TLevel; unit: TLevel['units'][number] } | null {
+        for (const level of levels) {
+            const unit = level.units.find(entry => entry.id === unitId);
+            if (unit) return { level, unit };
+        }
+        return null;
     }
     function getVisibleLearningUnits<TUnit extends CoursePolicyUnit>(
         level: CoursePolicyLevel<TUnit> | null | undefined
@@ -83,6 +94,7 @@ type CourseLevelPolicyRoot = typeof globalThis & { CourseLevelPolicy?: CourseLev
         isLevelComplete,
         isPublishedB2Unit,
         getLearningLevels,
+        findCourseUnit,
         getVisibleLearningUnits,
         getLearningLevelProgress,
         getUnitUnlockMessage

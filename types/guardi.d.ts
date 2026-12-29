@@ -1303,3 +1303,11 @@ interface GuardiSrsDashboardSummaryApi {
 interface Window {
     SrsDashboardSummary: Readonly<GuardiSrsDashboardSummaryApi>;
 }
+
+interface GuardiUnitPathNoticeViewApi {
+    render(documentRef: Document, message: string): void;
+    hide(documentRef: Document): void;
+}
+interface Window {
+    UnitPathNoticeView: Readonly<GuardiUnitPathNoticeViewApi>;
+}

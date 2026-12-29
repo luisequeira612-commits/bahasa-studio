@@ -388,3 +388,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrae a `src/srs-dashboard-summary.ts` el cálculo de vocabulario seguido, palabras dominadas, precisión, intentos, palabras que necesitan práctica y elementos guardados.
 - App conserva el renderizado del DOM y delega únicamente el cálculo de métricas; se preservan los umbrales y textos visibles.
 - Se añaden pruebas para totales, porcentajes, listas vacías y API congelada. No se altera el historial ni los datos almacenados.
+
+
+## 2026-12-29 — Extracción de avisos de navegación de unidades
+- Se mueve la presentación del aviso temporal de unidades a `src/unit-path-notice-view.ts` y su artefacto `unit-path-notice-view.js`.
+- App conserva la temporización y delega el renderizado/ocultación; se preservan el texto, la duración de 3.200 ms y el comportamiento cuando el nodo no existe.
+- Se añaden pruebas de renderizado, ocultación y nodo ausente. No cambia la navegación ni el progreso.

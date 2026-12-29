@@ -566,7 +566,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./srs-engine.js"></script>
         <script src="./lesson-engine.js"></script>
         <script src="./study-dashboard-model.js"></script>
-        <script src="./network-status-view.js"></script>
+        <script src="./unit-path-notice-view.js"></script>
+    <script src="./network-status-view.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -1196,12 +1197,9 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 }
             },
             showUnitPathNotice(message) {
-                const notice = document.getElementById('unitPathNotice');
-                if (!notice) return;
-                notice.textContent = message;
-                notice.hidden = false;
+                window.UnitPathNoticeView.render(document, message);
                 window.clearTimeout(this.unitPathNoticeTimer);
-                this.unitPathNoticeTimer = window.setTimeout(() => { notice.hidden = true; }, 3200);
+                this.unitPathNoticeTimer = window.setTimeout(() => { window.UnitPathNoticeView.hide(document); }, 3200);
             },
             findCourseUnit(unitId) {
                 return CourseLevelPolicy.findCourseUnit(CourseData.levels, unitId);

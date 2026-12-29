@@ -346,3 +346,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: src/backup-validation.ts + backup-validation.js separan validación pura del método App.
 - La fachada inyecta disponibilidad de idioma, niveles del currículo, alias SRS y StudyActivity.validateBackup; se preservan formato v3 y mensajes de error.
 - Se incorpora tests/backup-validation.test.cjs a quality:tests y se añade el artefacto a la verificación CI.
+
+
+## 2026-12-29 — Migración de exportación de backups v3
+- En PR: src/backup-export.ts + backup-export.js separan la construcción del payload de la descarga del archivo.
+- App sigue leyendo SRS de IndexedDB y genera la fecha; BackupExport sólo serializa los valores recibidos, preservando el contrato v3.
+- Se incorpora tests/backup-export.test.cjs a quality:tests y backup-export.js a la comprobación de artefactos CI.

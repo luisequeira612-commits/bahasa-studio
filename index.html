@@ -1375,23 +1375,20 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     await DB.getAll('srs'), allIds, vocabById
                 );
                 const allSrs = [...srsByWord.values()];
-                const attempts = allSrs.reduce((sum, item) => sum + item.attempts, 0);
-                const correct = allSrs.reduce((sum, item) => sum + item.correct, 0);
-                const mastered = allSrs.filter(item => item.repetition > 3).length;
-                const masteredPercent = uniqueVocab.length ? Math.round(mastered / uniqueVocab.length * 100) : 0;
-                document.getElementById('statTotalVocab').innerText = uniqueVocab.length;
-                document.getElementById('statTrackedVocab').innerText = allSrs.length;
-                document.getElementById('statMastered').innerText = mastered;
-                document.getElementById('statMasteredPercent').innerText = masteredPercent + '%';
+                const summary = SrsDashboardSummary.buildSummary(allSrs, uniqueVocab.length);
+                document.getElementById('statTotalVocab').innerText = summary.totalVocab;
+                document.getElementById('statTrackedVocab').innerText = summary.trackedVocab;
+                document.getElementById('statMastered').innerText = summary.mastered;
+                document.getElementById('statMasteredPercent').innerText = summary.masteredPercent + '%';
                 const masteredProgress = document.getElementById('statMasteredProgress');
                 if (masteredProgress) {
-                    masteredProgress.style.width = masteredPercent + '%';
-                    masteredProgress.parentElement.setAttribute('aria-valuenow', String(masteredPercent));
+                    masteredProgress.style.width = summary.masteredPercent + '%';
+                    masteredProgress.parentElement.setAttribute('aria-valuenow', String(summary.masteredPercent));
                 }
-                document.getElementById('statAttempts').innerText = attempts;
-                document.getElementById('statAccuracy').innerText = attempts ? Math.round(correct / attempts * 100) + '%' : '—';
-                document.getElementById('statNeedsPractice').innerText = allSrs.filter(item => item.incorrect > 0 && item.repetition < 4).length;
-                document.getElementById('statSavedForReview').innerText = allSrs.filter(item => item.savedForReview).length;
+                document.getElementById('statAttempts').innerText = summary.attempts;
+                document.getElementById('statAccuracy').innerText = summary.accuracyLabel;
+                document.getElementById('statNeedsPractice').innerText = summary.needsPractice;
+                document.getElementById('statSavedForReview').innerText = summary.savedForReview;
 
                 const { weakWords, isolatedWords } = SrsReviewPrioritization.buildSrsReviewWordLists(
                     Array.from(srsByWord.entries()),
@@ -1596,6 +1593,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./adaptive-skill-utils.js"></script>
     <script src="./adaptive-recommendation-policy.js"></script>
     <script src="./srs-dashboard-aggregation.js"></script>
+    <script src="./srs-dashboard-summary.js"></script>
     <script src="./adaptive-learning.js"></script>
     <script src="./writing-practice-tasks.js"></script>
     <script src="./writing-practice.js"></script>

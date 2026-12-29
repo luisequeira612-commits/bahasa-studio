@@ -51,3 +51,53 @@ test('learning levels preserve A2 gate and return only published B2 units', () =
 test('policy API is frozen', () => {
     assert.equal(Object.isFrozen(loadPolicy()), true);
 });
+
+
+test('visible learning units preserve existing level limits without mutating curriculum', () => {
+    const { getVisibleLearningUnits } = loadPolicy();
+    const a1Units = [{ id: 'a1_u1' }, { id: 'a1_u2' }];
+    assert.equal(getVisibleLearningUnits({ id: 'A1', units: a1Units }), a1Units);
+    const b2Units = Array.from({ length: 65 }, (_, index) => ({ id: 'b2_u' + (index + 1) }));
+    const visibleB2 = getVisibleLearningUnits({ id: 'B2', units: b2Units });
+    assert.equal(visibleB2.length, 60);
+    assert.equal(b2Units.length, 65);
+    assert.equal(getVisibleLearningUnits(null).length, 0);
+});
+
+test('learning level progress keeps the rounded completion percentage and empty-state behavior', () => {
+    const { getLearningLevelProgress } = loadPolicy();
+    const level = { id: 'A1', units: [{ id: 'u1' }, { id: 'u2' }, { id: 'u3' }] };
+    const progress = getLearningLevelProgress(level, (_level, unit) => ({ completed: unit.id !== 'u2' }));
+    assert.equal(progress.total, 3);
+    assert.equal(progress.completed, 2);
+    assert.equal(progress.percent, 67);
+    const empty = getLearningLevelProgress(null, () => {
+        throw new Error('progress callback must not run without a level');
+    });
+    assert.equal(empty.total, 0);
+    assert.equal(empty.completed, 0);
+    assert.equal(empty.percent, 0);
+});
+
+test('unit unlock messages preserve same-level, cross-level and B2 wording', () => {
+    const { getUnitUnlockMessage } = loadPolicy();
+    const a1 = { id: 'A1', units: [{ id: 'a1_u1' }, { id: 'a1_u2' }] };
+    const a2 = { id: 'A2', units: [{ id: 'a2_u1' }] };
+    const b2 = { id: 'B2', units: [{ id: 'b2_u1' }] };
+    const levels = [a1, a2, b2];
+    assert.equal(getUnitUnlockMessage(a1, a1.units[1], levels), 'Completa la Unidad 1 para desbloquear esta');
+    assert.equal(getUnitUnlockMessage(a2, a2.units[0], levels), 'Completa la Unidad 2 para desbloquear esta');
+    assert.equal(getUnitUnlockMessage(b2, b2.units[0], levels), 'B2 continúa en desarrollo.');
+    assert.equal(getUnitUnlockMessage(a1, a1.units[0], levels), 'Esta unidad todavía está bloqueada.');
+    const emptyPrevious = { id: 'A1', units: [] };
+    const next = { id: 'A2', units: [{ id: 'a2_u1' }] };
+    assert.equal(getUnitUnlockMessage(next, next.units[0], [emptyPrevious, next]),
+        'Esta unidad todavía está bloqueada.');
+});
+
+test('App keeps compatibility methods while delegating level models to CourseLevelPolicy', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    assert.match(html, /getVisibleLearningUnits\(level\)\s*\{\s*return CourseLevelPolicy\.getVisibleLearningUnits\(level\);/);
+    assert.match(html, /getLearningLevelProgress\(level\)\s*\{\s*return CourseLevelPolicy\.getLearningLevelProgress\(level, getUnitProgressState\);/);
+    assert.match(html, /getUnitUnlockMessage\(level, unit\)\s*\{\s*return CourseLevelPolicy\.getUnitUnlockMessage\(level, unit, CourseData\.levels\);/);
+});

@@ -352,3 +352,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: src/backup-export.ts + backup-export.js separan la construcción del payload de la descarga del archivo.
 - App sigue leyendo SRS de IndexedDB y genera la fecha; BackupExport sólo serializa los valores recibidos, preservando el contrato v3.
 - Se incorpora tests/backup-export.test.cjs a quality:tests y backup-export.js a la comprobación de artefactos CI.
+
+
+## 2026-12-29 — Extracción de vista del selector de unidad
+- En PR: src/current-unit-jump-view.ts incorpora populateSelect y App delega populateEmergencyUnitSelect.
+- Pruebas cubren selección previa, placeholder, cinco unidades B2, bloqueo de A2 antes de publicación y selector ausente.
+- No cambia la navegación ni la lógica de desbloqueo de unidades.

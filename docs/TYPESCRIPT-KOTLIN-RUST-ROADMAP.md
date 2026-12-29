@@ -99,3 +99,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: BackupExport construye el payload v3 de forma determinista a partir del idioma, XP, unidades/lecciones completadas, actividad, SRS y fecha proporcionados por App.
 - App conserva la descarga JSON y la lectura de IndexedDB; el módulo no obtiene estado global ni realiza operaciones de almacenamiento.
 - Se añade una suite de calidad para el contrato, el orden de campos, referencias de datos y ausencia de mutaciones.
+
+
+## 2026-12-29 — Vista de selección de unidad de emergencia
+- En PR: CurrentUnitJumpView también construye las opciones del selector de salto de unidad, además de gestionar la visibilidad del botón de retorno.
+- App conserva populateEmergencyUnitSelect como fachada; el módulo preserva selección, placeholder, límite de cinco unidades B2 y bloqueo de A2/B2 según disponibilidad.
+- Se mantiene el uso de createElement/appendChild y no se introduce innerHTML.

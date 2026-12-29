@@ -376,22 +376,23 @@ test('legacy word recommendations without error counters remain compatible', () 
   assert.equal(result.type, 'reinforce-weak');
 });
 
-test('adaptive dashboard separates repeated word errors from isolated mistakes using SRS history', () => {
+test('adaptive dashboard delegates repeated and isolated error lists to SRS prioritization', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /item\.savedForReview \|\| item\.incorrect >= 2 &&/);
-  assert.match(html, /item\.incorrect === 1/);
-  assert.match(html, /item\.incorrect === 1 &&\s*\(!Number\.isSafeInteger\(item\.lastQuality\) \|\| item\.lastQuality < 3\)/);
-  assert.match(html, /isolatedWords,/);
-  assert.match(html, /incorrect: history\.incorrect/);
-  assert.match(html, /repetition: history\.repetition/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(html, /SrsReviewPrioritization\.buildSrsReviewWordLists/);
+  assert.match(html, /const \{ weakWords, isolatedWords \}/);
+  assert.match(prioritization, /item\.savedForReview \|\| item\.incorrect >= 2/);
+  assert.match(prioritization, /item\.incorrect === 1/);
+  assert.match(prioritization, /item\.lastQuality \?\? 0/);
+  assert.match(prioritization, /lastQuality: history\.lastQuality/);
 });
 
 test('adaptive vocabulary ranking balances error rate, repetition and review age after manual saves', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /errorRateA = a\[1\]\.attempts > 0 \? a\[1\]\.incorrect \/ a\[1\]\.attempts : 0/);
-  assert.match(html, /errorRateB = b\[1\]\.attempts > 0 \? b\[1\]\.incorrect \/ b\[1\]\.attempts : 0/);
-  assert.match(html, /reviewedA - reviewedB/);
-  assert.match(html, /savedPriority/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(prioritization, /errorRateA = a\[1\]\.attempts > 0 \? a\[1\]\.incorrect \/ a\[1\]\.attempts : 0/);
+  assert.match(prioritization, /errorRateB = b\[1\]\.attempts > 0 \? b\[1\]\.incorrect \/ b\[1\]\.attempts : 0/);
+  assert.match(prioritization, /reviewedA - reviewedB/);
+  assert.match(prioritization, /savedPriority/);
 });
 
 test('adaptive recommendation action is programmatically associated with its explanation in each view', () => {

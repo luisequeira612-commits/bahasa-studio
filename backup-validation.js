@@ -61,8 +61,11 @@
         const rawSrs = rawSrsValue;
         const seenSrs = new Set();
         const srs = [];
-        for (const item of rawSrs) {
-            if (!isObject(item) || typeof item.key !== 'string' || !item.key || !isObject(item.val))
+        for (const itemValue of rawSrs) {
+            if (!isObject(itemValue))
+                fail();
+            const item = itemValue;
+            if (typeof item.key !== 'string' || !item.key || !isObject(item.val))
                 fail();
             const key = item.key;
             if (!knownIds.has(key))

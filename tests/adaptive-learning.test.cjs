@@ -599,42 +599,28 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
 test('successful SRS grades are recorded and do not remain adaptive weak words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /item\.lastQuality = quality/);
-  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
-  assert.match(prioritization, /lastQuality: history\.lastQuality/);
   assert.match(html, /AdaptiveLearning\.updateLatestSrsQuality\(aggregate, item\.val\)/);
   assert.match(html, /lastQualityReviewedAt: null/);
 
-  const filterMatch = html.match(
-    /\.filter\(\(\[, item\]\) => (item\.savedForReview \|\| item\.incorrect >= 2 &&\s*\(!Number\.isSafeInteger\(item\.lastQuality\) \|\| item\.lastQuality < 3\))\)/
-  );
-  assert.ok(filterMatch, 'the weak-word filter must exclude successful grades while preserving manual saves');
-  const isWeakWord = new Function('item', `return (${filterMatch[1]});`);
+  const prioritizationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  const context = { window: {} };
+  vm.runInNewContext(prioritizationSource, context);
+  const result = context.window.SrsReviewPrioritization.buildSrsReviewWordLists([
+    ['graded', { attempts: 4, incorrect: 2, repetition: 1, savedForReview: false, lastQuality: 3 }],
+    ['manual', { attempts: 2, incorrect: 0, repetition: 0, savedForReview: true, lastQuality: 5 }],
+    ['weak', { attempts: 4, incorrect: 2, repetition: 1, savedForReview: false, lastQuality: 2 }],
+    ['single', { attempts: 2, incorrect: 1, repetition: 0, savedForReview: false, lastQuality: 2 }]
+  ], [
+    { id: 'graded', text: 'graded' },
+    { id: 'manual', text: 'manual' },
+    { id: 'weak', text: 'weak' },
+    { id: 'single', text: 'single' }
+  ]);
 
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 3 }),
-    false,
-    'a word marked Bien must leave weak recommendations'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 5 }),
-    false,
-    'a word marked Fácil must leave weak recommendations'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 1 }),
-    true,
-    'a persistent error with a low latest grade remains weak'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 1, lastQuality: 1 }),
-    false,
-    'a single error is not a persistent weak word'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: true, incorrect: 0, lastQuality: 5 }),
-    true,
-    'manual review saves retain priority even after a successful grade'
-  );
+  assert.deepEqual(Array.from(result.weakWords, word => word.id), ['manual', 'weak'],
+    'successful grades must suppress weak words while manual saves retain priority');
+  assert.deepEqual(Array.from(result.isolatedWords, word => word.id), ['single'],
+    'a single unsuccessful grade remains an isolated review, not a persistent weakness');
 });
 
 

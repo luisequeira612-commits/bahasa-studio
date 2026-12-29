@@ -288,6 +288,7 @@ jobs:
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js
+            learning-tool-panel-view.js
             current-unit-jump-view.js
             unit-path-notice-view.js
             written-response.js

@@ -334,3 +334,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se extrae el renderizado online/offline a `src/network-status-view.ts`; App conserva la lectura de `navigator.onLine` y los listeners.
 - Se mantienen clases, textos y tooltip existentes; no cambia la política de conectividad ni la carga de contenido.
 - Se añaden pruebas unitarias de estados, clases y ausencia del elemento.
+
+
+## 2026-12-29 — Modelo TypeScript de progreso y desbloqueo de niveles
+- En PR: CourseLevelPolicy incorpora getVisibleLearningUnits, getLearningLevelProgress y getUnitUnlockMessage.
+- App conserva los mismos métodos como fachadas y pasa el lector de progreso como callback; no se duplica el estado ni se toca IndexedDB, progreso, currículo o backups.
+- Se añaden pruebas para límite B2, porcentaje redondeado, niveles vacíos, mensajes entre niveles y compatibilidad de App.

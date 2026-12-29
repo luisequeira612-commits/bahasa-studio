@@ -1,6 +1,6 @@
-type LearningToolPanelViewApi = Readonly<{ toggle(documentRef: Document, id: string): void }>;
-type LearningToolPanelViewRoot = typeof globalThis & { LearningToolPanelView?: LearningToolPanelViewApi };
-(function (root: LearningToolPanelViewRoot): void {
+type GuardiLearningToolPanelViewApi = Readonly<{ toggle(documentRef: Document, id: string): void }>;
+type GuardiLearningToolPanelViewRoot = typeof globalThis & { LearningToolPanelView?: GuardiLearningToolPanelViewApi };
+(function (root: GuardiLearningToolPanelViewRoot): void {
     'use strict';
     function toggle(documentRef: Document, id: string): void {
         const panel = documentRef.getElementById(id) as HTMLDetailsElement | null;
@@ -13,4 +13,4 @@ type LearningToolPanelViewRoot = typeof globalThis & { LearningToolPanelView?: L
         panel.open = shouldOpen;
     }
     root.LearningToolPanelView = Object.freeze({ toggle });
-})(window as unknown as LearningToolPanelViewRoot);
+})(window as unknown as GuardiLearningToolPanelViewRoot);

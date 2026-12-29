@@ -536,6 +536,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     </nav>
 
         <script src="./guided-writing-checklist.js"></script>
+    <script src="./html-escape.js"></script>
     <script src="./language-validation.js"></script>
         <script src="./language-manager.js"></script>
         <script src="./progress-namespace.js"></script>
@@ -1641,7 +1642,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             escapeHtml(str) {
-                return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[m]);
+                return HtmlEscape.escapeHtml(str);
             },
             async exportProgress() {
                 const data = {

@@ -105,3 +105,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: CurrentUnitJumpView también construye las opciones del selector de salto de unidad, además de gestionar la visibilidad del botón de retorno.
 - App conserva populateEmergencyUnitSelect como fachada; el módulo preserva selección, placeholder, límite de cinco unidades B2 y bloqueo de A2/B2 según disponibilidad.
 - Se mantiene el uso de createElement/appendChild y no se introduce innerHTML.
+
+
+## 2026-12-29 — Búsqueda de unidades del currículo
+- En PR: CourseLevelPolicy incorpora findCourseUnit para resolver una unidad por ID y devolver su nivel y unidad originales.
+- App conserva findCourseUnit como fachada; se mantiene el orden de búsqueda y se devuelve la primera coincidencia.
+- Se añaden pruebas para coincidencias duplicadas, referencias originales y unidades inexistentes.

@@ -152,7 +152,7 @@
             : data.skillStats;
         const focus = weakestSkill(skillStats);
         const hostIds = ['adaptiveRecommendation', 'adaptiveRecommendationLearn', 'adaptiveLearningRecommendationLearn'];
-        return hostIds.map(hostId => {
+        return hostIds.map((hostId): GuardiAdaptiveRecommendationCard => {
             const isLearnReviewCard = hostId === 'adaptiveRecommendationLearn';
             const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn';
             return {

@@ -376,3 +376,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: src/adaptive-recommendation-policy.ts incorpora buildCards; App delega la preparación de tarjetas a la política.
 - AdaptiveRecommendationView continúa renderizando el DOM; App mantiene las acciones asíncronas y sus efectos.
 - Se amplía adaptive-recommendation-policy.test.cjs y el contrato global TypeScript.
+
+
+## 2026-12-29 — Extracción de agregación del dashboard SRS
+- Se extrae el agrupamiento y deduplicación de registros SRS por texto normalizado a `src/srs-dashboard-aggregation.ts` con artefacto de navegador `srs-dashboard-aggregation.js`.
+- App conserva la lectura de IndexedDB y entrega registros, IDs curriculares válidos y vocabulario al módulo puro; se preservan contadores, calidad más reciente, fecha de revisión más antigua, guardado manual y deduplicación de estados.
+- Se añaden pruebas de agregación, deduplicación, entradas inválidas y API congelada. No se modifica el esquema IndexedDB v1 ni el backup JSON v3.

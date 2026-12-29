@@ -130,6 +130,7 @@ test('dictionary renderer clears old cards, skips incomplete entries and tolerat
 test('dictionary integration keeps vocabulary adaptation in App and preserves filter and refresh call sites', () => {
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const moduleSource = fs.readFileSync(path.join(root, 'dictionary-view.js'), 'utf8');
     const appRender = html.match(/renderDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}filterDict\(\)/);
     assert.ok(appRender, 'App.renderDict remains present');
     assert.match(appRender[1], /LanguageManager\.getActiveLanguage\(\)/);
@@ -138,7 +139,8 @@ test('dictionary integration keeps vocabulary adaptation in App and preserves fi
     assert.doesNotMatch(appRender[1], /innerHTML\s*=/);
     assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
     assert.match(html, /oninput="App\.filterDict\(\)"/);
-    assert.match(html, /filterDict\(\)\s*\{[\s\S]*?dictSearch[\s\S]*?dictContainer/);
+    assert.match(html, /filterDict\(\)\s*\{\s*const query = document\.getElementById\('dictSearch'\)\.value;\s*return window\.DictionaryView\.filterCards\(document, query\);/);
+    assert.match(moduleSource, /querySelectorAll\('#dictContainer \.card'\)/);
     assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
         'application initialization continues loading the dictionary');
 });
@@ -180,4 +182,25 @@ test('dictionary renderer falls back when replaceChildren is unavailable and use
     });
     assert.equal(fallbackContainer.children.length, 1);
     assert.equal(fallbackContainer.children[0].children[0].children[0].textContent, 'sol');
+});
+
+
+test('dictionary filter view toggles cards case-insensitively and restores all cards for an empty query', () => {
+    const { view } = setup();
+    const cards = [
+        { innerText: 'obrigado gracias', style: {} },
+        { innerText: 'bom dia buenos días', style: {} },
+        { innerText: 'obrigada gracias', style: {} }
+    ];
+    const document = {
+        querySelectorAll(selector) {
+            assert.equal(selector, '#dictContainer .card');
+            return cards;
+        }
+    };
+    view.filterCards(document, 'GRACIAS');
+    assert.deepEqual(cards.map(card => card.style.display), ['block', 'none', 'block']);
+    view.filterCards(document, '');
+    assert.deepEqual(cards.map(card => card.style.display), ['block', 'block', 'block']);
+    assert.doesNotThrow(() => view.filterCards(null, 'hola'));
 });

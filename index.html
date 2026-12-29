@@ -1540,10 +1540,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             filterDict() {
-                const q = document.getElementById('dictSearch').value.toLowerCase();
-                document.querySelectorAll('#dictContainer .card').forEach(card => {
-                    card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
-                });
+                const query = document.getElementById('dictSearch').value;
+                return window.DictionaryView.filterCards(document, query);
             },
             escapeHtml(str) {
                 return HtmlEscape.escapeHtml(str);

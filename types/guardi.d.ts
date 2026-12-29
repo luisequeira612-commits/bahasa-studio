@@ -207,6 +207,7 @@ interface GuardiDictionaryViewOptions {
 
 interface GuardiDictionaryViewApi {
     render(options: GuardiDictionaryViewOptions): void;
+    filterCards(doc: Document | null | undefined, query: string): void;
 }
 
 interface Window {

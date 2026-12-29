@@ -111,3 +111,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: CourseLevelPolicy incorpora findCourseUnit para resolver una unidad por ID y devolver su nivel y unidad originales.
 - App conserva findCourseUnit como fachada; se mantiene el orden de búsqueda y se devuelve la primera coincidencia.
 - Se añaden pruebas para coincidencias duplicadas, referencias originales y unidades inexistentes.
+
+
+## 2026-12-29 — Filtrado del diccionario
+- En PR: DictionaryView incorpora filterCards para aplicar el filtro de texto a las tarjetas existentes.
+- App conserva filterDict como fachada y obtiene el texto del campo de búsqueda; la vista mantiene la búsqueda insensible a mayúsculas y la restauración de tarjetas con consulta vacía.
+- Se añaden pruebas para coincidencias, ausencia de coincidencias, consulta vacía y documento ausente.

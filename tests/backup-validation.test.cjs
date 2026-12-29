@@ -10,19 +10,22 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const database = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
 
-function loadValidator() {
-    const match = html.match(/validateBackup\(parsed\) \{([\s\S]*?)\n\s{12}\},\n\s{12}importProgress\(e\)/);
-    assert.ok(match, 'App.validateBackup must be present');
-    const source = `({ validateBackup(parsed) {${match[1]}\n} })`;
-    const context = {
-        CourseData: { levels: [] },
-        LanguageManager: { isAvailable(code) { return code === 'pt-BR'; } },
-        LEGACY_SRS_ID_ALIASES: {},
-        SYLLABUS: [],
-        StudyActivity: { validateBackup(value) { return value === undefined ? { legacy: true } : { valid: true }; } },
-        Date, Number, Set, Map, JSON, Array, Object, String, RegExp, Math
+function loadValidator(overrides = {}) {
+    const window = {};
+    const source = fs.readFileSync(path.join(root, 'backup-validation.js'), 'utf8');
+    vm.runInNewContext(source, { window });
+    const dependencies = {
+        isLanguageAvailable: code => code === 'pt-BR',
+        levels: [{ units: [{ vocab: [{ id: 'word-1' }] }] }],
+        legacySrsIdAliases: { 'legacy-word': 'word-1' },
+        validateStudyActivity: value => value === undefined ? { legacy: true } : { valid: true },
+        now: () => new Date('2026-11-22T18:00:00.000Z'),
+        nowMs: () => 1795370400000,
+        ...overrides
     };
-    return vm.runInNewContext(source, context);
+    return {
+        validateBackup: parsed => window.BackupValidation.validateBackup(parsed, dependencies)
+    };
 }
 
 const validBackup = () => ({
@@ -41,12 +44,14 @@ test('v3 backups for retained languages remain valid; retired or unsupported lan
     assert.equal(validator.validateBackup(validBackup()).language, 'pt-BR');
     assert.throws(() => validator.validateBackup({ ...validBackup(), language: 'id' }), /curso de indonesio fue retirado/);
     assert.throws(() => validator.validateBackup({ ...validBackup(), language: 'xx' }), /curso todavía no está disponible/);
+    assert.throws(() => validator.validateBackup({ ...validBackup(), language: 12 }), /curso todavía no está disponible/);
 });
 
 test('backup validation rejects wrong versions and unknown top-level fields', () => {
     const validator = loadValidator();
     assert.throws(() => validator.validateBackup({ ...validBackup(), version: 2 }));
     assert.throws(() => validator.validateBackup({ ...validBackup(), injected: true }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), xp: '25' }));
 });
 
 test('backup validation rejects duplicate completion IDs and invalid syllabus positions', () => {
@@ -55,12 +60,81 @@ test('backup validation rejects duplicate completion IDs and invalid syllabus po
     assert.throws(() => validator.validateBackup({ ...validBackup(), completedLessons: ['lesson-1', 'lesson-1'] }));
     assert.throws(() => validator.validateBackup({ ...validBackup(), syllabusPos: -1 }));
     assert.throws(() => validator.validateBackup({ ...validBackup(), syllabusPos: 1.5 }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), completedUnits: [''] }));
 });
 
 test('backup validation checks the optional export timestamp strictly', () => {
     const validator = loadValidator();
     assert.doesNotThrow(() => validator.validateBackup({ ...validBackup(), exportedAt: '2026-11-22T18:00:00.000Z' }));
     assert.throws(() => validator.validateBackup({ ...validBackup(), exportedAt: 'yesterday' }));
+    assert.throws(() => validator.validateBackup({ ...validBackup(), exportedAt: '2026-11-22T18:00:00Z' }));
+});
+
+test('SRS restoration keeps known vocabulary and aliases, defaults and valid review fields', () => {
+    const validator = loadValidator();
+    const backup = {
+        ...validBackup(),
+        srs: [
+            { key: 'unknown-word', val: { attempts: 1 } },
+            { key: 'word-1', val: {
+                savedForReview: true, interval: 12, repetition: 2, efactor: 2.7,
+                nextReview: 1795370400000, attempts: 3, correct: 2, incorrect: 1, lastReviewed: 1795370000000
+            } },
+            { key: 'legacy-word', val: {} }
+        ]
+    };
+    const result = validator.validateBackup(backup);
+    assert.equal(result.srs.length, 2, 'unknown vocabulary keys are ignored');
+    assert.equal(result.srs[0].key, 'word-1');
+    assert.equal(result.srs[0].val.savedForReview, true);
+    assert.equal(result.srs[0].val.interval, 12);
+    assert.equal(result.srs[0].val.efactor, 2.7);
+    assert.equal(result.srs[1].key, 'legacy-word');
+    assert.equal(result.srs[1].val.efactor, 2.5);
+    assert.equal(result.srs[1].val.nextReview, 1795370400000);
+});
+
+test('SRS restoration rejects duplicate known keys, inconsistent counters and invalid numeric ranges', () => {
+    const validator = loadValidator();
+    assert.throws(() => validator.validateBackup({
+        ...validBackup(), srs: [{ key: 'word-1', val: {} }, { key: 'word-1', val: {} }]
+    }));
+    assert.throws(() => validator.validateBackup({
+        ...validBackup(), srs: [{ key: 'word-1', val: { attempts: 1, correct: 1, incorrect: 1 } }]
+    }));
+    assert.throws(() => validator.validateBackup({
+        ...validBackup(), srs: [{ key: 'word-1', val: { efactor: 1.2 } }]
+    }));
+    assert.throws(() => validator.validateBackup({
+        ...validBackup(), srs: [{ key: 'word-1', val: { savedForReview: 'yes' } }]
+    }));
+    assert.throws(() => validator.validateBackup({
+        ...validBackup(), srs: [{ key: 'word-1', val: { lastReviewed: -1 } }]
+    }));
+});
+
+test('backup validation rejects non-empty legacy custom lesson collections', () => {
+    assert.throws(() => loadValidator().validateBackup({
+        ...validBackup(), customUnits: [{ id: 'old-custom-unit' }]
+    }), /lecciones personalizadas/);
+});
+
+test('backup validation passes a fresh date into study activity validation', () => {
+    let receivedDate = null;
+    const validator = loadValidator({
+        validateStudyActivity: (_value, now) => {
+            receivedDate = now;
+            return { valid: true };
+        }
+    });
+    const result = validator.validateBackup(validBackup());
+    assert.equal(receivedDate.toISOString(), '2026-11-22T18:00:00.000Z');
+    assert.deepEqual(result.studyActivity, { valid: true });
+});
+
+test('App preserves validateBackup as a compatibility facade over the extracted module', () => {
+    assert.match(html, /<script src="\.\/backup-validation\.js"><\/script>/);
+    assert.match(html, /validateBackup\(parsed\)\s*\{\s*return window\.BackupValidation\.validateBackup\(parsed, \{/);
 });
 
 test('social metadata uses the deployed icon and keeps the app UI language Spanish', () => {

@@ -108,13 +108,15 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
         const rawSrs = rawSrsValue as unknown[];
         const seenSrs = new Set<string>();
         const srs: BackupValidationResult['srs'] = [];
-        for (const item of rawSrs) {
-            if (!isObject(item) || typeof item.key !== 'string' || !item.key || !isObject(item.val)) fail();
-            const key = item.key;
+        for (const itemValue of rawSrs) {
+            if (!isObject(itemValue)) fail();
+            const item = itemValue as Record<string, unknown>;
+            if (typeof item.key !== 'string' || !item.key || !isObject(item.val)) fail();
+            const key = item.key as string;
             if (!knownIds.has(key)) continue;
             if (seenSrs.has(key)) fail();
             seenSrs.add(key);
-            const value = item.val;
+            const value = item.val as Record<string, unknown>;
             const num = (field: string, fallback: number, min = 0, max = 1000000000): number => {
                 if (value[field] === undefined) return fallback;
                 const raw = value[field];

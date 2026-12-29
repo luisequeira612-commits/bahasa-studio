@@ -1151,3 +1151,11 @@ declare function isB1Complete(completedUnits: readonly string[]): boolean;
 declare function isPublishedB2Unit(unit: GuardiCourseUnit, level: GuardiCourseLevel): boolean;
 
 interface GuardiAssessmentItem { id?: string; }
+
+
+interface StudyDashboardModelApi {
+    buildSkillLabels(data: Readonly<Record<string, unknown>>): Array<{ id: string; text: string }>;
+}
+interface Window {
+    StudyDashboardModel: Readonly<StudyDashboardModelApi>;
+}

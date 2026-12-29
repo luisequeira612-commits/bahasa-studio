@@ -1,0 +1,5 @@
+'use strict';const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),test=require('node:test');
+function api(){const c={window:{},Number,Object};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','study-dashboard-model.js'),'utf8'),c);return c.window.StudyDashboardModel;}
+test('empty stats and initial attempts keep existing labels',()=>{assert.equal(api().buildSkillLabels({})[0].text,'Sin intentos');assert.match(api().buildSkillLabels({recognition:{attempts:3,correct:2,incorrect:1}})[0].text,/datos iniciales \(mínimo 10\)$/);});
+test('ten attempts show accuracy and writing shows free sessions',()=>{const x=api().buildSkillLabels({recognition:{attempts:10,correct:8,incorrect:2},writing:{sessions:2}});assert.match(x[0].text,/80% acierto$/);assert.match(x[4].text,/2 prácticas libres$/);});
+test('skill ids and frozen namespace are stable',()=>{const x=api();assert.deepEqual(Array.from(x.buildSkillLabels({}),v=>v.id),['studySkillRecognitionText','studySkillTranslationText','studySkillListeningText','studySkillSentenceText','studySkillWritingText']);assert.equal(Object.isFrozen(x),true);});

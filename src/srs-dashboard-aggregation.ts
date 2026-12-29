@@ -74,13 +74,13 @@ type SrsDashboardAggregationRoot = typeof globalThis & {
             ]);
             if (aggregate.seenStates.has(signature)) continue;
             aggregate.seenStates.add(signature);
-            const attempts = root.root.SrsAggregationUtils.normalizeSrsCount(value.attempts);
+            const attempts = root.SrsAggregationUtils.normalizeSrsCount(value.attempts);
             aggregate.attempts += attempts;
             aggregate.correct += Math.min(root.SrsAggregationUtils.normalizeSrsCount(value.correct), attempts);
             aggregate.incorrect += Math.min(root.SrsAggregationUtils.normalizeSrsCount(value.incorrect), attempts);
             aggregate.repetition = Math.max(aggregate.repetition, root.SrsAggregationUtils.normalizeSrsCount(value.repetition));
-            aggregate.lastReviewed = root.root.SrsAggregationUtils.earliestValidTimestamp(aggregate.lastReviewed, value.lastReviewed);
-            root.root.SrsAggregationUtils.updateLatestSrsQuality(aggregate, value);
+            aggregate.lastReviewed = root.SrsAggregationUtils.earliestValidTimestamp(aggregate.lastReviewed, value.lastReviewed);
+            root.SrsAggregationUtils.updateLatestSrsQuality(aggregate, value);
         }
         return result;
     }

@@ -993,6 +993,51 @@ interface Window {
  AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
 }
 
+interface GuardiSrsReviewHistory {
+    attempts: number;
+    incorrect: number;
+    repetition: number;
+    savedForReview: boolean;
+    lastReviewed?: number | null;
+    lastQuality: number | null;
+}
+type GuardiSrsReviewHistoryEntry = readonly [string, GuardiSrsReviewHistory];
+interface GuardiSrsReviewWord {
+    id: string | null;
+    term: string;
+    incorrect: number;
+    attempts: number;
+    repetition: number;
+    savedForReview: boolean;
+    lastQuality: number | null;
+}
+interface GuardiSrsReviewPrioritizationApi {
+    rankSrsWordHistory(entries: readonly GuardiSrsReviewHistoryEntry[]): GuardiSrsReviewHistoryEntry[];
+    buildSrsReviewWordLists(entries: readonly GuardiSrsReviewHistoryEntry[], vocabulary: readonly GuardiAdaptedVocabulary[]): {
+        weakWords: GuardiSrsReviewWord[];
+        isolatedWords: GuardiSrsReviewWord[];
+    };
+}
+interface Window {
+    SrsReviewPrioritization: Readonly<GuardiSrsReviewPrioritizationApi>;
+}
+
+interface GuardiSrsVocabularyUtilsApi {
+    adaptSrsVocabulary(
+        word: unknown,
+        language: string,
+        adaptVocabulary: (word: unknown, language: string) => GuardiAdaptedVocabulary | null
+    ): GuardiAdaptedVocabulary | null;
+    getUniqueLearningVocabulary(
+        levels: readonly GuardiCourseLevel[],
+        language: string,
+        adaptVocabulary: (word: unknown, language: string) => GuardiAdaptedVocabulary | null
+    ): unknown[];
+}
+interface Window {
+    SrsVocabularyUtils: Readonly<GuardiSrsVocabularyUtilsApi>;
+}
+
 declare var UnitProgressUtils: Readonly<{
     unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
     isUnitAssessmentPassed(correct: number, total: number): boolean;

@@ -59,3 +59,15 @@ Actualizado: 28 dic 2026.
 - En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
 - Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
 - Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.
+
+
+## 2026-12-28 — Migración TypeScript de utilidades SRS de vocabulario
+- En PR: `src/srs-vocabulary-utils.ts` contiene la adaptación y deduplicación del vocabulario para repaso; `App` conserva su API global.
+- Se añaden pruebas de entradas incompletas, deduplicación por texto normalizado y preservación de los objetos curriculares originales.
+- Sin cambios en SRS persistido, historial, IndexedDB v1, backup JSON v3 ni contenido curricular.
+
+
+## 2026-12-28 — Migración TypeScript de priorización de repaso SRS
+- En PR: `src/srs-review-prioritization.ts` encapsula el ranking del historial y las listas de vocabulario débil/errores aislados.
+- Se agregan pruebas de prioridad, filtros de calidad, límite de cinco recomendaciones y preservación de entradas.
+- Sin cambios en esquema SRS, IndexedDB, backups ni currículo.

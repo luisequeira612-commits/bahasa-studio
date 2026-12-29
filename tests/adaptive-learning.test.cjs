@@ -376,22 +376,23 @@ test('legacy word recommendations without error counters remain compatible', () 
   assert.equal(result.type, 'reinforce-weak');
 });
 
-test('adaptive dashboard separates repeated word errors from isolated mistakes using SRS history', () => {
+test('adaptive dashboard delegates repeated and isolated error lists to SRS prioritization', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /item\.savedForReview \|\| item\.incorrect >= 2 &&/);
-  assert.match(html, /item\.incorrect === 1/);
-  assert.match(html, /item\.incorrect === 1 &&\s*\(!Number\.isSafeInteger\(item\.lastQuality\) \|\| item\.lastQuality < 3\)/);
-  assert.match(html, /isolatedWords,/);
-  assert.match(html, /incorrect: history\.incorrect/);
-  assert.match(html, /repetition: history\.repetition/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(html, /SrsReviewPrioritization\.buildSrsReviewWordLists/);
+  assert.match(html, /const \{ weakWords, isolatedWords \}/);
+  assert.match(prioritization, /item\.savedForReview \|\| item\.incorrect >= 2/);
+  assert.match(prioritization, /item\.incorrect === 1/);
+  assert.match(prioritization, /item\.lastQuality \?\? 0/);
+  assert.match(prioritization, /lastQuality: history\.lastQuality/);
 });
 
 test('adaptive vocabulary ranking balances error rate, repetition and review age after manual saves', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /errorRateA = a\[1\]\.attempts > 0 \? a\[1\]\.incorrect \/ a\[1\]\.attempts : 0/);
-  assert.match(html, /errorRateB = b\[1\]\.attempts > 0 \? b\[1\]\.incorrect \/ b\[1\]\.attempts : 0/);
-  assert.match(html, /reviewedA - reviewedB/);
-  assert.match(html, /savedPriority/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(prioritization, /errorRateA = a\[1\]\.attempts > 0 \? a\[1\]\.incorrect \/ a\[1\]\.attempts : 0/);
+  assert.match(prioritization, /errorRateB = b\[1\]\.attempts > 0 \? b\[1\]\.incorrect \/ b\[1\]\.attempts : 0/);
+  assert.match(prioritization, /reviewedA - reviewedB/);
+  assert.match(prioritization, /savedPriority/);
 });
 
 test('adaptive recommendation action is programmatically associated with its explanation in each view', () => {
@@ -471,7 +472,8 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
   assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.correct\), attempts\)/);
   assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.incorrect\), attempts\)/);
   assert.match(html, /aggregate\.lastReviewed = AdaptiveLearning\.earliestValidTimestamp\(/);
-  assert.match(html, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(prioritization, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
 });
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {
@@ -488,12 +490,12 @@ test('adaptive skill recommendations only target the earliest unfinished lesson 
 
 test('learner skill profile uses the same ten-attempt confidence threshold as adaptive recommendations', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const modelPath = path.join(__dirname, '..', 'study-dashboard-model.js');
+  const modelSource = fs.existsSync(modelPath) ? fs.readFileSync(modelPath, 'utf8') : html;
   assert.match(html, /porcentajes con menos de diez intentos son orientativos/i);
-  assert.match(html, /stats\.attempts < 10/);
-  assert.match(html, /attempts < 10/);
-  assert.match(html, /datos iniciales \(mínimo 10\)/);
+  assert.match(modelSource, /(?:stats\.attempts|a) < 10/);
+  assert.match(modelSource, /datos iniciales \(mínimo 10\)/);
 });
-
 
 test('adaptive recommendations select only the active language skill profile', () => {
   const result = AdaptiveLearning.recommend({
@@ -598,41 +600,28 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
 test('successful SRS grades are recorded and do not remain adaptive weak words', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /item\.lastQuality = quality/);
-  assert.match(html, /lastQuality: history\.lastQuality/);
   assert.match(html, /AdaptiveLearning\.updateLatestSrsQuality\(aggregate, item\.val\)/);
   assert.match(html, /lastQualityReviewedAt: null/);
 
-  const filterMatch = html.match(
-    /\.filter\(\(\[, item\]\) => (item\.savedForReview \|\| item\.incorrect >= 2 &&\s*\(!Number\.isSafeInteger\(item\.lastQuality\) \|\| item\.lastQuality < 3\))\)/
-  );
-  assert.ok(filterMatch, 'the weak-word filter must exclude successful grades while preserving manual saves');
-  const isWeakWord = new Function('item', `return (${filterMatch[1]});`);
+  const prioritizationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  const context = { window: {} };
+  vm.runInNewContext(prioritizationSource, context);
+  const result = context.window.SrsReviewPrioritization.buildSrsReviewWordLists([
+    ['graded', { attempts: 4, incorrect: 2, repetition: 1, savedForReview: false, lastQuality: 3 }],
+    ['manual', { attempts: 2, incorrect: 0, repetition: 0, savedForReview: true, lastQuality: 5 }],
+    ['weak', { attempts: 4, incorrect: 2, repetition: 1, savedForReview: false, lastQuality: 2 }],
+    ['single', { attempts: 2, incorrect: 1, repetition: 0, savedForReview: false, lastQuality: 2 }]
+  ], [
+    { id: 'graded', text: 'graded' },
+    { id: 'manual', text: 'manual' },
+    { id: 'weak', text: 'weak' },
+    { id: 'single', text: 'single' }
+  ]);
 
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 3 }),
-    false,
-    'a word marked Bien must leave weak recommendations'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 5 }),
-    false,
-    'a word marked Fácil must leave weak recommendations'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 2, lastQuality: 1 }),
-    true,
-    'a persistent error with a low latest grade remains weak'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: false, incorrect: 1, lastQuality: 1 }),
-    false,
-    'a single error is not a persistent weak word'
-  );
-  assert.equal(
-    isWeakWord({ savedForReview: true, incorrect: 0, lastQuality: 5 }),
-    true,
-    'manual review saves retain priority even after a successful grade'
-  );
+  assert.deepEqual(Array.from(result.weakWords, word => word.id), ['manual', 'weak'],
+    'successful grades must suppress weak words while manual saves retain priority');
+  assert.deepEqual(Array.from(result.isolatedWords, word => word.id), ['single'],
+    'a single unsuccessful grade remains an isolated review, not a persistent weakness');
 });
 
 

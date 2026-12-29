@@ -55,7 +55,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
             'xp', 'completedUnits', 'completedLessons', 'studyActivity', 'srs'
         ]);
         if (!isObject(parsed)) fail();
-        const backup = parsed;
+        const backup = parsed as Record<string, unknown>;
         if (Object.keys(backup).some(key => !allowedFields.has(key)) ||
             backup.version !== 3 || typeof backup.xp !== 'number' ||
             !Number.isSafeInteger(backup.xp) || backup.xp < 0 || backup.xp > 1000000000) fail();

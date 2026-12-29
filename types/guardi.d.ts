@@ -268,6 +268,7 @@ interface Window {
 
 interface GuardiCurrentUnitJumpViewApi {
     updateVisibility(doc?: Document): void;
+    populateSelect(doc: Document | null | undefined, levels: readonly GuardiCourseLevel[], a2ReleaseEnabled: boolean): void;
 }
 
 interface Window {

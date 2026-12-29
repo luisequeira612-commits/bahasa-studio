@@ -121,7 +121,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
                 if (value[field] === undefined) return fallback;
                 const raw = value[field];
                 if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < min || raw > max) fail();
-                return raw;
+                return raw as number;
             };
             const count = (field: string): number => {
                 if (value[field] === undefined) return 0;
@@ -149,7 +149,7 @@ type BackupValidationRoot = typeof globalThis & { BackupValidation?: BackupValid
                     attempts,
                     correct,
                     incorrect,
-                    lastReviewed
+                    lastReviewed: lastReviewed as number | null
                 }
             });
         }

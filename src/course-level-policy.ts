@@ -33,7 +33,7 @@ type CourseLevelPolicyRoot = typeof globalThis & { CourseLevelPolicy?: CourseLev
         const maximum = Number.isInteger(level.totalUnits) ? level.totalUnits as number : 60;
         return Number.isInteger(unit.unitNumber)
             ? (unit.unitNumber as number) >= 1 && (unit.unitNumber as number) <= maximum
-            : /^(?:ptbr_)?b2_u(?:[1-9]|[1-5]\\d|60)$/.test(unit.id);
+            : /^(?:ptbr_)?b2_u(?:[1-9]|[1-5]\d|60)$/.test(unit.id);
     }
     function getLearningLevels<TLevel extends CoursePolicyLevel>(levels: readonly TLevel[], a2ReleaseEnabled: boolean): TLevel[] {
         return levels.filter(level =>

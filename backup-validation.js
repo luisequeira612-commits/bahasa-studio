@@ -1,0 +1,134 @@
+(function (global) {
+    'use strict';
+    function validateBackup(parsed, dependencies) {
+        const fail = () => { throw new Error('Formato de copia no válido.'); };
+        const isObject = (value) => Boolean(value && typeof value === 'object' && !Array.isArray(value));
+        const validText = (value, max = 500) => typeof value === 'string' && value.length > 0 && value.length <= max;
+        const allowedFields = new Set([
+            'version', 'language', 'exportedAt', 'customUnits', 'syllabusPos',
+            'xp', 'completedUnits', 'completedLessons', 'studyActivity', 'srs'
+        ]);
+        if (!isObject(parsed) || Object.keys(parsed).some(key => !allowedFields.has(key)) ||
+            parsed.version !== 3 || typeof parsed.xp !== 'number' ||
+            !Number.isSafeInteger(parsed.xp) || parsed.xp < 0 || parsed.xp > 1000000000)
+            fail();
+        // Historical v3 files without a language field belong to the retired Indonesian course.
+        const languageValue = parsed.language === undefined ? 'id' : parsed.language;
+        if (languageValue === 'id') {
+            throw new Error('El curso de indonesio fue retirado. Esta copia v3 se conserva, pero no puede restaurarse en otro idioma.');
+        }
+        if (typeof languageValue !== 'string' || !dependencies.isLanguageAvailable(languageValue)) {
+            throw new Error('Esta copia pertenece a un idioma cuyo curso todavía no está disponible en esta versión.');
+        }
+        const language = languageValue;
+        if (parsed.exportedAt !== undefined &&
+            (typeof parsed.exportedAt !== 'string' || !Number.isFinite(Date.parse(parsed.exportedAt)) ||
+            new Date(parsed.exportedAt).toISOString() !== parsed.exportedAt))
+            fail();
+        const completedUnitsValue = parsed.completedUnits === undefined ? [] : parsed.completedUnits;
+        if (!Array.isArray(completedUnitsValue) || completedUnitsValue.length > 200 ||
+            completedUnitsValue.some(id => !validText(id, 100)) ||
+            new Set(completedUnitsValue).size !== completedUnitsValue.length)
+            fail();
+        const completedUnits = completedUnitsValue;
+        const completedLessonsValue = parsed.completedLessons === undefined ? [] : parsed.completedLessons;
+        if (!Array.isArray(completedLessonsValue) || completedLessonsValue.length > 1000 ||
+            completedLessonsValue.some(id => !validText(id, 120)) ||
+            new Set(completedLessonsValue).size !== completedLessonsValue.length)
+            fail();
+        const completedLessons = completedLessonsValue;
+        const customRaw = parsed.customUnits === undefined ? [] : parsed.customUnits;
+        if (!Array.isArray(customRaw) || customRaw.length !== 0) {
+            throw new Error('Las lecciones personalizadas de versiones anteriores ya no se pueden restaurar.');
+        }
+        const customUnits = [];
+        const knownIds = new Set([
+            ...dependencies.levels.flatMap(level =>
+                level.units.flatMap(unit => (unit.vocab || []).map(word => word.id))
+            ),
+            ...customUnits.flatMap(unit => isObject(unit) && Array.isArray(unit.vocab)
+                ? unit.vocab.filter(isObject).map(word => word.id).filter((id) => typeof id === 'string')
+                : []),
+            ...Object.keys(dependencies.legacySrsIdAliases)
+        ]);
+        const rawSrs = parsed.srs === undefined ? [] : parsed.srs;
+        if (!Array.isArray(rawSrs) || rawSrs.length > 10000)
+            fail();
+        const seenSrs = new Set();
+        const srs = [];
+        for (const item of rawSrs) {
+            if (!isObject(item) || typeof item.key !== 'string' || !item.key || !isObject(item.val))
+                fail();
+            const key = item.key;
+            if (!knownIds.has(key))
+                continue;
+            if (seenSrs.has(key))
+                fail();
+            seenSrs.add(key);
+            const value = item.val;
+            const num = (field, fallback, min = 0, max = 1000000000) => {
+                if (value[field] === undefined)
+                    return fallback;
+                const raw = value[field];
+                if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < min || raw > max)
+                    fail();
+                return raw;
+            };
+            const count = (field) => {
+                if (value[field] === undefined)
+                    return 0;
+                const raw = value[field];
+                if (typeof raw !== 'number' || !Number.isSafeInteger(raw) || raw < 0 || raw > 10000000)
+                    fail();
+                return raw;
+            };
+            const attempts = count('attempts');
+            const correct = count('correct');
+            const incorrect = count('incorrect');
+            if (correct + incorrect > attempts)
+                fail();
+            if (value.savedForReview !== undefined && typeof value.savedForReview !== 'boolean')
+                fail();
+            const lastReviewedValue = value.lastReviewed;
+            const lastReviewed = lastReviewedValue === null || lastReviewedValue === undefined ? null : lastReviewedValue;
+            if (lastReviewed !== null &&
+                (typeof lastReviewed !== 'number' || !Number.isFinite(lastReviewed) || lastReviewed < 0))
+                fail();
+            srs.push({
+                key,
+                val: {
+                    savedForReview: value.savedForReview === true,
+                    interval: num('interval', 0, 0, 1000000),
+                    repetition: count('repetition'),
+                    efactor: num('efactor', 2.5, 1.3, 5),
+                    nextReview: num('nextReview', dependencies.nowMs ? dependencies.nowMs() : Date.now(), 0, Number.MAX_SAFE_INTEGER),
+                    attempts,
+                    correct,
+                    incorrect,
+                    lastReviewed
+                }
+            });
+        }
+        if (parsed.syllabusPos !== undefined &&
+            (typeof parsed.syllabusPos !== 'number' || !Number.isSafeInteger(parsed.syllabusPos) ||
+            parsed.syllabusPos < 0 || parsed.syllabusPos > 1000))
+            fail();
+        const syllabusPos = parsed.syllabusPos === undefined ? 0 : parsed.syllabusPos;
+        const studyActivity = dependencies.validateStudyActivity(
+            parsed.studyActivity,
+            dependencies.now ? dependencies.now() : new Date()
+        );
+        return {
+            version: 3,
+            language,
+            xp: parsed.xp,
+            completedUnits,
+            completedLessons,
+            customUnits,
+            syllabusPos,
+            srs,
+            studyActivity
+        };
+    }
+    global.BackupValidation = Object.freeze({ validateBackup });
+})(window);

@@ -536,8 +536,6 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     </nav>
 
         <script src="./guided-writing-checklist.js"></script>
-    <script src="./storage-persistence-view.js"></script>
-    <script src="./html-escape.js"></script>
     <script src="./language-validation.js"></script>
         <script src="./language-manager.js"></script>
         <script src="./progress-namespace.js"></script>
@@ -556,6 +554,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./exercise-shuffle.js"></script>
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
+    <script src="./srs-vocabulary-utils.js"></script>
+    <script src="./srs-review-prioritization.js"></script>
+    <script src="./storage-persistence-view.js"></script>
+    <script src="./html-escape.js"></script>
+    <script src="./srs-vocabulary-utils.js"></script>
+    <script src="./srs-review-prioritization.js"></script>
     <script src="./course-progression.js"></script>
     <script src="./srs-engine.js"></script>
         <script src="./lesson-engine.js"></script>
@@ -632,21 +636,15 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             return CourseLevelPolicy.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
         }
         function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
-            const adapted = CurriculumLoader.adaptVocabulary(word, language);
-            return adapted && adapted.text && adapted.translation ? adapted : null;
+            return SrsVocabularyUtils.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
         }
 
         function getUniqueLearningVocabulary() {
-            const seen = new Set();
-            const language = LanguageManager.getActiveLanguage();
-            return getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []))
-                .filter(word => {
-                    const adapted = adaptSrsVocabulary(word, language);
-                    const key = String(adapted && adapted.text || '').trim().toLocaleLowerCase();
-                    if (!key || seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                });
+            return SrsVocabularyUtils.getUniqueLearningVocabulary(
+                getLearningLevels(),
+                LanguageManager.getActiveLanguage(),
+                CurriculumLoader.adaptVocabulary
+            );
         }
 
 
@@ -1477,40 +1475,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 document.getElementById('statNeedsPractice').innerText = allSrs.filter(item => item.incorrect > 0 && item.repetition < 4).length;
                 document.getElementById('statSavedForReview').innerText = allSrs.filter(item => item.savedForReview).length;
 
-                const rankedWordHistory = [...srsByWord.entries()]
-                    .filter(([, item]) => (item.incorrect > 0 || item.savedForReview) && item.repetition < 4)
-                    .sort((a, b) => {
-                        const savedPriority = Number(b[1].savedForReview) - Number(a[1].savedForReview);
-                        if (savedPriority) return savedPriority;
-                        const errorRateA = a[1].attempts > 0 ? a[1].incorrect / a[1].attempts : 0;
-                        const errorRateB = b[1].attempts > 0 ? b[1].incorrect / b[1].attempts : 0;
-                        if (errorRateA !== errorRateB) return errorRateB - errorRateA;
-                        if (a[1].repetition !== b[1].repetition) return a[1].repetition - b[1].repetition;
-                        const reviewedA = Number.isFinite(a[1].lastReviewed) ? a[1].lastReviewed : 0;
-                        const reviewedB = Number.isFinite(b[1].lastReviewed) ? b[1].lastReviewed : 0;
-                        if (reviewedA !== reviewedB) return reviewedA - reviewedB;
-                        return b[1].incorrect - a[1].incorrect;
-                    });
-                const toAdaptiveWord = ([term, history]) => {
-                    const word = uniqueVocab.find(entry => String(entry.text || '').trim().toLocaleLowerCase() === term);
-                    return word ? {
-                        id: word.id,
-                        term: word.text,
-                        incorrect: history.incorrect,
-                        attempts: history.attempts,
-                        repetition: history.repetition,
-                        savedForReview: history.savedForReview,
-                        lastQuality: history.lastQuality
-                    } : null;
-                };
-                const weakWords = rankedWordHistory
-                    .filter(([, item]) => item.savedForReview || item.incorrect >= 2 &&
-                        (!Number.isSafeInteger(item.lastQuality) || item.lastQuality < 3))
-                    .slice(0, 5).map(toAdaptiveWord).filter(Boolean);
-                const isolatedWords = rankedWordHistory
-                    .filter(([, item]) => !item.savedForReview && item.incorrect === 1 &&
-                        (!Number.isSafeInteger(item.lastQuality) || item.lastQuality < 3))
-                    .slice(0, 5).map(toAdaptiveWord).filter(Boolean);
+                const { weakWords, isolatedWords } = SrsReviewPrioritization.buildSrsReviewWordLists(
+                    Array.from(srsByWord.entries()),
+                    uniqueVocab
+                );
                 let nextLesson = null;
                 let nextAssessment = null;
                 let skillLesson = null;

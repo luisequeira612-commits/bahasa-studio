@@ -307,6 +307,18 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.
 
 
+## 2026-12-28 — Migración TypeScript de utilidades SRS de vocabulario
+- En PR: se extraen la adaptación segura de vocabulario y la deduplicación por texto normalizado a `src/srs-vocabulary-utils.ts` con `strict: true`; `App` conserva las funciones globales y delega en el módulo.
+- Se mantiene el vocabulario original como resultado, el idioma activo, la normalización locale-aware y los filtros de entradas sin texto/traducción.
+- No se modifican datos SRS, historial, claves, backups, currículo ni disponibilidad de cursos.
+
+
+## 2026-12-28 — Migración TypeScript de priorización de repaso SRS
+- En PR: se extraen el ordenamiento de historial de vocabulario débil y la construcción de listas de refuerzo/errores aislados a `src/srs-review-prioritization.ts`.
+- Se conservan los criterios existentes: prioridad guardada, tasa de error, repeticiones, fecha de revisión, calidad, límite de cinco elementos y asociación con vocabulario curricular.
+- La vista SRS mantiene la agregación y el acceso a IndexedDB; no se modifican registros ni persistencia.
+
+
 ## 2026-12-29 — Migración TypeScript de la vista de persistencia
 - Se extrae el renderizado del estado de almacenamiento persistente a `src/storage-persistence-view.ts`; App conserva la consulta de la API del navegador y delega la presentación.
 - Se mantienen los cuatro estados, textos y el atributo `data-persisted`; no se modifica IndexedDB, backups ni permisos de almacenamiento.

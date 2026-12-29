@@ -117,3 +117,9 @@ If no measured bottleneck justifies it, do not add Rust.
 - En PR: DictionaryView incorpora filterCards para aplicar el filtro de texto a las tarjetas existentes.
 - App conserva filterDict como fachada y obtiene el texto del campo de búsqueda; la vista mantiene la búsqueda insensible a mayúsculas y la restauración de tarjetas con consulta vacía.
 - Se añaden pruebas para coincidencias, ausencia de coincidencias, consulta vacía y documento ausente.
+
+
+## 2026-12-29 — Modelo de tarjetas de recomendación adaptativa
+- En PR: AdaptiveRecommendationPolicy incorpora buildCards para crear los tres modelos de tarjeta, su visibilidad, estado vacío, contador de repasos y habilidad más débil.
+- App conserva el enrutamiento de acciones (repaso, refuerzo, evaluación, escritura y lección) y delega únicamente la construcción de modelos.
+- Se añaden pruebas para prioridad, visibilidad, estado vacío y compatibilidad de las acciones.

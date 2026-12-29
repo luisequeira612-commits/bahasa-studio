@@ -329,6 +329,7 @@ interface GuardiAdaptiveRecommendationInput {
 
 interface GuardiAdaptiveRecommendationPolicyApi {
     recommend(input?: GuardiAdaptiveRecommendationInput | null): GuardiAdaptiveRecommendation;
+    buildCards(input?: GuardiAdaptiveRecommendationInput | null): GuardiAdaptiveRecommendationCard[];
 }
 
 interface GuardiAdaptiveRecommendationCard {

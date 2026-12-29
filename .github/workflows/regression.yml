@@ -259,6 +259,7 @@ jobs:
           name: bahasa-studio-pr-${{ github.event.pull_request.number }}-preview
           path: |
             index.html
+            course-level-policy.js
             word-meaning-popup.js
             tap-translation.js
             tap-translation-prompt.js

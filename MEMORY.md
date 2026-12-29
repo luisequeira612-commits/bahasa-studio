@@ -53,3 +53,9 @@ Actualizado: 28 dic 2026.
 - En PR: se extraen `isA1Complete`, `isB1Complete`, `isPublishedB2Unit` y `getLearningLevels` del bloque inline a `src/course-level-policy.ts` con `strict: true`; el artefacto `course-level-policy.js` conserva el contrato global.
 - Se añaden pruebas de finalización, filtro A2, publicación B2, no mutación del currículo y API congelada. No se cambian reglas, contenido, progreso ni persistencia.
 - El bloque `App` principal sigue pendiente; esta extracción prepara su reducción por responsabilidades.
+
+
+## 2026-12-28 — Migración TypeScript del helper de escritura guiada
+- En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
+- Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
+- Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.

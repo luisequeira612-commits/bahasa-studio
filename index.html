@@ -535,7 +535,8 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         </button>
     </nav>
 
-        <script src="./language-validation.js"></script>
+        <script src="./guided-writing-checklist.js"></script>
+    <script src="./language-validation.js"></script>
         <script src="./language-manager.js"></script>
         <script src="./progress-namespace.js"></script>
         <script src="./db.js"></script>
@@ -591,12 +592,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         });
 
         function getGuidedWritingChecklist(exercise, unit) {
-            const key = String(unit && unit.id || '') + '|' + String(exercise && exercise.prompt || '');
-            return GUIDED_WRITING_CHECKLISTS[key] || [
-                '¿Respondí a la situación que plantea la consigna?',
-                '¿Incluí el vocabulario o la estructura que sugiere la pista?',
-                '¿Revisé el orden de las palabras y la escritura?'
-            ];
+            return GuidedWritingChecklist.getGuidedWritingChecklist(GUIDED_WRITING_CHECKLISTS, exercise, unit);
         }
 
 

@@ -305,3 +305,9 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - En PR: se extrae únicamente la lógica de selección/fallback de `getGuidedWritingChecklist` a `src/guided-writing-checklist.ts` con `strict: true`.
 - Los textos y registros de checklist permanecen en `index.html` como contenido curricular; no se traducen, reescriben ni se mueven a TypeScript.
 - Se conserva la firma global usada por App y se añaden pruebas para coincidencia exacta, fallback y API congelada.
+
+
+## 2026-12-28 — Migración TypeScript de utilidades SRS de vocabulario
+- En PR: se extraen la adaptación segura de vocabulario y la deduplicación por texto normalizado a `src/srs-vocabulary-utils.ts` con `strict: true`; `App` conserva las funciones globales y delega en el módulo.
+- Se mantiene el vocabulario original como resultado, el idioma activo, la normalización locale-aware y los filtros de entradas sin texto/traducción.
+- No se modifican datos SRS, historial, claves, backups, currículo ni disponibilidad de cursos.

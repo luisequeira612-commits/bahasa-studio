@@ -554,6 +554,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./exercise-shuffle.js"></script>
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
+    <script src="./srs-vocabulary-utils.js"></script>
     <script src="./course-progression.js"></script>
     <script src="./srs-engine.js"></script>
         <script src="./lesson-engine.js"></script>
@@ -630,21 +631,15 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             return CourseLevelPolicy.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
         }
         function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
-            const adapted = CurriculumLoader.adaptVocabulary(word, language);
-            return adapted && adapted.text && adapted.translation ? adapted : null;
+            return SrsVocabularyUtils.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
         }
 
         function getUniqueLearningVocabulary() {
-            const seen = new Set();
-            const language = LanguageManager.getActiveLanguage();
-            return getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []))
-                .filter(word => {
-                    const adapted = adaptSrsVocabulary(word, language);
-                    const key = String(adapted && adapted.text || '').trim().toLocaleLowerCase();
-                    if (!key || seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                });
+            return SrsVocabularyUtils.getUniqueLearningVocabulary(
+                getLearningLevels(),
+                LanguageManager.getActiveLanguage(),
+                CurriculumLoader.adaptVocabulary
+            );
         }
 
 

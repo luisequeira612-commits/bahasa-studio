@@ -993,6 +993,22 @@ interface Window {
  AdaptiveSkillUtils: Readonly<GuardiAdaptiveSkillUtilsApi>;
 }
 
+interface GuardiSrsVocabularyUtilsApi {
+    adaptSrsVocabulary(
+        word: unknown,
+        language: string,
+        adaptVocabulary: (word: unknown, language: string) => GuardiAdaptedVocabulary | null
+    ): GuardiAdaptedVocabulary | null;
+    getUniqueLearningVocabulary(
+        levels: readonly GuardiCourseLevel[],
+        language: string,
+        adaptVocabulary: (word: unknown, language: string) => GuardiAdaptedVocabulary | null
+    ): unknown[];
+}
+interface Window {
+    SrsVocabularyUtils: Readonly<GuardiSrsVocabularyUtilsApi>;
+}
+
 declare var UnitProgressUtils: Readonly<{
     unitLessonProgressKey(unitId: string | number | null | undefined, lessonIndex: number): string;
     isUnitAssessmentPassed(correct: number, total: number): boolean;

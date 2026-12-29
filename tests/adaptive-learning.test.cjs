@@ -472,7 +472,8 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
   assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.correct\), attempts\)/);
   assert.match(html, /Math\.min\(AdaptiveLearning\.normalizeSrsCount\(item\.val\.incorrect\), attempts\)/);
   assert.match(html, /aggregate\.lastReviewed = AdaptiveLearning\.earliestValidTimestamp\(/);
-  assert.match(html, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
+  const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
+  assert.match(prioritization, /Number\.isFinite\(a\[1\]\.lastReviewed\)/);
 });
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {

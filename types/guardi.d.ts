@@ -1311,3 +1311,11 @@ interface GuardiUnitPathNoticeViewApi {
 interface Window {
     UnitPathNoticeView: Readonly<GuardiUnitPathNoticeViewApi>;
 }
+
+
+interface LearningToolPanelViewApi {
+    toggle(documentRef: Document, id: string): void;
+}
+interface Window {
+    LearningToolPanelView: Readonly<LearningToolPanelViewApi>;
+}

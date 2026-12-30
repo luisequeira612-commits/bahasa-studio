@@ -549,6 +549,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <script src="./course-route-view.js"></script>
     <script src="./current-unit-jump-view.js"></script>
     <script src="./navigation-pills-view.js"></script>
+    <script src="./learning-tool-panel-view.js"></script>
     <script src="./written-response.js"></script>
     <script src="./srs-records.js"></script>
     <script src="./exercise-shuffle.js"></script>
@@ -862,14 +863,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 }
             },
             toggleLearningTool(id) {
-                const panel = document.getElementById(id);
-                if (!panel) return;
-                const shouldOpen = !panel.open;
-                document.querySelectorAll('.learning-tool-panel').forEach(item => { item.open = false; });
-                document.querySelectorAll('.learning-tool-button').forEach(button => {
-                    button.setAttribute('aria-expanded', String(button.dataset.toolTarget === id && shouldOpen));
-                });
-                panel.open = shouldOpen;
+                return window.LearningToolPanelView.toggle(document, id);
             },
 
             scrollToCurrentUnit(smooth = true) {

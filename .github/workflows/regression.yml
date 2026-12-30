@@ -285,6 +285,7 @@ jobs:
             adaptive-recommendation-view.js
             study-dashboard-model.js
             network-status-view.js
+            ui-visibility-controls.js
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js

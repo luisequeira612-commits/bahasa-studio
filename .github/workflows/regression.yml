@@ -286,6 +286,7 @@ jobs:
             study-dashboard-model.js
             network-status-view.js
             ui-visibility-controls.js
+            unit-sheet-lifecycle.js
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js

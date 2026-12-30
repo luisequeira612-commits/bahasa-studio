@@ -1,6 +1,6 @@
 importScripts('./language-manager.js');
 const worker = self;
-const CACHE_NAME = 'bahasa-studio-v3.8.195';
+const CACHE_NAME = 'bahasa-studio-v3.8.196';
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;
 const MAX_AUDIO_CACHE_ENTRIES_PER_LANGUAGE = 100;

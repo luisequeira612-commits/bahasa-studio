@@ -570,6 +570,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <script src="./unit-path-notice-view.js"></script>
     <script src="./network-status-view.js"></script>
     <script src="./ui-visibility-controls.js"></script>
+    <script src="./unit-sheet-lifecycle.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -1285,30 +1286,19 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.GuardiUiVisibilityControls.toggleUnitGrammar(document);
             },
             finishUnitSheetClose() {
-                const overlay = document.getElementById('unitSheetOverlay');
-                if (overlay) {
-                    overlay.hidden = true;
-                    overlay.classList.remove('is-closing');
-                }
-                document.body.classList.remove('unit-sheet-open');
                 const returnFocus = this.unitSheetReturnFocus;
                 this.unitSheetReturnFocus = null;
-                if (returnFocus && returnFocus.isConnected && returnFocus.getClientRects().length) returnFocus.focus();
+                return window.GuardiUnitSheetLifecycle.finishClose(document, returnFocus);
             },
             closeUnitSheet() {
-                const overlay = document.getElementById('unitSheetOverlay');
-                if (!overlay || overlay.hidden) {
-                    document.body.classList.remove('unit-sheet-open');
-                    return;
-                }
-                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    this.finishUnitSheetClose();
-                    return;
-                }
-                overlay.classList.add('is-closing');
+                return window.GuardiUnitSheetLifecycle.close(
+                    document,
+                    this.unitSheetReturnFocus,
+                    () => this.finishUnitSheetClose()
+                );
             },
             handleUnitSheetBackdrop(event) {
-                if (event.target && event.target.id === 'unitSheetOverlay') this.closeUnitSheet();
+                return window.GuardiUnitSheetLifecycle.handleBackdrop(event, () => this.closeUnitSheet());
             },
             populateEmergencyUnitSelect() {
                 return window.CurrentUnitJumpView.populateSelect(document, CourseData.levels, A2_RELEASE_ENABLED);

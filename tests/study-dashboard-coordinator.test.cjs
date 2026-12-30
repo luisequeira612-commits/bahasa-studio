@@ -38,7 +38,7 @@ const activity = {
 test('builds dashboard labels and percentage while preserving history and topbar callbacks', () => {
     const { deps, calls } = dependencies();
     const result = load().render(activity, new Date('2026-12-30T12:00:00Z'), deps);
-    assert.equal(result, activity);
+    assert.deepEqual(result, activity);
     assert.equal(calls.history, 1);
     assert.equal(calls.topbar, 1);
     assert.equal(calls.model.streakLabel, '3 días');

@@ -10,7 +10,7 @@ declare const LanguageManager: ServiceWorkerLanguageManager;
 
 const worker = self as unknown as ServiceWorkerGlobalScope;
 
-const CACHE_NAME = 'bahasa-studio-v3.8.194';
+const CACHE_NAME = 'bahasa-studio-v3.8.195';
 // Force a worker update whenever the cache policy changes.
 const AUDIO_CACHE_NAME = 'guardi-audio-v2';
 const MAX_APP_CACHE_ENTRIES = 100;

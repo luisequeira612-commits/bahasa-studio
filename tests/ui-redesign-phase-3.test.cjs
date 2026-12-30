@@ -36,7 +36,7 @@ test('light and dark themes use the same requested red accent', () => {
     assert.match(css, /--brand-red:\s*#c92a40/);
     assert.doesNotMatch(css, /--accent:#ff5a6e|#e8384f/);
     assert.match(html, /toggleTheme\(\)/);
-    assert.match(visibilityControls, /localStorage\\.setItem\\('bs_dark'/);
+    assert.match(visibilityControls, /localStorage\.setItem\('bs_dark'/);
 });
 
 test('exercise feedback vibrates briefly only when the browser supports the API', () => {

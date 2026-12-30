@@ -571,6 +571,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./network-status-view.js"></script>
     <script src="./ui-visibility-controls.js"></script>
     <script src="./unit-sheet-lifecycle.js"></script>
+    <script src="./course-progress-view.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -1035,29 +1036,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 }
             },
             updateUI() {
-                document.getElementById('totalExpBadge').innerText = `${this.xp} XP`;
-                const a1 = CourseData.levels.find(level => level.id === 'A1');
-                const total = a1 ? a1.units.length : 0;
-                const completed = a1 ? a1.units.filter(unit => this.completedUnits.includes(unit.id)).length : 0;
-                const percent = total ? Math.round(completed / total * 100) : 0;
-                const fill = document.getElementById('courseProgressFill');
-                const label = document.getElementById('courseProgressText');
-                const bar = fill && fill.parentElement;
-                if (fill) fill.style.width = percent + '%';
-                if (label) label.textContent = `${percent}% · ${completed}/${total} unidades`;
-                if (bar) bar.setAttribute('aria-valuenow', String(percent));
-
-                const a2 = CourseData.levels.find(level => level.id === 'A2');
-                const a2Total = a2 ? a2.units.length : 0;
-                const a2Completed = a2 ? a2.units.filter(unit => this.completedUnits.includes(unit.id)).length : 0;
-                const a2Percent = a2Total ? Math.round(a2Completed / a2Total * 100) : 0;
-                const a2Fill = document.getElementById('a2CourseProgressFill');
-                const a2Label = document.getElementById('a2CourseProgressText');
-                const a2Bar = a2Fill && a2Fill.parentElement;
-                if (a2Fill) a2Fill.style.width = a2Percent + '%';
-                if (a2Label) a2Label.textContent = a2Percent + '% · ' + a2Completed + '/' + a2Total + ' unidades';
-                if (a2Bar) a2Bar.setAttribute('aria-valuenow', String(a2Percent));
-
+                window.CourseProgressView.render(document, CourseData.levels, this.completedUnits, this.xp);
                 this.updateStudyDashboard();
             },
             async selectLearningLevel(levelId) {

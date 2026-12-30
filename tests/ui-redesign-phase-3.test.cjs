@@ -8,6 +8,7 @@ const { test } = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const lessonEngine = fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
+const visibilityControls = fs.readFileSync(path.join(root, 'src', 'ui-visibility-controls.ts'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('all buttons have at least 48px touch height and a press-down border treatment', () => {
@@ -35,7 +36,7 @@ test('light and dark themes use the same requested red accent', () => {
     assert.match(css, /--brand-red:\s*#c92a40/);
     assert.doesNotMatch(css, /--accent:#ff5a6e|#e8384f/);
     assert.match(html, /toggleTheme\(\)/);
-    assert.match(html, /localStorage\.setItem\('bs_dark'/);
+    assert.match(visibilityControls, /localStorage\.setItem\('bs_dark'/);
 });
 
 test('exercise feedback vibrates briefly only when the browser supports the API', () => {

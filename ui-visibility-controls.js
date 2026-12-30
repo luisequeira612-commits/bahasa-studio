@@ -9,7 +9,6 @@
             root.localStorage.setItem('bs_dark', doc.body.classList.contains('dark-mode') ? '1' : '0');
         }
         catch (_error) {
-            // Theme switching remains available when storage is blocked.
         }
     }
     function toggleUnitGrammar(documentRef) {

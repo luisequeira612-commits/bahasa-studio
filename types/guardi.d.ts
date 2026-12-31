@@ -1337,7 +1337,7 @@ interface LearningLevelSelectionApi {
 }
 interface Window { LearningLevelSelection: Readonly<LearningLevelSelectionApi>; }
 
-interface BackupImportActionsApi {
+interface GuardiBackupImportActionsApi {
     importProgress(input: {
         event: Event;
         validateBackup(parsed: unknown): GuardiValidatedBackup;
@@ -1349,4 +1349,4 @@ interface BackupImportActionsApi {
         reload(): void;
     }): void;
 }
-interface Window { BackupImportActions: Readonly<BackupImportActionsApi>; }
+interface Window { BackupImportActions: Readonly<GuardiBackupImportActionsApi>; }

@@ -1350,3 +1350,28 @@ interface GuardiBackupImportActionsApi {
     }): void;
 }
 interface Window { BackupImportActions: Readonly<GuardiBackupImportActionsApi>; }
+
+interface GuardiBackupExportActionsApi {
+    exportProgress(input: {
+        getState(): {
+            language: string;
+            xp: number;
+            completedUnits: readonly string[];
+            completedLessons: readonly string[];
+            studyActivity: unknown;
+            exportedAt: string;
+        };
+        getSrs(): Promise<readonly unknown[]>;
+        createBackupPayload(input: {
+            language: string;
+            xp: number;
+            completedUnits: readonly string[];
+            completedLessons: readonly string[];
+            studyActivity: unknown;
+            srs: readonly unknown[];
+            exportedAt: string;
+        }): unknown;
+        download(payload: unknown): void;
+    }): Promise<void>;
+}
+interface Window { BackupExportActions: Readonly<GuardiBackupExportActionsApi>; }

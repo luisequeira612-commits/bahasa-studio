@@ -1,5 +1,5 @@
-type UnitCompletionLevel = Readonly<{ id: string; units: readonly UnitCompletionUnit[] }>;
-type UnitCompletionUnit = Readonly<{ id: string }>;
+type UnitCompletionLevel = Readonly<{ id: string; units: readonly UnitCompletionUnit[]; totalUnits?: number; [key: string]: unknown }>;
+type UnitCompletionUnit = Readonly<{ id: string; title: string; [key: string]: unknown }>;
 type UnitCompletionProgress = Readonly<{ completed: boolean }>;
 type UnitCompletionMatch = Readonly<{ level: Readonly<{ id: string }> }> | null;
 type UnitCompletionActionsApi = Readonly<{

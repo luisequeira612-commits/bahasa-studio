@@ -572,6 +572,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./ui-visibility-controls.js"></script>
     <script src="./unit-sheet-lifecycle.js"></script>
     <script src="./course-progress-view.js"></script>
+    <script src="./study-dashboard-coordinator.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -988,31 +989,13 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
             updateStudyDashboard() {
                 if (typeof StudyActivity === 'undefined' || !this.studyActivity) return;
-                this.studyActivity = StudyActivity.normalize(this.studyActivity, new Date());
-                this.renderStudyHistory();
-                const streak = StudyActivity.currentStreak(this.studyActivity, new Date());
-                const goal = this.studyActivity.dailyGoal;
-                const earned = this.studyActivity.todayXp;
-                const percent = goal > 0 ? Math.min(100, Math.round(earned / goal * 100)) : 0;
-                const skillLabels = StudyDashboardModel.buildSkillLabels(this.studyActivity.skillStats || {});
-                if (typeof window.StudyDashboardView !== 'undefined') {
-                    window.StudyDashboardView.render({
-                        streakLabel: streak + (streak === 1 ? ' día' : ' días'),
-                        recordLabel: 'Récord: ' + this.studyActivity.longestStreak +
-                            (this.studyActivity.longestStreak === 1 ? ' día' : ' días'),
-                        goal,
-                        earned,
-                        percent,
-                        goalStatus: earned >= goal ? '¡Objetivo diario cumplido!' :
-                            'Te faltan ' + (goal - earned) + ' XP para alcanzar tu objetivo.',
-                        lessonsLabel: this.studyActivity.todayLessons +
-                            (this.studyActivity.todayLessons === 1 ? ' lección hoy' : ' lecciones hoy'),
-                        reviewsLabel: this.studyActivity.todayReviews +
-                            (this.studyActivity.todayReviews === 1 ? ' tarjeta repasada hoy' : ' tarjetas repasadas hoy'),
-                        skills: skillLabels
-                    });
-                }
-                this.applyTopbarChipLabels();
+                this.studyActivity = window.StudyDashboardCoordinator.render(this.studyActivity, new Date(), {
+                    activityApi: StudyActivity,
+                    skillModel: StudyDashboardModel,
+                    dashboardView: typeof window.StudyDashboardView !== 'undefined' ? window.StudyDashboardView : null,
+                    renderHistory: () => this.renderStudyHistory(),
+                    applyTopbarChipLabels: () => this.applyTopbarChipLabels()
+                });
             },
             async markUnitCompleted(unitId) {
                 if (!this.completedUnits.includes(unitId)) {

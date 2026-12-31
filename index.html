@@ -575,6 +575,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./study-dashboard-coordinator.js"></script>
     <script src="./study-activity-actions.js"></script>
     <script src="./unit-completion-actions.js"></script>
+    <script src="./learning-level-selection.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -1025,51 +1026,21 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.updateStudyDashboard();
             },
             async selectLearningLevel(levelId) {
-                const levelIndex = CourseData.levels.findIndex(level => level.id === levelId);
-                if (levelIndex < 0 || (levelId === 'A2' && !A2_RELEASE_ENABLED)) return false;
-                const level = CourseData.levels[levelIndex];
-                const units = Array.isArray(level.units) ? level.units : [];
-                if (!units.length) {
-                    const requestId = ++this.learningLevelLoadRequest;
-                    const status = document.getElementById('learningLevelSheetStatus');
-                    if (status) status.textContent = 'Cargando el nivel ' + levelId + '…';
-                    try {
-                        let pending = this.learningLevelLoads.get(levelId);
-                        if (!pending) {
-                            pending = CurriculumLoader.load(LanguageManager.getActiveLanguage(), levelId);
-                            this.learningLevelLoads.set(levelId, pending);
-                            this.renderLearningLevelSheet();
-                        }
-                        const curriculum = await pending;
-                        if (!curriculum || !Array.isArray(curriculum.units) || !curriculum.units.length) {
-                            throw new Error('El nivel no contiene unidades disponibles.');
-                        }
-                        CourseData.levels[levelIndex] = curriculum;
-                        this.learningLevelLoads.delete(levelId);
-                        if (requestId !== this.learningLevelLoadRequest) return false;
-                        if (status) status.textContent = '';
-                    } catch (error) {
-                        this.learningLevelLoads.delete(levelId);
-                        if (requestId === this.learningLevelLoadRequest && status) {
-                            status.textContent = error && error.message
-                                ? error.message + ' Puedes intentarlo de nuevo.'
-                                : 'No se pudo cargar el nivel. Puedes intentarlo de nuevo.';
-                            this.renderLearningLevelSheet();
-                        }
-                        return false;
-                    }
-                    if (requestId !== this.learningLevelLoadRequest) return false;
-                } else {
-                    // A new immediate selection invalidates any older pending request.
-                    this.learningLevelLoadRequest += 1;
-                    const status = document.getElementById('learningLevelSheetStatus');
-                    if (status) status.textContent = '';
-                }
-                this.selectedLearningLevel = levelId;
-                this.closeLearningActionSheet('learningLevelSheetOverlay');
-                this.renderCourseRoute();
-                this.scrollToCurrentUnit(false);
-                return true;
+                return window.LearningLevelSelection.select({
+                    levels: [...CourseData.levels], levelId, a2ReleaseEnabled: A2_RELEASE_ENABLED,
+                    loads: this.learningLevelLoads,
+                    getRequestId: () => this.learningLevelLoadRequest,
+                    setRequestId: value => { this.learningLevelLoadRequest = value; },
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    loadCurriculum: (language, id) => CurriculumLoader.load(language, id),
+                    setLoadedLevel: (index, curriculum) => { CourseData.levels[index] = curriculum; },
+                    getStatusElement: () => document.getElementById('learningLevelSheetStatus'),
+                    renderSheet: () => this.renderLearningLevelSheet(),
+                    setSelectedLevel: id => { this.selectedLearningLevel = id; },
+                    closeSheet: () => this.closeLearningActionSheet('learningLevelSheetOverlay'),
+                    renderRoute: () => this.renderCourseRoute(),
+                    scrollToCurrentUnit: () => this.scrollToCurrentUnit(false)
+                });
             },
             getVisibleLearningUnits(level) {
                 return CourseLevelPolicy.getVisibleLearningUnits(level);

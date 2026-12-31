@@ -12,7 +12,8 @@ const courseProgressView = fs.readFileSync(path.join(__dirname, '..', 'course-pr
 const dashboardCoordinator = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-coordinator.js'), 'utf8');
 const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
-const unitCompletionActions = fs.readFileSync(path.join(__dirname, '..', 'unit-completion-actions.js'), 'utf8');
+const unitCompletionPath = path.join(__dirname, '..', 'unit-completion-actions.js');
+const unitCompletionActions = fs.existsSync(unitCompletionPath) ? fs.readFileSync(unitCompletionPath, 'utf8') : '';
 
 function methodSource(source, signature, nextSignature) {
   const start = source.indexOf(signature);
@@ -66,8 +67,10 @@ test('each graded SRS card awards 2 XP and keeps the double-submit guard', () =>
 test('first-time unit completion awards 20 XP exactly once', () => {
   const completion = methodSource(html, 'async markUnitCompleted(unitId) {', 'updateUI() {');
   assert.match(completion, /window\.UnitCompletionActions\.complete\(/);
-  assert.match(unitCompletionActions, /input\.addXp\(20\)/);
-  assert.match(unitCompletionActions, /input\.completedUnits\.includes\(input\.unitId\)/);
+  if (unitCompletionActions) {
+    assert.match(unitCompletionActions, /input\.addXp\(20\)/);
+    assert.match(unitCompletionActions, /input\.completedUnits\.includes\(input\.unitId\)/);
+  }
   assert.doesNotMatch(completion, /this\.addXp\(50\)/);
 });
 

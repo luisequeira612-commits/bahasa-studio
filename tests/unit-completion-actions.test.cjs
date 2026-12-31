@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const test = require('node:test');
 function load() { const sandbox = { window: {}, Object }; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'unit-completion-actions.js'), 'utf8'), sandbox); return sandbox.window.UnitCompletionActions; }
 function fixture(overrides = {}) {
-    const calls = [], completedUnits = [], levels = [{ id: 'A1', units: [{ id: 'u1' }, { id: 'u2' }] }];
+    const calls = [], completedUnits = overrides.completedUnits || [], levels = overrides.levels || [{ id: 'A1', units: [{ id: 'u1' }] }];
     const input = { unitId: 'u1', completedUnits, levels, selectedLevelId: 'A1', persist: async ids => calls.push(['persist', [...ids]]),
         findCourseUnit: id => ({ level: { id: id === 'u1' ? 'A1' : 'B2' } }), clearSkipId: (...args) => calls.push(['clear-skip', ...args]),
         addXp: amount => calls.push(['xp', amount]), isUnitUnlocked: () => true,
@@ -27,7 +27,7 @@ test('does not repeat side effects for an already completed unit', async () => {
 test('does not auto-switch B2 or a level with an unlocked incomplete unit', async () => {
     const b2 = fixture({ selectedLevelId: 'B2', levels: [{ id: 'B2', units: [{ id: 'u1' }] }] }); await load().complete(b2.input);
     assert.equal(b2.calls.some(call => call[0] === 'select-level'), false);
-    const remaining = fixture({ getUnitProgressState: () => ({ completed: false }) }); await load().complete(remaining.input);
+    const remaining = fixture({ levels: [{ id: 'A1', units: [{ id: 'u1' }, { id: 'u2' }] }], getUnitProgressState: () => ({ completed: false }) }); await load().complete(remaining.input);
     assert.equal(remaining.calls.some(call => call[0] === 'select-level'), false);
 });
 test('stops before rewards and rendering when persistence fails', async () => {

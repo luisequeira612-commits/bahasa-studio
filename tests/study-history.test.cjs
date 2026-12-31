@@ -8,6 +8,7 @@ const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'study-history.js'), 'utf8');
 const recordsSource = fs.readFileSync(path.join(__dirname, '..', 'study-history-records.js'), 'utf8');
+const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
 const supported = new Set(['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
 
 function createHistory(initial = {}, initialLanguage = 'pt-BR') {

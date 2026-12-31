@@ -1,17 +1,3 @@
-type BackupImportActionsApi = GuardiBackupImportActionsApi;
-/* API contract is shared from types/guardi.d.ts. */
-/* type BackupImportActionsApi = Readonly<{
-    importProgress(input: {
-        event: Event;
-        validateBackup(parsed: unknown): GuardiValidatedBackup;
-        confirmRestore(): boolean;
-        replaceBackupData(backup: GuardiValidatedBackup): Promise<unknown>;
-        setActiveLanguage(language: string): Promise<unknown>;
-        applyBackup(backup: GuardiValidatedBackup): void;
-        alert(message: string): void;
-        reload(): void;
-    }): void;
-}>; */
 type BackupImportActionsRoot = typeof globalThis & { BackupImportActions?: BackupImportActionsApi };
 
 (function (root: BackupImportActionsRoot) {

@@ -336,6 +336,7 @@ jobs:
             audio-engine.js
             audio-text-hash.js
             audio-voice-utils.js
+            curriculum-access.js
             pronunciation-text-utils.js
             pronunciation-engine.js
             writing-practice.js

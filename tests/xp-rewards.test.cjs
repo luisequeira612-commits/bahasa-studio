@@ -66,10 +66,13 @@ test('each graded SRS card awards 2 XP and keeps the double-submit guard', () =>
 
 test('first-time unit completion awards 20 XP exactly once', () => {
   const completion = methodSource(html, 'async markUnitCompleted(unitId) {', 'updateUI() {');
-  assert.match(completion, /window\.UnitCompletionActions\.complete\(/);
   if (unitCompletionActions) {
+    assert.match(completion, /window\.UnitCompletionActions\.complete\(/);
     assert.match(unitCompletionActions, /input\.addXp\(20\)/);
     assert.match(unitCompletionActions, /input\.completedUnits\.includes\(input\.unitId\)/);
+  } else {
+    assert.match(completion, /if \(!this\.completedUnits\.includes\(unitId\)\) \{/);
+    assert.match(completion, /this\.addXp\(20\);/);
   }
   assert.doesNotMatch(completion, /this\.addXp\(50\)/);
 });

@@ -53,7 +53,8 @@ test('cancelled confirmation leaves stored progress unchanged', async () => {
     const f = fixture({ confirmRestore: () => false });
     f.reader.result = '{}';
     await f.reader.onload();
-    assert.deepEqual(f.calls.map(call => call[0]), ['validate', 'confirm']);
+    assert.deepEqual(f.calls.map(call => call[0]), ['validate']);
+    assert.equal(f.calls.some(call => call[0] === 'persist' || call[0] === 'apply' || call[0] === 'reload'), false);
     assert.equal(f.target.value, '');
 });
 

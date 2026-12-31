@@ -1385,3 +1385,20 @@ interface GuardiResetDataActionsApi {
     }): void;
 }
 interface Window { ResetDataActions: Readonly<GuardiResetDataActionsApi>; }
+
+interface GuardiUnitJumpActionsApi {
+    confirmUnitJump(input: {
+        unitId: string | null;
+        findCourseUnit(unitId: string): { level: { id: string }; unit: { id: string; title: string } } | null;
+        a2ReleaseEnabled: boolean;
+        showNotice(message: string): void;
+        confirm(message: string): boolean;
+        saveSkipId(unitId: string): void;
+        setSelectedLevel(levelId: string): void;
+        switchToRoute(): void;
+        renderCourseRoute(): void;
+        findReturnTrigger(unitId: string): unknown;
+        openUnitSheet(unitId: string, returnTrigger: unknown): void;
+    }): void;
+}
+interface Window { UnitJumpActions: Readonly<GuardiUnitJumpActionsApi>; }

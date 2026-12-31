@@ -1319,3 +1319,20 @@ interface LearningToolPanelViewApi {
 interface Window {
     LearningToolPanelView: Readonly<LearningToolPanelViewApi>;
 }
+
+
+interface LearningLevelSelectionLevel { id: string; units?: readonly unknown[]; [key: string]: unknown; }
+interface LearningLevelSelectionCurriculum extends LearningLevelSelectionLevel { units: readonly unknown[]; }
+interface LearningLevelSelectionApi {
+    select(input: {
+        levels: LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
+        loads: Map<string, Promise<LearningLevelSelectionCurriculum>>;
+        getRequestId(): number; setRequestId(value: number): void;
+        getActiveLanguage(): string;
+        loadCurriculum(language: string, levelId: string): Promise<LearningLevelSelectionCurriculum>;
+        setLoadedLevel(index: number, curriculum: LearningLevelSelectionCurriculum): void;
+        getStatusElement(): HTMLElement | null; renderSheet(): void; setSelectedLevel(levelId: string): void;
+        closeSheet(): void; renderRoute(): void; scrollToCurrentUnit(): void;
+    }): Promise<boolean>;
+}
+interface Window { LearningLevelSelection: Readonly<LearningLevelSelectionApi>; }

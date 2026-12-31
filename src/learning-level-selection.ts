@@ -1,6 +1,3 @@
-type LearningLevelSelectionLevel = { id: string; units?: readonly unknown[]; [key: string]: unknown };
-type LearningLevelSelectionCurriculum = LearningLevelSelectionLevel & { units: readonly unknown[] };
-type LearningLevelSelectionApi = Readonly<{
     select(input: {
         levels: LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
         loads: Map<string, Promise<LearningLevelSelectionCurriculum>>;

@@ -79,7 +79,7 @@ test('App keeps exportProgress as the browser download facade over the TypeScrip
     const actions = fs.readFileSync(path.join(root, 'backup-export-actions.js'), 'utf8');
     assert.match(actions, /await input\.getSrs\(\)/);
     assert.match(actions, /input\.download\(payload\)/);
-    assert.match(html, /srs: await DB\.getAll\('srs'\)/);
+    assert.match(html, /getSrs: \(\) => DB\.getAll\('srs'\)/);
     assert.match(html, /exportedAt: new Date\(\)\.toISOString\(\)/);
     assert.match(html, /JSON\.stringify\(data, null, 2\)/);
     assert.match(html, /a\.download = `guardi-backup\.json`/);

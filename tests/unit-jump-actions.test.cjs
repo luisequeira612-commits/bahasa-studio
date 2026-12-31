@@ -46,8 +46,8 @@ test('valid jump confirms, persists local skip, navigates and opens the selected
 test('missing selection, B2 and unreleased A2 are blocked with their existing notices', () => {
     for (const [overrides, expected] of [
         [{ unitId: null }, 'Selecciona una unidad primero.'],
-        [{ findCourseUnit: () => ({ level: { id: 'B2' }, unit: { id: 'b2_u1', title: 'B2' } }) }, 'No se puede saltar a las unidades de B2 desde este selector.'],
-        [{ findCourseUnit: () => ({ level: { id: 'A2' }, unit: { id: 'a2_u1', title: 'A2' } }), a2ReleaseEnabled: false }, 'Este nivel todavía no está abierto.']
+        [{ unitId: 'a1_u3', findCourseUnit: () => ({ level: { id: 'B2' }, unit: { id: 'b2_u1', title: 'B2' } }) }, 'No se puede saltar a las unidades de B2 desde este selector.'],
+        [{ unitId: 'a1_u3', findCourseUnit: () => ({ level: { id: 'A2' }, unit: { id: 'a2_u1', title: 'A2' } }), a2ReleaseEnabled: false }, 'Este nivel todavía no está abierto.']
     ]) {
         const f = fixture(overrides);
         f.actions.confirmUnitJump(f.input);

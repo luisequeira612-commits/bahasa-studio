@@ -81,6 +81,6 @@ test('App keeps exportProgress as the browser download facade over the TypeScrip
     assert.match(actions, /input\.download\(payload\)/);
     assert.match(html, /getSrs: \(\) => DB\.getAll\('srs'\)/);
     assert.match(html, /exportedAt: new Date\(\)\.toISOString\(\)/);
-    assert.match(html, /JSON\.stringify\(data, null, 2\)/);
-    assert.match(html, /a\.download = `guardi-backup\.json`/);
+    assert.match(html, /JSON\.stringify\(payload, null, 2\)/);
+    assert.match(html, /anchor\.download = 'guardi-backup\.json'/);
 });

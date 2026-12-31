@@ -36,5 +36,5 @@ test('stops before rewards and rendering when persistence fails', async () => {
 });
 test('public API is frozen and App delegates completion to the extracted module', () => {
     assert.equal(Object.isFrozen(load()), true); const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    assert.match(html, /window\\.UnitCompletionActions\\.complete\\(/);
+    assert.match(html, /window\.UnitCompletionActions\.complete\\(/);
 });

@@ -277,6 +277,7 @@ jobs:
             backup-validation.js
             backup-import-actions.js
             backup-export.js
+            backup-export-actions.js
             guided-writing-checklist.js
             html-escape.js
             storage-persistence-view.js

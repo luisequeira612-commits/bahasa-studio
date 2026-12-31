@@ -558,6 +558,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./backup-validation.js"></script>
     <script src="./backup-import-actions.js"></script>
     <script src="./backup-export.js"></script>
+    <script src="./backup-export-actions.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
@@ -1418,20 +1419,25 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return HtmlEscape.escapeHtml(str);
             },
             async exportProgress() {
-                const data = window.BackupExport.createBackupPayload({
-                    language: LanguageManager.getActiveLanguage(),
-                    xp: this.xp,
-                    completedUnits: this.completedUnits,
-                    completedLessons: this.completedLessons,
-                    studyActivity: this.studyActivity,
-                    srs: await DB.getAll('srs'),
-                    exportedAt: new Date().toISOString()
+                return window.BackupExportActions.exportProgress({
+                    getState: () => ({
+                        language: LanguageManager.getActiveLanguage(),
+                        xp: this.xp,
+                        completedUnits: this.completedUnits,
+                        completedLessons: this.completedLessons,
+                        studyActivity: this.studyActivity,
+                        exportedAt: new Date().toISOString()
+                    }),
+                    getSrs: () => DB.getAll('srs'),
+                    createBackupPayload: input => window.BackupExport.createBackupPayload(input),
+                    download: payload => {
+                        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        const anchor = document.createElement('a');
+                        anchor.href = URL.createObjectURL(blob);
+                        anchor.download = 'guardi-backup.json';
+                        anchor.click();
+                    }
                 });
-                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = `guardi-backup.json`;
-                a.click();
             },
             validateBackup(parsed) {
                 return window.BackupValidation.validateBackup(parsed, {

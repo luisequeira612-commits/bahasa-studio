@@ -137,6 +137,8 @@ jobs:
         run: node --test tests/study-activity-actions.test.cjs
       - name: Run unit completion action tests
         run: node --test tests/unit-completion-actions.test.cjs
+      - name: Run learning level selection tests
+        run: node --test tests/learning-level-selection.test.cjs
       - name: Run study activity record utility tests
         run: node --test tests/study-activity-records.test.cjs
       - name: Run study activity unit tests
@@ -299,6 +301,7 @@ jobs:
             study-dashboard-coordinator.js
             study-activity-actions.js
             unit-completion-actions.js
+            learning-level-selection.js
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js

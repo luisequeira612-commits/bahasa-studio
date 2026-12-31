@@ -1,0 +1,299 @@
+[
+  {
+    "id": "mc-correct",
+    "exercise": {
+      "type": "mc",
+      "answer": 1
+    },
+    "response": 1,
+    "expected": "correct"
+  },
+  {
+    "id": "mc-wrong",
+    "exercise": {
+      "type": "mc",
+      "answer": 1
+    },
+    "response": 0,
+    "expected": "incorrect"
+  },
+  {
+    "id": "order-correct",
+    "exercise": {
+      "type": "order",
+      "correctOrder": [
+        "Ich",
+        "bin",
+        "hier"
+      ]
+    },
+    "response": [
+      "Ich",
+      "bin",
+      "hier"
+    ],
+    "expected": "correct"
+  },
+  {
+    "id": "case-and-space",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "  GUTEN   MORGEN ",
+    "expected": "correct"
+  },
+  {
+    "id": "accent-insensitive",
+    "exercise": {
+      "type": "fill",
+      "answer": "Hallo"
+    },
+    "response": "HÁLLO!",
+    "expected": "correct"
+  },
+  {
+    "id": "apostrophe",
+    "exercise": {
+      "type": "fill",
+      "answer": "dont stop"
+    },
+    "response": "don't stop",
+    "expected": "correct"
+  },
+  {
+    "id": "approved-object",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hi",
+          "status": "approved"
+        }
+      ]
+    },
+    "response": "hi",
+    "expected": "correct"
+  },
+  {
+    "id": "missing-status-approved",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey"
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "rejected-alternative",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "wrong",
+          "status": "rejected"
+        }
+      ]
+    },
+    "response": "wrong",
+    "expected": "incorrect"
+  },
+  {
+    "id": "optional-word",
+    "exercise": {
+      "type": "fill",
+      "answer": "I like the apple",
+      "optionalWords": [
+        "the"
+      ]
+    },
+    "response": "I like apple",
+    "expected": "correct"
+  },
+  {
+    "id": "typo-deletion",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "Guten Morgn",
+    "expected": "typo"
+  },
+  {
+    "id": "typo-substitution",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "Guten Morgem",
+    "expected": "typo"
+  },
+  {
+    "id": "typo-insertion",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "Guten Morgenn",
+    "expected": "typo"
+  },
+  {
+    "id": "transposition-not-typo",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "Guten Mrogen",
+    "expected": "incorrect"
+  },
+  {
+    "id": "two-word-errors",
+    "exercise": {
+      "type": "fill",
+      "answer": "Guten Morgen"
+    },
+    "response": "Gutan Morgern",
+    "expected": "incorrect"
+  },
+  {
+    "id": "target-spanish",
+    "exercise": {
+      "type": "translate_target_es",
+      "answer": "Buenos días"
+    },
+    "response": "BUENOS DIAS",
+    "expected": "correct"
+  },
+  {
+    "id": "guided-writing-unsupported",
+    "exercise": {
+      "type": "write",
+      "modelAnswer": "Hello"
+    },
+    "response": "Hello",
+    "expected": "unsupported"
+  },
+  {
+    "id": "listening-unsupported",
+    "exercise": {
+      "type": "listen",
+      "answer": "Hello"
+    },
+    "response": "Hello",
+    "expected": "unsupported"
+  },
+  {
+    "id": "empty-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": ""
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "null-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": null
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "false-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": false
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "zero-status",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": 0
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "correct"
+  },
+  {
+    "id": "numeric-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": 1
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
+  },
+  {
+    "id": "truthy-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": true
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
+  },
+  {
+    "id": "object-status-rejected",
+    "exercise": {
+      "type": "fill",
+      "answer": "hello",
+      "acceptedAnswers": [
+        {
+          "text": "hey",
+          "status": {
+            "reviewed": true
+          }
+        }
+      ]
+    },
+    "response": "hey",
+    "expected": "incorrect"
+  }
+]

@@ -91,17 +91,19 @@ test('App loads an unloaded level before changing the selected route and ignores
     assert.ok(selectionStart >= 0 && selectionEnd > selectionStart,
         'level selection must be an asynchronous App method');
     const selection = indexSource.slice(selectionStart, selectionEnd);
-    assert.match(selection, /CurriculumLoader\.load\(LanguageManager\.getActiveLanguage\(\), levelId\)/,
-        'an unloaded level must use the shared curriculum loader');
-    assert.match(selection, /learningLevelLoadRequest/,
-        'selection requests must be versioned to reject stale responses');
-    assert.match(selection, /requestId !== this\.learningLevelLoadRequest/,
-        'a stale load must not replace the current selection');
-    assert.match(selection, /this\.learningLevelLoads\.set\(levelId, pending\);\s*this\.renderLearningLevelSheet\(\);/,
-        'the selector must immediately disable the row and expose its loading state');
-    assert.ok(selection.indexOf('await pending') < selection.indexOf('this.selectedLearningLevel = levelId'),
+    assert.match(selection, /window\.LearningLevelSelection\.select\(/,
+        'App must delegate level selection to the extracted TypeScript module');
+    assert.match(selection, /loadCurriculum:\s*\(language, id\) => CurriculumLoader\.load\(language, id\)/,
+        'the extracted selector must receive the shared curriculum loader');
+    assert.match(selection, /getRequestId:.*learningLevelLoadRequest/s,
+        'App must expose request version state to the extracted selector');
+
+    const moduleSource = fs.readFileSync(path.join(__dirname, '..', 'learning-level-selection.js'), 'utf8');
+    assert.match(moduleSource, /requestId !== input\.getRequestId\(\)/,
+        'the extracted selector must reject stale curriculum responses');
+    assert.ok(moduleSource.indexOf('await pending') < moduleSource.indexOf('input.setSelectedLevel(input.levelId)'),
         'the selected level changes only after its curriculum is available');
-    assert.match(selection, /Puedes intentarlo de nuevo/,
+    assert.match(moduleSource, /Puedes intentarlo de nuevo/,
         'load failures must offer a recoverable retry');
     assert.match(indexSource, /id="learningLevelSheetStatus" role="status" aria-live="polite"/,
         'loading and error feedback must be announced accessibly');

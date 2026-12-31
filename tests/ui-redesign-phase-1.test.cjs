@@ -115,7 +115,11 @@ test('unit bottom sheet includes title, description, lesson progress, lesson CTA
 
 test('emergency jump requires confirmation and stores only a local skip identifier', () => {
     assert.match(html, /id="emergencyUnitJump"/);
-    assert.match(html, /window\.confirm\('¿Saltar a '/);
+    assert.match(html, /window\.UnitJumpActions\.confirmUnitJump\(\{/);
+    assert.match(html, /confirm: message => window\.confirm\(message\)/);
+    const jumpActions = fs.readFileSync(path.join(root, 'unit-jump-actions.js'), 'utf8');
+    assert.match(jumpActions, /input\.confirm\('¿Saltar a '/);
+    assert.match(jumpActions, /input\.saveSkipId\(found\.unit\.id\)/);
     assert.match(html, /localStorage\.setItem\('bahasaStudioUnitSkipId'/);
     assert.match(html, /localStorage\.getItem\('bahasaStudioUnitSkipId'/);
     assert.doesNotMatch(html, /putSetting\('unitSkip|DB\.set\('settings', 'unitSkip/);

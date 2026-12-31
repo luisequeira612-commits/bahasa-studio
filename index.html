@@ -1027,7 +1027,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
             async selectLearningLevel(levelId) {
                 return window.LearningLevelSelection.select({
-                    levels: CourseData.levels, levelId, a2ReleaseEnabled: A2_RELEASE_ENABLED,
+                    levels: [...CourseData.levels], levelId, a2ReleaseEnabled: A2_RELEASE_ENABLED,
                     loads: this.learningLevelLoads,
                     getRequestId: () => this.learningLevelLoadRequest,
                     setRequestId: value => { this.learningLevelLoadRequest = value; },

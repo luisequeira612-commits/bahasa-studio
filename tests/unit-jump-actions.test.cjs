@@ -51,8 +51,7 @@ test('missing selection, B2 and unreleased A2 are blocked with their existing no
     ]) {
         const f = fixture(overrides);
         f.actions.confirmUnitJump(f.input);
-        const expectedCalls = overrides.findCourseUnit ? ['notice'] : ['notice'];
-        assert.deepEqual(f.calls.map(call => call[0]), expectedCalls);
+        assert.deepEqual(f.calls.map(call => call[0]), ['notice']);
         assert.equal(f.calls.at(-1)[1], expected);
     }
 });

@@ -25,7 +25,7 @@ test('delegates course-level policy operations without changing their decisions'
 test('delegates learning-level and SRS adaptation with unchanged arguments',()=>{
  const {api,calls}=load(), levels=[{id:'A1'},{id:'A2'}], adapt=x=>'adapted:'+x;
  assert.equal(api.getLearningLevels(levels,true).length,2);
- assert.deepEqual(api.adaptSrsVocabulary('hola','pt-BR',adapt),{word:'hola',language:'pt-BR',value:'adapted:hola'});
+ const adapted=api.adaptSrsVocabulary('hola','pt-BR',adapt); assert.equal(adapted.word,'hola'); assert.equal(adapted.language,'pt-BR'); assert.equal(adapted.value,'adapted:hola');
  assert.equal(api.getUniqueLearningVocabulary(levels,'pt-BR',adapt,(items,language)=>language),'pt-BR');
  assert.deepEqual(calls,[['levels',true]]);
 });

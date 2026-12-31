@@ -556,6 +556,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
     <script src="./backup-validation.js"></script>
+    <script src="./backup-import-actions.js"></script>
     <script src="./backup-export.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
     <script src="./srs-review-prioritization.js"></script>
@@ -1441,30 +1442,21 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             importProgress(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = async (evt) => {
-                    try {
-                        if (file.size > 5 * 1024 * 1024) throw new Error('La copia supera el límite de 5 MB.');
-                        const backup = this.validateBackup(JSON.parse(evt.target.result));
-                        if (!confirm('¿Deseas restaurar esta copia de seguridad? Se reemplazará el progreso actual.')) return;
-                        await DB.replaceBackupData(backup);
-                        await LanguageManager.setActiveLanguage(backup.language, { persist: false });
+                return window.BackupImportActions.importProgress({
+                    event: e,
+                    validateBackup: parsed => this.validateBackup(parsed),
+                    confirmRestore: () => confirm('¿Deseas restaurar esta copia de seguridad? Se reemplazará el progreso actual.'),
+                    replaceBackupData: backup => DB.replaceBackupData(backup),
+                    setActiveLanguage: language => LanguageManager.setActiveLanguage(language, { persist: false }),
+                    applyBackup: backup => {
                         this.xp = backup.xp;
                         this.completedUnits = backup.completedUnits;
                         this.completedLessons = backup.completedLessons || [];
                         this.studyActivity = backup.studyActivity;
-                        alert('Progreso restaurado con éxito.');
-                        location.reload();
-                    } catch (err) {
-                        alert('Error: la copia no es válida o no se pudo restaurar. ' + (err && err.message ? err.message : ''));
-                    } finally {
-                        e.target.value = '';
-                    }
-                };
-                reader.onerror = () => { alert('No se pudo leer el archivo de respaldo.'); e.target.value = ''; };
-                reader.readAsText(file);
+                    },
+                    alert: message => alert(message),
+                    reload: () => location.reload()
+                });
             },
             async resetAllData() {
                 if (confirm("¿Confirmas que deseas borrar todos los datos guardados en este dispositivo?")) {

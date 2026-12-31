@@ -133,6 +133,8 @@ jobs:
         run: node --test tests/course-progress-view.test.cjs
       - name: Run study dashboard coordinator tests
         run: node --test tests/study-dashboard-coordinator.test.cjs
+      - name: Run study activity action tests
+        run: node --test tests/study-activity-actions.test.cjs
       - name: Run study activity record utility tests
         run: node --test tests/study-activity-records.test.cjs
       - name: Run study activity unit tests
@@ -293,6 +295,7 @@ jobs:
             unit-sheet-lifecycle.js
             course-progress-view.js
             study-dashboard-coordinator.js
+            study-activity-actions.js
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js

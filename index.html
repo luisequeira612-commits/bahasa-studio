@@ -573,6 +573,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./unit-sheet-lifecycle.js"></script>
     <script src="./course-progress-view.js"></script>
     <script src="./study-dashboard-coordinator.js"></script>
+    <script src="./study-activity-actions.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -904,22 +905,28 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.updateUI();
             },
             recordStudyActivity(kind, amount = 0) {
-                this.studyActivity = StudyActivity.record(this.studyActivity, kind, amount, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.record(kind, amount, new Date());
+                this.studyActivity = window.StudyActivityActions.record(
+                    this.studyActivity, kind, amount, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
             recordSkillActivity(skill, isCorrect) {
                 if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = StudyActivity.recordSkill(this.studyActivity, skill, isCorrect, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.recordSkill(skill, isCorrect, new Date());
+                this.studyActivity = window.StudyActivityActions.recordSkill(
+                    this.studyActivity, skill, isCorrect, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
             recordSkillSession(skill) {
                 if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = StudyActivity.recordSkillSession(this.studyActivity, skill, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.recordSession(skill, new Date());
+                this.studyActivity = window.StudyActivityActions.recordSession(
+                    this.studyActivity, skill, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
@@ -975,7 +982,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
             setDailyGoal(goal) {
                 try {
-                    this.studyActivity = StudyActivity.setGoal(this.studyActivity, Number(goal), new Date());
+                    this.studyActivity = window.StudyActivityActions.setGoal(this.studyActivity, Number(goal), new Date(), StudyActivity);
                     this.updateStudyDashboard();
                     DB.set('settings', 'studyActivity', this.studyActivity).catch(err => console.error('No se pudo guardar el objetivo diario:', err));
                 } catch (error) {

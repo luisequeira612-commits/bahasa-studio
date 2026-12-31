@@ -8,6 +8,7 @@ const { test } = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'study-history.js'), 'utf8');
 const recordsSource = fs.readFileSync(path.join(__dirname, '..', 'study-history-records.js'), 'utf8');
+const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
 const supported = new Set(['pt-BR', 'en', 'it', 'fr', 'de', 'nl', 'ru', 'ja', 'ko']);
 
 function createHistory(initial = {}, initialLanguage = 'pt-BR') {
@@ -146,9 +147,10 @@ test('profile and CI include study history while the service worker skips shell 
     const view = fs.readFileSync(path.join(root, 'study-history-view.js'), 'utf8');
     const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'regression.yml'), 'utf8');
     assert.match(html, /<script src="\.\/study-history\.js"><\/script>/);
-    assert.match(html, /StudyHistory\.record\(kind, amount, new Date\(\)\)/);
-    assert.match(html, /StudyHistory\.recordSkill\(skill, isCorrect, new Date\(\)\)/);
-    assert.match(html, /StudyHistory\.recordSession\(skill, new Date\(\)\)/);
+    assert.match(html, /<script src="\.\/study-activity-actions\.js"><\/script>/);
+    assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
+    assert.match(activityActions, /historyApi\.recordSkill\(skill, isCorrect, now\)/);
+    assert.match(activityActions, /historyApi\.recordSession\(skill, now\)/);
     assert.match(html, /window\.renderStudyHistoryView\(typeof StudyHistory === 'undefined' \? null : StudyHistory\)/);
     assert.match(view, /result\.sessions \+= day\.sessions/);
     assert.match(view, /totals\.sessions \+ ' sesiones de escritura'/);

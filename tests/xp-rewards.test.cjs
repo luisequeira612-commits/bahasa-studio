@@ -11,6 +11,9 @@ const dashboardView = fs.readFileSync(path.join(__dirname, '..', 'study-dashboar
 const courseProgressView = fs.readFileSync(path.join(__dirname, '..', 'course-progress-view.js'), 'utf8');
 const dashboardCoordinator = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-coordinator.js'), 'utf8');
 const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
+const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
+const unitCompletionPath = path.join(__dirname, '..', 'unit-completion-actions.js');
+const unitCompletionActions = fs.existsSync(unitCompletionPath) ? fs.readFileSync(unitCompletionPath, 'utf8') : '';
 
 function methodSource(source, signature, nextSignature) {
   const start = source.indexOf(signature);
@@ -63,8 +66,14 @@ test('each graded SRS card awards 2 XP and keeps the double-submit guard', () =>
 
 test('first-time unit completion awards 20 XP exactly once', () => {
   const completion = methodSource(html, 'async markUnitCompleted(unitId) {', 'updateUI() {');
-  assert.match(completion, /if \(!this\.completedUnits\.includes\(unitId\)\) \{/);
-  assert.match(completion, /this\.addXp\(20\);/);
+  if (unitCompletionActions) {
+    assert.match(completion, /window\.UnitCompletionActions\.complete\(/);
+    assert.match(unitCompletionActions, /input\.addXp\(20\)/);
+    assert.match(unitCompletionActions, /input\.completedUnits\.includes\(input\.unitId\)/);
+  } else {
+    assert.match(completion, /if \(!this\.completedUnits\.includes\(unitId\)\) \{/);
+    assert.match(completion, /this\.addXp\(20\);/);
+  }
   assert.doesNotMatch(completion, /this\.addXp\(50\)/);
 });
 
@@ -88,7 +97,9 @@ test('earned XP stays synchronized between lifetime total and the daily goal UI'
   assert.match(addXp, /DB\.set\('settings', 'userXp', this\.xp\)/);
   assert.match(addXp, /this\.recordStudyActivity\('points', amount\)/);
   assert.match(addXp, /this\.updateUI\(\)/);
-  assert.match(recordActivity, /StudyActivity\.record\(this\.studyActivity, kind, amount, new Date\(\)\)/);
+  assert.match(recordActivity, /window\.StudyActivityActions\.record\(/);
+  assert.match(activityActions, /activityApi\.record\(activity, kind, amount, now\)/);
+  assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
   assert.match(recordActivity, /this\.updateStudyDashboard\(\)/);
   assert.match(updateUI, /CourseProgressView\.render/);
   assert.match(courseProgressView, /totalExpBadge/);

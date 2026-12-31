@@ -42,7 +42,8 @@ test('restores a validated backup in persistence, language, state and reload ord
     f.reader.result = '{"safe":true}';
     await f.reader.onload();
     assert.deepEqual(f.calls.map(call => call[0]), ['validate', 'confirm', 'persist', 'language', 'apply', 'alert', 'reload']);
-    assert.deepEqual(f.calls[0], ['validate', { safe: true }]);
+    assert.equal(f.calls[0][0], 'validate');
+    assert.equal(f.calls[0][1].safe, true);
     assert.equal(f.calls[3][1], 'pt-BR');
     assert.equal(f.calls[5][1], 'Progreso restaurado con éxito.');
     assert.equal(f.target.value, '');

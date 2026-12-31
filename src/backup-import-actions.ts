@@ -1,4 +1,4 @@
-type BackupImportActionsRoot = typeof globalThis & { BackupImportActions?: BackupImportActionsApi };
+type BackupImportActionsRoot = typeof globalThis & { BackupImportActions?: GuardiBackupImportActionsApi };
 
 (function (root: BackupImportActionsRoot) {
     'use strict';

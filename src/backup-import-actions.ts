@@ -1,4 +1,6 @@
-type BackupImportActionsApi = Readonly<{
+type BackupImportActionsApi = GuardiBackupImportActionsApi;
+/* API contract is shared from types/guardi.d.ts. */
+/* type BackupImportActionsApi = Readonly<{
     importProgress(input: {
         event: Event;
         validateBackup(parsed: unknown): GuardiValidatedBackup;
@@ -9,12 +11,12 @@ type BackupImportActionsApi = Readonly<{
         alert(message: string): void;
         reload(): void;
     }): void;
-}>;
+}>; */
 type BackupImportActionsRoot = typeof globalThis & { BackupImportActions?: BackupImportActionsApi };
 
 (function (root: BackupImportActionsRoot) {
     'use strict';
-    function importProgress(input: Parameters<BackupImportActionsApi['importProgress']>[0]): void {
+    function importProgress(input: Parameters<GuardiBackupImportActionsApi['importProgress']>[0]): void {
         const target = input.event.target as HTMLInputElement | null;
         const file = target?.files?.[0];
         if (!file || !target) return;

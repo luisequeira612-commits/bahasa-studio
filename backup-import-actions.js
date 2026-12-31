@@ -2,7 +2,7 @@
     'use strict';
     function importProgress(input) {
         const target = input.event.target;
-        const file = target === null || target === void 0 ? void 0 : target.files === null || target === void 0 ? void 0 : target.files[0];
+        const file = target?.files?.[0];
         if (!file || !target)
             return;
         const reader = new FileReader();

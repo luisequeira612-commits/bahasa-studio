@@ -5,6 +5,7 @@ interface SrsDashboardOrchestratorVocabulary {
 }
 interface SrsDashboardOrchestratorLesson {
     index: number;
+    lessonIndex?: number;
     title: string;
     unitId?: string;
     unitTitle?: string;

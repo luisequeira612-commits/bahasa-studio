@@ -1402,3 +1402,14 @@ interface GuardiUnitJumpActionsApi {
     }): void;
 }
 interface Window { UnitJumpActions: Readonly<GuardiUnitJumpActionsApi>; }
+
+interface GuardiCurriculumAccessApi {
+    getLevels(levels: unknown): unknown[];
+    isA1Complete(levels: unknown[], completedUnits: unknown): boolean;
+    isB1Complete(levels: unknown[], completedUnits: unknown): boolean;
+    isPublishedB2Unit(unit: unknown, level: unknown): boolean;
+    getLearningLevels(levels: unknown[], a2ReleaseEnabled: boolean): unknown[];
+    adaptSrsVocabulary(word: unknown, language: string, adaptVocabulary: (word: unknown) => unknown): unknown;
+    getUniqueLearningVocabulary(levels: unknown[], language: string, adaptVocabulary: (word: unknown) => unknown, getUnique: (levels: unknown[], language: string, adapt: (word: unknown) => unknown) => unknown): unknown;
+}
+interface Window { CurriculumAccess: Readonly<GuardiCurriculumAccessApi>; }

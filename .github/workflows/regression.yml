@@ -111,6 +111,8 @@ jobs:
         run: node --test tests/service-worker-audio-cache.test.cjs
       - name: Run audio byte range tests
         run: node --test tests/service-worker-audio-range.test.cjs
+      - name: Run curriculum access adapter tests
+        run: node --test tests/curriculum-access.test.cjs
       - name: Run audio text hash utility tests
         run: node --test tests/audio-text-hash.test.cjs
       - name: Run HTML escaping utility tests
@@ -354,6 +356,7 @@ jobs:
             audio-engine.js
             audio-text-hash.js
             audio-voice-utils.js
+            curriculum-access.js
             pronunciation-text-utils.js
             pronunciation-engine.js
             writing-practice.js

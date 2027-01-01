@@ -562,6 +562,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./reset-data-actions.js"></script>
     <script src="./unit-jump-actions.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
+    <script src="./curriculum-access.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
     <script src="./html-escape.js"></script>
@@ -637,30 +638,31 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
 
         /* 5b. LECCIONES GENERADAS CON IA */
-        function getLevels() { return CourseData.levels; }
+        function getLevels() { return window.CurriculumAccess.getLevels(CourseData.levels); }
         // A2 is available in beta independently of A1 completion; linguistic certification remains pending.
         const A2_RELEASE_ENABLED = true;
         function isA1Complete(completedUnits) {
-            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'A1', completedUnits);
+            return window.CurriculumAccess.isA1Complete(getLevels(), completedUnits);
         }
         function isB1Complete(completedUnits) {
-            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'B1', completedUnits);
+            return window.CurriculumAccess.isB1Complete(getLevels(), completedUnits);
         }
         function isPublishedB2Unit(unit, level) {
-            return CourseLevelPolicy.isPublishedB2Unit(unit, level);
+            return window.CurriculumAccess.isPublishedB2Unit(unit, level);
         }
         function getLearningLevels() {
-            return CourseLevelPolicy.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
+            return window.CurriculumAccess.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
         }
         function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
-            return SrsVocabularyUtils.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
+            return window.CurriculumAccess.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
         }
 
         function getUniqueLearningVocabulary() {
-            return SrsVocabularyUtils.getUniqueLearningVocabulary(
+            return window.CurriculumAccess.getUniqueLearningVocabulary(
                 getLearningLevels(),
                 LanguageManager.getActiveLanguage(),
-                CurriculumLoader.adaptVocabulary
+                CurriculumLoader.adaptVocabulary,
+                SrsVocabularyUtils.getUniqueLearningVocabulary
             );
         }
 

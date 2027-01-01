@@ -47,20 +47,26 @@ test('aligns the current-unit bubble below the sticky section banner', () => {
     const api = load();
     const f = setup();
     api.scroll(f.document, f.window, true, () => { f.calls.visibility++; });
-    assert.deepEqual(f.calls.scroll, [{ top: 390, behavior: 'smooth' }]);
+    assert.equal(f.calls.scroll.length, 1);
+    assert.equal(f.calls.scroll[0].top, 390);
+    assert.equal(f.calls.scroll[0].behavior, 'smooth');
     assert.equal(f.calls.visibility, 1);
 });
 test('aligns the current unit below a banner when no start bubble exists', () => {
     const api = load();
     const f = setup({ bubble: false });
     api.scroll(f.document, f.window, false, () => { f.calls.visibility++; });
-    assert.deepEqual(f.calls.scroll, [{ top: 500, behavior: 'auto' }]);
+    assert.equal(f.calls.scroll.length, 1);
+    assert.equal(f.calls.scroll[0].top, 500);
+    assert.equal(f.calls.scroll[0].behavior, 'auto');
 });
 test('uses centered scrollIntoView when no section banner exists', () => {
     const api = load();
     const f = setup({ banner: false, bubble: false });
     api.scroll(f.document, f.window, true, () => { f.calls.visibility++; });
-    assert.deepEqual(f.calls.intoView, [{ behavior: 'smooth', block: 'center' }]);
+    assert.equal(f.calls.intoView.length, 1);
+    assert.equal(f.calls.intoView[0].behavior, 'smooth');
+    assert.equal(f.calls.intoView[0].block, 'center');
     assert.equal(f.calls.visibility, 1);
 });
 test('respects reduced motion and exposes an immutable API', () => {

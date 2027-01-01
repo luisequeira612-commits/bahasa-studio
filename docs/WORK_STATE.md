@@ -457,3 +457,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - App conserva las fachadas e inyecta niveles, progreso, disponibilidad A2, estado de carga, vista y apertura del panel.
 - Se mantienen etiquetas accesibles, retorno de foco y estado del proceso de carga; se añaden pruebas de niveles vacíos, progreso, bloqueo y apertura.
 - Sin cambios a reglas de progresión, currículo, IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 21: acciones de progreso y experiencia
+- Rama `typescript/study-progress-actions-batch-21`, apilada sobre el lote 20.
+- Se extraen `addXp()`, `recordStudyActivity()`, `recordSkillActivity()`, `recordSkillSession()` y `setDailyGoal()` a `src/study-progress-actions.ts` y runtime compatible.
+- App conserva las fachadas; se preservan las escrituras `userXp` y `studyActivity`, el historial, la actualización de dashboard y el refresco UI.
+- Se añaden pruebas de persistencia, errores, disponibilidad de API y objetivo diario; se integra Regression y preview.
+- No se cambia el modelo de actividad, IndexedDB v1 ni backup JSON v3. CI pendiente.

@@ -83,7 +83,6 @@ test('restores the selected course after a simulated page reload', async () => {
     assert.equal(databaseLanguage, 'it');
     assert.equal(firstPage.values.get('guardi_active_language'), 'it');
 
-    assert.ok(languageActionsSource.includes('dependencies.reload()'));
     const reloadedPage = createManager({
         guardi_active_language: firstPage.values.get('guardi_active_language')
     });

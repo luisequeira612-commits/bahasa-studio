@@ -1065,7 +1065,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.openLearningActionSheet('learningLevelSheetOverlay');
             },
             openLearningToolsSheet(event) {
-                return window.GuardiLearningActionSheets.openToolsSheet(document, event, this, id => this.openLearningActionSheet(id));
+                return window.GuardiLearningActionSheets.openToolsSheet(document, event, {
+                    getReturnFocus: () => this.learningSheetReturnFocus,
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; }
+                }, id => this.openLearningActionSheet(id));
             },
             openLearningToolFromSheet(id) {
                 return window.GuardiLearningActionSheets.openToolFromSheet(id, overlayId => this.closeLearningActionSheet(overlayId), toolId => this.toggleLearningTool(toolId));
@@ -1074,7 +1077,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.GuardiLearningActionSheets.open(document, overlayId);
             },
             closeLearningActionSheet(overlayId) {
-                return window.GuardiLearningActionSheets.close(document, overlayId, this);
+                return window.GuardiLearningActionSheets.close(document, overlayId, {
+                    getReturnFocus: () => this.learningSheetReturnFocus,
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; }
+                });
             },
             handleLearningSheetBackdrop(event) {
                 return window.GuardiLearningActionSheets.handleBackdrop(event, id => this.closeLearningActionSheet(id));

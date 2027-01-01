@@ -112,3 +112,10 @@ Actualizado: 28 dic 2026.
 - El módulo coordina carga de repasos, vocabulario y aliases, agregación, resumen, priorización y recomendaciones; App conserva la fachada e inyecta los servicios de dominio.
 - Se añaden pruebas para estadísticas, unidades accesibles, evaluaciones pendientes, recomendaciones, DOM opcional y API congelada.
 - Se mantienen intactos el motor SRS, sus datos persistidos, IndexedDB v1 y backup JSON v3.
+
+
+## 2027-01-01 — Lote 19: acciones de la hoja de idioma
+- Se extraen el renderizado contextual, la apertura con restauración de foco y el cambio de idioma a `src/study-language-sheet-actions.ts` con runtime compatible.
+- App conserva las fachadas e inyecta LanguageManager, progreso de nivel, vista, navegación y recarga.
+- Se añaden pruebas para idioma activo/ausente, progreso, foco, cambio correcto, error y API congelada.
+- No se alteran idiomas, cursos, progreso, IndexedDB v1 ni backup JSON v3.

@@ -121,7 +121,7 @@ test('main learning screen exposes the accessible language sheet', () => {
     assert.match(indexSource, /id="studyLanguageFlag"/);
     assert.match(indexSource, /aria-controls="studyLanguageSheetOverlay"/);
     assert.ok(indexSource.includes('renderView: typeof window.renderStudyLanguageSheetView'));
-    assert.ok(languageActionsSource.includes('onSelect: code => { void setLanguage(code, dependencies); }'));
+    assert.ok(languageActionsSource.includes('onSelect: code => setLanguage(code, dependencies)'));
     assert.match(indexSource, /study-language-sheet\.js/);
     assert.match(languageSheetSource, /const validLanguages = languages\.filter\(\(?language\)? => (?:Boolean\()?language && typeof language === 'object'/);
     assert.match(languageSheetSource, /const available = validLanguages\.filter\(language => language\.available\)/);

@@ -16,7 +16,7 @@ interface StudyLanguageSheetRenderInput {
     active: unknown;
     level: StudyLanguageSheetLevel | undefined;
     progress: StudyLanguageSheetProgress;
-    onSelect(code: string): void;
+    onSelect(code: string): void | Promise<void>;
 }
 interface StudyLanguageSheetDependencies {
     getLanguages(): unknown[];
@@ -59,7 +59,7 @@ type StudyLanguageSheetActionsRoot = typeof globalThis & { StudyLanguageSheetAct
             active,
             level,
             progress,
-            onSelect: code => { void setLanguage(code, dependencies); }
+            onSelect: code => setLanguage(code, dependencies)
         });
     }
 

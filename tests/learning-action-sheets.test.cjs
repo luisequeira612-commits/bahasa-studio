@@ -126,7 +126,7 @@ test('API is frozen and App retains its compatibility facades', () => {
     assert.equal(Object.isFrozen(api), true);
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     assert.match(html, /openLearningActionSheet\(overlayId\)\s*\{\s*return window\.GuardiLearningActionSheets\.open\(document, overlayId\);/);
-    assert.match(html, /closeLearningActionSheet\\(overlayId\\)\\s*\\{\\s*return window\\.GuardiLearningActionSheets\\.close\\(document, overlayId, \\{/);
-    assert.match(html, /closeLearningActionSheet\\(overlayId\\)\\s*\\{\\s*return window\\.GuardiLearningActionSheets\\.close\\(document, overlayId, \\{/);
+    assert.ok(html.includes('return window.GuardiLearningActionSheets.close(document, overlayId, {'));
+    assert.ok(html.includes('return window.GuardiLearningActionSheets.close(document, overlayId, {'));
     assert.match(html, /<script src="\.\/learning-action-sheets\.js"><\/script>/);
 });

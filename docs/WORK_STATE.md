@@ -425,3 +425,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan la clase de bloqueo del body, la transición de 180 ms, el respeto a `prefers-reduced-motion`, el foco de retorno y la apertura diferida de herramientas.
 - Se añaden pruebas para apertura/cierre, ausencia de nodos, foco, temporización, backdrop y API congelada; se integra Regression y preview.
 - No se modifican cursos, contenido curricular, progreso, IndexedDB v1 ni backup JSON v3. CI pendiente en el HEAD final.
+
+
+## 2027-01-01 — Lote 17: desplazamiento a la unidad actual
+- Rama `typescript/current-unit-scroll-batch-17`, apilada sobre el lote 16.
+- Se extrae `App.scrollToCurrentUnit()` a `src/current-unit-scroll-actions.ts` y runtime `current-unit-scroll-actions.js`; App mantiene la API y delega la actualización de visibilidad a su fachada existente.
+- Se preservan los cálculos con banner sticky, burbuja de inicio, desplazamiento alternativo centrado y respeto a movimiento reducido.
+- Se añaden pruebas de geometría, estados ausentes, visibilidad y API congelada; se integra Regression y preview.
+- No se modifican currículo, navegación, progreso, IndexedDB v1 ni backup JSON v3. CI pendiente en el HEAD final.

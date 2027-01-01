@@ -98,3 +98,10 @@ Actualizado: 28 dic 2026.
 - App conserva sus métodos públicos como fachadas; se mantienen la transición de 180 ms, el respeto a movimiento reducido y el foco de retorno.
 - Se añaden pruebas de estados, temporización, foco y API congelada; se integra el test en Regression y el runtime en preview.
 - No se modifican cursos, contenido, progreso, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 17: desplazamiento a la unidad actual
+- Se extrae el cálculo de desplazamiento de `App.scrollToCurrentUnit()` a `src/current-unit-scroll-actions.ts` con runtime compatible.
+- App conserva su fachada y entrega el callback de actualización de visibilidad; se preservan el banner fijo, la burbuja de inicio, el centrado alternativo y `prefers-reduced-motion`.
+- Se añaden pruebas para los tres modos de desplazamiento, ruta/unidad ausente y movimiento reducido; se integra Regression y preview.
+- No se modifican navegación, progreso, currículo, IndexedDB v1 ni backup JSON v3.

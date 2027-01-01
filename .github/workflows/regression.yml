@@ -123,6 +123,8 @@ jobs:
         run: node --test tests/storage-persistence-actions.test.cjs
       - name: Run learning action sheet tests
         run: node --test tests/learning-action-sheets.test.cjs
+      - name: Run current unit scroll action tests
+        run: node --test tests/current-unit-scroll-actions.test.cjs
       - name: Run audio voice utility tests
         run: node --test tests/audio-voice-utils.test.cjs
       - name: Run audio engine fallback tests
@@ -313,6 +315,7 @@ jobs:
             storage-persistence-view.js
             storage-persistence-actions.js
             learning-action-sheets.js
+            current-unit-scroll-actions.js
             srs-vocabulary-utils.js
             srs-review-prioritization.js
             word-meaning-popup.js

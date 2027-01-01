@@ -85,3 +85,9 @@ Actualizado: 28 dic 2026.
 - App conserva su fachada y pasa callbacks explícitos; se mantienen las clases de vista/navegación, `aria-current`, refresco SRS y navegación a la ruta.
 - Se añaden pruebas de comportamiento y se integra el test y el runtime en CI/preview. La rama está apilada sobre el lote 13 porque ambos cambios tocan `index.html`.
 - Sin cambios en cursos, progreso, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 15: acciones de persistencia del navegador
+- En `typescript/storage-status-actions-batch-15` se extrae la consulta de persistencia del navegador a TypeScript con runtime compatible.
+- App conserva la fachada; se preservan los cuatro estados y la ausencia de consulta cuando no existe el indicador.
+- Añadidas pruebas e integración en Regression/preview. No se modifica IndexedDB v1 ni backup JSON v3.

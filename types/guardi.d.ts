@@ -1336,3 +1336,17 @@ interface LearningLevelSelectionApi {
     }): Promise<boolean>;
 }
 interface Window { LearningLevelSelection: Readonly<LearningLevelSelectionApi>; }
+
+interface GuardiBackupImportActionsApi {
+    importProgress(input: {
+        event: Event;
+        validateBackup(parsed: unknown): GuardiValidatedBackup;
+        confirmRestore(): boolean;
+        replaceBackupData(backup: GuardiValidatedBackup): Promise<unknown>;
+        setActiveLanguage(language: string): Promise<unknown>;
+        applyBackup(backup: GuardiValidatedBackup): void;
+        alert(message: string): void;
+        reload(): void;
+    }): void;
+}
+interface Window { BackupImportActions: Readonly<GuardiBackupImportActionsApi>; }

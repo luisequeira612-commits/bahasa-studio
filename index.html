@@ -565,6 +565,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./curriculum-access.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
+    <script src="./storage-persistence-actions.js"></script>
     <script src="./html-escape.js"></script>
 
 
@@ -854,16 +855,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             async updateStoragePersistenceStatus() {
-                if (!document.getElementById('storagePersistenceStatus')) return;
-                if (!navigator.storage || typeof navigator.storage.persisted !== 'function') {
-                    return window.StoragePersistenceView.render(document, 'unsupported');
-                }
-                try {
-                    const persisted = await navigator.storage.persisted();
-                    window.StoragePersistenceView.render(document, persisted ? 'persisted' : 'not-persisted');
-                } catch (error) {
-                    window.StoragePersistenceView.render(document, 'unknown');
-                }
+                return window.StoragePersistenceActions.update(document, navigator.storage, window.StoragePersistenceView);
             },
             toggleLearningTool(id) {
                 return window.LearningToolPanelView.toggle(document, id);

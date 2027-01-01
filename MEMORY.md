@@ -78,3 +78,10 @@ Actualizado: 28 dic 2026.
 - `App.renderStudyLanguageSelector()` conserva su API y delega el DOM al módulo tipado. Se preservan los textos, atributos accesibles y comportamiento cuando no hay idioma activo.
 - Se añade prueba del renderizado, ausencia de nodos y API congelada. Se incluye el runtime en el preview estático.
 - No se cambia el catálogo de idiomas, currículo, progreso, IndexedDB v1 ni backup JSON v3. La validación CI queda pendiente.
+
+
+## 2027-01-01 — Lote 14: navegación de App
+- En la rama `typescript/app-navigation-batch-14` se extrae la orquestación de `App.switchView()` a `src/app-navigation-actions.ts` con artefacto `app-navigation-actions.js`.
+- App conserva su fachada y pasa callbacks explícitos; se mantienen las clases de vista/navegación, `aria-current`, refresco SRS y navegación a la ruta.
+- Se añaden pruebas de comportamiento y se integra el test y el runtime en CI/preview. La rama está apilada sobre el lote 13 porque ambos cambios tocan `index.html`.
+- Sin cambios en cursos, progreso, IndexedDB v1 ni backup JSON v3.

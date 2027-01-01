@@ -193,6 +193,8 @@ jobs:
         run: node --test tests/study-language-sheet-actions.test.cjs
       - name: Run learning level sheet module tests
         run: node --test tests/learning-level-sheet.test.cjs
+      - name: Run learning level sheet action tests
+        run: node --test tests/learning-level-sheet-actions.test.cjs
       - name: Run curriculum loader tests
         run: node --test tests/curriculum-loader.test.cjs
       - name: Run progress namespace tests
@@ -336,6 +338,7 @@ jobs:
             study-language-selector-view.js
             app-navigation-actions.js
             learning-level-sheet.js
+            learning-level-sheet-actions.js
             adaptive-recommendation-view.js
             study-dashboard-model.js
             network-status-view.js

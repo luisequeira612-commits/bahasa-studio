@@ -127,3 +127,11 @@ Actualizado: 28 dic 2026.
 - Se preservan etiquetas accesibles, foco de retorno, mensajes de carga y progreso de niveles sin unidades cargadas.
 - Se añaden pruebas para progreso, selección, bloqueo, estado de carga, apertura y API congelada.
 - No se alteran reglas de progresión, cursos, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 21: acciones de progreso y experiencia
+- Se extraen `addXp`, el registro de actividad/habilidades/sesiones y el objetivo diario a `src/study-progress-actions.ts` con runtime compatible.
+- App conserva las fachadas; el módulo coordina persistencia, registro histórico, actualización del panel y refresco de interfaz mediante dependencias inyectadas.
+- Se mantienen las mismas claves de almacenamiento y el tratamiento de errores de persistencia/validación.
+- Se añaden pruebas de XP, actividad, habilidades, sesiones, objetivo diario y API congelada.
+- No se modifican el modelo de actividad, IndexedDB v1 ni backup JSON v3.

@@ -9,6 +9,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const lessonEngine = fs.readFileSync(path.join(root, 'lesson-engine.js'), 'utf8');
+const appNavigation = fs.readFileSync(path.join(root, 'app-navigation-actions.js'), 'utf8');
 
 test('lesson is presented as a dedicated full-screen view with progress, exit and audio settings', () => {
     assert.match(html, /id="view-lesson" class="app-view lesson-screen"/);

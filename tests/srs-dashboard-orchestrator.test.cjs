@@ -71,6 +71,7 @@ test('updates SRS counts, aggregate summary, progress meter and adaptive recomme
 test('excludes completed, locked and out-of-scope units and detects pending assessments', async () => {
     const f = setup();
     f.app.completedUnits = ['a1-u1'];
+    f.dependencies.a2ReleaseEnabled = false;
     f.dependencies.isUnitUnlocked = () => true;
     f.dependencies.getUnitProgress = (level, unit) => ({ allLessonsComplete: unit.id === 'a1-u2', requiresAssessment: true, approved: false });
     f.dependencies.buildUnitLessons = () => [{ index: 0, title: 'Lesson', exercises: [] }];

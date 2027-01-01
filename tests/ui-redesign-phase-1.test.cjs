@@ -128,7 +128,8 @@ test('emergency jump requires confirmation and stores only a local skip identifi
 test('current unit auto-scroll and floating return button use the actual viewport state', () => {
     assert.match(html, /scrollToCurrentUnit\(true\)/);
     assert.match(html, /id="jumpToCurrentUnitBtn"/);
-    assert.match(html, /getBoundingClientRect\(\)/);
+    const scrollSource = fs.readFileSync(path.join(root, 'current-unit-scroll-actions.js'), 'utf8');
+    assert.match(scrollSource, /getBoundingClientRect\(\)/);
     assert.match(html, /window\.addEventListener\('scroll'/);
 });
 

@@ -441,3 +441,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan las agregaciones, estadísticas, aliases SRS, priorización, restricciones de desbloqueo A1/A2 y recomendaciones de aprendizaje.
 - Se añaden pruebas de orquestación, progreso, evaluación pendiente y ausencia de nodos opcionales; se integra Regression y preview.
 - Sin cambios al motor SRS, esquema IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 19: acciones de la hoja de idioma
+- Rama `typescript/study-language-sheet-actions-batch-19`, apilada sobre el lote 18.
+- Se extraen `renderStudyLanguageSheet()`, `openStudyLanguageSheet()` y `setStudyLanguage()` a `src/study-language-sheet-actions.ts` y runtime compatible.
+- App conserva las fachadas; se mantienen selección contextual del nivel, estado de foco, mensajes de estado, persistencia y recarga tras cambio de idioma.
+- Se añaden pruebas para estado activo/ausente, progreso, apertura, foco, éxito/error y API congelada; se integra Regression y preview.
+- No se cambian cursos, catálogo de idiomas, IndexedDB v1 ni backup JSON v3. CI pendiente.

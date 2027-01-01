@@ -83,7 +83,7 @@ test('restores the selected course after a simulated page reload', async () => {
     assert.equal(databaseLanguage, 'it');
     assert.equal(firstPage.values.get('guardi_active_language'), 'it');
 
-    assert.match(languageActionsSource, /dependencies\\.reload\\(\\)/);
+    assert.ok(languageActionsSource.includes('dependencies.reload()'));
     const reloadedPage = createManager({
         guardi_active_language: firstPage.values.get('guardi_active_language')
     });
@@ -116,19 +116,19 @@ test('main learning screen exposes the accessible language sheet', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
     const languageSheetSource = fs.readFileSync(path.join(__dirname, '..', 'study-language-sheet.js'), 'utf8');
-    assert.match(indexSource, /study-language-sheet-actions\\.js/);
-    const languageActionsSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'study-language-sheet-actions.ts'), 'utf8');
+    assert.ok(indexSource.includes('study-language-sheet-actions.js'));
+    assert.ok(indexSource.includes('study-language-sheet-actions.js'));
     assert.match(indexSource, /id="studyLanguageTrigger"/);
     assert.match(indexSource, /id="studyLanguageFlag"/);
     assert.match(indexSource, /aria-controls="studyLanguageSheetOverlay"/);
-    assert.match(indexSource, /renderView: typeof window\\.renderStudyLanguageSheetView/);
-    assert.match(languageActionsSource, /onSelect: code => setLanguage\\(code, dependencies\\)/);
+    assert.ok(indexSource.includes('renderView: typeof window.renderStudyLanguageSheetView'));
+    assert.ok(languageActionsSource.includes('onSelect: code => setLanguage(code, dependencies)'));
     assert.match(indexSource, /study-language-sheet\.js/);
     assert.match(languageSheetSource, /const validLanguages = languages\.filter\(\(?language\)? => (?:Boolean\()?language && typeof language === 'object'/);
     assert.match(languageSheetSource, /const available = validLanguages\.filter\(language => language\.available\)/);
     assert.match(languageSheetSource, /const upcoming = validLanguages\.filter\(language => !language\.available\)/);
     assert.match(indexSource, /async setStudyLanguage\(code\)/);
-    assert.match(languageActionsSource, /await dependencies\\.setActiveLanguage\\(code\\)/);
-    assert.match(languageActionsSource, /dependencies\\.reload\\(\\)/);
+    assert.ok(languageActionsSource.includes('await dependencies.setActiveLanguage(code)'));
+    assert.ok(languageActionsSource.includes('dependencies.reload()'));
     assert.match(routeViewSource, /levelProgressPercent\)\s+levelProgressPercent\.textContent = levelPercent \+ '%'/);
 });

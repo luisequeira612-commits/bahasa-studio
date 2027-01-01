@@ -550,7 +550,7 @@ test('adaptive dashboard passes the LanguageManager catalog to the pure recommen
 
 test('adaptive lesson candidates exclude units that are still locked by course progression', () => {
   const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
-  const start = dashboard.indexOf('let nextLesson = null;');
+  const start = dashboard.indexOf('let nextLesson:');
   const end = dashboard.indexOf('if (weakestSkill && dependencies.selectSkillLesson)', start);
   assert.ok(start >= 0 && end > start, 'adaptive candidate-building block must exist');
   const candidateBlock = dashboard.slice(start, end);

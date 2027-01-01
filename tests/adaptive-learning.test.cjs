@@ -190,7 +190,7 @@ test('skill focus ignores malformed counters and does not claim mastery', () => 
 
 test('adaptive dashboard passes the saved skill profile into recommendation logic', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   assert.match(dashboard, /language: activeLanguage/);
   assert.match(dashboard, /skillStatsByLanguage:/);
   assert.match(html, /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
@@ -380,10 +380,10 @@ test('legacy word recommendations without error counters remain compatible', () 
 });
 
 test('adaptive dashboard delegates repeated and isolated error lists to SRS prioritization', () => {
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
   assert.match(dashboard, /dependencies\.buildReviewWordLists\(/);
-  assert.match(dashboard, /const reviewLists = dependencies\.buildReviewWordLists/);
+  assert.match(dashboard, /const \{ weakWords, isolatedWords \} = dependencies\.buildReviewWordLists/);
   assert.match(prioritization, /item\.savedForReview \|\| item\.incorrect >= 2/);
   assert.match(prioritization, /item\.incorrect === 1/);
   assert.match(prioritization, /item\.lastQuality \?\? 0/);
@@ -483,7 +483,7 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
 });
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   const lessonEngine = fs.readFileSync(path.join(__dirname, '..', 'lesson-engine.js'), 'utf8');
   assert.ok(dashboard.includes('const first = unfinishedLessons[0]'));
   assert.ok(dashboard.includes('if (weakestSkill && Array.isArray(first.exercises))'));
@@ -543,13 +543,13 @@ test('adaptive skill profile accepts new codes from the supplied central catalog
 });
 
 test('adaptive dashboard passes the LanguageManager catalog to the pure recommendation module', () => {
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   assert.ok(dashboard.includes('supportedLanguages: dependencies.listLanguages().map(({ code }) => code)'));
 });
 
 
 test('adaptive lesson candidates exclude units that are still locked by course progression', () => {
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   const start = dashboard.indexOf('let nextLesson = null;');
   const end = dashboard.indexOf('if (weakestSkill && dependencies.selectSkillLesson)', start);
   assert.ok(start >= 0 && end > start, 'adaptive candidate-building block must exist');

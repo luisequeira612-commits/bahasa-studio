@@ -1325,7 +1325,7 @@ interface LearningLevelSelectionLevel { id: string; units?: readonly unknown[]; 
 interface LearningLevelSelectionCurriculum extends LearningLevelSelectionLevel { units: readonly unknown[]; }
 interface LearningLevelSelectionApi {
     select(input: {
-        levels: LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
+        levels: readonly LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
         loads: Map<string, Promise<LearningLevelSelectionCurriculum>>;
         getRequestId(): number; setRequestId(value: number): void;
         getActiveLanguage(): string;

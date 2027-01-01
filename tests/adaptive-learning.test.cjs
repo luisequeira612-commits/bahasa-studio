@@ -132,7 +132,7 @@ test('invalid inputs are handled conservatively without mutating the source', ()
 test('SRS dashboard wires adaptive recommendations to existing learner actions', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="adaptiveRecommendation"/);
-  assert.match(html, /this\.renderAdaptiveRecommendation\(/);
+  assert.match(html, /renderAdaptiveRecommendation\(input\)/);
   assert.match(html, /SRSEngine\.startSession\(\)/);
   assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
   assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
@@ -190,8 +190,9 @@ test('skill focus ignores malformed counters and does not claim mastery', () => 
 
 test('adaptive dashboard passes the saved skill profile into recommendation logic', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /language: LanguageManager\.getActiveLanguage\(\)/);
-  assert.match(html, /skillStatsByLanguage:/);
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  assert.match(dashboard, /language: activeLanguage/);
+  assert.match(dashboard, /skillStatsByLanguage:/);
   assert.match(html, /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
   assert.match(recommendationPolicySource, /function recommend\(/);
 });
@@ -379,10 +380,10 @@ test('legacy word recommendations without error counters remain compatible', () 
 });
 
 test('adaptive dashboard delegates repeated and isolated error lists to SRS prioritization', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
   const prioritization = fs.readFileSync(path.join(__dirname, '..', 'srs-review-prioritization.js'), 'utf8');
-  assert.match(html, /SrsReviewPrioritization\.buildSrsReviewWordLists/);
-  assert.match(html, /const \{ weakWords, isolatedWords \}/);
+  assert.match(dashboard, /dependencies\.buildReviewWordLists\(/);
+  assert.match(dashboard, /const reviewLists = dependencies\.buildReviewWordLists/);
   assert.match(prioritization, /item\.savedForReview \|\| item\.incorrect >= 2/);
   assert.match(prioritization, /item\.incorrect === 1/);
   assert.match(prioritization, /item\.lastQuality \?\? 0/);

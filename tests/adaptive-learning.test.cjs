@@ -482,14 +482,14 @@ test('SRS dashboard sanitizes aggregated counters and records the oldest valid r
 });
 
 test('adaptive skill recommendations only target the earliest unfinished lesson that progression allows', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
   const lessonEngine = fs.readFileSync(path.join(__dirname, '..', 'lesson-engine.js'), 'utf8');
-  assert.ok(html.includes('const first = unfinishedLessons[0]'));
-  assert.ok(html.includes('if (weakestSkill && Array.isArray(first.exercises))'));
-  assert.ok(html.includes('lessonIndex: first.index'));
+  assert.ok(dashboard.includes('const first = unfinishedLessons[0]'));
+  assert.ok(dashboard.includes('if (weakestSkill && Array.isArray(first.exercises))'));
+  assert.ok(dashboard.includes('lessonIndex: first.index'));
   assert.ok(lessonEngine.includes('lessonIndex > firstIncomplete'),
     'lesson navigation must reject skipping ahead, so adaptive recommendations must respect that boundary');
-  assert.ok(!html.includes('unfinishedLessons.forEach(entry =>'),
+  assert.ok(!dashboard.includes('unfinishedLessons.forEach(entry =>'),
     'later unfinished lessons must not be recommended while earlier lessons remain locked');
 });
 
@@ -542,18 +542,18 @@ test('adaptive skill profile accepts new codes from the supplied central catalog
 });
 
 test('adaptive dashboard passes the LanguageManager catalog to the pure recommendation module', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(html.includes('supportedLanguages: LanguageManager.list().map(({ code }) => code)'));
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  assert.ok(dashboard.includes('supportedLanguages: dependencies.listLanguages().map(({ code }) => code)'));
 });
 
 
 test('adaptive lesson candidates exclude units that are still locked by course progression', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const start = html.indexOf('let nextLesson = null;');
-  const end = html.indexOf('if (weakestSkill && typeof AdaptiveLearning.selectSkillLesson', start);
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', 'srs-dashboard-orchestrator.js'), 'utf8');
+  const start = dashboard.indexOf('let nextLesson = null;');
+  const end = dashboard.indexOf('if (weakestSkill && dependencies.selectSkillLesson)', start);
   assert.ok(start >= 0 && end > start, 'adaptive candidate-building block must exist');
-  const candidateBlock = html.slice(start, end);
-  const unlockGuard = candidateBlock.indexOf('if (!isUnitUnlocked(level, unit, this.completedUnits, this.completedLessons)) continue;');
+  const candidateBlock = dashboard.slice(start, end);
+  const unlockGuard = candidateBlock.indexOf('if (!dependencies.isUnitUnlocked(level, unit, app.completedUnits, app.completedLessons)) continue;');
   const unfinishedLessons = candidateBlock.indexOf('const unfinishedLessons =');
   const candidatePush = candidateBlock.indexOf('skillLessons.push({');
   const nextLessonAssignment = candidateBlock.indexOf('if (!nextLesson)');

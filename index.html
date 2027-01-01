@@ -579,6 +579,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./network-status-view.js"></script>
     <script src="./ui-visibility-controls.js"></script>
     <script src="./unit-sheet-lifecycle.js"></script>
+    <script src="./unit-sheet-actions.js"></script>
     <script src="./course-progress-view.js"></script>
     <script src="./study-dashboard-coordinator.js"></script>
     <script src="./study-activity-actions.js"></script>
@@ -1053,84 +1054,28 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             getUnitUnlockMessage(level, unit) {
                 return CourseLevelPolicy.getUnitUnlockMessage(level, unit, CourseData.levels);
             },
+            getUnitSheetActionDependencies() {
+                return {
+                    findCourseUnit: id => this.findCourseUnit(id),
+                    isUnitUnlocked: (level, unit) => isUnitUnlocked(level, unit),
+                    getUnitProgress: (level, unit) => getUnitProgressState(level, unit),
+                    unitLessonProgressKey: (id, index) => unitLessonProgressKey(id, index),
+                    getUnlockMessage: (level, unit) => this.getUnitUnlockMessage(level, unit),
+                    showNotice: message => this.showUnitPathNotice(message),
+                    escapeHtml: value => App.escapeHtml(value),
+                    closeSheet: () => this.closeUnitSheet(),
+                    startAssessment: id => LessonEngine.startUnitAssessment(id),
+                    startLesson: (id, index) => LessonEngine.startUnitById(id, index)
+                };
+            },
             openUnitSheet(unitId, trigger) {
-                const found = this.findCourseUnit(unitId);
-                if (!found) return;
-                const level = found.level;
-                const unit = found.unit;
-                if (!isUnitUnlocked(level, unit)) {
-                    this.showUnitPathNotice(this.getUnitUnlockMessage(level, unit));
-                    return;
-                }
-                const progress = getUnitProgressState(level, unit);
-                const nextLesson = progress.lessons.find(lesson =>
-                    !this.completedLessons.includes(unitLessonProgressKey(unit.id, lesson.index))
-                );
-                const lessonIndex = nextLesson ? nextLesson.index : 0;
-                const actionLabel = progress.allLessonsComplete && progress.requiresAssessment && !progress.completed
-                    ? 'Hacer evaluación final'
-                    : 'Empezar lección ' + (lessonIndex + 1);
-                const lessonChoices = progress.completed
-                    ? '<div class="unit-sheet-review-choices"><p>Elige una lección para repasar</p><div class="unit-sheet-review-grid">' +
-                        progress.lessons.map(lesson =>
-                            '<button class="btn btn-outline unit-sheet-review-option" type="button" data-lesson-index="' + lesson.index + '"><span>Lección ' + (lesson.index + 1) +
-                            '</span><small>' + App.escapeHtml(lesson.title) + '</small></button>'
-                        ).join('') + '</div></div>'
-                    : '';
-                const primaryAction = progress.completed
-                    ? ''
-                    : '<button class="btn unit-sheet-primary" type="button" onclick="App.startUnitFromSheet(\'' + App.escapeHtml(unit.id) + '\')">' + actionLabel + '</button>';
-                const content = document.getElementById('unitSheetContent');
-                content.innerHTML = '<p class="eyebrow">' + App.escapeHtml(level.title) + '</p>' +
-                    '<h2 id="unitSheetTitle">' + App.escapeHtml(unit.title) + '</h2>' +
-                    '<p class="unit-sheet-description">' + App.escapeHtml(unit.desc || '') + '</p>' +
-                    '<div class="unit-sheet-progress"><span>Lecciones</span><strong>' + progress.completedLessonCount + '/' + progress.lessons.length + '</strong></div>' +
-                    '<div class="progress-bar unit-sheet-lesson-track" role="progressbar" aria-label="Progreso de lecciones" aria-valuemin="0" aria-valuemax="' + progress.lessons.length + '" aria-valuenow="' + progress.completedLessonCount + '" style="height:8px;min-height:8px;border-radius:999px;overflow:hidden;background:#8b8b8b"><div class="progress-fill" style="height:100%;min-height:8px;border-radius:999px;background:#0067C6;width:' + (progress.lessons.length ? progress.completedLessonCount / progress.lessons.length * 100 : 0) + '%"></div></div>' +
-                    primaryAction + lessonChoices +
-                    '<button class="btn btn-outline unit-sheet-grammar-toggle" type="button" onclick="App.toggleUnitGrammar()">Ver gramática</button>' +
-                    '<div id="unitSheetGrammar" class="unit-sheet-grammar" hidden>' + App.escapeHtml(unit.grammar || 'No hay notas gramaticales para esta unidad.') + '</div>';
-                content.querySelectorAll('.unit-sheet-review-option').forEach(button => {
-                    button.addEventListener('click', () => this.startUnitLessonFromSheet(unit.id, Number(button.dataset.lessonIndex)));
-                });
-                const sheet = document.getElementById('unitBottomSheet');
-                sheet.style.backgroundColor = '#ffffff';
-                sheet.style.color = '#1f2937';
-                sheet.style.borderTop = '1px solid #d1d5db';
-                sheet.style.paddingBottom = 'calc(22px + env(safe-area-inset-bottom))';
-                content.querySelectorAll('.eyebrow, .unit-sheet-description').forEach(element => { element.style.color = '#4b5563'; });
-                const grammar = content.querySelector('.unit-sheet-grammar');
-                if (grammar) grammar.style.color = '#1f2937';
-                const overlay = document.getElementById('unitSheetOverlay');
-                const returnFocus = trigger && trigger.isConnected ? trigger : document.activeElement;
-                this.unitSheetReturnFocus = returnFocus && returnFocus !== document.body ? returnFocus : null;
-                overlay.classList.remove('is-closing');
-                overlay.hidden = false;
-                document.body.classList.add('unit-sheet-open');
-                const close = overlay.querySelector('.unit-sheet-close');
-                if (close) close.focus();
+                return window.UnitSheetActions.open(document, this, unitId, trigger || null, this.getUnitSheetActionDependencies());
             },
             startUnitFromSheet(unitId) {
-                const found = this.findCourseUnit(unitId);
-                if (!found || !isUnitUnlocked(found.level, found.unit)) return;
-                const progress = getUnitProgressState(found.level, found.unit);
-                this.closeUnitSheet();
-                if (progress.allLessonsComplete && progress.requiresAssessment && !progress.completed) {
-                    LessonEngine.startUnitAssessment(unitId);
-                } else {
-                    const nextLesson = progress.lessons.find(lesson =>
-                        !this.completedLessons.includes(unitLessonProgressKey(unitId, lesson.index))
-                    );
-                    LessonEngine.startUnitById(unitId, nextLesson ? nextLesson.index : 0);
-                }
+                return window.UnitSheetActions.start(this, unitId, this.getUnitSheetActionDependencies());
             },
             startUnitLessonFromSheet(unitId, lessonIndex) {
-                const found = this.findCourseUnit(unitId);
-                if (!found || !isUnitUnlocked(found.level, found.unit)) return;
-                const progress = getUnitProgressState(found.level, found.unit);
-                if (!progress.completed || !Number.isInteger(lessonIndex) ||
-                    lessonIndex < 0 || lessonIndex >= progress.lessons.length) return;
-                this.closeUnitSheet();
-                LessonEngine.startUnitById(unitId, lessonIndex);
+                return window.UnitSheetActions.startLesson(this, unitId, lessonIndex, this.getUnitSheetActionDependencies());
             },
             toggleUnitGrammar() {
                 return window.GuardiUiVisibilityControls.toggleUnitGrammar(document);

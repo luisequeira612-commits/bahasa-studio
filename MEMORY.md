@@ -135,3 +135,11 @@ Actualizado: 28 dic 2026.
 - Se mantienen las mismas claves de almacenamiento y el tratamiento de errores de persistencia/validación.
 - Se añaden pruebas de XP, actividad, habilidades, sesiones, objetivo diario y API congelada.
 - No se modifican el modelo de actividad, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 22: acciones de la hoja de unidad
+- Se extraen la apertura de la hoja de unidad, la generación de opciones de repaso y el inicio de lecciones/evaluaciones a `src/unit-sheet-actions.ts` con runtime compatible.
+- App conserva las fachadas e inyecta progresión, validación de desbloqueo, escape HTML, cierre y motor de lecciones.
+- Se preservan el contenido, estilos, progreso, restauración de foco y validación de lecciones completadas.
+- Se añaden pruebas de acceso, bloqueo, evaluación, próxima lección, repaso y API congelada.
+- No se modifican reglas de progresión, currículo, IndexedDB v1 ni backup JSON v3.

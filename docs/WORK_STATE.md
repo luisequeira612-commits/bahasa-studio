@@ -409,3 +409,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan los grupos de navegación, clases, atributo `aria-current`, actualizaciones de SRS y desplazamiento al entrar a la ruta.
 - Se añade cobertura para cambio de vista, grupos de navegación, refresco SRS, ruta, vista inexistente y API congelada. El test se ejecuta en Regression y el runtime se incluye en el preview.
 - No se modifican reglas de curso, contenido, progreso, IndexedDB v1 ni backup JSON v3. La validación está pendiente de CI en el HEAD final.
+
+
+## 2027-01-01 — Lote 15: acciones de persistencia del navegador
+- Rama `typescript/storage-status-actions-batch-15`, apilada sobre el lote 14 para conservar los cambios de App sin conflictos.
+- Se extrae la consulta asíncrona de `navigator.storage.persisted()` a `src/storage-persistence-actions.ts` y runtime `storage-persistence-actions.js`; App conserva `updateStoragePersistenceStatus()` como fachada.
+- Se mantienen los estados `unsupported`, `persisted`, `not-persisted` y `unknown`, así como el retorno temprano si el indicador no existe.
+- Se añaden pruebas de los cuatro estados, ausencia del elemento y API congelada; el test se integra en Regression y el runtime en preview.
+- No se solicitan permisos, no se alteran datos ni se modifica IndexedDB v1 o backup JSON v3. Validación pendiente de CI.

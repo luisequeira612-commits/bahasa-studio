@@ -299,6 +299,7 @@ jobs:
             backup-export.js
             backup-export-actions.js
             reset-data-actions.js
+            unit-jump-actions.js
             guided-writing-checklist.js
             html-escape.js
             storage-persistence-view.js

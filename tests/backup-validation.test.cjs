@@ -160,6 +160,9 @@ test('backup replacement remains a single IndexedDB v1 transaction', () => {
     assert.match(database, /ProgressNamespace\.filterRecords\(store, records, this\.activeLanguage\)/);
     assert.match(html, /LanguageManager\.init\(/);
     assert.match(database, /tx\.oncomplete/);
-    assert.match(html, /await LanguageManager\.setActiveLanguage\(backup\.language, \{ persist: false \}\)/,
-        'after the backup transaction commits, synchronize in-memory language state without a second IndexedDB write');
+    assert.match(html, /setActiveLanguage: language => LanguageManager\.setActiveLanguage\(language, \{ persist: false \}\)/,
+        'backup import must synchronize in-memory language state without a second IndexedDB write');
+    const importActions = fs.readFileSync(path.join(root, 'backup-import-actions.js'), 'utf8');
+    assert.match(importActions, /await input\.setActiveLanguage\(backup\.language\)/,
+        'language state is synchronized after the database transaction commits');
 });

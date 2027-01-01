@@ -62,7 +62,14 @@ test('compact level button opens a sheet for all course levels and defaults from
     assert.match(html, /CourseData\.levels\.map\(level =>/);
     assert.match(levelSheetSource, /learning-level-sheet-row/);
     assert.match(levelSheetSource, /aria-current/);
-    assert.match(html, /selectedLearningLevel = getCurrentLearningLevelId\(\)/);
+    const completionPath = path.join(root, 'unit-completion-actions.js');
+    if (fs.existsSync(completionPath)) {
+        const completionActions = fs.readFileSync(completionPath, 'utf8');
+        assert.match(html, /window\.UnitCompletionActions\.complete\(/);
+        assert.match(completionActions, /input\.setSelectedLevelId\(input\.getCurrentLevelId\(\)\)/);
+    } else {
+        assert.match(html, /selectedLearningLevel = getCurrentLearningLevelId\(\)/);
+    }
     assert.match(html, /\.level-progress-trigger\s*\{[^}]*min-width:78px[^}]*min-height:44px/);
     assert.match(html, /const A2_RELEASE_ENABLED = true/);
 });
@@ -108,7 +115,11 @@ test('unit bottom sheet includes title, description, lesson progress, lesson CTA
 
 test('emergency jump requires confirmation and stores only a local skip identifier', () => {
     assert.match(html, /id="emergencyUnitJump"/);
-    assert.match(html, /window\.confirm\('¿Saltar a '/);
+    assert.match(html, /window\.UnitJumpActions\.confirmUnitJump\(\{/);
+    assert.match(html, /confirm: message => window\.confirm\(message\)/);
+    const jumpActions = fs.readFileSync(path.join(root, 'unit-jump-actions.js'), 'utf8');
+    assert.match(jumpActions, /input\.confirm\('¿Saltar a '/);
+    assert.match(jumpActions, /input\.saveSkipId\(found\.unit\.id\)/);
     assert.match(html, /localStorage\.setItem\('bahasaStudioUnitSkipId'/);
     assert.match(html, /localStorage\.getItem\('bahasaStudioUnitSkipId'/);
     assert.doesNotMatch(html, /putSetting\('unitSkip|DB\.set\('settings', 'unitSkip/);

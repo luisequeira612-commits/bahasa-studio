@@ -74,9 +74,13 @@ test('backup export is deterministic for the same input and does not mutate call
 
 test('App keeps exportProgress as the browser download facade over the TypeScript payload builder', () => {
     assert.match(html, /<script src="\.\/backup-export\.js"><\/script>/);
-    assert.match(html, /window\.BackupExport\.createBackupPayload\(\{/);
-    assert.match(html, /srs: await DB\.getAll\('srs'\)/);
+    assert.match(html, /window\.BackupExportActions\.exportProgress\(\{/);
+    assert.match(html, /createBackupPayload: input => window\.BackupExport\.createBackupPayload\(input\)/);
+    const actions = fs.readFileSync(path.join(root, 'backup-export-actions.js'), 'utf8');
+    assert.match(actions, /await input\.getSrs\(\)/);
+    assert.match(actions, /input\.download\(payload\)/);
+    assert.match(html, /getSrs: \(\) => DB\.getAll\('srs'\)/);
     assert.match(html, /exportedAt: new Date\(\)\.toISOString\(\)/);
-    assert.match(html, /JSON\.stringify\(data, null, 2\)/);
-    assert.match(html, /a\.download = `guardi-backup\.json`/);
+    assert.match(html, /JSON\.stringify\(payload, null, 2\)/);
+    assert.match(html, /anchor\.download = 'guardi-backup\.json'/);
 });

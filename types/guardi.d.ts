@@ -1319,3 +1319,97 @@ interface LearningToolPanelViewApi {
 interface Window {
     LearningToolPanelView: Readonly<LearningToolPanelViewApi>;
 }
+
+
+interface LearningLevelSelectionLevel { id: string; units?: readonly unknown[]; [key: string]: unknown; }
+interface LearningLevelSelectionCurriculum extends LearningLevelSelectionLevel { units: readonly unknown[]; }
+interface LearningLevelSelectionApi {
+    select(input: {
+        levels: readonly LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
+        loads: Map<string, Promise<LearningLevelSelectionCurriculum>>;
+        getRequestId(): number; setRequestId(value: number): void;
+        getActiveLanguage(): string;
+        loadCurriculum(language: string, levelId: string): Promise<LearningLevelSelectionCurriculum>;
+        setLoadedLevel(index: number, curriculum: LearningLevelSelectionCurriculum): void;
+        getStatusElement(): HTMLElement | null; renderSheet(): void; setSelectedLevel(levelId: string): void;
+        closeSheet(): void; renderRoute(): void; scrollToCurrentUnit(): void;
+    }): Promise<boolean>;
+}
+interface Window { LearningLevelSelection: Readonly<LearningLevelSelectionApi>; }
+
+interface GuardiBackupImportActionsApi {
+    importProgress(input: {
+        event: Event;
+        validateBackup(parsed: unknown): GuardiValidatedBackup;
+        confirmRestore(): boolean;
+        replaceBackupData(backup: GuardiValidatedBackup): Promise<unknown>;
+        setActiveLanguage(language: string): Promise<unknown>;
+        applyBackup(backup: GuardiValidatedBackup): void;
+        alert(message: string): void;
+        reload(): void;
+    }): void;
+}
+interface Window { BackupImportActions: Readonly<GuardiBackupImportActionsApi>; }
+
+interface GuardiBackupExportActionsApi {
+    exportProgress(input: {
+        getState(): {
+            language: string;
+            xp: number;
+            completedUnits: readonly string[];
+            completedLessons: readonly string[];
+            studyActivity: unknown;
+            exportedAt: string;
+        };
+        getSrs(): Promise<readonly unknown[]>;
+        createBackupPayload(input: {
+            language: string;
+            xp: number;
+            completedUnits: readonly string[];
+            completedLessons: readonly string[];
+            studyActivity: unknown;
+            srs: readonly unknown[];
+            exportedAt: string;
+        }): unknown;
+        download(payload: unknown): void;
+    }): Promise<void>;
+}
+interface Window { BackupExportActions: Readonly<GuardiBackupExportActionsApi>; }
+
+interface GuardiResetDataActionsApi {
+    resetAllData(input: {
+        confirmReset(): boolean;
+        clearStudyHistory(): void;
+        deleteDatabase(): IDBOpenDBRequest;
+        reload(): void;
+    }): void;
+}
+interface Window { ResetDataActions: Readonly<GuardiResetDataActionsApi>; }
+
+interface GuardiUnitJumpActionsApi {
+    confirmUnitJump(input: {
+        unitId: string | null;
+        findCourseUnit(unitId: string): { level: { id: string }; unit: { id: string; title: string } } | null;
+        a2ReleaseEnabled: boolean;
+        showNotice(message: string): void;
+        confirm(message: string): boolean;
+        saveSkipId(unitId: string): void;
+        setSelectedLevel(levelId: string): void;
+        switchToRoute(): void;
+        renderCourseRoute(): void;
+        findReturnTrigger(unitId: string): unknown;
+        openUnitSheet(unitId: string, returnTrigger: unknown): void;
+    }): void;
+}
+interface Window { UnitJumpActions: Readonly<GuardiUnitJumpActionsApi>; }
+
+interface GuardiCurriculumAccessApi {
+    getLevels(levels: unknown): unknown[];
+    isA1Complete(levels: unknown[], completedUnits: unknown): boolean;
+    isB1Complete(levels: unknown[], completedUnits: unknown): boolean;
+    isPublishedB2Unit(unit: unknown, level: unknown): boolean;
+    getLearningLevels(levels: unknown[], a2ReleaseEnabled: boolean): unknown[];
+    adaptSrsVocabulary(word: unknown, language: string, adaptVocabulary: (word: unknown) => unknown): unknown;
+    getUniqueLearningVocabulary(levels: unknown[], language: string, adaptVocabulary: (word: unknown) => unknown, getUnique: (levels: unknown[], language: string, adapt: (word: unknown) => unknown) => unknown): unknown;
+}
+interface Window { CurriculumAccess: Readonly<GuardiCurriculumAccessApi>; }

@@ -1,18 +1,3 @@
-type LearningLevelSelectionLevel = { id: string; units?: readonly unknown[]; [key: string]: unknown };
-type LearningLevelSelectionCurriculum = LearningLevelSelectionLevel & { units: readonly unknown[] };
-type LearningLevelSelectionApi = Readonly<{
-    select(input: {
-        levels: readonly LearningLevelSelectionLevel[]; levelId: string; a2ReleaseEnabled: boolean;
-        loads: Map<string, Promise<LearningLevelSelectionCurriculum>>;
-        getRequestId: () => number; setRequestId: (value: number) => void;
-        getActiveLanguage: () => string;
-        loadCurriculum: (language: string, levelId: string) => Promise<LearningLevelSelectionCurriculum>;
-        setLoadedLevel: (index: number, curriculum: LearningLevelSelectionCurriculum) => void;
-        getStatusElement: () => HTMLElement | null;
-        renderSheet: () => void; setSelectedLevel: (levelId: string) => void;
-        closeSheet: () => void; renderRoute: () => void; scrollToCurrentUnit: () => void;
-    }): Promise<boolean>;
-}>;
 type LearningLevelSelectionRoot = typeof globalThis & { LearningLevelSelection?: LearningLevelSelectionApi };
 (function (root: LearningLevelSelectionRoot) {
     'use strict';

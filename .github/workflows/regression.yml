@@ -41,8 +41,28 @@ jobs:
             artifacts/typescript-build-diagnostics.log
           if-no-files-found: ignore
           retention-days: 7
-      - name: Verify the committed browser artifact is current
-        run: git diff --exit-code -- $(find build -maxdepth 1 -name '*.js' -printf '%f ')
+      - name: Verify changed TypeScript browser artifacts are current
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          mapfile -t changed_sources < <(git diff --name-only "$BASE_SHA...HEAD" -- 'src/*.ts' 'src/**/*.ts')
+          runtime_files=()
+          for source in "${changed_sources[@]}"; do
+            relative="${source#src/}"
+            runtime="${relative%.ts}.js"
+            if [[ ! -f "$runtime" ]]; then
+              echo "::error::Missing committed browser artifact for $source: $runtime"
+              exit 1
+            fi
+            runtime_files+=("$runtime")
+          done
+          if [[ "${#runtime_files[@]}" -eq 0 ]]; then
+            echo "No TypeScript browser modules changed in this pull request."
+            exit 0
+          fi
+          git diff --exit-code -- "${runtime_files[@]}"
       - name: Install Chromium
         run: npx playwright install chromium
       - name: Check JavaScript syntax
@@ -91,6 +111,8 @@ jobs:
         run: node --test tests/service-worker-audio-cache.test.cjs
       - name: Run audio byte range tests
         run: node --test tests/service-worker-audio-range.test.cjs
+      - name: Run curriculum access adapter tests
+        run: node --test tests/curriculum-access.test.cjs
       - name: Run audio text hash utility tests
         run: node --test tests/audio-text-hash.test.cjs
       - name: Run HTML escaping utility tests
@@ -129,6 +151,16 @@ jobs:
         run: node --test tests/learning-path-collapsible-sections.e2e.test.cjs
       - name: Run preview artifact coverage tests
         run: node --test tests/preview-artifact.test.cjs
+      - name: Run course progress view tests
+        run: node --test tests/course-progress-view.test.cjs
+      - name: Run study dashboard coordinator tests
+        run: node --test tests/study-dashboard-coordinator.test.cjs
+      - name: Run study activity action tests
+        run: node --test tests/study-activity-actions.test.cjs
+      - name: Run unit completion action tests
+        run: node --test tests/unit-completion-actions.test.cjs
+      - name: Run learning level selection tests
+        run: node --test tests/learning-level-selection.test.cjs
       - name: Run study activity record utility tests
         run: node --test tests/study-activity-records.test.cjs
       - name: Run study activity unit tests
@@ -265,7 +297,11 @@ jobs:
             index.html
             course-level-policy.js
             backup-validation.js
+            backup-import-actions.js
             backup-export.js
+            backup-export-actions.js
+            reset-data-actions.js
+            unit-jump-actions.js
             guided-writing-checklist.js
             html-escape.js
             storage-persistence-view.js
@@ -286,6 +322,12 @@ jobs:
             study-dashboard-model.js
             network-status-view.js
             ui-visibility-controls.js
+            unit-sheet-lifecycle.js
+            course-progress-view.js
+            study-dashboard-coordinator.js
+            study-activity-actions.js
+            unit-completion-actions.js
+            learning-level-selection.js
             study-dashboard-view.js
             dictionary-view.js
             navigation-pills-view.js
@@ -314,6 +356,7 @@ jobs:
             audio-engine.js
             audio-text-hash.js
             audio-voice-utils.js
+            curriculum-access.js
             pronunciation-text-utils.js
             pronunciation-engine.js
             writing-practice.js

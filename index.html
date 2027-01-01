@@ -556,8 +556,13 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./unit-progress-utils.js"></script>
     <script src="./course-level-policy.js"></script>
     <script src="./backup-validation.js"></script>
+    <script src="./backup-import-actions.js"></script>
     <script src="./backup-export.js"></script>
+    <script src="./backup-export-actions.js"></script>
+    <script src="./reset-data-actions.js"></script>
+    <script src="./unit-jump-actions.js"></script>
     <script src="./srs-vocabulary-utils.js"></script>
+    <script src="./curriculum-access.js"></script>
     <script src="./srs-review-prioritization.js"></script>
     <script src="./storage-persistence-view.js"></script>
     <script src="./html-escape.js"></script>
@@ -570,6 +575,12 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
         <script src="./unit-path-notice-view.js"></script>
     <script src="./network-status-view.js"></script>
     <script src="./ui-visibility-controls.js"></script>
+    <script src="./unit-sheet-lifecycle.js"></script>
+    <script src="./course-progress-view.js"></script>
+    <script src="./study-dashboard-coordinator.js"></script>
+    <script src="./study-activity-actions.js"></script>
+    <script src="./unit-completion-actions.js"></script>
+    <script src="./learning-level-selection.js"></script>
 <script>
 
         const GUIDED_WRITING_CHECKLISTS = Object.freeze({
@@ -627,30 +638,31 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
 
 
         /* 5b. LECCIONES GENERADAS CON IA */
-        function getLevels() { return CourseData.levels; }
+        function getLevels() { return window.CurriculumAccess.getLevels(CourseData.levels); }
         // A2 is available in beta independently of A1 completion; linguistic certification remains pending.
         const A2_RELEASE_ENABLED = true;
         function isA1Complete(completedUnits) {
-            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'A1', completedUnits);
+            return window.CurriculumAccess.isA1Complete(getLevels(), completedUnits);
         }
         function isB1Complete(completedUnits) {
-            return CourseLevelPolicy.isLevelComplete(CourseData.levels, 'B1', completedUnits);
+            return window.CurriculumAccess.isB1Complete(getLevels(), completedUnits);
         }
         function isPublishedB2Unit(unit, level) {
-            return CourseLevelPolicy.isPublishedB2Unit(unit, level);
+            return window.CurriculumAccess.isPublishedB2Unit(unit, level);
         }
         function getLearningLevels() {
-            return CourseLevelPolicy.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
+            return window.CurriculumAccess.getLearningLevels(getLevels(), A2_RELEASE_ENABLED);
         }
         function adaptSrsVocabulary(word, language = LanguageManager.getActiveLanguage()) {
-            return SrsVocabularyUtils.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
+            return window.CurriculumAccess.adaptSrsVocabulary(word, language, CurriculumLoader.adaptVocabulary);
         }
 
         function getUniqueLearningVocabulary() {
-            return SrsVocabularyUtils.getUniqueLearningVocabulary(
+            return window.CurriculumAccess.getUniqueLearningVocabulary(
                 getLearningLevels(),
                 LanguageManager.getActiveLanguage(),
-                CurriculumLoader.adaptVocabulary
+                CurriculumLoader.adaptVocabulary,
+                SrsVocabularyUtils.getUniqueLearningVocabulary
             );
         }
 
@@ -901,22 +913,28 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.updateUI();
             },
             recordStudyActivity(kind, amount = 0) {
-                this.studyActivity = StudyActivity.record(this.studyActivity, kind, amount, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.record(kind, amount, new Date());
+                this.studyActivity = window.StudyActivityActions.record(
+                    this.studyActivity, kind, amount, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
             recordSkillActivity(skill, isCorrect) {
                 if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = StudyActivity.recordSkill(this.studyActivity, skill, isCorrect, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.recordSkill(skill, isCorrect, new Date());
+                this.studyActivity = window.StudyActivityActions.recordSkill(
+                    this.studyActivity, skill, isCorrect, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
             recordSkillSession(skill) {
                 if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = StudyActivity.recordSkillSession(this.studyActivity, skill, new Date());
-                if (typeof StudyHistory !== 'undefined') StudyHistory.recordSession(skill, new Date());
+                this.studyActivity = window.StudyActivityActions.recordSession(
+                    this.studyActivity, skill, new Date(), StudyActivity,
+                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
+                );
                 this.updateStudyDashboard();
                 return DB.set('settings', 'studyActivity', this.studyActivity);
             },
@@ -972,7 +990,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
             setDailyGoal(goal) {
                 try {
-                    this.studyActivity = StudyActivity.setGoal(this.studyActivity, Number(goal), new Date());
+                    this.studyActivity = window.StudyActivityActions.setGoal(this.studyActivity, Number(goal), new Date(), StudyActivity);
                     this.updateStudyDashboard();
                     DB.set('settings', 'studyActivity', this.studyActivity).catch(err => console.error('No se pudo guardar el objetivo diario:', err));
                 } catch (error) {
@@ -986,125 +1004,49 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
             updateStudyDashboard() {
                 if (typeof StudyActivity === 'undefined' || !this.studyActivity) return;
-                this.studyActivity = StudyActivity.normalize(this.studyActivity, new Date());
-                this.renderStudyHistory();
-                const streak = StudyActivity.currentStreak(this.studyActivity, new Date());
-                const goal = this.studyActivity.dailyGoal;
-                const earned = this.studyActivity.todayXp;
-                const percent = goal > 0 ? Math.min(100, Math.round(earned / goal * 100)) : 0;
-                const skillLabels = StudyDashboardModel.buildSkillLabels(this.studyActivity.skillStats || {});
-                if (typeof window.StudyDashboardView !== 'undefined') {
-                    window.StudyDashboardView.render({
-                        streakLabel: streak + (streak === 1 ? ' día' : ' días'),
-                        recordLabel: 'Récord: ' + this.studyActivity.longestStreak +
-                            (this.studyActivity.longestStreak === 1 ? ' día' : ' días'),
-                        goal,
-                        earned,
-                        percent,
-                        goalStatus: earned >= goal ? '¡Objetivo diario cumplido!' :
-                            'Te faltan ' + (goal - earned) + ' XP para alcanzar tu objetivo.',
-                        lessonsLabel: this.studyActivity.todayLessons +
-                            (this.studyActivity.todayLessons === 1 ? ' lección hoy' : ' lecciones hoy'),
-                        reviewsLabel: this.studyActivity.todayReviews +
-                            (this.studyActivity.todayReviews === 1 ? ' tarjeta repasada hoy' : ' tarjetas repasadas hoy'),
-                        skills: skillLabels
-                    });
-                }
-                this.applyTopbarChipLabels();
+                this.studyActivity = window.StudyDashboardCoordinator.render(this.studyActivity, new Date(), {
+                    activityApi: StudyActivity,
+                    skillModel: StudyDashboardModel,
+                    dashboardView: typeof window.StudyDashboardView !== 'undefined' ? window.StudyDashboardView : null,
+                    renderHistory: () => this.renderStudyHistory(),
+                    applyTopbarChipLabels: () => this.applyTopbarChipLabels()
+                });
             },
             async markUnitCompleted(unitId) {
-                if (!this.completedUnits.includes(unitId)) {
-                    this.completedUnits.push(unitId);
-                    await DB.set('settings', 'completedUnits', this.completedUnits);
-                    try {
-                        const completedLevel = this.findCourseUnit(unitId);
-                        if ((!completedLevel || completedLevel.level.id !== 'B2') && localStorage.getItem('bahasaStudioUnitSkipId') === unitId) {
-                            localStorage.removeItem('bahasaStudioUnitSkipId');
-                        }
-                    } catch (error) {}
-                    this.addXp(20);
-                    const selectedLevel = CourseData.levels.find(level => level.id === this.selectedLearningLevel);
-                    if (selectedLevel && selectedLevel.id !== 'B2' && !selectedLevel.units.some(unit =>
-                        isUnitUnlocked(selectedLevel, unit) && !getUnitProgressState(selectedLevel, unit).completed
-                    )) {
-                        this.selectedLearningLevel = getCurrentLearningLevelId();
-                    }
-                    this.recentlyCompletedUnitId = unitId;
-                    this.renderCourseRoute();
-                }
+                return window.UnitCompletionActions.complete({
+                    unitId, completedUnits: this.completedUnits, levels: CourseData.levels, selectedLevelId: this.selectedLearningLevel,
+                    persist: completedUnits => DB.set('settings', 'completedUnits', completedUnits),
+                    findCourseUnit: id => this.findCourseUnit(id),
+                    clearSkipId: (id, levelId) => {
+                        try { if (levelId !== 'B2' && localStorage.getItem('bahasaStudioUnitSkipId') === id) localStorage.removeItem('bahasaStudioUnitSkipId'); } catch (error) {}
+                    },
+                    addXp: amount => this.addXp(amount), isUnitUnlocked, getUnitProgressState,
+                    getCurrentLevelId: () => getCurrentLearningLevelId(),
+                    setSelectedLevelId: levelId => { this.selectedLearningLevel = levelId; },
+                    setRecentlyCompletedUnitId: id => { this.recentlyCompletedUnitId = id; },
+                    renderCourseRoute: () => this.renderCourseRoute()
+                });
             },
             updateUI() {
-                document.getElementById('totalExpBadge').innerText = `${this.xp} XP`;
-                const a1 = CourseData.levels.find(level => level.id === 'A1');
-                const total = a1 ? a1.units.length : 0;
-                const completed = a1 ? a1.units.filter(unit => this.completedUnits.includes(unit.id)).length : 0;
-                const percent = total ? Math.round(completed / total * 100) : 0;
-                const fill = document.getElementById('courseProgressFill');
-                const label = document.getElementById('courseProgressText');
-                const bar = fill && fill.parentElement;
-                if (fill) fill.style.width = percent + '%';
-                if (label) label.textContent = `${percent}% · ${completed}/${total} unidades`;
-                if (bar) bar.setAttribute('aria-valuenow', String(percent));
-
-                const a2 = CourseData.levels.find(level => level.id === 'A2');
-                const a2Total = a2 ? a2.units.length : 0;
-                const a2Completed = a2 ? a2.units.filter(unit => this.completedUnits.includes(unit.id)).length : 0;
-                const a2Percent = a2Total ? Math.round(a2Completed / a2Total * 100) : 0;
-                const a2Fill = document.getElementById('a2CourseProgressFill');
-                const a2Label = document.getElementById('a2CourseProgressText');
-                const a2Bar = a2Fill && a2Fill.parentElement;
-                if (a2Fill) a2Fill.style.width = a2Percent + '%';
-                if (a2Label) a2Label.textContent = a2Percent + '% · ' + a2Completed + '/' + a2Total + ' unidades';
-                if (a2Bar) a2Bar.setAttribute('aria-valuenow', String(a2Percent));
-
+                window.CourseProgressView.render(document, CourseData.levels, this.completedUnits, this.xp);
                 this.updateStudyDashboard();
             },
             async selectLearningLevel(levelId) {
-                const levelIndex = CourseData.levels.findIndex(level => level.id === levelId);
-                if (levelIndex < 0 || (levelId === 'A2' && !A2_RELEASE_ENABLED)) return false;
-                const level = CourseData.levels[levelIndex];
-                const units = Array.isArray(level.units) ? level.units : [];
-                if (!units.length) {
-                    const requestId = ++this.learningLevelLoadRequest;
-                    const status = document.getElementById('learningLevelSheetStatus');
-                    if (status) status.textContent = 'Cargando el nivel ' + levelId + '…';
-                    try {
-                        let pending = this.learningLevelLoads.get(levelId);
-                        if (!pending) {
-                            pending = CurriculumLoader.load(LanguageManager.getActiveLanguage(), levelId);
-                            this.learningLevelLoads.set(levelId, pending);
-                            this.renderLearningLevelSheet();
-                        }
-                        const curriculum = await pending;
-                        if (!curriculum || !Array.isArray(curriculum.units) || !curriculum.units.length) {
-                            throw new Error('El nivel no contiene unidades disponibles.');
-                        }
-                        CourseData.levels[levelIndex] = curriculum;
-                        this.learningLevelLoads.delete(levelId);
-                        if (requestId !== this.learningLevelLoadRequest) return false;
-                        if (status) status.textContent = '';
-                    } catch (error) {
-                        this.learningLevelLoads.delete(levelId);
-                        if (requestId === this.learningLevelLoadRequest && status) {
-                            status.textContent = error && error.message
-                                ? error.message + ' Puedes intentarlo de nuevo.'
-                                : 'No se pudo cargar el nivel. Puedes intentarlo de nuevo.';
-                            this.renderLearningLevelSheet();
-                        }
-                        return false;
-                    }
-                    if (requestId !== this.learningLevelLoadRequest) return false;
-                } else {
-                    // A new immediate selection invalidates any older pending request.
-                    this.learningLevelLoadRequest += 1;
-                    const status = document.getElementById('learningLevelSheetStatus');
-                    if (status) status.textContent = '';
-                }
-                this.selectedLearningLevel = levelId;
-                this.closeLearningActionSheet('learningLevelSheetOverlay');
-                this.renderCourseRoute();
-                this.scrollToCurrentUnit(false);
-                return true;
+                return window.LearningLevelSelection.select({
+                    levels: [...CourseData.levels], levelId, a2ReleaseEnabled: A2_RELEASE_ENABLED,
+                    loads: this.learningLevelLoads,
+                    getRequestId: () => this.learningLevelLoadRequest,
+                    setRequestId: value => { this.learningLevelLoadRequest = value; },
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    loadCurriculum: (language, id) => CurriculumLoader.load(language, id),
+                    setLoadedLevel: (index, curriculum) => { CourseData.levels[index] = curriculum; },
+                    getStatusElement: () => document.getElementById('learningLevelSheetStatus'),
+                    renderSheet: () => this.renderLearningLevelSheet(),
+                    setSelectedLevel: id => { this.selectedLearningLevel = id; },
+                    closeSheet: () => this.closeLearningActionSheet('learningLevelSheetOverlay'),
+                    renderRoute: () => this.renderCourseRoute(),
+                    scrollToCurrentUnit: () => this.scrollToCurrentUnit(false)
+                });
             },
             getVisibleLearningUnits(level) {
                 return CourseLevelPolicy.getVisibleLearningUnits(level);
@@ -1285,62 +1227,39 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.GuardiUiVisibilityControls.toggleUnitGrammar(document);
             },
             finishUnitSheetClose() {
-                const overlay = document.getElementById('unitSheetOverlay');
-                if (overlay) {
-                    overlay.hidden = true;
-                    overlay.classList.remove('is-closing');
-                }
-                document.body.classList.remove('unit-sheet-open');
                 const returnFocus = this.unitSheetReturnFocus;
                 this.unitSheetReturnFocus = null;
-                if (returnFocus && returnFocus.isConnected && returnFocus.getClientRects().length) returnFocus.focus();
+                return window.GuardiUnitSheetLifecycle.finishClose(document, returnFocus);
             },
             closeUnitSheet() {
-                const overlay = document.getElementById('unitSheetOverlay');
-                if (!overlay || overlay.hidden) {
-                    document.body.classList.remove('unit-sheet-open');
-                    return;
-                }
-                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    this.finishUnitSheetClose();
-                    return;
-                }
-                overlay.classList.add('is-closing');
+                return window.GuardiUnitSheetLifecycle.close(
+                    document,
+                    this.unitSheetReturnFocus,
+                    () => this.finishUnitSheetClose()
+                );
             },
             handleUnitSheetBackdrop(event) {
-                if (event.target && event.target.id === 'unitSheetOverlay') this.closeUnitSheet();
+                return window.GuardiUnitSheetLifecycle.handleBackdrop(event, () => this.closeUnitSheet());
             },
             populateEmergencyUnitSelect() {
                 return window.CurrentUnitJumpView.populateSelect(document, CourseData.levels, A2_RELEASE_ENABLED);
             },
             confirmUnitJump(trigger) {
                 const select = document.getElementById('emergencyUnitSelect');
-                const found = select && this.findCourseUnit(select.value);
-                if (!found) {
-                    this.showUnitPathNotice('Selecciona una unidad primero.');
-                    return;
-                }
-                if (found.level.id === 'B2') {
-                    this.showUnitPathNotice('No se puede saltar a las unidades de B2 desde este selector.');
-                    return;
-                }
-                if (found.level.id === 'A2' && !A2_RELEASE_ENABLED) {
-                    this.showUnitPathNotice('Este nivel todavía no está abierto.');
-                    return;
-                }
-                if (!window.confirm('¿Saltar a ' + found.unit.title + '? Esto solo habilita el acceso local; no marca la unidad como completada ni aprobada.')) return;
-                try {
-                    localStorage.setItem('bahasaStudioUnitSkipId', found.unit.id);
-                } catch (error) {
-                    this.showUnitPathNotice('No se pudo guardar el salto en este dispositivo.');
-                    return;
-                }
-                this.selectedLearningLevel = found.level.id;
-                this.switchView('route');
-                this.renderCourseRoute();
-                const returnTrigger = Array.from(document.querySelectorAll('#courseContainer .learning-unit-node'))
-                    .find(node => node.dataset.unitId === found.unit.id);
-                this.openUnitSheet(found.unit.id, returnTrigger || trigger);
+                return window.UnitJumpActions.confirmUnitJump({
+                    unitId: select ? select.value : null,
+                    findCourseUnit: unitId => this.findCourseUnit(unitId),
+                    a2ReleaseEnabled: A2_RELEASE_ENABLED,
+                    showNotice: message => this.showUnitPathNotice(message),
+                    confirm: message => window.confirm(message),
+                    saveSkipId: unitId => localStorage.setItem('bahasaStudioUnitSkipId', unitId),
+                    setSelectedLevel: levelId => { this.selectedLearningLevel = levelId; },
+                    switchToRoute: () => this.switchView('route'),
+                    renderCourseRoute: () => this.renderCourseRoute(),
+                    findReturnTrigger: unitId => Array.from(document.querySelectorAll('#courseContainer .learning-unit-node'))
+                        .find(node => node.dataset.unitId === unitId),
+                    openUnitSheet: (unitId, returnTrigger) => this.openUnitSheet(unitId, returnTrigger || trigger)
+                });
             },
             updateJumpToCurrentVisibility() {
                 return window.CurrentUnitJumpView.updateVisibility(document);
@@ -1492,20 +1411,25 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return HtmlEscape.escapeHtml(str);
             },
             async exportProgress() {
-                const data = window.BackupExport.createBackupPayload({
-                    language: LanguageManager.getActiveLanguage(),
-                    xp: this.xp,
-                    completedUnits: this.completedUnits,
-                    completedLessons: this.completedLessons,
-                    studyActivity: this.studyActivity,
-                    srs: await DB.getAll('srs'),
-                    exportedAt: new Date().toISOString()
+                return window.BackupExportActions.exportProgress({
+                    getState: () => ({
+                        language: LanguageManager.getActiveLanguage(),
+                        xp: this.xp,
+                        completedUnits: this.completedUnits,
+                        completedLessons: this.completedLessons,
+                        studyActivity: this.studyActivity,
+                        exportedAt: new Date().toISOString()
+                    }),
+                    getSrs: () => DB.getAll('srs'),
+                    createBackupPayload: input => window.BackupExport.createBackupPayload(input),
+                    download: payload => {
+                        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        const anchor = document.createElement('a');
+                        anchor.href = URL.createObjectURL(blob);
+                        anchor.download = 'guardi-backup.json';
+                        anchor.click();
+                    }
                 });
-                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = `guardi-backup.json`;
-                a.click();
             },
             validateBackup(parsed) {
                 return window.BackupValidation.validateBackup(parsed, {
@@ -1516,37 +1440,31 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             importProgress(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = async (evt) => {
-                    try {
-                        if (file.size > 5 * 1024 * 1024) throw new Error('La copia supera el límite de 5 MB.');
-                        const backup = this.validateBackup(JSON.parse(evt.target.result));
-                        if (!confirm('¿Deseas restaurar esta copia de seguridad? Se reemplazará el progreso actual.')) return;
-                        await DB.replaceBackupData(backup);
-                        await LanguageManager.setActiveLanguage(backup.language, { persist: false });
+                return window.BackupImportActions.importProgress({
+                    event: e,
+                    validateBackup: parsed => this.validateBackup(parsed),
+                    confirmRestore: () => confirm('¿Deseas restaurar esta copia de seguridad? Se reemplazará el progreso actual.'),
+                    replaceBackupData: backup => DB.replaceBackupData(backup),
+                    setActiveLanguage: language => LanguageManager.setActiveLanguage(language, { persist: false }),
+                    applyBackup: backup => {
                         this.xp = backup.xp;
                         this.completedUnits = backup.completedUnits;
                         this.completedLessons = backup.completedLessons || [];
                         this.studyActivity = backup.studyActivity;
-                        alert('Progreso restaurado con éxito.');
-                        location.reload();
-                    } catch (err) {
-                        alert('Error: la copia no es válida o no se pudo restaurar. ' + (err && err.message ? err.message : ''));
-                    } finally {
-                        e.target.value = '';
-                    }
-                };
-                reader.onerror = () => { alert('No se pudo leer el archivo de respaldo.'); e.target.value = ''; };
-                reader.readAsText(file);
+                    },
+                    alert: message => alert(message),
+                    reload: () => location.reload()
+                });
             },
             async resetAllData() {
-                if (confirm("¿Confirmas que deseas borrar todos los datos guardados en este dispositivo?")) {
-                    if (typeof StudyHistory !== 'undefined') StudyHistory.clearAll();
-                    indexedDB.deleteDatabase('BahasaStudio3DB');
-                    location.reload();
-                }
+                return window.ResetDataActions.resetAllData({
+                    confirmReset: () => confirm("¿Confirmas que deseas borrar todos los datos guardados en este dispositivo?"),
+                    clearStudyHistory: () => {
+                        if (typeof StudyHistory !== 'undefined') StudyHistory.clearAll();
+                    },
+                    deleteDatabase: () => indexedDB.deleteDatabase('BahasaStudio3DB'),
+                    reload: () => location.reload()
+                });
             }
         };
 

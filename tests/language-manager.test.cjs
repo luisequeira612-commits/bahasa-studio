@@ -116,6 +116,7 @@ test('main learning screen exposes the accessible language sheet', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
     const languageSheetSource = fs.readFileSync(path.join(__dirname, '..', 'study-language-sheet.js'), 'utf8');
+    const languageActionsSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'study-language-sheet-actions.ts'), 'utf8');
     assert.match(indexSource, /id="studyLanguageTrigger"/);
     assert.match(indexSource, /id="studyLanguageFlag"/);
     assert.match(indexSource, /aria-controls="studyLanguageSheetOverlay"/);

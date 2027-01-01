@@ -417,3 +417,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se mantienen los estados `unsupported`, `persisted`, `not-persisted` y `unknown`, así como el retorno temprano si el indicador no existe.
 - Se añaden pruebas de los cuatro estados, ausencia del elemento y API congelada; el test se integra en Regression y el runtime en preview.
 - No se solicitan permisos, no se alteran datos ni se modifica IndexedDB v1 o backup JSON v3. Validación pendiente de CI.
+
+
+## 2027-01-01 — Lote 16: ciclo de vida de paneles de aprendizaje
+- Rama `typescript/learning-action-sheets-batch-16`, apilada sobre el lote 15.
+- Se extraen `openLearningActionSheet`, `closeLearningActionSheet`, `handleLearningSheetBackdrop`, `openLearningToolsSheet` y `openLearningToolFromSheet` a `src/learning-action-sheets.ts` y runtime `learning-action-sheets.js`; App conserva las fachadas.
+- Se preservan la clase de bloqueo del body, la transición de 180 ms, el respeto a `prefers-reduced-motion`, el foco de retorno y la apertura diferida de herramientas.
+- Se añaden pruebas para apertura/cierre, ausencia de nodos, foco, temporización, backdrop y API congelada; se integra Regression y preview.
+- No se modifican cursos, contenido curricular, progreso, IndexedDB v1 ni backup JSON v3. CI pendiente en el HEAD final.

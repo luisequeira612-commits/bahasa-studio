@@ -18,7 +18,7 @@ test('lesson is presented as a dedicated full-screen view with progress, exit an
     assert.match(html, /id="lessonProgressFill"/);
     assert.match(html, /id="lessonStepCount"/);
     assert.match(html, /class="lesson-audio-settings"/);
-    assert.match(html, /document\.body\.classList\.toggle\('lesson-active'/);
+    assert.match(appNavigation, /documentRef\\.body\\.classList\\.toggle\\('lesson-active'/);
     assert.match(css, /body\.lesson-active #view-lesson\.active/);
     assert.match(css, /body\.lesson-active > \.nav-bottom/);
 });

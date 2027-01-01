@@ -433,3 +433,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan los cálculos con banner sticky, burbuja de inicio, desplazamiento alternativo centrado y respeto a movimiento reducido.
 - Se añaden pruebas de geometría, estados ausentes, visibilidad y API congelada; se integra Regression y preview.
 - No se modifican currículo, navegación, progreso, IndexedDB v1 ni backup JSON v3. CI pendiente en el HEAD final.
+
+
+## 2027-01-01 — Lote 18: orquestación del panel SRS
+- Rama `typescript/srs-dashboard-orchestration-batch-18`, apilada sobre el lote 17.
+- Se extrae `App.updateSrsView()` a `src/srs-dashboard-orchestrator.ts` y runtime `srs-dashboard-orchestrator.js`; App mantiene su fachada e inyecta los servicios existentes.
+- Se preservan las agregaciones, estadísticas, aliases SRS, priorización, restricciones de desbloqueo A1/A2 y recomendaciones de aprendizaje.
+- Se añaden pruebas de orquestación, progreso, evaluación pendiente y ausencia de nodos opcionales; se integra Regression y preview.
+- Sin cambios al motor SRS, esquema IndexedDB v1 ni backup JSON v3. CI pendiente.

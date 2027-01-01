@@ -1375,3 +1375,13 @@ interface GuardiBackupExportActionsApi {
     }): Promise<void>;
 }
 interface Window { BackupExportActions: Readonly<GuardiBackupExportActionsApi>; }
+
+interface GuardiResetDataActionsApi {
+    resetAllData(input: {
+        confirmReset(): boolean;
+        clearStudyHistory(): void;
+        deleteDatabase(): IDBOpenDBRequest;
+        reload(): void;
+    }): void;
+}
+interface Window { ResetDataActions: Readonly<GuardiResetDataActionsApi>; }

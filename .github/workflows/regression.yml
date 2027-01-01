@@ -125,6 +125,8 @@ jobs:
         run: node --test tests/learning-action-sheets.test.cjs
       - name: Run current unit scroll action tests
         run: node --test tests/current-unit-scroll-actions.test.cjs
+      - name: Run unit sheet action tests
+        run: node --test tests/unit-sheet-actions.test.cjs
       - name: Run audio voice utility tests
         run: node --test tests/audio-voice-utils.test.cjs
       - name: Run audio engine fallback tests
@@ -346,6 +348,7 @@ jobs:
             network-status-view.js
             ui-visibility-controls.js
             unit-sheet-lifecycle.js
+            unit-sheet-actions.js
             course-progress-view.js
             study-dashboard-coordinator.js
             study-activity-actions.js

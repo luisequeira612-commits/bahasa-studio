@@ -83,7 +83,7 @@ test('restores the selected course after a simulated page reload', async () => {
     assert.equal(databaseLanguage, 'it');
     assert.equal(firstPage.values.get('guardi_active_language'), 'it');
 
-    // A new manager instance represents the application after window.location.reload().
+    assert.match(languageActionsSource, /dependencies\\.reload\\(\\)/);
     const reloadedPage = createManager({
         guardi_active_language: firstPage.values.get('guardi_active_language')
     });
@@ -117,11 +117,10 @@ test('main learning screen exposes the accessible language sheet', () => {
     const routeViewSource = fs.readFileSync(path.join(__dirname, '..', 'course-route-view.js'), 'utf8');
     const languageSheetSource = fs.readFileSync(path.join(__dirname, '..', 'study-language-sheet.js'), 'utf8');
     const languageActionsSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'study-language-sheet-actions.ts'), 'utf8');
-    const languageActionsSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'study-language-sheet-actions.ts'), 'utf8');
     assert.match(indexSource, /id="studyLanguageTrigger"/);
     assert.match(indexSource, /id="studyLanguageFlag"/);
     assert.match(indexSource, /aria-controls="studyLanguageSheetOverlay"/);
-    assert.match(indexSource, /window\.renderStudyLanguageSheetView\(\{/);
+    assert.match(indexSource, /renderView: typeof window\\.renderStudyLanguageSheetView/);
     assert.match(indexSource, /onSelect: code => this\.setStudyLanguage\(code\)/);
     assert.match(indexSource, /study-language-sheet\.js/);
     assert.match(languageSheetSource, /const validLanguages = languages\.filter\(\(?language\)? => (?:Boolean\()?language && typeof language === 'object'/);

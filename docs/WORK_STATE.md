@@ -394,3 +394,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se mueve la presentación del aviso temporal de unidades a `src/unit-path-notice-view.ts` y su artefacto `unit-path-notice-view.js`.
 - App conserva la temporización y delega el renderizado/ocultación; se preservan el texto, la duración de 3.200 ms y el comportamiento cuando el nodo no existe.
 - Se añaden pruebas de renderizado, ocultación y nodo ausente. No cambia la navegación ni el progreso.
+
+
+## 2027-01-01 — Lote 13: primer microbloque de App
+- Rama `typescript/app-core-batch-13`: extraído `App.renderStudyLanguageSelector()` a `src/study-language-selector-view.ts` con runtime `study-language-selector-view.js`.
+- Se conserva la API global de `App`; el módulo solo presenta el idioma activo y mantiene los textos/atributos accesibles actuales.
+- Añadida `tests/study-language-selector-view.test.cjs` y el runtime al paquete de preview de `.github/workflows/regression.yml`.
+- Sin cambios en cursos, disponibilidad de idiomas, IndexedDB v1, stores ni backup JSON v3. Type checks, regresión y preview quedan pendientes de CI.

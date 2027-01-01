@@ -5,11 +5,15 @@ interface SrsDashboardOrchestratorVocabulary {
 }
 interface SrsDashboardOrchestratorLesson {
     index: number;
-    lessonIndex?: number;
     title: string;
-    unitId?: string;
-    unitTitle?: string;
     exercises?: unknown[];
+}
+interface SrsDashboardOrchestratorSkillLesson {
+    unitId: string;
+    lessonIndex: number;
+    unitTitle: string;
+    title: string;
+    exercises: unknown[];
 }
 interface SrsDashboardOrchestratorUnit {
     id: string;
@@ -48,7 +52,7 @@ interface SrsDashboardOrchestratorDependencies {
     buildSummary(records: readonly unknown[], totalVocabulary: number): SrsDashboardOrchestratorSummary;
     buildReviewWordLists(entries: readonly (readonly [string, unknown])[], vocabulary: readonly SrsDashboardOrchestratorVocabulary[]): { weakWords: unknown[]; isolatedWords: unknown[] };
     weakestSkill(skillStats: unknown): { key: string } | null;
-    selectSkillLesson?(skillKey: string, lessons: readonly SrsDashboardOrchestratorLesson[]): unknown;
+    selectSkillLesson?(skillKey: string, lessons: readonly SrsDashboardOrchestratorSkillLesson[]): unknown;
     getUnitProgress(level: SrsDashboardOrchestratorLevel, unit: SrsDashboardOrchestratorUnit): SrsDashboardOrchestratorProgress;
     isUnitUnlocked(level: SrsDashboardOrchestratorLevel, unit: SrsDashboardOrchestratorUnit, completedUnits: readonly string[], completedLessons: readonly string[]): boolean;
     buildUnitLessons(unit: SrsDashboardOrchestratorUnit): SrsDashboardOrchestratorLesson[];
@@ -137,7 +141,7 @@ type SrsDashboardOrchestratorRoot = typeof globalThis & { SrsDashboardOrchestrat
         let nextAssessment: { unitId: string; unitTitle: string } | null = null;
         let skillLesson: unknown = null;
         const weakestSkill = dependencies.weakestSkill(app.studyActivity && app.studyActivity.skillStats);
-        const skillLessons: SrsDashboardOrchestratorLesson[] = [];
+        const skillLessons: SrsDashboardOrchestratorSkillLesson[] = [];
         const a1Level = levels.find(level => level.id === 'A1');
         const nextA1Unit = a1Level && a1Level.units.find(unit => !app.completedUnits.includes(unit.id));
         for (const level of levels) {

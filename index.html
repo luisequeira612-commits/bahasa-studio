@@ -1144,28 +1144,21 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     a2ReleaseEnabled: A2_RELEASE_ENABLED
                 });
             },
+            getAdaptiveRecommendationDependencies() {
+                return {
+                    getPolicy: () => window.AdaptiveRecommendationPolicy || null,
+                    getView: () => window.AdaptiveRecommendationView || null,
+                    switchToSrs: () => App.switchView('srs'),
+                    startSession: wordIds => wordIds ? SRSEngine.startSession(wordIds) : SRSEngine.startSession(),
+                    markForReview: wordId => SRSEngine.markForReview(wordId),
+                    updateSrsView: () => this.updateSrsView(),
+                    startUnitAssessment: unitId => LessonEngine.startUnitAssessment(unitId),
+                    openWriting: () => WritingPractice.open(),
+                    startUnitById: (unitId, lessonIndex) => LessonEngine.startUnitById(unitId, lessonIndex)
+                };
+            },
             renderAdaptiveRecommendation(input) {
-                if (!window.AdaptiveRecommendationPolicy || !window.AdaptiveRecommendationView) return;
-                window.AdaptiveRecommendationView.render({
-                    cards: window.AdaptiveRecommendationPolicy.buildCards(input),
-                    onAction: async (action, actionRecommendation) => {
-                        if (action === 'review') {
-                            App.switchView('srs');
-                            await SRSEngine.startSession();
-                        } else if (actionRecommendation.action === 'reinforce') {
-                            for (const wordId of actionRecommendation.wordIds) await SRSEngine.markForReview(wordId);
-                            await this.updateSrsView();
-                            App.switchView('srs');
-                            await SRSEngine.startSession(actionRecommendation.wordIds);
-                        } else if (actionRecommendation.action === 'assessment') {
-                            LessonEngine.startUnitAssessment(actionRecommendation.unitId);
-                        } else if (actionRecommendation.action === 'writing') {
-                            WritingPractice.open();
-                        } else if (actionRecommendation.action === 'lesson') {
-                            LessonEngine.startUnitById(actionRecommendation.unitId, actionRecommendation.lessonIndex);
-                        }
-                    }
-                });
+                return window.AdaptiveRecommendationActions.render(input, this.getAdaptiveRecommendationDependencies());
             },
             getDictionaryActionsDependencies() {
                 return {
@@ -1275,6 +1268,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./study-language-sheet-actions.js"></script>
     <script src="./learning-level-sheet.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
+<script src="./adaptive-recommendation-actions.js"></script>
 <script src="./study-dashboard-view.js"></script>
 <script src="./dictionary-view.js"></script>
 <script src="./dictionary-actions.js"></script>

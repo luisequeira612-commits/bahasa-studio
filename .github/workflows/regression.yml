@@ -213,6 +213,8 @@ jobs:
         run: node --test tests/adaptive-skill-utils.test.cjs
       - name: Run adaptive recommendation policy tests
         run: node --test tests/adaptive-recommendation-policy.test.cjs
+      - name: Run adaptive recommendation action tests
+        run: node --test tests/adaptive-recommendation-actions.test.cjs
       - name: Run tap translation text utility tests
         run: node --test tests/tap-translation-text-utils.test.cjs
       - name: Run tap translation prompt parser tests
@@ -343,6 +345,7 @@ jobs:
             app-navigation-actions.js
             learning-level-sheet.js
             adaptive-recommendation-view.js
+            adaptive-recommendation-actions.js
             study-dashboard-model.js
             network-status-view.js
             ui-visibility-controls.js

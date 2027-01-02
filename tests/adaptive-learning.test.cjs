@@ -132,10 +132,11 @@ test('invalid inputs are handled conservatively without mutating the source', ()
 test('SRS dashboard wires adaptive recommendations to existing learner actions', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="adaptiveRecommendation"/);
+  const actions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
   assert.match(html, /renderAdaptiveRecommendation\(input\)/);
-  assert.match(html, /SRSEngine\.startSession\(\)/);
-  assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
-  assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
+  assert.match(actions, /dependencies\.startSession\(\)/);
+  assert.match(actions, /dependencies\.markForReview\(wordId\)/);
+  assert.match(actions, /dependencies\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
 });
 
 

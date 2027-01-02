@@ -472,3 +472,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan la adaptación del vocabulario, locale, filtrado y callback de voz.
 - Se añaden pruebas específicas; se integra Regression y preview.
 - Sin cambios en cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 23: acciones de recomendaciones adaptativas
+- Rama `typescript/adaptive-recommendation-actions-batch-23-rebased`, apilada sobre el lote 22.
+- Se extrae `renderAdaptiveRecommendation()` a `src/adaptive-recommendation-actions.ts` y runtime `adaptive-recommendation-actions.js`; App mantiene la fachada y proporciona servicios existentes.
+- Se preservan las rutas review/reinforce/assessment/writing/lesson y el orden de llamadas asíncronas.
+- Se añaden pruebas específicas y cobertura Regression/preview.
+- Sin cambios al modelo de recomendación, motor SRS, cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.

@@ -96,10 +96,12 @@ test('card builder shows the empty state only for an exact zero due count', () =
 
 test('App delegates recommendation card modeling while retaining activity actions', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    const method = html.match(/renderAdaptiveRecommendation\(input\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}renderDict\(\)/);
+    const method = html.match(/renderAdaptiveRecommendation\(input\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}getDictionaryActionsDependencies\(\)/);
+    const actions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
     assert.ok(method, 'App.renderAdaptiveRecommendation remains present');
-    assert.match(method[1], /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
-    assert.match(method[1], /SRSEngine\.startSession/);
-    assert.match(method[1], /LessonEngine\.startUnitAssessment/);
-    assert.doesNotMatch(method[1], /AdaptiveLearning\.(recommend|normalizeSrsCount|skillStatsForLanguage|weakestSkill)/);
+    assert.match(method[1], /window\.AdaptiveRecommendationActions\.render/);
+    assert.match(actions, /AdaptiveRecommendationPolicy/);
+    assert.match(actions, /startSession/);
+    assert.match(actions, /startUnitAssessment/);
+    assert.doesNotMatch(actions, /AdaptiveLearning\.(recommend|normalizeSrsCount|skillStatsForLanguage|weakestSkill)/);
 });

@@ -140,3 +140,10 @@ Actualizado: 28 dic 2026.
 - App conserva las fachadas y entrega idioma activo, locale, vocabulario adaptado, vista y síntesis de voz como dependencias.
 - Se añaden pruebas de adaptación, filtros, APIs opcionales y API congelada; se integra Regression y preview.
 - No se modifica contenido curricular, progreso, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 23: acciones de recomendaciones adaptativas
+- Se extrae el renderizado/orquestación de acciones de recomendaciones a `src/adaptive-recommendation-actions.ts` con runtime compatible.
+- App conserva su fachada e inyecta políticas, vista, sesión SRS, refuerzo de palabras, evaluación, escritura y lecciones.
+- Se preserva el orden de acciones y se añaden pruebas de cada ruta, APIs opcionales y API congelada.
+- No se modifican el modelo de recomendación, el motor SRS, los cursos ni el progreso persistido.

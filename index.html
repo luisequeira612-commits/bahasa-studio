@@ -905,41 +905,33 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 );
             },
             renderStudyLanguageSheet() {
-                const languages = LanguageManager.list();
-                const active = LanguageManager.getLanguage(LanguageManager.getActiveLanguage());
-                if (!active) return;
-                const level = CourseData.levels.find(entry => entry.id === this.selectedLearningLevel) || CourseData.levels[0];
-                const progress = level ? this.getLearningLevelProgress(level) : { total: 0, completed: 0, percent: 0 };
-                if (typeof window.renderStudyLanguageSheetView !== 'function') return;
-                window.renderStudyLanguageSheetView({
-                    languages,
-                    active,
-                    level,
-                    progress,
-                    onSelect: code => this.setStudyLanguage(code)
-                });
+                return window.StudyLanguageSheetActions.render(this, this.getStudyLanguageSheetDependencies());
             },
             openStudyLanguageSheet() {
-                const trigger = document.getElementById('studyLanguageTrigger');
-                this.learningSheetReturnFocus = trigger;
-                this.renderStudyLanguageSheet();
-                this.openLearningActionSheet('studyLanguageSheetOverlay');
+                return window.StudyLanguageSheetActions.open(document, this, this.getStudyLanguageSheetDependencies());
+            },
+            getStudyLanguageSheetDependencies() {
+                return {
+                    getLanguages: () => LanguageManager.list(),
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    getLanguage: code => LanguageManager.getLanguage(code),
+                    getLevels: () => CourseData.levels,
+                    getProgress: level => this.getLearningLevelProgress(level),
+                    renderView: typeof window.renderStudyLanguageSheetView === 'function'
+                        ? input => window.renderStudyLanguageSheetView(input)
+                        : undefined,
+                    getTrigger: () => document.getElementById('studyLanguageTrigger'),
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; },
+                    openSheet: id => this.openLearningActionSheet(id),
+                    getStatusElement: () => document.getElementById('studyLanguageSheetStatus'),
+                    setActiveLanguage: code => LanguageManager.setActiveLanguage(code),
+                    reload: () => window.location.reload(),
+                    renderSelector: () => this.renderStudyLanguageSelector(),
+                    renderSheet: () => this.renderStudyLanguageSheet()
+                };
             },
             async setStudyLanguage(code) {
-                const status = document.getElementById('studyLanguageSheetStatus');
-                if (code === LanguageManager.getActiveLanguage()) {
-                    if (status) status.textContent = 'Este idioma ya está activo.';
-                    return;
-                }
-                try {
-                    await LanguageManager.setActiveLanguage(code);
-                    if (status) status.textContent = 'Cambiando de idioma…';
-                    window.location.reload();
-                } catch (error) {
-                    if (status) status.textContent = error && error.message ? error.message : 'No se pudo cambiar el idioma.';
-                    this.renderStudyLanguageSelector();
-                    this.renderStudyLanguageSheet();
-                }
+                return window.StudyLanguageSheetActions.setLanguage(code, this.getStudyLanguageSheetDependencies());
             },
             setDailyGoal(goal) {
                 try {
@@ -1197,99 +1189,27 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.renderCourseRouteView.call(this);
             },
             async updateSrsView() {
-                const due = await SRSEngine.getDueItems();
-                document.getElementById('srsCountText').innerText = due.length;
-                const sessionControls = document.getElementById('srsSessionControls');
-                if (sessionControls) sessionControls.hidden = due.length === 0;
-                const allVocab = getLearningLevels().flatMap(level => level.units.flatMap(unit => unit.vocab || []));
-                const language = LanguageManager.getActiveLanguage();
-                const vocabById = new Map(allVocab.filter(v => v && v.id).map(v => [v.id, adaptSrsVocabulary(v, language)]));
-                const uniqueVocab = getUniqueLearningVocabulary().map(word => adaptSrsVocabulary(word, language)).filter(Boolean);
-                const allIds = new Set([...allVocab.filter(v => v && v.id).map(v => v.id), ...Object.keys(LEGACY_SRS_ID_ALIASES)]);
-                for (const [legacyId, canonicalId] of Object.entries(LEGACY_SRS_ID_ALIASES)) {
-                    const canonicalWord = vocabById.get(canonicalId);
-                    if (canonicalWord) vocabById.set(legacyId, canonicalWord);
-                }
-                const srsByWord = SrsDashboardAggregation.aggregateSrsRecords(
-                    await DB.getAll('srs'), allIds, vocabById
-                );
-                const allSrs = [...srsByWord.values()];
-                const summary = SrsDashboardSummary.buildSummary(allSrs, uniqueVocab.length);
-                document.getElementById('statTotalVocab').innerText = summary.totalVocab;
-                document.getElementById('statTrackedVocab').innerText = summary.trackedVocab;
-                document.getElementById('statMastered').innerText = summary.mastered;
-                document.getElementById('statMasteredPercent').innerText = summary.masteredPercent + '%';
-                const masteredProgress = document.getElementById('statMasteredProgress');
-                if (masteredProgress) {
-                    masteredProgress.style.width = summary.masteredPercent + '%';
-                    masteredProgress.parentElement.setAttribute('aria-valuenow', String(summary.masteredPercent));
-                }
-                document.getElementById('statAttempts').innerText = summary.attempts;
-                document.getElementById('statAccuracy').innerText = summary.accuracyLabel;
-                document.getElementById('statNeedsPractice').innerText = summary.needsPractice;
-                document.getElementById('statSavedForReview').innerText = summary.savedForReview;
-
-                const { weakWords, isolatedWords } = SrsReviewPrioritization.buildSrsReviewWordLists(
-                    Array.from(srsByWord.entries()),
-                    uniqueVocab
-                );
-                let nextLesson = null;
-                let nextAssessment = null;
-                let skillLesson = null;
-                const weakestSkill = typeof AdaptiveLearning !== 'undefined'
-                    ? AdaptiveLearning.weakestSkill(this.studyActivity && this.studyActivity.skillStats)
-                    : null;
-                const skillLessons = [];
-                const a1Level = getLearningLevels().find(level => level.id === 'A1');
-                const nextA1Unit = a1Level && a1Level.units.find(unit => !this.completedUnits.includes(unit.id));
-                for (const level of getLearningLevels()) {
-                    if (level.id === 'A2' && !A2_RELEASE_ENABLED) continue;
-                    if (!['A1', 'A2'].includes(level.id)) continue;
-                    for (const unit of level.units) {
-                        if (this.completedUnits.includes(unit.id)) continue;
-                        // Do not recommend a lesson from a unit the learner cannot open yet.
-                        const unitProgress = getUnitProgressState(level, unit);
-                        if (!isUnitUnlocked(level, unit, this.completedUnits, this.completedLessons)) continue;
-                        if (level.id === 'A1' && (!nextA1Unit || unit.id !== nextA1Unit.id)) continue;
-                        if (unitProgress.allLessonsComplete && unitProgress.requiresAssessment && !unitProgress.approved) {
-                            if (!nextAssessment) nextAssessment = { unitId: unit.id, unitTitle: unit.title };
-                            continue;
-                        }
-                        const unfinishedLessons = buildUnitLessons(unit).filter(entry =>
-                            !this.completedLessons.includes(unitLessonProgressKey(unit.id, entry.index)));
-                        if (!unfinishedLessons.length) continue;
-                        const first = unfinishedLessons[0];
-                        if (!nextLesson) {
-                            nextLesson = { unitId: unit.id, lessonIndex: first.index, unitTitle: unit.title, title: first.title };
-                        }
-                        if (weakestSkill && Array.isArray(first.exercises)) {
-                            skillLessons.push({
-                                unitId: unit.id,
-                                lessonIndex: first.index,
-                                unitTitle: unit.title,
-                                title: first.title,
-                                exercises: first.exercises
-                            });
-                        }
-                    }
-                }
-                if (weakestSkill && typeof AdaptiveLearning.selectSkillLesson === 'function') {
-                    skillLesson = AdaptiveLearning.selectSkillLesson(weakestSkill.key, skillLessons);
-                }
-                this.renderAdaptiveRecommendation({
-                    dueCount: due.length,
-                    weakWords,
-                    isolatedWords,
-                    nextLesson,
-                    nextAssessment,
-                    skillLesson,
-                    language: LanguageManager.getActiveLanguage(),
-                    supportedLanguages: LanguageManager.list().map(({ code }) => code),
-                    skillStatsByLanguage: {
-                        [LanguageManager.getActiveLanguage()]: this.studyActivity && this.studyActivity.skillStats
-                    },
-                    todayXp: this.studyActivity && this.studyActivity.todayXp,
-                    dailyGoal: this.studyActivity && this.studyActivity.dailyGoal
+                return window.SrsDashboardOrchestrator.update(document, this, {
+                    getDueItems: () => SRSEngine.getDueItems(),
+                    getAllSrsRecords: () => DB.getAll('srs'),
+                    getLearningLevels: () => getLearningLevels(),
+                    getUniqueLearningVocabulary: () => getUniqueLearningVocabulary(),
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    listLanguages: () => LanguageManager.list(),
+                    adaptVocabulary: (value, language) => adaptSrsVocabulary(value, language),
+                    legacySrsIdAliases: LEGACY_SRS_ID_ALIASES,
+                    aggregateSrsRecords: (records, ids, vocabulary) => SrsDashboardAggregation.aggregateSrsRecords(records, ids, vocabulary),
+                    buildSummary: (records, total) => SrsDashboardSummary.buildSummary(records, total),
+                    buildReviewWordLists: (entries, vocabulary) => SrsReviewPrioritization.buildSrsReviewWordLists(entries, vocabulary),
+                    weakestSkill: stats => typeof AdaptiveLearning !== 'undefined' ? AdaptiveLearning.weakestSkill(stats) : null,
+                    selectSkillLesson: (skill, lessons) => typeof AdaptiveLearning !== 'undefined' && typeof AdaptiveLearning.selectSkillLesson === 'function'
+                        ? AdaptiveLearning.selectSkillLesson(skill, lessons)
+                        : null,
+                    getUnitProgress: (level, unit) => getUnitProgressState(level, unit),
+                    isUnitUnlocked: (level, unit, units, lessons) => isUnitUnlocked(level, unit, units, lessons),
+                    buildUnitLessons: unit => buildUnitLessons(unit),
+                    unitLessonProgressKey: (unitId, index) => unitLessonProgressKey(unitId, index),
+                    a2ReleaseEnabled: A2_RELEASE_ENABLED
                 });
             },
             renderAdaptiveRecommendation(input) {
@@ -1421,6 +1341,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./study-history.js"></script>
     <script src="./study-history-view.js"></script>
     <script src="./study-language-sheet.js"></script>
+    <script src="./study-language-sheet-actions.js"></script>
     <script src="./learning-level-sheet.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
 <script src="./study-dashboard-view.js"></script>
@@ -1432,6 +1353,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./adaptive-recommendation-policy.js"></script>
     <script src="./srs-dashboard-aggregation.js"></script>
     <script src="./srs-dashboard-summary.js"></script>
+    <script src="./srs-dashboard-orchestrator.js"></script>
     <script src="./adaptive-learning.js"></script>
     <script src="./writing-practice-tasks.js"></script>
     <script src="./writing-practice.js"></script>

@@ -93,9 +93,9 @@ test('nodes, bubble and sheet have 44px targets and motion respects reduced-moti
   for (const selector of ['.current-unit-start-bubble', '.unit-bottom-sheet', '.unit-sheet-overlay', '.learning-unit-node.just-completed::after']) {
     assert.ok(reduced.includes(selector), selector + ' must disable motion');
   }
-  const html = await read('index.html');
+  const [html, scrollSource] = await Promise.all([read('index.html'), read('current-unit-scroll-actions.js')]);
   assert.match(html, /unit-sheet-slide-out/);
-  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.match(scrollSource, /prefers-reduced-motion: reduce/);
 });
 
 test('phase four increments the offline cache without changing the storage schema', async () => {
@@ -132,8 +132,9 @@ test('phase four layout uses one spacing rule, a separated red progress ring and
   assert.ok(route.includes("currentTitle.style.whiteSpace = 'normal'"));
   assert.ok(route.includes("currentTitle.style.webkitLineClamp = '2'"));
   assert.ok(route.includes("currentTitle.style.maxHeight = '30px'"));
-  assert.ok(html.includes('const targetTop = stickyTop + banner.getBoundingClientRect().height + 12'));
-  assert.ok(html.includes("window.matchMedia('(prefers-reduced-motion: reduce)')"));
+  const scrollSource = await read('current-unit-scroll-actions.js');
+  assert.ok(scrollSource.includes('const targetTop = stickyTop + banner.getBoundingClientRect().height + 12'));
+  assert.ok(scrollSource.includes("windowRef.matchMedia('(prefers-reduced-motion: reduce)')"));
   const css = await read('styles.css');
   assert.match(css, /prefers-reduced-motion:reduce/);
 });

@@ -100,7 +100,8 @@ test('App delegates recommendation card modeling while retaining activity action
     const actions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
     assert.ok(method, 'App.renderAdaptiveRecommendation remains present');
     assert.match(method[1], /window\.AdaptiveRecommendationActions\.render/);
-    assert.match(actions, /AdaptiveRecommendationPolicy/);
+    assert.match(actions, /dependencies\.getPolicy\(\)/);
+    assert.match(actions, /dependencies\.getView\(\)/);
     assert.match(actions, /startSession/);
     assert.match(actions, /startUnitAssessment/);
     assert.doesNotMatch(actions, /AdaptiveLearning\.(recommend|normalizeSrsCount|skillStatsForLanguage|weakestSkill)/);

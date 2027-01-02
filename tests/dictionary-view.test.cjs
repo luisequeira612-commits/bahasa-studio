@@ -127,19 +127,24 @@ test('dictionary renderer clears old cards, skips incomplete entries and tolerat
     assert.doesNotThrow(() => view.render({ container: null, entries: [] }));
 });
 
-test('dictionary integration keeps vocabulary adaptation in App and preserves filter and refresh call sites', () => {
+test('dictionary integration delegates actions while preserving vocabulary adaptation and UI call sites', () => {
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const moduleSource = fs.readFileSync(path.join(root, 'dictionary-view.js'), 'utf8');
+    const actionsSource = fs.readFileSync(path.join(root, 'dictionary-actions.js'), 'utf8');
     const appRender = html.match(/renderDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}filterDict\(\)/);
     assert.ok(appRender, 'App.renderDict remains present');
-    assert.match(appRender[1], /LanguageManager\.getActiveLanguage\(\)/);
-    assert.match(appRender[1], /CurriculumLoader\.adaptVocabulary\(rawWord, language\)/);
-    assert.match(appRender[1], /DictionaryView\.render\(/);
-    assert.doesNotMatch(appRender[1], /innerHTML\s*=/);
+    assert.match(appRender[1], /window\.DictionaryActions\.render\(/);
+    assert.match(actionsSource, /getActiveLanguage\(\)/);
+    assert.match(actionsSource, /adaptVocabulary\(rawWord, language\)/);
+    assert.match(actionsSource, /view\.render\(/);
+    assert.doesNotMatch(actionsSource, /innerHTML\s*=/);
     assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
+    assert.match(html, /<script src="\.\/dictionary-actions\.js"><\/script>/);
     assert.match(html, /oninput="App\.filterDict\(\)"/);
-    assert.match(html, /filterDict\(\)\s*\{\s*const query = document\.getElementById\('dictSearch'\)\.value;\s*return window\.DictionaryView\.filterCards\(document, query\);/);
+    const appFilter = html.match(/filterDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}escapeHtml\(/);
+    assert.ok(appFilter, 'App.filterDict remains present');
+    assert.match(appFilter[1], /window\.DictionaryActions\.filter\(search\.value/);
     assert.match(moduleSource, /querySelectorAll\('#dictContainer \.card'\)/);
     assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
         'application initialization continues loading the dictionary');

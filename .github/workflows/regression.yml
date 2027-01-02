@@ -342,6 +342,7 @@ jobs:
             learning-level-sheet.js
             learning-level-sheet-actions.js
             adaptive-recommendation-view.js
+            adaptive-recommendation-actions.js
             study-dashboard-model.js
             network-status-view.js
             ui-visibility-controls.js
@@ -354,6 +355,7 @@ jobs:
             learning-level-selection.js
             study-dashboard-view.js
             dictionary-view.js
+            dictionary-actions.js
             navigation-pills-view.js
             learning-tool-panel-view.js
             current-unit-jump-view.js

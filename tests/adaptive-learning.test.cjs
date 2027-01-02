@@ -10,6 +10,7 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'adaptive-learning.js'
 const aggregationSource = fs.readFileSync(path.join(__dirname, '..', 'srs-aggregation-utils.js'), 'utf8');
 const skillUtilsSource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-skill-utils.js'), 'utf8');
 const recommendationPolicySource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-policy.js'), 'utf8');
+const recommendationActionsSource = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
 const srsEngineSource = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(aggregationSource, sandbox);
@@ -133,9 +134,10 @@ test('SRS dashboard wires adaptive recommendations to existing learner actions',
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(html, /id="adaptiveRecommendation"/);
   assert.match(html, /renderAdaptiveRecommendation\(input\)/);
-  assert.match(html, /SRSEngine\.startSession\(\)/);
-  assert.match(html, /SRSEngine\.markForReview\(wordId\)/);
-  assert.match(html, /LessonEngine\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
+  assert.match(html, /window\.AdaptiveRecommendationActions\.render\(input/);
+  assert.match(recommendationActionsSource, /dependencies\.startSession\(\)/);
+  assert.match(recommendationActionsSource, /dependencies\.markForReview\(wordId\)/);
+  assert.match(recommendationActionsSource, /dependencies\.startUnitById\(actionRecommendation\.unitId, actionRecommendation\.lessonIndex\)/);
 });
 
 
@@ -193,7 +195,7 @@ test('adaptive dashboard passes the saved skill profile into recommendation logi
   const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   assert.match(dashboard, /language: activeLanguage/);
   assert.match(dashboard, /skillStatsByLanguage:/);
-  assert.match(html, /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
+  assert.match(recommendationActionsSource, /policy\.buildCards\(input\)/);
   assert.match(recommendationPolicySource, /function recommend\(/);
 });
 
@@ -223,8 +225,9 @@ test('writing recommendations preserve urgent review and weak-word priorities', 
 });
 
 test('adaptive dashboard connects the writing recommendation to the existing writing notebook', () => {
+  assert.match(recommendationActionsSource, /dependencies\.openWriting\(\)/);
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /WritingPractice\.open\(\)/);
+  assert.match(html, /openWriting: \(\) => WritingPractice\.open\(\)/);
 });
 
 
@@ -587,7 +590,7 @@ test('Learn shows a compact SRS-only row with live counts and hides it when no r
   assert.match(view, /Punto débil: /);
   assert.match(view, /button\.textContent = isReview \? 'Repasar'/);
   assert.match(recommendationPolicySource, /visible: isLearnReviewCard \? reviewCount > 0/);
-  assert.match(html, /if \(action === 'review'\) \{\s*App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
+  assert.match(recommendationActionsSource, /if \(action === 'review'\) \{\s*dependencies\.switchToSrs\(\);\s*await dependencies\.startSession\(\);/);
   assert.match(view, /card\.reviewCount \+ \(card\.reviewCount === 1/);
 });
 
@@ -599,7 +602,7 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
   assert.match(recommendationPolicySource, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);
   assert.match(recommendationPolicySource, /reviewCount === 0 && recommendation\.action !== 'none'/);
   assert.match(recommendationPolicySource, /hostId === 'adaptiveRecommendation' && data\.dueCount === 0/);
-  assert.match(html, /App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
+  assert.match(recommendationActionsSource, /dependencies\.switchToSrs\(\);\s*await dependencies\.startSession\(\);/);
 });
 
 
@@ -636,7 +639,7 @@ test('reinforcement recommendations start a session limited to their selected wo
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /async startSession\(wordIds = null\)/);
   assert.match(srsEngineSource, /const sessionDue = selectedIds\s*\?/);
-  assert.match(html, /await SRSEngine\.startSession\(actionRecommendation\.wordIds\)/);
+  assert.match(recommendationActionsSource, /await dependencies\.startSession\(actionRecommendation\.wordIds\)/);
 });
 
 test('a successful same-day SRS reinforcement advances the next review date', () => {

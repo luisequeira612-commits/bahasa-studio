@@ -119,6 +119,8 @@ jobs:
         run: node --test tests/html-escape.test.cjs
       - name: Run storage persistence view tests
         run: node --test tests/storage-persistence-view.test.cjs
+      - name: Run storage persistence actions tests
+        run: node --test tests/storage-persistence-actions.test.cjs
       - name: Run audio voice utility tests
         run: node --test tests/audio-voice-utils.test.cjs
       - name: Run audio engine fallback tests
@@ -307,6 +309,7 @@ jobs:
             guided-writing-checklist.js
             html-escape.js
             storage-persistence-view.js
+            storage-persistence-actions.js
             srs-vocabulary-utils.js
             srs-review-prioritization.js
             word-meaning-popup.js

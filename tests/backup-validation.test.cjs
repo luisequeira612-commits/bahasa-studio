@@ -9,6 +9,7 @@ const { test } = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const database = fs.readFileSync(path.join(root, 'db.js'), 'utf8');
+const storageActions = fs.readFileSync(path.join(root, 'storage-persistence-actions.js'), 'utf8');
 
 function loadValidator(overrides = {}) {
     const window = {};
@@ -147,7 +148,7 @@ test('social metadata uses the deployed icon and keeps the app UI language Spani
 
 test('storage persistence request and accessible status are already wired into startup and settings', () => {
     assert.match(html, /await navigator\.storage\.persist\(\)/);
-    assert.match(html, /navigator\.storage\.persisted\(\)/);
+    assert.match(storageActions, /storage\.persisted\(\)/);
     assert.match(html, /id="storagePersistenceStatus" role="status" aria-live="polite"/);
     assert.match(html, /reduce el riesgo de que el navegador elimine los datos/);
 });

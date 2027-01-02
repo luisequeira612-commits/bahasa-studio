@@ -347,6 +347,7 @@ jobs:
             network-status-view.js
             ui-visibility-controls.js
             unit-sheet-lifecycle.js
+            unit-sheet-open-actions.js
             course-progress-view.js
             study-dashboard-coordinator.js
             study-activity-actions.js

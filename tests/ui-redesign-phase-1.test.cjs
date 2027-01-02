@@ -14,6 +14,7 @@ const appAndRouteSource = html + '\n' + routeSource;
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 const progressionSource = fs.readFileSync(path.join(root, 'course-progression.js'), 'utf8');
+const unitSheetActions = fs.readFileSync(path.join(root, 'unit-sheet-open-actions.js'), 'utf8');
 
 test('primary navigation exposes exactly four requested destinations', () => {
     const nav = html.match(/<nav class="nav-bottom"[\s\S]*?<\/nav>/);
@@ -103,11 +104,11 @@ test('B2 shows implemented U1–U5, keeps later units as placeholders and preser
 
 test('unit bottom sheet includes title, description, lesson progress, lesson CTA and grammar', () => {
     assert.match(html, /id="unitBottomSheet"[^>]*role="dialog"/);
-    assert.match(html, /id="unitSheetTitle"/);
-    assert.match(html, /unit\.desc/);
-    assert.match(html, /progress\.completedLessonCount/);
-    assert.match(html, /Empezar lección /);
-    assert.match(html, /Ver gramática/);
+    assert.match(unitSheetActions, /id="unitSheetTitle"/);
+    assert.match(unitSheetActions, /unit\.desc/);
+    assert.match(unitSheetActions, /progress\.completedLessonCount/);
+    assert.match(unitSheetActions, /Empezar lección /);
+    assert.match(unitSheetActions, /Ver gramática/);
     assert.match(html, /handleUnitSheetBackdrop\(event\)/);
     assert.match(html, /event\.changedTouches\[0\]\.clientY - this\.unitSheetTouchStart > 80/);
     assert.match(html, /event\.key === 'Escape'/);

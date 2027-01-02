@@ -105,3 +105,10 @@ Actualizado: 28 dic 2026.
 - App conserva su fachada y entrega el callback de actualización de visibilidad; se preservan el banner fijo, la burbuja de inicio, el centrado alternativo y `prefers-reduced-motion`.
 - Se añaden pruebas para los tres modos de desplazamiento, ruta/unidad ausente y movimiento reducido; se integra Regression y preview.
 - No se modifican navegación, progreso, currículo, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 18: orquestación del panel SRS
+- Se extrae la orquestación de `App.updateSrsView()` a `src/srs-dashboard-orchestrator.ts` y runtime compatible.
+- El módulo coordina carga de repasos, vocabulario y aliases, agregación, resumen, priorización y recomendaciones; App conserva la fachada e inyecta los servicios de dominio.
+- Se añaden pruebas para estadísticas, unidades accesibles, evaluaciones pendientes, recomendaciones, DOM opcional y API congelada.
+- Se mantienen intactos el motor SRS, sus datos persistidos, IndexedDB v1 y backup JSON v3.

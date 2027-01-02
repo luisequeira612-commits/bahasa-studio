@@ -578,6 +578,7 @@ test('the adaptive dashboard hides the all-clear mascot whenever a recommendatio
 
 test('Learn shows a compact SRS-only row with live counts and hides it when no reviews are due', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const recommendationActions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
   assert.match(html, /id="adaptiveRecommendationLearn"[^>]*aria-label="Repaso pendiente" hidden/);
   assert.match(html, /#adaptiveRecommendationLearn\[hidden\] \{ display:none !important; \}/);
   assert.match(html, /adaptive-review-card-row \{ display:flex; align-items:center; justify-content:space-between;/);
@@ -597,6 +598,7 @@ test('Learn shows a compact SRS-only row with live counts and hides it when no r
 
 test('Aprender keeps the compact SRS card separate from the actionable lesson recommendation', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const recommendationActions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
   assert.match(html, /id="adaptiveRecommendationLearn"[^>]*aria-label="Repaso pendiente" hidden/);
   assert.match(html, /id="adaptiveLearningRecommendationLearn"[^>]*aria-label="Tu siguiente paso recomendado" hidden/);
   assert.match(recommendationPolicySource, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);

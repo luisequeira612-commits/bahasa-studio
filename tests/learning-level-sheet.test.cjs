@@ -111,13 +111,11 @@ test('App loads an unloaded level before changing the selected route and ignores
 
 test('learning level selector shows metadata for unloaded levels without calculating progress from missing units', () => {
     const indexSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    const renderStart = indexSource.indexOf('renderLearningLevelSheet() {');
-    const renderEnd = indexSource.indexOf('openLearningLevelSheet() {', renderStart);
-    assert.ok(renderStart >= 0 && renderEnd > renderStart);
-    const render = indexSource.slice(renderStart, renderEnd);
-    assert.match(render, /const hasUnits = Array\.isArray\(level\.units\) && level\.units\.length > 0/);
-    assert.match(render, /Number\.isInteger\(level\.totalUnits\)/,
+    const actionSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'learning-level-sheet-actions.ts'), 'utf8');
+    assert.match(indexSource, /renderLearningLevelSheet\(\)\s*\{\s*return window\.LearningLevelSheetActions\.render/);
+    assert.match(actionSource, /const hasUnits = Array\.isArray\(level\.units\) && level\.units\.length > 0/);
+    assert.match(actionSource, /Number\.isSafeInteger\(level\.totalUnits\)/,
         'unloaded descriptors may expose their published unit count');
-    assert.match(render, /this\.learningLevelLoads\.has\(level\.id\)/,
+    assert.match(actionSource, /app\.learningLevelLoads\.has\(level\.id\)/,
         'the level currently loading cannot be requested repeatedly from the sheet');
 });

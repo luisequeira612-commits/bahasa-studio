@@ -1201,48 +1201,40 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 });
             },
             renderAdaptiveRecommendation(input) {
-                if (!window.AdaptiveRecommendationPolicy || !window.AdaptiveRecommendationView) return;
-                window.AdaptiveRecommendationView.render({
-                    cards: window.AdaptiveRecommendationPolicy.buildCards(input),
-                    onAction: async (action, actionRecommendation) => {
-                        if (action === 'review') {
-                            App.switchView('srs');
-                            await SRSEngine.startSession();
-                        } else if (actionRecommendation.action === 'reinforce') {
-                            for (const wordId of actionRecommendation.wordIds) await SRSEngine.markForReview(wordId);
-                            await this.updateSrsView();
-                            App.switchView('srs');
-                            await SRSEngine.startSession(actionRecommendation.wordIds);
-                        } else if (actionRecommendation.action === 'assessment') {
-                            LessonEngine.startUnitAssessment(actionRecommendation.unitId);
-                        } else if (actionRecommendation.action === 'writing') {
-                            WritingPractice.open();
-                        } else if (actionRecommendation.action === 'lesson') {
-                            LessonEngine.startUnitById(actionRecommendation.unitId, actionRecommendation.lessonIndex);
-                        }
-                    }
+                if (!window.AdaptiveRecommendationActions) return;
+                return window.AdaptiveRecommendationActions.render(input, {
+                    getPolicy: () => window.AdaptiveRecommendationPolicy || null,
+                    getView: () => window.AdaptiveRecommendationView || null,
+                    switchToSrs: () => App.switchView('srs'),
+                    startSession: wordIds => SRSEngine.startSession(wordIds),
+                    markForReview: wordId => SRSEngine.markForReview(wordId),
+                    updateSrsView: () => this.updateSrsView(),
+                    startUnitAssessment: unitId => LessonEngine.startUnitAssessment(unitId),
+                    openWriting: () => WritingPractice.open(),
+                    startUnitById: (unitId, lessonIndex) => LessonEngine.startUnitById(unitId, lessonIndex)
                 });
             },
             renderDict() {
-                const container = document.getElementById('dictContainer');
-                if (!container || typeof DictionaryView === 'undefined') return;
-                const language = LanguageManager.getActiveLanguage();
-                const locale = LanguageManager.getLocale(language) || 'und';
-                const entries = getUniqueLearningVocabulary()
-                    .map(rawWord => CurriculumLoader.adaptVocabulary(rawWord, language))
-                    .filter(word => word && word.text && word.translation);
-                DictionaryView.render({
-                    container,
-                    entries,
-                    locale,
-                    onSpeak: word => {
+                if (!window.DictionaryActions) return;
+                return window.DictionaryActions.render({
+                    document,
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    getLocale: language => LanguageManager.getLocale(language),
+                    getUniqueLearningVocabulary: () => getUniqueLearningVocabulary(),
+                    adaptVocabulary: (rawWord, language) => CurriculumLoader.adaptVocabulary(rawWord, language),
+                    getDictionaryView: () => typeof DictionaryView === 'undefined' ? null : DictionaryView,
+                    speak: word => {
                         if (typeof AudioEngine !== 'undefined') AudioEngine.speak(word);
                     }
                 });
             },
             filterDict() {
-                const query = document.getElementById('dictSearch').value;
-                return window.DictionaryView.filterCards(document, query);
+                const search = document.getElementById('dictSearch');
+                if (!search || !window.DictionaryActions) return;
+                return window.DictionaryActions.filter(search.value, {
+                    document,
+                    getDictionaryView: () => window.DictionaryView || null
+                });
             },
             escapeHtml(str) {
                 return HtmlEscape.escapeHtml(str);
@@ -1333,8 +1325,10 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./learning-level-sheet.js"></script>
     <script src="./learning-level-sheet-actions.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
+    <script src="./adaptive-recommendation-actions.js"></script>
 <script src="./study-dashboard-view.js"></script>
 <script src="./dictionary-view.js"></script>
+    <script src="./dictionary-actions.js"></script>
     <script src="./study-activity-records.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./srs-aggregation-utils.js"></script>

@@ -142,7 +142,9 @@ test('dictionary integration delegates actions while preserving vocabulary adapt
     assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
     assert.match(html, /<script src="\.\/dictionary-actions\.js"><\/script>/);
     assert.match(html, /oninput="App\.filterDict\(\)"/);
-    assert.match(appRender[1], /window\.DictionaryActions\.filter\(search\.value/);
+    const appFilter = html.match(/filterDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}escapeHtml\(/);
+    assert.ok(appFilter, 'App.filterDict remains present');
+    assert.match(appFilter[1], /window\.DictionaryActions\.filter\(search\.value/);
     assert.match(moduleSource, /querySelectorAll\('#dictContainer \.card'\)/);
     assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
         'application initialization continues loading the dictionary');

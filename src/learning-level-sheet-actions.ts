@@ -5,7 +5,7 @@ type LearningLevelSheetDependencies = Readonly<{
  getProgress(level: LearningLevelSheetLevel): { completed: number; total: number; percent?: number };
  selectedLevelId: string; loadingLevelIds: ReadonlySet<string>; a2ReleaseEnabled: boolean;
  renderView(input: { content: HTMLElement | null; levels: LearningLevelSheetViewLevel[]; onSelect: (levelId: string) => unknown }): unknown;
- selectLevel(levelId: string): unknown; setReturnFocus(element: HTMLElement): void; openSheet(id: string): unknown;
+ selectLevel(levelId: string): unknown; setReturnFocus(element: HTMLElement | null): void; openSheet(id: string): unknown;
 }>;
 type LearningLevelSheetActionsApi = Readonly<{ render(dependencies: LearningLevelSheetDependencies): unknown; open(dependencies: LearningLevelSheetDependencies): unknown }>;
 type LearningLevelSheetActionsRoot = Window & typeof globalThis & { LearningLevelSheetActions?: LearningLevelSheetActionsApi };
@@ -28,7 +28,7 @@ type LearningLevelSheetActionsRoot = Window & typeof globalThis & { LearningLeve
   const overlay = dependencies.document.getElementById('learningLevelSheetOverlay');
   const trigger = dependencies.document.getElementById('learningLevelTrigger');
   if (!overlay) return;
-  if (trigger) dependencies.setReturnFocus(trigger);
+  dependencies.setReturnFocus(trigger);
   const status = dependencies.document.getElementById('learningLevelSheetStatus');
   if (status && dependencies.loadingLevelIds.size === 0) status.textContent = '';
   render(dependencies);

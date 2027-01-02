@@ -17,7 +17,7 @@
   const overlay = dependencies.document.getElementById('learningLevelSheetOverlay');
   const trigger = dependencies.document.getElementById('learningLevelTrigger');
   if (!overlay) return;
-  if (trigger) dependencies.setReturnFocus(trigger);
+  dependencies.setReturnFocus(trigger);
   const status = dependencies.document.getElementById('learningLevelSheetStatus');
   if (status && dependencies.loadingLevelIds.size === 0) status.textContent = '';
   render(dependencies);

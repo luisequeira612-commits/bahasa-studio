@@ -194,7 +194,8 @@ test('adaptive dashboard passes the saved skill profile into recommendation logi
   const dashboard = fs.readFileSync(path.join(__dirname, '..', 'src/srs-dashboard-orchestrator.ts'), 'utf8');
   assert.match(dashboard, /language: activeLanguage/);
   assert.match(dashboard, /skillStatsByLanguage:/);
-  assert.match(html, /AdaptiveRecommendationPolicy\.buildCards\(input\)/);
+  const recommendationActions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
+  assert.match(recommendationActions, /policy\.buildCards\(input\)/);
   assert.match(recommendationPolicySource, /function recommend\(/);
 });
 
@@ -588,7 +589,7 @@ test('Learn shows a compact SRS-only row with live counts and hides it when no r
   assert.match(view, /Punto débil: /);
   assert.match(view, /button\.textContent = isReview \? 'Repasar'/);
   assert.match(recommendationPolicySource, /visible: isLearnReviewCard \? reviewCount > 0/);
-  assert.match(html, /if \(action === 'review'\) \{\s*App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
+  assert.match(recommendationActions, /if \(action === 'review'\) \{\s*dependencies\.switchToSrs\(\);\s*await dependencies\.startSession\(\);/);
   assert.match(view, /card\.reviewCount \+ \(card\.reviewCount === 1/);
 });
 
@@ -600,7 +601,7 @@ test('Aprender keeps the compact SRS card separate from the actionable lesson re
   assert.match(recommendationPolicySource, /const isLearnRecommendationCard = hostId === 'adaptiveLearningRecommendationLearn'/);
   assert.match(recommendationPolicySource, /reviewCount === 0 && recommendation\.action !== 'none'/);
   assert.match(recommendationPolicySource, /hostId === 'adaptiveRecommendation' && data\.dueCount === 0/);
-  assert.match(html, /App\.switchView\('srs'\);\s*await SRSEngine\.startSession\(\);/);
+  assert.match(recommendationActions, /dependencies\.switchToSrs\(\);\s*await dependencies\.startSession\(\);/);
 });
 
 
@@ -637,7 +638,8 @@ test('reinforcement recommendations start a session limited to their selected wo
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(srsEngineSource, /async startSession\(wordIds = null\)/);
   assert.match(srsEngineSource, /const sessionDue = selectedIds\s*\?/);
-  assert.match(html, /await SRSEngine\.startSession\(actionRecommendation\.wordIds\)/);
+  const recommendationActions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
+  assert.match(recommendationActions, /await dependencies\.startSession\(actionRecommendation\.wordIds\)/);
 });
 
 test('a successful same-day SRS reinforcement advances the next review date', () => {

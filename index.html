@@ -1167,26 +1167,25 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                     }
                 });
             },
-            renderDict() {
-                const container = document.getElementById('dictContainer');
-                if (!container || typeof DictionaryView === 'undefined') return;
-                const language = LanguageManager.getActiveLanguage();
-                const locale = LanguageManager.getLocale(language) || 'und';
-                const entries = getUniqueLearningVocabulary()
-                    .map(rawWord => CurriculumLoader.adaptVocabulary(rawWord, language))
-                    .filter(word => word && word.text && word.translation);
-                DictionaryView.render({
-                    container,
-                    entries,
-                    locale,
-                    onSpeak: word => {
+            getDictionaryActionsDependencies() {
+                return {
+                    document,
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    getLocale: language => LanguageManager.getLocale(language),
+                    getUniqueLearningVocabulary: () => getUniqueLearningVocabulary(),
+                    adaptVocabulary: (rawWord, language) => CurriculumLoader.adaptVocabulary(rawWord, language),
+                    getDictionaryView: () => typeof window.DictionaryView !== 'undefined' ? window.DictionaryView : null,
+                    speak: word => {
                         if (typeof AudioEngine !== 'undefined') AudioEngine.speak(word);
                     }
-                });
+                };
+            },
+            renderDict() {
+                return window.DictionaryActions.render(this.getDictionaryActionsDependencies());
             },
             filterDict() {
                 const query = document.getElementById('dictSearch').value;
-                return window.DictionaryView.filterCards(document, query);
+                return window.DictionaryActions.filter(query, this.getDictionaryActionsDependencies());
             },
             escapeHtml(str) {
                 return HtmlEscape.escapeHtml(str);
@@ -1278,6 +1277,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./adaptive-recommendation-view.js"></script>
 <script src="./study-dashboard-view.js"></script>
 <script src="./dictionary-view.js"></script>
+<script src="./dictionary-actions.js"></script>
     <script src="./study-activity-records.js"></script>
     <script src="./study-activity.js"></script>
     <script src="./srs-aggregation-utils.js"></script>

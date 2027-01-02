@@ -131,15 +131,18 @@ test('dictionary integration keeps vocabulary adaptation in App and preserves fi
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const moduleSource = fs.readFileSync(path.join(root, 'dictionary-view.js'), 'utf8');
-    const appRender = html.match(/renderDict\(\)\s*\{([\s\S]*?)\n\s{12}\},\n\s{12}filterDict\(\)/);
-    assert.ok(appRender, 'App.renderDict remains present');
-    assert.match(appRender[1], /LanguageManager\.getActiveLanguage\(\)/);
-    assert.match(appRender[1], /CurriculumLoader\.adaptVocabulary\(rawWord, language\)/);
-    assert.match(appRender[1], /DictionaryView\.render\(/);
-    assert.doesNotMatch(appRender[1], /innerHTML\s*=/);
+    const actionsSource = fs.readFileSync(path.join(root, 'dictionary-actions.js'), 'utf8');
+    assert.match(html, /getDictionaryActionsDependencies\(\)/);
+    assert.match(html, /window\.DictionaryActions\.render\(this\.getDictionaryActionsDependencies\(\)\)/);
+    assert.match(html, /window\.DictionaryActions\.filter\(query, this\.getDictionaryActionsDependencies\(\)\)/);
+    assert.match(actionsSource, /dependencies\.getActiveLanguage\(\)/);
+    assert.match(actionsSource, /dependencies\.adaptVocabulary\(rawWord, language\)/);
+    assert.match(actionsSource, /view\.render\(/);
+    assert.doesNotMatch(actionsSource, /innerHTML\s*=/);
     assert.match(html, /<script src="\.\/dictionary-view\.js"><\/script>/);
+    assert.match(html, /<script src="\.\/dictionary-actions\.js"><\/script>/);
     assert.match(html, /oninput="App\.filterDict\(\)"/);
-    assert.match(html, /filterDict\(\)\s*\{\s*const query = document\.getElementById\('dictSearch'\)\.value;\s*return window\.DictionaryView\.filterCards\(document, query\);/);
+    assert.match(actionsSource, /view\.filterCards\(dependencies\.document, query\)/);
     assert.match(moduleSource, /querySelectorAll\('#dictContainer \.card'\)/);
     assert.equal((html.match(/this\.renderDict\(\)/g) || []).length, 1,
         'application initialization continues loading the dictionary');

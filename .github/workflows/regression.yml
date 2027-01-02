@@ -183,6 +183,8 @@ jobs:
         run: node --test tests/topbar-ui.test.cjs
       - name: Run dictionary view tests
         run: node --test tests/dictionary-view.test.cjs
+      - name: Run dictionary action tests
+        run: node --test tests/dictionary-actions.test.cjs
       - name: Run local study history tests
         run: node --test tests/study-history.test.cjs
       - name: Run study history record tests
@@ -354,6 +356,7 @@ jobs:
             learning-level-selection.js
             study-dashboard-view.js
             dictionary-view.js
+            dictionary-actions.js
             navigation-pills-view.js
             learning-tool-panel-view.js
             current-unit-jump-view.js

@@ -133,3 +133,10 @@ Actualizado: 28 dic 2026.
 - App conserva las fachadas y proporciona dependencias explícitas de progreso, desbloqueo, navegación y DOM; se mantienen el contenido visual y la restauración del foco.
 - Se añaden pruebas de apertura, bloqueo, repaso, evaluación final, validación de índices y API congelada; se integra Regression y preview.
 - No se modifican cursos, datos curriculares, progreso persistido, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 22: acciones de renderizado del diccionario
+- Se extraen el renderizado contextual del diccionario y el filtrado de tarjetas a `src/dictionary-actions.ts` con runtime compatible.
+- App conserva las fachadas y entrega idioma activo, locale, vocabulario adaptado, vista y síntesis de voz como dependencias.
+- Se añaden pruebas de adaptación, filtros, APIs opcionales y API congelada; se integra Regression y preview.
+- No se modifica contenido curricular, progreso, IndexedDB v1 ni backup JSON v3.

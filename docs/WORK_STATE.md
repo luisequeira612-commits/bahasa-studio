@@ -464,3 +464,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan desbloqueo, progreso, evaluación final, repaso de lecciones, renderizado y restauración del foco.
 - Se añaden pruebas específicas; se integra Regression y preview.
 - Sin cambios en cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 22: acciones de renderizado del diccionario
+- Rama `typescript/dictionary-actions-batch-22`, apilada sobre el lote 21.
+- Se extraen `renderDict()` y `filterDict()` a `src/dictionary-actions.ts` y runtime `dictionary-actions.js`; App conserva las fachadas y entrega dependencias de idioma, currículo, vista y audio.
+- Se preservan la adaptación del vocabulario, locale, filtrado y callback de voz.
+- Se añaden pruebas específicas; se integra Regression y preview.
+- Sin cambios en cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.

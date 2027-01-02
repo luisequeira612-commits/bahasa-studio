@@ -108,7 +108,7 @@ test('unit bottom sheet includes title, description, lesson progress, lesson CTA
     assert.match(unitSheetActions, /unit\.desc/);
     assert.match(unitSheetActions, /progress\.completedLessonCount/);
     assert.match(unitSheetActions, /Empezar lección /);
-    assert.match(html, /Ver gramática/);
+    assert.match(unitSheetActions, /Ver gramática/);
     assert.match(html, /handleUnitSheetBackdrop\(event\)/);
     assert.match(html, /event\.changedTouches\[0\]\.clientY - this\.unitSheetTouchStart > 80/);
     assert.match(html, /event\.key === 'Escape'/);

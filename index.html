@@ -905,41 +905,33 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 );
             },
             renderStudyLanguageSheet() {
-                const languages = LanguageManager.list();
-                const active = LanguageManager.getLanguage(LanguageManager.getActiveLanguage());
-                if (!active) return;
-                const level = CourseData.levels.find(entry => entry.id === this.selectedLearningLevel) || CourseData.levels[0];
-                const progress = level ? this.getLearningLevelProgress(level) : { total: 0, completed: 0, percent: 0 };
-                if (typeof window.renderStudyLanguageSheetView !== 'function') return;
-                window.renderStudyLanguageSheetView({
-                    languages,
-                    active,
-                    level,
-                    progress,
-                    onSelect: code => this.setStudyLanguage(code)
-                });
+                return window.StudyLanguageSheetActions.render(this, this.getStudyLanguageSheetDependencies());
             },
             openStudyLanguageSheet() {
-                const trigger = document.getElementById('studyLanguageTrigger');
-                this.learningSheetReturnFocus = trigger;
-                this.renderStudyLanguageSheet();
-                this.openLearningActionSheet('studyLanguageSheetOverlay');
+                return window.StudyLanguageSheetActions.open(document, this, this.getStudyLanguageSheetDependencies());
+            },
+            getStudyLanguageSheetDependencies() {
+                return {
+                    getLanguages: () => LanguageManager.list(),
+                    getActiveLanguage: () => LanguageManager.getActiveLanguage(),
+                    getLanguage: code => LanguageManager.getLanguage(code),
+                    getLevels: () => CourseData.levels,
+                    getProgress: level => this.getLearningLevelProgress(level),
+                    renderView: typeof window.renderStudyLanguageSheetView === 'function'
+                        ? input => window.renderStudyLanguageSheetView(input)
+                        : undefined,
+                    getTrigger: () => document.getElementById('studyLanguageTrigger'),
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; },
+                    openSheet: id => this.openLearningActionSheet(id),
+                    getStatusElement: () => document.getElementById('studyLanguageSheetStatus'),
+                    setActiveLanguage: code => LanguageManager.setActiveLanguage(code),
+                    reload: () => window.location.reload(),
+                    renderSelector: () => this.renderStudyLanguageSelector(),
+                    renderSheet: () => this.renderStudyLanguageSheet()
+                };
             },
             async setStudyLanguage(code) {
-                const status = document.getElementById('studyLanguageSheetStatus');
-                if (code === LanguageManager.getActiveLanguage()) {
-                    if (status) status.textContent = 'Este idioma ya está activo.';
-                    return;
-                }
-                try {
-                    await LanguageManager.setActiveLanguage(code);
-                    if (status) status.textContent = 'Cambiando de idioma…';
-                    window.location.reload();
-                } catch (error) {
-                    if (status) status.textContent = error && error.message ? error.message : 'No se pudo cambiar el idioma.';
-                    this.renderStudyLanguageSelector();
-                    this.renderStudyLanguageSheet();
-                }
+                return window.StudyLanguageSheetActions.setLanguage(code, this.getStudyLanguageSheetDependencies());
             },
             setDailyGoal(goal) {
                 try {
@@ -1349,6 +1341,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./study-history.js"></script>
     <script src="./study-history-view.js"></script>
     <script src="./study-language-sheet.js"></script>
+    <script src="./study-language-sheet-actions.js"></script>
     <script src="./learning-level-sheet.js"></script>
     <script src="./adaptive-recommendation-view.js"></script>
 <script src="./study-dashboard-view.js"></script>

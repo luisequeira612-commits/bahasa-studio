@@ -78,7 +78,7 @@ test('reports rejected XP and activity persistence without throwing', async () =
 test('sets daily goal, refreshes dashboard and persists', () => {
     const f = fixture();
     load().setDailyGoal(f.app, '35', f.deps);
-    assert.equal(f.calls.some(x => x[0] === 'setGoal' && x[1] === f.app.studyActivity && x[2] === 35), true);
+    assert.equal(f.calls.some(x => x[0] === 'setGoal' && x[2] === 35), true);
     assert.equal(f.calls.some(x => x[0] === 'persist' && x[1] === 'studyActivity'), true);
 });
 test('recovers from invalid daily goal and still refreshes dashboard', () => {

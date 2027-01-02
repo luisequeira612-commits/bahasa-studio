@@ -12,6 +12,7 @@ const courseProgressView = fs.readFileSync(path.join(__dirname, '..', 'course-pr
 const dashboardCoordinator = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-coordinator.js'), 'utf8');
 const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
+const studyProgressActions = fs.readFileSync(path.join(__dirname, '..', 'study-progress-actions.js'), 'utf8');
 const unitCompletionPath = path.join(__dirname, '..', 'unit-completion-actions.js');
 const unitCompletionActions = fs.existsSync(unitCompletionPath) ? fs.readFileSync(unitCompletionPath, 'utf8') : '';
 
@@ -93,18 +94,25 @@ test('earned XP stays synchronized between lifetime total and the daily goal UI'
   const dashboard = methodSource(html, 'updateStudyDashboard() {', 'updateUI() {');
   const updateUI = methodSource(html, 'updateUI() {', 'selectLearningLevel(levelId) {');
 
-  assert.match(addXp, /this\.xp \+= amount/);
-  assert.match(addXp, /DB\.set\('settings', 'userXp', this\.xp\)/);
-  assert.match(addXp, /this\.recordStudyActivity\('points', amount\)/);
-  assert.match(addXp, /this\.updateUI\(\)/);
-  assert.match(recordActivity, /window\.StudyActivityActions\.record\(/);
+  assert.match(addXp, /window\.StudyProgressActions\.addXp\(this, amount/);
+  assert.match(recordActivity, /window\.StudyProgressActions\.recordStudyActivity\(this, kind, amount/);
+  const addXpAction = methodSource(studyProgressActions, 'function addXp(app, amount, dependencies) {', 'function setDailyGoal(app, goal, dependencies) {');
+  const recordAction = methodSource(studyProgressActions, 'function recordStudyActivity(app, kind, amount, dependencies) {', 'function recordSkillActivity(app, skill, isCorrect, dependencies) {');
+  const dashboardAction = methodSource(studyProgressActions, 'function updateStudyDashboard(app, dependencies) {', 'root.StudyProgressActions =');
+  assert.match(addXpAction, /app\.xp \+= amount/);
+  assert.match(addXpAction, /dependencies\.persist\('userXp', app\.xp\)/);
+  assert.match(addXpAction, /recordStudyActivity\(app, 'points', amount, dependencies\)/);
+  assert.match(addXpAction, /dependencies\.updateUI\(\)/);
+  assert.match(recordAction, /dependencies\.getActivityActions\(\)\.record\(/);
+  assert.match(recordAction, /dependencies\.persist\('studyActivity', app\.studyActivity\)/);
   assert.match(activityActions, /activityApi\.record\(activity, kind, amount, now\)/);
   assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
   assert.match(recordActivity, /this\.updateStudyDashboard\(\)/);
   assert.match(updateUI, /CourseProgressView\.render/);
   assert.match(courseProgressView, /totalExpBadge/);
   assert.match(updateUI, /this\.updateStudyDashboard\(\)/);
-  assert.match(dashboard, /StudyDashboardCoordinator\.render/);
+  assert.match(dashboard, /window\.StudyProgressActions\.updateStudyDashboard\(this/);
+  assert.match(dashboardAction, /dependencies\.getDashboardCoordinator\(\)\.render/);
   assert.match(dashboardCoordinator, /const goal = normalized\.dailyGoal/);
   assert.match(dashboardCoordinator, /const earned = normalized\.todayXp/);
   assert.match(dashboardCoordinator, /dependencies\.dashboardView\.render/);

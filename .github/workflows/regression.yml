@@ -145,6 +145,8 @@ jobs:
         run: node --test tests/ui-redesign-phase-3.test.cjs
       - name: Run navigation pills view tests
         run: node --test tests/navigation-pills-view.test.cjs
+      - name: Run extracted App navigation action tests
+        run: node --test tests/app-navigation-actions.test.cjs
       - name: Run current unit jump view tests
         run: node --test tests/current-unit-jump-view.test.cjs
       - name: Run collapsible learning path browser tests
@@ -318,6 +320,7 @@ jobs:
             study-history-view.js
             study-language-sheet.js
             study-language-selector-view.js
+            app-navigation-actions.js
             learning-level-sheet.js
             adaptive-recommendation-view.js
             study-dashboard-model.js

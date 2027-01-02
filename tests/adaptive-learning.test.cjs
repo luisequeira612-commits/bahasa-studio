@@ -413,7 +413,8 @@ test('adaptive recommendation is visible on Aprender and refreshes on initial lo
   const view = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-view.js'), 'utf8');
   assert.match(view, /root\.document\.querySelectorAll\('\[data-adaptive-recommendation\]'\)/);
   assert.match(html, /this\.renderCourseRoute\(\);\s*this\.updateSrsView\(\);/);
-  assert.match(html, /viewId === 'srs' \|\| viewId === 'profile' \|\| viewId === 'route'/);
+  const navigation = fs.readFileSync(path.join(__dirname, '..', 'app-navigation-actions.js'), 'utf8');
+  assert.match(navigation, /viewId === 'srs' \\|\\| viewId === 'profile' \\|\\| viewId === 'route'/);
   assert.ok(html.includes('#adaptiveRecommendationLearn { margin:12px 12px 14px; padding:10px 12px; min-height:64px;'));
   assert.ok(html.indexOf('id="adaptiveRecommendationLearn"') < html.indexOf('id="courseContainer"'),
     'the recommendation card should be placed before the unit list');

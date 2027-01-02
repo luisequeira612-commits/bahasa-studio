@@ -12,6 +12,7 @@ const courseProgressView = fs.readFileSync(path.join(__dirname, '..', 'course-pr
 const dashboardCoordinator = fs.readFileSync(path.join(__dirname, '..', 'study-dashboard-coordinator.js'), 'utf8');
 const srsEngine = fs.readFileSync(path.join(__dirname, '..', 'srs-engine.js'), 'utf8');
 const activityActions = fs.readFileSync(path.join(__dirname, '..', 'study-activity-actions.js'), 'utf8');
+const studyProgressActions = fs.readFileSync(path.join(__dirname, '..', 'src', 'study-progress-actions.ts'), 'utf8');
 const unitCompletionPath = path.join(__dirname, '..', 'unit-completion-actions.js');
 const unitCompletionActions = fs.existsSync(unitCompletionPath) ? fs.readFileSync(unitCompletionPath, 'utf8') : '';
 
@@ -93,14 +94,16 @@ test('earned XP stays synchronized between lifetime total and the daily goal UI'
   const dashboard = methodSource(html, 'updateStudyDashboard() {', 'updateUI() {');
   const updateUI = methodSource(html, 'updateUI() {', 'selectLearningLevel(levelId) {');
 
-  assert.match(addXp, /this\.xp \+= amount/);
-  assert.match(addXp, /DB\.set\('settings', 'userXp', this\.xp\)/);
-  assert.match(addXp, /this\.recordStudyActivity\('points', amount\)/);
-  assert.match(addXp, /this\.updateUI\(\)/);
-  assert.match(recordActivity, /window\.StudyActivityActions\.record\(/);
+  assert.match(addXp, /window\.StudyProgressActions\.addXp\(/);
+  assert.match(studyProgressActions, /app\.xp \+= amount/);
+  assert.match(studyProgressActions, /dependencies\.persistXp\(app\.xp\)/);
+  assert.match(studyProgressActions, /recordActivity\(app, 'points', amount, dependencies\)/);
+  assert.match(studyProgressActions, /dependencies\.updateUI\(\)/);
+  assert.match(recordActivity, /window\.StudyProgressActions\.recordActivity\(/);
+  assert.match(studyProgressActions, /dependencies\.recordActivity\(app\.studyActivity, kind, amount, new Date\(\)\)/);
   assert.match(activityActions, /activityApi\.record\(activity, kind, amount, now\)/);
   assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
-  assert.match(recordActivity, /this\.updateStudyDashboard\(\)/);
+  assert.match(studyProgressActions, /dependencies\.updateDashboard\(\)/);
   assert.match(updateUI, /CourseProgressView\.render/);
   assert.match(courseProgressView, /totalExpBadge/);
   assert.match(updateUI, /this\.updateStudyDashboard\(\)/);

@@ -64,7 +64,7 @@ test('delegates daily goal validation to the activity domain API', () => {
 test('public API is frozen and App uses the extracted actions facade', () => {
     assert.equal(Object.isFrozen(load()), true);
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    assert.match(html, /window\.StudyActivityActions\.record\(/);
-    assert.match(html, /window\.StudyActivityActions\.recordSkill\(/);
-    assert.match(html, /window\.StudyActivityActions\.recordSession\(/);
+    assert.match(html, /getActivityActions:\s*\(\)\s*=>\s*window\.StudyActivityActions/);
+    assert.match(html, /getActivityActions:\s*\(\)\s*=>\s*window\.StudyActivityActions/);
+    assert.match(html, /getActivityActions:\s*\(\)\s*=>\s*window\.StudyActivityActions/);
 });

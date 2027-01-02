@@ -151,7 +151,9 @@ test('profile and CI include study history while the service worker skips shell 
     assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
     assert.match(activityActions, /historyApi\.recordSkill\(skill, isCorrect, now\)/);
     assert.match(activityActions, /historyApi\.recordSession\(skill, now\)/);
-    assert.match(html, /window\.renderStudyHistoryView\(typeof StudyHistory === 'undefined' \? null : StudyHistory\)/);
+    const progressActions = fs.readFileSync(path.join(root, 'study-progress-actions.js'), 'utf8');
+    assert.match(html, /renderHistoryView:\s*typeof window\.renderStudyHistoryView === 'function'/);
+    assert.match(progressActions, /dependencies\.renderHistoryView\(dependencies\.getHistoryApi\(\)\)/);
     assert.match(view, /result\.sessions \+= day\.sessions/);
     assert.match(view, /totals\.sessions \+ ' sesiones de escritura'/);
     assert.match(view, /study-history-bar--activity-only/);

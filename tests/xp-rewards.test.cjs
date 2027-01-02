@@ -107,7 +107,7 @@ test('earned XP stays synchronized between lifetime total and the daily goal UI'
   assert.match(recordAction, /dependencies\.persist\('studyActivity', app\.studyActivity\)/);
   assert.match(activityActions, /activityApi\.record\(activity, kind, amount, now\)/);
   assert.match(activityActions, /historyApi\.record\(kind, amount, now\)/);
-  assert.match(recordActivity, /this\.updateStudyDashboard\(\)/);
+  assert.match(recordAction, /updateStudyDashboard\(app, dependencies\)/);
   assert.match(updateUI, /CourseProgressView\.render/);
   assert.match(courseProgressView, /totalExpBadge/);
   assert.match(updateUI, /this\.updateStudyDashboard\(\)/);

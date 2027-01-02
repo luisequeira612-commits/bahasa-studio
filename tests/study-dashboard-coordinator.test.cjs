@@ -69,5 +69,7 @@ test('works without an optional dashboard view but still refreshes history and t
 test('public API is frozen and App keeps updateStudyDashboard as a facade', () => {
     assert.equal(Object.isFrozen(load()), true);
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    assert.match(html, /window\.StudyDashboardCoordinator\.render\(this\.studyActivity, new Date\(\),/);
+    const actions = fs.readFileSync(path.join(__dirname, '..', 'study-progress-actions.js'), 'utf8');
+    assert.match(html, /updateStudyDashboard\(\)\s*\{\s*return window\.StudyProgressActions\.updateStudyDashboard\(this,/);
+    assert.match(actions, /dependencies\.getDashboardCoordinator\(\)\.render\(app\.studyActivity, dependencies\.now\(\),/);
 });

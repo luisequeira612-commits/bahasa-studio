@@ -158,14 +158,15 @@ test('topbar uses the approved Guardi mascot mark and flame SVG; navigation pill
 
 test('bottom sheet uses a gray lesson track, light surface and safe-area padding', async () => {
   const html = await read('index.html');
-  assert.match(html, /unit-sheet-lesson-track/);
-  assert.match(html, /background:#8b8b8b/);
-  assert.match(html, /background:#0067C6/);
-  assert.match(html, /height:8px;min-height:8px/);
-  assert.ok(html.includes("sheet.style.backgroundColor = '#ffffff'"));
-  assert.ok(html.includes("sheet.style.borderTop = '1px solid #d1d5db'"));
-  assert.match(html, /safe-area-inset-bottom/);
-  assert.ok(html.includes("element.style.color = '#4b5563'"));
+  const unitSheetActions = await read('unit-sheet-open-actions.js');
+  assert.match(unitSheetActions, /unit-sheet-lesson-track/);
+  assert.match(unitSheetActions, /background:#8b8b8b/);
+  assert.match(unitSheetActions, /background:#0067C6/);
+  assert.match(unitSheetActions, /height:8px;min-height:8px/);
+  assert.ok(unitSheetActions.includes("sheet.style.backgroundColor = '#ffffff'"));
+  assert.ok(unitSheetActions.includes("sheet.style.borderTop = '1px solid #d1d5db'"));
+  assert.match(unitSheetActions, /safe-area-inset-bottom/);
+  assert.ok(unitSheetActions.includes("element.style.color = '#4b5563'"));
   assert.ok(contrast('#1f2937', '#ffffff') >= 4.5);
   assert.ok(contrast('#4b5563', '#ffffff') >= 4.5);
   assert.ok(contrast('#8b8b8b', '#ffffff') >= 3, 'gray progress track must meet 3:1 graphic contrast');

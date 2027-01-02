@@ -480,3 +480,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se preservan las rutas review/reinforce/assessment/writing/lesson y el orden de llamadas asíncronas.
 - Se añaden pruebas específicas y cobertura Regression/preview.
 - Sin cambios al modelo de recomendación, motor SRS, cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 24: acciones del selector de nivel
+- Rama `typescript/learning-level-sheet-actions-batch-24`, apilada sobre `typescript/adaptive-recommendation-actions-batch-23-rebased`.
+- Extrae `renderLearningLevelSheet()` y `openLearningLevelSheet()` a `src/learning-level-sheet-actions.ts` y `learning-level-sheet-actions.js`.
+- App conserva la fachada; el módulo recibe los niveles, progreso, estado de carga, disponibilidad A2, vista y callbacks existentes.
+- Se preserva el total publicado para niveles no cargados, el estado seleccionado y el bloqueo mientras se carga.
+- CI pendiente; no se alteran cursos, desbloqueos ni persistencia.

@@ -226,7 +226,8 @@ test('writing recommendations preserve urgent review and weak-word priorities', 
 
 test('adaptive dashboard connects the writing recommendation to the existing writing notebook', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /WritingPractice\.open\(\)/);
+  const recommendationActions = fs.readFileSync(path.join(__dirname, '..', 'adaptive-recommendation-actions.js'), 'utf8');
+  assert.match(recommendationActions, /dependencies\.openWriting\(\)/);
 });
 
 

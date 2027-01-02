@@ -317,6 +317,7 @@ jobs:
             study-history-records.js
             study-history-view.js
             study-language-sheet.js
+            study-language-selector-view.js
             learning-level-sheet.js
             adaptive-recommendation-view.js
             study-dashboard-model.js

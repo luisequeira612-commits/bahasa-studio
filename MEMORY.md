@@ -71,3 +71,10 @@ Actualizado: 28 dic 2026.
 - En PR: `src/srs-review-prioritization.ts` encapsula el ranking del historial y las listas de vocabulario débil/errores aislados.
 - Se agregan pruebas de prioridad, filtros de calidad, límite de cinco recomendaciones y preservación de entradas.
 - Sin cambios en esquema SRS, IndexedDB, backups ni currículo.
+
+
+## 2027-01-01 — Extracción inicial de App: selector de idioma
+- En la rama `typescript/app-core-batch-13` se extrae el renderizado del selector de idioma a `src/study-language-selector-view.ts` y `study-language-selector-view.js`.
+- `App.renderStudyLanguageSelector()` conserva su API y delega el DOM al módulo tipado. Se preservan los textos, atributos accesibles y comportamiento cuando no hay idioma activo.
+- Se añade prueba del renderizado, ausencia de nodos y API congelada. Se incluye el runtime en el preview estático.
+- No se cambia el catálogo de idiomas, currículo, progreso, IndexedDB v1 ni backup JSON v3. La validación CI queda pendiente.

@@ -91,3 +91,10 @@ Actualizado: 28 dic 2026.
 - En `typescript/storage-status-actions-batch-15-rebased` se extrae la consulta de persistencia del navegador a TypeScript con runtime compatible.
 - App conserva la fachada; se preservan los cuatro estados y la ausencia de consulta cuando no existe el indicador.
 - Añadidas pruebas e integración en Regression/preview. No se modifica IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 16: ciclo de vida de paneles de aprendizaje
+- Se extraen la apertura/cierre de hojas de acciones, el retorno del foco, el cierre por backdrop y la apertura diferida de herramientas a `src/learning-action-sheets.ts` con runtime compatible.
+- App conserva sus métodos públicos como fachadas; se mantienen la transición de 180 ms, el respeto a movimiento reducido y el foco de retorno.
+- Se añaden pruebas de estados, temporización, foco y API congelada; se integra el test en Regression y el runtime en preview.
+- No se modifican cursos, contenido, progreso, IndexedDB v1 ni backup JSON v3.

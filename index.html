@@ -550,6 +550,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./current-unit-jump-view.js"></script>
     <script src="./navigation-pills-view.js"></script>
     <script src="./learning-tool-panel-view.js"></script>
+    <script src="./learning-action-sheets.js"></script>
     <script src="./written-response.js"></script>
     <script src="./srs-records.js"></script>
     <script src="./exercise-shuffle.js"></script>
@@ -1064,49 +1065,25 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 this.openLearningActionSheet('learningLevelSheetOverlay');
             },
             openLearningToolsSheet(event) {
-                if (event) event.stopPropagation();
-                this.learningSheetReturnFocus = event && event.currentTarget ? event.currentTarget : null;
-                this.openLearningActionSheet('learningToolsSheetOverlay');
+                return window.GuardiLearningActionSheets.openToolsSheet(document, event, {
+                    getReturnFocus: () => this.learningSheetReturnFocus,
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; }
+                }, id => this.openLearningActionSheet(id));
             },
             openLearningToolFromSheet(id) {
-                this.closeLearningActionSheet('learningToolsSheetOverlay');
-                window.setTimeout(() => this.toggleLearningTool(id), 0);
+                return window.GuardiLearningActionSheets.openToolFromSheet(id, overlayId => this.closeLearningActionSheet(overlayId), toolId => this.toggleLearningTool(toolId));
             },
             openLearningActionSheet(overlayId) {
-                const overlay = document.getElementById(overlayId);
-                const sheet = overlay && overlay.querySelector('.learning-action-sheet');
-                if (!overlay || !sheet) return;
-                overlay.classList.remove('is-closing');
-                overlay.hidden = false;
-                document.body.classList.add('learning-action-sheet-open');
-                const close = sheet.querySelector('.learning-sheet-close');
-                if (close) close.focus();
+                return window.GuardiLearningActionSheets.open(document, overlayId);
             },
             closeLearningActionSheet(overlayId) {
-                const overlay = document.getElementById(overlayId);
-                if (!overlay || overlay.hidden) {
-                    if (this.learningSheetReturnFocus && typeof this.learningSheetReturnFocus.focus === 'function') this.learningSheetReturnFocus.focus();
-                    return;
-                }
-                const finish = () => {
-                    overlay.hidden = true;
-                    overlay.classList.remove('is-closing');
-                    document.body.classList.remove('learning-action-sheet-open');
-                    const returnFocus = this.learningSheetReturnFocus;
-                    this.learningSheetReturnFocus = null;
-                    if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
-                };
-                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    finish();
-                    return;
-                }
-                overlay.classList.add('is-closing');
-                window.setTimeout(finish, 180);
+                return window.GuardiLearningActionSheets.close(document, overlayId, {
+                    getReturnFocus: () => this.learningSheetReturnFocus,
+                    setReturnFocus: element => { this.learningSheetReturnFocus = element; }
+                });
             },
             handleLearningSheetBackdrop(event) {
-                if (event.target && event.target.classList.contains('learning-action-sheet-overlay')) {
-                    this.closeLearningActionSheet(event.currentTarget.id);
-                }
+                return window.GuardiLearningActionSheets.handleBackdrop(event, id => this.closeLearningActionSheet(id));
             },
             showUnitPathNotice(message) {
                 window.UnitPathNoticeView.render(document, message);

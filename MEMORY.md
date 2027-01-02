@@ -126,3 +126,10 @@ Actualizado: 28 dic 2026.
 - App inyecta los servicios ya existentes de actividad, historial, dashboard, persistencia y UI; no se duplican algoritmos de dominio.
 - Se añaden pruebas de persistencia, errores, ausencia de APIs opcionales, renderizado y refresco de UI.
 - Se preservan IndexedDB v1, los datos de progreso y el comportamiento de objetivos.
+
+
+## 2027-01-01 — Lote 21: apertura y acciones de la ficha de unidad
+- Se extraen la apertura de la ficha, el inicio de la siguiente lección/evaluación y la selección de lecciones de repaso a `src/unit-sheet-open-actions.ts` con runtime compatible.
+- App conserva las fachadas y proporciona dependencias explícitas de progreso, desbloqueo, navegación y DOM; se mantienen el contenido visual y la restauración del foco.
+- Se añaden pruebas de apertura, bloqueo, repaso, evaluación final, validación de índices y API congelada; se integra Regression y preview.
+- No se modifican cursos, datos curriculares, progreso persistido, IndexedDB v1 ni backup JSON v3.

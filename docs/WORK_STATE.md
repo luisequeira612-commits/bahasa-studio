@@ -456,3 +456,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Extraídos `addXp()`, `recordStudyActivity()`, `recordSkillActivity()`, `recordSkillSession()`, `setDailyGoal()`, `renderStudyHistory()` y `updateStudyDashboard()` a `src/study-progress-actions.ts` y runtime compatible.
 - Se conservan servicios de dominio y UI existentes; App inyecta las dependencias y mantiene fachadas compatibles.
 - Pruebas nuevas cubren registro, sesiones, XP, persistencia, errores, objetivo diario, historial, dashboard y API ausente. CI pendiente.
+
+
+## 2027-01-01 — Lote 21: apertura y acciones de la ficha de unidad
+- Rama `typescript/unit-sheet-open-actions-batch-21`, apilada sobre el lote 20.
+- Se extraen `openUnitSheet()`, `startUnitFromSheet()` y `startUnitLessonFromSheet()` a `src/unit-sheet-open-actions.ts` y runtime `unit-sheet-open-actions.js`; App conserva las fachadas.
+- Se preservan desbloqueo, progreso, evaluación final, repaso de lecciones, renderizado y restauración del foco.
+- Se añaden pruebas específicas; se integra Regression y preview.
+- Sin cambios en cursos, IndexedDB v1 ni backup JSON v3. CI pendiente.

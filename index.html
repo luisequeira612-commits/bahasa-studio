@@ -582,6 +582,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./course-progress-view.js"></script>
     <script src="./study-dashboard-coordinator.js"></script>
     <script src="./study-activity-actions.js"></script>
+    <script src="./study-progress-actions.js"></script>
     <script src="./unit-completion-actions.js"></script>
     <script src="./learning-level-selection.js"></script>
 <script src="./app-navigation-actions.js"></script>
@@ -866,37 +867,35 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             scrollToCurrentUnit(smooth = true) {
                 return window.CurrentUnitScrollActions.scroll(document, window, smooth, () => this.updateJumpToCurrentVisibility());
             },
+            getStudyProgressDependencies() {
+                return {
+                    now: () => new Date(),
+                    getActivityApi: () => typeof StudyActivity === 'undefined' ? null : StudyActivity,
+                    getHistoryApi: () => typeof StudyHistory === 'undefined' ? null : StudyHistory,
+                    getActivityActions: () => window.StudyActivityActions,
+                    getDashboardCoordinator: () => window.StudyDashboardCoordinator,
+                    getSkillModel: () => StudyDashboardModel,
+                    getDashboardView: () => typeof window.StudyDashboardView !== 'undefined' ? window.StudyDashboardView : null,
+                    persist: (key, value) => DB.set('settings', key, value),
+                    updateUI: () => this.updateUI(),
+                    applyTopbarChipLabels: () => this.applyTopbarChipLabels(),
+                    renderHistoryView: typeof window.renderStudyHistoryView === 'function'
+                        ? history => window.renderStudyHistoryView(history)
+                        : undefined,
+                    logError: (message, error) => console.error(message, error)
+                };
+            },
             addXp(amount) {
-                this.xp += amount;
-                DB.set('settings', 'userXp', this.xp).catch(err => console.error('No se pudo guardar la experiencia:', err));
-                this.recordStudyActivity('points', amount).catch(err => console.error('No se pudo guardar la actividad diaria:', err));
-                this.updateUI();
+                return window.StudyProgressActions.addXp(this, amount, this.getStudyProgressDependencies());
             },
             recordStudyActivity(kind, amount = 0) {
-                this.studyActivity = window.StudyActivityActions.record(
-                    this.studyActivity, kind, amount, new Date(), StudyActivity,
-                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
-                );
-                this.updateStudyDashboard();
-                return DB.set('settings', 'studyActivity', this.studyActivity);
+                return window.StudyProgressActions.recordStudyActivity(this, kind, amount, this.getStudyProgressDependencies());
             },
             recordSkillActivity(skill, isCorrect) {
-                if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = window.StudyActivityActions.recordSkill(
-                    this.studyActivity, skill, isCorrect, new Date(), StudyActivity,
-                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
-                );
-                this.updateStudyDashboard();
-                return DB.set('settings', 'studyActivity', this.studyActivity);
+                return window.StudyProgressActions.recordSkillActivity(this, skill, isCorrect, this.getStudyProgressDependencies());
             },
             recordSkillSession(skill) {
-                if (typeof StudyActivity === 'undefined') return Promise.resolve();
-                this.studyActivity = window.StudyActivityActions.recordSession(
-                    this.studyActivity, skill, new Date(), StudyActivity,
-                    typeof StudyHistory !== 'undefined' ? StudyHistory : null
-                );
-                this.updateStudyDashboard();
-                return DB.set('settings', 'studyActivity', this.studyActivity);
+                return window.StudyProgressActions.recordSkillSession(this, skill, this.getStudyProgressDependencies());
             },
             renderStudyLanguageSelector() {
                 return window.StudyLanguageSelectorView.render(
@@ -934,28 +933,13 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
                 return window.StudyLanguageSheetActions.setLanguage(code, this.getStudyLanguageSheetDependencies());
             },
             setDailyGoal(goal) {
-                try {
-                    this.studyActivity = window.StudyActivityActions.setGoal(this.studyActivity, Number(goal), new Date(), StudyActivity);
-                    this.updateStudyDashboard();
-                    DB.set('settings', 'studyActivity', this.studyActivity).catch(err => console.error('No se pudo guardar el objetivo diario:', err));
-                } catch (error) {
-                    console.error('Objetivo diario no válido:', error);
-                    this.updateStudyDashboard();
-                }
+                return window.StudyProgressActions.setDailyGoal(this, goal, this.getStudyProgressDependencies());
             },
             renderStudyHistory() {
-                if (typeof window.renderStudyHistoryView !== 'function') return;
-                window.renderStudyHistoryView(typeof StudyHistory === 'undefined' ? null : StudyHistory);
+                return window.StudyProgressActions.renderStudyHistory(this.getStudyProgressDependencies());
             },
             updateStudyDashboard() {
-                if (typeof StudyActivity === 'undefined' || !this.studyActivity) return;
-                this.studyActivity = window.StudyDashboardCoordinator.render(this.studyActivity, new Date(), {
-                    activityApi: StudyActivity,
-                    skillModel: StudyDashboardModel,
-                    dashboardView: typeof window.StudyDashboardView !== 'undefined' ? window.StudyDashboardView : null,
-                    renderHistory: () => this.renderStudyHistory(),
-                    applyTopbarChipLabels: () => this.applyTopbarChipLabels()
-                });
+                return window.StudyProgressActions.updateStudyDashboard(this, this.getStudyProgressDependencies());
             },
             async markUnitCompleted(unitId) {
                 return window.UnitCompletionActions.complete({

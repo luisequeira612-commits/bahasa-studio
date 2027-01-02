@@ -449,3 +449,10 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - App conserva las fachadas; se mantienen selección contextual del nivel, estado de foco, mensajes de estado, persistencia y recarga tras cambio de idioma.
 - Se añaden pruebas para estado activo/ausente, progreso, apertura, foco, éxito/error y API congelada; se integra Regression y preview.
 - No se cambian cursos, catálogo de idiomas, IndexedDB v1 ni backup JSON v3. CI pendiente.
+
+
+## 2027-01-01 — Lote 20: orquestación del progreso de estudio
+- Rama `typescript/study-progress-orchestration-batch-20`, apilada sobre lote 19.
+- Extraídos `addXp()`, `recordStudyActivity()`, `recordSkillActivity()`, `recordSkillSession()`, `setDailyGoal()`, `renderStudyHistory()` y `updateStudyDashboard()` a `src/study-progress-actions.ts` y runtime compatible.
+- Se conservan servicios de dominio y UI existentes; App inyecta las dependencias y mantiene fachadas compatibles.
+- Pruebas nuevas cubren registro, sesiones, XP, persistencia, errores, objetivo diario, historial, dashboard y API ausente. CI pendiente.

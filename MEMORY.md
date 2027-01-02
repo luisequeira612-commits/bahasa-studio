@@ -119,3 +119,10 @@ Actualizado: 28 dic 2026.
 - App conserva las fachadas e inyecta LanguageManager, progreso de nivel, vista, navegación y recarga.
 - Se añaden pruebas para idioma activo/ausente, progreso, foco, cambio correcto, error y API congelada.
 - No se alteran idiomas, cursos, progreso, IndexedDB v1 ni backup JSON v3.
+
+
+## 2027-01-01 — Lote 20: orquestación del progreso de estudio
+- Se extraen las fachadas de XP, registro de actividad/skills/sesiones, objetivo diario, historial y actualización del panel a `src/study-progress-actions.ts` con runtime compatible.
+- App inyecta los servicios ya existentes de actividad, historial, dashboard, persistencia y UI; no se duplican algoritmos de dominio.
+- Se añaden pruebas de persistencia, errores, ausencia de APIs opcionales, renderizado y refresco de UI.
+- Se preservan IndexedDB v1, los datos de progreso y el comportamiento de objetivos.

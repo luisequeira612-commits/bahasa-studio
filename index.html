@@ -548,6 +548,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
     <script src="./pronunciation-engine.js"></script>
         <script src="./course-route-view.js"></script>
     <script src="./current-unit-jump-view.js"></script>
+    <script src="./current-unit-scroll-actions.js"></script>
     <script src="./navigation-pills-view.js"></script>
     <script src="./learning-tool-panel-view.js"></script>
     <script src="./learning-action-sheets.js"></script>
@@ -863,31 +864,7 @@ button.language-picker-row { cursor:pointer; touch-action:manipulation; }
             },
 
             scrollToCurrentUnit(smooth = true) {
-                const route = document.getElementById('view-route');
-                const current = document.querySelector('#courseContainer .learning-unit-node[data-path-state="current"]') ||
-                    document.querySelector('#courseContainer .learning-unit-node');
-                if (!current || !route || !route.classList.contains('active')) {
-                    this.updateJumpToCurrentVisibility();
-                    return;
-                }
-                const behavior = smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
-                const section = current.closest('.unit-path-section');
-                const banner = section && section.querySelector('.unit-path-section-banner');
-                const bubble = section && section.querySelector('.current-unit-start-bubble');
-                if (banner && bubble) {
-                    const stickyTop = parseFloat(getComputedStyle(banner).top) || 58;
-                    const targetTop = stickyTop + banner.getBoundingClientRect().height + 12;
-                    const bubbleTop = bubble.getBoundingClientRect().top;
-                    window.scrollTo({ top: Math.max(0, window.scrollY + bubbleTop - targetTop), behavior });
-                } else if (banner) {
-                    const stickyTop = parseFloat(getComputedStyle(banner).top) || 58;
-                    const targetTop = stickyTop + banner.getBoundingClientRect().height + 12;
-                    const nodeTop = current.getBoundingClientRect().top;
-                    window.scrollTo({ top: Math.max(0, window.scrollY + nodeTop - targetTop), behavior });
-                } else {
-                    current.scrollIntoView({ behavior, block: 'center' });
-                }
-                this.updateJumpToCurrentVisibility();
+                return window.CurrentUnitScrollActions.scroll(document, window, smooth, () => this.updateJumpToCurrentVisibility());
             },
             addXp(amount) {
                 this.xp += amount;

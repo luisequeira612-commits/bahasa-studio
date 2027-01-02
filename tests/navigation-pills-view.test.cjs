@@ -128,10 +128,11 @@ test('App retains navigation state and delegates only pill presentation', () => 
     const root = path.join(__dirname, '..');
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const view = fs.readFileSync(path.join(root, 'navigation-pills-view.js'), 'utf8');
+    const actions = fs.readFileSync(path.join(root, 'app-navigation-actions.js'), 'utf8');
     assert.match(html, /<script src="\.\/navigation-pills-view\.js"><\/script>[\s\S]*?<script src="\.\/written-response\.js"><\/script>[\s\S]*?<script src="\.\/srs-records\.js"><\/script>[\s\S]*?<script src="\.\/exercise-shuffle\.js"><\/script>[\s\S]*?<script src="\.\/unit-progress-utils\.js"><\/script>[\s\S]*?<script src="\.\/course-progression\.js"><\/script>[\s\S]*?<script src="\.\/srs-engine\.js"><\/script>[\s\S]*?<script src="\.\/lesson-engine\.js"><\/script>/);
     assert.match(html, /syncNavigationPills\(\)\s*\{\s*return window\.NavigationPillsView\.render\(document\);\s*\}/);
-    assert.match(html, /el\.classList\.toggle\('active', active\)/);
-    assert.match(html, /el\.setAttribute\('aria-current', 'page'\)/);
+    assert.match(actions, /element\.classList\.toggle\('active', active\)/);
+    assert.match(actions, /element\.setAttribute\('aria-current', 'page'\)/);
     assert.doesNotMatch(view, /App\.|aria-current|switchView|innerHTML/);
 });
 

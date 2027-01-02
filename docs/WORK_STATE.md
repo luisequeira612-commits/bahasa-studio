@@ -401,3 +401,11 @@ Las microtareas antiguas de extracción B1/B2, índice de metadata y audio indon
 - Se conserva la API global de `App`; el módulo solo presenta el idioma activo y mantiene los textos/atributos accesibles actuales.
 - Añadida `tests/study-language-selector-view.test.cjs` y el runtime al paquete de preview de `.github/workflows/regression.yml`.
 - Sin cambios en cursos, disponibilidad de idiomas, IndexedDB v1, stores ni backup JSON v3. Type checks, regresión y preview quedan pendientes de CI.
+
+
+## 2027-01-01 — Lote 14: navegación de App
+- Rama `typescript/app-navigation-batch-14`, apilada sobre el lote 13 para evitar dos cambios simultáneos sobre `index.html`.
+- Se extrae `App.switchView()` a `src/app-navigation-actions.ts` y su runtime `app-navigation-actions.js`; App conserva su método público y entrega callbacks para navegación, SRS y ruta.
+- Se preservan los grupos de navegación, clases, atributo `aria-current`, actualizaciones de SRS y desplazamiento al entrar a la ruta.
+- Se añade cobertura para cambio de vista, grupos de navegación, refresco SRS, ruta, vista inexistente y API congelada. El test se ejecuta en Regression y el runtime se incluye en el preview.
+- No se modifican reglas de curso, contenido, progreso, IndexedDB v1 ni backup JSON v3. La validación está pendiente de CI en el HEAD final.

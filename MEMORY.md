@@ -147,3 +147,10 @@ Actualizado: 28 dic 2026.
 - App conserva su fachada e inyecta políticas, vista, sesión SRS, refuerzo de palabras, evaluación, escritura y lecciones.
 - Se preserva el orden de acciones y se añaden pruebas de cada ruta, APIs opcionales y API congelada.
 - No se modifican el modelo de recomendación, el motor SRS, los cursos ni el progreso persistido.
+
+
+## 2027-01-01 — Lote 24: acciones del selector de nivel
+- Se extraen el renderizado y la apertura del selector de nivel a `src/learning-level-sheet-actions.ts` con runtime clásico.
+- App mantiene sus métodos públicos y entrega progreso, nivel seleccionado, niveles en carga, disponibilidad A2, vista y navegación mediante dependencias.
+- Se conservan los metadatos de niveles aún no cargados y el bloqueo de niveles que están cargando.
+- Pruebas de renderizado/apertura y actualización de Regression/preview. Sin cambios al currículo ni a la política de desbloqueo.
